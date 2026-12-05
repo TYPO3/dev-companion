@@ -304,6 +304,8 @@ above the heading it names. A path that leaves the tree is an embedded link
   case and always adds a paragraph.
 - A plain verb, not a picture. "Has", "must" or "is responsible for" replace
   "carries", "owes" and "owns" — `D-DOC-073`. "Its own" as an adjective stays.
+- "Hold" stays out in every sense — `D-DOC-075`. A test "checks" a rule, a file
+  "contains" a value, and a statement "is true" on a version.
 - A sentence makes sense to a reader who never read the decision behind it. Say
   what to do in literal words, and leave out the picture of the reason —
   `D-DOC-074`. "The cheapest sentence in a review" makes the reader guess.

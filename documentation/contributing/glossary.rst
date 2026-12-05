@@ -28,12 +28,6 @@ word has one meaning, and the page gives it in one entry.
         subsystem, skill or expected finding.
     :hint: One statement in ``knowledge/hints/``. ``bin/cli hints:probe``
         reaches it.
-    :hold: Two senses, and the preposition tells them apart. A statement *holds
-        on* a version or *for* a scope: it is true there. A test *holds* a rule
-        and the rule is *held by* it: the test fails when the rule breaks.
-        Beside "contains", every other sense takes a plain word. A person is
-        *assigned* an issue, one thing is *compared with* another, a cache
-        *keeps* an answer, and a caller *has* a value.
     :installation: The TYPO3 a caller works in. The server reads the facts of
         the installation from it and bundles none of them.
     :judge: To work out what should become of one open feedback, on evidence.

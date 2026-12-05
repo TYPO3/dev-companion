@@ -69,8 +69,9 @@ final class Prose
      * A word the prose rules replace with a plain verb — `D-DOC-073` — or a
      * picture only a reader of the decision behind it decodes — `D-DOC-074`.
      * "own" as an adjective stays, so only the verb form "owns" is here.
+     * "hold" is here in every sense — `D-DOC-075`.
      */
-    private const VAGUE = '/\b(?:carr(?:y|ies|ied)|ow(?:e|es|ed)|owns|hands? over|stands? in|cheap(?:er|est)?|dispos(?:e|es|ed) of|let go|(?:go|goes|went) quiet|pays?|buys?|earns?)\b/i';
+    private const VAGUE = '/\b(?:hold(?:s|ing)?|held|carr(?:y|ies|ied)|ow(?:e|es|ed)|owns|hands? over|stands? in|cheap(?:er|est)?|dispos(?:e|es|ed) of|let go|(?:go|goes|went) quiet|pays?|buys?|earns?)\b/i';
 
     /**
      * Where a comment has stopped to name its reason and started to retell it.

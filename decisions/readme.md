@@ -1356,6 +1356,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 
 ### documentation
 
+- [`D-DOC-075`][D-DOC-075] — The word "hold" stays out of the prose · 2026-12-05
 - [`D-DOC-074`][D-DOC-074] — A sentence makes sense without the decision behind it · 2026-11-28
 - [`D-DOC-073`][D-DOC-073] — A page opens on what it covers · 2026-11-27
 - [`D-DOC-072`][D-DOC-072] — The initialize page names the report that weighs the tool list · 2026-09-17
@@ -1422,6 +1423,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-DOC-008`][D-DOC-008] — The calls that reach outside stay in the shared table · 2026-08-02 · confirmed
 - [`D-DOC-001`][D-DOC-001] — A table is written so it reads unrendered · 2026-08-01 · confirmed
 
+[D-DOC-075]: documentation/doc-075-the-word-hold-stays-out-of-the-prose.md
 [D-DOC-074]: documentation/doc-074-a-sentence-makes-sense-without-the-decision-behind-it.md
 [D-DOC-073]: documentation/doc-073-a-page-opens-on-what-it-covers.md
 [D-DOC-072]: documentation/doc-072-the-initialize-page-names-the-report-that-weighs-the-tool-list.md

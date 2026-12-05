@@ -644,6 +644,7 @@ final class ProseTest extends TestCase
             'an -ing form' => ['The server answers, reading the version from the checkout.', ['-ing']],
             'a vague verb' => ['The answer carries the version, and the skill owns the order.', ['carries', 'owns']],
             'a picture of the reason' => ['Assessed is the cheapest sentence, and the surface went quiet.', ['cheapest', 'went quiet']],
+            'hold in any sense' => ['The test holds the rule, and the table held the value.', ['holds', 'held']],
             'own as an adjective' => ['Each project keeps its own copy of the skills.', []],
             'a quoted word' => ['The rules replace "carries" with a plain verb.', []],
             'a working tree' => ['Read the working tree and the working directory afterwards.', []],
@@ -654,6 +655,7 @@ final class ProseTest extends TestCase
     /** @param list<string> $flags */
     #[Decision('D-DOC-073')]
     #[Decision('D-DOC-074')]
+    #[Decision('D-DOC-075')]
     #[DataProvider('sentencesAndWhatTheRulesReplace')]
     #[Test]
     public function aSentenceIsFlaggedForWhatTheRulesReplace(string $sentence, array $flags): void

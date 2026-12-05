@@ -1442,7 +1442,7 @@ Called with:
             Hints:
             - The core reads the database from repositories, controllers, services and many other classes. No core rule says which class of an extension contains a query.
             - A repository for each table is a convention of your own extension, and a recommendation rather than a rule. It gives one place for the queries of a table, the restrictions set once, and a class a unit test replaces with a stub.
-            - A repository for a table without an Extbase model extends no class. It gets the ConnectionPool through its constructor and returns rows. Most of the core's own repositories are built that way.
+            - A repository for a table without an Extbase model extends no class and returns rows. Most of the core's own repositories are built that way. Inject the ConnectionPool through its constructor.
             - A query method is public. A private findBy method in a service is a query the next caller writes again, and a test cannot call it directly.
             - Where the extension already keeps its queries in services or controllers, follow its layout and tell the user the choice. A review reports a private query method, not the layout.
 
@@ -1454,7 +1454,7 @@ Called with:
             Hints:
             - The core reads the database from repositories, controllers, services and many other classes. No core rule says which class of an extension contains a query.
             - A repository for each table is a convention of your own extension, and a recommendation rather than a rule. It gives one place for the queries of a table, the restrictions set once, and a class a unit test replaces with a stub.
-            - A repository for a table without an Extbase model extends no class. It gets the ConnectionPool through its constructor and returns rows. Most of the core's own repositories are built that way.
+            - A repository for a table without an Extbase model extends no class and returns rows. Most of the core's own repositories are built that way. Inject the ConnectionPool through its constructor.
             - A query method is public. A private findBy method in a service is a query the next caller writes again, and a test cannot call it directly.
             - Where the extension already keeps its queries in services or controllers, follow its layout and tell the user the choice. A review reports a private query method, not the layout.
 
@@ -1692,7 +1692,7 @@ Called with:
                                 "scope": null
                             },
                             {
-                                "text": "A repository for a table without an Extbase model extends no class. It gets the ConnectionPool through its constructor and returns rows. Most of the core's own repositories are built that way.",
+                                "text": "A repository for a table without an Extbase model extends no class and returns rows. Most of the core's own repositories are built that way. Inject the ConnectionPool through its constructor.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",

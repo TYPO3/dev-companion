@@ -29,7 +29,10 @@ from many kinds of class.**
 - Same read: of those repositories, 26, 29, 32 and 33 extend no class. On
   `12.4`, 132 of their 191 `find`, `get` and `count` methods are public and 1 is
   private. On `main`, 148 of 202 are public and 8 are private.
-- The maintainer chose on 2026-12-05 to work the card without the run.
+- Same read: 9, 13, 19 and 24 of those repositories get the `ConnectionPool`
+  through the constructor. The others call `GeneralUtility::makeInstance()`.
+- The feedback names no recorded run. The maintainer chose on 2026-12-05 to work
+  the card without one.
 
 ## Decided
 
@@ -37,6 +40,8 @@ from many kinds of class.**
   `Classes/` is a convention rather than TYPO3. It says so in its own words.
 - The hint says what a repository gives: one place per table, the restrictions
   set once, and a class a unit test replaces with a stub.
+- The hint recommends constructor injection for the `ConnectionPool`, and states
+  no share for it. The share changes from line to line.
 - A query method is public. That is the one statement a review reports as a
   finding.
 - Where an extension already keeps its queries elsewhere, the session follows

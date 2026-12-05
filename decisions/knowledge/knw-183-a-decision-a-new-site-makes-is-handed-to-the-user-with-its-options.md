@@ -69,3 +69,6 @@ The **Wrong if** fired on 2026-11-06. Two `SITE-11` runs against `39fd0169`
 asked the user nothing. The Fable run read this item, looked up none of the five
 hints, and left out forms and search unasked. `T-261106-a7c1` asks which lever
 holds it.
+
+The maintainer chose on 2026-12-05 the question before the first file. The
+skill requires the session to ask these decisions before it writes anything.

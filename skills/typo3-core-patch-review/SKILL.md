@@ -221,7 +221,7 @@ Every name on it appears on a `Ran:` line or a `Not run:` line. So the
 `Not run:` line is that list minus what ran. An install, a dispatcher or a
 server for a browser checks nothing and is not on the list.
 
-**A suite on that list stays unrun for one of four reasons, and its `Not run:`
+**A suite on that list stays unrun for one of five reasons, and its `Not run:`
 line names the reason.**
 
 1. The suite writes into the checkout and has no report-only form.
@@ -229,9 +229,22 @@ line names the reason.**
 3. No worktree has the patch, and nobody was there to ask.
 4. The review skipped it to finish faster. A narrower suite that passed and a
    scope the session chose are this reason too, and the line says so.
+5. core-ci voted Verified +1 on the patch set under review, and the review
+   changed nothing since that vote.
 
 **Where a worktree has the patch, the third reason is false.** A suite left
 unrun there has the fourth reason.
+
+**A green core-ci vote on the current patch set is a run of the suites.** The
+core pipeline runs them on every patch set. `typo3_gerrit_lookup` returns the
+vote, its voter and its patch set. Check that the vote is on the current patch
+set before you rely on it. Do not run those suites again. A local run repeats
+the work on the same commit and gives no new evidence.
+
+A green vote does not cover two runs. Do them locally:
+
+- A red-before proof: the new tests run against the code before the patch.
+- A scratch probe of your own, as "Probe what a reading cannot settle" says.
 
 **Never skip for speed the test under a High finding or a finding that blocks
 submission.** Run that test alone, in the targeted form `typo3_test_run_guide`

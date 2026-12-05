@@ -1052,6 +1052,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 
 ### task-skills
 
+- [`D-SKL-113`][D-SKL-113] — A green core-ci vote on the current patch set is a run of the suites · 2026-12-05
 - [`D-SKL-112`][D-SKL-112] — A skill opens on its scope and a list of its steps · 2026-11-27
 - [`D-SKL-110`][D-SKL-110] — A core patch review reads the prose of the patch as a surface · 2026-11-24
 - [`D-SKL-111`][D-SKL-111] — Adding a language to a site is a task intent · 2026-11-24
@@ -1060,7 +1061,6 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-SKL-105`][D-SKL-105] — A review's Not run line lists the suites that verify · 2026-10-28
 - [`D-SKL-107`][D-SKL-107] — The test run guide lists the suites that verify by name · 2026-10-28
 - [`D-SKL-108`][D-SKL-108] — A review must look up the breaking changes of a declared major above the installed one · 2026-10-28
-- [`D-SKL-109`][D-SKL-109] — A review may skip a verifying suite to finish faster · 2026-10-28
 - [`D-SKL-099`][D-SKL-099] — A document of a review is the report in its own order · 2026-10-26
 - [`D-SKL-100`][D-SKL-100] — The review skills report in one skeleton · 2026-10-26
 - [`D-SKL-101`][D-SKL-101] — A sitepackage has a task skill of its own · 2026-10-26
@@ -1158,6 +1158,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-SKL-004`][D-SKL-004] — A question no lookup settles is read from the installed source · 2026-08-02
 - [`D-SKL-001`][D-SKL-001] — The order a task starts in is one file · 2026-08-01
 
+[D-SKL-113]: task-skills/skl-113-a-green-core-ci-vote-on-the-current-patch-set-is-a-run-of-the-suites.md
 [D-SKL-112]: task-skills/skl-112-a-skill-opens-on-its-scope-and-a-list-of-its-steps.md
 [D-SKL-110]: task-skills/skl-110-a-core-patch-review-reads-the-prose-of-the-patch-as-a-surface.md
 [D-SKL-111]: task-skills/skl-111-adding-a-language-to-a-site-is-a-task-intent.md
@@ -1166,7 +1167,6 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-SKL-105]: task-skills/skl-105-a-reviews-not-run-line-lists-the-suites-that-verify.md
 [D-SKL-107]: task-skills/skl-107-the-test-run-guide-lists-the-suites-that-verify-by-name.md
 [D-SKL-108]: task-skills/skl-108-a-review-must-look-up-the-breaking-changes-of-a-declared-major-above-the-installed-one.md
-[D-SKL-109]: task-skills/skl-109-a-review-may-skip-a-verifying-suite-to-finish-faster.md
 [D-SKL-099]: task-skills/skl-099-a-document-of-a-review-is-the-report-in-its-own-order.md
 [D-SKL-100]: task-skills/skl-100-the-review-skills-report-in-one-skeleton.md
 [D-SKL-101]: task-skills/skl-101-a-sitepackage-has-a-task-skill-of-its-own.md
@@ -1514,6 +1514,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 
 - [`D-SKL-104`][D-SKL-104] — A review with nobody to ask runs the suite · 2026-10-28 → D-SKL-109
 - [`D-SKL-106`][D-SKL-106] — A review's Not run line names one of three reasons · 2026-10-28 → D-SKL-109
+- [`D-SKL-109`][D-SKL-109] — A review may skip a verifying suite to finish faster · 2026-10-28 → D-SKL-113
 - [`D-ANS-172`][D-ANS-172] — A modern request over stdio gets the handshake revisions under its id · 2026-10-06 → D-ANS-175
 - [`D-DIS-029`][D-DIS-029] — A project without skills is told at the start · 2026-10-05 → D-DIS-034
 - [`D-ANS-168`][D-ANS-168] — A PHP identifier reaches a manual changelog entry through the class index · 2026-09-23 → D-ANS-190
@@ -1570,6 +1571,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 
 [D-SKL-104]: task-skills/skl-104-a-review-with-nobody-to-ask-runs-the-suite.md
 [D-SKL-106]: task-skills/skl-106-a-reviews-not-run-line-names-one-of-three-reasons.md
+[D-SKL-109]: task-skills/skl-109-a-review-may-skip-a-verifying-suite-to-finish-faster.md
 [D-ANS-172]: answers/ans-172-a-modern-request-over-stdio-gets-the-handshake-revisions-under-its-id.md
 [D-DIS-029]: discovery/dis-029-a-project-without-skills-is-told-at-the-start.md
 [D-ANS-168]: answers/ans-168-a-php-identifier-reaches-a-manual-changelog-entry-through-the-class-index.md

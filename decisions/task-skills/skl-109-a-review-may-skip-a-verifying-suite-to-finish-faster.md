@@ -2,12 +2,8 @@
 id: D-SKL-109
 title: A review may skip a verifying suite to finish faster
 date: 2026-10-28
-status: open
-coveredBy:
-  - HintsTest::aSuiteThatAsksGitForItsFilesVerifiesNothingFromAWorktree
-  - SkillTest::aReviewWithNobodyToAskCreatesNoWorktree
-  - SkillTest::aReviewsNotRunLineNamesOneOfFourReasons
-  - SkillTest::aSpeedSkipRunsTheTestABlockingFindingRestsOn
+status: revoked
+revokedBy: D-SKL-113
 ---
 
 # D-SKL-109 — A review may skip a verifying suite to finish faster
@@ -67,3 +63,9 @@ reasons, and speed is the fourth. Its `Not run:` line names the reason.**
   skeleton, beside the finding.
 - A maintainer reading a report cannot tell a speed skip from a finished
   verification. Then the label needs a place above the `Ran:` line.
+
+## Revoked on 2026-12-05
+
+The maintainer counted a green core-ci vote on the current patch set as a run
+of the suites. So the closed list has five reasons, not four. `D-SKL-113` has
+what stands, the four reasons of this entry included.

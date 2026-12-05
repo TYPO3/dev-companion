@@ -6602,7 +6602,7 @@ final class HintsTest extends TestCase
         self::assertSame('', $outside->data['verifyingOwed']);
     }
 
-    #[Decision('D-SKL-109')]
+    #[Decision('D-SKL-113')]
     #[Test]
     public function aSuiteThatAsksGitForItsFilesVerifiesNothingFromAWorktree(): void
     {

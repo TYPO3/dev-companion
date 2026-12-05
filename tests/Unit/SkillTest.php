@@ -1879,7 +1879,7 @@ final class SkillTest extends TestCase
         self::assertStringContainsString('the `Not run:` line is that list minus what ran.', $skill);
     }
 
-    #[Decision('D-SKL-109')]
+    #[Decision('D-SKL-113')]
     #[Test]
     public function aReviewWithNobodyToAskCreatesNoWorktree(): void
     {
@@ -1889,24 +1889,41 @@ final class SkillTest extends TestCase
         self::assertStringContainsString('It creates no worktree without the question', $skill);
     }
 
-    #[Decision('D-SKL-109')]
+    #[Decision('D-SKL-113')]
     #[Test]
-    public function aReviewsNotRunLineNamesOneOfFourReasons(): void
+    public function aReviewsNotRunLineNamesOneOfFiveReasons(): void
     {
         $skill = (string) preg_replace('/\s+/', ' ', (string) file_get_contents(
             Paths::root() . '/skills/typo3-core-patch-review/SKILL.md',
         ));
-        self::assertStringContainsString('stays unrun for one of four reasons', $skill);
+        self::assertStringContainsString('stays unrun for one of five reasons', $skill);
         self::assertStringContainsString('The review skipped it to finish faster.', $skill);
         self::assertStringContainsString('**Where a worktree has the patch, the third reason is false.**', $skill);
 
         $report = (string) file_get_contents(
             Paths::root() . '/skills/typo3-core-patch-review/references/report.md',
         );
-        self::assertStringContainsString('no worktree stood and nobody was there to ask; skipped to finish faster>', $report);
+        self::assertStringContainsString('no worktree stood and nobody was there to ask; skipped to finish faster;', $report);
     }
 
-    #[Decision('D-SKL-109')]
+    #[Decision('D-SKL-113')]
+    #[Test]
+    public function aGreenCoreCiVoteOnTheCurrentPatchSetIsARunOfTheSuites(): void
+    {
+        $skill = (string) preg_replace('/\s+/', ' ', (string) file_get_contents(
+            Paths::root() . '/skills/typo3-core-patch-review/SKILL.md',
+        ));
+        self::assertStringContainsString('**A green core-ci vote on the current patch set is a run of the suites.**', $skill);
+        self::assertStringContainsString('Check that the vote is on the current patch set before you rely on it.', $skill);
+        self::assertStringContainsString('A red-before proof: the new tests run against the code before the patch.', $skill);
+
+        $report = (string) file_get_contents(
+            Paths::root() . '/skills/typo3-core-patch-review/references/report.md',
+        );
+        self::assertStringContainsString('core-ci voted Verified +1 on patch set <n>, the current one>', $report);
+    }
+
+    #[Decision('D-SKL-113')]
     #[Test]
     public function aSpeedSkipRunsTheTestABlockingFindingRestsOn(): void
     {

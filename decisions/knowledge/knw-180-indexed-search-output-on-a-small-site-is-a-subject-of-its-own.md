@@ -16,8 +16,8 @@ part.**
 ## Evidence
 
 - [`feedback/2026-10-28-060232`](../../feedback/archive/2026-10-28-060232-indexed-search-renders-its-page-browser-twice.md)
-  came from the same 14.3 session as the feedback behind `D-KNW-176`. Two
-  models shipped a page browser for one page of results.
+  came from the same 14.3 session as the feedback behind `D-KNW-176`. Two models
+  shipped a page browser for one page of results.
 - Step 1a. `bin/cli hints:probe` on the feedback's query reached
   `extbase-pagination` and `frontend-records` on text alone. No hint named the
   indexed_search Pagination partial or its guard.
@@ -37,10 +37,10 @@ part.**
 
 ## Decided
 
-- Closed on the spot under `D-FBK-052`. The run read the checkouts and holds the
+- Closed on the spot under `D-FBK-052`. The run read the checkouts and has the
   evidence, and no contract moves.
-- A hint of its own beside `plugin-template-override`, because a session asks
-  in the words of the search page rather than of the view roots. It names the
+- A hint of its own beside `plugin-template-override`, because a session asks in
+  the words of the search page rather than of the view roots. It names the
   setting where one exists and the one file to copy where none does.
 - The feedback's "which a stylesheet can reach" became one statement: a class
   can be hidden, and a page count cannot be read.

@@ -1,9 +1,9 @@
 ---
 id: R-ANS-022
 title: 'A resource is picked out of a list'
-status: held
+status: tested
 restsOn: [D-AUD-004]
-heldBy:
+testedBy:
   - ResourceSurfaceTest
   - ResourceSurfaceTest::everyLinkASkillWritesResolvesToAResourceThisServerServes
   - ResourceSurfaceTest::onlyAPublishedSkillIsOffered
@@ -32,7 +32,7 @@ The document corpus behind `typo3://guides/{id}` serves one, because most of it
 is the core repository's own and says so. The published task skills are the
 other way round. Most of them are extension, sitepackage and project work, and
 two are the core's, which `knowledge/server-scope.json` says. The server offers
-both families, so each audience picks something that holds where it works, out
+both families, so each audience picks something that applies where it works, out
 of prose somebody writes and maintains either way.
 
 What the caller picks has to be the whole of what it picked. A skill is a
@@ -55,7 +55,7 @@ priced the three ways to close that, and the skills won because they cost
 searches, and `D-ANS-040` measured a query that fell from 0.508 to 0.462
 coverage because four sections went in elsewhere.
 
-## Held by
+## Tested by
 
 - `ResourceSurfaceTest`, for what a client reads before it picks. Every resource
   describes itself, says who its answers oblige, and declares the size and the

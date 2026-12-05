@@ -75,10 +75,10 @@ final class Forge implements IssueProvider
      */
     private const HITS = 25;
 
-    /** The most memberships one page of them holds, which is Redmine's own cap. */
+    /** The most memberships one page of them contains, which is Redmine's own cap. */
     private const MEMBERS = 100;
 
-    /** The most issues one page of a counted read holds, the same cap. */
+    /** The most issues one page of a counted read contains, the same cap. */
     private const COUNTED = 100;
 
     /**
@@ -439,7 +439,7 @@ final class Forge implements IssueProvider
     }
 
     /**
-     * The changes the review server holds for these issues, one query per
+     * The changes the review server is true for these issues, one query per
      * twelve. The state comes with the handle, because the batched query
      * already answers it per change (`D-ANS-069`).
      *
@@ -792,7 +792,7 @@ final class Forge implements IssueProvider
     /**
      * The people named by the issues whose text carries a name, name to id.
      *
-     * What resolves somebody the project holds no membership for, which is a
+     * What resolves somebody the project contains no membership for, which is a
      * quarter of the reporters. It is the step the session that asked for this
      * filter took by hand. Read an issue that person touched, and lift the id
      * out of its author. Best effort and no more. A reporter nobody has written

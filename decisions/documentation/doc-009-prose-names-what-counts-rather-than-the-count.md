@@ -60,6 +60,6 @@ anything that grows. `typo3_forge_lookup` says its limit stops at 50,
 `typo3_commit_message_guide` wraps a body at 72, and `typo3_flexform_lookup`
 names two TYPO3 majors.
 
-The second one held too. `D-KNW-032` still carries the sweep it came from, 66
-hints to 120, a mean body from 297 words to 174. It stands dated and sourced
+The second one was true too. `D-KNW-032` still carries the sweep it came from,
+66 hints to 120, a mean body from 297 words to 174. It stands dated and sourced
 where this entry says such a number belongs.

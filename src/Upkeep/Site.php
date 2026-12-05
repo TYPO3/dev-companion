@@ -153,7 +153,7 @@ final class Site
      * this site does not serve, a decision, a todo, a class. Every one of those
      * is somewhere on GitHub.
      *
-     * That nobody can confuse the two is the convention `SiteTest` holds. An
+     * That nobody can confuse the two is the convention `SiteTest` checks. An
      * embedded link that names a published page would turn into GitHub here and
      * send the reader out of the site.
      */
@@ -249,7 +249,7 @@ final class Site
         }
 
         // Deepest first, so a directory emptied by the pass above is gone
-        // before the one that holds it comes up.
+        // before the one that contains it comes up.
         $directories = Finder::create()->directories()->in($target)->ignoreDotFiles(false)->reverseSorting();
         foreach ($directories as $directory) {
             if (!Finder::create()->in($directory->getPathname())->ignoreDotFiles(false)->hasResults()) {

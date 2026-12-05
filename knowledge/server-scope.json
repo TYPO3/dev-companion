@@ -1,5 +1,5 @@
 {
-  "purpose": "A development companion for coding agents working with TYPO3, for three audiences: the core contributor, the extension author and the site developer. It establishes the project and installation the agent works in, supplies current, version-bound TYPO3 knowledge, and hands task workflows to the skills that own them. A scope answer describes what is present and does not treat it as correct. The server also answers what is registered in the installation it was started in. Where that installation does not boot or does not exist, the bundled knowledge and the installed packages answer, and the answer says which. Every answer says which TYPO3 versions it holds for and which kind of work it belongs to.",
+  "purpose": "A development companion for coding agents working with TYPO3, for three audiences: the core contributor, the extension author and the site developer. It establishes the project and installation the agent works in, supplies current, version-bound TYPO3 knowledge, and hands task workflows to the skills that own them. A scope answer describes what is present and does not treat it as correct. The server also answers what is registered in the installation it was started in. Where that installation does not boot or does not exist, the bundled knowledge and the installed packages answer, and the answer says which. Every answer says which TYPO3 versions it applies to and which kind of work it belongs to.",
   "instructions": {
     "start": "Start every task with typo3_project_describe. It answers the TYPO3 version, the project's own extensions, its sites, and the commands the repository declares. A check you recommend that the repository does not declare is a wrong answer however sensible it sounds. Then call typo3_task_guide for the workflow the task belongs to. Call it again at the first test, check, commit or shipped file the task did not name. Not every task ends in a patch. It also answers a triage of the backlog, whether a report still reproduces, and what a fix costs. What changed, which branch you are on, whether a path still exists, and how the core implements something are yours to read in the checkout.",
     "index": [
@@ -29,7 +29,7 @@
       }
     ],
     "note": "Activate the typo3-* skill that covers the task: it makes these calls.",
-    "then": "targetVersion or the version the server read filters the answers, and a statement that does not hold on every covered line carries its range.\n\nQuery this server in English whatever language you speak with the user. Its match is lexical, so a query in another language reaches only the loanwords. Translate the subject before you call, and the answer back.\n\ntypo3_server_scope says what it covers, by which tool, and which installation it reads.",
+    "then": "targetVersion or the version the server read filters the answers, and a statement that is not true on every covered line carries its range.\n\nQuery this server in English whatever language you speak with the user. Its match is lexical, so a query in another language reaches only the loanwords. Translate the subject before you call, and the answer back.\n\ntypo3_server_scope says what it covers, by which tool, and which installation it reads.",
     "outside": {
       "start": "This server started outside any repository, so it reads no project and no installation. Pass targetVersion on every call: the version the user named, or ask, or say in the answer which one you assumed. Where the answer depends on the user's project, tell them that TYPO3_DEV_COMPANION_ROOT in this server's entry lets it read that project. Call typo3_task_guide for the workflow the task belongs to. Call it again at the first test, check, commit or shipped file the task did not name. Not every task ends in a patch. It also answers a triage of the backlog, whether a report still reproduces, and what a fix costs.",
       "calls": {
@@ -257,7 +257,7 @@
       "scope": "project"
     },
     {
-      "topic": "Renaming an extension key, its tables or its CTypes in an installation that holds records",
+      "topic": "Renaming an extension key, its tables or its CTypes in an installation that contains records",
       "depth": "What a rename touches on the data side, in order: new tables and nothing dropped, the positional INSERT ... SELECT trap, and every column that stores a name as a value. It runs nothing, and the proof is a query.",
       "tools": [
         "typo3_rule_lookup",
@@ -568,7 +568,7 @@
       "call": "typo3_forge_lookup with backlog=\"oldest\" or \"stale\", narrowed with category in the user's own words and with tracker, then typo3_forge_lookup with the number of the one being taken further"
     },
     {
-      "when": "What one person has filed on the tracker, or what they still hold — one contributor's backlog, or what a core team member has open",
+      "when": "What one person has filed on the tracker, or what they still have open — one contributor's backlog, or what a core team member has open",
       "call": "typo3_forge_lookup with backlog=\"oldest\" and involving, or reportedBy or assignedTo for one side, and status=\"all\" for the years. Never query by the name, which matches the text of an issue."
     },
     {
@@ -704,7 +704,7 @@
       "call": "typo3_changelog_lookup with the issue number of the deprecation, for the sibling entries and their versions"
     },
     {
-      "when": "About to claim that a change holds on a declared major the installation does not have",
+      "when": "About to claim that a change works on a declared major the installation does not have",
       "call": "typo3_rule_lookup with documentId=\"extension/compatibility/running-on-a-declared-major-that-is-not-installed\""
     },
     {

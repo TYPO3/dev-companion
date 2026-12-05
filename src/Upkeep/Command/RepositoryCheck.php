@@ -14,7 +14,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  * Every check this checkout can answer on its own, one after the other, and
  * what none of them fails on.
  *
- * The checks hold the files to their shape. A file can be perfectly shaped and
+ * The checks compare the files with their shape. A file can be perfectly shaped and
  * still say that nobody has built the requirement or been back to the decision.
  * That state is legitimate, so it cannot be an error. But it was invisible, and
  * an entry sat in requirements/ unbuilt from the directory's first day because

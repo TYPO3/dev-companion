@@ -47,7 +47,7 @@ source in the core settles, and what only the maintainer can.
   rather than eight: these are rules and not one person's taste. Named arguments
   and the prose commit body are the core's, and no `empty()` comes from the
   strict rules. Minimal annotations, minimal diffs and a test comment that
-  describes its case hold for code in general. Where the SVG assertion belongs
+  describes its case apply to code in general. Where the SVG assertion belongs
   is the one they left open.
 - **Each card sits in the queue against the source its rule has**, because that
   is what will verify the statement and what binds it. A core check for the

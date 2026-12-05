@@ -109,9 +109,8 @@ final class EnvironmentStatus
         $name = Environments::project($branch, $driver);
         $project = $projects[$name] ?? null;
         if (!Environments::installed($branch, $driver)) {
-            // Where another live checkout holds the name, `create` refuses, so
-            // its name is the answer rather than the command that would. One
-            // held for a checkout that is gone is not reported here: `create`
+            // Where another live checkout contains the name, `create` refuses, so
+            // its name is the answer rather than the command that would. One            // reserved for a checkout that is gone is not reported here: `create`
             // clears that itself, which makes the command the true answer.
             if (
                 $project !== null

@@ -6,12 +6,12 @@ them, this group wins and the other one is what needs a rewrite.
 See [the requirements readme](../readme.md) for how a session writes an entry
 and when it adds one.
 
-- [`R-AUD-001`][R-AUD-001] — Core, extension and site work are each served · held
-- [`R-AUD-002`][R-AUD-002] — The audience is a property of the task · held
-- [`R-AUD-003`][R-AUD-003] — Commit conventions differ by audience · held
-- [`R-AUD-004`][R-AUD-004] — The knowledge is bound to versions · held
-- [`R-AUD-005`][R-AUD-005] — An answer says who it obliges · held
-- [`R-AUD-006`][R-AUD-006] — The query language is English · held
+- [`R-AUD-001`][R-AUD-001] — Core, extension and site work are each served
+- [`R-AUD-002`][R-AUD-002] — The audience is a property of the task
+- [`R-AUD-003`][R-AUD-003] — Commit conventions differ by audience
+- [`R-AUD-004`][R-AUD-004] — The knowledge is bound to versions
+- [`R-AUD-005`][R-AUD-005] — An answer says who it obliges
+- [`R-AUD-006`][R-AUD-006] — The query language is English
 
 [R-AUD-001]: aud-001-core-extension-and-site-work-are-each-served.md
 [R-AUD-002]: aud-002-the-audience-is-a-property-of-the-task.md

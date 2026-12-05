@@ -71,8 +71,8 @@ checks on the new base and the push stay.**
 On 2026-11-27 the owner rule moved from `references/chain.md` into
 `references/checklist.md`, under "Whose change it is". The session that rebased
 the requester's own single change, 87873, could not tell whether the chain rule
-held for it. The section now holds for one change and for a chain. On the
+applied to it. The section now applies to one change and to a chain. On the
 requester's own change, the handful of hunks and generated output no longer stop
-the work. The other stop rules still hold, and the stop report asks the
+the work. The other stop rules still apply, and the stop report asks the
 requester. An own chain with its content unchanged has only mechanical
 conflicts. So the stop that falls away there is one of those two.

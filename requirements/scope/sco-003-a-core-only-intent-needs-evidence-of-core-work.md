@@ -1,9 +1,9 @@
 ---
 id: R-SCO-003
 title: 'A core-only intent needs evidence of core work'
-status: held
+status: tested
 restsOn: [D-SCO-002]
-heldBy:
+testedBy:
   - ScopeTest::aCorePathStillMakesTheSameWordAPatchSubmission
   - ScopeTest::aCoreTaskNamingNoPathKeepsTheSubmissionRules
   - ScopeTest::inASitePackageThePatchSubmissionIntentIsNotOfferedAtAll

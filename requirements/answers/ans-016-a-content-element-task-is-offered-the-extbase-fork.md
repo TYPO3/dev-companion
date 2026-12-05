@@ -1,9 +1,9 @@
 ---
 id: R-ANS-016
 title: 'A content-element task is offered the Extbase fork'
-status: held
+status: tested
 restsOn: [D-ANS-039]
-heldBy:
+testedBy:
   - HintsTest::aContentElementTaskIsOfferedTheExtbaseForkWithoutNamingIt
 ---
 
@@ -45,9 +45,9 @@ reaches `content-elements` and `tca-formengine`. The word records is what brings
 `frontend-records` back. Extbase, a plugin, a repository or pagination by name
 is what brings `extbase` back.
 
-## Held by
+## Tested by
 
-It holds this the way the fork arrives. The two hints stay unreachable from the
+It checks this the way the fork arrives. The two hints stay unreachable from the
 query that reported it, and the `content-element` checklist is what carries the
-fork to it instead. What no test holds is whether a session acts on a checklist
+fork to it instead. What no test checks is whether a session acts on a checklist
 item it received.

@@ -79,7 +79,7 @@ final class ChangelogLookup extends ReadOnlyTool
                 'tags' => ['type' => 'array', 'items' => ['type' => 'string'], 'default' => [], 'description' => 'Restrict to entries that carry any of these index tags, together with tag where both are passed. A package sweeps the major once with the kinds of file it ships, for example TypoScript, TSConfig, Fluid, YAML and Frontend, rather than reads every entry.'],
                 'tag' => ['type' => 'string', 'description' => 'Restrict to entries with this index tag. "ext:form" is the system extension a change is in. "FullyScanned" or "NotScanned" is what the Extension Scanner has a matcher for. "PHP-API", "TCA", "Backend" and "Frontend" are the surface. This bounds one question inside a version and a type. The sweep of a major does not need it. That version and type come back whole under a raised limit, and every entry carries its own tags to read by. The changelog says nothing about which third-party extension a change affects, so an extension key of your own matches no tag.'],
                 'paths' => ['type' => 'array', 'items' => ['type' => 'string'], 'default' => [], 'description' => 'The PHP of your own code, as files or directories, absolute or relative to the directory the session runs in. The answer keeps the entries that name a class this PHP imports or writes fully qualified, and each one names the files. It also keeps the entries that name no class at all, because nothing here can compare those with PHP. That is the sweep of a major compared with the code in one call: pass the package\'s Classes directory with the version and the type.'],
-                'limit' => ['type' => 'integer', 'minimum' => 1, 'maximum' => 200, 'default' => 20, 'description' => 'Maximum number of entries. Raise it to list a version and a type whole. The largest covered major holds 128 deprecations, and that sweep is one call rather than one per tag.'],
+                'limit' => ['type' => 'integer', 'minimum' => 1, 'maximum' => 200, 'default' => 20, 'description' => 'Maximum number of entries. Raise it to list a version and a type whole. The largest covered major contains 128 deprecations, and that sweep is one call rather than one per tag.'],
             ],
         ];
     }
@@ -481,12 +481,12 @@ final class ChangelogLookup extends ReadOnlyTool
                 // this sentence to follow.
                 $owed[] = 'Where that comes back empty too, ask typo3_documentation_lookup with targetVersion: a '
                     . 'changelog records change events, so a mechanism nobody changed has no entry here, and '
-                    . 'whether one still holds in a version is what the manual answers.';
+                    . 'whether one is still true in a version is what the manual answers.';
                 $lines[] = end($owed);
             } elseif ($terms !== [] && $outside === [] && $tag === '') {
                 // Nothing came out to ask this corpus again with, so the next
                 // call is a different corpus rather than a different query.
-                // `R-ANS-018`, which the branch above held alone. Both of them,
+                // `R-ANS-018`, which the branch above covered alone. Both of them,
                 // because a miss says nothing about which of the two shapes the
                 // question had. A caller with no re-query left cannot recover
                 // from a route to the wrong one, `D-ANS-110`. Not where a
@@ -494,7 +494,7 @@ final class ChangelogLookup extends ReadOnlyTool
                 // back into this corpus, and a route out of it ahead of a
                 // re-query that answers is what `D-ANS-043` declined.
                 $owed[] = 'A changelog records change events, so a miss can mean the question belongs to another '
-                    . 'corpus. Whether a mechanism nobody changed still holds is typo3_documentation_lookup with '
+                    . 'corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with '
                     . 'targetVersion; whether a core patch of your own owes an entry is typo3_rule_lookup with '
                     . 'documentId "core/contribution/changelog".';
                 $lines[] = end($owed);
@@ -508,8 +508,8 @@ final class ChangelogLookup extends ReadOnlyTool
             // offered the subset that returns the entry its review turned on
             // (`D-ANS-043`). `R-ANS-002` is for the client that renders
             // `structuredContent` and drops the text block. Each field is
-            // present where the miss computed it and absent where it held it
-            // back, under the two holds the text already makes. The subsets
+            // present where the miss computed it and absent where it left it
+            // back, under the two conditions the text already states. The subsets
             // never travel beside a `tag`. A count says which side of the
             // filter it stands on by which of the two fields carries it.
             $data = [

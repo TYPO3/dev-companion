@@ -42,11 +42,11 @@ final class MatchedHints
     }
 
     /**
-     * One statement as a line, with the versions it holds for where that is not
+     * One statement as a line, with the versions it is true for where that is not
      * all of them.
      *
      * The range renders beside the sentence rather than inside it. The sentence
-     * is the same sentence on every version it holds for. A reader who filters
+     * is the same sentence on every version it is true for. A reader who filters
      * by version must not have to parse prose for it. Whose obligation it is
      * renders the same way, and only where it is not this caller's. Inside the
      * core everything listed applies, so the marker would be on every line and
@@ -216,7 +216,7 @@ final class MatchedHints
             // core path matched is in the answer, and the extension path's
             // index would otherwise offer it as something still to ask for.
             'availableHints' => array_values(array_diff_key($available, $matched)),
-            // The largest of the groups rather than their sum. An id call holds
+            // The largest of the groups rather than their sum. An id call returns
             // back the same neighbours in every group it runs in, so a sum
             // would count one list several times over.
             'availableHintsWithheld' => $withheldIndex,

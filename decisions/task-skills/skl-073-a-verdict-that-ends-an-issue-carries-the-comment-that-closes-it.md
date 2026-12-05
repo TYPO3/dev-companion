@@ -54,9 +54,9 @@ the text as well as before the act.
   and **Not a defect**. The two that ask the reporter something instead do not.
   **A security defect** stays as it is. It owes the tracker nothing, and a
   closing comment is the public step that verdict exists to prevent.
-- The boundary does not move. This server holds no credential, comments on
-  nothing and closes nothing, and the person who files the comment is still the
-  one who acts.
+- The boundary does not move. This server has no credential, comments on nothing
+  and closes nothing, and the person who files the comment is still the one who
+  acts.
 - The work goes to the queue rather than into the judgement run, on both of the
   tests `documentation/records/judging.rst` sets. It changes a skill's contract,
   which lands in somebody else's project, and it needs a fact about TYPO3 that

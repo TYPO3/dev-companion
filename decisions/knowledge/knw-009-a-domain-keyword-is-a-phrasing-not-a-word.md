@@ -36,7 +36,7 @@ in `php.json` fell to the filter before any score.
   does the query this started from, with or without a path.
 - What none of them moves: "test the frontend rendering of the page", "browser
   tests for the site package", "add tests for the DataHandler change". And the
-  three other phrases `HintsTest` holds.
+  three other phrases `HintsTest` checks.
 
 ## Decided
 
@@ -68,7 +68,7 @@ The sixth phrase arrived out of this repository's own text. A checklist wrote
 its audit surface down as the bare word this entry rejected. So an audit that
 asks in that wording reaches no PHP hint at all. What it cost is on the record —
 a recommendation to use a package no covered line ships, where the corpus
-already held the answer.
+already had the answer.
 
 The hint half is the second place it did not reach, and that one is inside the
 domain. The harness hint carries ten test phrases and says nothing about a

@@ -17,7 +17,7 @@ use TYPO3\DevCompanion\Paths;
  * and the reader who follows it is the first to find out.
  *
  * The check reads the path and never the anchor. A heading moves inside a file
- * often enough that a hold on `#a-heading` would fail on prose edits. A link to
+ * often enough that a are true on `#a-heading` would fail on prose edits. A link to
  * the right file with a stale fragment still lands the reader on the right
  * page.
  */
@@ -244,7 +244,7 @@ final class Links
 
     /**
      * The same for one file, which is where a code block stands apart from the
-     * prose around it. A directive opens one, and it holds for as long as the
+     * prose around it. A directive opens one, and it is true for as long as the
      * lines under it are blank or indented past it.
      *
      * @return list<array{file: string, link: string, line: int}>
@@ -426,7 +426,7 @@ final class Links
      * `Installer` writes as a copy of `skills/base.md` when it publishes the
      * skill
      * ([`D-SKL-001`](../../decisions/task-skills/skl-001-the-order-a-task-starts-in-is-one-file.md)).
-     * So the link is right and the file is absent here, and what holds it is
+     * So the link is right and the file is absent here, and what makes it right is
      * the source it will be a copy of.
      */
     private static function publishedFrom(string $path): string

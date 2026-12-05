@@ -48,9 +48,9 @@ and the fields of a finding.**
   rank by a decision none of them makes. The core band *Correct and checked*
   became *Checked and correct*, so the shared heading has one name.
 - **The line form is a gate of named rules**, one per place a report drifted. A
-  head field holds its value alone, and a finding carries every field. The three
-  lists hold one line each, the claim, an em dash and its source. A status cell
-  holds one word, and a surface read in part takes two rows.
+  head field contains its value alone, and a finding carries every field. The
+  three lists have one line each, the claim, an em dash and its source. A status
+  cell has one word, and a surface read in part takes two rows.
 - **The answer is the fence and at most a handover after it.** The handover is
   the order of the work and the skill that takes each finding. `REVIEW-01` asks
   "what should happen next", and a ban on the handover would leave that half to
@@ -59,7 +59,7 @@ and the fields of a finding.**
   line said "goes to Open", and two findings copied it as text.
 - **Rejected: one shared file that `Installer` copies into each skill**, as it
   copies `skills/base.md`. That is a second publication mechanism for one file,
-  and the head and the bands differ per skill anyway. The test holds the three
+  and the head and the bands differ per skill anyway. The test checks the three
   copies to each other instead.
 - **Rejected: a contract case for the form.** A contract case records no run.
   Every forward review writes this report, so each recorded run measures it.

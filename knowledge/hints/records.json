@@ -142,11 +142,11 @@
     ],
     "hints": [
       {
-        "text": "RecordFactory moves the system fields out of a record rather than copying them: extractSystemInformation() reads each one off the raw row and unsets it from the properties. What goes is what TCA[ctrl] declares — crdate, tstamp, sortby, delete, editlock, descriptionColumn, the four enablecolumns (disabled, starttime, endtime, fe_group), the language fields including l10n_state and the diff source, and t3ver_wsid, t3ver_oid, t3ver_state and t3ver_stage. So $record->toArray() holds uid, pid and the record type's own columns, and not one of those.",
+        "text": "RecordFactory moves the system fields out of a record rather than copying them: extractSystemInformation() reads each one off the raw row and unsets it from the properties. What goes is what TCA[ctrl] declares — crdate, tstamp, sortby, delete, editlock, descriptionColumn, the four enablecolumns (disabled, starttime, endtime, fe_group), the language fields including l10n_state and the diff source, and t3ver_wsid, t3ver_oid, t3ver_state and t3ver_stage. So $record->toArray() contains uid, pid and the record type's own columns, and not one of those.",
         "since": 13
       },
       {
-        "text": "toArray(true) adds one further key, '_system', holding SystemProperties::toArray(): isDeleted, isDisabled, isLockedForEditing, createdAt, lastUpdatedAt, publishAt, publishUntil, userGroupRestriction, sorting, description, language and version. All twelve are present on every record and each is null where the table declares no such capability, so the key being there says nothing about the table having the field.",
+        "text": "toArray(true) adds one further key, '_system', which contains SystemProperties::toArray(): isDeleted, isDisabled, isLockedForEditing, createdAt, lastUpdatedAt, publishAt, publishUntil, userGroupRestriction, sorting, description, language and version. All twelve are present on every record and each is null where the table declares no such capability, so the key being there says nothing about the table having the field.",
         "since": 13
       },
       {

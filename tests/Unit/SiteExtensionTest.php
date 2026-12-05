@@ -14,10 +14,10 @@ use TYPO3\DevCompanion\Upkeep\SiteExtension;
 use TYPO3\DevCompanion\Upkeep\ToolCalls;
 
 /**
- * The extension a made `E-SITE` carries, held to its purpose.
+ * The extension a made `E-SITE` carries, limited to its purpose.
  *
  * Nothing here starts an installation: what the environment does with these
- * files is minutes of DDEV and is the record's business. This holds that the
+ * files is minutes of DDEV and is the record's business. This test checks that the
  * files say what the answer rests on — `D-EVI-010`.
  */
 final class SiteExtensionTest extends TestCase
@@ -67,7 +67,7 @@ final class SiteExtensionTest extends TestCase
     /**
      * Both roots answer one recorded call, so the table the fixture registers
      * and the table this environment fills are one table. The environment for
-     * real, the fixture as the boundary it holds instead.
+     * real, the fixture as the boundary it contains instead.
      */
     #[Decision('D-EVI-010')]
     #[Test]

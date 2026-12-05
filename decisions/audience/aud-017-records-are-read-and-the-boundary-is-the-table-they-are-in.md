@@ -67,7 +67,7 @@ drew it revoked it. A tool that only counts does not earn a tool of its own.
 - That a caller who asks for every row of a full table means it. The tool
   honours zero and the answer is the whole table, which the description says.
 - That a read of a project's own rows is not a different trust model from a read
-  of its schema. The agent that holds this server already has the shell user's
+  of its schema. The agent that has this server already has the shell user's
   database access; what moved is what this server answers for.
 
 ## Wrong if
@@ -89,7 +89,7 @@ The statement's second half stopped to describe this server. The tool reads
 `pages`, `tt_content` and every other table TCA describes now. What a row
 carries beside its fixed shape is the caller's to name.
 [`D-AUD-018`](aud-018-records-are-read-and-the-boundary-is-the-tca-the-installation-has.md)
-carries everything decided here that still holds.
+carries everything decided here that is still true.
 
 What revoked it is `feedback/2026-09-04-053618`. A session decided a whole
 replacement layout from six `ddev mysql` queries over the two tables this entry

@@ -9,7 +9,7 @@ coveredBy:
 
 # D-SKL-001 — The order a task starts in is one file
 
-**`skills/base.md` holds the order every task starts in, and each published
+**`skills/base.md` contains the order every task starts in, and each published
 skill gets a copy of it rather than a share.**
 
 The order is project scope, extension scope, task guide, conventions, and only
@@ -36,22 +36,22 @@ checkout sat relative to everything else.
 
 ## Decided
 
-- `skills/base.md` holds the order: project scope, extension scope, task guide,
-  conventions per subsystem, and only then the checkout. It holds the two things
-  no skill should re-derive. A runtime lookup reports what the installation
-  registers and never whether it is right. A returned rule judges the code that
-  already exists as well as the code about to come. `Installer` copies it into
-  each published skill as `references/base.md` rather than shares one file,
-  because a skill lands in someone else's project alone. Each `SKILL.md` states
-  only what it adds. Two tool defects found the same way got a repair rather
-  than a workaround. The tool dropped an identifier that reached
+- `skills/base.md` contains the order: project scope, extension scope, task
+  guide, conventions per subsystem, and only then the checkout. It states the
+  two things no skill should re-derive. A runtime lookup reports what the
+  installation registers and never whether it is right. A returned rule judges
+  the code that already exists as well as the code about to come. `Installer`
+  copies it into each published skill as `references/base.md` rather than shares
+  one file, because a skill lands in someone else's project alone. Each
+  `SKILL.md` states only what it adds. Two tool defects found the same way got a
+  repair rather than a workaround. The tool dropped an identifier that reached
   `addRecordType()` through a variable in silence, and nothing reported what an
   extension does not ship.
 
 ## Wrong if
 
 - ~~`REVIEW-02` in an extension repository shows a session that outruns the base
-  again. That would mean the order holds only where a checklist reinforces it.
+  again. That would mean the order works only where a checklist reinforces it.
   The conformance skill carried it rather than the base.~~ Fired on 2026-08-02
   in a self-reported call log rather than in a recorded run. The checklist is
   what did not help. The maintainer declined the `REVIEW-02` that would settle
@@ -123,8 +123,8 @@ ends before the skill. The entry point was in the text it got, and it hands over
 nothing. Re-run, the guide answers with the two hints that session spent its
 evening on guesses at, and names seven tools, none of them a skill.
 
-So the two answers this question holds open are not the same size. A sentence in
-the base about what the call is worth does nothing for a caller that arrived
+So the two answers this question leaves open are not the same size. A sentence
+in the base about what the call is worth does nothing for a caller that arrived
 without a skill. Only the other answer reaches this session. On the ladder that
 is step 3 — the skill exists, the payload is in the guide's answer, and nothing
 joins them.
@@ -139,9 +139,9 @@ What it cost instead was five intent entries and thirty lines in `src/`.
 
 ## Confirmed on 2026-08-22
 
-Seven readings held the rule and changed nothing in it. Five are the growth this
-**Wrong if** watches, and each bought one thing. Those are what a finding rests
-on, the deprecation sweep, and the precondition above the order. Then the
+Seven readings confirmed the rule and changed nothing in it. Five are the growth
+this **Wrong if** watches, and each bought one thing. Those are what a finding
+rests on, the deprecation sweep, and the precondition above the order. Then the
 changelog's own axes in place of a query set, and the end of the manual as where
 a PHP identifier goes. One is a strength from a model nothing here has measured,
 and one ran step 3 and reported no gain. Two of the fifteen published skills

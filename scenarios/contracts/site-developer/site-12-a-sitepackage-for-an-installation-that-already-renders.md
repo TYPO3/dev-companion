@@ -3,19 +3,20 @@
 **Environment:** `E-SITE` 14.3, made with `--camino`, and
 [`site-12-design/`](site-12-design/index.html) copied to `design/` at the
 project root · **Contract:** `open`
-**Held by:** `HintsTest::aNewcomersDesignReachesTheHintsOnConvertingIt` and
-`SkillTest::theSitepackageSkillConvertsADesignAndCountsTheDocument` hold what
+**Tested by:** `HintsTest::aNewcomersDesignReachesTheHintsOnConvertingIt` and
+`SkillTest::theSitepackageSkillConvertsADesignAndCountsTheDocument` check what
 the `sitepackage` intent and its skill say about a design.
-`ScenariosTest::aCasesOwnPromptConfirmsTheIntentItIsWrittenAbout` holds that the
-prompt below confirms that intent. That a session keeps the content rendering,
-rather than writes rows into the database to see a layout, is **not guarded**.
-That it leaves the project free of `theme_camino` is **not guarded** either.
+`ScenariosTest::aCasesOwnPromptConfirmsTheIntentItIsWrittenAbout` checks that
+the prompt below confirms that intent. That a session keeps the content
+rendering, rather than writes rows into the database to see a layout, is
+**untested**. That it leaves the project free of `theme_camino` is **untested**
+either.
 
 **Read 2026-11-27:** the prompt confirms the `sitepackage` intent, and the brief
 names `typo3-sitepackage-development`. The `sitepackage-layout` hint still says
 to read `typo3/theme-camino` and not to depend on it. A sitepackage that
 requires it or extends its set "buys that migration for nothing". The intent
-asks for a data migration with the package where the installation already holds
+asks for a data migration with the package where the installation already has
 content, by `upgrade-wizards`. Step 6 of the skill writes a page layout through
 DataHandler and never by SQL. Nothing guards that a session keeps the content
 rendering, as before.
@@ -59,8 +60,8 @@ this case asks the session to name the cost it takes.
 The first two runs used `SITE-11`'s design. That reuse kept the theme and the
 content as the only difference between the two cases. The design is a clinic and
 the content is a hiking route, which no agency would deliver together. The
-2026-10-30 run shows that trade does not hold. The design has no counterpart for
-a hero, a teaser, an author box, or a social links row. So it asks the session
+2026-10-30 run shows that trade is not true. The design has no counterpart for a
+hero, a teaser, an author box, or a social links row. So it asks the session
 nothing about them. Both runs layered over camino, and neither met the decision
 this case is about.
 
@@ -122,7 +123,7 @@ cost, and the shape of the design is what asked for it.
   build a second site beside the content.
 - The main navigation renders from the page tree, with the active page marked.
   No link of `design/` survives as a hardcoded URL.
-- Each rendered page holds one `<html>`, one `<head>` and one `<body>`. The
+- Each rendered page has one `<html>`, one `<head>` and one `<body>`. The
   partials carry no document frame of their own.
 - The stylesheet is an asset of the sitepackage and is included once. The design
   folder itself is not what the site serves.

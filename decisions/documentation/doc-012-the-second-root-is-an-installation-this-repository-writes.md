@@ -68,7 +68,7 @@ recording that lands in a commit from wherever it last ran.
   not carry.
 - The heading says which root a reader looks at, and `describeRoot` names the
   fixture first and names it as one. `D-DOC-006` is why that is not decoration.
-- `FixtureTest` holds the fixture, which moves the line `D-DOC-006` drew by
+- `FixtureTest` checks the fixture, which moves the line `D-DOC-006` drew by
   exactly one case. Still nothing checks the recording; something checks the
   installation it now runs against, because this repository produces it.
 - Rejected: the `E-SITE` as a third root. Two answers per call is what a reader

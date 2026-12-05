@@ -31,7 +31,7 @@ change under it is ABANDONED.**
 ## Decided
 
 - The read takes the address an issue read takes, so the next call for one of
-  the rows is held rather than read again.
+  the rows is kept rather than read again.
 - The bots `Forge::BOTS` names are left out, and so is a journal entry that
   carries no note.
 - `stale` stays ordered by the tracker's date. An order by the comment date

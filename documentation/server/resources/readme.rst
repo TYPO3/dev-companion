@@ -136,8 +136,7 @@ scheme, makes a resource a skill.
 What a picker reads
 -------------------
 
-* ``description`` — what the entry is, and a last sentence on the work it holds
-  for. The description of a document and of a skill comes from its own front
+* ``description`` — what the entry is, and a last sentence on the work it is for. The description of a document and of a skill comes from its own front
   matter.
 
   Before the text of a skill stands the sentence that says the entry is a
@@ -145,7 +144,7 @@ What a picker reads
   neither can drift from what it describes.
 
 * ``annotations.priority`` — the order, and nothing else. The index sits above
-  everything it lists. What holds wherever the caller works sits above what
+  everything it lists. What is true wherever the caller works sits above what
   stops at the core. The references sit below all of them, because a reader
   reads one at the step that sends them to it.
 
@@ -192,8 +191,8 @@ why the skill URI has the file name, and why two fields of the spec are empty.
 That changes only when the shape changes, and somebody writes prose for that
 commit in any case.
 
-What holds it
--------------
+What checks it
+--------------
 
 * ``ResourceSurfaceTest`` — every resource says what it is, declares the size a
   read really costs, and sorts where its audience puts it.

@@ -17,7 +17,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  */
 #[AsCommand(
     name: 'scenarios:check',
-    description: 'hold every recorded run to the scenario it claims to answer',
+    description: 'check every recorded run against the scenario it claims to answer',
 )]
 final class ScenarioCheck
 {

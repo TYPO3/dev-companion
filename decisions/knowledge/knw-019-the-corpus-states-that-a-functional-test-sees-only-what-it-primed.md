@@ -7,12 +7,12 @@ status: open
 
 # D-KNW-019 — The corpus states that a functional test sees only what it primed
 
-**A functional test's database holds nothing but what that test imported. The
+**A functional test's database contains nothing but what that test imported. The
 corpus states every fixture rule and never states that premise.**
 
 The premise goes to the queue as a statement of its own, beside the rules that
-rest on it. A session that does not hold the premise reads the fixture rules as
-a convention it may also achieve another way. It then fetches records nobody
+rest on it. A session that does not accept the premise reads the fixture rules
+as a convention it may also achieve another way. It then fetches records nobody
 primed, and the failure looks like a broken query rather than an empty table.
 
 ## Evidence
@@ -40,8 +40,8 @@ primed, and the failure looks like a broken query rather than an empty table.
   are "minimal, deterministic, and explicit about their expected result" and for
   a reset of state that survives between tests. Neither sentence says the
   database begins with nothing in it.
-- The premise holds and a reader can see it precisely, which is what makes it a
-  statement rather than a guess. On `.checkouts/testing-framework/9` at tag
+- The premise is true and a reader can see it precisely, which is what makes it
+  a statement rather than a guess. On `.checkouts/testing-framework/9` at tag
   `9.6.1`, `FunctionalTestCase::setUp()` builds the instance and the schema for
   the first test of a class. For every test after it, it calls
   `initializeTestDatabaseAndTruncateTables()`; the comment above `$isFirstTest`
@@ -83,7 +83,7 @@ primed, and the failure looks like a broken query rather than an empty table.
 - That the premise belongs on `core-tests`, beside the fixture rule it explains.
   The alternative is the hint a project session actually arrives at.
   `project-extension-tests` opens with the statement that the conventions of a
-  core test hold there too.
+  core test apply there too.
 - That the premise stated would have changed this session. Nothing measures it.
   The same session reports that it called nothing before it was told to, so a
   premise it never read would have failed the same way.
@@ -105,7 +105,7 @@ primed, and the failure looks like a broken query rather than an empty table.
 
 The statement landed the same day, and that commit settled the first and third
 **Wrong if**. The package had its read on all three release lines, the premise
-holds on each. The two cases that would have made it too strong are in the
+is true on each. The two cases that would have made it too strong are in the
 sentence rather than left out. It is on one hint and nowhere else.
 
 The second is the placement and is still open. Measured here, the call composed

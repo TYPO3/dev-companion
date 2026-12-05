@@ -61,7 +61,7 @@ two tasks above. The fifth asked for the instructions and called no tool.
 | -------------- | ------------------------------------- | ---------- | ------------- |
 | opencode 2.1.4 | no skill files, `ABSENT` as committed | 0 of 4     | yes           |
 
-- The model gets the sentence. opencode stores a system message that holds
+- The model gets the sentence. opencode stores a system message that contains
   `<mcp_instructions>` with `ABSENT` in it. The message arrives after the first
   step, because the server connects while that step runs. The fifth run ended
   after one step, so it never got the message.
@@ -135,10 +135,10 @@ separate a cause from the spread of that model.
 ## Decided
 
 - `ABSENT` names the resource and stands where the stale notice stands. The
-  budget `R-ANS-013` measures now holds every assembly with `ABSENT` in it,
+  budget `R-ANS-013` measures now covers every assembly with `ABSENT` in it,
   rather than the length of `ABSENT` against `NOTICE`.
 - The routing note says "activate the typo3-* skill that covers the task"
-  without "in your listing". That holds for both ways a skill arrives, and the
+  without "in your listing". That is true for both ways a skill arrives, and the
   sixteen characters it frees pay for the URI.
 - `install` stays. Codex in the runs above reached this server only through the
   skill files.

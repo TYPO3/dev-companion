@@ -47,7 +47,7 @@ final class RuleLookup extends ReadOnlyTool
             'properties' => [
                 'query' => ['type' => 'string', 'minLength' => 1, 'description' => 'Topic to look up, in English, for example tests, review, deprecation, or code style. A call carries query or documentId, never both.'],
                 'documentId' => ['type' => 'string', 'minLength' => 1, 'description' => 'One document to read whole instead of a search, named by the documentId a match carries, for example "core/contribution/commit-messages". Use it when a matched section came out of a document whose other sections may answer what the query did not. The whole page comes back, no search, no version filter. A call carries query or documentId, never both.'],
-                'targetVersion' => ['type' => 'string', 'description' => 'The TYPO3 version the answer has to hold on, for example "13.4" or "14". The answer leaves out a section bound to another major. Defaults to every major this repository declares typo3/cms-core for, or to the installation this server started in. Where there is neither, every section comes back with the range it holds for. Ignored for documentId, which returns the document as written.'],
+                'targetVersion' => ['type' => 'string', 'description' => 'The TYPO3 version the answer has to be true on, for example "13.4" or "14". The answer leaves out a section bound to another major. Defaults to every major this repository declares typo3/cms-core for, or to the installation this server started in. Where there is neither, every section comes back with the range it is true for. Ignored for documentId, which returns the document as written.'],
             ],
             'oneOf' => [
                 ['title' => 'Search', 'required' => ['query']],
@@ -63,11 +63,11 @@ final class RuleLookup extends ReadOnlyTool
     public static function outputSchema(): array
     {
         $schema = Schema::knowledgeLookup();
-        // A document read whole by its id declares the work it holds for, and
+        // A document read whole by its id declares the work it is true for, and
         // `any` is one of those (`D-ANS-186`).
         $schema['properties']['scope'] = Schema::scope();
         $schema['properties']['scope']['enum'][] = Scope::Any->value;
-        $schema['properties']['scope']['description'] .= ' any: a document read whole by its id that holds for '
+        $schema['properties']['scope']['description'] .= ' any: a document read whole by its id that is true for '
             . 'every kind of work, and the answer to an id no document has.';
         $schema['properties']['matchedHeadings'] = Schema::listOf(Schema::string(), 'The headings the query '
             . 'matched, where more than one match was in one document and the answer is that document whole rather '
@@ -145,7 +145,7 @@ final class RuleLookup extends ReadOnlyTool
         $outsideCore = $scope->isOutsideTheCore();
 
         $found = Documents::search($query, [], 6, $targets);
-        // Held back per document rather than per call. This corpus is the
+        // Left out per document rather than per call. This corpus is the
         // contribution process and the commit conventions at once, and only the
         // first half stops at the core repository. A drop of the whole tool,
         // which is what the project profile does, takes the second half with
@@ -156,7 +156,7 @@ final class RuleLookup extends ReadOnlyTool
             : $found;
         $withheld = self::withheldDocuments($found, $results);
 
-        // The prose and the hints are two corpora, and which one holds a
+        // The prose and the hints are two corpora, and which one contains a
         // subject is this server's business, not the caller's. Site sets are a
         // hint, the Gerrit workflow is prose, and the question has the same
         // words either way. The hints transfer, so they come back on both sides
@@ -165,8 +165,8 @@ final class RuleLookup extends ReadOnlyTool
 
         // The boundary is only the reason for a miss where it withheld
         // something. Blame on it wherever a hint had matched printed "No
-        // section that holds outside the core matched" inside the core. That
-        // was on a call that held nothing back. A judge read that back as an
+        // section that is true outside the core matched" inside the core. That
+        // was on a call that left nothing out. A judge read that back as an
         // answer, `D-ANS-037`. Every other empty result is a miss and gets the
         // miss answer.
         if ($results === [] && $withheld === []) {
@@ -198,7 +198,7 @@ final class RuleLookup extends ReadOnlyTool
             default => Prose::owedBySections($outsideCore),
         }];
         $lines[] = match (true) {
-            $results === [] => sprintf('No section that holds outside the core matched "%s".', $query),
+            $results === [] => sprintf('No section that is true outside the core matched "%s".', $query),
             $concentrated !== null => Prose::wholePage($concentrated, $results, $outsideCore),
             default => Prose::sections($results, $outsideCore),
         };
@@ -230,10 +230,10 @@ final class RuleLookup extends ReadOnlyTool
      * One document, whole, for a caller who cannot read the resource.
      *
      * A match carries `uri`, and a `typo3://guides` resource is only reachable
-     * where the client lists resources at all. Three core sessions held that
+     * where the client lists resources at all. Three core sessions had that
      * uri and read none of them (`D-ANS-061`, `R-ANS-028`). No search and no
      * version filter. The caller named the document. A section left out for a
-     * major it does not hold on is a hole in a page somebody asked to read
+     * major it is not true on is a hole in a page somebody asked to read
      * whole.
      */
     private static function wholeDocument(string $documentId): ToolResult

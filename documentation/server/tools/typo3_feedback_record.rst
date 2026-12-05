@@ -69,8 +69,8 @@ Takes
     tool: string  # optional
     # The arguments that produced the poor result, or the task text where a whole
     # session produced it. So somebody can re-run the feedback against a later
-    # version of the server instead of a read. The rule from observation holds: the
-    # arguments and the path they named, never a value the installation keeps
+    # version of the server instead of a read. The rule from observation contains:
+    # the arguments and the path they named, never a value the installation keeps
     # secret. A re-run needs to know that the call asked for SYS/encryptionKey and
     # that a key came back, not what the key was. Name a password or a token that
     # was itself an argument rather than quote it. At most 4000 characters; the

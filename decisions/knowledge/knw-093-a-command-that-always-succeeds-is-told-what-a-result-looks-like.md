@@ -10,8 +10,8 @@ coveredBy:
 # D-KNW-093 — A command that always succeeds is told what a result looks like
 
 **Where a hint prescribes a command whose success message is unconditional, the
-hint says what a correct result looks like. A sweep holds the corpus to that
-rule.**
+hint says what a correct result looks like. A sweep checks the corpus against
+that rule.**
 
 Three of the four sightings the feedback reports have their correction, one hint
 at a time, and each correction deferred the rule to this card. What no entry
@@ -26,7 +26,7 @@ belongs.
   "impexp:export answers [OK] whatever it left out, so the artifact is what says
   whether it worked". `id=extension-schema-sql` closes on "its success is not
   evidence that anything was created". `id=datahandler-relations` states that
-  the parent's column holds the number of children and that the run finishes
+  the parent's column contains the number of children and that the run finishes
   clean with the counter at 0. The three sightings the feedback names by id have
   the answer it asked for.
 - Each got its answer from its own feedback and card, after this one arrived.
@@ -38,8 +38,8 @@ belongs.
   by design and it is what remains of the feedback.
 - Nothing below `requirements/` states it. `R-KNW-005` says a mechanism that
   fails in silence names its failure, and `R-KNW-018` says where a caller can
-  verify an artifact. `R-KNW-049` holds one check that passes after it read
-  nothing, and `R-KNW-073` holds one step that reads from a cache. Those are
+  verify an artifact. `R-KNW-049` covers one check that passes after it read
+  nothing, and `R-KNW-073` covers one step that reads from a cache. Those are
   four rules for four mechanisms, none of them about what a caller may conclude
   from a success message.
 - The shape arrives from outside this session and outside TYPO3's console.
@@ -65,7 +65,7 @@ belongs.
   rule is what stops the fifth from the same route.
 - Not `high`. The two expensive sightings have their correction, the rest is
   prevention, and nothing waits on it.
-- The rule holds for a command whose success message is unconditional rather
+- The rule applies for a command whose success message is unconditional rather
   than for every procedural hint as the feedback asks. A discriminator on a
   command that reports its own failure warns about a trap the reader does not
   walk into. That is what `D-KNW-087` says a pointer may not do. Every sentence
@@ -107,7 +107,7 @@ belongs.
 
 - The sweep finds no command besides the two already corrected whose success is
   unconditional. The rule would be two instances rather than a property of the
-  domain, and the requirement would hold nothing that is not already held.
+  domain, and the requirement would state nothing that is not already stated.
 - A session reports the same trap for a command the sweep passed over as one
   that reports its failures. Then "unconditional success" is the wrong test, and
   what decides is a command that acts on stale input. That is what `R-KNW-073`
@@ -122,7 +122,7 @@ belongs.
 
 ## Confirmed on 2026-08-18
 
-The sweep ran and the first **Wrong if** did not hold. Three more commands
+The sweep ran and the first **Wrong if** was not true. Three more commands
 answer success after they did nothing. So the rule is a property of the domain
 rather than two instances, and `R-KNW-074` states it. Of eleven prescribed
 commands read on every covered checkout, five report their own failures. One

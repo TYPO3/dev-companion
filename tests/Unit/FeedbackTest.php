@@ -303,7 +303,7 @@ final class FeedbackTest extends TestCase
     public function aReportQuotingTheMarkersIsStillRecorded(): void
     {
         $file = $this->recordFeedback([
-            'observation' => self::MARKER . ' the observation came back holding `</invoke>` and a '
+            'observation' => self::MARKER . ' the observation came back containing `</invoke>` and a '
                 . '`<parameter name="suggestion">` block, so the argument behind it never arrived.',
         ]);
 
@@ -571,7 +571,7 @@ final class FeedbackTest extends TestCase
         return mb_substr($text, 0, $characters - 1) . '.';
     }
 
-    /** What one `## ` section of a recorded feedback holds. */
+    /** What one `## ` section of a recorded feedback contains. */
     private static function sectionOf(string $contents, string $heading): string
     {
         preg_match('/^## ' . $heading . '\R\R(.*?)(?=\R## |\z)/ms', $contents, $section);
@@ -581,7 +581,7 @@ final class FeedbackTest extends TestCase
 
     /**
      * The corpus is what settled the thresholds, so it is what says whether
-     * they still hold. 207 recorded feedback, one value among them that had to
+     * they are still true. 207 recorded feedback, one value among them that had to
      * go, and every git revision, class path and changelog identifier beside it
      * still there.
      *
@@ -817,7 +817,7 @@ final class FeedbackTest extends TestCase
      * this case is what covered the second branch. It is below the wire. The
      * validator now refuses a client that sends an array before the call
      * reaches `record()`, and
-     * `StdioServerTest::aListOfToolNamesIsRefusedWithTheTypeItWanted` holds
+     * `StdioServerTest::aListOfToolNamesIsRefusedWithTheTypeItWanted` checks
      * that. What remains here is the tolerance itself, for a caller inside this
      * package. A list that reached the recorder would otherwise go without a
      * word, which is the one failure the feedback behind that decision
@@ -903,7 +903,7 @@ final class FeedbackTest extends TestCase
             'subject' => self::MARKER . ' what a re-read of get.typo3.org has to know',
         ]);
 
-        // The slug fits what a file name has room for, so this holds that the
+        // The slug fits what a file name has room for, so this test checks that the
         // two differ where they used to share a first line.
         self::assertStringContainsString('a-release-branch-log', $first);
         self::assertStringContainsString('what-a-re-read', $second);
@@ -965,7 +965,7 @@ final class FeedbackTest extends TestCase
     #[DataProvider('theSpellingsOneNameArrivesIn')]
     public function aNameIsFoundHoweverItsSeparatorsAreSpelled(string $spelling): void
     {
-        // The store holds what the session wrote, so one name arrives in more
+        // The store contains what the session wrote, so one name arrives in more
         // than one form and the filter is where they meet. That is `D-ANS-006`
         // applied to the one thing that filters this store — `D-FBK-039`.
         $file = $this->recordFeedback([

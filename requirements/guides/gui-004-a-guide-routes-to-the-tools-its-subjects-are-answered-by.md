@@ -1,14 +1,14 @@
 ---
 id: R-GUI-004
 title: 'A guide routes to the tools its subjects are answered by'
-status: held
-heldBy:
+status: tested
+testedBy:
   - ScopeTest::theBriefRoutesToTheToolsItsOwnSubjectsAreAnsweredBy
 ---
 
 # R-GUI-004 — A guide routes to the tools its subjects are answered by
 
-**The same holds for the subjects a guide matched, not only for the steps it
+**The same is true for the subjects a guide matched, not only for the steps it
 names.**
 
 A session reads a hint that says "ask the installation" once, in a section about

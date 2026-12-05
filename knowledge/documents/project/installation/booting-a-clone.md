@@ -29,7 +29,7 @@ environment runs it whether or not you read it.
 Where that lifecycle exists, follow it as the procedure. A command you run
 outside it boots an installation the repository does not describe. Read the
 repository's own instructions next to it. You cannot derive from the code which
-data an installation here is meant to hold.
+data an installation here is meant to contain.
 
 ## The Order the Steps Go In
 
@@ -86,8 +86,8 @@ files are gone.
 Where it declares none, the install is how the installation comes into
 existence. You run it once and unattended. `typo3 setup` refuses an existing
 `config/system/settings.php` with exception 1669747685. It refuses a database
-that already holds tables with exception 1669747200. So a script checks for that
-file, not for an exit code.
+that already contains tables with exception 1669747200. So a script checks for
+that file, not for an exit code.
 
 Under DDEV you pass the variables on the command line.
 `ddev exec bash -c '<assignments> vendor/bin/typo3 setup --no-interaction'` is
@@ -111,7 +111,7 @@ suggestions only. It drops nothing and renames nothing.
 
 `typo3 cache:flush` is the second, and you need it because the dump contains
 caches. The hash, pages and rootline caches use the database backend by default.
-So the imported tables hold another installation's cached pages, hashes and
+So the imported tables contain another installation's cached pages, hashes and
 rootlines. The command empties those and the file-backed ones below `var/` with
 them.
 
@@ -123,7 +123,7 @@ only in a script. It asks the password question even under `--no-interaction`
 where neither the option nor the environment variable supplied one. So an
 unattended hook waits on standard input instead of a failure.
 
-It refuses a username the imported database already holds with exception
+It refuses a username the imported database already contains with exception
 1670797516. That is how a second boot fails on the step that worked the first
 time. `backend:resetpassword` is the way into a user that exists.
 

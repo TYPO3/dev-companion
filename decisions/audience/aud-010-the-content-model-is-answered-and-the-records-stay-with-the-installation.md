@@ -65,8 +65,8 @@ column values from the caller and no uid. The other two stay.
 
 The second case is a count rather than a row, and it is open.
 `feedback/2026-08-31-233952` asks that a describe answer say how many rows a
-declared table holds. A count reads no field of any row and still runs over the
-data with the shell user's access. So which side it is on is the question
+declared table contains. A count reads no field of any row and still runs over
+the data with the shell user's access. So which side it is on is the question
 `todo/waiting/T-260831-029e.md` carries.
 
 ## Since then
@@ -81,7 +81,7 @@ than the describe answer, and what a record tool may answer is `T-260901-2b7e`.
 ## Since then
 
 The count stands settled and it is a tool of its own: `D-AUD-016`, decided on
-2026-09-01. It answers how many rows a project-owned table holds, grouped by
+2026-09-01. It answers how many rows a project-owned table contains, grouped by
 `pid` and by the state the enable fields put a row in. It reads no column of any
 row. So the boundary this entry drew moves by a query and not by a field. What
 stays refused is every table a project-owned extension does not register,

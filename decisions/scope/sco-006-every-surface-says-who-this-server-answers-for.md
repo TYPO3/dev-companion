@@ -11,7 +11,7 @@ coveredBy:
 # D-SCO-006 — Every surface says who this server answers for
 
 **All three prose sources now say who this server answers for, and a test rather
-than a wording holds the contradiction shut.**
+than a wording keeps the contradiction shut.**
 
 Several entries settled that the extension author and the site developer are
 audiences of this server. The claim that they are not came back each time. A
@@ -61,7 +61,7 @@ claim in both wordings the session found it in. One names who it turns away —
 "out of this server's scope" beside an extension, a project, an installation.
 The other names nobody and confines the server instead. "Scoped to contributing
 to the core" and "only knows the core's own conventions" were that. All three
-surfaces were already clean on 2026-08-01, so the guard holds a boundary rather
+surfaces were already clean on 2026-08-01, so the guard keeps a boundary rather
 than reports a breach.
 
 What it matches is wording, and that is the weakest thing there is to match. So
@@ -71,8 +71,8 @@ passes everywhere.
 
 What stays out of reach is narrower than **Wrong if** was. A wording neither
 form catches is still unguarded. So are the two surfaces the test leaves out on
-purpose, the knowledge documents and the skills. There "this holds for the core
-repository" is the true sentence, and a guard could only make it harder to
+purpose, the knowledge documents and the skills. There "this is true for the
+core repository" is the true sentence, and a guard could only make it harder to
 write. An occurrence in either asks for the flag rename, which stays the next
 step.
 

@@ -69,7 +69,7 @@ checkout and nobody can derive it from it.
   review names which it read. Reviewing a superseded patch set is what this step
   is against, and the checkout cannot report it.
 - The skill names the vote, the comment and the upload as what stays with the
-  person. Both tools only read and hold no credential. The skill says so rather
+  person. Both tools only read and keep no credential. The skill says so rather
   than leaves a reader to infer it.
 
 ## Assumed

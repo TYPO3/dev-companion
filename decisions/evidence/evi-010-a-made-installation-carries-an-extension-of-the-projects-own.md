@@ -44,11 +44,11 @@ answer at all.
 - **The extension is `acme_events` with `tx_acme_events_event`**, which is the
   key and the table the fixture registers and the recorded call asks for. So one
   call gets its answer from both roots: for real in the environment, and as the
-  boundary in the fixture, which holds no rows.
+  boundary in the fixture, which has no rows.
 - **The rows go in through the installation's own connection**, by a seed script
   the package ships and `ddev exec php` runs. It boots the way
   `src/Installation/probe.php` does and for the same reason, and it writes
-  nothing where the table already holds a row.
+  nothing where the table already has a row.
 - **120 live rows on one page**, with 3 hidden and 2 deleted beside them. The
   count is what makes the recorded answer the case the tool exists for. One page
   of the record list would be the table that needs no tool, and the two flags
@@ -58,8 +58,8 @@ answer at all.
   and changes nothing where it is already done. That is cheaper than a state
   read off the directory, which can be wrong about a run that stopped halfway.
 - **After the build rather than inside it**, because `composer create-project`
-  runs into that directory and refuses one that already holds `packages/`. What
-  it costs is a second `extension:setup`.
+  runs into that directory and refuses one that already contains `packages/`.
+  What it costs is a second `extension:setup`.
 
 ## Assumed
 

@@ -36,7 +36,7 @@ Its removal left the work with no owner at all.
   then**). The removal of the word sent a change request into the workflow that
   exists to make none, which is what
   [`R-GUI-006`](../../requirements/guides/gui-006-a-review-is-not-answered-with-a-checklist-for-changing-something.md)
-  holds. The half it had carried went nowhere.
+  requires. The half it had carried went nowhere.
 - **Conformance already names who takes each finding onward, and that is not
   what is missing.** Read on 2026-08-04. The skill owns "assessment and
   prioritization, and saying who takes each finding onward". It names the
@@ -80,7 +80,7 @@ Its removal left the work with no owner at all.
 - **The route is the second half of publication rather than part of the write.**
   `knowledge/task-intents.json` may name no skill before it is in
   `Installer::skills()`, which
-  `SkillTest::everySkillNamedInKnowledgeIsPublished` holds — the shape
+  `SkillTest::everySkillNamedInKnowledgeIsPublished` checks — the shape
   `typo3-development-installation` has been in since
   `D-SKL-013`.
 
@@ -120,7 +120,7 @@ The first **Wrong if** happened and a session acted on it. The audit and the
 work that answers it are one skill, published as `typo3-extension-health`. It
 writes its own surface list and then works the agreed list off. That is what the
 bullet said would settle it, and the word "conformance" appears nowhere in the
-published workflow. `D-SKL-064` holds instead, and what this entry established
+published workflow. `D-SKL-064` stands instead, and what this entry established
 stands inside it — each item still crosses into the skill that owns it. The
 strikethrough in **Decided** points at a **Since then** this entry never gained.
 What it names is a worklist that stays in the session.

@@ -10,11 +10,11 @@ coveredBy:
 
 # D-DOC-038 — A requirement carries the day it was judged
 
-**A requirement nothing holds records the date a session read it and decided it
+**A requirement no test checks records the date a session read it and decided it
 stays that way. That date sits in a `judged:` line of its own front matter.**
 
 `bin/cli unresolved:list` could see one answer, and a requirement no test can
-hold is the other. So the honest state and the unjudged one printed identically
+check is the other. So the honest state and the unjudged one printed identically
 and forever. The recurrent todo that reads the listing derived the same
 judgement again in every session that ran it.
 
@@ -51,12 +51,12 @@ judgement again in every session that ran it.
 - A date rather than a flag. The judgement is about the entry as it read that
   day, and a rewrite of the entry under it is possible. Nothing catches that,
   and the date is what lets a reader see that a judgement is older than what it
-  judged. `bin/cli requirements:check` holds it to a date and to nothing else.
+  judged. `bin/cli requirements:check` checks it for a date and to nothing else.
 - The reason stays where the entry already keeps it — the sentence **Held by**
   owes, or the decision it rests on. Repeating it in the front matter would be
   the second copy that goes stale.
 - Rejected: a `checked:` line on a decision, for the other half of the same
-  list. `confirmed` already means somebody went back and it held, and
+  list. `confirmed` already means somebody went back and it was still true, and
   `writing-a-decision.rst` already calls a return to one "a legitimate task with
   no feature behind it". The 344 open decisions needed the work queued, not a
   second word for the state they are in.
@@ -71,7 +71,7 @@ judgement again in every session that ran it.
 - That a session which stamps an entry has read it. Nothing tells a judgement
   from a date somebody typed, which is the same thing
   [`working-a-todo.rst`](../../documentation/records/working-a-todo.rst) says of
-  the visit itself under **What nothing holds**.
+  the visit itself under **What no check verifies**.
 
 ## Wrong if
 

@@ -16,7 +16,7 @@ line it names.**
 
 `D-KNW-002` wrote the pair down and it was off by one line. It read v12 against
 7.1.1, a release that answers for a major nobody covers. What replaced it stands
-nowhere, and the class that holds it says so with the name of a revoked entry.
+nowhere, and the class that has it says so with the name of a revoked entry.
 
 ## Evidence
 

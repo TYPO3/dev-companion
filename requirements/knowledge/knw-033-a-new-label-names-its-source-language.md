@@ -1,9 +1,9 @@
 ---
 id: R-KNW-033
 title: 'A new label names its source language'
-status: held
+status: tested
 restsOn: [D-KNW-011]
-heldBy:
+testedBy:
   - HintsTest::aNewLabelNamesTheSourceLanguageAndWhereItsTranslationGoes
 ---
 

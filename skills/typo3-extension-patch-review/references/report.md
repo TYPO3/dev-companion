@@ -8,15 +8,15 @@ review never reached.
 Every entry keeps the line form the skeleton gives it. Then each line compares
 with the same line of another review. The form has six rules:
 
-- A head field holds its value alone. An explanation beside it goes into a
+- A head field contains its value alone. An explanation beside it goes into a
   finding or under **Open**.
 - A finding carries every field, in the order the skeleton gives.
 - An entry under **Checked and correct**, **Open** and **Dropped** is one line:
   the claim, an em dash and its source. A bold label, a colon or a second
   sentence breaks the line.
-- A **Status** cell holds one of its words alone. A surface you read in part
+- A **Status** cell contains one of its words alone. A surface you read in part
   takes two rows, the part you read and the rest as `unassessed`.
-- A **Rule** line ends on the call that returned the rule, as the trace holds
+- A **Rule** line ends on the call that returned the rule, as the trace records
   it. That is the tool and the id or query it took. A rule the brief carried
   names `typo3_task_guide`, and a rule you read in the code names its
   `<path>:<line>`. An id the brief or the skill names without its text is no

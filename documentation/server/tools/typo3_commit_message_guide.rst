@@ -133,7 +133,7 @@ Answers with
 Answered
 --------
 
-Derived by ``bin/cli tools:index``, and ``bin/cli tools:check`` holds it, the
+Derived by ``bin/cli tools:index``, and ``bin/cli tools:check`` checks it, the
 same as everything above this heading. This tool reads nothing an installation
 contains. What reaches its answer is the bundled knowledge and which TYPO3
 major the caller is on. So what comes back stands in a file rather than in a

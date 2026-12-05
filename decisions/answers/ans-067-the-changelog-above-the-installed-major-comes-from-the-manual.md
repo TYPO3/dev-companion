@@ -77,9 +77,9 @@ So the entries a caller upgrades *to* were the ones the tool could not show.
 - That `_sources` stays published. It is a Sphinx build artefact rather than a
   documented endpoint. A request that `llms.txt` name it is one of the five asks
   that card left in wait.
-- That the entry-name grammar holds. The reader silently skips a page whose name
-  does not parse as `<Type>-<issue>-<Spelling>`. That is right for the handful
-  of non-entry pages and wrong if the writer ever renames the rest.
+- That the entry-name grammar is true. The reader silently skips a page whose
+  name does not parse as `<Type>-<issue>-<Spelling>`. That is right for the
+  handful of non-entry pages and wrong if the writer ever renames the rest.
 
 ## Wrong if
 
@@ -89,7 +89,7 @@ So the entries a caller upgrades *to* were the ones the tool could not show.
   release. The `publishedIn` field and the sentence beside it are the whole of
   what stands between a caller and that.
 - The host is slow rather than absent, and every changelog call pays up to eight
-  seconds. The store holds only the failure, not a slow success.
+  seconds. The store keeps only the failure, not a slow success.
 - A caller on a current major pays for a read that adds nothing, because the
   installation's highest version and the host's are the same. Nothing withholds
   the read in that case today: the skip is by named version, not by a comparison
@@ -117,6 +117,6 @@ By
 docs.typo3.org renders the changelog after every merge and publishes every page
 as Markdown. So it is the source, and the installation answers what
 docs.typo3.org did not list. The two sides and the sentence that names an
-unreachable docs.typo3.org stand there. Two things no longer hold. The gate by
-named version, which reached no server for a version the installation ships, and
-the installation as the side that answers first.
+unreachable docs.typo3.org stand there. Two things are no longer true. The gate
+by named version, which reached no server for a version the installation ships,
+and the installation as the side that answers first.

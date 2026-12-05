@@ -69,8 +69,8 @@ work the threads out of the reply ids for itself.
   comments". The field's own name counts comments and its value counts threads,
   and this answer is not the place that repeats the mistake.
 - **The refusal stands**: this server hands over the state and does not judge
-  whether a question got an answer. A resolved thread can hold an open question,
-  and an unresolved one can carry the reply that settled it —
+  whether a question got an answer. A resolved thread can contain an open
+  question, and an unresolved one can carry the reply that settled it —
   `D-ANS-079`.
 
 ## Assumed

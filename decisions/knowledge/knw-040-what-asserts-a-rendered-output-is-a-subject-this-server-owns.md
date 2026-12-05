@@ -92,10 +92,10 @@ caller to iterate narrowly.
 
 The first **Wrong if** is what happened. One search does reach them, over the
 whole tree rather than the test files, and for the text around the changed
-value. It reaches 24 of the 26 files, and the two it misses hold no expectation.
+value. It reaches 24 of the 26 files, and the two it misses have no expectation.
 The shapes are eight forms of one value rather than eight places to look, so the
 question this entry queued was the wrong one. What the research settled is where
 the files are.
 
 The statement no longer described this server from the same commit, and
-`D-KNW-044` carries what holds instead.
+`D-KNW-044` carries what applies instead.

@@ -42,9 +42,9 @@ stated the type of the patch under review.
   patch, and its own description hands "reviewing a patch without writing it" to
   `typo3-core-patch-review`.
 - The push survives the needle. `knowledge/documents/typo3-gerrit-workflow.md`
-  holds it, and `typo3_rule_lookup` reaches it through the intent's `rulesQuery`
-  "gerrit push patch set". The intent itself still matches on `gerrit`, `push`,
-  `patch set`, `submit` and `backport`.
+  contains it, and `typo3_rule_lookup` reaches it through the intent's
+  `rulesQuery` "gerrit push patch set". The intent itself still matches on
+  `gerrit`, `push`, `patch set`, `submit` and `backport`.
 
 ## Decided
 
@@ -56,7 +56,7 @@ stated the type of the patch under review.
   of a patch and an amend of a patch set. A read of one is not that.
 - `D-GUI-006` is not re-opened. A stated type still decides the skeleton, which
   is the whole of what it decided. What changes is that the filter on the intent
-  was never necessary to hold it.
+  was never necessary to keep it.
 - Rejected: review words that win the skeleton. It costs the caller who really
   authors the focused diff, the test coverage and the commit message. It flips
   the boot half of "fix the post-start hook so the import runs" the same way.

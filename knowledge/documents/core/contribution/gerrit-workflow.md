@@ -142,7 +142,7 @@ commit onto code its author did not write it on. The cherry-pick is the form the
 guide documents and the review server hands out.
 
 The carried commit is on no review server and in no other branch. So the branch
-is the only thing that holds it, and git refuses to drop it as merged:
+is the only thing that contains it, and git refuses to drop it as merged:
 
 ```bash
 git switch main
@@ -388,7 +388,7 @@ abandoned its patch. A change against a closed issue asks every reader to
 reverse the decision the issue records. The change itself does not say so.
 
 So settle the closure before the push rather than after it. Reopen the issue
-where the reason no longer holds, which is the tracker's step and may need
+where the reason no longer contains, which is the tracker's step and may need
 whoever closed it. Or answer on the change why it stands anyway. No rule
 requires the reopen; anyone may contribute a patch to any issue. Otherwise every
 reader of the change first asks why somebody closed the issue.

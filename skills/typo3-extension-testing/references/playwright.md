@@ -28,13 +28,13 @@ browser installation commands.
 ## Choose the folders
 
 Keep an established repository layout. Where none exists, `typo3_rule_lookup`
-with `documentId="project/testing/playwright"` holds the files, whole. Those are
-`Build/playwright.config.ts`, the login setup and a spec per project. The page
-adds the environment they read the site from, and what you do not commit.
+with `documentId="project/testing/playwright"` returns the files, whole. Those
+are `Build/playwright.config.ts`, the login setup and a spec per project. The
+page adds the environment they read the site from, and what you do not commit.
 
 - The browser suite belongs to the project, which is not necessarily the
   repository root. Reuse an existing frontend package manifest when it belongs
-  to this deployed project and can hold the browser commands. Do not create a
+  to this deployed project and can contain the browser commands. Do not create a
   second manifest only to move Playwright closer to the root. If the only
   manifest belongs to a reusable extension, establish an explicit project test
   package instead.

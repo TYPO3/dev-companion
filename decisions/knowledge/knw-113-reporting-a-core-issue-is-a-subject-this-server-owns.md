@@ -82,8 +82,8 @@ says which one the field renders.
   project and cannot dereference what it does not carry.
 - The priority is `normal`, set by one session and by how small the read is. The
   areas have their answer already, and what remains is the form and the markup.
-- Nothing holds this yet. The test declares the id in the commit that writes the
-  page.
+- No test checks this yet. The test declares the id in the commit that writes
+  the page.
 
 ## Assumed
 
@@ -120,4 +120,4 @@ target version is not the reporter's, so the page says to leave it empty.
 
 The route to the areas is the wildcard rather than a wider default: it is the
 tracker's own idiom and reads no issue at all. The triage skill keeps its own
-sentence, which holds whether or not the triager knows the markup.
+sentence, which is true whether or not the triager knows the markup.

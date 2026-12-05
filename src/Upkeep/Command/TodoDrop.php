@@ -133,13 +133,13 @@ final class TodoDrop
             return 0;
         }
 
-        $held = Todo::held();
+        $byBranch = Todo::branchesInHand();
         foreach ($standing as $name => $branch) {
-            $todo = $held[$branch] ?? null;
+            $todo = $byBranch[$branch] ?? null;
             $output->writeln(sprintf(
                 '%s %s',
                 Voice::key($todo === null ? '—' : Todo::identifier($todo), 16),
-                $todo === null ? $name . ' stands on ' . ($branch === '' ? 'no branch' : $branch) . ' and holds no todo' : $todo['title'],
+                $todo === null ? $name . ' stands on ' . ($branch === '' ? 'no branch' : $branch) . ' and contains no todo' : $todo['title'],
             ));
         }
 

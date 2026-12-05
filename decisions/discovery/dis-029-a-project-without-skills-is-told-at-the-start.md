@@ -28,7 +28,7 @@ skills are installed there and names `typo3-dev-companion install`.**
 ## Decided
 
 - The notice stands where the stale one stands and is shorter than it. So the
-  largest assembly `R-ANS-013` measures stays the same, and `ScopeTest` holds
+  largest assembly `R-ANS-013` measures stays the same, and `ScopeTest` checks
   the order of the two lengths.
 - stderr gets the long form with the project path, as it does for a stale
   publication.

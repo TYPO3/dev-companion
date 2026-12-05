@@ -10,9 +10,9 @@ coveredBy:
 # D-ANS-110 — A changelog miss with no re-query names the manual and the rules
 
 **A changelog miss that offers no re-query names both corpora that answer
-instead. The manual for what still holds, the rules for what a patch owes.**
+instead. The manual for what is still true, the rules for what a patch owes.**
 
-`R-ANS-018` held over the branch with an offer alone, which is the branch a
+`R-ANS-018` was met on the branch with an offer alone, which is the branch a
 caller least needs it on. The miss with nothing left to ask is the one that ends
 the session.
 
@@ -26,7 +26,7 @@ the session.
 - The branch is most of the short queries rather than an edge of them.
   `Subsets::largestReaching` skips a carried set of one and one the size of the
   query. So no entry can produce a subset from two words at all. Every two-word
-  miss lands here, whatever the changelog holds.
+  miss lands here, whatever the changelog contains.
 - The manual does not answer the reported question. `typo3_documentation_lookup`
   at `targetVersion: "14"` with
   `["changelog entry visibility", "method visibility protected public"]` returns
@@ -36,8 +36,8 @@ the session.
   `documentId: "core/contribution/changelog"` returns the document whole, 5990
   characters. It opens on `Which Change Owes a Changelog File`, which change
   types owe an entry and which owe none.
-- The two shapes are not told apart by anything the answer holds. Both words of
-  the reported query exist in the corpus: "visibility" reaches 8 entries,
+- The two shapes are not told apart by anything the answer contains. Both words
+  of the reported query exist in the corpus: "visibility" reaches 8 entries,
   "public" 34. A subject query that misses reaches the same branch, because a
   one-word `BackendLayout` miss is `D-ANS-010`'s shape and lands here too.
 
@@ -59,7 +59,7 @@ the session.
   question, and a caller who follows one discards the question. The subsets are
   the offer because they are the question minus a word. The reported miss
   printed the counts and ended there.
-- **Text and no field.** Text holds `R-ANS-018` on both its holders, and what
+- **Text and no field.** Text meets `R-ANS-018` in both of its places, and what
   `D-ANS-043` put into the data half is what the call computed. This sentence is
   the same on every miss of this branch, so a field carries nothing a caller
   could branch on.

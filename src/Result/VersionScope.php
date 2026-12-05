@@ -30,7 +30,7 @@ final class VersionScope
     {
         if ($targets === []) {
             return 'No target TYPO3 version was stated and none was found to read, so every statement comes back '
-                . 'with the versions it holds for. Pass targetVersion to have the ones that do not apply left out.';
+                . 'with the versions it is true for. Pass targetVersion to have the ones that do not apply left out.';
         }
 
         $constraint = Project::coreConstraint();
@@ -44,12 +44,12 @@ final class VersionScope
         // disagree says so.
         if (count($targets) === 1) {
             if ($declared === []) {
-                return sprintf('Answered for TYPO3 v%d: statements that do not hold there are left out.', $targets[0]);
+                return sprintf('Answered for TYPO3 v%d: statements that are not true there are left out.', $targets[0]);
             }
 
             return sprintf(
                 'Answered for TYPO3 v%d alone, because targetVersion stated it. This repository declares '
-                . 'typo3/cms-core as %s, so one codebase serves %s here, and every statement that holds only on '
+                . 'typo3/cms-core as %s, so one codebase serves %s here, and every statement that is true only on '
                 . '%s is missing from this answer — on a repository like this one those are not somebody else\'s '
                 . 'rules, they are the constraint this code lives under. Leave targetVersion out to be answered '
                 . 'for all of them at once.',
@@ -62,7 +62,7 @@ final class VersionScope
 
         return sprintf(
             'Answered for TYPO3 %s at once, because this repository declares typo3/cms-core as %s and one codebase '
-            . 'serves all of them. A statement is kept when it holds on any of them, and the range beside it says '
+            . 'serves all of them. A statement is kept when it is true on any of them, and the range beside it says '
             . 'which — where two statements about the same subject differ, that difference is the constraint this '
             . 'code lives under rather than something to clean up. Pass targetVersion to answer for one of them.',
             self::majorList($targets),

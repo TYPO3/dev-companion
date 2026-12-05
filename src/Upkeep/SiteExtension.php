@@ -201,7 +201,7 @@ final class SiteExtension
      * It boots TYPO3 the way `src/Installation/probe.php` does and for the same
      * reason. Rows go in through the installation's own connection, at its own
      * PHP version, on the other side of a process boundary. It writes nothing
-     * where the table already holds a row. So a second request for the
+     * where the table already contains a row. So a second request for the
      * environment costs a subprocess rather than a second set of rows.
      */
     private static function seed(): string

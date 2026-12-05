@@ -1,9 +1,9 @@
 ---
 id: R-DIS-023
 title: 'An install says what is left before a tool can be called'
-status: held
+status: tested
 restsOn: [D-DIS-009]
-heldBy:
+testedBy:
   - InstallerAgentSupportTest::everyClientWithAnEntryIsToldWhatIsLeftBeforeAToolCanBeCalled
 ---
 
@@ -31,12 +31,12 @@ each with a valid `.mcp.json` from this installer and no callable tool. Both
 reached the server in the end when they drove the stdio binary by hand. The
 second did so only after it had already audited a site package without it.
 
-## Held by
+## Tested by
 
 What the output has to say is a property of each client rather than of this
-package. So that test holds that the command says something, per client, on both
-commands, and on the line under the entry it is about. It does not hold that it
-is true. Each line's claim has its source per client in
+package. So that test checks that the command says something, per client, on
+both commands, and on the line under the entry it is about. It does not check
+that it is true. Each line's claim has its source per client in
 [installing.md](../../documentation/usage/installing.rst), from that client's
 own documentation. A client whose documentation does not answer says so rather
 than gets a guess.

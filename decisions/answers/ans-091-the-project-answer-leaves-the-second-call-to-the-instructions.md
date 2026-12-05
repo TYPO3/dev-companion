@@ -98,7 +98,7 @@ sentence rather than the answer of the call that fired.
 
 - A second run counts the two calls with the imperative in place and the ratio
   has not moved. Then the instruction channel is spent, the project answer is
-  the lever `D-AUD-012` named, and this entry held it back one run too long.
+  the lever `D-AUD-012` named, and this entry kept it back one run too long.
 - ~~A session reports that it called a tool because `typo3_project_describe`
   named it. That is `D-ANS-061`'s second **Assumed** met at last. It would say
   the position carries a next step and fails only for a catalogue.~~ Fired on

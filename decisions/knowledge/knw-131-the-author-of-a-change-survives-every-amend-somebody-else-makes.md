@@ -21,7 +21,7 @@ Guide's reading that a change reworked past recognition may take it.
 ## Evidence
 
 Put to the maintainer on 2026-08-27, with the page and both skills written and
-the branch held back for the review `writing-a-skill.rst` asks for. The answer
+the branch kept back for the review `writing-a-skill.rst` asks for. The answer
 was that the author should not be overwritten and always stays.
 
 That is a rule about attribution rather than about git. A patch set is

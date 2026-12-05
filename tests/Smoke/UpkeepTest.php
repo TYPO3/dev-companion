@@ -72,7 +72,7 @@ final class UpkeepTest extends TestCase
      * That it reaches its own code and reports, which is a different question
      * from whether it liked what it found. The exit code is the command's to
      * decide. `hints coverage` reports a gap and says so with a 1, an empty
-     * invocation is a usage error and says so with a 2. So what this holds is
+     * invocation is a usage error and says so with a 2. So what this test checks is
      * that nothing died on the way: no uncaught error, and an answer.
      *
      * @param array<int, string> $arguments

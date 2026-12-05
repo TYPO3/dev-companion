@@ -27,7 +27,7 @@ own `AGENTS.md` lists it, and that is the run that failed.
   returned `checks` of `unit`, `functional` and `cgl -n`, and a `testSuites` of
   `cglGit`, `checkIntegrityPhp`, `composerInstall` and `e2e` beside it.
   `typo3_test_run_guide` with `query="functional"` returned the functional suite
-  and nothing else. So the report holds as filed.
+  and nothing else. So the report is true as filed.
 - The rule is in no file here.
   `bin/cli hints:probe "exception code on every throw"` reached nothing on
   2026-08-25. The only sentence in `knowledge/` with the words is about what
@@ -78,8 +78,8 @@ own `AGENTS.md` lists it, and that is the run that failed.
   four rules are a read nobody has done and this entry does not claim them.
 - The hint says the checker reads a fixture as it reads production code, and
   leaves the directories to the suite entry. With the word `test` in it at all,
-  it tips the first query of `R-KNW-053` from its answer to none. That query
-  holds two terms nothing in the corpus has, so its coverage sits just over
+  it tips the first query of `R-KNW-053` from its answer to none. That query has
+  two terms nothing in the corpus has, so its coverage sits just over
   `MIN_COVERAGE`. One more `php` hint with `test` moves the weights under it.
   What the wording costs in precision stands in
   `knowledge/test-suite-hints.json` instead, beside the command, which is where

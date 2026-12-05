@@ -70,7 +70,7 @@ unsubmittable.
   with "Access level … must be public". `PageRenderer` is neither final nor
   `@internal`. What the core does about it is nothing.
 - One report, and the third in this family. `bin/cli feedback:list` on
-  2026-08-25 holds 49 open feedback, 45 of them from
+  2026-08-25 lists 49 open feedback, 45 of them from
   `/home/benji/projects/typo3-cms`. `D-KNW-065` and `D-KNW-072` took the same
   surface on from the two other directions — the signature, and the change that
   moves no member at all.
@@ -89,14 +89,14 @@ unsubmittable.
   so.
 - Not `high`. Nothing blocks, and the reviewer's own read came out right.
 - The sweep is not owed again. `D-FBK-052` is why it is here rather than in the
-  card. This run read the checkout and holds the evidence, and a queued read
-  would send the next session to the same 1515 commits.
+  card. This run read the checkout and has the evidence, and a queued read would
+  send the next session to the same 1515 commits.
 - The feedback's second half folds into the same wording rather than comes off.
   Half of it is already true, since the check names
-  `typo3_rule_lookup(query "breaking change")` today. The rest, a check held to
-  which member kinds to enumerate, is a rewrite of the one sentence this entry
-  is about. `R-GUI-011` demands a named classification and demands no paragraph
-  of obligations, so a shorter check holds that requirement.
+  `typo3_rule_lookup(query "breaking change")` today. The rest, a check limited
+  to which member kinds to enumerate, is a rewrite of the one sentence this
+  entry is about. `R-GUI-011` demands a named classification and demands no
+  paragraph of obligations, so a shorter check meets that requirement.
 - Not the feedback's own wording. Its author guessed about this repository as
   much as a judging run guesses about TYPO3. One commit named in an answer would
   date the moment the core moves on.

@@ -56,10 +56,10 @@ stood once, in a hint about a seed script.
 ## Decided
 
 - A hint of its own, curated on the page rather than on the 404.
-  `site-base-collision` holds the root-404 phrases and `D-KNW-098` measured what
-  a second hint with a claim on them costs. So the vocabulary here is the
-  message with its exclamation mark, a hidden or deleted root page, and a tree
-  that is hidden everywhere.
+  `site-base-collision` has the root-404 phrases and `D-KNW-098` measured what a
+  second hint with a claim on them costs. So the vocabulary here is the message
+  with its exclamation mark, a hidden or deleted root page, and a tree that is
+  hidden everywhere.
 - In `knowledge/hints/project.json` beside the cluster, not in
   `datahandler.json`. The caller arrives with a request that failed, not with a
   question about `DataHandler`.
@@ -86,9 +86,9 @@ stood once, in a hint about a seed script.
 - That the caller arrives with the message rather than with the page. The
   measure is that the message reaches this hint and the site words still reach
   the collision.
-- That the statement holds unbound. The messages, the restrictions and the error
-  page are the same on `12.4`, `13.4`, `14.3` and `main`. Where the class that
-  carries them differs, no caller reads the class.
+- That the statement is true unbound. The messages, the restrictions and the
+  error page are the same on `12.4`, `13.4`, `14.3` and `main`. Where the class
+  that carries them differs, no caller reads the class.
 
 ## Wrong if
 

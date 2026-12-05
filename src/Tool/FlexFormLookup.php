@@ -97,7 +97,7 @@ final class FlexFormLookup extends ReadOnlyTool
             'declaration' => Schema::object([
                 'type' => Schema::string('The TCA type of the column, empty where the table has no such column.'),
                 'recordTypeField' => Schema::string('The column TYPO3 reads the record type from, empty where the table has no record types.'),
-                'keys' => Schema::listOf(Schema::string(), 'The data structure keys this column declares. Where the TCA holds an array of structures they are its keys. Where it holds one they are "default" plus every record type that overrides it.'),
+                'keys' => Schema::listOf(Schema::string(), 'The data structure keys this column declares. Where the TCA contains an array of structures they are its keys. Where it contains one they are "default" plus every record type that overrides it.'),
                 'pointerFields' => Schema::listOf(Schema::string(), 'The columns ds_pointerField names, which is what the keys above resolve by. Empty on TYPO3 14 and up, where columnsOverrides replaced the mechanism.'),
                 'flexFields' => Schema::listOf(Schema::string(), 'Every type=flex column this table has, which is what to ask for instead where the named one is not one.'),
             ], ['type', 'recordTypeField', 'keys', 'pointerFields', 'flexFields'], 'What the TCA declares about this column, which is what you retry a call that resolved nothing with.'),

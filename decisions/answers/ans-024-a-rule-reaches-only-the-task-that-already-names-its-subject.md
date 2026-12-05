@@ -26,7 +26,7 @@ its date, so it does not report an absent answer.
   put "Write the source unit in English" into the `labels` intent of
   `knowledge/task-intents.json` on 2026-07-30. `8f0f589` put the same rule into
   the `language-files` hint the same day. `0e6cf08` added the correction to both
-  on 2026-08-02. Step 1a is out, and `R-KNW-033` holds what landed.
+  on 2026-08-02. Step 1a is out, and `R-KNW-033` states what landed.
 - The two probes are the finding.
   `bin/cli hints:probe "add a testimonials content element to the sitepackage"`
   reaches `content-elements`, `sitepackage-layout` and
@@ -76,7 +76,7 @@ its date, so it does not report an absent answer.
 
 - That the session's task text named no label. Its debrief lists
   `typo3_label_lookup` among the tools it used, so it reached the subject at
-  some point. Nothing records the words of the task. The probe contrast holds
+  some point. Nothing records the words of the task. The probe contrast is true
   either way: it is a property of the corpus, not of that run.
 
 ## Wrong if

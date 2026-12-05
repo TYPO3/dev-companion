@@ -52,5 +52,5 @@ connection has a session.**
 
 The first **Wrong if** fired on 2026-11-27. mcp/sdk v0.10.0 logs a refused
 notification before `initialize` and answers nothing. `Server\StdioTransport`
-went, and `Entrypoint` runs the SDK's transport. The smoke test that held the
+went, and `Entrypoint` runs the SDK's transport. The smoke test that covered the
 override passes on the SDK alone.

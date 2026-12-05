@@ -63,13 +63,13 @@ Forge. This server has a tool that answers the same question better.
 - The priority is `normal`, set by what the file is rather than by how many
   sessions reported it. Every session in a core checkout reads it into its
   context.
-- Nothing holds this. The lever is a patch in another repository, and the two
+- No test checks this. The lever is a patch in another repository, and the two
   surfaces it bears on stay as they are. So there is no assertion to write.
 
 ## Assumed
 
-- That a session which holds both the recipe and the tool takes the tool. This
-  one did and said why, and no session has reported the other way.
+- That a session which has both the recipe and the tool takes the tool. This one
+  did and said why, and no session has reported the other way.
 
 ## Wrong if
 
@@ -85,16 +85,16 @@ Forge. This server has a tool that answers the same question better.
 
 ## Since then
 
-A session in the same checkout bounds the commit-message bullet. The account
-holds for the conventions that file states in full. It does not hold for the
-branch set, which the file states as a rule without the value. That bounds the
-evidence rather than the decision.
+A session in the same checkout bounds the commit-message bullet. The account is
+true for the conventions that file states in full. It is not true for the branch
+set, which the file states as a rule without the value. That bounds the evidence
+rather than the decision.
 
 The first **Wrong if** has its case. A session searched Forge with three `curl`
 calls while it had the tool on offer. It names the documented recipe as why it
 never considered one. Judged on 2026-08-27 as `D-AUD-014`: the ladder's step 4,
 and the lever is the tool description's first sentence. So the bullet which says
-none of the three surfaces changes holds for the day of this entry.
+none of the three surfaces changes is true for the day of this entry.
 
 ## Revoked on 2026-08-27
 

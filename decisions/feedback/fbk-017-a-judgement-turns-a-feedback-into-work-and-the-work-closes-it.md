@@ -50,7 +50,7 @@ there.
   stays open. A question nobody can answer is a state this repository already
   has a place for.
 - `bin/cli todo:check` reports open feedback that no todo answers for, and names
-  `bin/cli todo:sync`. `TodoTest::everyOpenFeedbackIsOnTheBoard` held it
+  `bin/cli todo:sync`. `TodoTest::everyOpenFeedbackIsOnTheBoard` checked it
   already. It stands here as well because a check is what a session runs and the
   suite is what somebody else runs.
 - Against an archive at the judgement, and the reason is not order. It would
@@ -87,4 +87,4 @@ differently without it —
 feedback dropped back to no judgement gets no fresh card from anything. It
 simply stands there, and the next session to reach it starts from the report
 again. What `bin/cli todo:check` names is the feedback rather than a command to
-run. The invariant itself stands, and the same three states hold it.
+run. The invariant itself stands, and the same three states keep it.

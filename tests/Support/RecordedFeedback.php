@@ -59,7 +59,7 @@ trait RecordedFeedback
      * where it writes is this case's own.
      *
      * @param array<string, mixed> $payload
-     * @param array<int, string> $redacted what `record()` took out, for the cases that hold it
+     * @param array<int, string> $redacted what `record()` took out, for the cases that check it
      *
      * @param-out array<int, string> $redacted
      */
@@ -80,7 +80,7 @@ trait RecordedFeedback
      * The store this case writes into, made once and pointed at.
      *
      * The archive comes with it. A closed feedback moves there, and a store
-     * without one would fail on the move rather than on what the case holds.
+     * without one would fail on the move rather than on what the case contains.
      */
     private function ownFeedbackStore(): string
     {

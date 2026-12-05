@@ -4,15 +4,15 @@ These are how the tools that exist today meet [`R-AUD-001`](../audience/aud-001-
 
 See [the requirements readme](../readme.md) for how a session writes an entry and when it adds one.
 
-- [`R-SCO-001`][R-SCO-001] — Outside the core is recognised from structure, not wording · held
-- [`R-SCO-002`][R-SCO-002] — A scope outside the core changes the payload, entry by entry · held
-- [`R-SCO-003`][R-SCO-003] — A core-only intent needs evidence of core work · held
-- [`R-SCO-004`][R-SCO-004] — The backend CSS conventions are named as the backend's · held
-- [`R-SCO-005`][R-SCO-005] — Every tool applies the same outside-the-core check · held
-- [`R-SCO-006`][R-SCO-006] — Every topic says which kind of work it is for · held
-- [`R-SCO-007`][R-SCO-007] — Only the caller shortens the tool list · held
-- [`R-SCO-008`][R-SCO-008] — A subject the not-covered list omits is in scope · held
-- [`R-SCO-009`][R-SCO-009] — Individual tools can be excluded · held
+- [`R-SCO-001`][R-SCO-001] — Outside the core is recognised from structure, not wording
+- [`R-SCO-002`][R-SCO-002] — A scope outside the core changes the payload, entry by entry
+- [`R-SCO-003`][R-SCO-003] — A core-only intent needs evidence of core work
+- [`R-SCO-004`][R-SCO-004] — The backend CSS conventions are named as the backend's
+- [`R-SCO-005`][R-SCO-005] — Every tool applies the same outside-the-core check
+- [`R-SCO-006`][R-SCO-006] — Every topic says which kind of work it is for
+- [`R-SCO-007`][R-SCO-007] — Only the caller shortens the tool list
+- [`R-SCO-008`][R-SCO-008] — A subject the not-covered list omits is in scope
+- [`R-SCO-009`][R-SCO-009] — Individual tools can be excluded
 
 [R-SCO-001]: sco-001-outside-the-core-is-recognised-from-structure-not-wording.md
 [R-SCO-002]: sco-002-a-scope-outside-the-core-changes-the-payload-entry-by-entry.md

@@ -38,7 +38,7 @@ and versioned documentation. Only then does it add coverage.
 
 ## Since then
 
-A requirement carries the half that still holds, and nobody owes a successor
+A requirement carries the half that is still true, and nobody owes a successor
 decision. `R-SCO-002` says that a scope outside the core changes the payload
 entry by entry.
 `ScopeTest::noRunTestsCommandIsHandedToARepositoryThatHasNoRunTests` calls this

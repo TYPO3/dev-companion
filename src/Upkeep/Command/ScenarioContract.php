@@ -15,11 +15,11 @@ use TYPO3\DevCompanion\Upkeep\Wrap;
  * The targeted contract cases, which a session reads rather than runs forward.
  *
  * Named one case it hands that one over, the same way `scenarios:show` hands
- * over a forward review. A test holds what a case claims rather than a recorded
+ * over a forward review. A test checks what a case claims rather than a recorded
  * session, which is why no run records one.
  *
  * Named none it says which cases are still owed a read, and exits nonzero while
- * there are any. A case whose `Held by` says `not guarded` is the part no test
+ * there are any. A case whose `Tested by` says `untested` is the part no test
  * reaches. A session that stands in for it is the only evidence there is. That
  * is what the recurring todo is due on, `D-FBK-012`. So the question goes to
  * every case rather than to a list in a todo that ages.
@@ -36,7 +36,7 @@ final class ScenarioContract extends ScenarioReport
         string $id = '',
     ): int {
         if ($id === '') {
-            return self::unguarded($output);
+            return self::untested($output);
         }
 
         $id = strtoupper($id);
@@ -55,26 +55,26 @@ final class ScenarioContract extends ScenarioReport
     }
 
     /**
-     * Every case still owed a read, with what its own line says nothing holds.
+     * Every case still owed a read, with what its own line says no test checks.
      *
      * The sentence rather than the id alone, because that is what decides
      * whether the read is worth a session. Two of them name a crossing no run
      * can reach, and one names a step nothing makes a session take.
      */
-    private static function unguarded(OutputInterface $output): int
+    private static function untested(OutputInterface $output): int
     {
         $owed = array_filter(Scenarios::contracts(), static fn(array $case): bool => self::owed($case));
         foreach ($owed as $case) {
-            $output->writeln(Wrap::text(sprintf('%s %s', Voice::key($case['id'], 9), str_replace('`', '', $case['heldBy'])), str_repeat(' ', 10)));
+            $output->writeln(Wrap::text(sprintf('%s %s', Voice::key($case['id'], 9), str_replace('`', '', $case['testedBy'])), str_repeat(' ', 10)));
         }
-        return Voice::verdict($output, count($owed), 'Every contract case is held by a test.', sprintf('%d of %d contract cases are owed a reading.', count($owed), count(Scenarios::contracts())));
+        return Voice::verdict($output, count($owed), 'Every contract case has a test.', sprintf('%d of %d contract cases are owed a reading.', count($owed), count(Scenarios::contracts())));
     }
 
     /**
-     * @param array{heldBy: string, ...} $case
+     * @param array{testedBy: string, ...} $case
      */
     private static function owed(array $case): bool
     {
-        return str_contains($case['heldBy'], 'not guarded');
+        return str_contains($case['testedBy'], 'untested');
     }
 }

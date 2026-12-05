@@ -31,7 +31,7 @@ the shipped template describes them least well of the three sources.
 - So the feedback's own claim is wrong as stated. Impact is common in
   `Important` entries and far from universal, which is what makes the obligation
   sentence right and the reading of it wrong.
-- The other half of that sentence does not hold either. Of 969 `Deprecation`
+- The other half of that sentence is not true either. Of 969 `Deprecation`
   entries 951 carry a Migration and 284 an Affected installations; of 1057
   `Breaking` ones, 994 and 368. Affected installations is in both templates and
   in under a third of the entries.

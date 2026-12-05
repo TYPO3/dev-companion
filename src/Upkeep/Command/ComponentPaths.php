@@ -16,7 +16,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  *
  * Two things can be wrong with an entry, and each has its own command. The
  * paths it names are gone from a checkout, this one. Or its `since`/`until` no
- * longer say which versions it holds on, which is `components:check`. This one
+ * longer say which versions it is true on, which is `components:check`. This one
  * reads a checkout of the caller's own rather than .checkouts/, because it
  * answers a question about that checkout.
  */

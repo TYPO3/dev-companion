@@ -27,15 +27,15 @@ that call as the cost.
   `structuredContent`. opencode hands over the text, or the data in Code Mode.
 - Measured on 2026-10-30 against `main` at `11d82bce`, the whole answer through
   `Registry::call()`: 65,786 characters of data and 60,473 of text. Both were
-  over the threshold. `covers` held 35,258 characters of the data, and its 45
-  `depth` texts about 22,000 of those.
+  over the threshold. `covers` contained 35,258 characters of the data, and its
+  45 `depth` texts about 22,000 of those.
 - After the change, at `843c9a52`: 44,746 characters of data and 39,439 of text.
   Every entry stays, with its topic, its tools, its source and its scope.
 - Measured on 2026-10-30 with
   `bin/cli tools:tokens typo3_server_scope '{}' --runs=2` on Haiku 4.5, against
   `11d82bce` and against `14e2fde6`. Three runs of the "as served" mode on
   `14e2fde6` came on top. Haiku did not call the tool in seven of the fifteen
-  sessions. The table holds the sessions that called it.
+  sessions. The table lists the sessions that called it.
 
 | State      | Mode                 | The model received                          | Tokens           |
 | ---------- | -------------------- | ------------------------------------------- | ---------------- |
@@ -53,9 +53,9 @@ that call as the cost.
 
 - `covers.depth`, `doesNotCover.why` and `doesNotCover.instead`, the longest
   `routing` entries and `purpose` are shorter. Each keeps what a caller decides
-  on and drops the detail the named document or tool already holds.
+  on and drops the detail the named document or tool already has.
 - `ServerScope::ANSWER_BUDGET` is the measure, and
-  `ScopeTest::theWholeOrientationFitsWhatAClientKeeps` holds both halves to it.
+  `ScopeTest::theWholeOrientationFitsWhatAClientKeeps` limits both halves to it.
   A new entry has to displace words, as `R-ANS-013` makes it for the
   instructions.
 - The default stays the whole answer, `D-ANS-087`.

@@ -12,7 +12,7 @@ use TYPO3\DevCompanion\Result\ToolResult;
 use TYPO3\DevCompanion\Result\Unreachable;
 
 /**
- * What the TYPO3 Extension Repository already holds under an extension key,
+ * What the TYPO3 Extension Repository already contains under an extension key,
  * and which published extensions match a subject.
  *
  * A release audit turns on the first and no checkout can answer it. Tailor requires
@@ -62,7 +62,7 @@ final class TerLookup extends ReadOnlyTool
 
     public static function description(): string
     {
-        return 'Read what the TYPO3 Extension Repository has published under an extension key, live from extensions.typo3.org, or find the published extensions for a subject. Pass query with the subject, for example "news", "calendar" or "cookie consent", before you build a feature yourself. It searches extensions.typo3.org and the TYPO3 extension packages on packagist.org, because an extension can stand on Packagist alone. Each match names its Composer package, its extension key, its description, its downloads and the registries that found it. From the TER it also names the current version and the TYPO3 majors it declares. Pass extension with the key, the one extra.typo3/cms.extension-key declares and not the Composer package name. Every published version comes back, highest number first. That is the number, the state, the upload day, the TYPO3 majors it declares and the constraints.depends.typo3 of its release. This is the question a release audit cannot answer from the repository under audit. Tailor refuses to package unless ext_emconf.php names the version of the release. So that file still names it after the upload, and a published checkout reads exactly like one nobody has published. Pass extensionVersion as well to learn whether the registry already holds that number. It reports what the registry holds and judges no version free; the comparison against the working tree is yours. A key with nothing published under it gets that answer, which does not say that no such package exists. An extension that ships through Composer alone never registers here. A system extension of the core is never published here either, and the answer names its package and typo3_system_extension_lookup. The registry carries no price and no licence, so whether an extension has a paid edition is a question for the vendor\'s own page. What a release requires of the extension itself is typo3_hint_lookup with id="extension-ter-release". This tool reads only, with no credential. You register a key, upload a version and transfer an extension yourself, through Tailor and the token it carries.';
+        return 'Read what the TYPO3 Extension Repository has published under an extension key, live from extensions.typo3.org, or find the published extensions for a subject. Pass query with the subject, for example "news", "calendar" or "cookie consent", before you build a feature yourself. It searches extensions.typo3.org and the TYPO3 extension packages on packagist.org, because an extension can stand on Packagist alone. Each match names its Composer package, its extension key, its description, its downloads and the registries that found it. From the TER it also names the current version and the TYPO3 majors it declares. Pass extension with the key, the one extra.typo3/cms.extension-key declares and not the Composer package name. Every published version comes back, highest number first. That is the number, the state, the upload day, the TYPO3 majors it declares and the constraints.depends.typo3 of its release. This is the question a release audit cannot answer from the repository under audit. Tailor refuses to package unless ext_emconf.php names the version of the release. So that file still names it after the upload, and a published checkout reads exactly like one nobody has published. Pass extensionVersion as well to learn whether the registry already contains that number. It reports what the registry contains and judges no version free; the comparison against the working tree is yours. A key with nothing published under it gets that answer, which does not say that no such package exists. An extension that ships through Composer alone never registers here. A system extension of the core is never published here either, and the answer names its package and typo3_system_extension_lookup. The registry carries no price and no licence, so whether an extension has a paid edition is a question for the vendor\'s own page. What a release requires of the extension itself is typo3_hint_lookup with id="extension-ter-release". This tool reads only, with no credential. You register a key, upload a version and transfer an extension yourself, through Tailor and the token it carries.';
     }
 
 
@@ -84,7 +84,7 @@ final class TerLookup extends ReadOnlyTool
                 'extensionVersion' => [
                     'type' => 'string',
                     'minLength' => 1,
-                    'description' => 'Beside extension only. One version number to ask about, for example "14.0.1", which is usually the one ext_emconf.php names. The answer says whether the registry holds it and, where it does, what that release declared. The comparison reads it as the registry writes it, which is exactly three numbers. A suffix of any kind belongs to no published version, because the upload route accepts none.',
+                    'description' => 'Beside extension only. One version number to ask about, for example "14.0.1", which is usually the one ext_emconf.php names. The answer says whether the registry contains it and, where it does, what that release declared. The comparison reads it as the registry writes it, which is exactly three numbers. A suffix of any kind belongs to no published version, because the upload route accepts none.',
                 ],
                 'limit' => [
                     'type' => 'integer',
@@ -115,17 +115,17 @@ final class TerLookup extends ReadOnlyTool
                 'type' => 'boolean',
                 'description' => 'Whether the registry has published that exact number. Null where the call named no version, and null where the call read nothing at all. A false here is the registry\'s answer, never a question that failed. It is a fact about the registry and not a judgement that the number is free to release.',
             ]),
-            'total' => Schema::integer('How many versions the registry holds under the key in total, of which versions carries at most limit. Zero where it holds none, and zero in a search, whose counts searches carries.'),
+            'total' => Schema::integer('How many versions the registry contains under the key in total, of which versions carries at most limit. Zero where it contains none, and zero in a search, whose counts searches carries.'),
             'versions' => Schema::listOf(Schema::object([
                 'number' => Schema::string('The version as the registry has it.'),
                 'state' => Schema::string('What the uploader declared it as: stable, beta, alpha, experimental, test, obsolete.'),
                 'uploaded' => Schema::string('The upload day, as YYYY-MM-DD in UTC. The registry writes the same moment in its own timezone, so a release made late in the day carries the day before here.'),
                 'majors' => Schema::listOf(Schema::integer(), 'The TYPO3 majors the release declares it runs on, lowest first.'),
                 'constraint' => Schema::string('The constraints.depends.typo3 the release declared, as ext_emconf.php wrote it — for example ">=13.4.15 <=14.3.99". Empty where the release declared none, which the registry accepts on an upload made by a controller.'),
-            ], ['number', 'state', 'uploaded', 'majors', 'constraint']), 'The published versions, highest number first. That is version order and not upload order. A maintenance release on an older line sits further down and may be the most recent upload of all. The days beside the numbers say so. Empty where the registry holds nothing under the key, and empty in a search.'),
+            ], ['number', 'state', 'uploaded', 'majors', 'constraint']), 'The published versions, highest number first. That is version order and not upload order. A maintenance release on an older line sits further down and may be the most recent upload of all. The days beside the numbers say so. Empty where the registry contains nothing under the key, and empty in a search.'),
             'matches' => Schema::listOf(Schema::object([
                 'package' => Schema::string('The Composer package name, which composer require takes. Empty where the TER knows the extension under its key alone.'),
-                'key' => Schema::string('The extension key the TER holds it under, which extension takes in the next call. Empty where only Packagist found it, which does not say that the TER holds no key for it.'),
+                'key' => Schema::string('The extension key the TER contains it under, which extension takes in the next call. Empty where only Packagist found it, which does not say that the TER contains no key for it.'),
                 'description' => Schema::string('What the package says it does.'),
                 'version' => Schema::string('The newest version on the TER. Empty where the TER search did not find it.'),
                 'uploaded' => Schema::string('The upload day of that version, as YYYY-MM-DD in UTC. Empty with version.'),
@@ -197,7 +197,7 @@ final class TerLookup extends ReadOnlyTool
                 'TYPO3 Extension Repository: nothing is published under the key "' . $key . '" at ' . Ter::HOST . ".\n"
                 . ($core !== ''
                     ? $core
-                    : 'The registry holds no extension by that key. That is not a statement that no such package '
+                    : 'The registry contains no extension by that key. That is not a statement that no such package '
                         . 'exists: one distributed through Composer alone is never registered here, and a key can be '
                         . 'registered without a version having been uploaded to it yet.'),
                 $data,
@@ -209,7 +209,7 @@ final class TerLookup extends ReadOnlyTool
     }
 
     /**
-     * What an empty answer means for a key the core ships. The registry holds
+     * What an empty answer means for a key the core ships. The registry contains
      * no system extension, and "empty" reads as abandoned to a caller.
      */
     private static function systemExtension(string $key): string
@@ -218,7 +218,7 @@ final class TerLookup extends ReadOnlyTool
             if ($entry['key'] === $key) {
                 return sprintf(
                     '"%s" is a system extension of the TYPO3 core, Composer package %s. It ships with the core and '
-                        . 'its versions are the core\'s, so the registry holds none. typo3_system_extension_lookup '
+                        . 'its versions are the core\'s, so the registry contains none. typo3_system_extension_lookup '
                         . 'says on which TYPO3 versions the core ships it.',
                     $key,
                     $entry['package'],
@@ -341,7 +341,7 @@ final class TerLookup extends ReadOnlyTool
         foreach ([[$ter, Ter::HOST], [$packagist, Packagist::HOST]] as [$answer, $host]) {
             if ($answer['status'] === 'unavailable') {
                 $lines[] = 'Not searched: ' . (Unreachable::of($answer['cause'], self::reasons($host))['reason'] ?? '')
-                    . ' What it holds is missing from this answer.';
+                    . ' What it contains is missing from this answer.';
             }
         }
         if ($matches === []) {
@@ -390,7 +390,7 @@ final class TerLookup extends ReadOnlyTool
     }
 
     /**
-     * Whether the registry holds the number in question.
+     * Whether the registry contains the number in question.
      *
      * Null where the caller asked for none and null where no read happened.
      * "The registry does not have it" and "the registry did not answer" are the
@@ -412,7 +412,7 @@ final class TerLookup extends ReadOnlyTool
      * The published set, with the asked version first.
      *
      * The number a caller passed is the whole reason for the call, so it leads.
-     * It answers as what the registry holds rather than as what may go out,
+     * It answers as what the registry contains rather than as what may go out,
      * which is the caller's own comparison against its working tree.
      *
      * @param list<array<string, mixed>> $all

@@ -36,7 +36,7 @@ documents the tags; there was nothing left for the book to rank.
 - The other five of `D-ANS-032`'s seven rank identically, page for page.
 - Nothing else can move, and that is a property of the rule rather than a
   sample. It reads the character in front of the word, so a query with no
-  `<identifier>:<word>` takes the path it took before. This repository holds 168
+  `<identifier>:<word>` takes the path it took before. This repository has 168
   query-shaped texts: the 3 forward and 38 contract prompts of
   `Scenarios::load()` and `::contracts()`, and 127 hint titles. Exactly one
   carries such a colon at all, `EXT:form` in the form-framework hint title,
@@ -66,7 +66,7 @@ documents the tags; there was nothing left for the book to rank.
   what keeps "then" a stopword in *fix that, then take me through pushing it for
   review*.
 - The prefix itself stays out. One and two letters fall under `MIN_LENGTH`, and
-  `be:` under the stopword list that already holds it — which is every namespace
+  `be:` under the stopword list that already has it — which is every namespace
   the corpora carry.
 - `Documentation::book()` stays as it is and still reads `f:` alone. Which book
   the search runs in and which words it runs on are two questions.
@@ -84,7 +84,7 @@ documents the tags; there was nothing left for the book to rank.
 
 ## Wrong if
 
-- `EXT:core` and `EXT:typo3` admit a word the list holds for a reason. Both are
+- `EXT:core` and `EXT:typo3` admit a word the list has for a reason. Both are
   extension keys, so the read is the intended one, and a word half the corpus
   carries weighs near nothing. But such a query now scores on one term more than
   before, and its coverage counts against it.

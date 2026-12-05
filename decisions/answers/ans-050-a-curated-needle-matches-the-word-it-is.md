@@ -57,7 +57,7 @@ task is the case.
   green but for one case. A core patch review that names
   `ViewHelpers/ThumbnailViewHelper.php` lost the image-processing hint, because
   `thumbnail` reaches that path only when it runs past its own end. A path in
-  lowercase is one run of letters. It has no word ends for a rule to hold a
+  lowercase is one run of letters. It has no word ends for a rule to pin a
   needle to, which is what makes it the other half of this.
 - **Nothing else moved.** `bin/cli hints:coverage` prints the same page byte for
   byte, and `bin/cli hints:probe` answers the reported task with the same two
@@ -118,7 +118,8 @@ task is the case.
 - A hint or an intent a query used to reach is out of reach. The word that
   reached it is a form of its needle. That is an end outside the eight. Or a
   stem somebody wrote into `knowledge/` as a curated pattern where the word rule
-  now holds it whole. `bin/cli hints:coverage` names the first kind on its own.
+  now contains it whole. `bin/cli hints:coverage` names the first kind on its
+  own.
 - A path no longer reaches what it reached. The two rules meet in
   `Hints::scoreKeywords()` and nowhere else. So a second caller that matches a
   curated word against paths would get the sentence rule silently.

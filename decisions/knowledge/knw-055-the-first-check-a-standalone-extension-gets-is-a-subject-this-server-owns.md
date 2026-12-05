@@ -16,7 +16,7 @@ coveredBy:
 
 **The corpus states how a session sets up an extension's coding standards. It
 stands beside the static-analysis hint that is the only half of that layer it
-holds today.**
+has today.**
 
 Six feedback, one session, one task: "add a code style fixer to a standalone
 TYPO3 14.3 extension repository". Three of them are the corpus gap seen from
@@ -26,8 +26,8 @@ number the task ended on, which the first call of every workflow reports
 everything but. The last two report what worked, and what they mark is the same
 boundary the fourth one costs at.
 
-The directory is the account no single card carries. `ext-guidedtour` holds
-eight of the ten open feedback. The earlier cluster is a standalone extension
+The directory is the account no single card carries. `ext-guidedtour` has eight
+of the ten open feedback. The earlier cluster is a standalone extension
 repository that gets the installation it had none of
 ([`D-SKL-012`](../task-skills/skl-012-bringing-a-packages-development-installation-into-existence-earns-a-task-skill.md)).
 This one is the same repository that gets the first check it had none of. The
@@ -90,20 +90,20 @@ analyser and nothing else in that layer.
   `MatchedHints` fills it on a miss alone. So the answer that is wrong in the
   most ordinary way is the one that withholds the means to correct itself. The
   session reached the neighbour id only because a skill file names it in prose.
-- **The PHP floor claim holds, and the number is not derivable from the major.**
-  `.checkouts/14.3/typo3/sysext/core/composer.json` requires `"php": "^8.2"`,
-  and so does the mono-repo root; `13.4` is `^8.2`, `12.4` is `^8.1`, `main` is
-  `^8.5`. The file the session actually read is the installed one, and
-  `.environments/e-site-14.3/vendor/typo3/cms-core/composer.json` says `^8.2`
-  there too. `Instance::typo3Version()` already locates that package directory
-  to read `Classes/Information/Typo3Version.php` out of it. So the floor is one
-  further read at a path the server has resolved.
+- **The PHP floor claim is true, and the number is not derivable from the
+  major.** `.checkouts/14.3/typo3/sysext/core/composer.json` requires
+  `"php": "^8.2"`, and so does the mono-repo root; `13.4` is `^8.2`, `12.4` is
+  `^8.1`, `main` is `^8.5`. The file the session actually read is the installed
+  one, and `.environments/e-site-14.3/vendor/typo3/cms-core/composer.json` says
+  `^8.2` there too. `Instance::typo3Version()` already locates that package
+  directory to read `Classes/Information/Typo3Version.php` out of it. So the
+  floor is one further read at a path the server has resolved.
 - **The strength and the cost are the same boundary.** `055658` credits
   `typo3_project_describe` for two things. The environment block that names the
   container's interpreter against the caller's shell, which sent every command
   through DDEV. The explicit empty answers, `commands: []`,
   `artifacts.tests: []`, which turned "add a fixer" into "establish the first
-  check". Both are already what must hold: `R-PRJ-008` holds the first with
+  check". Both are already what must be true: `R-PRJ-008` covers the first with
   three `ProjectTest` methods, `R-PRJ-006` the second with one. Twelve seconds
   earlier, from the same debrief, `055638` reports the one number that same call
   does not carry. That is
@@ -113,9 +113,9 @@ analyser and nothing else in that layer.
 - **The skill's own gap is one sentence wide.** `static-quality.md` says "Keep a
   formatting pass in its own commit, apart from behavioural change" and says
   nothing about the order. `055741` is the case that needs it. A
-  `ci:editorconfig` added onto a tree whose XLF files still hold tabs produces a
-  first commit that fails the check it adds. The session inverted the split and
-  verified it by a run of the checks at the new HEAD.
+  `ci:editorconfig` added onto a tree whose XLF files still contain tabs
+  produces a first commit that fails the check it adds. The session inverted the
+  split and verified it by a run of the checks at the new HEAD.
 - **The package a writer would read the corpus from is in no checkout.** Neither
   the core mono repo nor any of the four environments below `.environments/`
   requires `typo3/coding-standards`. The mono repo carries its own
@@ -150,15 +150,15 @@ analyser and nothing else in that layer.
   by two minors with every check still green.
 - **This change archives `055658`.** It reports no gap, so the ladder has no
   rung for it. What it carries stands above as the boundary, and both fields it
-  asks to keep are already requirements tests hold. It is not a **Confirmed on**
-  anywhere: an account of a run confirms nothing, which is what `D-FBK-018`
-  settled.
+  asks to keep are already requirements that tests check. It is not a
+  **Confirmed on** anywhere: an account of a run confirms nothing, which is what
+  `D-FBK-018` settled.
 - **Four todos for six cards, and the six cards go.** The corpus, the index, the
   field and the skill are four rungs with four reads. One card for all four
   would queue a paragraph nobody can finish. Two todos serve `055715` because
   its two halves are two of them, and `055420` and `055741` name the todo that
   took their card over.
-- **Priority `normal` on three of them, and one session is what holds it
+- **Priority `normal` on three of them, and one session is what keeps it
   there.** `low` is where a card arrives, and all three of these arrived with
   the cost already counted. A layer read out of a vendor tree, a corpus
   neighbour in reach only through a skill file. A number that every check passes
@@ -170,7 +170,7 @@ analyser and nothing else in that layer.
 - **The question about `base.md`'s order goes up rather than to a decision
   here.** Both `055715` and `055741` ask whether a session may shorten the fixed
   five-step order where a skill has already routed the task. That is a wish
-  rather than what holds, and `R-SKL-005` is what a change to it would touch.
+  rather than what is true, and `R-SKL-005` is what a change to it would touch.
   The skill todo carries it in the words the feedback asked it in.
 
 ## Assumed
@@ -228,24 +228,24 @@ the answer and declared `^8.3`. That is neither the core's floor nor the
 container's 8.4. It is a third number above the one it could have declared and
 below the only interpreter it ever ran. The failure the entry described is a
 wrong floor. What it is, is a floor with no relation to anything. So the premise
-holds, the number alone did not take. The remedy the **Wrong if** names, a
+is true, the number alone did not take. The remedy the **Wrong if** names, a
 workflow that says where to look, is not what the session decided.
 [`D-ANS-082`](../answers/ans-082-the-project-answer-states-how-its-three-php-numbers-relate.md)
-carries it instead. The one place that holds all three values states how they
+carries it instead. The one place that has all three values states how they
 stand to each other. The comparison is the work, and a caller charged one
 context per call should not pay a round trip for it.
 
 ## Since then
 
 A session did the corpus research out of an installed `typo3/coding-standards`,
-since the package is in no checkout here. What does not hold is the trap it
-drew, which is what made it rewrite the finder. The finder matches the excluded
-names at any depth and excludes the vendor directory before it reaches the
+since the package is in no checkout here. What is not true is the trap it drew,
+which is what made it rewrite the finder. The finder matches the excluded names
+at any depth and excludes the vendor directory before it reaches the
 configuration. So the exclusion covers a package whose vendor sits under a dot
 directory twice over. What does need a correction is a build directory that is
 neither hidden nor one of those names.
 
-A second feedback's premise holds and its conclusion does not. The hint those
+A second feedback's premise is true and its conclusion does not. The hint those
 six calls went around ranks seventh and the limit cut it. In the index it stands
 near the end, because the index re-reads the corpus by file. The other id it
 names is a different case: nothing in the query's words reaches it. What goes up

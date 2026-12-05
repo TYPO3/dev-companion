@@ -50,7 +50,7 @@ nothing came back at all.
   `documentation testing review readiness` returns `## Testing` alone at
   coverage 0.532. Those are three headings of `core/contribution/rules`, the
   document the feedback's session went on to read whole.
-- The pair holds where the sentence claimed it.
+- The pair is true where the sentence claimed it.
   `breaking change changelog entry`, the query `D-SKL-011` measured, still
   returns `## Breaking Changes`, `## Changed Signatures` and
   `## Changelog Files` at 1.0. The one pair of 1891 that empties is
@@ -119,7 +119,7 @@ nothing came back at all.
 ## Wrong if
 
 - A review asks two subjects in one call and reports the second one absent. Then
-  two is over the bound as well, and what holds is the measured pair rather than
+  two is over the bound as well, and what stays is the measured pair rather than
   a count at all.
 - A later feedback reports a three-subject query that answers whole and the
   split as the cost. Then the corpus grew into the combination, and a session

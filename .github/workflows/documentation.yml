@@ -22,7 +22,7 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
-    # The build takes a minute or two. A renderer that hangs held a runner for
+    # The build takes a minute or two. A renderer that hangs blocked a runner for
     # four hours on 2026-10-02 before GitHub cancelled the job.
     timeout-minutes: 15
     steps:

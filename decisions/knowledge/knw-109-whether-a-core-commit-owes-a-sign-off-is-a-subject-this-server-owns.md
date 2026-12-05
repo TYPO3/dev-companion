@@ -50,8 +50,8 @@ three sources that answer disagree with each other.
   writes a footer, and that page is what answers a footer.
 - What it states is which source asks for it rather than one rule. The core's
   `AGENTS.md` demands it, the hook checks it against nothing, and the merged
-  history barely carries it. All three hold at once, and a caller with only the
-  first emits a trailer a maintainer strikes.
+  history barely carries it. All three are true at once, and a caller with only
+  the first emits a trailer a maintainer strikes.
 - The section names `git commit -s` and `format.signOff` with the hook's own
   treatment of the `Change-Id`. That is the fear that keeps a contributor from
   the trailer on an amend.
@@ -95,7 +95,7 @@ turn this round.
 
 The documentation lookup is not what read it, though the todo asked for it. That
 tool indexes four manuals and the guide is none of them. A second verification
-of the **Evidence** in the bare repository found every line holds.
+of the **Evidence** in the bare repository found every line true.
 
 ## Revoked on 2026-08-24
 

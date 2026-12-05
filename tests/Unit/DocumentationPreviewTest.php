@@ -14,7 +14,7 @@ use TYPO3\DevCompanion\Upkeep\Command\DocumentationPreview;
 
 /**
  * What `bin/cli documentation:preview` is for is the order, so the order is what
- * this holds.
+ * this test checks.
  *
  * Each step is correct on its own and none of the orders is free. The renderer
  * publishes the copy rather than the sources, so a render before the copy write

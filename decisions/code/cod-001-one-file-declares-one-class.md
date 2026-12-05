@@ -26,7 +26,7 @@ there.
 
 ## Decided
 
-- One file, one class, which `StructureTest::everyFileDeclaresOneClass` holds
+- One file, one class, which `StructureTest::everyFileDeclaresOneClass` checks
   rather than a review. The test names two exceptions, and they are not classes
   at all: `bootstrap.php`, which locates the autoloader, and `probe.php`, which
   runs inside somebody else's installation.
@@ -45,8 +45,8 @@ there.
 
 ## Confirmed on 2026-08-22
 
-The rule holds and the **Wrong if** has not fired. Three files read the smallest
-of the four enums below `src/`, so none is the one-caller enum that would have
-asked for an allowed list. One path in **Decided** gets a correction. The second
-exception is `src/Installation/probe.php`, which the test excludes by base name,
-for the reason already given.
+The rule applies and the **Wrong if** has not fired. Three files read the
+smallest of the four enums below `src/`, so none is the one-caller enum that
+would have asked for an allowed list. One path in **Decided** gets a correction.
+The second exception is `src/Installation/probe.php`, which the test excludes by
+base name, for the reason already given.

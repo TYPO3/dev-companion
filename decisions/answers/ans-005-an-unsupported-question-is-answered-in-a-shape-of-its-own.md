@@ -16,9 +16,9 @@ coveredBy:
 which replace the result rather than label it. It is never an MCP tool error.**
 
 `D-ANS-001` kept the result shape and added the reason beside it. A tool that
-holds that shape emits every field the schema requires, and those fields are the
-answer: a count, a flag, a list. The tool had to unsay what they said, so the
-counts and the flags became nullable. That is a shape kept with the numbers
+returns that shape emits every field the schema requires, and those fields are
+the answer: a count, a flag, a list. The tool had to unsay what they said, so
+the counts and the flags became nullable. That is a shape kept with the numbers
 faked out of it. The shape was never the thing worth its keep.
 
 ## Decided

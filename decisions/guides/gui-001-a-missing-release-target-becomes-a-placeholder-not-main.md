@@ -39,8 +39,8 @@ The markers are unmistakable, and the other path was not. A message with both,
 handed back for a check, got "no readiness issues found". `parse()` read each
 placeholder as the answer it stands in for. That is the last moment before a
 push at which anything here can speak, and the guide called the message clean.
-The **Assumed** held for the caller who never checks and failed for the one who
-did. `CommitMessage` drops both placeholders before the checks run now. The
+The **Assumed** was true for the caller who never checks and failed for the one
+who did. `CommitMessage` drops both placeholders before the checks run now. The
 **Wrong if** stays unguarded.
 
 ## Since then
@@ -50,8 +50,8 @@ input the tool never sees the diff for, so a review that passed a whole message
 without it got nothing at all. The caller who has not yet classified the change
 is the one most likely to ask. A placeholder cannot carry it, because the
 answer's place in the subject is the absence of a marker. So the statement has
-to move into the checks. `R-GUI-011` is what must hold, queued rather than made
-because it adds a check code in `src/`.
+to move into the checks. `R-GUI-011` is what must be true, queued rather than
+made because it adds a check code in `src/`.
 
 ## Since then
 

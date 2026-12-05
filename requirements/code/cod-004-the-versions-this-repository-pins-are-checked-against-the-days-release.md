@@ -1,7 +1,7 @@
 ---
 id: R-COD-004
 title: "The versions this repository pins are checked against the day's release"
-status: held
+status: tested
 judged: 2026-08-29
 ---
 
@@ -39,9 +39,9 @@ pinned `actions/checkout@v4`, `actions/setup-node@v4` and node 24, and `ci.yml`
 somebody wrote it, and `D-DOC-019` recorded the node line as the active LTS.
 Nothing here said when a session reads any of them again.
 
-## Held by
+## Tested by
 
-- It is **not guarded**, and no test can hold it. An assertion that names the
+- It is **untested**, and no test can check it. An assertion that names the
   version to pin is the fixed target this forbids. One that reads the network
   fails on the day a release lands rather than on a defect.
 - What stands in for a guard is the rule in `AGENTS.md` and how few files carry

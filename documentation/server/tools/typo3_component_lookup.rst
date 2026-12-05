@@ -17,7 +17,7 @@ installed sources, the bundled version-bound snapshot answers. Returns markup,
 classes, custom properties, and every source used. Which of those answered, and
 which core revision the bundled one comes from, is typo3_snapshot_scope. A class
 the query names outright gets an answer even where the answer withholds its
-entry for the target version. That answer is a name and the versions it holds
+entry for the target version. That answer is a name and the versions it is true
 on, never markup. Answers from: packages, knowledge.
 
 .. facts::
@@ -36,8 +36,8 @@ Takes
     # Component name, class, or topic, for example badge, card, search box, or
     # input-group. Omit to list the catalog.
     query: string  # optional
-    # The TYPO3 version the markup has to hold for, for example "13.4" or "14". The
-    # answer withholds components nobody verified there. A class the query names
+    # The TYPO3 version the markup has to be true for, for example "13.4" or "14".
+    # The answer withholds components nobody verified there. A class the query names
     # still gets an answer where somebody verified the class list alone there.
     # Defaults to the version of the installation this server started in. Where
     # there is none, the whole catalog comes back and every entry carries the
@@ -54,8 +54,8 @@ Answers with
     # installation. Null means the answer withheld nothing and every entry carries
     # the versions somebody verified it on.
     targetVersion: integer or null  # optional
-    # How many components hold on the target version. Ones withheld for it are in
-    # withheld, not here.
+    # How many components are true on the target version. Ones withheld for it are
+    # in withheld, not here.
     matchCount: integer
     components:
       - name: string
@@ -107,14 +107,14 @@ Answers with
         # contractVersion when the installed styleguide has no example that matches
         # and bundled markup is the fallback.
         describesVersion: string
-        # The first TYPO3 major this entry holds on, or null when it holds on every
-        # covered version.
+        # The first TYPO3 major this entry is true on, or null when it is true on
+        # every covered version.
         since: integer or null  # optional
-        # The last TYPO3 major this entry holds on, or null when nothing has
+        # The last TYPO3 major this entry is true on, or null when nothing has
         # replaced it.
         until: integer or null  # optional
-        # The same range as a sentence, empty when the entry holds on every covered
-        # version.
+        # The same range as a sentence, empty when the entry is true on every
+        # covered version.
         verifiedOn: string
     # Components this catalog has and nobody verified on the target version. The
     # answer leaves them out of components. An empty answer here means "not verified
@@ -125,14 +125,14 @@ Answers with
         # What to verify the entry against on the target version.
         sassPaths: [string]  # optional
         demoPath: string or null  # optional
-        # The first TYPO3 major this entry holds on, or null when it holds on every
-        # covered version.
+        # The first TYPO3 major this entry is true on, or null when it is true on
+        # every covered version.
         since: integer or null  # optional
-        # The last TYPO3 major this entry holds on, or null when nothing has
+        # The last TYPO3 major this entry is true on, or null when nothing has
         # replaced it.
         until: integer or null  # optional
-        # The same range as a sentence, empty when the entry holds on every covered
-        # version.
+        # The same range as a sentence, empty when the entry is true on every
+        # covered version.
         verifiedOn: string
     # Classes the query named that somebody verified on the target version although
     # not their entry, each with where it sits. No markup and no custom properties,
@@ -148,19 +148,19 @@ Answers with
         # the root element itself, below is an element inside it. Null where no
         # selector places it, which is not a licence to put it anywhere.
         position: string or null
-        # What the core styles inside this class on this version: what it may hold,
-        # never what it requires.
+        # What the core styles inside this class on this version: what it may
+        # contain, never what it requires.
         stylesWithin: [string]
         # Where the core writes it.
         sassPaths: [string]
-        # The first TYPO3 major this entry holds on, or null when it holds on every
-        # covered version.
+        # The first TYPO3 major this entry is true on, or null when it is true on
+        # every covered version.
         since: integer or null  # optional
-        # The last TYPO3 major this entry holds on, or null when nothing has
+        # The last TYPO3 major this entry is true on, or null when nothing has
         # replaced it.
         until: integer or null  # optional
-        # The same range as a sentence, empty when the entry holds on every covered
-        # version.
+        # The same range as a sentence, empty when the entry is true on every
+        # covered version.
         verifiedOn: string
     # Custom elements the query named that a styleguide demo writes on the target
     # version. An element carries its own position, so where one exists it is the
@@ -171,14 +171,14 @@ Answers with
         tag: string
         # The TypeScript file that declares it in the core.
         source: string
-        # The first TYPO3 major this entry holds on, or null when it holds on every
-        # covered version.
+        # The first TYPO3 major this entry is true on, or null when it is true on
+        # every covered version.
         since: integer or null  # optional
-        # The last TYPO3 major this entry holds on, or null when nothing has
+        # The last TYPO3 major this entry is true on, or null when nothing has
         # replaced it.
         until: integer or null  # optional
-        # The same range as a sentence, empty when the entry holds on every covered
-        # version.
+        # The same range as a sentence, empty when the entry is true on every
+        # covered version.
         verifiedOn: string
     checklist:  # optional
       title: string
@@ -215,13 +215,13 @@ Answers with
 Answered
 --------
 
-Recorded on 2026-09-23 by ``bin/cli tools:record``. Answered against
-core-checkout, TYPO3 14.3.8-dev, the 14.3 core checkout below .checkouts/. Its
+Recorded on 2026-12-05 by ``bin/cli tools:record``. Answered against
+core-checkout, TYPO3 14.3.11-dev, the 14.3 core checkout below .checkouts/. Its
 console is out of reach: <installation> has no TYPO3 console — none of
 bin/typo3, vendor/bin/typo3 exists. Its dependencies are not installed —
 vendor/autoload.php is not there either, and composer install writes both.
 Nothing checks what is below this heading; everything above it is derived from
-the class that answers the call, and ``bin/cli tools:check`` holds it.
+the class that answers the call, and ``bin/cli tools:check`` checks it.
 
 components: list
 ~~~~~~~~~~~~~~~~
@@ -262,7 +262,7 @@ Called with:
             - table — Tables
             - tree — Trees
 
-            Component contract: installed TYPO3 14.3.8-dev packages. Names, summaries, keywords, and fallback markup come from the curated catalog; classes and custom properties come from EXT:backend/Resources/Public/Css/backend.css, and an installed styleguide example replaces the fallback markup where available.
+            Component contract: installed TYPO3 14.3.11-dev packages. Names, summaries, keywords, and fallback markup come from the curated catalog; classes and custom properties come from EXT:backend/Resources/Public/Css/backend.css, and an installed styleguide example replaces the fallback markup where available.
 
     .. tab:: Data
 
@@ -308,8 +308,8 @@ Called with:
                             "EXT:styleguide/Resources/Private/Templates/Backend/Components/FlashMessages.fluid.html"
                         ],
                         "markupSource": "installation",
-                        "contractVersion": "14.3.8-dev",
-                        "describesVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
+                        "describesVersion": "14.3.11-dev",
                         "since": 13,
                         "until": null,
                         "verifiedOn": "TYPO3 v13 and newer"
@@ -339,8 +339,8 @@ Called with:
                             "EXT:styleguide/Resources/Private/Templates/Backend/Components/Avatar.fluid.html"
                         ],
                         "markupSource": "installation",
-                        "contractVersion": "14.3.8-dev",
-                        "describesVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
+                        "describesVersion": "14.3.11-dev",
                         "since": null,
                         "until": null,
                         "verifiedOn": ""
@@ -381,8 +381,8 @@ Called with:
                             "EXT:styleguide/Resources/Private/Templates/Backend/Components/Badges.fluid.html"
                         ],
                         "markupSource": "installation",
-                        "contractVersion": "14.3.8-dev",
-                        "describesVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
+                        "describesVersion": "14.3.11-dev",
                         "since": 13,
                         "until": null,
                         "verifiedOn": "TYPO3 v13 and newer"
@@ -414,8 +414,8 @@ Called with:
                             "EXT:styleguide/Resources/Private/Templates/Backend/Components/Breadcrumbs.fluid.html"
                         ],
                         "markupSource": "installation",
-                        "contractVersion": "14.3.8-dev",
-                        "describesVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
+                        "describesVersion": "14.3.11-dev",
                         "since": 14,
                         "until": null,
                         "verifiedOn": "TYPO3 v14 and newer"
@@ -463,8 +463,8 @@ Called with:
                             "EXT:styleguide/Resources/Private/Templates/Backend/Components/Buttons.fluid.html"
                         ],
                         "markupSource": "installation",
-                        "contractVersion": "14.3.8-dev",
-                        "describesVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
+                        "describesVersion": "14.3.11-dev",
                         "since": 13,
                         "until": null,
                         "verifiedOn": "TYPO3 v13 and newer"
@@ -491,7 +491,7 @@ Called with:
                             "Build/Sources/Sass/component/_button-group.scss"
                         ],
                         "markupSource": "catalog",
-                        "contractVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
                         "describesVersion": "15.0",
                         "since": 14,
                         "until": null,
@@ -541,8 +541,8 @@ Called with:
                             "EXT:styleguide/Resources/Private/Templates/Backend/Components/Cards.fluid.html"
                         ],
                         "markupSource": "installation",
-                        "contractVersion": "14.3.8-dev",
-                        "describesVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
+                        "describesVersion": "14.3.11-dev",
                         "since": 13,
                         "until": null,
                         "verifiedOn": "TYPO3 v13 and newer"
@@ -588,11 +588,11 @@ Called with:
                             "Build/Sources/Sass/component/_dropdown.scss"
                         ],
                         "markupSource": "catalog",
-                        "contractVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
                         "describesVersion": "15.0",
-                        "since": 13,
+                        "since": 14,
                         "until": null,
-                        "verifiedOn": "TYPO3 v13 and newer"
+                        "verifiedOn": "TYPO3 v14 and newer"
                     },
                     {
                         "name": "form",
@@ -708,8 +708,8 @@ Called with:
                             "EXT:styleguide/Resources/Private/Templates/Backend/Components/Form.fluid.html"
                         ],
                         "markupSource": "installation",
-                        "contractVersion": "14.3.8-dev",
-                        "describesVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
+                        "describesVersion": "14.3.11-dev",
                         "since": 14,
                         "until": null,
                         "verifiedOn": "TYPO3 v14 and newer"
@@ -753,8 +753,8 @@ Called with:
                             "EXT:styleguide/Resources/Private/Templates/Backend/Components/Checkboxes.fluid.html"
                         ],
                         "markupSource": "installation",
-                        "contractVersion": "14.3.8-dev",
-                        "describesVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
+                        "describesVersion": "14.3.11-dev",
                         "since": 14,
                         "until": null,
                         "verifiedOn": "TYPO3 v14 and newer"
@@ -791,8 +791,8 @@ Called with:
                             "EXT:styleguide/Resources/Private/Templates/Backend/Components/Infobox.fluid.html"
                         ],
                         "markupSource": "installation",
-                        "contractVersion": "14.3.8-dev",
-                        "describesVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
+                        "describesVersion": "14.3.11-dev",
                         "since": 13,
                         "until": null,
                         "verifiedOn": "TYPO3 v13 and newer"
@@ -834,7 +834,7 @@ Called with:
                             "Build/Sources/Sass/component/forms/_input-group.scss"
                         ],
                         "markupSource": "catalog",
-                        "contractVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
                         "describesVersion": "15.0",
                         "since": 13,
                         "until": null,
@@ -863,8 +863,8 @@ Called with:
                             "EXT:styleguide/Resources/Private/Templates/Backend/Components/ListGroups.fluid.html"
                         ],
                         "markupSource": "installation",
-                        "contractVersion": "14.3.8-dev",
-                        "describesVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
+                        "describesVersion": "14.3.11-dev",
                         "since": 14,
                         "until": null,
                         "verifiedOn": "TYPO3 v14 and newer"
@@ -886,6 +886,7 @@ Called with:
                             "modal-footer",
                             "modal-header",
                             "modal-header-close",
+                            "modal-header-title",
                             "modal-height-default",
                             "modal-height-full",
                             "modal-height-large",
@@ -935,8 +936,8 @@ Called with:
                             "EXT:styleguide/Resources/Private/Templates/Backend/Components/Modal.fluid.html"
                         ],
                         "markupSource": "installation",
-                        "contractVersion": "14.3.8-dev",
-                        "describesVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
+                        "describesVersion": "14.3.11-dev",
                         "since": 14,
                         "until": null,
                         "verifiedOn": "TYPO3 v14 and newer"
@@ -968,8 +969,8 @@ Called with:
                             "EXT:styleguide/Resources/Private/Templates/Backend/Components/Navs.fluid.html"
                         ],
                         "markupSource": "installation",
-                        "contractVersion": "14.3.8-dev",
-                        "describesVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
+                        "describesVersion": "14.3.11-dev",
                         "since": 14,
                         "until": null,
                         "verifiedOn": "TYPO3 v14 and newer"
@@ -996,8 +997,8 @@ Called with:
                             "EXT:styleguide/Resources/Private/Templates/Backend/Components/Pagination.fluid.html"
                         ],
                         "markupSource": "installation",
-                        "contractVersion": "14.3.8-dev",
-                        "describesVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
+                        "describesVersion": "14.3.11-dev",
                         "since": 13,
                         "until": null,
                         "verifiedOn": "TYPO3 v13 and newer"
@@ -1060,7 +1061,7 @@ Called with:
                             "EXT:styleguide/Resources/Private/Templates/Backend/Components/Panels.fluid.html"
                         ],
                         "markupSource": "catalog",
-                        "contractVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
                         "describesVersion": "15.0",
                         "since": 14,
                         "until": null,
@@ -1081,8 +1082,8 @@ Called with:
                             "EXT:styleguide/Resources/Private/Templates/Backend/Components/ProgressIndicators.fluid.html"
                         ],
                         "markupSource": "installation",
-                        "contractVersion": "14.3.8-dev",
-                        "describesVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
+                        "describesVersion": "14.3.11-dev",
                         "since": 13,
                         "until": null,
                         "verifiedOn": "TYPO3 v13 and newer"
@@ -1107,8 +1108,8 @@ Called with:
                             "EXT:styleguide/Resources/Private/Templates/Backend/Components/Select.fluid.html"
                         ],
                         "markupSource": "installation",
-                        "contractVersion": "14.3.8-dev",
-                        "describesVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
+                        "describesVersion": "14.3.11-dev",
                         "since": 13,
                         "until": null,
                         "verifiedOn": "TYPO3 v13 and newer"
@@ -1146,7 +1147,7 @@ Called with:
                             "Build/Sources/Sass/component/_status-indicator.scss"
                         ],
                         "markupSource": "catalog",
-                        "contractVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
                         "describesVersion": "15.0",
                         "since": 14,
                         "until": null,
@@ -1199,8 +1200,8 @@ Called with:
                             "EXT:styleguide/Resources/Private/Templates/Backend/Components/Tables.fluid.html"
                         ],
                         "markupSource": "installation",
-                        "contractVersion": "14.3.8-dev",
-                        "describesVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
+                        "describesVersion": "14.3.11-dev",
                         "since": 14,
                         "until": null,
                         "verifiedOn": "TYPO3 v14 and newer"
@@ -1271,8 +1272,8 @@ Called with:
                             "EXT:styleguide/Resources/Private/Templates/Backend/Components/Trees.fluid.html"
                         ],
                         "markupSource": "installation",
-                        "contractVersion": "14.3.8-dev",
-                        "describesVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
+                        "describesVersion": "14.3.11-dev",
                         "since": 13,
                         "until": null,
                         "verifiedOn": "TYPO3 v13 and newer"
@@ -1289,7 +1290,7 @@ Called with:
                     "commit": "4c8b38b2dd07856c3e2666fbdfd77beead87ffe0",
                     "verifiedAt": "2026-07-28",
                     "verifyCommand": "bin/cli components:paths /path/to/typo3-core-checkout",
-                    "installedVersion": "14.3.8-dev",
+                    "installedVersion": "14.3.11-dev",
                     "skew": null
                 },
                 "owed": []
@@ -1371,7 +1372,7 @@ Called with:
 
             Answered from installed TYPO3 v14 package evidence; an indexed component absent there is withheld.
 
-            Component contract: installed TYPO3 14.3.8-dev packages. Names, summaries, keywords, and fallback markup come from the curated catalog; classes and custom properties come from EXT:backend/Resources/Public/Css/backend.css, and an installed styleguide example replaces the fallback markup where available.
+            Component contract: installed TYPO3 14.3.11-dev packages. Names, summaries, keywords, and fallback markup come from the curated catalog; classes and custom properties come from EXT:backend/Resources/Public/Css/backend.css, and an installed styleguide example replaces the fallback markup where available.
 
     .. tab:: Data
 
@@ -1467,8 +1468,8 @@ Called with:
                             "EXT:styleguide/Resources/Private/Templates/Backend/Components/Badges.fluid.html"
                         ],
                         "markupSource": "installation",
-                        "contractVersion": "14.3.8-dev",
-                        "describesVersion": "14.3.8-dev",
+                        "contractVersion": "14.3.11-dev",
+                        "describesVersion": "14.3.11-dev",
                         "since": 13,
                         "until": null,
                         "verifiedOn": "TYPO3 v13 and newer"
@@ -1504,7 +1505,7 @@ Called with:
                     "commit": "4c8b38b2dd07856c3e2666fbdfd77beead87ffe0",
                     "verifiedAt": "2026-07-28",
                     "verifyCommand": "bin/cli components:paths /path/to/typo3-core-checkout",
-                    "installedVersion": "14.3.8-dev",
+                    "installedVersion": "14.3.11-dev",
                     "skew": null
                 },
                 "owed": []
@@ -1528,7 +1529,7 @@ Called with:
         .. code-block:: text
 
             No TYPO3 component matched "quantumflux". Try a component name (badge, card), a class (input-group), or a topic (search box). The installed packages were checked, but the searchable component index remains curated; inspect the installed backend CSS for an uncatalogued class.
-            Component contract: installed TYPO3 14.3.8-dev packages. Names, summaries, keywords, and fallback markup come from the curated catalog; classes and custom properties come from EXT:backend/Resources/Public/Css/backend.css, and an installed styleguide example replaces the fallback markup where available.
+            Component contract: installed TYPO3 14.3.11-dev packages. Names, summaries, keywords, and fallback markup come from the curated catalog; classes and custom properties come from EXT:backend/Resources/Public/Css/backend.css, and an installed styleguide example replaces the fallback markup where available.
 
     .. tab:: Data
 
@@ -1550,7 +1551,7 @@ Called with:
                     "commit": "4c8b38b2dd07856c3e2666fbdfd77beead87ffe0",
                     "verifiedAt": "2026-07-28",
                     "verifyCommand": "bin/cli components:paths /path/to/typo3-core-checkout",
-                    "installedVersion": "14.3.8-dev",
+                    "installedVersion": "14.3.11-dev",
                     "skew": null
                 },
                 "owed": []

@@ -43,7 +43,7 @@ final class Fetch
 
     /**
      * The handle every read of this instance goes through, once there has been
-     * one. It is what holds the connection open between them; a caller that
+     * one. It is what keeps the connection open between them; a caller that
      * wants a fresh connection takes a fresh `Fetch`.
      */
     private ?\CurlHandle $handle = null;

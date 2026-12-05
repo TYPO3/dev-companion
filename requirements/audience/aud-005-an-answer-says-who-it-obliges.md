@@ -1,8 +1,8 @@
 ---
 id: R-AUD-005
 title: 'An answer says who it obliges'
-status: held
-heldBy:
+status: tested
+testedBy:
   - HintsTest::oneCoreObligationInATransferableHintIsMarkedOnItsOwn
   - HintsTest::whatOnlyBindsACorePatchSaysSoOutsideTheCore
   - VersionsTest::whoIsObligedIsWrittenAsDataToo

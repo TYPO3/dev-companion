@@ -1,9 +1,9 @@
 ---
 id: R-ANS-014
 title: 'A registration is answered wherever it is declared'
-status: held
+status: tested
 restsOn: [D-ANS-014, D-ANS-019]
-heldBy:
+testedBy:
   - ProjectTest::aFlexFormBoundThroughACallThisDoesNotReadIsStillReported
   - ProjectTest::aFormSetIsAnsweredWithTheDefinitionsItStores
   - ProjectTest::aSiteSetIsAnsweredByTheFilesCoreReadsItFor
@@ -30,7 +30,7 @@ is reachable from a file the answer already opens or already names:
 - The form storage an extension registers, both ways in, and the form
   definitions in it.
 
-A session established which of those hold across the covered majors against
+A session established which of those are true across the covered majors against
 `.checkouts/` at 12.4, 13.4 and 14.3 before it wrote anything. Each of the three
 moved inside that range.
 [`D-ANS-019`](../../decisions/answers/ans-019-three-registration-kinds-are-read-the-way-core-reads-them.md)

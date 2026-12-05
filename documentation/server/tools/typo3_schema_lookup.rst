@@ -9,7 +9,7 @@ List the columns TYPO3 derives for a table from its TCA. That is uid, pid, the
 timestamps, the delete and disable fields, the language and versioning columns,
 and one column per TCA field. Each comes with the Doctrine type it gets, whether
 it is NOT NULL, and the default the core gives it. That is the DDL side of a TCA
-configuration. It is what column this field produces, whether it can hold SQL
+configuration. It is what column this field produces, whether it can contain SQL
 NULL, and what it stores when nothing writes to it. Those are also exactly the
 columns an ext_tables.sql does not have to declare, so this is what you check a
 redundant declaration against. It asks the booted installation about a table
@@ -19,10 +19,10 @@ derives the same columns, so a test extension leaves them out of its
 ext_tables.sql too. It describes what TYPO3 creates, never what the database has
 now, and it says so rather than answers empty when it cannot boot. It is about
 the shape of the table and not about what is in it. How many rows one of this
-project's own tables holds and what they are is typo3_record_lookup. A type=flex
-column is one column here and a data structure elsewhere: what this installation
-resolves it to, sheet by sheet, is typo3_flexform_lookup. Answers from:
-installation.
+project's own tables contains and what they are is typo3_record_lookup. A
+type=flex column is one column here and a data structure elsewhere: what this
+installation resolves it to, sheet by sheet, is typo3_flexform_lookup. Answers
+from: installation.
 
 .. facts::
 
@@ -159,9 +159,9 @@ The answer carries exactly one of these sets of fields:
 Answered
 --------
 
-Recorded on 2026-09-23 by ``bin/cli tools:record``. Of two working directories,
+Recorded on 2026-12-05 by ``bin/cli tools:record``. Of two working directories,
 because what this server answers depends on the one a client stands in. Neither
-fills the whole surface. Answered against core-checkout, TYPO3 14.3.8-dev, the
+fills the whole surface. Answered against core-checkout, TYPO3 14.3.11-dev, the
 14.3 core checkout below .checkouts/. Its console is out of reach:
 <installation> has no TYPO3 console — none of bin/typo3, vendor/bin/typo3
 exists. Its dependencies are not installed — vendor/autoload.php is not there
@@ -171,7 +171,7 @@ console answers. The tools that declare ``answeredBy`` carry an answer from
 each, under a heading that names which. Every other answer comes from the first
 alone, because nothing in it would differ. Nothing checks what is below this
 heading; everything above it is derived from the class that answers the call,
-and ``bin/cli tools:check`` holds it.
+and ``bin/cli tools:check`` checks it.
 
 schema: one table
 ~~~~~~~~~~~~~~~~~

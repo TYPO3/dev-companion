@@ -7,7 +7,7 @@ status: confirmed
 
 # D-EVI-002 — A skill crossing is read rather than run
 
-**The skill text and the contract case read by hand hold that a session hands
+**The skill text and the contract case read by hand check that a session hands
 over from one task skill to another.**
 
 No forward run will exist to produce it.
@@ -31,8 +31,8 @@ alone.
 ## Decided
 
 - `SkillTest::backendModuleDocumentationIsAnExplicitSkillTransition` and
-  `SKILL-07` read by hand still hold the crossing, and `R-SKL-003` says so in as
-  many words. Rejected: a fourth forward scenario in the shape of an
+  `SKILL-07` read by hand still check the crossing, and `R-SKL-003` says so in
+  as many words. Rejected: a fourth forward scenario in the shape of an
   implementation task. `D-EVI-001` admits only an open review as forward
   evidence. Nobody can rely on a prompt broad enough to qualify to reach this
   boundary at all. One that could would name the route, which is the thing that

@@ -27,7 +27,7 @@ what that variable is or what comes back from a field on it.
   `mod.web_layout.tt_content.preview.<CType>` and the TypoScript beside it. It
   carries no version range, so it also cannot say that v14 changed what the
   template gets.
-- The feedback's claims about TYPO3 hold. `.checkouts/14.3` has
+- The feedback's claims about TYPO3 are true. `.checkouts/14.3` has
   `Documentation/Changelog/14.0/Breaking-92434-UseRecordAPIInPageModulePreviewRendering.rst`,
   and `Core\Domain\Record` declares only `get()` and `has()`, inherited from
   `Psr\Container\ContainerInterface` through `RecordInterface` — no `__get`, no
@@ -75,7 +75,7 @@ what that variable is or what comes back from a field on it.
   pointer to `typo3_changelog_lookup` on `content-elements` rather than a
   statement of its own.
 - What a field resolves to turns out to depend on the TCA of that field rather
-  than on the Record API. So no single statement holds for "a relation in a
+  than on the Record API. So no single statement is true for "a relation in a
   preview". The hint then has to name which field types resolve to records and
   which stay a string, or say nothing.
 
@@ -106,5 +106,6 @@ statements differ in what binds them. What `{record}` is moved in 14 and needs a
 By the work this entry queued: its headline said the fact was absent from this
 server, and it landed the same day. An entry a reader may build on has to be one
 whose headline is true when they read it. The account above stays where it is,
-and `D-KNW-020` holds from here. This entry's **Wrong if** were both about what
-the todo would find, so nobody could go back to either once it had found it.
+and `D-KNW-020` applies from here. This entry's **Wrong if** were both about
+what the todo would find, so nobody could go back to either once it had found
+it.

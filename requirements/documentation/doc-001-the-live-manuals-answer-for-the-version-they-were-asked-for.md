@@ -1,8 +1,8 @@
 ---
 id: R-DOC-001
 title: 'The live manuals answer for the version they were asked for'
-status: held
-heldBy:
+status: tested
+testedBy:
   - DocumentationTest
   - PermalinkTest
   - PermalinkTest::aManualServedFromAnotherBranchSaysWhichOneAnswered
@@ -25,7 +25,7 @@ audience and bound data, and does not replace them. The manuals in the search
 are the ones a question can be about, TCA among them. The search reads the index
 the way the rest of this server searches. A term is worth what it separates one
 page from the others, and the search takes a compound name apart on both sides.
-A table of contents holds page titles, so `AssetCollector` and
+A table of contents lists page titles, so `AssetCollector` and
 `FunctionalTestCase` appear in it nowhere. The pages that answer them carry the
 title of their subject, which is assets and functional tests. A caller can pass
 a canonical result URL back with the same target version. Then the page comes

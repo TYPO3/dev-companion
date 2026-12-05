@@ -1,9 +1,9 @@
 ---
 id: R-GUI-011
 title: 'A readiness answer names the classification it was not given'
-status: held
+status: tested
 restsOn: [D-GUI-001]
-heldBy:
+testedBy:
   - CommitMessageGuideTest::aCheckedMessageSaysTheClassificationWasAssumed
   - CommitMessageTest::aClassificationNobodyGaveIsNamedInTheChecks
   - CommitMessageTest::aClassificationTheCallerGaveIsNotAskedAboutAgain

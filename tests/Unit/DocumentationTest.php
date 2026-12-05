@@ -333,7 +333,7 @@ final class DocumentationTest extends TestCase
      * elsewhere. So a search that built every base the same way reached three
      * books, none of which documents a ViewHelper. Whichever of them carried
      * the word answered the question (`D-ANS-023`). A base that is wrong is
-     * silent: the index does not answer and the book is absent. So this holds
+     * silent: the index does not answer and the book is absent. So this test checks
      * that the search reaches its pages, and reaches them at their own base —
      * `D-ANS-026`.
      */
@@ -406,7 +406,7 @@ final class DocumentationTest extends TestCase
     }
 
     /**
-     * A tag named after a word the stopword list holds reaches its page too.
+     * A tag named after a word the stopword list contains reaches its page too.
      * `f:then` is one term or none, and the list is what it is because "then"
      * says nothing in a sentence. That is not what it does behind a namespace
      * prefix (`D-ANS-047`).
@@ -467,7 +467,7 @@ final class DocumentationTest extends TestCase
     }
 
     /**
-     * The property name a caller holds, which no table of contents carries.
+     * The property name a caller has, which no table of contents carries.
      *
      * A session needed one sentence about `columnsOverrides` and spent three
      * calls on it. The manual that documents that property is a handful of
@@ -1032,7 +1032,7 @@ final class DocumentationTest extends TestCase
                 'ContentObjects/Case/Index.html' => 'CASE',
                 // The two pages `f:if` used to get as its answer. That book
                 // titles a function page after the function, so the corpus
-                // holds three pages titled `if` and only the book tells them
+                // contains three pages titled `if` and only the book tells them
                 // apart.
                 'Functions/If.html' => 'if',
                 'Guide/TypoScriptFunctions/If/Index.html' => 'if',
@@ -1197,7 +1197,7 @@ final class DocumentationTest extends TestCase
      * `ToolContractTest` drives the same entries. So a host that is down has to
      * come back as an answer rather than as a red build (`D-DOC-008`).
      *
-     * This holds the data half, on both modes. The text half is the one branch
+     * This test checks the data half, on both modes. The text half is the one branch
      * every unavailable answer shares, and the entry that asks for TYPO3 999
      * already drives it and reaches nothing.
      */

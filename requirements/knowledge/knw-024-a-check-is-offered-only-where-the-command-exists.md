@@ -1,8 +1,8 @@
 ---
 id: R-KNW-024
 title: 'A check is offered only where the command exists'
-status: held
-heldBy:
+status: tested
+testedBy:
   - HintsTest::theSuiteListItselfIsFilteredByTheBranchItIsAskedFor
   - KnowledgeTest::noProseDocumentNamesACheckOnlySomeBranchesHave
 ---
@@ -32,8 +32,8 @@ during the unification of the obligation vocabulary. A 13.4 core contributor who
 asked about labels got `runTests.sh -s checkIntegrityXliff`, which arrives in 14
 (2026-07-30).
 
-## Held by
+## Tested by
 
-- `bin/cli catalog:check`, which reads the range each suite holds on out of the
-  `runTests.sh` of every covered branch. No test may reach `.checkouts/`, and
-  the numbers these three tests filter by are a claim about that script.
+- `bin/cli catalog:check`, which reads the range each suite is true on out of
+  the `runTests.sh` of every covered branch. No test may reach `.checkouts/`,
+  and the numbers these three tests filter by are a claim about that script.

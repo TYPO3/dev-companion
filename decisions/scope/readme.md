@@ -16,10 +16,10 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-SCO-010`][D-SCO-010] — All three `typo3` namespaces are kept · 2026-08-04
 - [`D-SCO-011`][D-SCO-011] — A tool that describes one thing carries `describe` · 2026-08-04
 - [`D-SCO-009`][D-SCO-009] — The brief is one brief · 2026-08-02
-- [`D-SCO-002`][D-SCO-002] — A core-only intent asks for evidence, not for silence · 2026-07-29 · confirmed
-- [`D-SCO-003`][D-SCO-003] — What is core-only is decided per line, by what it names · 2026-07-29 · confirmed
-- [`D-SCO-005`][D-SCO-005] — The installation is evidence about the task, and the weakest kind · 2026-07-29 · confirmed
-- [`D-SCO-006`][D-SCO-006] — Every surface says who this server answers for · 2026-07-29 · confirmed
+- [`D-SCO-002`][D-SCO-002] — A core-only intent asks for evidence, not for silence · 2026-07-29
+- [`D-SCO-003`][D-SCO-003] — What is core-only is decided per line, by what it names · 2026-07-29
+- [`D-SCO-005`][D-SCO-005] — The installation is evidence about the task, and the weakest kind · 2026-07-29
+- [`D-SCO-006`][D-SCO-006] — Every surface says who this server answers for · 2026-07-29
 
 [D-SCO-018]: sco-018-a-patch-from-review-is-core-work.md
 [D-SCO-017]: sco-017-the-root-manifest-belongs-to-the-repository-the-session-stands-in.md

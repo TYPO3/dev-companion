@@ -21,8 +21,8 @@ what this entry records.
 
 - The order closed on what it did not reach and opened on nothing.
   `typo3-extension-health` carried the front block for its own audit.
-  `SkillTest::theBaseIsEstablishedBeforeTheCheckoutIsOpened` holds that for
-  `R-SKL-004`, and `REVIEW-01` grades it. So nothing held a body that did not
+  `SkillTest::theBaseIsEstablishedBeforeTheCheckoutIsOpened` checks that for
+  `R-SKL-004`, and `REVIEW-01` grades it. So nothing checked a body that did not
   happen to say it.
 - The crossings say where a session stops at another owner's files.
   `typo3-extension-health` has its finding list agreed before anything changes.
@@ -44,13 +44,13 @@ what this entry records.
   2026-09-01. The second came with the reason that a deletion in somebody else's
   checkout is the one act nothing here can put back.
 - `SkillTest::theOrderSaysWhatItEstablishedBeforeTheReading` and
-  `SkillTest::theFilesAChangeWillTouchAreNamedBeforeTheFirstEdit` hold the two
+  `SkillTest::theFilesAChangeWillTouchAreNamedBeforeTheFirstEdit` check the two
   statements and where each stands, both seen to fail against the base without
   them.
 
 ## Assumed
 
-- That the front block stays a few lines. The rule holds it to what the four
+- That the front block stays a few lines. The rule limits it to what the four
   calls answered. A block that grows into a summary of the read is the second
   report this entry stands against.
 - That the client's own permission layer is not already the whole of the second

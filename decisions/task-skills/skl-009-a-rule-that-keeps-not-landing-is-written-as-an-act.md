@@ -79,7 +79,7 @@ ever produced it.
 ## Confirmed on 2026-08-03
 
 The fifth recorded run wrote the list out where three before it read the old
-sentence and produced nothing. So neither of the first two **Wrong if** holds
+sentence and produced nothing. So neither of the first two **Wrong if** fired
 and the placement kept in reserve is not what the run needed. The second has a
 better answer than its question. The hint call stayed uncalled after the removal
 of the paragraph beside it, and the run's own answer says why. The hints came
@@ -97,6 +97,6 @@ strongest of `typo3_hint_lookup`'s hints for those paths, quoted statement for
 statement. The lookup answers with three more. So the citation was right and the
 gap is a sentence in the brief that says whose the hints are, which
 [`D-GUI-007`](../guides/gui-007-the-brief-carries-a-selection-of-the-hints-and-says-whose-they-are.md)
-adds. The read above holds for this task and does not generalise. The four that
-came back were the ones the findings rested on. The three the call would have
-added are the reason it stays in the skill.
+adds. The read above is true for this task and does not generalise. The four
+that came back were the ones the findings rested on. The three the call would
+have added are the reason it stays in the skill.

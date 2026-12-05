@@ -1,14 +1,14 @@
 ---
 id: R-ANS-029
 title: 'An answer that names a record says enough of it to judge whether to open it'
-status: held
+status: tested
 restsOn: [D-ANS-064, D-ANS-069]
-heldBy:
+testedBy:
   - ForgeTest::aQueryUrlNamesNoChangeAndIsNotReportedAsOne
   - ForgeTest::aRelationCarriesEnoughOfTheOtherIssueToJudgeWhetherToReadIt
   - ForgeTest::aRelationTheFillCouldNotReachIsStillTheRelationThatWasFiled
   - ForgeTest::aReviewChangeIsLiftedOutOfTheProseThatCarriesIt
-  - ForgeTest::aRowSaysWhetherTheReviewServerHoldsAChangeThatNamesIt
+  - ForgeTest::aRowSaysWhetherTheReviewServerHasAChangeThatNamesIt
   - ForgeTest::theRelationsOfAWholePageAreFilledInOneCall
   - GerritTest::aChangeCarriesTheIssuesItsCommitMessageNames
 ---
@@ -51,8 +51,8 @@ server whose commit message names it, asked of Gerrit in one query per twelve
 rows. The journal that carries a change reference is not in the index answer at
 all (`D-ANS-069`).
 
-## Held by
+## Tested by
 
 What no test reaches is the general form, every answer that names a record this
-server can read. Tests hold the fields the feedback named; a further one that
+server can read. Tests check the fields the feedback named; a further one that
 arrives gets a test when somebody writes it.

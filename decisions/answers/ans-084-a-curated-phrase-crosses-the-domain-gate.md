@@ -28,7 +28,7 @@ answer.
   twelve of the sweep and the recorded misses beside them, every hint title, and
   every forward and contract prompt, before and after.
 - Any curated pattern past the gate crosses on 39 of them. It displaces rather
-  than adds, because an answer holds six. One word of
+  than adds, because an answer has six. One word of
   `css-icon-text-layout-stability`, "label", "icon", pushes
   `site-set-labels-and-layouts` and `extbase` out of five label and language
   answers.
@@ -69,7 +69,8 @@ answer.
   of a corpus written by subject. A corpus curated with symptoms in its
   `appliesTo` would cross more often, and nothing here says how much more.
 - That a claimed phrase means the selected layers can answer. It means the index
-  holds them for the words, which is the same evidence the gate itself runs on.
+  contains them for the words, which is the same evidence the gate itself runs
+  on.
 
 ## Wrong if
 

@@ -1,9 +1,9 @@
 ---
 id: R-SKL-007
 title: 'An upgrade establishes what breaks before it chooses a range'
-status: held
+status: tested
 restsOn: [D-EVI-001]
-heldBy:
+testedBy:
   - SkillTest::aDefectInsideTheDeclaredRangeMatchesTheRemovalSkill
   - SkillTest::anUpgradeIsOrderedWorkAndStopsWhereAnotherSkillStarts
   - SkillTest::everySkillRoutesThroughTheOwnersOfItsOwnFactsInOrder
@@ -52,9 +52,9 @@ files. The run reported the surface as clean. It reached the one deprecated API
 it named because a finding walked into it. It never called the Extension Scanner
 in a checkout that has one.
 
-## Held by
+## Tested by
 
 - `SkillTest::everySkillRoutesThroughTheOwnersOfItsOwnFactsInOrder`, `EXT-01`.
-- That a session works in this order is not guarded, and no forward run will
-  hold it. `D-EVI-001` admits only an open review as forward evidence, and a
-  review stops at findings by design.
+- That a session works in this order is untested, and no forward run will check
+  it. `D-EVI-001` admits only an open review as forward evidence, and a review
+  stops at findings by design.

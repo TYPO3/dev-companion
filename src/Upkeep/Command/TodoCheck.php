@@ -12,7 +12,7 @@ use TYPO3\DevCompanion\Upkeep\Todo;
 use TYPO3\DevCompanion\Upkeep\Voice;
 
 /**
- * Holds todo/ to the shape `bin/cli todo:next` reads it in.
+ * Checks todo/ against the shape `bin/cli todo:next` reads it in.
  *
  * A todo is prose and stays prose. The next concrete step is a paragraph
  * somebody wrote for somebody else to start from, and nothing here shortens it.
@@ -20,7 +20,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  * and that what a todo claims to serve exists. A todo that names a feedback
  * closed two commits ago is the failure worth the catch. The feedback is the
  * reason it is in the queue. When it goes the todo is either complete or needs
- * a trim to the part that remains. A todo in `waiting/` holds to the one thing
+ * a trim to the part that remains. A todo in `waiting/` is limited to the one thing
  * it exists to carry. The question it waits on, in the words of the ask,
  * because no session gets it to ask again.
  *
@@ -30,12 +30,12 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  * judgement another todo already has. Both are drift rather than a state, and
  * both take a repair by hand. A card written where one is absent, and the
  * deletion this names for the other. Both report here because this is what a
- * session runs. The cases that also hold them are in a suite the session that
+ * session runs. The cases that also check them are in a suite the session that
  * recorded the feedback never runs.
  */
 #[AsCommand(
     name: 'todo:check',
-    description: 'hold every file to the head and the place that say what it is',
+    description: 'check every file against the head and the place that say what it is',
 )]
 final class TodoCheck
 {
@@ -181,7 +181,7 @@ final class TodoCheck
             count(Todo::all()),
             count(Todo::recurring()),
             count(Todo::items()),
-            count(Todo::held()),
+            count(Todo::branchesInHand()),
             count(Todo::waiting()),
             Voice::count(count($problems), 'problem'),
         ));

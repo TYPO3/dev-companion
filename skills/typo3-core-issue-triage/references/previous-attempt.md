@@ -6,9 +6,9 @@ and `reviews` names every change the journal mentions. So this history shows
 before you open the checkout.
 
 Then a plain "still happens" is not enough. The verdict "still happens" can
-describe two opposite situations: the reason for the revert is gone, or it still
-holds. Two questions tell them apart: why did somebody revert the fix, and does
-that reason still hold?
+describe two opposite situations: the reason for the revert is gone, or it is
+still true. Two questions tell them apart: why did somebody revert the fix, and
+is that reason still true?
 
 ## What to read
 

@@ -9,7 +9,7 @@ coveredBy: []
 # D-FBK-056 — A core patch review read the server as its route
 
 **One review of change 96353 reports six answers that saved it work. Each marks
-a boundary that holds. The re-read of the change before the report stays one
+a boundary that is true. The re-read of the change before the report stays one
 plain call rather than a flag.**
 
 ## Evidence
@@ -48,14 +48,14 @@ A second review the same day, of change 96354, reports the same strengths and
 three more. The `cglGit` worktree warning, the terminal `e2e-prepare` needs and
 the `older-release-line` warning each changed what it did. It asked for tests on
 them, and each already has one:
-`KnowledgeTest::aSuiteThatAsksGitForItsFilesNamesWhereItDoesNotHold`,
+`KnowledgeTest::aSuiteThatAsksGitForItsFilesNamesWhereItDoesNotApply`,
 `KnowledgeTest::aSuiteThatWaitsForAKeypressSaysItNeedsATerminal` and
 `CommitMessageTest::aMaintainedLineFurtherBackSaysWhatItClaims`.
 
 ## Since then
 
 A third core session, a fix of Forge #79571 pushed as change 96975 on
-2026-10-21, names eight answers that held
+2026-10-21, names eight answers that worked
 ([`feedback/2026-10-21-153139-what-worked`](../../feedback/archive/2026-10-21-153139-what-worked-triage-order-watch-it-fail-rule.md)).
 Three are the boundaries above: the `cglGit` warning, the changelog rule and the
 release rule. Five are new here. The backlog rows carried cites. The triage
@@ -67,7 +67,7 @@ handovers between three skills fired as `D-SKL-022` says. Nothing changes.
 ## Since then
 
 A fourth core session, a review and amend of change 97164 on 2026-10-26, names
-three answers that held
+three answers that worked
 ([`feedback/2026-10-26-102428-what-worked`](../../feedback/archive/2026-10-26-102428-what-worked-in-the-review-of-change-97164.md)).
 They are the boundaries above. One is the fetch ref, patch set, commit and
 mergeable of `typo3_gerrit_lookup`. The others are the `cglGit` worktree warning

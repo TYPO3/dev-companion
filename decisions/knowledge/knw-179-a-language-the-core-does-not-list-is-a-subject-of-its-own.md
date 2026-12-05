@@ -38,8 +38,8 @@ operating system locale.
   `since: 14` bound, and it corrects the feedback's "without saying so" for the
   command.
 - `SiteResolver` calls `Locales::setSystemLocaleFromSiteLanguage()` on every
-  frontend request, and `Locales::setLocale()` logs `Locale "<locale>" not
-  found.` as an error, on all four.
+  frontend request, and `Locales::setLocale()` logs
+  `Locale "<locale>" not found.` as an error, on all four.
 - The feedback says that `sw` alone leaves every page of the language at
   not-found and that `sw_KE` has to be registered beside it. The code read does
   not support that. `Locales::isValidLanguageKey()` strips the region and
@@ -48,7 +48,7 @@ operating system locale.
 
 ## Decided
 
-- Closed on the spot under `D-FBK-052`. The run read the checkouts and holds the
+- Closed on the spot under `D-FBK-052`. The run read the checkouts and has the
   evidence, and no contract moves.
 - A new hint `user-defined-locale` in `knowledge/hints/labels.json` carries the
   registration, the silent configuration API and the operating system locale.
@@ -63,9 +63,9 @@ operating system locale.
 
 ## Wrong if
 
-- A run shows a page of a language registered as `sw` alone answering
-  not-found, as the feedback reports. Then something outside `Locales` checks
-  the regional locale, and the region sentence is wrong.
+- A run shows a page of a language registered as `sw` alone answering not-found,
+  as the feedback reports. Then something outside `Locales` checks the regional
+  locale, and the region sentence is wrong.
 - A session follows `site-label-language` into `language:update` for an unlisted
   language after this hint was in its answer. Then the gap is delivery rather
   than knowledge.

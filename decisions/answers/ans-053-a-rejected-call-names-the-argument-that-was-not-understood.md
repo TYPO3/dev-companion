@@ -41,13 +41,13 @@ the rejection named neither the guess nor the near miss.
 
 - The judgement is **step 4**, wording, on the message rather than on the
   description. `D-ANS-012` put the alternative into the two descriptions and
-  that held: this session composed a search correctly and named it wrong.
+  that was true: this session composed a search correctly and named it wrong.
 - Two candidates, and the todo decides between them after a read of what the SDK
   does. Declare `additionalProperties: false` so the validator rejects an
   unknown argument by name, or accept `query` as a singular alias folded into
   `queries`.
 - The alias is the weaker one and this entry says so. "One thing, one word" is
-  the rule this repository holds names to, and a second spelling that works is
+  the rule this repository applies to names, and a second spelling that works is
   what brings a third one.
 - Not closed on the spot: both candidates move a declared input schema.
 
@@ -73,12 +73,12 @@ the rejection named neither the guess nor the near miss.
 A measurement of both candidates against this checkout over stdio settled on the
 first. The unqualified call gets the two branches, neither of which the caller
 asked about. With the property declaration the same call names the property it
-refuses. So the assumption holds. This tool declares it and no other does.
+refuses. So the assumption is true. This tool declares it and no other does.
 
 Read again on 2026-09-19: `typo3_hint_lookup` with `{"topic": 42, "bogus": 1}`
 answered `isError: false`, as a call without arguments. A tool whose arguments
 are all optional names nothing when one is misspelt. So the declaration stands
 on every tool, in `Registry::definitions()`, and
-`ToolContractTest::everyToolRejectsAnArgumentItDoesNotHave` holds it. The second
-assumption is settled from the specification: a client's metadata travels in
-`params._meta`, and nothing writes into `arguments`.
+`ToolContractTest::everyToolRejectsAnArgumentItDoesNotHave` checks it. The
+second assumption is settled from the specification: a client's metadata travels
+in `params._meta`, and nothing writes into `arguments`.

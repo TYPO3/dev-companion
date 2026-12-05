@@ -14,7 +14,7 @@ use TYPO3\DevCompanion\Tests\Support\Decision;
 use TYPO3\DevCompanion\Tool\Registry;
 
 /**
- * The registry is somebody else's host, so this holds everything this side does
+ * The registry is somebody else's host, so this test checks everything this side does
  * with what comes back. The wrapper the list arrives in, the order it takes,
  * and the answers a caller must not read as one another. This key has nothing
  * published, this is not a key, and the registry did not answer.
@@ -97,20 +97,20 @@ final class TerTest extends TestCase
     }
 
     /**
-     * The number a release audit is about, answered as what the registry holds.
+     * The number a release audit is about, answered as what the registry contains.
      *
-     * `held` is the whole of the tool's own read, so the case asserts both
+     * `` is the whole of the tool's own read, so the case asserts both
      * sides of it. The version in the list, and one above it that nobody has
      * uploaded.
      */
     #[Test]
-    public function aVersionTheRegistryHoldsIsAnsweredAsPublished(): void
+    public function aVersionTheRegistryHasIsAnsweredAsPublished(): void
     {
         Ter::useReader(static fn(): string => self::RESPONSE);
 
-        $held = Registry::call('typo3_ter_lookup', ['extension' => 'blog', 'extensionVersion' => '14.0.1']);
-        self::assertTrue($held->data['published']);
-        self::assertStringContainsString('The registry has published 14.0.1 · stable', $held->text);
+        $answer = Registry::call('typo3_ter_lookup', ['extension' => 'blog', 'extensionVersion' => '14.0.1']);
+        self::assertTrue($answer->data['published']);
+        self::assertStringContainsString('The registry has published 14.0.1 · stable', $answer->text);
 
         $free = Registry::call('typo3_ter_lookup', ['extension' => 'blog', 'extensionVersion' => '14.0.2']);
         self::assertFalse($free->data['published']);
@@ -225,7 +225,7 @@ final class TerTest extends TestCase
     }
 
     /**
-     * A host that did not answer is not a registry that holds nothing.
+     * A host that did not answer is not a registry that contains nothing.
      *
      * The transport reports no body, which is what a timeout, a DNS failure and
      * a 500 all reach this side as.
@@ -317,7 +317,7 @@ final class TerTest extends TestCase
         self::assertSame([], $result->data['matches']);
     }
 
-    /** The parameter the list route reads, where `q` answers every extension it holds. */
+    /** The parameter the list route reads, where `q` answers every extension it contains. */
     #[Test]
     public function theTerIsSearchedThroughItsFilterParameter(): void
     {

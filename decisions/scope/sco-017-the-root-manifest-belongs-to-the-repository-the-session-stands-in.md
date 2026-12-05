@@ -23,7 +23,7 @@ trailing slash reads as the directory.**
   marker, so `Scope::of()` reads the task text next. The phrase "sitepackage" in
   `EXTENSION_WORK` matches there and returns `extension`. The same path with no
   task text answers `project` from the last rung.
-- **The cause for `config/sites` is the slash.** `PROJECT_WORK` holds
+- **The cause for `config/sites` is the slash.** `PROJECT_WORK` contains
   `config/sites/`, and the caller wrote the directory without it. So the path
   reached the prose rung the same way.
 - `ScopeTest::theRootOfAComposerProjectIsPlacedAsTheProject` failed with
@@ -38,7 +38,7 @@ trailing slash reads as the directory.**
   decides.
 - The rung reads the repository the session stands in, not the project alone. In
   an extension repository `composer.json` stays `extension`, which
-  `ScopeTest::anExtensionRepositoryIsPlacedByItsRootManifest` already holds.
+  `ScopeTest::anExtensionRepositoryIsPlacedByItsRootManifest` already checks.
 - A manifest below `packages/` or `extensions/` keeps the extension marker,
   because those markers come first.
 - `PROJECT_WORK` matches a path with a slash put back. A caller names a

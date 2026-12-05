@@ -77,8 +77,8 @@ KB, and the hand-written things had grown from a stylesheet to a highlighter.
   impossible, and it would mean the manifest and the copied files disagree.
 - The bundle grows past what it saves, because somebody added a language or a
   library this corpus does not use.
-- A block's colours are wrong enough to change what somebody types. A test holds
-  the text; nothing holds the colours.
+- A block's colours are wrong enough to change what somebody types. A test
+  checks the text; nothing checks the colours.
 
 ## Since then
 
@@ -98,9 +98,9 @@ It ships its own stylesheet, script and faces as files a page links, so the
 statement above describes a build that no longer exists. The two tests this
 entry named went with it.
 
-What it decided that still holds is where it holds. An asset is a file rather
-than a block in every page. The syntax colours come from a library rather than a
-regular expression written here. The theme colours a fenced block on the server
-with the same one. What goes is the search. The index is the theme's, so the 582
-fenced blocks this entry counted are in it. The one hand-written piece that knew
-something a package could not is the piece that went.
+What it decided that is still true is where it applies. An asset is a file
+rather than a block in every page. The syntax colours come from a library rather
+than a regular expression written here. The theme colours a fenced block on the
+server with the same one. What goes is the search. The index is the theme's, so
+the 582 fenced blocks this entry counted are in it. The one hand-written piece
+that knew something a package could not is the piece that went.

@@ -55,7 +55,7 @@ call, and it is the same call the agent should have made.
 What an answer contains
 -----------------------
 
-Every statement says which TYPO3 versions it holds for. Where something changed
+Every statement says which TYPO3 versions it applies to. Where something changed
 between two of your covered lines, the answer names the range rather than picks
 one. So an LTS never gets a convention only the development line has. Where you
 work on an older line, say so in the task, and that narrows the answer.
@@ -133,7 +133,7 @@ it.
 `D-FBK-048 <../../decisions/feedback/fbk-048-the-debrief-is-offered-as-a-prompt-where-the-channel-is.md>`_
 gives the reasons.
 
-``StdioServerTest`` holds both prompts. It sends ``prompts/list`` and
+``StdioServerTest`` checks both prompts. It sends ``prompts/list`` and
 ``prompts/get`` over the wire. ``bin/cli tools:index`` prints the list into the
 initialize page.
 

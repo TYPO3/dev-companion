@@ -148,13 +148,13 @@ Answers with
 Answered
 --------
 
-Recorded on 2026-10-28 by ``bin/cli tools:record``. Answered against
-core-checkout, TYPO3 14.3.8-dev, the 14.3 core checkout below .checkouts/. Its
+Recorded on 2026-12-05 by ``bin/cli tools:record``. Answered against
+core-checkout, TYPO3 14.3.11-dev, the 14.3 core checkout below .checkouts/. Its
 console is out of reach: <installation> has no TYPO3 console — none of
 bin/typo3, vendor/bin/typo3 exists. Its dependencies are not installed —
 vendor/autoload.php is not there either, and composer install writes both.
 Nothing checks what is below this heading; everything above it is derived from
-the class that answers the call, and ``bin/cli tools:check`` holds it.
+the class that answers the call, and ``bin/cli tools:check`` checks it.
 
 issue report: a bug drafted from its parts
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -208,16 +208,19 @@ Called with:
 
             Checks:
             - ERROR: The core project has no category "styleguide", so it stays out of the form. typo3_forge_lookup with category in your own words answers the tracker's spelling.
-            - WARNING: 7 issues match "styleguide password". Read them before you file this one.
+            - WARNING: 1379 issues match "styleguide password". Read them before you file this one.
 
             Possible duplicates:
-            - #109716 · Bug · Resolved · Cannot DI PageRepository in blank projects because constructor calls init which demands DB and other framework context · https://forge.typo3.org/issues/109716
-            - #108399 · Bug · Closed · Lowlevel Advanced Query module throws PHP deprecation warning in fresh install · https://forge.typo3.org/issues/108399
-            - #106283 · Bug · Closed · DataHandler copy for not-nullable passwords fails with SQL error · https://forge.typo3.org/issues/106283
-            - #104994 · Task · Needs Feedback · Set proper branch alias for supported release branches (incl. ELTS) · https://forge.typo3.org/issues/104994
-            - #102685 · Feature · Under Review · Add PreviewRenderer for plugins · https://forge.typo3.org/issues/102685
-            - #99335 · Bug · Closed · Read only password can be overwritten · https://forge.typo3.org/issues/99335
             - #97250 · Bug · Closed · Adjust password field acceptance test · https://forge.typo3.org/issues/97250
+            - #111427 · Task · Resolved · Reduce repeated fixture setup in functional tests · https://forge.typo3.org/issues/111427
+            - #55819 · Task · Closed · UL+OL styling · https://forge.typo3.org/issues/55819
+            - #105688 · Bug · Closed · EXT:styleguide "Progress trackers" has no active class in navigation · https://forge.typo3.org/issues/105688
+            - #91966 · Bug · Closed · readOnly rendering of input is missing placeholder · https://forge.typo3.org/issues/91966
+            - #105504 · Bug · Rejected · styleguide: Dependency Injection fails with classic TYPO3 installation · https://forge.typo3.org/issues/105504
+            - #97418 · Task · Closed · Update typo3/cms-styleguide · https://forge.typo3.org/issues/97418
+            - #75553 · Task · Rejected · Add acceptance test for open styleguide · https://forge.typo3.org/issues/75553
+            - #93431 · Feature · Rejected · Introduce renderType 'default' to all TCA fields · https://forge.typo3.org/issues/93431
+            - #99138 · Bug · Closed · Avoid undefined array key access in ContentObjectRenderer · https://forge.typo3.org/issues/99138
 
             typo3_forge_lookup — with issue and the number of each possible duplicate, and with backlog="newest" and createdSince where the search matched nothing.
             typo3_commit_message_guide — with workflow="core" and the number the tracker gives the issue, for the Resolves: line of the patch that fixes it.
@@ -261,57 +264,78 @@ Called with:
                 "duplicateSearch": {
                     "query": "styleguide password",
                     "status": "answered",
-                    "total": 7
+                    "total": 1379
                 },
                 "possibleDuplicates": [
-                    {
-                        "issue": 109716,
-                        "subject": "Cannot DI PageRepository in blank projects because constructor calls init which demands DB and other framework context",
-                        "tracker": "Bug",
-                        "status": "Resolved",
-                        "url": "https://forge.typo3.org/issues/109716"
-                    },
-                    {
-                        "issue": 108399,
-                        "subject": "Lowlevel Advanced Query module throws PHP deprecation warning in fresh install",
-                        "tracker": "Bug",
-                        "status": "Closed",
-                        "url": "https://forge.typo3.org/issues/108399"
-                    },
-                    {
-                        "issue": 106283,
-                        "subject": "DataHandler copy for not-nullable passwords fails with SQL error",
-                        "tracker": "Bug",
-                        "status": "Closed",
-                        "url": "https://forge.typo3.org/issues/106283"
-                    },
-                    {
-                        "issue": 104994,
-                        "subject": "Set proper branch alias for supported release branches (incl. ELTS)",
-                        "tracker": "Task",
-                        "status": "Needs Feedback",
-                        "url": "https://forge.typo3.org/issues/104994"
-                    },
-                    {
-                        "issue": 102685,
-                        "subject": "Add PreviewRenderer for plugins",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "url": "https://forge.typo3.org/issues/102685"
-                    },
-                    {
-                        "issue": 99335,
-                        "subject": "Read only password can be overwritten",
-                        "tracker": "Bug",
-                        "status": "Closed",
-                        "url": "https://forge.typo3.org/issues/99335"
-                    },
                     {
                         "issue": 97250,
                         "subject": "Adjust password field acceptance test",
                         "tracker": "Bug",
                         "status": "Closed",
                         "url": "https://forge.typo3.org/issues/97250"
+                    },
+                    {
+                        "issue": 111427,
+                        "subject": "Reduce repeated fixture setup in functional tests",
+                        "tracker": "Task",
+                        "status": "Resolved",
+                        "url": "https://forge.typo3.org/issues/111427"
+                    },
+                    {
+                        "issue": 55819,
+                        "subject": "UL+OL styling",
+                        "tracker": "Task",
+                        "status": "Closed",
+                        "url": "https://forge.typo3.org/issues/55819"
+                    },
+                    {
+                        "issue": 105688,
+                        "subject": "EXT:styleguide \"Progress trackers\" has no active class in navigation",
+                        "tracker": "Bug",
+                        "status": "Closed",
+                        "url": "https://forge.typo3.org/issues/105688"
+                    },
+                    {
+                        "issue": 91966,
+                        "subject": "readOnly rendering of input is missing placeholder",
+                        "tracker": "Bug",
+                        "status": "Closed",
+                        "url": "https://forge.typo3.org/issues/91966"
+                    },
+                    {
+                        "issue": 105504,
+                        "subject": "styleguide: Dependency Injection fails with classic TYPO3 installation",
+                        "tracker": "Bug",
+                        "status": "Rejected",
+                        "url": "https://forge.typo3.org/issues/105504"
+                    },
+                    {
+                        "issue": 97418,
+                        "subject": "Update typo3/cms-styleguide",
+                        "tracker": "Task",
+                        "status": "Closed",
+                        "url": "https://forge.typo3.org/issues/97418"
+                    },
+                    {
+                        "issue": 75553,
+                        "subject": "Add acceptance test for open styleguide",
+                        "tracker": "Task",
+                        "status": "Rejected",
+                        "url": "https://forge.typo3.org/issues/75553"
+                    },
+                    {
+                        "issue": 93431,
+                        "subject": "Introduce renderType 'default' to all TCA fields",
+                        "tracker": "Feature",
+                        "status": "Rejected",
+                        "url": "https://forge.typo3.org/issues/93431"
+                    },
+                    {
+                        "issue": 99138,
+                        "subject": "Avoid undefined array key access in ContentObjectRenderer",
+                        "tracker": "Bug",
+                        "status": "Closed",
+                        "url": "https://forge.typo3.org/issues/99138"
                     }
                 ],
                 "checks": [
@@ -323,7 +347,7 @@ Called with:
                     {
                         "level": "warning",
                         "code": "possible-duplicates",
-                        "message": "7 issues match \"styleguide password\". Read them before you file this one."
+                        "message": "1379 issues match \"styleguide password\". Read them before you file this one."
                     }
                 ],
                 "urlOwed": "Nothing was filed: open the link, read the form, submit.",
@@ -382,19 +406,19 @@ Called with:
             - WARNING: A backtick renders as a backtick. Inline code is @Foo::bar()@.
             - WARNING: A line that starts with ## is a nested list item in Textile. A heading is h2. or h3.
             - ERROR: A Bug does not go without its TYPO3 Version: the major you saw it on. Pass typo3Version.
-            - WARNING: 15 issues match "Something renders wrong". Read them before you file this one.
+            - WARNING: 12802 issues match "Something renders wrong". Read them before you file this one.
 
             Possible duplicates:
-            - #111111 · Bug · Under Review · Text & Images in Camino theme only renders one image · https://forge.typo3.org/issues/111111
-            - #110427 · Task · Under Review · Rework the database analyzer stack onto objects · https://forge.typo3.org/issues/110427
-            - #109681 · Bug · Needs Feedback · SVG image processing only one path · https://forge.typo3.org/issues/109681
-            - #104440 · Bug · Closed · stripPathSitePrefix breaks file path · https://forge.typo3.org/issues/104440
-            - #101928 · Bug · Under Review · f:image(.uri) and other FAL/File ViewHelpers should never raise an Exception for missing files! · https://forge.typo3.org/issues/101928
-            - #99372 · Bug · Closed · TYPO3 11.5.20 - after upgrade, error message "get_class_methods(): Argument #1 ($object_or_class) must be an object or a valid class name, string given" · https://forge.typo3.org/issues/99372
-            - #96830 · Bug · Closed · Forms: Confirmation message Finisher overriding issues · https://forge.typo3.org/issues/96830
-            - #96823 · Bug · Closed · <f:image src="{file-path-to-image}"> with config.absRefPrefix not working in TYPO3 11 · https://forge.typo3.org/issues/96823
-            - #94202 · Bug · Closed · show details for BE user (non-admin) leads to exception: An argument "key" or "id" has to be provided · https://forge.typo3.org/issues/94202
-            - #93079 · Bug · Closed · Site appearing twice in HMENU Navigation in Workspace Preview · https://forge.typo3.org/issues/93079
+            - #90544 · Bug · Closed · Cleanup AssetCollector · https://forge.typo3.org/issues/90544
+            - #47332 · Bug · Closed · Something was wrong with FORM CE · https://forge.typo3.org/issues/47332
+            - #79576 · Bug · Closed · master: Password fields in Backend show data (not marked as type="password") · https://forge.typo3.org/issues/79576
+            - #33802 · Feature · Closed · "something went wrong" in typo3/js/loginrefresh.js · https://forge.typo3.org/issues/33802
+            - #66912 · Bug · Closed · There is something wrong while creating pages in pagetree · https://forge.typo3.org/issues/66912
+            - #52491 · Bug · Closed · index.php/something/something will cause error in frontend · https://forge.typo3.org/issues/52491
+            - #16970 · Bug · Closed · Wrong rendering of <PRE> · https://forge.typo3.org/issues/16970
+            - #72806 · Bug · Closed · Upload file does not work when language is set to german · https://forge.typo3.org/issues/72806
+            - #77688 · Bug · Closed · debug helper falsely stops dumping with 'see above' · https://forge.typo3.org/issues/77688
+            - #16830 · Bug · Closed · Comment in TYPOSCRIPT can prevent T3 from rendering template · https://forge.typo3.org/issues/16830
 
             typo3_forge_lookup — with issue and the number of each possible duplicate, and with backlog="newest" and createdSince where the search matched nothing.
             typo3_commit_message_guide — with workflow="core" and the number the tracker gives the issue, for the Resolves: line of the patch that fixes it.
@@ -426,78 +450,78 @@ Called with:
                 "duplicateSearch": {
                     "query": "Something renders wrong",
                     "status": "answered",
-                    "total": 15
+                    "total": 12802
                 },
                 "possibleDuplicates": [
                     {
-                        "issue": 111111,
-                        "subject": "Text & Images in Camino theme only renders one image",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "url": "https://forge.typo3.org/issues/111111"
-                    },
-                    {
-                        "issue": 110427,
-                        "subject": "Rework the database analyzer stack onto objects",
-                        "tracker": "Task",
-                        "status": "Under Review",
-                        "url": "https://forge.typo3.org/issues/110427"
-                    },
-                    {
-                        "issue": 109681,
-                        "subject": "SVG image processing only one path",
-                        "tracker": "Bug",
-                        "status": "Needs Feedback",
-                        "url": "https://forge.typo3.org/issues/109681"
-                    },
-                    {
-                        "issue": 104440,
-                        "subject": "stripPathSitePrefix breaks file path",
+                        "issue": 90544,
+                        "subject": "Cleanup AssetCollector",
                         "tracker": "Bug",
                         "status": "Closed",
-                        "url": "https://forge.typo3.org/issues/104440"
+                        "url": "https://forge.typo3.org/issues/90544"
                     },
                     {
-                        "issue": 101928,
-                        "subject": "f:image(.uri) and other FAL/File ViewHelpers should never raise an Exception for missing files!",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "url": "https://forge.typo3.org/issues/101928"
-                    },
-                    {
-                        "issue": 99372,
-                        "subject": "TYPO3 11.5.20 - after upgrade, error message \"get_class_methods(): Argument #1 ($object_or_class) must be an object or a valid class name, string given\"",
+                        "issue": 47332,
+                        "subject": "Something was wrong with FORM CE",
                         "tracker": "Bug",
                         "status": "Closed",
-                        "url": "https://forge.typo3.org/issues/99372"
+                        "url": "https://forge.typo3.org/issues/47332"
                     },
                     {
-                        "issue": 96830,
-                        "subject": "Forms: Confirmation message Finisher overriding issues",
+                        "issue": 79576,
+                        "subject": "master: Password fields in Backend show data (not marked as type=\"password\")",
                         "tracker": "Bug",
                         "status": "Closed",
-                        "url": "https://forge.typo3.org/issues/96830"
+                        "url": "https://forge.typo3.org/issues/79576"
                     },
                     {
-                        "issue": 96823,
-                        "subject": "<f:image src=\"{file-path-to-image}\"> with config.absRefPrefix not working in TYPO3 11",
-                        "tracker": "Bug",
+                        "issue": 33802,
+                        "subject": "\"something went wrong\" in typo3/js/loginrefresh.js",
+                        "tracker": "Feature",
                         "status": "Closed",
-                        "url": "https://forge.typo3.org/issues/96823"
+                        "url": "https://forge.typo3.org/issues/33802"
                     },
                     {
-                        "issue": 94202,
-                        "subject": "show details for BE user (non-admin) leads to exception: An argument \"key\" or \"id\" has to be provided",
+                        "issue": 66912,
+                        "subject": "There is something wrong while creating pages in pagetree",
                         "tracker": "Bug",
                         "status": "Closed",
-                        "url": "https://forge.typo3.org/issues/94202"
+                        "url": "https://forge.typo3.org/issues/66912"
                     },
                     {
-                        "issue": 93079,
-                        "subject": "Site appearing twice in HMENU Navigation in Workspace Preview",
+                        "issue": 52491,
+                        "subject": "index.php/something/something will cause error in frontend",
                         "tracker": "Bug",
                         "status": "Closed",
-                        "url": "https://forge.typo3.org/issues/93079"
+                        "url": "https://forge.typo3.org/issues/52491"
+                    },
+                    {
+                        "issue": 16970,
+                        "subject": "Wrong rendering of <PRE>",
+                        "tracker": "Bug",
+                        "status": "Closed",
+                        "url": "https://forge.typo3.org/issues/16970"
+                    },
+                    {
+                        "issue": 72806,
+                        "subject": "Upload file does not work when language is set to german",
+                        "tracker": "Bug",
+                        "status": "Closed",
+                        "url": "https://forge.typo3.org/issues/72806"
+                    },
+                    {
+                        "issue": 77688,
+                        "subject": "debug helper falsely stops dumping with 'see above'",
+                        "tracker": "Bug",
+                        "status": "Closed",
+                        "url": "https://forge.typo3.org/issues/77688"
+                    },
+                    {
+                        "issue": 16830,
+                        "subject": "Comment in TYPOSCRIPT can prevent T3 from rendering template",
+                        "tracker": "Bug",
+                        "status": "Closed",
+                        "url": "https://forge.typo3.org/issues/16830"
                     }
                 ],
                 "checks": [
@@ -524,7 +548,7 @@ Called with:
                     {
                         "level": "warning",
                         "code": "possible-duplicates",
-                        "message": "15 issues match \"Something renders wrong\". Read them before you file this one."
+                        "message": "12802 issues match \"Something renders wrong\". Read them before you file this one."
                     }
                 ],
                 "urlOwed": "Nothing was filed: open the link, read the form, submit.",

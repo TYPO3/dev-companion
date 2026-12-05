@@ -25,13 +25,13 @@ rewrote `skills/base.md`, `typo3-core-patch-checkout` and its references.
 - The deprecation sweep of the base was one list item of about ninety lines.
 - The pilot cut `typo3-core-patch-checkout` from 3918 to about 2700 words. The
   chain case moved to `references/chain.md`.
-- `SkillTest` holds many sentences word for word. The pilot changed some forty
+- `SkillTest` checks many sentences word for word. The pilot changed some forty
   assertions to the new wording and kept what each one checks.
 
 ## Decided
 
 - The scope sentence is "This skill covers …", and
-  `SkillTest::everySkillSaysWhatItCovers` holds it. It stands at the start of
+  `SkillTest::everySkillSaysWhatItCovers` checks it. It stands at the start of
   the skill, which no test checks.
 - A step gives its instruction first and its reason after it. The id of a
   decision replaces the story of the session behind it.
@@ -39,7 +39,7 @@ rewrote `skills/base.md`, `typo3-core-patch-checkout` and its references.
   between them. A section with parts has subheadings.
 - A rare case moves to a reference. The step names the reference together with
   the trigger to read it.
-- The base asks for the calls a task needs. Steps 1 and 3 hold for every task
+- The base asks for the calls a task needs. Steps 1 and 3 apply to every task
   (`D-SKL-034`). Steps 2, 4 and 5 each state their own condition.
 - The report line is `Not reached: <step> — <why>`.
 - `coveredBy` is empty. Whether a sentence is clear is a read, not a property a
@@ -60,6 +60,6 @@ The first run on the rewritten base, `SKILL-13` on 2026-11-27, left out step 3.
 The session read the base and loaded the schema of `typo3_task_guide`, and it
 never made the call. Its report hid that. The summary of the base said "the
 calls of the order that the task needs", and the skill named no step for the
-call. The summary now says that steps 1 and 3 hold for every task. Step 1 of
+call. The summary now says that steps 1 and 3 apply to every task. Step 1 of
 `typo3-core-patch-checkout` makes the call with the paths of the change. This is
 the case the second **Wrong if** names, on step 3 rather than on 2, 4 or 5.

@@ -52,8 +52,8 @@ that rule asks for rather than a number anybody may keep.
   whatever is newest under the new one.
 - `composer update` against the constraints as they stand takes the patch
   levels, so the lock file carries them and no constraint moves.
-- `coveredBy: []`. What holds the raise is the two workflows themselves on the
-  next push. What holds the PHPUnit line is the 8.2 leg of the matrix.
+- `coveredBy: []`. What checks the raise is the two workflows themselves on the
+  next push. What checks the PHPUnit line is the 8.2 leg of the matrix.
 
 ## Assumed
 

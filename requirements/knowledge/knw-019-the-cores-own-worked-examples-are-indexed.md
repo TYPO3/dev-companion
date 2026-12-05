@@ -1,8 +1,8 @@
 ---
 id: R-KNW-019
 title: "The core's own worked examples are indexed"
-status: held
-heldBy:
+status: tested
+testedBy:
   - CatalogTest::aWorkedExampleIsNamedBesideTheHintItIsAnExampleOf
   - CatalogTest::everyIndexedExampleSaysWhatItIsAnExampleOfAndWhereItIs
   - CatalogTest::theCoresOwnWorkedExamplesAreIndexed
@@ -25,7 +25,7 @@ Three answers in one session that were a directory in the core: the theme
 extension, the browser suite, the Extbase fixture extension. The session reached
 each by accident or because somebody told it (2026-07-29).
 
-## Held by
+## Tested by
 
 - `CatalogTest::everyIndexedExampleSaysWhatItIsAnExampleOfAndWhereItIs`, and
 - `bin/cli catalog:paths` for the paths

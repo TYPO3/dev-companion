@@ -45,8 +45,7 @@ The launch for a claim
 ----------------------
 
 **Where each session works a claim, one file declares the launch once, and
-nobody types it each time.** ``.session-command`` at the root of the checkout
-holds the command line this machine starts a session with.
+nobody types it each time.** ``.session-command`` at the root of the checkout contains the command line this machine starts a session with.
 ``bin/cli todo:claim`` runs it per worktree.
 
 ``todo:claim`` supplies the three things a command can supply:

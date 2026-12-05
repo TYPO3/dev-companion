@@ -1,9 +1,9 @@
 ---
 id: R-ANS-018
 title: 'An answer names the tool for what it says is absent'
-status: held
+status: tested
 restsOn: [D-ANS-031]
-heldBy:
+testedBy:
   - PackageSourcesTest::aMissThatOffersARequeryNamesTheCorpusToAskNext
   - PackageSourcesTest::aMissWithNoRequeryToOfferNamesBothCorporaThatAnswer
   - ProjectTest::whatACoreCheckoutDoesNotDeclareIsSaidWithTheToolThatHasIt

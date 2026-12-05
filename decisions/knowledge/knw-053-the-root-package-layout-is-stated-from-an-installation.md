@@ -51,7 +51,7 @@ the hint carries no `since` and no `until`.
 ## Decided
 
 - One hint of its own rather than a clause in `project-build-and-scripts`. That
-  hint is `scope: project` and about a repository that holds an installation.
+  hint is `scope: project` and about a repository that contains an installation.
   This is the other unit, so it joins `extension-repository-layout` and its two
   neighbours as a fourth.
 - Unbound. Nothing in the three reads differs across the covered majors, and a

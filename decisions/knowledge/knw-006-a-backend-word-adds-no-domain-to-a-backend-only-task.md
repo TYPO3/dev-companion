@@ -58,8 +58,8 @@ half stood open. So a task about one TCA field still had its brief opened with
 
 ## Confirmed on 2026-08-23
 
-Neither half of the **Wrong if** holds, and the second has a measure rather than
-an argument. Four forms of a content element task all select fluid and
+Neither half of the **Wrong if** is true, and the second has a measure rather
+than an argument. Four forms of a content element task all select fluid and
 typoscript. So the two domains are in reach without a text that says sitepackage
 or frontend.
 

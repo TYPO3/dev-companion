@@ -140,7 +140,7 @@ final class Environments
     /**
      * How each environment in `scenarios/readme.md` is come by.
      *
-     * The ids do not repeat here. `EnvironmentsTest` holds these keys to the
+     * The ids do not repeat here. `EnvironmentsTest` checks these keys to the
      * table that defines them, so an environment added there and forgotten here
      * is a failure rather than a `null`.
      *
@@ -549,7 +549,7 @@ final class Environments
      * approot was gone, on DDEV 1.25.1. It is smaller now that the database is
      * a file in the directory and `--omit-containers=db` means there is no
      * database volume to leave. `delete` is still the one that takes what a
-     * name holds, and `rm -rf` takes the directory.
+     * name contains, and `rm -rf` takes the directory.
      *
      * @return list<string>
      */
@@ -675,7 +675,7 @@ final class Environments
      * TYPO3 is minutes and a hundred packages, and a step that has to start
      * over is a step nobody repeats.
      *
-     * The setup step is where that stops to hold, and `--force` is not the
+     * The setup step is where that stops being true, and `--force` is not the
      * exception it reads as. It forces the settings file and nothing else,
      * `prepareSystemSettings()` is its only use in 14.3. A validator that
      * refuses any table at all guards the database, on the non-interactive path
@@ -718,7 +718,7 @@ final class Environments
         // in front of it builds its containers, installs a hundred packages and
         // dies at the setup step against a service that was never started; one
         // on sqlite with a database container started pays for a second
-        // container on every line, on a machine that holds one per covered
+        // container on every line, on a machine that contains one per covered
         // version.
         $configure[] = $database['ddev'] === null
             ? '--omit-containers=db'

@@ -31,7 +31,7 @@ the first thing an editor sees.
   `renderPageModulePreviewHeader()` does appear on the page, in the
   `PreviewRendererInterface` listing under *Writing a preview renderer*. That is
   the PHP route a session on the TSconfig route has no reason to read.
-- The feedback's claim about TYPO3 holds. On `.checkouts/14.3`,
+- The feedback's claim about TYPO3 is true. On `.checkouts/14.3`,
   `GridColumnItem::getPreview()` calls `renderPageModulePreviewHeader()` first,
   dispatches `PageContentPreviewRenderingEvent` after it, and uses the
   listener's value only as the *content*. `wrapPageModulePreview()` then puts
@@ -50,7 +50,7 @@ the first thing an editor sees.
   needs a `since`. On `.checkouts/13.4` `GridColumnItem::getPreview()` has
   `renderPageModulePreviewHeader()` at line 78, the event after it and
   `wrapPageModulePreview()` at line 96. The 13.4 renderer builds the same four
-  header parts. So one statement holds on both majors — unlike the one
+  header parts. So one statement is true on both majors — unlike the one
   [`D-KNW-014`](knw-014-the-record-a-v14-preview-template-is-handed-is-a-subject-this-server-owns.md)
   queues, which is `since 14`.
 - Nothing below `knowledge/` or `skills/` says it. `bin/cli hints:probe` reaches
@@ -113,11 +113,11 @@ the first thing an editor sees.
 
 ## Confirmed on 2026-08-02
 
-The research ran again on both checkouts and the split holds. The header renders
-before the event dispatch, the listener's value is the content only, and the
-wrap is the same between the majors. The four header parts are the same four,
-built from different sources, and neither difference is visible to a template.
-So the statement carries no `since`.
+The research ran again on both checkouts and the split is true. The header
+renders before the event dispatch, the listener's value is the content only, and
+the wrap is the same between the majors. The four header parts are the same
+four, built from different sources, and neither difference is visible to a
+template. So the statement carries no `since`.
 
 The narrow case the second **Wrong if** names did not show up for the table in
 play. The statement stands so another table's preview has cover rather than a
@@ -130,6 +130,6 @@ because the hint carried no preview vocabulary at all.
 By the work this entry queued: its statement ends "and nothing in this server
 says so", and what it asked for landed the same day. A reader of a listing has
 the title and the status. So `confirmed` over that sentence reads as a claim
-about a gap that has closed. `D-KNW-021` holds from here. One of the three
+about a gap that has closed. `D-KNW-021` applies from here. One of the three
 **Wrong if** survives into it and is a different failure there. A statement in
 the corpus that has gone false, rather than one nobody had written.

@@ -12,7 +12,7 @@ checkout can supply. It does not shrink to the question the caller asked.**
 
 Three strength reports out of one day of core work name those same two kinds as
 load-bearing. One is an option a session would not have known to ask for, the
-other a fact only the project holds.
+other a fact only the project has.
 
 Read as a boundary rather than as a confirmation
 ([`D-FBK-018`](../feedback/fbk-018-a-strength-is-evidence-about-a-boundary-not-about-a-decision.md)).
@@ -53,11 +53,11 @@ Read as a boundary rather than as a confirmation
 
 ## Decided
 
-- The boundary these three describe runs between a fact the checkout holds and a
-  fact only the project holds. Four things are on the second side. Which
-  branches take a patch today, and which container runtime is the fallback.
-  Which databases a suite can point at, and what a subject line may weigh. The
-  reports name all four as what changed what the session did.
+- The boundary these three describe runs between a fact the checkout has and a
+  fact only the project has. Four things are on the second side. Which branches
+  take a patch today, and which container runtime is the fallback. Which
+  databases a suite can point at, and what a subject line may weigh. The reports
+  name all four as what changed what the session did.
 - The second kind is the option list. `-d postgres` and `-b docker` are not
   answers to what the caller asked; they are what the caller did not know to
   ask. The review session says plainly that its strongest finding exists because
@@ -79,7 +79,7 @@ Read as a boundary rather than as a confirmation
   reader is the same, and its habits are the variable nothing here controls.
 - A strength names what a session would lose if it went. None of these is a
   recorded run, so what they carry is where the boundary is, not that any
-  decision holds.
+  decision applies.
 
 ## Wrong if
 
@@ -93,6 +93,7 @@ Read as a boundary rather than as a confirmation
 ## Since then
 
 The counter-case inside this boundary arrived the same day: a network reader
-whose answer misled a review, which another entry came out of. The split holds:
-none of the three reports what the server computes as wrong. Two more reports
-cover the network side, one of them from a task the three above do not cover.
+whose answer misled a review, which another entry came out of. The split is
+true: none of the three reports what the server computes as wrong. Two more
+reports cover the network side, one of them from a task the three above do not
+cover.

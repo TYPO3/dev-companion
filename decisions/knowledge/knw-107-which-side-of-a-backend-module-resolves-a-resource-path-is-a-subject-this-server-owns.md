@@ -35,7 +35,7 @@ files gets the asset pipeline.
   eslint decides and where a unit test goes; `backend-ui` answers what a custom
   element renders.
 - Verified in `.checkouts/main` on 2026-08-24. The worked example the feedback
-  names holds. `FormManagerController::createAction()` takes `$templatePath`,
+  names is true. `FormManagerController::createAction()` takes `$templatePath`,
   `isValidTemplatePath()` matches it against the prototype's `newFormTemplates`,
   and line 150 throws `FormException` 1329233410 where it does not. So the
   server resolves and validates that path on every request regardless of what
@@ -64,7 +64,7 @@ files gets the asset pipeline.
   match a `Classes/` path as well, or it never fires for the half of the task
   that is PHP.
 - The feedback's suggestion is evidence, not copy. Its rule, backend TypeScript
-  must not hold `EXT:` resource paths, is what the read has to correct. The
+  must not contain `EXT:` resource paths, is what the read has to correct. The
   client carries a value the server handed it and validates on return. A value
   the client *derives* is the one the side that validates it resolves. A suffix
   match like `endsWith('BlankForm.yaml')` is the second kind, and a path
@@ -73,8 +73,8 @@ files gets the asset pipeline.
   it counted is three complete reworks of a patch. The user's same question
   again turned each, rather than any lookup.
 - What the hint says about TYPO3 waits for the read, which is the todo's first
-  step. Whether this holds beyond `ext:form` is what decides between a boundary
-  rule and a fact about one wizard.
+  step. Whether this is true beyond `ext:form` is what decides between a
+  boundary rule and a fact about one wizard.
 
 ## Assumed
 
@@ -91,13 +91,13 @@ files gets the asset pipeline.
   about that wizard, and this entry is why anybody looked for it.
 - The core moves the other way — a patch lands that has the client resolve a
   resource the controller then trusts. Then this is a preference this repository
-  holds and the core does not, which is not a subject this server owns.
+  has and the core does not, which is not a subject this server owns.
 - A session reports that the hint arrived and it put the resolution in
   TypeScript anyway. Then the gap was wording rather than knowledge.
 
 ## Confirmed on 2026-08-24
 
-The boundary generalises and the first **Wrong if** does not hold. Two more
+The boundary generalises and the first **Wrong if** is not true. Two more
 subsystems submit an intent and resolve the resource behind it on the server,
 read on all four checkouts.
 

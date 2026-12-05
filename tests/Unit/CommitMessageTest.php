@@ -560,7 +560,7 @@ final class CommitMessageTest extends TestCase
 
     #[Requirement('R-AUD-003')]
     #[Test]
-    public function outsideTheCoreTheSubjectAndBodyRulesStillHold(): void
+    public function outsideTheCoreTheSubjectAndBodyRulesStillApply(): void
     {
         $result = CommitMessage::create([
             'keyword' => 'TASK',
@@ -707,7 +707,7 @@ final class CommitMessageTest extends TestCase
      * finding as false against the repository in front of it.
      */
     #[Test]
-    public function aDraftIsNotHeldToTheTrailerMergingRequires(): void
+    public function aDraftIsNotCheckedForTheTrailerMergingRequires(): void
     {
         $parsed = CommitMessage::parse("[WIP][TASK] Make GD the baseline\n\nReleases: main\n");
         $result = CommitMessage::create(
@@ -765,7 +765,7 @@ final class CommitMessageTest extends TestCase
             'a count of files' => ['The window was reached by hand in 68 files.', true],
             'a count of spellings' => ['It was written in 4 spellings.', true],
             'a count of call sites' => ['This removes 12 call sites.', true],
-            'a version number' => ['This holds from TYPO3 14 onwards.', false],
+            'a version number' => ['This test checks from TYPO3 14 onwards.', false],
             'a number that counts nothing here' => ['The timeout is 30 seconds.', false],
             'a body saying what changed' => ['A utility module now provides the accessor.', false],
         ];
@@ -1104,7 +1104,7 @@ final class CommitMessageTest extends TestCase
      * one names its own releases, and there is nothing here to compare it with.
      */
     #[Test]
-    public function outsideTheCoreNoBranchIsHeldAgainstTheLines(): void
+    public function outsideTheCoreNoBranchIsCheckedAgainstTheLines(): void
     {
         $result = CommitMessage::create([
             'keyword' => 'BUGFIX',

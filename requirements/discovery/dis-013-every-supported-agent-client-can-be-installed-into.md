@@ -1,8 +1,8 @@
 ---
 id: R-DIS-013
 title: Every supported agent client can be installed into
-status: held
-heldBy:
+status: tested
+testedBy:
   - InstallerAgentSupportTest
 ---
 

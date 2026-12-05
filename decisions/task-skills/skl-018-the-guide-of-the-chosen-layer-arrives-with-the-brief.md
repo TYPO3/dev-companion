@@ -35,7 +35,7 @@ which is the file that work is for.
   "e2e" or "browser test" does not exist.
 - A reference path written into the corpus is a path this repository writes
   between its own files, which `bin/cli links:check` and `LinksTest` already
-  hold. So naming a skill's file from `knowledge/` does not create a link
+  check. So naming a skill's file from `knowledge/` does not create a link
   nothing watches.
 
 ## Decided

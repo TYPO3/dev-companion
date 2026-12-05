@@ -40,7 +40,7 @@ placed anything is the one the answer drops.
   core suites belong to their own test file.
 - **`typo3_test_run_guide` splits the same way.**
   `Classes/Parser/AbstractParser.php` alone returns no suite, which is
-  `R-SCO-002`, held by
+  `R-SCO-002`, checked by
   `ScopeTest::noRunTestsCommandIsHandedToARepositoryThatHasNoRunTests`. That
   path with `Tests/Functional/Parser/ScssParserTest.php` beside it returns four
   suites and names the script 21 times.

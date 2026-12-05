@@ -27,7 +27,7 @@ use TYPO3\DevCompanion\Tests\Support\Requirement;
  *
  * The model calls a tool mid-task and the tool explains itself in its answer.
  * The application or the user picks a resource out of a list, and they have the
- * list and nothing else. `R-ANS-022` is what follows from that, and this holds
+ * list and nothing else. `R-ANS-022` is what follows from that, and this test checks
  * the fields the choice turns on.
  */
 #[Requirement('R-ANS-022')]
@@ -51,8 +51,8 @@ final class ResourceSurfaceTest extends TestCase
     }
 
     /**
-     * The order is the whole of what a priority says, so it is what this holds.
-     * The index above everything it lists, and what holds wherever the caller
+     * The order is the whole of what a priority says, so it is what this test checks.
+     * The index above everything it lists, and what is true wherever the caller
      * works above what stops at the core. It runs over both families, because a
      * picker sorts one list.
      */
@@ -87,7 +87,7 @@ final class ResourceSurfaceTest extends TestCase
         self::assertLessThan(
             min($transferable),
             max($coreOnly),
-            'a resource that stops at the core is offered as high as one that holds anywhere',
+            'a resource that stops at the core is offered as high as one that is true anywhere',
         );
     }
 
@@ -102,12 +102,12 @@ final class ResourceSurfaceTest extends TestCase
             }
 
             // Everything outside the core used to be one case and is now
-            // several. A document may hold everywhere, or answer for a package
+            // several. A document may are true everywhere, or answer for a package
             // or for the repository around an installation and for neither of
             // the others. All of them still owe the card the same thing, which
             // is a sentence that names who the answers oblige.
             self::assertMatchesRegularExpression(
-                '/(Holds for|Answers for) /',
+                '/(Applies to|Answers for) /',
                 $description,
                 $document['id'] . ' is offered without saying who its answers oblige',
             );

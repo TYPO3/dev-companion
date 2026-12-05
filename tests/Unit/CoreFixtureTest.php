@@ -79,7 +79,7 @@ final class CoreFixtureTest extends TestCase
      * A tool in it whose answers move is a checked page that asserts one root's
      * content. A tool outside it whose answers do not move is a record nobody
      * needs. Two kinds are outside the question rather than outside the set.
-     * One that reaches a host answers from something no root here holds
+     * One that reaches a host answers from something no root here contains
      * (`D-DOC-008`), and the test does not drive it at all. One that answers
      * from the installation turns on a console neither root has. So the two
      * agree for a reason that says nothing about a caller with a booted TYPO3 —
@@ -133,7 +133,7 @@ final class CoreFixtureTest extends TestCase
             foreach (ToolCalls::all() as $label => [$name, $arguments]) {
                 // A tool that reaches a host is not driven at all here. It is
                 // outside the question, because what it answers comes from
-                // something no root holds. A call would put this test's
+                // something no root contains. A call would put this test's
                 // requests on somebody else's service twice per root.
                 if ($this->answersFrom($name, Source::Network)) {
                     continue;
@@ -174,7 +174,7 @@ final class CoreFixtureTest extends TestCase
      * with a different patch level. It has a package, a stylesheet and a
      * changelog the written one has none of.
      *
-     * Something reads each thing it holds. A tool whose answer is the same from
+     * Something reads each thing it contains. A tool whose answer is the same from
      * both because neither root has what it looks for would pass this by
      * accident. That is the one way a measurement like this comes out green for
      * no reason.

@@ -19,8 +19,8 @@ coveredBy:
 
 # D-CAT-008 — A component entry's classes carry a derived position and range
 
-**Each class in a component entry carries where it sits and the majors it holds
-on. Both come from the compiled `backend.css` rather than from a hand.**
+**Each class in a component entry carries where it sits and the majors it
+applies on. Both come from the compiled `backend.css` rather than from a hand.**
 
 A review on 2026-08-24 found what the curated lists cost. A caller told that
 `table-fit` exists still attaches it to the wrong element. The entry keeps its
@@ -52,7 +52,7 @@ Measured on 2026-08-24 against `.checkouts/` 12.4, 13.4, 14.3 and main.
   this answers the wrapper cases it exists for and is not a structural map.
   Partial and true still beats the lists, which call `table-fit` a modifier of
   `.table` and are wrong rather than silent.
-- A range per class falls out of the same read. 168 names hold on all four
+- A range per class falls out of the same read. 168 names apply on all four
   majors and 70 on fewer. 17 of 26 entries carry classes whose ranges differ, so
   one `classesSince` per entry is too coarse for two thirds of them.
 - `D-CAT-006` rejected a range per class because 120 pairs would need a
@@ -73,17 +73,17 @@ Measured on 2026-08-24 against `.checkouts/` 12.4, 13.4, 14.3 and main.
   major, and writes them to files of their own. So nothing hand-edited sits in
   what a command overwrites. `catalog:check` verifies the committed result
   against the checkouts, as it does for everything else.
-- Each class carries where it sits relative to its component's root, around it,
-  on it, or below it, and the range that position holds on. A position says
-  nothing about whether the component requires the class, because a selector
-  cannot.
+- Each class carries where it sits relative to its component's root: around it,
+  on it, or below it. It also carries the range that position is true on. A
+  position says nothing about whether the component requires the class, because
+  a selector cannot.
 - What the core styles inside a class is a separate field and says so in its
   name. `.table-fit>typo3-backend-progress-bar` is inventory: styled if it is
   there, required by nothing.
 - Each class carries its own range, and the entry's bound uses it. An entry
   withheld whole for one late custom property can answer the classes that were
   there all along. That is what `D-CAT-006` reached for and could not give.
-- The curation stays, and stops to hold facts. What a person decides is which
+- The curation stays, and stops to state facts. What a person decides is which
   components are worth an answer, their titles, their summaries and the one
   worked example. What a machine decides is every fact about a class.
 - **`variants`, `modifiers` and `subComponents` stop to mean a position.** The
@@ -95,7 +95,7 @@ Measured on 2026-08-24 against `.checkouts/` 12.4, 13.4, 14.3 and main.
   extension from 13.4 and an installable package before that. Where its demos
   live, and that its examples are complete and cannot shrink.
 - Rejected: the derived table alone in place of the curated components. The
-  table holds 3307 classes against 241 chosen by hand, and nothing else keeps a
+  table lists 3307 classes against 241 chosen by hand, and nothing else keeps a
   backend-internal class out of an answer. What that curation is still worth is
   readable once the derivation has the facts, and a guess before.
 - Rejected: a render of the styleguide as a source. It would need an

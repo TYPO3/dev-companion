@@ -257,7 +257,7 @@ final class CatalogTest extends TestCase
         return [
             // Two more cases stood here, `dropzone` and `note`. Both entries
             // came out with `D-CAT-009`, since the styleguide demonstrates
-            // neither. What they used to hold stands below as the miss it is
+            // neither. What they used to contain stands below as the miss it is
             // now.
             'status indicator, which returned Badge' => ['status indicator'],
         ];
@@ -456,7 +456,7 @@ final class CatalogTest extends TestCase
      * The module stands here rather than comes out of `.checkouts/`. git
      * ignores that directory, and it is on no machine but the one that created
      * it — `R-COD-003`. That the core's own modal reads these two is the
-     * decision's evidence. This holds the derivation, on both the module and
+     * decision's evidence. This test checks the derivation, on both the module and
      * its absence.
      */
     #[Decision('D-ANS-139')]
@@ -515,7 +515,7 @@ final class CatalogTest extends TestCase
      * A miss that says "not in this snapshot" says how to check the snapshot in
      * the same breath. It names no second call for it — `D-CAT-010`. The
      * catalog scope keeps the questions no answer carries. What each catalog
-     * holds, how many entries it has, and the system extension catalog, which
+     * contains, how many entries it has, and the system extension catalog, which
      * no component answer reports on at all.
      */
     #[Decision('D-CAT-010')]
@@ -547,7 +547,7 @@ final class CatalogTest extends TestCase
         $result = Registry::call('typo3_component_lookup', ['query' => 'badge', 'targetVersion' => '14.3']);
 
         self::assertStringContainsString('Answered for TYPO3 v14', $result->text);
-        self::assertStringContainsString('not which versions an entry holds on', $result->text);
+        self::assertStringContainsString('not which versions an entry is true on', $result->text);
         self::assertStringNotContainsString(
             'Answered for TYPO3',
             Registry::call('typo3_component_lookup', ['query' => 'badge'])->text,
@@ -560,7 +560,7 @@ final class CatalogTest extends TestCase
     public function aComponentNotVerifiedOnTheTargetIsDeclined(): void
     {
         // The skew sentence named the difference without acting on it. Markup
-        // taken from one revision either holds on the stated version or it does
+        // taken from one revision either is true on the stated version or it does
         // not, and the answer for "does not" is to decline it.
         $result = Registry::call('typo3_component_lookup', ['query' => 'status indicator', 'targetVersion' => '13.4']);
 
@@ -670,7 +670,7 @@ final class CatalogTest extends TestCase
     {
         // A bound outside the covered range withholds an entry from every
         // caller or from none, and both are silent. bin/cli components:check is
-        // what holds the numbers to the checkouts, this holds them to
+        // what compares the numbers with the checkouts, this test compares them with
         // versions.json.
         $majors = Versions::majors();
         foreach (Components::load() as $component) {
@@ -785,7 +785,7 @@ final class CatalogTest extends TestCase
 
         if ($covered !== []) {
             self::assertContains('.table', $covered[0]['stylesWithin']);
-            self::assertStringContainsString('what it may hold and not what it needs', $result->text);
+            self::assertStringContainsString('what it may contain and not what it needs', $result->text);
 
             return;
         }
@@ -797,7 +797,7 @@ final class CatalogTest extends TestCase
     {
         // The bound derives from names, so a demo rewritten around the same
         // classes reads as unchanged. bin/cli components:check compares these
-        // digests against the checkouts, this holds them to versions.json and
+        // digests against the checkouts, this test checks them to versions.json and
         // to the entries that have a demo to digest at all.
         $majors = Versions::majors();
         foreach (Catalogs::read('component/entries') as $entry) {
@@ -826,7 +826,7 @@ final class CatalogTest extends TestCase
         self::assertNotSame(DemoMarkup::examples($one, 'badge'), DemoMarkup::examples($two, 'badge'));
 
         // And what it may not notice: a demo that renders the component through
-        // a ViewHelper names it nowhere, so nothing there holds its markup.
+        // a ViewHelper names it nowhere, so nothing there contains its markup.
         $viewHelper = '<sg:example><f:flashMessages queueIdentifier="styleguide.default" /></sg:example>';
         self::assertFalse(DemoMarkup::carries(implode("\n", DemoMarkup::examples($viewHelper, 'alert')), 'alert'));
         self::assertTrue(DemoMarkup::carries(implode("\n", DemoMarkup::examples($one, 'badge')), 'badge'));

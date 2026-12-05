@@ -26,7 +26,7 @@ dependency carries beside `lib.contentElement`.
   `bin/cli hints:probe "Remove the fluid_styled_content system extension dependency from a TYPO3 project sitepackage and reimplement everything it provided"`
   ranks the hint first. `typo3_task_guide` returned it unasked. That is ladder
   step 1a: the answer is not there.
-- The plugin path holds on every covered branch.
+- The plugin path is true on every covered branch.
   `extbase/Classes/Utility/ExtensionUtility.php` writes
   `tt_content.<signature> =< lib.contentElement` with `templateName = Generic`
   in `.checkouts/12.4`, `13.4`, `14.3` and `main`, and `Generic` is
@@ -58,7 +58,7 @@ dependency carries beside `lib.contentElement`.
 - **Closed on the spot**, not queued. The change is six statements in
   `knowledge/`, no schema and no skill contract moves, and this run made the
   read against `.checkouts/`,
-  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-holds-the-evidence-makes-the-change.md).
+  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-has-the-evidence-makes-the-change.md).
 - The statements go into `sitepackage-fluid-styled-content` rather than a
   sibling hint. A caller who asks what the dependency is worth and one who asks
   what its removal costs arrive at the same object. A split would give the
@@ -68,7 +68,7 @@ dependency carries beside `lib.contentElement`.
   [`D-KNW-062`](knw-062-what-a-hint-pays-with-is-the-mechanism-and-the-file.md).
 - The `list` subtype statement carries a bound rather than stands as the rule,
   because `ContentElement/List.typoscript` is gone on the newer branches.
-- The feedback's checklist frame stays out. A hint states what holds and the
+- The feedback's checklist frame stays out. A hint states what is true and the
   order a session notices a failure in is the guide's. So the plugin statement
   leads and the CSS one keeps the place it already had.
 

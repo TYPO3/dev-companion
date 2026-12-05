@@ -44,9 +44,9 @@ the opposite in the sentence it reads first.
   the `typo3fluid/fluid/latest/If.html` path `D-ANS-023` names answers 404. Its
   Basic usage reads "Everything inside the <f:if> tag is being displayed if the
   condition evaluates to true". The `f:then` / `f:else` form stands beside it as
-  a second example. Nothing on the page says the first no longer holds once an
+  a second example. Nothing on the page says the first is no longer true once an
   `f:else` is there.
-- The claim about the engine holds, and `D-ANS-023` already read it in
+- The claim about the engine is true, and `D-ANS-023` already read it in
   `typo3fluid/fluid` 5.3.1. Uncached,
   `AbstractConditionViewHelper::renderThenChild()` returns `null` where it finds
   an `ElseViewHelper` and no `ThenViewHelper`. Compiled, `convert()` wraps the

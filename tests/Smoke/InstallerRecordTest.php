@@ -92,7 +92,7 @@ final class InstallerRecordTest extends TestCase
             $skill = $directory . '/.agents/skills/' . self::SKILL . '/SKILL.md';
             self::assertFileEquals(Paths::root() . '/skills/' . self::SKILL . '/SKILL.md', $skill);
             self::assertFileExists($directory . '/.mcp.json');
-            // The record holds it like any other client, so the refresh treats
+            // The record contains it like any other client, so the refresh treats
             // it like one. The setup that names nobody needs no case of its
             // own.
             self::assertSame(['generic'], $this->state($directory)['agents']);

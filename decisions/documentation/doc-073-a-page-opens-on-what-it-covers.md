@@ -6,7 +6,7 @@ status: open
 coveredBy:
   - ProseTest::aSentenceIsFlaggedForWhatTheRulesReplace
   - ProseTest::onlyASentenceMainDoesNotHaveIsReportedAsNew
-  - SiteTest::noBoldTextHoldsALiteral
+  - SiteTest::noBoldTextContainsALiteral
 ---
 
 # D-DOC-073 — A page opens on what it covers
@@ -48,7 +48,7 @@ the skills had. The pilot rewrote `usage/installing.rst`.
   the two forms are upper bounds a regex cannot settle. AGENTS.md asks a writer
   to clear it before a commit.
 - Whether a sentence is clear is a read, not a property a test can find. The
-  tests hold the report, not the pages.
+  tests check the report, not the pages.
 
 ## Wrong if
 

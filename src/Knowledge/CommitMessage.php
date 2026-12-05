@@ -10,7 +10,7 @@ namespace TYPO3\DevCompanion\Knowledge;
  * lines a `Releases:` trailer stands against.
  *
  * The draft comes out ready to use, so everything the rules demand of a commit
- * message has to hold for what this class returns. An agent copies the block
+ * message has to be true for what this class returns. An agent copies the block
  * verbatim, and a defect in it lands in the patch. That is why the body wraps
  * at 72 characters here instead of only gets a complaint.
  *
@@ -70,7 +70,7 @@ final class CommitMessage
     /**
      * [SECURITY] is a keyword the core uses — it is the Security Team that
      * writes those commits, which is why a contributor may not. Outside the
-     * core nobody holds that reservation, and a repository that updates a
+     * core nobody contains that reservation, and a repository that updates a
      * vulnerable dependency has the same word for it.
      */
     public const PROJECT_KEYWORDS = ['BUGFIX', 'FEATURE', 'TASK', 'DOCS', 'SECURITY'];

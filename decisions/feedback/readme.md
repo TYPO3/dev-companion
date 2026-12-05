@@ -1,18 +1,18 @@
 # Feedback — what the feedback channel has to stay usable for
 
 Feedback, scenarios, recorded runs, and the two directories that outlive them.
-These hold the assumptions about how this repository keeps track of itself. That is the one subject where a mistake shows up as nothing that happens. Nothing that happens is what every other kind of mistake looks like from a distance.
+These contain the assumptions about how this repository keeps track of itself. That is the one subject where a mistake shows up as nothing that happens. Nothing that happens is what every other kind of mistake looks like from a distance.
 
 The requirements of the same name are in
 [requirements/feedback/](../../requirements/feedback/readme.md). See [the decisions readme](../readme.md) for how a session writes an entry and when it adds one.
 
-- [`D-FBK-057`][D-FBK-057] — A new project is told which line it starts on · 2026-10-29 · confirmed
+- [`D-FBK-057`][D-FBK-057] — A new project is told which line it starts on · 2026-10-29
 - [`D-FBK-056`][D-FBK-056] — A core patch review read the server as its route · 2026-10-05
 - [`D-FBK-054`][D-FBK-054] — The server answers what is registered and a person answers what it looks like · 2026-09-02
 - [`D-FBK-055`][D-FBK-055] — A registration file is checked after the cache flush or not at all · 2026-09-02
 - [`D-FBK-053`][D-FBK-053] — A migrated memory is judged against the source its rule has · 2026-09-01
-- [`D-FBK-052`][D-FBK-052] — A judgement that holds the evidence makes the change · 2026-08-24
-- [`D-FBK-051`][D-FBK-051] — What the TER already holds is a lookup of its own · 2026-08-21
+- [`D-FBK-052`][D-FBK-052] — A judgement that has the evidence makes the change · 2026-08-24
+- [`D-FBK-051`][D-FBK-051] — What the TER already lists is a lookup of its own · 2026-08-21
 - [`D-FBK-050`][D-FBK-050] — A package's release policy is asked rather than derived · 2026-08-19
 - [`D-FBK-047`][D-FBK-047] — The debrief asks what an answer left out · 2026-08-18
 - [`D-FBK-048`][D-FBK-048] — The debrief is offered as a prompt where the channel is · 2026-08-18
@@ -29,34 +29,34 @@ The requirements of the same name are in
 - [`D-FBK-038`][D-FBK-038] — What decides a breaking removal is the caller, not the marker · 2026-08-03
 - [`D-FBK-039`][D-FBK-039] — A mangled name is rewritten once, and the comparison carries the rest · 2026-08-03
 - [`D-FBK-040`][D-FBK-040] — A card a judgement folds into another goes with it · 2026-08-03
-- [`D-FBK-011`][D-FBK-011] — The suite holds what one branch can be right about · 2026-08-02
+- [`D-FBK-011`][D-FBK-011] — The suite checks what one branch can be right about · 2026-08-02
 - [`D-FBK-012`][D-FBK-012] — The queue comes first, and the sighting hands over one · 2026-08-02
-- [`D-FBK-013`][D-FBK-013] — An empty queue is a state, not a failure · 2026-08-02 · confirmed
-- [`D-FBK-014`][D-FBK-014] — Every stage is a directory, and closing is none · 2026-08-02 · confirmed
+- [`D-FBK-013`][D-FBK-013] — An empty queue is a state, not a failure · 2026-08-02
+- [`D-FBK-014`][D-FBK-014] — Every stage is a directory, and closing is none · 2026-08-02
 - [`D-FBK-015`][D-FBK-015] — A priority is a class, and the stamp is the rest · 2026-08-02
 - [`D-FBK-016`][D-FBK-016] — A feedback waits on the board rather than behind it · 2026-08-02
 - [`D-FBK-017`][D-FBK-017] — A judgement turns a feedback into work, and the work closes it · 2026-08-02
-- [`D-FBK-018`][D-FBK-018] — A strength is evidence about a boundary, not about a decision · 2026-08-02 · confirmed
+- [`D-FBK-018`][D-FBK-018] — A strength is evidence about a boundary, not about a decision · 2026-08-02
 - [`D-FBK-019`][D-FBK-019] — A secret pasted into a feedback is taken out on the way in · 2026-08-02
-- [`D-FBK-020`][D-FBK-020] — A session is charged per call, so the calls are what is budgeted · 2026-08-02 · confirmed
+- [`D-FBK-020`][D-FBK-020] — A session is charged per call, so the calls are what is budgeted · 2026-08-02
 - [`D-FBK-021`][D-FBK-021] — A summary feedback is judged against its series, not on its own · 2026-08-02
-- [`D-FBK-023`][D-FBK-023] — A correction is judged by what its withdrawal moves · 2026-08-02 · confirmed
-- [`D-FBK-024`][D-FBK-024] — A feedback about the caller's conduct toward its user names no surface · 2026-08-02 · confirmed
-- [`D-FBK-006`][D-FBK-006] — A name is cut where the feedback starts to differ · 2026-08-01 · confirmed
+- [`D-FBK-023`][D-FBK-023] — A correction is judged by what its withdrawal moves · 2026-08-02
+- [`D-FBK-024`][D-FBK-024] — A feedback about the caller's conduct toward its user names no surface · 2026-08-02
+- [`D-FBK-006`][D-FBK-006] — A name is cut where the feedback starts to differ · 2026-08-01
 - [`D-FBK-007`][D-FBK-007] — How a todo is worked travels with the todo · 2026-08-01
 - [`D-FBK-008`][D-FBK-008] — One todo is one file, and the queue is in the names · 2026-08-01
 - [`D-FBK-009`][D-FBK-009] — A todo nobody can start waits where it says why · 2026-08-01
-- [`D-FBK-001`][D-FBK-001] — The backlog is read out rather than enforced · 2026-07-31 · confirmed
-- [`D-FBK-002`][D-FBK-002] — The order of the work is declared, not inferred · 2026-07-31 · confirmed
-- [`D-FBK-004`][D-FBK-004] — A feedback asks the caller which model is recording it · 2026-07-31 · confirmed
+- [`D-FBK-001`][D-FBK-001] — The backlog is read out rather than enforced · 2026-07-31
+- [`D-FBK-002`][D-FBK-002] — The order of the work is declared, not inferred · 2026-07-31
+- [`D-FBK-004`][D-FBK-004] — A feedback asks the caller which model is recording it · 2026-07-31
 
 [D-FBK-057]: fbk-057-a-new-project-is-told-which-line-it-starts-on.md
 [D-FBK-056]: fbk-056-a-core-patch-review-read-the-server-as-its-route.md
 [D-FBK-054]: fbk-054-the-server-answers-what-is-registered-and-a-person-answers-what-it-looks-like.md
 [D-FBK-055]: fbk-055-a-registration-file-is-checked-after-the-cache-flush-or-not-at-all.md
 [D-FBK-053]: fbk-053-a-migrated-memory-is-judged-against-the-source-its-rule-has.md
-[D-FBK-052]: fbk-052-a-judgement-that-holds-the-evidence-makes-the-change.md
-[D-FBK-051]: fbk-051-what-the-ter-already-holds-is-a-lookup-of-its-own.md
+[D-FBK-052]: fbk-052-a-judgement-that-has-the-evidence-makes-the-change.md
+[D-FBK-051]: fbk-051-what-the-ter-already-lists-is-a-lookup-of-its-own.md
 [D-FBK-050]: fbk-050-a-packages-release-policy-is-asked-rather-than-derived.md
 [D-FBK-047]: fbk-047-the-debrief-asks-what-an-answer-left-out.md
 [D-FBK-048]: fbk-048-the-debrief-is-offered-as-a-prompt-where-the-channel-is.md
@@ -73,7 +73,7 @@ The requirements of the same name are in
 [D-FBK-038]: fbk-038-what-decides-a-breaking-removal-is-the-caller-not-the-marker.md
 [D-FBK-039]: fbk-039-a-mangled-name-is-rewritten-once-and-the-comparison-carries-the-rest.md
 [D-FBK-040]: fbk-040-a-card-a-judgement-folds-into-another-goes-with-it.md
-[D-FBK-011]: fbk-011-the-suite-holds-what-one-branch-can-be-right-about.md
+[D-FBK-011]: fbk-011-the-suite-checks-what-one-branch-can-be-right-about.md
 [D-FBK-012]: fbk-012-the-queue-comes-first-and-the-sighting-hands-over-one.md
 [D-FBK-013]: fbk-013-an-empty-queue-is-a-state-not-a-failure.md
 [D-FBK-014]: fbk-014-every-stage-is-a-directory-and-closing-is-none.md

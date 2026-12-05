@@ -1,9 +1,9 @@
 ---
 id: R-DIS-022
 title: 'A call can tell where it came from'
-status: held
+status: tested
 restsOn: [D-DIS-006]
-heldBy:
+testedBy:
   - StdioServerTest::itWalksUpToTheInstallationFromInsideIt
   - StdioServerTest::theServerWorksOutWhichInstallationItWasStartedIn
 ---
@@ -17,7 +17,7 @@ This is the feature the rest of them depend on. Thirteen of the twenty tools
 answer differently once the search finds an installation, and three are not on
 offer at all. So a server that works out nothing answers about TYPO3 in general
 where the caller asked about a checkout. Nothing in the answer says which of the
-two the caller holds.
+two the caller has.
 
 How the server works it out is not fixed here. Today the entrypoint hands in the
 working directory and `Instance` walks up from it, which

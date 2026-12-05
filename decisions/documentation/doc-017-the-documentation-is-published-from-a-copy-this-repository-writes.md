@@ -27,7 +27,7 @@ it points at is a directory the site does not carry.
 - Eleven of its directories carry their own page as `readme.md`, and a generator
   publishes a directory as `index.md`.
 - Nothing else in the corpus needs a hand. No page carries front matter, none of
-  the 582 fenced blocks holds a relative link, and the whole tree is 1.1 MB.
+  the 582 fenced blocks contains a relative link, and the whole tree is 1.1 MB.
 - GitHub Pages serves the repository root or `/docs` when it deploys from a
   branch, and this directory is neither.
 - A Python renderer would be the only one in a repository whose whole upkeep is
@@ -47,12 +47,12 @@ it points at is a directory the site does not carry.
 - A menu of its own is not on offer either. Guides builds one from a `toctree`,
   which is a reStructuredText directive that markdown has no form of. So every
   theme's navigation is empty against this corpus.
-- What a template does get is the whole corpus: `env.allDocuments` holds all 47
-  at render time, with a path and a title each.
+- What a template does get is the whole corpus: `env.allDocuments` contains all
+  47 at render time, with a path and a title each.
 
 ## Decided
 
-- Only `documentation/` is published. What must hold, what a change rested on
+- Only `documentation/` is published. What must be true, what a change rested on
   and the order of the work stay entries in the repository. The site links to
   them there.
 - The copy carries the two changes rather than the sources, so the paths a
@@ -64,7 +64,7 @@ it points at is a directory the site does not carry.
   renderer.
 - The search comes from here as well, from `documentation:search`, and the
   browser filters it. The index covers the prose and not the fenced blocks. That
-  holds it to 213 KB and keeps a page that answers a question above the one
+  limits it to 213 KB and keeps a page that answers a question above the one
   whose recorded answer happens to carry the word.
 - The theme is this repository's own, and one file. It is a layout that shadows
   the default one, with the stylesheet inline. The navigation comes from

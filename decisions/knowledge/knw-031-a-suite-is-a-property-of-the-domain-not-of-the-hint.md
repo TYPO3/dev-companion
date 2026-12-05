@@ -43,9 +43,9 @@ belongs to.
   `build`, `buildCss` and `lintScss` for CSS. `build`, `buildJavascript`,
   `lintTypescript` and `unitJavascript` for TypeScript. The suite already
   carried its domains and its version range, so the declaration goes where the
-  filter already is and `R-KNW-024` still holds.
+  filter already is and `R-KNW-024` is still true.
 - The brief states the base suites first and the intents' checks after them. The
-  base ones hold whatever the task turns out to be; an intent's are what its
+  base ones are true whatever the task turns out to be; an intent's are what its
   words earned.
 - Nothing outside the core gets them, as before: the brief drops every check
   where no path is the core's.

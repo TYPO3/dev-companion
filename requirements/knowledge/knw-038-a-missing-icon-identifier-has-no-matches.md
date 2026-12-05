@@ -1,8 +1,8 @@
 ---
 id: R-KNW-038
 title: 'A missing icon identifier has no matches'
-status: held
-heldBy:
+status: tested
+testedBy:
   - IconLookupTest::aMissingIdentifierHasNoMatchesEvenWhenRelatedIconsExist
 ---
 

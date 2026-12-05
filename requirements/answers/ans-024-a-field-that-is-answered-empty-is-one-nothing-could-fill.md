@@ -1,9 +1,9 @@
 ---
 id: R-ANS-024
 title: 'A field that is answered empty is one nothing could fill'
-status: held
+status: tested
 restsOn: [D-ANS-056]
-heldBy:
+testedBy:
   - ForgeTest::aPageThatCouldNotBeFilledIsStillTheHitsThatMatched
   - ForgeTest::aSearchHitIsFilledFromTheIssuesTheHitsAre
 ---
@@ -16,7 +16,7 @@ because the tool skipped the call that would have carried it.**
 A reader takes an empty key as a fact about the thing: no area, nobody assigned,
 nothing has moved since the filing. Where the value exists one call away, the
 answer is a false statement rather than a short one. The caller has nothing in
-front of it that says which of the two it holds.
+front of it that says which of the two it contains.
 
 ## From
 
@@ -26,8 +26,8 @@ Two searches returned 50 rows with `category`, `assignedTo`, `createdOn` and
 up on that path for age. One that trusted the fields would have concluded the
 backlog had no categories and no activity.
 
-## Held by
+## Tested by
 
-- The other half is not guarded: that every other lookup that fills a record
-  from one source names no field a second source holds. Nothing reads the answer
-  shapes against the endpoints behind them.
+- The other half is untested: that every other lookup that fills a record from
+  one source names no field a second source has. Nothing reads the answer shapes
+  against the endpoints behind them.

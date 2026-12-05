@@ -70,7 +70,7 @@ use TYPO3\DevCompanion\Upkeep\Command\VersionCheck;
  * What this replaces is six scripts below bin/, each with a usage line of its
  * own. Nothing said what the set of them was. A command existed for whoever had
  * listed the directory. The only overview was a block in AGENTS.md that no code
- * read and nothing held to the truth. The list below is that set, and it is the
+ * read and nothing limited to the truth. The list below is that set, and it is the
  * only place that switches a command on. Everything a caller sees, from
  * `bin/cli list` down to the arguments of one command, the console reads off
  * the classes registered here.

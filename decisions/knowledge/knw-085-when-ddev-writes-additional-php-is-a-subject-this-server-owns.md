@@ -74,17 +74,17 @@ hosts pattern rather than the file that carries it.
   never asked about `config/system/`. What it disputes is a sentence in that
   entry's confirmation, and that entry records it.
 - Nobody owes `skills/typo3-development-installation` anything, which is what
-  the feedback also asks for. That skill keeps routing and workflow and holds no
+  the feedback also asks for. That skill keeps routing and workflow and has no
   environment defaults. Its proof step is what surfaced the failure, since it
   asks that the sequence run unattended from a clone. The gap is the answer the
   session looks for at that point, and the hint owns it.
 
 ## Assumed
 
-- That the account the session that reported gave of its own failure holds. The
-  file was absent rather than present and unread. It names the absence from two
-  rebuilds and reports that `config/system/` came back with only `settings.php`
-  and the `.gitkeep`.
+- That the account the session that reported gave of its own failure is true.
+  The file was absent rather than present and unread. It names the absence from
+  two rebuilds and reports that `config/system/` came back with only
+  `settings.php` and the `.gitkeep`.
 - That the condition belongs to DDEV rather than to that project. One project
   reported it, at DDEV v1.25.1.
 
@@ -114,11 +114,11 @@ project root. There the generator returns on its first line, before the caveat
 it would otherwise print. So the start says nothing at all, and the same test
 skips the ignore file.
 
-The account of the session that reported holds. It is the installed core rather
-than the document root, which settles the third **Wrong if** too. The statement
-says one thing differently from the report's own suggestion. The two triggers
-are not the same kind. One is a collision every start repeats and the other an
-order a second start ends.
+The account of the session that reported is true. It is the installed core
+rather than the document root, which settles the third **Wrong if** too. The
+statement says one thing differently from the report's own suggestion. The two
+triggers are not the same kind. One is a collision every start repeats and the
+other an order a second start ends.
 
 ## Since then
 

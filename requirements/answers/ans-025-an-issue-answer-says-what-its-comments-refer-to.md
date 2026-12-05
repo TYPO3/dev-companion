@@ -1,9 +1,9 @@
 ---
 id: R-ANS-025
 title: 'An issue answer says what its comments refer to'
-status: held
+status: tested
 restsOn: [D-ANS-057]
-heldBy:
+testedBy:
   - ForgeTest::theFilesHangingOffAnIssueAreNamed
 ---
 
@@ -25,8 +25,8 @@ attachments (`feedback/2026-08-05-033846`). Two of them changed the outcome. The
 not reproduce at that layer. Without them the session would have filed one wrong
 verdict for both.
 
-## Held by
+## Tested by
 
 - The sentence beside the list, which says what `!filename!` in a comment means,
-  is not guarded. The tool renders it, and no test here drives one that reaches
-  the tracker.
+  is untested. The tool renders it, and no test here drives one that reaches the
+  tracker.

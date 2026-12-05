@@ -68,7 +68,7 @@ session is a size mismatch between two counts.
   group it will write into, so it reserves in every one. To reopen it is that
   feedback's judgement rather than this one's.
 
-- A test holds what the message says rather than a read of it. The checkout the
+- A test checks what the message says rather than a read of it. The checkout the
   assertion fails on is the one checkout where nothing collides.
   `Decisions::duplicates()` finds the files and `Decisions::collision()` writes
   what the reader gets.
@@ -85,7 +85,7 @@ session is a size mismatch between two counts.
 - A session renumbers by hand with both paths and the command in front of it.
   Then the message is not the lever, and the need is the fallback both feedback
   name second. A `todo:home` that runs the renumber itself, which is the one
-  place that knows both which branch it rebases and what `main` holds.
+  place that knows both which branch it rebases and what `main` has.
 - Another failure in the same run pushes the message out of the 30-line tail. So
   the caller who came through `todo:home` reads a cut and the placement bought
   nothing there.

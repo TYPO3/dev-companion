@@ -1,9 +1,9 @@
 ---
 id: R-GUI-008
 title: 'A brief states what the change is for before its steps'
-status: held
+status: tested
 restsOn: [D-GUI-005]
-heldBy:
+testedBy:
   - HintsTest::everyBriefOpensOnThePremiseADefectIsJudgedBy
 ---
 

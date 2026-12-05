@@ -25,10 +25,9 @@ installation with the content `theme_camino` ships. The default stays empty.**
 
 - **A flag rather than a default.** An environment nothing asked to seed stays
   the one the greenfield cases need.
-- **A name of its own.** `D-EVI-006` holds one installation per line and
-  database. The content is a third thing an installation differs by, so both can
-  stand.
-- `D-EVI-004` holds: what the package ships states the installation and judges
+- **A name of its own.** `D-EVI-006` has one installation per line and database.
+  The content is a third thing an installation differs by, so both can stand.
+- `D-EVI-004` applies: what the package ships states the installation and judges
   nothing about it.
 
 ## Assumed

@@ -83,7 +83,7 @@ own. What this entry decided is what still happens. The reader picks, and the
 choice lands before the first paint on the next page, so nobody sees the other
 mode for a frame.
 
-One thing it promised no longer holds, and it is the drawings. They are plain
+One thing it promised is no longer true, and it is the drawings. They are plain
 `<img>` now, which is a document of its own that no page can reach into. So a
 reader in dark reads a light drawing. The files drawn for it are still in the
 checkout and still published.

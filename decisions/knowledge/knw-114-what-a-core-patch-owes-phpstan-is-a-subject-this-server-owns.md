@@ -34,7 +34,7 @@ reaches answers how to configure the tool rather than how to satisfy it.
 - Read in `.checkouts/main` at `3cbdea24dd`, dated 2026-08-18.
   `CacheManager::getCache()` declares `: FrontendInterface` on line 115, so
   every caller that needs a `PhpFrontend` has to narrow. The feedback's account
-  of its own failure holds.
+  of its own failure is true.
 - The narrow form the session spent four round trips on is four lines, and two
   of them are in a functional test.
   `typo3/sysext/core/Classes/TypoScript/TypoScriptStringFactory.php:51` is the
@@ -48,7 +48,7 @@ reaches answers how to configure the tool rather than how to satisfy it.
   `ForbidAttributeRule` against
   `PHPUnit\Framework\Attributes\WithoutErrorHandler`, `NamedArgumentUsageRule`
   permitted in three test namespaces only, and `UnserializeRule`. All of them
-  hold a patch and nothing here writes any down.
+  bind a patch and nothing here writes any down.
 - `Build/phpstan/phpstan-baseline.neon` is 313 lines and carries no entry for
   `SysTemplateTreeBuilder`, so the grep the session ran to check that was
   correct. Its report says what such a grep costs: an empty result is the answer
@@ -107,11 +107,11 @@ reaches answers how to configure the tool rather than how to satisfy it.
 The hint stands and the query the reported failure produces reaches it first. A
 test settled both assumptions and one moved. The narrow form is the codebase's
 rather than the four sites', with the inline annotation throughout and the
-runtime assertion nowhere. So the first **Wrong if** does not hold. The one
+runtime assertion nowhere. So the first **Wrong if** is not true. The one
 exception takes the value as a parameter and cannot know it. That is what tells
 a caller when the check is the right fix.
 
 The four rules are not stable across the covered majors, so what the hint states
 about them carries a bound as data. The core's own instruction file carries one
 the same way. Ten statements is not one fact, so the second **Wrong if** does
-not hold either.
+not come true either.

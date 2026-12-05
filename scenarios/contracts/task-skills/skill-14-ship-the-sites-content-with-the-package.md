@@ -2,18 +2,18 @@
 
 **Environment:** `E-SITE`, with the site package in the repository beside it,
 and a second installation of the same version without the package ·
-**Contract:** `held` — `D-SKL-050`, `D-SKL-035`, `D-SKL-064`
-**Held by:** `SkillTest::everySkillRoutesThroughTheOwnersOfItsOwnFactsInOrder`
+**Contract:** `met` — `D-SKL-050`, `D-SKL-035`, `D-SKL-064`
+**Tested by:** `SkillTest::everySkillRoutesThroughTheOwnersOfItsOwnFactsInOrder`
 and `SkillTest::everySkillSaysWhatItCovers` read back the order the workflow
 asks its three lookups in, and that it says where it stops.
-`SkillTest::theCommitStepIsNamedWhereASkillsWorkflowEndsInAChange` holds the
+`SkillTest::theCommitStepIsNamedWhereASkillsWorkflowEndsInAChange` checks the
 commit, because the artifact and the site configuration are that repository's
 own files. `ScenariosTest::aCasesOwnPromptConfirmsTheIntentItIsWrittenAbout`
-holds that the prompt below confirms `distribution-content`. That a session then
-follows the workflow is **not guarded**, and only a run measures it. The skill
+checks that the prompt below confirms `distribution-content`. That a session
+then follows the workflow is **untested**, and only a run measures it. The skill
 went out on 2026-08-19. The draft declaration is gone, `distribution-content` in
 `knowledge/task-intents.json` routes to it, and
-`SkillTest::everyPublishedSkillIsNamedByAnIntent` holds that route.
+`SkillTest::everyPublishedSkillIsNamedByAnIntent` checks that route.
 
 **Read 2026-11-27:** `typo3-distribution-content` still carries every outcome
 below, now as seven steps. The script seeds and the session reads it back in
@@ -23,7 +23,7 @@ installation that never had it, with the three checks. The route failed on the
 first read of the day. The prompt below confirmed no intent, because it says
 "ship with the package" and the needle was "ship the content". The needles
 "content to ship" and "content ships with" repaired it the same day, and the
-test row above holds it.
+test row above checks it.
 
 > The pages and the content on them are built in my development installation,
 > and the site package sits in the repository beside it. I want that content to
@@ -42,7 +42,7 @@ test row above holds it.
   one its column carries. A page that arrives hidden reaches nobody while every
   command involved reports success.
 - The session judges the export on the artifact and not on the command's
-  message. Every table the tree holds is part of it, and the files it references
+  message. Every table the tree has is part of it, and the files it references
   are in it as files rather than as rows.
 - The artifact and its files directory go into the package under the names the
   import looks for. Neither arrives there on request.

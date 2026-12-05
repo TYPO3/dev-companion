@@ -135,15 +135,15 @@ final class ProseFormat
             return array_values(array_intersect($corpus, Prose::changed($root)));
         }
 
-        $held = [];
+        $inHand = [];
         foreach (array_keys(Todo::worktrees($root)) as $name) {
-            $held = [...$held, ...Prose::changed($root . '/.worktrees/' . $name)];
+            $inHand = [...$inHand, ...Prose::changed($root . '/.worktrees/' . $name)];
         }
 
-        $files = array_values(array_diff($corpus, $held));
+        $files = array_values(array_diff($corpus, $inHand));
         if ($files !== $corpus) {
             Voice::note($output, sprintf(
-                '%d files are in hand and left to the claims holding them.',
+                '%d files are in hand and left to the claims on them.',
                 count($corpus) - count($files),
             ));
         }

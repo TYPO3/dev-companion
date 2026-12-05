@@ -16,16 +16,16 @@ use TYPO3\DevCompanion\Upkeep\Command\TodoHome;
 
 /**
  * What `bin/cli todo:home` is for is the order, so the order is what this
- * holds.
+ * contains.
  *
  * The four steps are each correct on their own and only mean anything in one
  * sequence. A suite run before the rebase checked a tree that no longer exists.
  * A worktree removed before the merge takes the only checkout the merge could
- * have run in. Prose said all of that and could hold nobody to it.
+ * have run in. Prose said all of that and could contain nobody to it.
  *
  * Every case here stops before the merge, on purpose. A run that merged would
  * fast-forward the checkout the suite runs in (`R-COD-003`). What a test can
- * hold without a write is the half that decides whether anything gets written
+ * contain without a write is the half that decides whether anything gets written
  * at all.
  */
 final class TodoHomeTest extends TestCase

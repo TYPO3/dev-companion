@@ -10,7 +10,7 @@ into the identifiers that replace them. Pass identifiers such as
 t3coreapi:extension-scanner, or a system extension by its Composer package name
 in either form the core writes, typo3/cms-felogin:start. Pass urls such as
 https://docs.typo3.org/m/typo3/reference-tca/11.5/en-us/Columns/Properties/OnChange.html.
-Pass as many at a time as you hold. One manual inventory answers every
+Pass as many at a time as you have. One manual inventory answers every
 identifier of that manual. So a sweep over a whole checkout costs a call per
 manual rather than a request per link. Each identifier comes back with the page
 and anchor it reaches. It comes with the other forms that reach the same target,
@@ -156,13 +156,13 @@ Answers with
 Answered
 --------
 
-Recorded on 2026-09-23 by ``bin/cli tools:record``. Answered against
-core-checkout, TYPO3 14.3.8-dev, the 14.3 core checkout below .checkouts/. Its
+Recorded on 2026-12-05 by ``bin/cli tools:record``. Answered against
+core-checkout, TYPO3 14.3.11-dev, the 14.3 core checkout below .checkouts/. Its
 console is out of reach: <installation> has no TYPO3 console — none of
 bin/typo3, vendor/bin/typo3 exists. Its dependencies are not installed —
 vendor/autoload.php is not there either, and composer install writes both.
 Nothing checks what is below this heading; everything above it is derived from
-the class that answers the call, and ``bin/cli tools:check`` holds it.
+the class that answers the call, and ``bin/cli tools:check`` checks it.
 
 permalink: identifiers and a URL at once
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -201,7 +201,7 @@ Called with:
 
             ## https://docs.typo3.org/m/typo3/reference-tca/11.5/en-us/Columns/Properties/OnChange.html
             TCA Reference at 14.3 has no page Columns/Properties/OnChange.html. The near names below are what its inventory carries.
-            - t3tca:columns-properties-onchange (std:label) — https://docs.typo3.org/m/typo3/reference-tca/14.3/en-us/Columns/Index.html#columns-properties-onChange
+            - t3tca:columns-properties-onchange (std:label) — https://docs.typo3.org/m/typo3/reference-tca/14.3/en-us/Columns/Index.html#columns-properties-onchange
             - t3tca:columns-onchange (std:confval) — https://docs.typo3.org/m/typo3/reference-tca/14.3/en-us/Columns/Index.html#confval-columns-onchange
             - t3tca:columns-properties (std:label) — https://docs.typo3.org/m/typo3/reference-tca/14.3/en-us/Columns/Index.html#columns-properties
             - t3tca:columns-file-properties (std:label) — https://docs.typo3.org/m/typo3/reference-tca/14.3/en-us/ColumnsConfig/Type/File/Index.html#columns-file-properties
@@ -276,7 +276,7 @@ Called with:
                                 "roles": [
                                     "std:label"
                                 ],
-                                "url": "https://docs.typo3.org/m/typo3/reference-tca/14.3/en-us/Columns/Index.html#columns-properties-onChange"
+                                "url": "https://docs.typo3.org/m/typo3/reference-tca/14.3/en-us/Columns/Index.html#columns-properties-onchange"
                             },
                             {
                                 "name": "columns-onchange",

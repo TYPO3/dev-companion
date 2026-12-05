@@ -54,7 +54,7 @@ it that nothing re-pulled. That is the defect that had already caught
 
 - The manifest requires the theme as `dev-main`, because the repository carries
   no tag. What pins it is `build/guides/composer.lock`, which names the commit
-  and sits in git. That half no longer holds — see **Since then**.
+  and sits in git. That half is no longer true — see **Since then**.
 - Everything the bar, the tab and the footer say stands in `guides.xml`, under
   the extension element that registers the theme. Nothing here copies a template
   to change a name.
@@ -66,7 +66,7 @@ it that nothing re-pulled. That is the defect that had already caught
 - The search index is the theme's. What goes with it is `D-DOC-019`'s one
   hand-written piece: the index covers fenced blocks now, and this corpus's are
   mostly recorded tool answers.
-- Every directory of `documentation/` has a page of its own, held by
+- Every directory of `documentation/` has a page of its own, checked by
   `SiteTest::everyDirectoryOfTheDocumentationHasItsOwnPage`. That is the
   repository's own convention for a directory, and it is now also what makes its
   pages reachable.

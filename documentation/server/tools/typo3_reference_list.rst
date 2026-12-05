@@ -12,7 +12,7 @@ the static analysis setup. Read one of these before you invent a layout or a
 test harness. They are the version-correct form of what a convention describes,
 and they pass today. Every hint here is a summary of one. Paths are relative to
 a core checkout; where the answer names a Composer package, an installation that
-has it holds the same files below vendor/. Answers from: knowledge.
+has it contains the same files below vendor/. Answers from: knowledge.
 
 .. facts::
 
@@ -80,7 +80,7 @@ Answers with
 Answered
 --------
 
-Derived by ``bin/cli tools:index``, and ``bin/cli tools:check`` holds it, the
+Derived by ``bin/cli tools:index``, and ``bin/cli tools:check`` checks it, the
 same as everything above this heading. This tool reads nothing an installation
 contains. What reaches its answer is the bundled knowledge and which TYPO3
 major the caller is on. So what comes back stands in a file rather than in a

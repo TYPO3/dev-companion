@@ -1,27 +1,27 @@
 # Feedback — what the feedback channel has to stay usable for
 
 Feedback, scenarios and recorded runs are how this server learns what it got
-wrong. These hold the record readable for the agent that reported something and
+wrong. These keep the record readable for the agent that reported something and
 for the session that has to answer for it later.
 
 See [the requirements readme](../readme.md) for how a session writes an entry and when it adds one.
 
-- [`R-FBK-001`][R-FBK-001] — A feedback is about as many tools as it is about · held
-- [`R-FBK-002`][R-FBK-002] — A feedback that was worked off stays answerable for · held
-- [`R-FBK-003`][R-FBK-003] — A forward run is a record, not a remembered status · held
-- [`R-FBK-004`][R-FBK-004] — Only an open prompt produces forward evidence · held
-- [`R-FBK-005`][R-FBK-005] — A feedback is attributed to the model that left it · held
-- [`R-FBK-006`][R-FBK-006] — A recorded feedback is reported where it actually is · held
-- [`R-FBK-007`][R-FBK-007] — The work already judged comes before judging more · held
-- [`R-FBK-008`][R-FBK-008] — A feedback's name says what only that feedback says · held
-- [`R-FBK-009`][R-FBK-009] — A todo is worked from what was read · held
-- [`R-FBK-010`][R-FBK-010] — Work somebody has in hand is offered to nobody else · held
-- [`R-FBK-011`][R-FBK-011] — A recorded feedback carries no secret out of the installation · held
-- [`R-FBK-012`][R-FBK-012] — A debrief reports the window the session could see · not guarded
-- [`R-FBK-013`][R-FBK-013] — A recorded name keeps the spelling it was given in · held
-- [`R-FBK-014`][R-FBK-014] — A judgement takes the card it replaced with it · held
-- [`R-FBK-015`][R-FBK-015] — A feedback field that was cut says so · held
-- [`R-FBK-016`][R-FBK-016] — A field that arrived carrying its call is refused · held
+- [`R-FBK-001`][R-FBK-001] — A feedback is about as many tools as it is about
+- [`R-FBK-002`][R-FBK-002] — A feedback that was worked off stays answerable for
+- [`R-FBK-003`][R-FBK-003] — A forward run is a record, not a remembered status
+- [`R-FBK-004`][R-FBK-004] — Only an open prompt produces forward evidence
+- [`R-FBK-005`][R-FBK-005] — A feedback is attributed to the model that left it
+- [`R-FBK-006`][R-FBK-006] — A recorded feedback is reported where it actually is
+- [`R-FBK-007`][R-FBK-007] — The work already judged comes before judging more
+- [`R-FBK-008`][R-FBK-008] — A feedback's name says what only that feedback says
+- [`R-FBK-009`][R-FBK-009] — A todo is worked from what was read
+- [`R-FBK-010`][R-FBK-010] — Work somebody has in hand is offered to nobody else
+- [`R-FBK-011`][R-FBK-011] — A recorded feedback carries no secret out of the installation
+- [`R-FBK-012`][R-FBK-012] — A debrief reports the window the session could see
+- [`R-FBK-013`][R-FBK-013] — A recorded name keeps the spelling it was given in
+- [`R-FBK-014`][R-FBK-014] — A judgement takes the card it replaced with it
+- [`R-FBK-015`][R-FBK-015] — A feedback field that was cut says so
+- [`R-FBK-016`][R-FBK-016] — A field that arrived carrying its call is refused
 
 [R-FBK-001]: fbk-001-a-feedback-is-about-as-many-tools-as-it-is-about.md
 [R-FBK-002]: fbk-002-a-feedback-that-was-worked-off-stays-answerable-for.md

@@ -41,13 +41,13 @@ final class TodoList
         // queue like everything else, with a mark rather than a list apart: it
         // is the worktree that says so, and a todo whose worktree came down is
         // workable again with nothing rewritten.
-        $held = [];
-        foreach (Todo::held() as $branch => $todo) {
-            $held[$todo['path']] = $branch;
+        $byBranch = [];
+        foreach (Todo::branchesInHand() as $branch => $todo) {
+            $byBranch[$todo['path']] = $branch;
         }
         $items = Todo::items();
         foreach ($items as $item) {
-            $branch = $held[$item['path']] ?? '';
+            $branch = $byBranch[$item['path']] ?? '';
             $output->writeln(sprintf(
                 '%-12s %s %s',
                 $branch === '' ? $item['priority'] : 'in hand',

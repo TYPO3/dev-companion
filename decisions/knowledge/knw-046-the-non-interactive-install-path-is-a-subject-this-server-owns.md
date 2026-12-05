@@ -38,7 +38,7 @@ to report afterwards and has to find out what the command takes.
   as a pointer in its `tools` list. What it does not say is what the feedback
   paid for. The consequence is that no site configuration arrives, so an
   installation seeded this way cannot learn its own URL.
-- Every claim the feedback makes about TYPO3 holds at 14.3, read in
+- Every claim the feedback makes about TYPO3 is true at 14.3, read in
   `.checkouts/14.3`. `SetupCommand::$connectionLabels` keys the accepted
   connection types
   `mysqli, mysqliSocket, pdoMysql, pdoMysqlSocket, postgres, sqlite`.
@@ -70,7 +70,7 @@ to report afterwards and has to find out what the command takes.
   `installation-upgrade` already answer for, and this is the same subject one
   question deeper.
 - `normal` rather than `low`. The domain around it is the widest thing on the
-  board. `bin/cli feedback:list` holds 29 open feedback, and a local instance's
+  board. `bin/cli feedback:list` lists 29 open feedback, and a local instance's
   start is what six of them are about, from two directories, plus two in
   `feedback/archive/`. The specific gap is one session's, and the domain it sits
   in is not.
@@ -84,7 +84,7 @@ to report afterwards and has to find out what the command takes.
 - The caller is in Composer mode. Every statement the feedback makes about the
   two site options turns on it, and a classic-mode installation is not what this
   server's callers work in.
-- What holds at 14.3 holds back to 12.4 for the driver names and the re-run
+- What is true at 14.3 is true back to 12.4 for the driver names and the re-run
   guard. That is what makes it one entry rather than four version-bound
   sentences, and it is the first thing the todo checks.
 
@@ -105,7 +105,7 @@ to report afterwards and has to find out what the command takes.
 
 The mechanics are one flat statement across all four checkouts. The same six
 connection types, the same driver options, the same calculated path and the same
-validator. So the first **Wrong if** does not hold and the assumption stands
+validator. So the first **Wrong if** is not true and the assumption stands
 confirmed.
 
 The two site options are the half that moved, which the entry did not expect.

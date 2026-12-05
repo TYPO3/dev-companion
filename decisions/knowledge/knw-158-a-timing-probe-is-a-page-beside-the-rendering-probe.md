@@ -35,14 +35,14 @@ rest.
   on the first test of a class and reuses it after, so one probe method runs in
   one process.
 - **Two words moved a ranking.** "throwaway" and "xdebug" in the first draft
-  changed what `typo3_rule_lookup` handed over for two queries `D-ANS-101`
-  holds. `D-KNW-156` recorded the same for the first word. Both came out; the
+  changed what `typo3_rule_lookup` handed over for two queries `D-ANS-101` is
+  true. `D-KNW-156` recorded the same for the first word. Both came out; the
   page says "temporary", and the debugger caveat went, because the report did
   not name it.
 
 ## Decided
 
-- **Closed on the spot under `D-FBK-052`.** The run held the evidence, and the
+- **Closed on the spot under `D-FBK-052`.** The run had the evidence, and the
   change touches `knowledge/`, `server-scope.json` and a test.
 - **A page of its own rather than a section of the rendering probe.** That page
   says what a rendering contains. Its `whenToUse` sends a caller who wants a

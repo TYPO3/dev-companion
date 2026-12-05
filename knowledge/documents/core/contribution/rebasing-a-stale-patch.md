@@ -2,14 +2,14 @@
 description: >-
   What a patch loses when the code moved under it, in four steps: the commits main landed on its paths, the fixes somebody carried into a rewritten file, the members it removes that still have callers, and the suites that cover what it rewrote rather than what it changed.
 whenToUse: >-
-  Before you report that a patch rebased onto current code still holds — a change hundreds of commits behind its base, or one that rewrites, moves or deletes a class rather than edits it. typo3-core-patch-checkout says what a conflicting hunk means and where to stop; this page says what survives a rebase that raised no conflict at all.
+  Before you report that a patch rebased onto current code still works — a change hundreds of commits behind its base, or one that rewrites, moves or deletes a class rather than edits it. typo3-core-patch-checkout says what a conflicting hunk means and where to stop; this page says what survives a rebase that raised no conflict at all.
 hints:
   - core-tests
 ---
 
 # Rebasing a Stale Patch
 
-A rebase without a conflict does not prove that the patch still holds. Where a
+A rebase without a conflict does not prove that the patch still works. Where a
 change rewrites a class rather than edits it, every later fix `main` landed
 there is at risk. Git reports nothing, because the code moved to a different
 file and no text collides.

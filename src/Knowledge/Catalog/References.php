@@ -49,7 +49,7 @@ final class References
     /**
      * The entries that exist on the version in question.
      *
-     * Held back rather than qualified, for the same reason the component
+     * Left out rather than qualified, for the same reason the component
      * catalog does it. A path that is not on that branch wastes the read it
      * asks for. The caller has no way to tell that from a look in the wrong
      * place.
@@ -60,7 +60,7 @@ final class References
     {
         return array_values(array_filter(
             self::load(),
-            static fn(array $entry): bool => Versions::holds($entry['since'], $entry['until'], $target),
+            static fn(array $entry): bool => Versions::appliesTo($entry['since'], $entry['until'], $target),
         ));
     }
 }

@@ -47,7 +47,7 @@ this server nothing at all. The corpus behind it had said the same thing since
   session reached on its own. It sat in the queue while `REVIEW-03` reported the
   same gap again.
 - The content is here and the order is not.
-  `knowledge/documents/typo3-core-scripts.md` holds the core scripts,
+  `knowledge/documents/typo3-core-scripts.md` contains the core scripts,
   `typo3-commit-messages.md` the commit rules, and `typo3_script_lookup`,
   `typo3_test_run_guide` and `typo3_commit_message_guide` are tools this server
   ships. `bin/cli hints:probe` on the run's own prompt reaches nothing: 40 hints
@@ -68,8 +68,8 @@ this server nothing at all. The corpus behind it had said the same thing since
   the commit that implements a decision writes it. What this entry settles is
   that the domain earned them and where the boundary runs. What they say is open
   and nobody can guess it from this repository.
-- Not decided here: the names, the order each holds, and what each states. That
-  is the read
+- Not decided here: the names, the order each has, and what each states. That is
+  the read
   [writing-a-skill.md](../../documentation/contributing/writing-a-skill.rst)
   demands before the first line, and it is the todo this entry leaves. A name
   has to say core — `extension-conformance` for a site project is the mistake
@@ -114,14 +114,14 @@ any write, and the creation half is mostly what happens after the code is right.
 
 ## Since then
 
-One of the four links the review order came off does not hold. Re-run in the
+One of the four links the review order came off is not true. Re-run in the
 checkout it came from, the changelog lookup reaches that entry from the words
 its title carries and from nothing the diff does. The session says so itself
 four seconds earlier, since it found the entry with a grep of the checkout. So
 the strength credits a tool for the finding its sibling records as that tool's
 miss. That is the third corpus where the credit goes to the wrong place.
 
-That changes the order's first step rather than the decision. A reviewer holds
+That changes the order's first step rather than the decision. A reviewer has
 what the diff removes, which is the one thing the matcher does not carry. So the
 step reaches a precedent by the entry's own subject words or from the checkout,
 and says which. The other three links reproduce, one credit looser than the
@@ -129,7 +129,7 @@ answer.
 
 ## Since then
 
-Six readings held this decision and changed nothing in it, each judging one
+Six readings confirmed this decision and changed nothing in it, each judging one
 feedback of the creation cluster. What they settled sits in the skill, the
 requirement or the document each named. The precedent step that forbids a read
 of an empty changelog answer as "no precedent exists". The four delivery

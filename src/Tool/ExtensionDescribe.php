@@ -63,7 +63,7 @@ final class ExtensionDescribe extends ReadOnlyTool
      * The call a listed binding raises, said once and rendered wherever one
      * stands in the list, `D-ANS-129`.
      */
-    private const FLEX_FORM_CALL = 'typo3_flexform_lookup resolves one of those structures to the fields it holds '
+    private const FLEX_FORM_CALL = 'typo3_flexform_lookup resolves one of those structures to the fields it contains '
         . 'and the names a template and a settings array read them by: the table, the type=flex column the binding '
         . 'sits on, and record={"CType": "<the identifier>"} for the element it applies to.';
 
@@ -89,7 +89,7 @@ final class ExtensionDescribe extends ReadOnlyTool
 
     public static function description(): string
     {
-        return 'Describe what one installed extension registers. That is the tables its TCA defines and extends. The content elements it adds to tt_content, with the template each renders through and the FlexForm each binds. Its backend modules and routes, and its icons. Its site sets and the files each carries. Its form configurations and the form definitions they store. Its service tags, middlewares, Fluid roots and global Fluid namespaces. The shape of its Classes/ directory. The files it ships that the core no longer reads, with what each costs; four predicates, so not an upgrade check. And beside all that its manual, README, test layers and XLF files. Tables, content elements and icons come from the booted installation where there is one. Everything else comes from its own files and never executes, so it answers on a fresh clone and for a third-party extension too. Call it with a key typo3_project_describe lists. A key the installation does not have gets the keys it does have as its answer, and no installation at all gets unsupported. It answers what the extension registers and never what editors store through it. How many rows one of its tables holds, on which page and what they are is typo3_record_lookup.';
+        return 'Describe what one installed extension registers. That is the tables its TCA defines and extends. The content elements it adds to tt_content, with the template each renders through and the FlexForm each binds. Its backend modules and routes, and its icons. Its site sets and the files each carries. Its form configurations and the form definitions they store. Its service tags, middlewares, Fluid roots and global Fluid namespaces. The shape of its Classes/ directory. The files it ships that the core no longer reads, with what each costs; four predicates, so not an upgrade check. And beside all that its manual, README, test layers and XLF files. Tables, content elements and icons come from the booted installation where there is one. Everything else comes from its own files and never executes, so it answers on a fresh clone and for a third-party extension too. Call it with a key typo3_project_describe lists. A key the installation does not have gets the keys it does have as its answer, and no installation at all gets unsupported. It answers what the extension registers and never what editors store through it. How many rows one of its tables contains, on which page and what they are is typo3_record_lookup.';
     }
 
     public static function inputSchema(): array
@@ -166,7 +166,7 @@ final class ExtensionDescribe extends ReadOnlyTool
             ], ['directories', 'looseFiles', 'total'], 'The shape of its Classes/ directory, read off the file tree rather than off a registration.'),
             'files' => Schema::listOf(Schema::string(), 'Registration files it ships, from ext_localconf.php to Initialisation/data.t3d.'),
             'deprecatedFilesOwed' => Schema::string('Where deprecatedFiles lists one, what this check is not and the call that answers the rest. Empty where deprecatedFiles is.'),
-            'deprecatedFiles' => Schema::listOf(Schema::deprecatedFile(), 'The files this extension ships that the core no longer reads, or stops to read, each with what the shipped file costs. The check reads four predicates, each a file and what stands beside it. ext_tables.php. ext_emconf.php beside a composer.json that declares neither providesPackages nor a version. ext_icon.svg/.png/.gif where no Resources/Public/Icons/Extension.* stands for the core to read first. An ext_typoscript_*.txt with no .typoscript file of the same name beside it. The check reads each from the extension\'s own tree, which is where every one of these predicates lives. So no changelog sweep over what its code calls reaches any of them. An empty list says none of the four holds here, not that the extension is ready for the next major. The check reads nothing else here for a deprecation, and typo3_changelog_lookup answers that question.'),
+            'deprecatedFiles' => Schema::listOf(Schema::deprecatedFile(), 'The files this extension ships that the core no longer reads, or stops to read, each with what the shipped file costs. The check reads four predicates, each a file and what stands beside it. ext_tables.php. ext_emconf.php beside a composer.json that declares neither providesPackages nor a version. ext_icon.svg/.png/.gif where no Resources/Public/Icons/Extension.* stands for the core to read first. An ext_typoscript_*.txt with no .typoscript file of the same name beside it. The check reads each from the extension\'s own tree, which is where every one of these predicates lives. So no changelog sweep over what its code calls reaches any of them. An empty list says none of the four is true here, not that the extension is ready for the next major. The check reads nothing else here for a deprecation, and typo3_changelog_lookup answers that question.'),
             'notReadStatically' => Schema::listOf(Schema::string(), 'Declaration files that are there but whose entries do not stand in their own text. Each assembles its list while it runs, so the lists above lack what it registers rather than say it is absent. The booted installation is what answers for them. An empty list says each declaration file that exists stood in its own text, not that the tool read everything the extension ships. ext_localconf.php and ext_tables.php register at run time, and nothing here reads them.'),
             'artifacts' => Schema::object([
                 'manual' => Schema::nullableString('Its manual entry point, "Documentation/" where the directory exists without one, null where the extension ships no manual at all.'),
@@ -372,7 +372,7 @@ final class ExtensionDescribe extends ReadOnlyTool
             $lines[] = 'A form set is the directory below Configuration/Form/ that carries a config.yaml, collected '
                 . 'from every active extension since v14.2 and registered nowhere. Definitions are the .form.yaml '
                 . 'files below the storage paths that are inside this extension; a storage configured as a file '
-                . 'mount holds records instead and is in no answer read from files.';
+                . 'mount contains records instead and is in no answer read from files.';
         }
 
         $classes = $extension['classes'];
@@ -438,7 +438,7 @@ final class ExtensionDescribe extends ReadOnlyTool
         // Each absence names the workflow that covers it, on the object the
         // caller already looks at. A session read `manual: null`, `readme:
         // null` and `tests: []` twice, wrote three READMEs by hand and shipped
-        // no test at all. It held the last sentence of the skill it followed,
+        // no test at all. It had the last sentence of the skill it followed,
         // which names both of these, D-SKL-053. Only where the artifact is
         // absent, so an extension that ships them reads as it did before. Only
         // these two. No field of this answer reports that nobody audited the
@@ -469,7 +469,7 @@ final class ExtensionDescribe extends ReadOnlyTool
                 . 'What a hook or an event listener changes at request time is in neither.'
             : 'Read from the files, so this is what the extension declares — not what it does at runtime. '
                 . 'A table or an icon list built in a loop, and anything a hook or an event listener changes, '
-                . 'are not in this list; the files that could hold them are named above. The installation itself '
+                . 'are not in this list; the files that could contain them are named above. The installation itself '
                 . 'was not asked: ' . Typo3Runtime::reason() . '.';
 
         // The two a caller reads as registrations and this answer never opens.

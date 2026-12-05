@@ -39,7 +39,7 @@ commits. Nothing between them takes a single incoming diff as its object.
   whole-repository audit. It also assesses against the active installation,
   which a review of somebody else's pull request has no reason to have.
 - Three of the five things the review had to establish are on no audit surface.
-  Whether the change holds on both sides of the version range the package's own
+  Whether the change works on both sides of the version range the package's own
   Composer constraint declares. Whether the commit message matches the
   repository's convention rather than the core's. Whether CI is green and the
   branch mergeable.
@@ -70,7 +70,7 @@ commits. Nothing between them takes a single incoming diff as its object.
   `typo3-extension-conformance`'s, the carry of findings through to committed
   changes is `typo3-extension-cleanup`'s, and anything on review.typo3.org is
   `typo3-core-patch-review`'s.
-- It stands as a draft, held back by a declaration in its own front matter that
+- It stands as a draft, kept back by a declaration in its own front matter that
   no longer exists (`D-SKL-087`). So publication asked the listing budget
   `D-SKL-026` measures rather than the file under construction (`D-SKL-054`).
 - Rejected: closing this on conformance's focused-review clause. That clause
@@ -85,9 +85,9 @@ commits. Nothing between them takes a single incoming diff as its object.
   Nothing here has measured a second one, which is why the research
   `writing-a-skill.rst` asks for is the todo's first step and not a formality.
 - That one session's report plus the asymmetry above carries the bar
-  `writing-a-skill.rst` sets. The corpus holds no second sighting. What stands
-  in for it is that the core side has this workflow and the extension side has
-  every other one.
+  `writing-a-skill.rst` sets. The corpus contains no second sighting. What
+  stands in for it is that the core side has this workflow and the extension
+  side has every other one.
 
 ## Wrong if
 

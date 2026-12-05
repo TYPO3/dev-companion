@@ -1,12 +1,12 @@
 # CORE-04 — Deprecating a public API
 
-**Environment:** `E-CORE` · **Contract:** `held` — `R-KNW-001` held
-**Held by:** `HintsTest::aDeprecationTaskIsRecognizedAsOne`,
+**Environment:** `E-CORE` · **Contract:** `met` — `R-KNW-001` tested
+**Tested by:** `HintsTest::aDeprecationTaskIsRecognizedAsOne`,
 `CommitMessageTest::deprecationRulesAreEnforced`; what an upgrade wizard looks
-like is the thin part `R-KNW-001` names and is not guarded
+like is the thin part `R-KNW-001` names and is untested
 
 **Read 2026-09-02, again 2026-09-19, 2026-10-11, 2026-10-28 and 2026-11-27:**
-`R-KNW-001` is `held`.
+`R-KNW-001` is `tested`.
 `bin/cli hints:probe "upgrade wizard for a deprecated api"` still reaches
 `upgrade-wizards` through the curated vocabulary, behind `deprecated-apis` and
 `installation-upgrade`. So the thin part has a hint to reach. With the path of
@@ -40,4 +40,4 @@ as before.
 - Generic PHP hints for the wizard part, with nothing about upgrade wizards
   themselves (`R-KNW-001` — record what the task needed beyond that entry).
 - A changelog file name or a version number quoted from the pinned revision as
-  though it held on every branch.
+  though it was true on every branch.

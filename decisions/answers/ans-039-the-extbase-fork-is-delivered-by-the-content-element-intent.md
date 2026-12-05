@@ -14,7 +14,7 @@ whether a controller has to answer the request rather than as a choice between
 two categories.**
 
 It has that wording because on the covered versions a plugin is a content
-element. One selector holds both, and what differs is what renders inside the
+element. One selector has both, and what differs is what renders inside the
 element. That is the delivery step 2 of
 [`D-ANS-027`](ans-027-the-extbase-fork-is-placed-where-a-caller-who-has-not-chosen-passes.md)
 queued, and what
@@ -29,7 +29,7 @@ demands.
   `ExtensionManagementUtility::addPlugin()` a `SelectItem`. That lands at the
   end of `$GLOBALS['TCA']['tt_content']['columns']['CType']['config']['items']`,
   the same column `addRecordType()` writes for any other element. So one
-  selector holds both and the editor picks from one list.
+  selector has both and the editor picks from one list.
 - What differs is what renders inside it. `configurePlugin()` generates
   `tt_content.<signature> =< lib.contentElement` with `templateName = Generic`
   and `20 = EXTBASEPLUGIN` in 14.3, 13.4, 12.4 and `main` alike. An element
@@ -41,7 +41,7 @@ demands.
   writes `tt_content.list.20.<signature>`; 13.4 defaults to `CType` and warns on
   `list_type`; 14.3 and `main` throw on anything but `CType`. Only the pre-13
   form is a category of its own, and it is the one on its way out.
-- The probe contrast still holds.
+- The probe contrast is still true.
   `bin/cli hints:probe "new content element for testimonials with a repeatable list of entries, TCA and Fluid rendering"`
   reaches `content-elements`, `content-element-shape` and `tca-formengine` on
   2026-08-03. It reaches neither `extbase` nor `frontend-records`.

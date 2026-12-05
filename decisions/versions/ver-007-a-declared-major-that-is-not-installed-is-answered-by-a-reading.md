@@ -63,8 +63,8 @@ Nothing here says how to settle that, so a session that needs it invents a way.
   source as code stands as written. One session that reports it as a cost and as
   a strength is what that costs and what it buys, in one place.
 - What is absent is the procedure, and it goes where the caller was. That is a
-  `knowledge/documents/` page in the extension scope, on how to settle whether
-  an API holds on a declared major that is not installed.
+  `knowledge/documents/` page in the extension scope. It tells how to settle
+  whether an API is true on a declared major that is not installed.
 - Its boundary. It names the constraint to read, and says what the changelog
   settles and what it does not. It names the invocation that settles the shape,
   and says what a static compatibility argument owes where nothing can run. It

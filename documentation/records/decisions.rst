@@ -3,12 +3,10 @@
 What a decision is
 ==================
 
-This page covers what an entry in ``decisions/`` is, what holds it, and what its
-state means. :doc:`writing-a-decision` says where an entry goes and how to write
+This page covers what an entry in ``decisions/`` is, what checks it, and what its state means. :doc:`writing-a-decision` says where an entry goes and how to write
 it.
 
-A commit message says what changed and why. It cannot hold the part that may not
-survive. That part is the assumption the change rests on, the evidence at hand
+A commit message says what changed and why. It cannot record the part that may not survive. That part is the assumption the change rests on, the evidence at hand
 at the time, and what would show the decision wrong.
 
 One entry is one decision worth a second look. A change nobody would need to
@@ -26,12 +24,11 @@ of this directory. A reader reads the entry long after that question had its
 answer. A decision arrives as readily from a review, a recorded run, or a
 question somebody had to answer.
 
-What holds an entry
--------------------
+What checks an entry
+--------------------
 
-A test holds an entry, where a test can. The test declares the id it holds with
-``#[Decision]``, and ``coveredBy`` comes from that. A failed run names the entry
-the test held. So a session that changes the behaviour arrives at what rested on
+A test checks an entry, where a test can. The test declares the id it checks with
+``#[Decision]``, and ``coveredBy`` comes from that. A failed run names the entry the test checked. So a session that changes the behaviour arrives at what rested on
 it.
 
 Most entries are about process, and nothing runs over them.
@@ -60,8 +57,8 @@ failure prints the entry. So the read happens when the behaviour moves, and the
 session that moved it does the read.
 
 ``bin/cli unresolved:list`` counts the open entries, the ones nobody has been
-back to, and the ones no test holds. It names the oldest of the last kind.
-`D-DOC-054 <../../decisions/documentation/doc-054-a-held-decision-is-read-when-its-behaviour-moves.md>`_
+back to, and the ones no test checks. It names the oldest of the last kind.
+`D-DOC-054 <../../decisions/documentation/doc-054-a-tested-decision-is-read-again-when-its-behaviour-moves.md>`_
 is the measure behind that: of 155 entries nobody had been back to, a test
 declares 120.
 
@@ -76,7 +73,7 @@ read left open. Only the first case is work. A read has two outcomes:
 
 Either one tells an entry somebody has been back to from one nobody has opened.
 So the listing counts the two cases apart, and names the oldest entry nobody has
-opened and no test holds.
+opened and no test checks.
 
 A revoked entry
 ~~~~~~~~~~~~~~~

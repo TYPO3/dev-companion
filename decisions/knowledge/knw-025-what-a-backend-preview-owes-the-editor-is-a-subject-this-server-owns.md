@@ -91,8 +91,8 @@ of one element apart by.
 
 ## Confirmed on 2026-08-03
 
-All three **Wrong if** had a visit and none held. The directory holds ten
-templates rather than nine and the ten agree. Each draws the record's own
+All three **Wrong if** had a visit and none were true. The directory contains
+ten templates rather than nine and the ten agree. Each draws the record's own
 payload, none renders a label with the element's name, none repeats a field the
 header draws. What lands is the field kinds rather than advice, and it carries
 no range.
@@ -105,7 +105,7 @@ phrases in a trial against it changed nothing and went back out.
 
 By the work this entry queued. Its statement says the rule is "missing from it",
 and it is on `content-elements` now. So `confirmed` over that sentence would
-read as a claim about a gap that has closed. What holds from here is
+read as a claim about a gap that has closed. What applies from here is
 `D-KNW-037`, whose **Wrong if** is a different list. What can go wrong now is a
 statement in the corpus that goes false as the core's own previews move. Not a
 rule nobody had written.

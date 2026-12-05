@@ -1,9 +1,9 @@
 ---
 id: R-KNW-053
 title: 'The per-class database answer says what survives the run'
-status: held
+status: tested
 restsOn: [D-KNW-022]
-heldBy:
+testedBy:
   - HintsTest::thePerClassDatabaseAnswerSaysWhatSurvivesTheRun
 ---
 

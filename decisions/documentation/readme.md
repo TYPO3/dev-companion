@@ -18,20 +18,20 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-DOC-060`][D-DOC-060] — The worktree says a todo is in hand · 2026-08-27
 - [`D-DOC-061`][D-DOC-061] — A todo's id is derived rather than counted · 2026-08-27
 - [`D-DOC-062`][D-DOC-062] — A todo's head is front matter · 2026-08-27
-- [`D-DOC-063`][D-DOC-063] — A prose sweep reaches what nobody is holding · 2026-08-27
+- [`D-DOC-063`][D-DOC-063] — A prose sweep reaches what nobody has in hand · 2026-08-27
 - [`D-DOC-064`][D-DOC-064] — A link to an archived feedback is repaired where the branch rebases · 2026-08-27
 - [`D-DOC-058`][D-DOC-058] — A recording is reported against the day its sources moved · 2026-08-26
-- [`D-DOC-044`][D-DOC-044] — A failing test names the decisions it was holding · 2026-08-23
+- [`D-DOC-044`][D-DOC-044] — A failing test names the decisions it checks · 2026-08-23
 - [`D-DOC-045`][D-DOC-045] — What a listing reads is front matter · 2026-08-23
 - [`D-DOC-046`][D-DOC-046] — A title is the name an entry is read by · 2026-08-23
 - [`D-DOC-047`][D-DOC-047] — An entry is filed under the title it has · 2026-08-23
-- [`D-DOC-048`][D-DOC-048] — A test declares the decision it holds · 2026-08-23
+- [`D-DOC-048`][D-DOC-048] — A test declares the decision it checks · 2026-08-23
 - [`D-DOC-049`][D-DOC-049] — A requirement's tests are declared where the test is · 2026-08-23
 - [`D-DOC-050`][D-DOC-050] — What is written about a class is a lookup · 2026-08-23
 - [`D-DOC-051`][D-DOC-051] — A name carries one claim · 2026-08-23
 - [`D-DOC-052`][D-DOC-052] — A revoked entry names no test · 2026-08-23
-- [`D-DOC-053`][D-DOC-053] — What no test holds is unheld for a reason in the entry · 2026-08-23
-- [`D-DOC-054`][D-DOC-054] — A held decision is read when its behaviour moves · 2026-08-23
+- [`D-DOC-053`][D-DOC-053] — What no test checks says why in the entry · 2026-08-23
+- [`D-DOC-054`][D-DOC-054] — A tested decision is read again when its behaviour moves · 2026-08-23
 - [`D-DOC-055`][D-DOC-055] — A revoked entry is one whose Wrong if fired · 2026-08-23
 - [`D-DOC-056`][D-DOC-056] — A subject this server owns is named affirmatively · 2026-08-23
 - [`D-DOC-057`][D-DOC-057] — The decision corpus carries no duplicate pair · 2026-08-23
@@ -39,18 +39,18 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-DOC-039`][D-DOC-039] — An open decision somebody has been back to is counted apart · 2026-08-22
 - [`D-DOC-040`][D-DOC-040] — A renamed tool is corrected where the name is a claim · 2026-08-22
 - [`D-DOC-042`][D-DOC-042] — A backticked name is a claim that the thing exists now · 2026-08-22
-- [`D-DOC-043`][D-DOC-043] — A test is what holds an entry to the code · 2026-08-22
+- [`D-DOC-043`][D-DOC-043] — A test is what ties an entry to the code · 2026-08-22
 - [`D-DOC-034`][D-DOC-034] — A recording is answered from the checkout the command makes · 2026-08-18
 - [`D-DOC-035`][D-DOC-035] — What the prose costs is counted beside how long a sentence is · 2026-08-18
 - [`D-DOC-036`][D-DOC-036] — A todo serves a decision by its id · 2026-08-18
-- [`D-DOC-037`][D-DOC-037] — A decision nobody has revisited is held to the console · 2026-08-18
+- [`D-DOC-037`][D-DOC-037] — A decision nobody has revisited is reported on the console · 2026-08-18
 - [`D-DOC-033`][D-DOC-033] — The derived half of a tool page stays committed · 2026-08-14
 - [`D-DOC-032`][D-DOC-032] — A section heading is the label a contents list shows · 2026-08-13
 - [`D-DOC-024`][D-DOC-024] — The site's theme is a package this repository keeps none of · 2026-08-12
 - [`D-DOC-025`][D-DOC-025] — The documentation is four sections, and the bar carries those four · 2026-08-12
 - [`D-DOC-026`][D-DOC-026] — The site is the documentation, and the readme stays out of it · 2026-08-12
 - [`D-DOC-027`][D-DOC-027] — The renderer's configuration sits with the pages it renders · 2026-08-12
-- [`D-DOC-028`][D-DOC-028] — The renderer is a build tool this repository carries none of · 2026-08-12 · confirmed
+- [`D-DOC-028`][D-DOC-028] — The renderer is a build tool this repository carries none of · 2026-08-12
 - [`D-DOC-029`][D-DOC-029] — The documentation is reStructuredText, and the rest of the corpus is not · 2026-08-12
 - [`D-DOC-030`][D-DOC-030] — The front page is a landing page, in the theme's marketing layout · 2026-08-12
 - [`D-DOC-031`][D-DOC-031] — A page is railed under a label and headed by a sentence · 2026-08-12
@@ -58,19 +58,19 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-DOC-017`][D-DOC-017] — The documentation is published from a copy this repository writes · 2026-08-06
 - [`D-DOC-015`][D-DOC-015] — A renumber moves what a link path settles and names the rest · 2026-08-04
 - [`D-DOC-016`][D-DOC-016] — An answer that reads no installation is derived and checked · 2026-08-04
-- [`D-DOC-009`][D-DOC-009] — Prose names what counts rather than the count · 2026-08-03 · confirmed
-- [`D-DOC-010`][D-DOC-010] — `targetVersion` opens with one sentence and diverges after it · 2026-08-03 · confirmed
+- [`D-DOC-009`][D-DOC-009] — Prose names what counts rather than the count · 2026-08-03
+- [`D-DOC-010`][D-DOC-010] — `targetVersion` opens with one sentence and diverges after it · 2026-08-03
 - [`D-DOC-011`][D-DOC-011] — A schema is written as the shape it validates · 2026-08-03
 - [`D-DOC-012`][D-DOC-012] — The second root is an installation this repository writes · 2026-08-03
-- [`D-DOC-013`][D-DOC-013] — A commit here is three keywords and a condensed subject · 2026-08-03 · confirmed
+- [`D-DOC-013`][D-DOC-013] — A commit here is three keywords and a condensed subject · 2026-08-03
 - [`D-DOC-014`][D-DOC-014] — A record directory keeps its listing and the site carries its description · 2026-08-03
-- [`D-DOC-003`][D-DOC-003] — A decision says what came back · 2026-08-02 · confirmed
+- [`D-DOC-003`][D-DOC-003] — A decision says what came back · 2026-08-02
 - [`D-DOC-004`][D-DOC-004] — A requirement is written in the same sections as a decision · 2026-08-02
-- [`D-DOC-005`][D-DOC-005] — A number is three digits so a group lists in order · 2026-08-02 · confirmed
+- [`D-DOC-005`][D-DOC-005] — A number is three digits so a group lists in order · 2026-08-02
 - [`D-DOC-006`][D-DOC-006] — A recording says what it is of · 2026-08-02
 - [`D-DOC-007`][D-DOC-007] — One page per tool, and the answer on it whole · 2026-08-02
-- [`D-DOC-008`][D-DOC-008] — The calls that reach outside stay in the shared table · 2026-08-02 · confirmed
-- [`D-DOC-001`][D-DOC-001] — A table is written so it reads unrendered · 2026-08-01 · confirmed
+- [`D-DOC-008`][D-DOC-008] — The calls that reach outside stay in the shared table · 2026-08-02
+- [`D-DOC-001`][D-DOC-001] — A table is written so it reads unrendered · 2026-08-01
 
 [D-DOC-075]: doc-075-the-word-hold-stays-out-of-the-prose.md
 [D-DOC-074]: doc-074-a-sentence-makes-sense-without-the-decision-behind-it.md
@@ -85,20 +85,20 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-DOC-060]: doc-060-the-worktree-says-a-todo-is-in-hand.md
 [D-DOC-061]: doc-061-a-todos-id-is-derived-rather-than-counted.md
 [D-DOC-062]: doc-062-a-todos-head-is-front-matter.md
-[D-DOC-063]: doc-063-a-prose-sweep-reaches-what-nobody-is-holding.md
+[D-DOC-063]: doc-063-a-prose-sweep-reaches-what-nobody-has-in-hand.md
 [D-DOC-064]: doc-064-a-link-to-an-archived-feedback-is-repaired-where-the-branch-rebases.md
 [D-DOC-058]: doc-058-a-recording-is-reported-against-the-day-its-sources-moved.md
-[D-DOC-044]: doc-044-a-failing-test-names-the-decisions-it-was-holding.md
+[D-DOC-044]: doc-044-a-failing-test-names-the-decisions-it-checks.md
 [D-DOC-045]: doc-045-what-a-listing-reads-is-front-matter.md
 [D-DOC-046]: doc-046-a-title-is-the-name-an-entry-is-read-by.md
 [D-DOC-047]: doc-047-an-entry-is-filed-under-the-title-it-has.md
-[D-DOC-048]: doc-048-a-test-declares-the-decision-it-holds.md
+[D-DOC-048]: doc-048-a-test-declares-the-decision-it-checks.md
 [D-DOC-049]: doc-049-a-requirements-tests-are-declared-where-the-test-is.md
 [D-DOC-050]: doc-050-what-is-written-about-a-class-is-a-lookup.md
 [D-DOC-051]: doc-051-a-name-carries-one-claim.md
 [D-DOC-052]: doc-052-a-revoked-entry-names-no-test.md
-[D-DOC-053]: doc-053-what-no-test-holds-is-unheld-for-a-reason-in-the-entry.md
-[D-DOC-054]: doc-054-a-held-decision-is-read-when-its-behaviour-moves.md
+[D-DOC-053]: doc-053-what-no-test-checks-says-why-in-the-entry.md
+[D-DOC-054]: doc-054-a-tested-decision-is-read-again-when-its-behaviour-moves.md
 [D-DOC-055]: doc-055-a-revoked-entry-is-one-whose-wrong-if-fired.md
 [D-DOC-056]: doc-056-a-subject-this-server-owns-is-named-affirmatively.md
 [D-DOC-057]: doc-057-the-decision-corpus-carries-no-duplicate-pair.md
@@ -106,11 +106,11 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-DOC-039]: doc-039-an-open-decision-somebody-has-been-back-to-is-counted-apart.md
 [D-DOC-040]: doc-040-a-renamed-tool-is-corrected-where-the-name-is-a-claim.md
 [D-DOC-042]: doc-042-a-backticked-name-is-a-claim-that-the-thing-exists-now.md
-[D-DOC-043]: doc-043-a-test-is-what-holds-an-entry-to-the-code.md
+[D-DOC-043]: doc-043-a-test-is-what-ties-an-entry-to-the-code.md
 [D-DOC-034]: doc-034-a-recording-is-answered-from-the-checkout-the-command-makes.md
 [D-DOC-035]: doc-035-what-the-prose-costs-is-counted-beside-how-long-a-sentence-is.md
 [D-DOC-036]: doc-036-a-todo-serves-a-decision-by-its-id.md
-[D-DOC-037]: doc-037-a-decision-nobody-has-revisited-is-held-to-the-console.md
+[D-DOC-037]: doc-037-a-decision-nobody-has-revisited-is-reported-on-the-console.md
 [D-DOC-033]: doc-033-the-derived-half-of-a-tool-page-stays-committed.md
 [D-DOC-032]: doc-032-a-section-heading-is-the-label-a-contents-list-shows.md
 [D-DOC-024]: doc-024-the-sites-theme-is-a-package-this-repository-keeps-none-of.md

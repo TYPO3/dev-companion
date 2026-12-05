@@ -106,7 +106,7 @@ stays named in `todo/reference/`.
   failure `D-EVI-001` names.
 - The build stops to reproduce what it reproduced here. A step that needs a
   person, a distribution that no longer covers the stable major, a DDEV flag
-  that changes meaning. `EnvironmentsTest` holds the commands and not the
+  that changes meaning. `EnvironmentsTest` checks the commands and not the
   containers, so this surfaces as a build that fails rather than as a test that
   does.
 - `E-EXT` turns out to be the environment cases fail in, and the three declared

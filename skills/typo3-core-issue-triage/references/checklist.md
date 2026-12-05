@@ -15,7 +15,7 @@ decides where the answer goes rather than what it says.
 The behaviour the report describes is what the branch does today.
 
 Needs: the code path, at its file and line, or the steps that reproduced it and
-what you saw. A failing test, where a test layer can hold it. The branch the
+what you saw. A failing test, where a test layer can cover it. The branch the
 reproduction ran on.
 
 Not enough on its own: that the code looks like it would still do this. A read

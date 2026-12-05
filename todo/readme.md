@@ -1,6 +1,6 @@
 # What is being worked on
 
-This directory exists so a session can end anywhere. It holds the **order of the
+This directory exists so a session can end anywhere. It has the **order of the
 work** and where the last one stopped. What must be true is
 [requirements/](../requirements/readme.md), the questions real sessions asked is
 `feedback/`, and the map of what the audiences need is `scenarios/`. Those three
@@ -91,7 +91,7 @@ Six keys, and a key that is none of them is what `bin/cli todo:check` reports:
   needs no quoting, which a question carrying a colon does.
   `bin/cli todo:waiting` is what asks it again, and `bin/cli todo:park` is what
   moves a todo carrying one out of the queue. Written mid-work it stays in
-  `open/` until the branch comes home, where the branch still holds the finished
+  `open/` until the branch comes home, where the branch still has the finished
   half.
 
 Then one paragraph, and one only: the **next concrete step**, in enough detail

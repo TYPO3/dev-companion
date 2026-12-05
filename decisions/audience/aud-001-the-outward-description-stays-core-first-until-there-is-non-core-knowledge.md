@@ -43,7 +43,7 @@ The combining stays. On the recorded runs the marker alone answers what the
 combination answers, 38 of 38. It agreed by its default rather than by a read of
 the same evidence. Every path in those runs is outside-core work, and the marker
 read none of the nine decisions the installation and the task text carried. The
-checkout is where it separates. Of what a core checkout holds outside
+checkout is where it separates. Of what a core checkout contains outside
 `typo3/sysext/`, the marker calls eleven directories outside the core and all
 eleven are core work, `Build/Scripts/runTests.sh` most sharply. What would
 reopen this is a recorded run in `E-CORE`, the one environment the measurement

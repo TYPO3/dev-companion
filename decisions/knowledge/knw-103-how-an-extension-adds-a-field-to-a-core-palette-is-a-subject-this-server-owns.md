@@ -11,9 +11,9 @@ status: confirmed
 string, or that `ExtensionManagementUtility::addFieldsToPalette()` is the way to
 add to one.**
 
-So an extension appends to it with `.=`, which held for years and stopped on 14,
-and nothing reports the loss. The appended field and its line break leave the
-backend form and nothing raises an error anywhere. The feedback goes to the
+So an extension appends to it with `.=`, which worked for years and stopped on
+14, and nothing reports the loss. The appended field and its line break leave
+the backend form and nothing raises an error anywhere. The feedback goes to the
 queue at `normal`.
 
 ## Evidence
@@ -35,14 +35,14 @@ queue at `normal`.
   checklist sends the caller to `typo3_schema_lookup`, `typo3_label_lookup` and
   the three TCA hints. None of them tells a palette the extension owns from one
   the core does.
-- The version claim holds, read on the checkouts. In
+- The version claim is true, read on the checkouts. In
   `typo3/sysext/frontend/Configuration/TCA/tt_content.php` the `frames` palette
   is a multi-line string on `13.4`. Every item carries a
   `;LLL:EXT:frontend/…_formlabel` suffix and the last one a comma at the end. On
   `14.3` it is one line of four bare field names that ends in
   `space_after_class`, with neither. Concatenating a `--linebreak--` item fuses
   `space_after_class` and `--linebreak--` into one item that names no field.
-- The remedy holds on all four covered checkouts. `addFieldsToPalette()` is
+- The remedy is true on all four covered checkouts. `addFieldsToPalette()` is
   there on `12.4`, `13.4`, `14.3` and `main`, and it routes a palette that
   exists through `executePositionedStringInsertion()`.
   `removeDuplicatesForInsertion()` exempts `--linebreak--` from deduplication on
@@ -69,8 +69,8 @@ queue at `normal`.
 
 ## Decided
 
-- Step 1a, taken on, and a todo rather than the spot. This entry read what holds
-  about TYPO3 as evidence. The statement, its bound and its test are the
+- Step 1a, taken on, and a todo rather than the spot. This entry read what is
+  true about TYPO3 as evidence. The statement, its bound and its test are the
   curation, which [`judging.rst`](../../documentation/records/judging.rst) puts
   on the todo's side whatever its size.
 - `normal` rather than the `low` the card arrived at. Nothing in the corpus
@@ -98,7 +98,7 @@ queue at `normal`.
 - That one statement covers it. This run read only `tt_content`'s `frames`
   palette across the two majors. Whether every core palette lost its end comma
   and its label suffixes in the same commit is unread.
-- That the caller arrives on the palette words. The session that filed this held
+- That the caller arrives on the palette words. The session that filed this had
   a `Configuration/TCA/Overrides/tt_content.php` and a field that had vanished
   from the form. Where the writer curates the statement decides whether the next
   one reaches it.
@@ -134,7 +134,7 @@ newer ones. `tt_content`'s two lost theirs and `tx_scheduler_task`'s `execution`
 gained one. So a statement that names the comma as a property of a major would
 have been wrong on the day of its write.
 
-The second **Wrong if** does not hold. `addFieldsToPalette()` and the two
+The second **Wrong if** is not true. `addFieldsToPalette()` and the two
 functions under it are byte for byte identical on `12.4`, `13.4`, `14.3` and
 `main`, so the remedy needed no bound.
 

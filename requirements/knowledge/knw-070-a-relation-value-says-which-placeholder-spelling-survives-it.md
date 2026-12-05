@@ -1,9 +1,9 @@
 ---
 id: R-KNW-070
 title: 'A relation value says which placeholder spelling survives it'
-status: held
+status: tested
 restsOn: [D-KNW-081]
-heldBy:
+testedBy:
   - HintsTest::aRelationValueSaysWhichPlaceholderSpellingSurvivesIt
 ---
 

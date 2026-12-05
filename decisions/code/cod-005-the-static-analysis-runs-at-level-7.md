@@ -49,19 +49,19 @@ that number rather than another.
   second file that says what is exempt, and it is what makes a level stop to
   count.
 - A test states its demand with `self::fail()` where an assertion cannot narrow.
-  `assertSame(1, preg_match(...))` leaves the offsets unknown. So what holds the
-  match is `if (preg_match(...) !== 1) { self::fail(...); }`, the same demand,
-  and the type follows from it.
-- Per-path levels lost. To hold `src/` at 7 and `tests/` at 6 buys the 29
+  `assertSame(1, preg_match(...))` leaves the offsets unknown. So what checks
+  the match is `if (preg_match(...) !== 1) { self::fail(...); }`, the same
+  demand, and the type follows from it.
+- Per-path levels lost. To keep `src/` at 7 and `tests/` at 6 gives the 29
   without the 30. The price is a second level to explain and keep.
-- `coveredBy: []`, because what holds this is the analysis itself:
+- `coveredBy: []`, because what checks this is the analysis itself:
   `composer stan`, and `composer ci` before every commit.
 
 ## Assumed
 
 - That the narrowings are the ones the code performs rather than ones written to
   quiet the analysis. The session read each at its site. The two inline `@var`
-  in `Server\Factory` are the ones nothing else checks. `tests/Contract/` holds
+  in `Server\Factory` are the ones nothing else checks. `tests/Contract/` limits
   the tools to the schemas they declare, and the SDK's read of the same shapes
   is what that block states.
 - That level 8 is a different question. It is about null, not about shapes, and

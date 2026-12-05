@@ -44,8 +44,8 @@ at all.
   `feedback/2026-08-01-115112` reported that the lookup missed the precedent of
   a public-method removal and the grep found it. The bullet came from that
   report on 2026-08-03 and
-  `SkillTest::aPrecedentIsListedByTypeAndVersionBeforeItIsAskedForInWords` holds
-  it. It names the title-word query and the checkout, and no listing.
+  `SkillTest::aPrecedentIsListedByTypeAndVersionBeforeItIsAskedForInWords`
+  checks it. It names the title-word query and the checkout, and no listing.
 - The commit keyword the feedback asks to index by is not in what the tool
   reads. `Changelog::directory()` reads the core package's own
   `Documentation/Changelog`, which ships no git history. The entries above the
@@ -55,9 +55,9 @@ at all.
   `typo3_forge_lookup("106401")` answers `Bug`, and the commit in
   `/home/benji/projects/typo3-cms` is
   `[BUGFIX] Treat 0 as a defined value for nullable datetime fields`.
-- What a listing costs depends on the line. On 13.4 the four types hold 0
+- What a listing costs depends on the line. On 13.4 the four types have 0
   breaking, 7 deprecations, 1 feature and 20 important entries. On 14 the same
-  two types hold 36 and 99, against a `limit` that defaults to 20 and caps at
+  two types have 36 and 99, against a `limit` that defaults to 20 and caps at
   50.
 
 ## Decided
@@ -67,7 +67,7 @@ at all.
   routed the session past it is the step it stood in, which offers words and
   then the checkout.
 - **Queued rather than closed on the spot.** The bullet is a skill contract
-  installed into somebody else's project, and the assertions above hold the
+  installed into somebody else's project, and the assertions above check the
   sentences that would move.
 - **The step names the listing before the checkout, not instead of it.** A
   released line publishes few entries per type, so a reviewer can read the whole
@@ -100,8 +100,8 @@ at all.
   the words were not what cost the first two, and the skill is not where the
   answer lives.
 - The tracker turns out not to state what the commit keyword says. Then the
-  change kind is a read of the commit, the checkout is what holds it, and the
-  step routes there for that half.
+  change kind is a read of the commit, the checkout is what has it, and the step
+  routes there for that half.
 
 ## Since then
 
@@ -109,7 +109,7 @@ The step now names three sources in order: the listing by type and version, the
 title words, the checkout. It says which line to list, which is the old bullet's
 refusal of a filter set to the branch under review.
 
-The assumption does not hold, and the third **Wrong if** is what the step says
+The assumption is not true, and the third **Wrong if** is what the step says
 instead. Measured over 128 changelog entries read twice, from the tracker and
 from the keyword of the commit that added the file. The two agree on 101 and the
 disagreement runs both ways. So the tracker answers what type the reporter

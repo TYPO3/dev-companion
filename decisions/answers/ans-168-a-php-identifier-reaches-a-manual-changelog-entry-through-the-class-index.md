@@ -41,9 +41,9 @@ the installation shipped.
 - **The index is read in the pass that reads the bodies, and nowhere else.** A
   query the names answer asks for no index, so a hit costs what it cost before.
 - **A class and its member are read as one inline literal, through
-  `Changelog::named()`.** So the rule of `D-ANS-042` holds on both sides: a word
-  with a hump or an underscore. The example classes an entry writes drop out by
-  that rule, and the case variants merge in the lowercase index.
+  `Changelog::named()`.** So the rule of `D-ANS-042` applies on both sides: a
+  word with a hump or an underscore. The example classes an entry writes drop
+  out by that rule, and the case variants merge in the lowercase index.
 - **Both kinds count.** A `use` line in a migration example names the class to
   write instead, and a caller after that class asks for it.
 - **An answer where the index did not come in says so**, on a hit and on a miss.

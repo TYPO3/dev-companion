@@ -208,8 +208,8 @@ final class Fixture
                 }
             }
             namespace TYPO3\\CMS\\Core\\Service {
-                // Reverses rather than resolves. What the probe has to be held
-                // to is that it hands the registry to the core's service and
+                // Reverses rather than resolves. What the probe has to guarantee
+                // is that it hands the registry to the core's service and
                 // reports what comes back — an ordering of its own would be the
                 // second implementation the probe exists to avoid, and a
                 // passthrough here could not tell the two apart.
@@ -328,7 +328,7 @@ final class Fixture
                     public function getAccess(): string { return (string)(\$this->configuration['access'] ?? ''); }
                     public function getPosition(): array { return (array)(\$this->configuration['position'] ?? []); }
                     // Inherited from the parent, the way the core resolves it.
-                    // What the probe is held to is reporting that value: a
+                    // What the probe is for is reporting that value: a
                     // module declaring none is page-tree navigated here, and an
                     // inheritance written into the probe could not be told from
                     // one that reads the registry.
@@ -366,7 +366,7 @@ final class Fixture
             {$schemaFactory}
             namespace TYPO3\\CMS\\Core\\Configuration\\FlexForm {
                 // A spy with a canned answer, not a resolution. What the probe
-                // has to be held to is that it hands this installation the
+                // has to guarantee is that it hands this installation the
                 // record it was given and reports what came back — TYPO3's own
                 // resolution is hundreds of lines across four events, and a
                 // second one written here is the thing the probe exists to

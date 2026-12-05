@@ -45,7 +45,7 @@ options. The maintainer answered it on 2026-09-17.
 
 - That a session composes better on a typed record than on prose of the same
   facts. Nothing here measures that. The measure is the sessions that read the
-  data alone and reached the right conclusion, which is what `META-04` holds.
+  data alone and reached the right conclusion, which is what `META-04` requires.
 
 ## Wrong if
 

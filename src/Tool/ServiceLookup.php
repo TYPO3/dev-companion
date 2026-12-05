@@ -62,7 +62,7 @@ final class ServiceLookup extends ReadOnlyTool
             'tag' => Schema::nullableString('The tag asked for, null where none was.'),
             'matchCount' => Schema::integer('Services that match before the limit. Zero is an answer: nothing this installation assembles carries that id, class or tag.'),
             'answeredBy' => Schema::answeredBy(self::answersFrom()),
-            'definitionCount' => Schema::integer('Every service definition the container holds, which is what the match ran against.'),
+            'definitionCount' => Schema::integer('Every service definition the container contains, which is what the match ran against.'),
             'aliasCount' => Schema::integer('The aliases beside them, which the match reads too.'),
             'compilationFailure' => Schema::string('Why the container did not assemble, empty where it did. A container that will not compile is the finding rather than the absence of one, and the message names the service and the argument.'),
             'services' => Schema::listOf(Schema::object([

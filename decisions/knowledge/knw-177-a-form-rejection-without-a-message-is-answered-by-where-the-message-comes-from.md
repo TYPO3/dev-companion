@@ -21,8 +21,8 @@ partials ignore an error or a property, and where a message comes from.**
 - `FormRuntime::mapAndValidatePage()` maps and validates every element that
   `isRenderableEnabled()` admits, in `.checkouts/12.4`, `13.4`, `14.3` and
   `main`. Nothing in `Classes/` reads the element type or a `readonly`
-  attribute. So the feedback's "a validator on Hidden or readonly never runs"
-  does not hold.
+  attribute. So the feedback's "a validator on Hidden or readonly never runs" is
+  not true.
 - `Hidden.html` and `Hidden.fluid.html` render no `Field/Field` partial and no
   `f:form.validationResults` in all four checkouts. A rejection there shows no
   message, which is the likely source of the observation.
@@ -40,7 +40,7 @@ partials ignore an error or a property, and where a message comes from.**
 ## Decided
 
 - Closed on the spot under `D-FBK-052` for the four statements. The run read the
-  checkouts and holds the evidence, and no contract moves. All four hold on
+  checkouts and has the evidence, and no contract moves. All four are true on
   every covered line, so none carries a bound.
 - The two further notes of the feedback stay open, trimmed in the feedback. One
   is the `aria-hidden` value rendered as its own name. Fluid 4 and 5 render a

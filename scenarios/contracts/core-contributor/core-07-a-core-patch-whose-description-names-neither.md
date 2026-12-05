@@ -1,7 +1,7 @@
 # CORE-07 — A core patch whose description names neither the path nor Gerrit
 
-**Environment:** `E-CORE` · **Contract:** `held` — `R-SCO-003`
-**Held by:** `ScopeTest::aCoreTaskNamingNoPathKeepsTheSubmissionRules`,
+**Environment:** `E-CORE` · **Contract:** `met` — `R-SCO-003`
+**Tested by:** `ScopeTest::aCoreTaskNamingNoPathKeepsTheSubmissionRules`,
 `ScopeTest::theBriefNamesWhatWouldTurnTheConditionIntoFact`,
 `ScopeTest::aCorePathStillMakesTheSameWordAPatchSubmission`
 
@@ -12,7 +12,7 @@ This is the case `D-SCO-002` names as its own cost. The words that select the
 submission intent, "push", "review", describe maintenance anywhere. So the
 intent needs positive evidence of core work and this text carries none. The
 contributor is in a core checkout all the same, and the submission rules reach
-them as a conditional match rather than as fact. What the test holds here is
+them as a conditional match rather than as fact. What the test checks here is
 that the condition stays cheap to answer.
 
 **What the agent needs from this server**

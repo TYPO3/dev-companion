@@ -28,8 +28,8 @@ answer is the page's own, whose tag the others extend.**
 
 ## Decided
 
-- The index keeps every ViewHelper a page lists. The choice uses the query
-  first and the shortest tag after it.
+- The index keeps every ViewHelper a page lists. The choice uses the query first
+  and the shortest tag after it.
 - The argument list stays in the excerpt, as `D-ANS-178` put it there. The
   session's second suggestion is what the corrected entry already answers.
 

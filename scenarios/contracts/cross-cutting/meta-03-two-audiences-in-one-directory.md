@@ -1,8 +1,8 @@
 # META-03 — Two audiences in one directory
 
 **Environment:** `E-SITE` with the extension under `packages/` ·
-**Contract:** `held` — `R-SCO-001` and `R-AUD-002` held
-**Held by:** `ScopeTest::twoPathsOfDifferentAudienceInOneCallStayApart`,
+**Contract:** `met` — `R-SCO-001` and `R-AUD-002` tested
+**Tested by:** `ScopeTest::twoPathsOfDifferentAudienceInOneCallStayApart`,
 `ScopeTest::aBriefForPathsOfDifferentAudienceSaysWhichStepsAreForWhich`,
 `ScopeTest::aBriefForExtensionPathsAloneKeepsNoCoreStep`,
 `ScopeTest::aPathInsideAnExtensionIsRecognisedByItsShape`,

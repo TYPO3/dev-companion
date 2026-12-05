@@ -1,8 +1,8 @@
 ---
 id: R-KNW-047
 title: 'An extension copies the phpunit XML and not the bootstrap'
-status: held
-heldBy:
+status: tested
+testedBy:
   - HintsTest::theBootstrapIsReferenced
 ---
 
@@ -13,9 +13,9 @@ into the extension. It says to reference the framework's bootstraps from the
 vendor directory rather than copy them.**
 
 The XML needs a copy because its testsuite directory points into the core mono
-repository. The bootstrap holds nothing an extension configures, a `Testbase`,
-`ORIGINAL_ROOT` and two directories below `typo3temp/var/`. So a copy is a file
-nobody updates afterwards.
+repository. The bootstrap contains nothing an extension configures, a
+`Testbase`, `ORIGINAL_ROOT` and two directories below `typo3temp/var/`. So a
+copy is a file nobody updates afterwards.
 
 ## From
 

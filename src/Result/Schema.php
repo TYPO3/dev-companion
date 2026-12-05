@@ -240,10 +240,10 @@ final class Schema
         return self::object([
             'documentId' => self::string(),
             'title' => self::string('Title of the knowledge document.'),
-            'uri' => self::string('The typo3://guides resource that holds the full document.'),
+            'uri' => self::string('The typo3://guides resource that contains the full document.'),
             'heading' => self::string('Heading of the matched section.'),
             'body' => self::string('The section as the file has it, format included.'),
-            'versions' => self::string('The TYPO3 majors this section holds for, in words. Empty means every covered major, which is what a section that declares nothing says.'),
+            'versions' => self::string('The TYPO3 majors this section is true for, in words. Empty means every covered major, which is what a section that declares nothing says.'),
             'coverage' => ['type' => 'number', 'description' => 'Share of the query terms the section covers, 0 to 1. '
                 . 'Zero where no search ranked this record, which is a page the caller named by documentId.'],
             'score' => self::integer('Weighted match score; headings weigh more than body text. Zero where no search '
@@ -267,7 +267,7 @@ final class Schema
                 . 'convention anywhere else. The backend\'s own design system, the changelog artifact and the paths '
                 . 'of the mono repository are that case. "project" and "extension" are the mirror. They say what '
                 . 'the repository around an installation, or a package on its own, has to do, and what is context '
-                . 'inside the core. Null, the ordinary case, means it holds wherever somebody writes TYPO3: an '
+                . 'inside the core. Null, the ordinary case, means it is true wherever somebody writes TYPO3: an '
                 . 'API that throws throws in a sitepackage too.',
                 $subject,
             ),
@@ -283,9 +283,9 @@ final class Schema
             'category' => self::string('PHP, TypeScript, JavaScript, CSS, or General.'),
             'scope' => self::obliges('the whole hint'),
             'hints' => self::listOf(self::object([
-                'text' => self::string('The statement itself. It reads the same on every version it holds for; the range is beside it, never inside it.'),
-                'since' => self::nullable(['type' => 'integer', 'description' => 'First TYPO3 major this holds on. Null means as far back as this knowledge base reaches.']),
-                'until' => self::nullable(['type' => 'integer', 'description' => 'Last TYPO3 major this holds on. Null means it still holds.']),
+                'text' => self::string('The statement itself. It reads the same on every version it is true for; the range is beside it, never inside it.'),
+                'since' => self::nullable(['type' => 'integer', 'description' => 'First TYPO3 major this is true on. Null means as far back as this knowledge base reaches.']),
+                'until' => self::nullable(['type' => 'integer', 'description' => 'Last TYPO3 major this is true on. Null means it is still true.']),
                 'versions' => self::string('The same range as a sentence, empty when the statement binds to no version.'),
                 'scope' => self::obliges('this statement'),
             ], ['text', 'since', 'until', 'versions', 'scope'])),
@@ -371,7 +371,7 @@ final class Schema
         return self::object([
             'file' => self::string('The file, relative to the extension. Not always a registration file: nothing reads ext_icon.* and ext_typoscript_*.txt now, so they are a registration point nowhere and this check alone covers them.'),
             'changelog' => self::string('The changelog entry, for typo3_changelog_lookup, which has the description and the migration whole.'),
-            'predicate' => self::string('What the entry turns on, which is what holds here. That is the shipped file and what stands beside it: what composer.json declares, or the file the core reads before this one.'),
+            'predicate' => self::string('What the entry turns on, which is what is true here. That is the shipped file and what stands beside it: what composer.json declares, or the file the core reads before this one.'),
             'cost' => self::string('What it raises, from which version, and what the removal does instead.'),
         ], ['file', 'changelog', 'predicate', 'cost']);
     }
@@ -415,7 +415,7 @@ final class Schema
     }
 
     /**
-     * When a source outside this machine was read for an answer, which a held
+     * When a source outside this machine was read for an answer, which a cached
      * read makes earlier than the call — `D-ANS-049`.
      *
      * @return array<string, mixed>
@@ -483,9 +483,9 @@ final class Schema
     public static function verifiedOn(): array
     {
         return [
-            'since' => self::nullable(['type' => 'integer', 'description' => 'The first TYPO3 major this entry holds on, or null when it holds on every covered version.']),
-            'until' => self::nullable(['type' => 'integer', 'description' => 'The last TYPO3 major this entry holds on, or null when nothing has replaced it.']),
-            'verifiedOn' => self::string('The same range as a sentence, empty when the entry holds on every covered version.'),
+            'since' => self::nullable(['type' => 'integer', 'description' => 'The first TYPO3 major this entry is true on, or null when it is true on every covered version.']),
+            'until' => self::nullable(['type' => 'integer', 'description' => 'The last TYPO3 major this entry is true on, or null when nothing has replaced it.']),
+            'verifiedOn' => self::string('The same range as a sentence, empty when the entry is true on every covered version.'),
         ];
     }
 
@@ -581,7 +581,7 @@ final class Schema
 
     /**
      * A string, a number, a boolean or null: what a database column, a
-     * declared default or an echoed argument holds. Spelled out, because a
+     * declared default or an echoed argument contains. Spelled out, because a
      * schema that constrains nothing is what a client refuses — `D-ANS-161`.
      *
      * @return array<string, mixed>

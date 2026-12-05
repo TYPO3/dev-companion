@@ -8,7 +8,7 @@ coveredBy:
   - CliTest::droppingAWorktreeDeletesABranchThatCarriedNothing
   - CliTest::droppingAWorktreeKeepsABranchThatCarriesWork
   - TodoTest::aTodoThatNamesAQuestionIsParkedWhereNobodyIsOfferedIt
-  - TodoTest::aWorktreeOnNoTodosBranchHoldsNothing
+  - TodoTest::aWorktreeOnNoTodosBranchHasNothing
   - TodoTest::whatIsInHandIsTheTodoAWorktreeStandsOn
 ---
 
@@ -32,9 +32,9 @@ already carry.
 
 - **The worktree is the marker.** `todo/progress/` goes, and with it the claim
   commit that carried the cards onto `main`.
-- **`todo/waiting/` stays.** It holds the question that blocks the work, which
-  no worktree holds.
-- Rejected: a card for the state a worktree cannot hold, at work, abandoned, or
+- **`todo/waiting/` stays.** It keeps the question that blocks the work, which
+  no worktree has.
+- Rejected: a card for the state a worktree cannot show, at work, abandoned, or
   finished but uncommitted. A branch's last commit date answers the first two,
   and `todo:home` already refuses the third.
 

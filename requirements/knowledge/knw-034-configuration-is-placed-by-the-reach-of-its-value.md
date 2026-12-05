@@ -1,8 +1,8 @@
 ---
 id: R-KNW-034
 title: 'Configuration is placed by the reach of its value'
-status: held
-heldBy:
+status: tested
+testedBy:
   - HintsTest::aSettingIsPlacedByTheReachOfItsValue
   - HintsTest::siteScopedConfigurationIsOfferedOnlyWhereSiteSettingsExist
 ---

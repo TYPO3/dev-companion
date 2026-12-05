@@ -1,9 +1,9 @@
 ---
 id: R-DOC-003
 title: 'A ViewHelper question is answered from the manual that documents ViewHelpers'
-status: held
+status: tested
 restsOn: [D-ANS-026, D-ANS-032, D-ANS-036, D-ANS-047]
-heldBy:
+testedBy:
   - DocumentationTest::aPageOfThatManualIsReadBackAtItsOwnBase
   - DocumentationTest::aQueryWrittenInFluidTagsIsAnsweredFromTheFluidBook
   - DocumentationTest::aTagNamedAfterAStopwordIsReachedByItsOwnName
@@ -22,8 +22,8 @@ manuals of the core sit in. So where a manual is depends on the collection that
 publishes it, and not on one base built for all of them. A base built wrong is
 silent. The root does not answer, and the book is absent from the index. The
 question comes back answered from whichever of the other manuals carries the
-word. So three things have to hold. Its pages are in the index, they are there
-under its own base, and the same call takes a URL back that it handed out.
+word. So three things have to be true. Its pages are in the index, they are
+there under its own base, and the same call takes a URL back that it handed out.
 
 What this does not promise is where in the answer that page comes. Three steps
 took it from eighth of the ten pages with `if` to second. The first was a name

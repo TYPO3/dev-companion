@@ -18,8 +18,8 @@ use TYPO3\DevCompanion\Upkeep\Prose;
 use TYPO3\DevCompanion\Upkeep\Wrap;
 
 /**
- * That the check measures the prose rule, and that the one place it holds
- * holds.
+ * That the check measures the prose rule, and that the one exception it allows
+ * works.
  *
  * The measure itself reports rather than fails — a long sentence in a body can
  * be the right sentence. The first sentence of a requirement or a decision is
@@ -31,7 +31,7 @@ final class ProseTest extends TestCase
     /**
      * `R-COD-002`. The read reaches the half a caller pays for at all.
      *
-     * This holds that the read happens and reaches every tool, not that nothing
+     * This test checks that the read happens and reaches every tool, not that nothing
      * runs long. `Prose::documents()` reads the markdown corpus and no file in
      * `src/`.
      */
@@ -114,7 +114,7 @@ final class ProseTest extends TestCase
     }
 
     /**
-     * A quotation that holds sentences of its own is one span. Split at its
+     * A quotation that contains sentences of its own is one span. Split at its
      * full stops, it leaves a stray quote mark that counts every word after it.
      */
     #[Decision('D-DOC-070')]
@@ -131,7 +131,7 @@ final class ProseTest extends TestCase
      * share.
      *
      * The sentence measure reads markdown and no file in `src/`, so nobody
-     * counted the third of the PHP that is comment. This holds that the read
+     * counted the third of the PHP that is comment. This test checks that the read
      * happens over both halves of the corpus and that a retold entry is a
      * comment that names one. Not that any number stays where it is.
      */
@@ -156,7 +156,7 @@ final class ProseTest extends TestCase
      * cannot see: a retold entry is within the measure on every sentence of it.
      *
      * A report rather than a failure, so this holds that the report finds the
-     * shape it claims to find — `D-DOC-035`. The corpus may hold none, as it
+     * shape it claims to find — `D-DOC-035`. The corpus may contain none, as it
      * has since the STE rewrite of 2026-09-15, so what shows the measure read
      * something is the comments it read them out of.
      */
@@ -263,7 +263,7 @@ final class ProseTest extends TestCase
     }
 
     /**
-     * The one thing a formatter may not do, held over the whole corpus rather
+     * The one thing a formatter may not do, checked over the whole corpus rather
      * than over an example.
      *
      * A rewrap that drops or reorders a word does not look like a bug when the
@@ -304,7 +304,7 @@ final class ProseTest extends TestCase
      * Which formatter a file gets, asked the way `prose:format` asks it.
      *
      * The corpus is two markups since `D-DOC-029`, and the markdown reader over
-     * reStructuredText passes both tests above while it holds nothing. It
+     * reStructuredText passes both tests above while it contains nothing. It
      * preserves the words and settles, and it does that with a wrap of a
      * heading whose rule is then the wrong length.
      */
@@ -402,7 +402,7 @@ final class ProseTest extends TestCase
         $padded = Wrap::document("| a | bbbb |\n| --- | --- |\n| cc | d |\n");
 
         // Three dashes at the least, which is what the corpus writes and what
-        // keeps the separator a rule where a column holds one letter.
+        // keeps the separator a rule where a column contains one letter.
         self::assertSame("| a   | bbbb |\n| --- | ---- |\n| cc  | d    |\n", $padded);
         self::assertSame($padded, Wrap::document($padded), 'a padded table does not settle');
     }
@@ -519,23 +519,23 @@ final class ProseTest extends TestCase
      * The head of a scenario is fields rather than a paragraph, and stays so.
      *
      * `**Environment:**` and `**Contract:**` stand on their own lines; joined
-     * into one, a reader of either finds neither. `**Held by:**` is one field
+     * into one, a reader of either finds neither. `**Tested by:**` is one field
      * over several lines, and what says so is the hang under it.
      */
     #[Test]
     public function aFieldIsOneLineAndAHangingIndentIsKept(): void
     {
         $head = "**Environment:** `E-EXT`, in a project where the extension under development lives\n"
-            . "**Contract:** `held`\n"
-            . "**Held by:** `ScopeTest::noCoreScriptIsHandedToARepositoryThatDoesNotHaveIt`,\n"
+            . "**Contract:** `met`\n"
+            . "**Tested by:** `ScopeTest::noCoreScriptIsHandedToARepositoryThatDoesNotHaveIt`,\n"
             . "    which reads the three surfaces a session meets the boundary on and none of\n"
             . '    them alone.';
 
         $lines = explode("\n", Wrap::document($head));
 
         self::assertSame('**Environment:** `E-EXT`, in a project where the extension under development lives', $lines[0]);
-        self::assertSame('**Contract:** `held`', $lines[1]);
-        self::assertStringStartsWith('**Held by:**', $lines[2]);
+        self::assertSame('**Contract:** `met`', $lines[1]);
+        self::assertStringStartsWith('**Tested by:**', $lines[2]);
         foreach (array_slice($lines, 3) as $line) {
             self::assertStringStartsWith('    ', $line, 'the hang is gone: ' . $line);
         }

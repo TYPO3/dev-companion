@@ -47,6 +47,6 @@ The four constraints are still what this recorded, 12.4 `^2.15.0`, 13.4
 still carries the engine. The first half of **Wrong if** is no longer a promise.
 `bin/cli catalog:check` reads `typo3fluid/fluid` out of every covered checkout's
 `composer.json` and fails on a branch that admits two majors or none. Nothing
-holds the second half, and nothing can from here. Only the throwaway-directory
+checks the second half, and nothing can from here. Only the throwaway-directory
 procedure above, run again, sees a Fluid minor that changes behaviour inside one
 major.

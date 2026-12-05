@@ -34,14 +34,14 @@ The workflow and both pages were already here and no task text reached either.
   declares.
 - `installation-upgrade` is the nearest intent and is other work. Its needles
   are `upgrade`, `maintain`, `composer update` and `new major`. Its condition
-  says it holds for the installation rather than the code in it, and it routes
+  says it is true for the installation rather than the code in it, and it routes
   no skill. So a compatibility task that landed there would count as recognized
   and still go nowhere.
 - The other neighbour stands settled and stays so. `D-GUI-012`'s entry of the
   same day put both `extension/compatibility/` pages in
   `typo3-extension-health`'s audit order. The condition the feedback asked for,
   a declared major that is not installed, is the checkout's state and a skill
-  already holds it.
+  already covers it.
 
 ## Decided
 
@@ -59,7 +59,7 @@ The workflow and both pages were already here and no task text reached either.
   `compatible`, `runs on`, `run on` and `support for` are what two other texts
   carry. "keep the change backwards compatible" and "add support for a second
   image in the teaser". A conditional match is the right answer to both. The
-  checklist arrives with a mark for what it holds under, and the skill and the
+  checklist arrives with a mark for what it applies under, and the skill and the
   guide do not.
 - **`skillCore` and `guideCore` are empty.** A major the core declares is the
   core's own release process and not this work. The core's side of a package

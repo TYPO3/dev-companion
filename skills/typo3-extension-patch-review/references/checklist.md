@@ -19,8 +19,8 @@ same list, with every entry answered. Answer each entry from the diff:
   database columns. Whoever installed the package calls them.
 
 - **The declared range.** Every TYPO3 and PHP version the package's manifest
-  declares, not only the installed one. A change you verify on one version holds
-  on that version.
+  declares, not only the installed one. A change you verify on one version is
+  true on that version.
 
 - **The API it reaches for.** Whether the core already offers the construct, on
   every declared major. Whether the form the change uses still works on the next

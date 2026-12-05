@@ -8,7 +8,7 @@ hints:
   - page-content-element-rendering
 ---
 
-# Proving a Rendering Held Across a Change
+# Proving a Rendering Survived a Change
 
 A change to the frame every page renders in has no diff that says what it
 renders. The files it touched are the ones you meant to touch. The suite is
@@ -66,11 +66,12 @@ The second capture is the new rendering only where no cache built before the
 change served it.
 
 `cache:flush` takes `--group`, and **the group matters more than it looks**.
-`pages` holds the page cache, the hash cache, the rootline and the compiled
-TypoScript. `system` holds `fluid_template`, which is the compiled Fluid. So a
-change to a template, a layout or a partial survives `cache:flush --group pages`
-intact. The second capture is then the old template compiled, which reads as
-*the change had no effect*. Flush without a group, which is `all`.
+`pages` contains the page cache, the hash cache, the rootline and the compiled
+TypoScript. `system` contains `fluid_template`, which is the compiled Fluid. So
+a change to a template, a layout or a partial survives
+`cache:flush --group pages` intact. The second capture is then the old template
+compiled, which reads as *the change had no effect*. Flush without a group,
+which is `all`.
 
 Where the change added or removed a package, run `extension:setup` after the
 Composer step and before the capture. It applies the schema changes and imports

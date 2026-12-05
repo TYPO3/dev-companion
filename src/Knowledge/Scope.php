@@ -12,7 +12,7 @@ use TYPO3\DevCompanion\Search\Text;
  *
  * One vocabulary for the whole server, where `binding`, `provenance`,
  * `audience` and an `outsideCore` boolean were four that nobody could line up.
- * `Any` and `Uncertain` belong to one side each. A statement can hold wherever
+ * `Any` and `Uncertain` belong to one side each. A statement can are true wherever
  * somebody writes TYPO3 and a path cannot, because a path is one piece of work.
  * A path can be one nothing placed, which `R-AUD-002` asks the answer to say
  * rather than decide silently. A statement nobody could place is one nobody
@@ -29,7 +29,7 @@ enum Scope: string
     /** A package: a sitepackage, a project's own extension, or a third-party one. */
     case Extension = 'extension';
 
-    /** Holds wherever somebody writes TYPO3. Statements only. */
+    /** Applies wherever somebody writes TYPO3. Statements only. */
     case Any = 'any';
 
     /** Nothing in the call placed the work. Paths only. */
@@ -67,7 +67,7 @@ enum Scope: string
     ];
 
     /**
-     * The files that stand at the root of whatever repository holds them. So
+     * The files that stand at the root of whatever repository contains them. So
      * the repository the session stands in places them, and no word in the
      * task does (`D-SCO-017`).
      *
@@ -115,7 +115,7 @@ enum Scope: string
     ];
 
     /**
-     * The other half of that sentence, and only the half that holds. From the
+     * The other half of that sentence, and only the half that is true. From the
      * core root everything not below typo3/sysext/<key>/ is below Build/. But
      * Build/ is not the core's alone, because an extension that compiles
      * anything ships one too. What no other repository has is what the core
@@ -399,7 +399,7 @@ enum Scope: string
      * Unknown falls back to the core where nothing else has a place
      * (`D-SCO-008`). It falls back to the repository the call is already in
      * where something has (`D-SCO-016`). `Tests/Functional/` is no layout
-     * marker. So a test file beside the `Classes/` file it covers used to hold
+     * marker. So a test file beside the `Classes/` file it covers used to claim
      * the whole answer in the core. It handed over four suites that cannot run.
      *
      * @param array<int, array{scope: self, paths: array<int, string>}> $groups

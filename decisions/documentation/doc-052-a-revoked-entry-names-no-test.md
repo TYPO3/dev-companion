@@ -14,7 +14,7 @@ coveredBy:
 the attribute belongs on the entry that revoked it.**
 
 A revoked statement no longer describes this server, so a test that declares it
-claims to hold something the repository says it no longer does.
+claims to check something the repository says it no longer does.
 
 ## Evidence
 
@@ -38,18 +38,18 @@ claims to hold something the repository says it no longer does.
   So the reader learns where the attribute goes rather than only that it is
   wrong.
 - The 16 attributes on the 11 entries went rather than moved. Nine were already
-  on the successor. The other three held a claim about something else, and a
+  on the successor. The other three checked a claim about something else, and a
   move of one of those would be the wrong label `D-DOC-043`'s first **Assumed**
   describes.
 - Decisions only. A requirement has no revoked state. A withdrawn one goes as a
-  file, which takes its `heldBy` with it, so there is nothing for the same rule
-  to hold there.
+  file, which takes its `testedBy` with it, so there is nothing for the same
+  rule to apply there.
 
 ## Assumed
 
-- That a test which held a revoked entry holds its successor, where one exists.
-  Nine of eleven did already; nothing measures whether the two are the same
-  claim.
+- That a test which checked a revoked entry checks its successor, where one
+  exists. Nine of eleven did already; nothing measures whether the two are the
+  same claim.
 
 ## Wrong if
 

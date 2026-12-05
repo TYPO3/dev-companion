@@ -144,7 +144,7 @@ final class HintsTest extends TestCase
     /**
      * What the reading of `.checkouts/` settled, against the rule the feedback
      * proposed. The same subsystem contradicts "Backend TypeScript must not
-     * hold an `EXT:` path": the form manager's select carries every
+     * contain an `EXT:` path": the form manager's select carries every
      * `newFormTemplates` path the server handed it. So the statement is the
      * distinction between a value carried and a value worked out.
      *
@@ -180,7 +180,7 @@ final class HintsTest extends TestCase
      * `storage` claimed the `Storage/` segment and `/Persistence/` the
      * directory above it. Both outranked everything on the keyword tier while
      * their own words answered nothing — `D-ANS-060`. The negative is what this
-     * holds: which hint *should* answer here is a subject the corpus does not
+     * covers: which hint *should* answer here is a subject the corpus does not
      * carry.
      */
     #[Decision('D-ANS-060')]
@@ -300,7 +300,7 @@ final class HintsTest extends TestCase
                 ? PHP_INT_MAX
                 : (int) array_search('project-repository-layout', $ids, true),
             (int) array_search('extension-repository-layout', $ids, true),
-            'the repository that is only the extension answers before the one that holds an installation',
+            'the repository that is only the extension answers before the one that contains an installation',
         );
     }
 
@@ -359,7 +359,7 @@ final class HintsTest extends TestCase
      * `R-KNW-074`, `D-KNW-093`. One assertion per hint the sweep of
      * `knowledge/hints/` reached: the six that prescribe a `typo3` command
      * whose success is unconditional. Two of them, `impexp-artifact` and
-     * `extension-schema-sql`, came before the rule. This holds them so the form
+     * `extension-schema-sql`, came before the rule. This test checks them so the form
      * stays one form rather than three.
      */
     #[Requirement('R-KNW-074')]
@@ -447,7 +447,7 @@ final class HintsTest extends TestCase
             self::assertStringContainsString(
                 'derives from the cached TCA',
                 implode("\n", array_column((array) Hints::byId('extension-schema-sql', $major)['hints'], 'text')),
-                'the mechanism holds on every covered major',
+                'the mechanism is true on every covered major',
             );
         }
     }
@@ -564,12 +564,12 @@ final class HintsTest extends TestCase
 
         // And the files the reporting session had open, which carry no
         // TypoScript signal at all.
-        $held = array_column(Hints::find(
+        $ids = array_column(Hints::find(
             ['Configuration/ExpressionLanguage.php', 'Classes/ExpressionLanguage/ConditionProvider.php'],
             'the condition stopped matching',
             6,
         )['matchedHints'], 'id');
-        self::assertContains('typoscript-condition-providers', $held);
+        self::assertContains('typoscript-condition-providers', $ids);
 
         $text = self::statementsOf('typoscript-condition-providers');
 
@@ -766,7 +766,7 @@ final class HintsTest extends TestCase
      * questions, and only the first had an answer. A core patch that PHPStan
      * rejected reached a hint about `tmpDir` and `bootstrapFiles`.
      *
-     * The narrow form comes off `.checkouts/main` at `3cbdea24dd` and holds on
+     * The narrow form comes off `.checkouts/main` at `3cbdea24dd` and is true on
      * every covered major. `TypoScriptStringFactory`, `Bootstrap` and
      * `RedirectServiceTest` narrow `CacheManager::getCache()` with an inline
      * `@var`. The annotation stands throughout `Classes/` and `Tests/`, and
@@ -840,7 +840,7 @@ final class HintsTest extends TestCase
      *
      * Read back out of an installed `typo3/coding-standards` v0.9.0, because
      * the package is in no checkout and in no environment here. Two of the
-     * three things the report asked for do not hold. The excludes are directory
+     * three things the report asked for are not true. The excludes are directory
      * names that match at any depth rather than literal paths, and `.build` is
      * hidden. What is one is a build directory that is neither.
      */
@@ -1140,7 +1140,7 @@ final class HintsTest extends TestCase
     }
 
     /**
-     * The negative assertions hold the Fluid 2 boundary: a 12 caller who gets
+     * The negative assertions check the Fluid 2 boundary: a 12 caller who gets
      * the attribute-name statement writes a fix for markup it never renders.
      */
     #[Decision('D-KNW-181')]
@@ -1282,7 +1282,7 @@ final class HintsTest extends TestCase
 
     /**
      * `D-KNW-075`. The reported query stood in the mechanism's words and
-     * reached nothing. What a session holds is an error that names the
+     * reached nothing. What a session has is an error that names the
      * ViewHelper and not the method that produced the value, so the case
      * asserts both forms.
      *
@@ -1344,8 +1344,8 @@ final class HintsTest extends TestCase
      * The shadow case is reachable from the class as much as from the template.
      *
      * `D-KNW-075`'s third **Wrong if**, measured rather than reported. The
-     * session that writes `hasItems()` holds the PHP class, and the query it
-     * holds is the ViewHelper's exception, which carries no Fluid word. A hint
+     * session that writes `hasItems()` has the PHP class, and the query it
+     * has is the ViewHelper's exception, which carries no Fluid word. A hint
      * tagged `fluid` alone was no candidate for it; on 2026-09-02 that call
      * reached nothing at all. So the tag was what filed the answer where a
      * reader meets the failure rather than where it comes from.
@@ -1395,8 +1395,8 @@ final class HintsTest extends TestCase
     #[Test]
     public function aConditionIsAnsweredWithWhatItIsHanded(): void
     {
-        $held = Hints::find([], 'typoscript condition variables page request', 6);
-        self::assertSame('typoscript-conditions', $held['matchedHints'][0]['id']);
+        $ids = Hints::find([], 'typoscript condition variables page request', 6);
+        self::assertSame('typoscript-conditions', $ids['matchedHints'][0]['id']);
 
         $text = self::statementsOf('typoscript-conditions');
 
@@ -1413,7 +1413,7 @@ final class HintsTest extends TestCase
         // to search for.
         self::assertStringContainsString('no error is raised and nothing is logged', $text);
 
-        // And the way in that holds wherever this knowledge base reaches.
+        // And the way in that is true wherever this knowledge base reaches.
         self::assertStringContainsString('AfterPageAndLanguageIsResolvedEvent', $text);
     }
 
@@ -1490,16 +1490,16 @@ final class HintsTest extends TestCase
     }
 
     /**
-     * The rule that decides which class holds a security verdict's read.
+     * The rule that decides which class takes a security verdict's read.
      *
      * `feedback/2026-08-19-094315` credits it with both directions of one
      * audit. The walk from ViewHelpers on to the template that emits, and the
      * refusal of a ViewHelper whose `escapeOutput=false` looked bad. It asks
      * that nobody shorten it, because the second direction lives in the clause
-     * about what is only on the path. Nothing held either sentence.
+     * about what is only on the path. Nothing checked either sentence.
      */
     #[Test]
-    public function aSecurityFindingIsHeldToItsSinkAndToWhatIsOnlyOnThePath(): void
+    public function aSecurityFindingIsLimitedToItsSinkAndToWhatIsOnlyOnThePath(): void
     {
         $text = self::statementsOf('security-sinks');
 
@@ -1686,9 +1686,9 @@ final class HintsTest extends TestCase
      *
      * The changelog writes the subject as "access restricted pages", the error
      * a visitor gets says "subsection", and the TCA column is
-     * `extendToSubpages`. A caller who arrives with any of the three holds the
+     * `extendToSubpages`. A caller who arrives with any of the three has the
      * same question, and until 2026-08-08 the corpus answered none of them. Of
-     * every hint it held, one carried `fe_group` and none carried
+     * every hint it had, one carried `fe_group` and none carried
      * `extendToSubpages`, `groupAccessGranted` or
      * `accessGrantedForPageInRootLine`.
      */
@@ -1790,7 +1790,7 @@ final class HintsTest extends TestCase
     /**
      * `D-KNW-099`. The change reached no changelog entry, since it rode along
      * in `b0ee153010`, a commit about `f:render.text`. So the corpus is the
-     * only source that can carry it. What a caller holds is the exception
+     * only source that can carry it. What a caller has is the exception
      * class, its code and the one field the message names.
      *
      * Read off `.checkouts/13.4` and `14.3`: `lib.contentElement` gained
@@ -1805,8 +1805,8 @@ final class HintsTest extends TestCase
         // The query the session behind the report says it would have made, in
         // the words it had. The class, the code and the field the first message
         // named.
-        $held = Hints::find([], 'IncompleteRecordException 1726046917 sys_language_uid lib.contentElement', 6);
-        self::assertSame('content-element-record-row', $held['matchedHints'][0]['id']);
+        $ids = Hints::find([], 'IncompleteRecordException 1726046917 sys_language_uid lib.contentElement', 6);
+        self::assertSame('content-element-record-row', $ids['matchedHints'][0]['id']);
 
         $text = self::statementsOf('content-element-record-row');
 
@@ -2154,11 +2154,11 @@ final class HintsTest extends TestCase
      */
     #[Decision('D-KNW-142')]
     #[Test]
-    public function aTestIsNamedForWhatHoldsRatherThanForTheIssue(): void
+    public function aTestIsNamedForWhatItChecksRatherThanForTheIssue(): void
     {
         $text = self::statementsOf('core-tests');
 
-        self::assertStringContainsString('The name says what holds', $text);
+        self::assertStringContainsString('The name says what is true', $text);
         self::assertStringContainsString('Resolves: trailer and in the changelog file name', $text);
         self::assertStringContainsString('says nothing a reader needs years later', $text);
     }
@@ -2295,7 +2295,7 @@ final class HintsTest extends TestCase
         self::assertStringNotContainsString('PHP ^8.2', $on(15));
         self::assertStringNotContainsString('8.4', $on(15));
 
-        // The choosing rule and the three sources hold on every line, so they
+        // The choosing rule and the three sources are true on every line, so they
         // are one statement each rather than a table.
         foreach ([12, 13, 14, 15] as $major) {
             self::assertStringContainsString('claim no run tests', $on($major), (string) $major);
@@ -2571,7 +2571,7 @@ final class HintsTest extends TestCase
         // nothing, because none of those words is a CSS signal. The domain fell
         // back to PHP, and the hint's own category was then never a candidate.
         // Scoring had nothing to do with it — the hint never reached the
-        // matcher. This holds the gate rather than the ranking, so it is about
+        // matcher. This test checks the gate rather than the ranking, so it is about
         // candidacy: the hint has to be somewhere in the answer — `D-KNW-032`,
         // `D-KNW-038`.
         foreach (Hints::load() as $hint) {
@@ -2705,7 +2705,7 @@ final class HintsTest extends TestCase
      *
      * Exactly one hint in the corpus stated each of these four, in neither its
      * title nor its `appliesTo`, and each reached nothing at all. `showitem` is
-     * a second hint's keyword now, and what this holds stays the same. The
+     * a second hint's keyword now, and what this test checks stays the same. The
      * query reaches the long body, not that it is the only one — `D-ANS-025`.
      */
     #[Decision('D-ANS-025')]
@@ -2773,7 +2773,7 @@ final class HintsTest extends TestCase
      *
      * What keeps the cross to that case is that no selected hint claims the
      * phrase. Where one does, the layers the query named can answer it
-     * themselves, and aTypeScriptTestPathIsNotAnsweredWithPhpunit holds that
+     * themselves, and aTypeScriptTestPathIsNotAnsweredWithPhpunit checks that
      * half — `D-ANS-084`.
      */
     #[Requirement('R-ANS-031')]
@@ -2862,7 +2862,7 @@ final class HintsTest extends TestCase
     /**
      * The ids an answer offers are the ids that caller can ask for.
      *
-     * `record-routing` holds from 14, so on 12 it stays back. The index came
+     * `record-routing` applies from 14, so on 12 it stays back. The index came
      * without the target, so the same answer said there is no such hint and
      * then listed it. Seven hints are in that position on 12 and three on 13,
      * and none on the two majors above them. That is why it turned without a
@@ -3231,7 +3231,7 @@ final class HintsTest extends TestCase
      * The rule landed and did not take. Its pointer sat under `Breaking` in a
      * section whose lead exempted a `BUGFIX` by its keyword. So a review of a
      * fix that dropped a read of a configured option read past both and judged
-     * the obligation alone — `feedback/2026-08-24-100635`. This holds the entry
+     * the obligation alone — `feedback/2026-08-24-100635`. This test checks the entry
      * point for the question of whether an entry is due at all, beside the one
      * for which type it is.
      */
@@ -3358,7 +3358,7 @@ final class HintsTest extends TestCase
         self::assertStringContainsString('only ever overwritten by `setBodyContent()`', $texts(12));
         self::assertStringNotContainsString('only ever overwritten', $texts(13));
 
-        // The asymmetry itself holds on every covered line and says so by
+        // The asymmetry itself is true on every covered line and says so by
         // carrying no binding.
         foreach ([12, 13, 14, 15] as $major) {
             self::assertStringContainsString('It does not clear `cssLibs`', $texts($major));
@@ -3384,7 +3384,7 @@ final class HintsTest extends TestCase
     }
 
     /**
-     * `D-KNW-147`. The list of what a set directory may hold read as if a key
+     * `D-KNW-147`. The list of what a set directory may contain read as if a key
      * outside it had no effect. A session that tried one took every page of
      * every site on that set down with an HTTP 500.
      * `YamlSetDefinitionProvider::createDefinition()` spreads the parsed file
@@ -3408,7 +3408,7 @@ final class HintsTest extends TestCase
             self::assertStringContainsString('StaticRouteResolver', $texts($major));
         }
 
-        // The file a set may hold arrived with the route keys it declares. So
+        // The file a set may contain arrived with the route keys it declares. So
         // the list has its bound where it changed rather than a statement for
         // all three.
         self::assertStringNotContainsString('route-enhancers.yaml', $texts(13));
@@ -3416,14 +3416,14 @@ final class HintsTest extends TestCase
 
         // And what makes that file usable. The enhancers of the dependencies
         // merge rather than replace, so a set completes another set's enhancer,
-        // and the dependency is what holds the fragment together.
+        // and the dependency is what keeps the fragment together.
         self::assertStringContainsString('replaceAndAppendScalarValuesRecursive', $texts(14));
         self::assertStringContainsString('Enhancer type cannot be empty', $texts(14));
         self::assertStringNotContainsString('replaceAndAppendScalarValuesRecursive', $texts(13));
     }
 
     /**
-     * What a record type's schema holds, which core TCA hides.
+     * What a record type's schema contains, which core TCA hides.
      *
      * A core bugfix turned on the difference between the table schema and the
      * sub-schema. It would have dropped every relation field an installation
@@ -3432,7 +3432,7 @@ final class HintsTest extends TestCase
      */
     #[Decision('D-KNW-148')]
     #[Test]
-    public function whatASubSchemaHoldsIsStatedAgainstTheTableSchema(): void
+    public function whatASubSchemaContainsIsStatedAgainstTheTableSchema(): void
     {
         foreach ([13, 14, 15] as $major) {
             $text = implode("\n", array_column(Hints::byId('tca-sub-schema', $major)['hints'], 'text'));
@@ -3792,7 +3792,7 @@ final class HintsTest extends TestCase
     #[Requirement('R-KNW-059')]
     #[Decision('D-KNW-027')]
     #[Test]
-    public function aChangeIsToldWhichCacheGroupHoldsItsOldOutput(): void
+    public function aChangeIsToldWhichCacheGroupContainsItsOldOutput(): void
     {
         // The feedback's own query, which reached nothing.
         $result = Hints::find([], 'clearing the fluid_template (and code) caches after template changes', 6);
@@ -3866,7 +3866,7 @@ final class HintsTest extends TestCase
      * A session read `SYS/caching/cacheConfigurations` and took it for a
      * registration file with a resolved registry behind it, which `D-ANS-003`'s
      * seventh read found there is not. The array is the whole of what
-     * CacheManager holds, and what it hides is the defaults that fill the keys
+     * CacheManager contains, and what it hides is the defaults that fill the keys
      * an entry omits.
      */
     #[Test]
@@ -4176,7 +4176,7 @@ final class HintsTest extends TestCase
      * installed TYPO3. So the start before `composer install` writes nothing,
      * and the site answers 1396795884 while the console reports success.
      *
-     * Two places state what DDEV does with that file, so this holds both. The
+     * Two places state what DDEV does with that file, so this test checks both. The
      * hint that owns it and the checklist a boot brief carries — `D-KNW-085`.
      */
     #[Requirement('R-KNW-071')]
@@ -4216,7 +4216,7 @@ final class HintsTest extends TestCase
      * a correction from the user it worked for. `D-KNW-085` had already decided
      * the ordering; what did not land was the wording that carries it.
      *
-     * This holds both surfaces, for the reason `D-KNW-085` states: a repair of
+     * This test checks both surfaces, for the reason `D-KNW-085` states: a repair of
      * one leaves the other with the pair flat.
      */
     #[Requirement('R-KNW-076')]
@@ -4289,7 +4289,7 @@ final class HintsTest extends TestCase
      * The setup command prints neither the user it created nor the password it
      * got. It sets `BE/installToolPassword` to the same value without an option
      * of its own. So a boot that reports only the backend user hands over half
-     * of what the installation now holds. `feedback/2026-08-18-070515`, whose
+     * of what the installation now contains. `feedback/2026-08-18-070515`, whose
      * session says it would not have named the install tool half on its own.
      */
     #[Test]
@@ -4640,7 +4640,7 @@ final class HintsTest extends TestCase
         //
         // The two halves are two hints since D-KNW-030: how records come into
         // being is DataHandler's subject, and shipping the export is the
-        // package's. What this holds is that neither half lost its steps.
+        // package's. What this test checks is that neither half lost its steps.
         $seeding = Hints::byId('datahandler-seeding');
         self::assertNotNull($seeding);
         $steps = implode("\n", array_column($seeding['hints'], 'text'));
@@ -4656,13 +4656,13 @@ final class HintsTest extends TestCase
      * session that seeded an element with inline children had nothing at the
      * first relation it reached. It wrote the child's pointer column by hand
      * and read the parent's int column as one that rejects a comma list. That
-     * column is a counter DataHandler maintains, and the same holds on every
+     * column is a counter DataHandler maintains, and the same is true on every
      * covered major, so the statement carries no range — `D-KNW-030`.
      */
     #[Requirement('R-KNW-043')]
     #[Decision('D-KNW-030')]
     #[Test]
-    public function aRelationInADatamapSaysWhatTheParentColumnEndsUpHolding(): void
+    public function aRelationInADatamapSaysWhatTheParentColumnEndsUpContaining(): void
     {
         $statements = static fn(?int $major): string => implode("\n", array_column(
             Hints::byId('datahandler-relations', $major)['hints'] ?? [],
@@ -4675,14 +4675,14 @@ final class HintsTest extends TestCase
         self::assertStringContainsString('foreign_table_field', $text);
         self::assertStringContainsString('foreign_match_fields', $text);
         self::assertStringContainsString(
-            'holds the number of children rather than the list',
+            'contains the number of children rather than the list',
             $text,
             'the counter that reads as a column rejecting a comma list',
         );
 
         foreach (Versions::majors() as $major) {
             self::assertStringContainsString(
-                'holds the number of children rather than the list',
+                'contains the number of children rather than the list',
                 $statements($major),
                 'the mechanism is the same on every covered major',
             );
@@ -4752,7 +4752,7 @@ final class HintsTest extends TestCase
     #[Requirement('R-KNW-058')]
     #[Decision('D-KNW-023')]
     #[Test]
-    public function thePlacementAnswerSaysWhichPageMayHoldTheRecord(): void
+    public function thePlacementAnswerSaysWhichPageMayContainTheRecord(): void
     {
         $statements = static fn(?int $major): string => implode("\n", array_column(
             Hints::byId('datahandler-placement', $major)['hints'] ?? [],
@@ -4782,7 +4782,7 @@ final class HintsTest extends TestCase
         self::assertStringContainsString('allowedRecordTypes', $statements(14));
         self::assertStringContainsString('PageDoktypeRegistry itself', $statements(13));
 
-        $reached = Hints::find([], 'which page may hold a record of my own table, storage folder or standard page', 6);
+        $reached = Hints::find([], 'which page may contain a record of my own table, storage folder or standard page', 6);
         self::assertSame('datahandler-placement', array_column($reached['matchedHints'], 'id')[0] ?? '');
     }
 
@@ -4807,7 +4807,7 @@ final class HintsTest extends TestCase
         // A different mechanism gives the site configuration its new ids than
         // the records, and it touches only one field of it. A reader who
         // carries the relation rule over to config.yaml gets the opposite of
-        // the answer. So what the import leaves alone is the half worth a hold.
+        // the answer. So what the import leaves alone is the half worth keeping.
         self::assertStringContainsString(
             'the root page id to the page that was actually imported, and nothing else',
             $text,
@@ -4957,7 +4957,7 @@ final class HintsTest extends TestCase
     /**
      * The upstream XML's own header says to copy the bootstrap along with it,
      * which is boilerplate maintenance advice rather than a requirement. The
-     * file holds a Testbase, ORIGINAL_ROOT and two directories, and nothing an
+     * file contains a Testbase, ORIGINAL_ROOT and two directories, and nothing an
      * extension configures. A copy is a file nobody updates afterwards.
      */
     #[Requirement('R-KNW-047')]
@@ -5184,7 +5184,7 @@ final class HintsTest extends TestCase
      * The gap the umbrella hid. `datahandler-persistence` carried
      * `querybuilder`, `restriction`, `enablecolumns`, `hidden record` and
      * `deleted record` in its vocabulary and not one statement about a record
-     * read. The whole corpus held one sentence naming any of the reading APIs,
+     * read. The whole corpus had one sentence naming any of the reading APIs,
      * and it was about a menu — `D-KNW-030`.
      */
     #[Requirement('R-KNW-045')]
@@ -5227,7 +5227,7 @@ final class HintsTest extends TestCase
 
     /**
      * The corpus said only the root page id gets a new value on import. That
-     * holds for a configuration shipped in `Initialisation/Site/` and not for
+     * is true for a configuration shipped in `Initialisation/Site/` and not for
      * one inside the export file. `Import::processSiteConfigurations()`
      * overwrites `base` as well, so a seeded distribution answers 404 at the
      * project root — `D-KNW-048`.
@@ -5252,7 +5252,7 @@ final class HintsTest extends TestCase
         self::assertStringContainsString('ImportSiteConfigurationsOnPackageInitialization', $text);
 
         // The two statements that say only rootPageId gets a new value now name
-        // the route they hold for.
+        // the route they are true for.
         self::assertStringContainsString('The Initialisation/Site/ route remaps the root page id', $text);
 
         $routing = implode("\n", array_column(Hints::byId('record-routing')['hints'], 'text'));
@@ -5358,7 +5358,7 @@ final class HintsTest extends TestCase
     #[Test]
     public function oneCoreObligationInATransferableHintIsMarkedOnItsOwn(): void
     {
-        // The ViewHelper conventions hold wherever somebody writes TYPO3; the
+        // The ViewHelper conventions are true wherever somebody writes TYPO3; the
         // changelog file under typo3/sysext/ is the one sentence in them that
         // does not. Splitting the hint to say so would duplicate the six
         // statements around it, so the statement carries it — the same place
@@ -5511,7 +5511,7 @@ final class HintsTest extends TestCase
         self::assertStringContainsString('theme_camino', $derivation[0]['text'], 'the owner is what the statement was missing');
 
         foreach ([12, 13, 14] as $major) {
-            self::assertStringContainsString('templateName = Text', $on($major), 'what fluid_styled_content does holds on all of them');
+            self::assertStringContainsString('templateName = Text', $on($major), 'what fluid_styled_content does is true on all of them');
         }
 
         // theme_camino is a v14 package, so the convention it configures is
@@ -5651,7 +5651,7 @@ final class HintsTest extends TestCase
      * for a broken query. «empty database per test run» reached neither testing
      * hint.
      *
-     * The premise holds across every covered line and comes from a read rather
+     * The premise is true across every covered line and comes from a read rather
      * than from memory — `.checkouts/testing-framework` at `8.3.3`, `9.6.1` and
      * `main`. `FunctionalTestCase::setUp()` builds the instance for the first
      * test of a class and `Testbase::createDatabaseStructure()` installs the
@@ -5689,9 +5689,9 @@ final class HintsTest extends TestCase
      * it", and before this statement existed the corpus answered a different one.
      *
      * The case asserts the two halves apart because either one alone leaves the
-     * search wrong. A search around the value reaches the fixtures that hold
+     * search wrong. A search around the value reaches the fixtures that contain
      * the expectations, and a search for the value itself reaches almost none
-     * of them. The ratio holds on every covered line, so the statement carries
+     * of them. The ratio is true on every covered line, so the statement carries
      * no version range — `D-KNW-044`.
      */
     #[Requirement('R-KNW-055')]
@@ -5789,7 +5789,7 @@ final class HintsTest extends TestCase
      * quality surface down as the bare `tests` that entry had rejected. So an
      * audit in the checklist's own words reached no PHP hint at all and no rule
      * about the supported range either. `D-KNW-013` is what that cost. This
-     * holds both ends because either alone is inert. The words come out of the
+     * contains both ends because either alone is inert. The words come out of the
      * checklist rather than a quote. So a session that writes the bare word
      * back fails here rather than in an audit six weeks later.
      */
@@ -5835,7 +5835,7 @@ final class HintsTest extends TestCase
                 ? PHP_INT_MAX
                 : (int) array_search('project-repository-layout', $ids, true),
             (int) array_search('extension-repository-layout', $ids, true),
-            'the repository that is only the extension answers before the one that holds an installation',
+            'the repository that is only the extension answers before the one that contains an installation',
         );
 
         // The neighbour the wider vocabulary had its measurement against: a
@@ -5944,7 +5944,7 @@ final class HintsTest extends TestCase
         self::assertStringContainsString('fluidstyledcontent/Configuration/TypoScript/', $text);
         self::assertStringContainsString('ext_typoscript_setup.typoscript', $text);
         // Where it comes from, so a later reader can check the claim against a
-        // checkout again. The two IncludeTree classes hold on every branch; the
+        // checkout again. The two IncludeTree classes are true on every branch; the
         // resolver they replaced is a statement of its own rather than prose
         // about a version.
         self::assertStringContainsString('SysTemplateTreeBuilder::addStaticMagicFromGlobals()', $text);
@@ -6141,9 +6141,9 @@ final class HintsTest extends TestCase
     #[Decision('D-ANS-009')]
     #[Decision('D-KNW-091')]
     #[Test]
-    public function noHintStatesSomethingThatOnlyHoldsOnOneBranch(): void
+    public function noHintStatesSomethingThatOnlyAppliesOnOneBranch(): void
     {
-        // The server does not know the caller's branch, so a hint has to hold
+        // The server does not know the caller's branch, so a hint has to apply
         // on every one of them. A version number, a concrete changelog file, or
         // a count taken from a single checkout is a snapshot. It reads as a
         // fact long after it was no longer one. Where the answer really is
@@ -6205,7 +6205,7 @@ final class HintsTest extends TestCase
                 self::assertDoesNotMatchRegularExpression(
                     $pattern,
                     $text,
-                    $hint['id'] . ' states ' . $what . ', which only holds on the branch it was written from'
+                    $hint['id'] . ' states ' . $what . ', which only is true on the branch it was written from'
                 );
             }
         }
@@ -6482,7 +6482,7 @@ final class HintsTest extends TestCase
      * `feedback/2026-08-25-110726` was about to run it in the user's own
      * checkout and calls this the one concrete disaster the server prevented.
      * It asked that the sentences stay — `D-FBK-018`. The mark and its one-line
-     * gloss have their hold above. A trim that keeps them and drops these
+     * gloss have their place above. A trim that keeps them and drops these
      * leaves a caller warned with no idea what of theirs is at stake.
      */
     #[Test]
@@ -6503,7 +6503,7 @@ final class HintsTest extends TestCase
             'the half that reaches a file git is not tracking yet',
         );
         self::assertStringContainsString(
-            'Run it in a checkout whose index you can throw away, and not in one holding work of your own',
+            'Run it in a checkout whose index you can throw away, and not in one that contains work of your own',
             $answer->text,
             'the instruction the mark alone leaves the caller to derive',
         );
@@ -6527,7 +6527,7 @@ final class HintsTest extends TestCase
             static fn(array $suite): bool => $suite['runs'] === 'git',
         );
 
-        self::assertNotSame([], $marked, 'no suite carries the mark this holds for');
+        self::assertNotSame([], $marked, 'no suite carries the mark this is true for');
         foreach ($marked as $suite) {
             preg_match('/documentId="([^"]+)"/', $suite['whenToUse'], $named);
             self::assertContains(
@@ -6665,7 +6665,7 @@ final class HintsTest extends TestCase
     /**
      * What a caller does about `unknown`, which the mark itself only states.
      *
-     * `feedback/2026-08-24-183711` ran `-s unit` over a checkout holding four
+     * `feedback/2026-08-24-183711` ran `-s unit` over a checkout containing four
      * untracked test files and found them gone afterwards. Which suite is open
      * and the note claims none. Every `rm -rf` in Build/Scripts/runTests.sh
      * sits in a `clean*` case on all four covered majors. What remains is the
@@ -6754,8 +6754,8 @@ final class HintsTest extends TestCase
      * reported the answer to these paths as the one that "ran clean first try".
      * It named CI=true, the `--` passthrough and `-n` for cgl.
      * theSuiteListItselfIsFilteredByTheBranchItIsAskedFor and
-     * aPathNamedInTheQueryNarrowsTheSuitesAsAnExplicitPathWould already held
-     * the filter, and nothing held the invocation itself. `targeted` could have
+     * aPathNamedInTheQueryNarrowsTheSuitesAsAnExplicitPathWould already covered
+     * the filter, and nothing covered the invocation itself. `targeted` could have
      * gone from every entry in knowledge/test-suite-hints.json and no test
      * would have noticed. `versions:check` verifies the `-s <suite>` of a
      * command and not its options.
@@ -6935,7 +6935,7 @@ final class HintsTest extends TestCase
         );
 
         // Once, not twice: the change type routes into the intent that already
-        // carries the rules, rather than holding a second copy of them.
+        // carries the rules, rather than containing a second copy of them.
         self::assertSame(
             array_values(array_unique($brief->data['checklist'])),
             $brief->data['checklist'],
@@ -7127,7 +7127,7 @@ final class HintsTest extends TestCase
      * receives at initialize both say this call returns the workflow a task
      * belongs to. `TaskGuide` named no skill at all. It stands alone, which is
      * the half `D-ANS-050` closed. An assertion that the right name is among
-     * them holds just as well when a whole unrelated workflow loads first —
+     * them passes just as well when a whole unrelated workflow loads first —
      * `D-SKL-039`.
      */
     #[Decision('D-ANS-050')]
@@ -7195,7 +7195,7 @@ final class HintsTest extends TestCase
      * The one measured run where a brief named a skill worked from the hints
      * and loaded nothing. That reads as the block in place of the route. What
      * the block stands in for is step 4 of `skills/base.md`, which what the
-     * brief says about it discharges. So a hold on a name this server cannot
+     * brief says about it discharges. So a are true on a name this server cannot
      * verify takes the hints off every session that has no such skill
      * installed.
      */
@@ -7245,7 +7245,7 @@ final class HintsTest extends TestCase
      * A bugfix brief names the call that settles the release branches.
      *
      * The item asked whether the defect also affects maintained older release
-     * branches, and the session behind the report held one. "The checklist item
+     * branches, and the session behind the report had one. "The checklist item
      * pointed at work I had no way to do". It answered the question from
      * `typo3_commit_message_guide` instead and says that was the better answer
      * (`D-GUI-023`).
@@ -7378,7 +7378,7 @@ final class HintsTest extends TestCase
      *
      * This is the half that reaches a session which called once. The other half
      * reaches one that called nothing and is a clause of `instructions.start`,
-     * held by `ScopeTest::theSecondCallIsAskedAgainAtTheCallersOwnActs`.
+     * checked by `ScopeTest::theSecondCallIsAskedAgainAtTheCallersOwnActs`.
      */
     #[Requirement('R-GUI-014')]
     #[Decision('D-SKL-062')]
@@ -7439,7 +7439,7 @@ final class HintsTest extends TestCase
             ['any/testing/browser-check', 'any/writing/the-prose-a-patch-carries'],
             array_column($reported->data['guides'], 'id'),
         );
-        // The page holds on both sides, so the core side names the same one.
+        // The page is true on both sides, so the core side names the same one.
         // The session that wanted to see a backend CSS patch was in a core
         // checkout. It told its reader five times that it could not
         // (`feedback/2026-08-10-182417`).
@@ -7480,7 +7480,7 @@ final class HintsTest extends TestCase
      *
      * That entry assumed a session which is only looking says so in its five
      * original needles, and recorded the assumption as unmeasured. Measured on
-     * 2026-08-24 it does not hold. The words of the page's own title, "in a
+     * 2026-08-24 it is not true. The words of the page's own title, "in a
      * real browser", missed "in a browser", because a needle matches as one
      * word-bounded phrase. The intent reached none of the 49 scenario prompts.
      *
@@ -7515,7 +7515,7 @@ final class HintsTest extends TestCase
      *
      * Its first **Wrong if** is a brief that names the page to a session that
      * writes a suite. Its second is one that needs the probe instead. Both stay
-     * held with the vocabulary above in the corpus.
+     * checked with the vocabulary above in the corpus.
      */
     #[Decision('D-GUI-014')]
     #[Test]
@@ -7812,7 +7812,7 @@ final class HintsTest extends TestCase
 
             // Nor the review's, which is the second half of the fork. A boot
             // reports what it produced, and a surface it did not reach is not a
-            // finding it holds back.
+            // finding it reports back.
             self::assertStringNotContainsString('Report what the review did not reach', $checklist);
             self::assertStringContainsString('the URL the installation answers on', $checklist);
 
@@ -7863,7 +7863,7 @@ final class HintsTest extends TestCase
      * items were "correctly labelled, so the guard worked", on a session that
      * repaired an installation somebody else had set up. What it read is
      * `installation-setup` with a weak match through `development
-     * installation`, which `D-SKL-051` decided and nothing held for this
+     * installation`, which `D-SKL-051` decided and nothing checked for this
      * intent. A needle moved into `match` would state "state the admin username
      * and the password in your reply" as a step of a repair.
      */
@@ -8514,7 +8514,7 @@ final class HintsTest extends TestCase
         self::assertSame('weak', $intents['cleanup']);
 
         // The workflow for auditing a repository is not loaded on a one-file
-        // edit, and the audit items say what they hold under.
+        // edit, and the audit items say what they apply under.
         self::assertNotContains('typo3-extension-health', $result->data['skills']);
         foreach ($result->data['checklist'] as $item) {
             if (str_contains($item, 'Run the audit before writing the list')) {
@@ -8553,7 +8553,7 @@ final class HintsTest extends TestCase
         self::assertSame('strong', $brief([
             'typo3/sysext/styleguide/Configuration/TCA/tx_styleguide_elements_basic.php',
         ])['tca-field'] ?? null);
-        self::assertSame('strong', $brief([])['tca-field'] ?? null, 'no paths, so nothing to hold the word to');
+        self::assertSame('strong', $brief([])['tca-field'] ?? null, 'no paths, so nothing to limit the word to');
     }
 
     /**
@@ -8563,7 +8563,7 @@ final class HintsTest extends TestCase
      * The word confirmed the label intent and named the XLIFF domain, so the
      * brief carried the language file hints and two XLIFF suites
      * (`D-GUI-031`). A word for record localization beside it takes that sense
-     * away, and a path outside the language files holds the label intent to
+     * away, and a path outside the language files keeps the label intent to
      * weak.
      */
     /**
@@ -8896,16 +8896,16 @@ final class HintsTest extends TestCase
         // Which of the two sentences is due is a property of this call and not
         // of the corpus, and the corpus moves. These paths were the complete
         // case until `extbase-persistence-internals` and `tca-datetime-storage`
-        // arrived for them, and then they were the cut one. So this holds the
+        // arrived for them, and then they were the cut one. So this test checks the
         // rule, that the sentence says what the brief did, rather than which of
         // the two this call happens to be.
         $carried = array_column($brief->data['hints'], 'id');
-        $held = array_column($lookup->data['hints'], 'id');
-        self::assertSame($held, array_merge($carried, array_column($brief->data['omittedHints'], 'id')));
+        $ids = array_column($lookup->data['hints'], 'id');
+        self::assertSame($ids, array_merge($carried, array_column($brief->data['omittedHints'], 'id')));
 
         self::assertStringContainsString(TaskGuide::HINTS_SOURCE, $brief->text);
         if ($brief->data['omittedHints'] === []) {
-            self::assertSame($held, $carried);
+            self::assertSame($ids, $carried);
             self::assertStringContainsString(TaskGuide::HINTS_COMPLETE, $brief->text);
             self::assertStringNotContainsString(
                 sprintf(TaskGuide::HINTS_TRUNCATED, TaskGuide::HINTS_PER_GROUP),
@@ -8923,7 +8923,7 @@ final class HintsTest extends TestCase
     }
 
     /**
-     * The complete branch, held on a call that has one hint to carry.
+     * The complete branch, checked on a call that has one hint to carry.
      *
      * The case above follows the corpus wherever it goes, so it stops
      * exercising `HINTS_COMPLETE` the moment a subject grows a second hint.
@@ -8948,7 +8948,7 @@ final class HintsTest extends TestCase
         self::assertSame(
             [],
             $brief->data['omittedHints'],
-            'this subject now holds more than a brief carries, so it no longer exercises HINTS_COMPLETE',
+            'this subject now contains more than a brief carries, so it no longer exercises HINTS_COMPLETE',
         );
 
         self::assertStringContainsString(TaskGuide::HINTS_SOURCE, $brief->text);
@@ -8963,7 +8963,7 @@ final class HintsTest extends TestCase
      * R-GUI-012. The same run read the four hints the brief carried and made no
      * separate call. It established `#[Autowire(lazy: true)]` for the patch's
      * new service dependency with a grep for three call sites in the checkout.
-     * `dependency-injection` is the seventh hint the lookup holds for those
+     * `dependency-injection` is the seventh hint the lookup is true for those
      * paths, and the brief had stated a count rather than the subjects
      * (`feedback/2026-08-03-144410`) — `D-ANS-050`.
      */
@@ -9150,13 +9150,13 @@ final class HintsTest extends TestCase
         self::assertContains('core-tests', $left);
 
         // The tier moves a hint and leaves the answer whole. What the brief
-        // carries and what it names between them are what the lookup holds for
+        // carries and what it names between them are what the lookup is true for
         // these paths, in another order.
-        $held = array_column($lookup->data['hints'], 'id');
-        sort($held);
+        $ids = array_column($lookup->data['hints'], 'id');
+        sort($ids);
         $reachable = array_merge($carried, $left);
         sort($reachable);
-        self::assertSame($held, $reachable);
+        self::assertSame($ids, $reachable);
     }
 
     #[Requirement('R-PRJ-004')]
@@ -9633,7 +9633,7 @@ final class HintsTest extends TestCase
      * read.
      *
      * The case asserts the field kinds one at a time, because "show a summary"
-     * changes no line of the template somebody writes. It holds on every
+     * changes no line of the template somebody writes. It is true on every
      * covered major. What a preview owes the editor is not a property of a
      * major, and how to reach a field carries the bound instead.
      */
@@ -9801,7 +9801,7 @@ final class HintsTest extends TestCase
 
     #[Decision('D-KNW-189')]
     #[Test]
-    public function eachProjectShapeSaysWhereItHolds(): void
+    public function eachProjectShapeSaysWhereItApplies(): void
     {
         self::assertStringContainsString('The sitepackage is not the Composer root of a site.', self::statementsOf('sitepackage-start'));
         self::assertStringContainsString('a site project does not take it', self::statementsOf('extension-repository-installation'));

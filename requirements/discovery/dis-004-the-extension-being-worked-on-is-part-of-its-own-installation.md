@@ -1,8 +1,8 @@
 ---
 id: R-DIS-004
 title: 'The extension being worked on is part of its own installation'
-status: held
-heldBy:
+status: tested
+testedBy:
   - InstanceTest::theExtensionBeingWorkedOnIsAmongThePackages
 ---
 

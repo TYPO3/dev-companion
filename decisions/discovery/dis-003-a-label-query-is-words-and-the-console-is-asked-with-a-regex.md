@@ -49,7 +49,7 @@ is the half that does not depend on a catch. Four different stdouts went to
 `[WARNING] No language resource files found.`, an empty one, and two with a
 bracket ahead of an intact payload. All four came back as one answer,
 `answeredBy: installation`, `matchCount: 0`, "No label in … carries all of". In
-the two with a payload the installation held the very label the query named. The
+the two with a payload the installation had the very label the query named. The
 tool had one shape for four inputs and no way to tell them apart. That is enough
 to correct without a name for who produces the input.
 

@@ -1,8 +1,8 @@
 ---
 id: R-FBK-008
 title: "A feedback's name says what only that feedback says"
-status: held
-heldBy:
+status: tested
+testedBy:
   - FeedbackTest::notesThatOpenAlikeAreNamedAfterWhatTellsThemApart
 ---
 

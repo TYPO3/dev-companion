@@ -41,12 +41,12 @@ final class Requirements
 
     /**
      * The sections an entry consists of, in the order they have to appear.
-     * Where the demand came from is evidence and comes first; what holds it
-     * there is the claim the suite keeps, and closes the entry.
+     * Where the demand came from is evidence and comes first; what tests it
+     * is the claim the suite keeps, and closes the entry.
      *
      * @var array<int, string>
      */
-    public const FIELDS = ['From', 'Held by'];
+    public const FIELDS = ['From', 'Tested by'];
 
     /**
      * The sections a file carries, in the order it carries them.
@@ -68,7 +68,7 @@ final class Requirements
     /**
      * Every requirement, keyed and sorted by id.
      *
-     * @return array<string, array{id: string, group: string, file: string, heading: string, written: string, title: string, status: string, judged: string, restsOn: array<int, string>, statement: string, heldBy: string, tests: list<string>}>
+     * @return array<string, array{id: string, group: string, file: string, heading: string, written: string, title: string, status: string, judged: string, restsOn: array<int, string>, statement: string, testedBy: string, tests: list<string>}>
      */
     public static function all(): array
     {
@@ -131,7 +131,7 @@ final class Requirements
     /**
      * The requirements of one group, in the order its listing shows them.
      *
-     * @return array<string, array{id: string, group: string, file: string, heading: string, written: string, title: string, status: string, judged: string, restsOn: array<int, string>, statement: string, heldBy: string, tests: list<string>}>
+     * @return array<string, array{id: string, group: string, file: string, heading: string, written: string, title: string, status: string, judged: string, restsOn: array<int, string>, statement: string, testedBy: string, tests: list<string>}>
      */
     public static function group(string $group): array
     {
@@ -143,7 +143,7 @@ final class Requirements
     }
 
     /**
-     * The table under a group readme: what must hold, and what state it is in.
+     * The listing under a group readme, one title per requirement.
      * Generated rather than written, because a listing maintained by hand is a
      * second copy of the directory that only says what was true once.
      */
@@ -181,15 +181,10 @@ final class Requirements
     {
         $entries = [];
         foreach (self::group($group) as $requirement) {
-            $state = self::state($requirement);
             $entries[] = [
                 'ref' => $requirement['id'],
                 'path' => $prefix . $requirement['file'],
-                'says' => sprintf(
-                    '%s · %s',
-                    $requirement['title'],
-                    $state === RequirementState::Open ? '**open**' : $state->value,
-                ),
+                'says' => $requirement['title'],
             ];
         }
 
@@ -198,15 +193,9 @@ final class Requirements
 
     /**
      * `open` stands in the file and not in the code. Everything else has the
-     * tests it names, or says outright that nothing holds it. The third state
-     * is the one worth a look in a listing, because it looks exactly like the
-     * first from afar.
+     * tests it names, or says outright that no test checks it.
      *
-     * The three words are the state itself, and a reader that wants one of them
-     * emphasised says so where it renders. Bolding `open` in here is what made
-     * every caller strip the asterisks back off.
-     *
-     * @param array{status: string, heldBy: string, tests: list<string>} $requirement
+     * @param array{status: string, testedBy: string, tests: list<string>} $requirement
      */
     public static function state(array $requirement): RequirementState
     {
@@ -214,11 +203,11 @@ final class Requirements
             return RequirementState::Open;
         }
 
-        return $requirement['tests'] === [] ? RequirementState::NotGuarded : RequirementState::Held;
+        return $requirement['tests'] === [] ? RequirementState::Untested : RequirementState::Tested;
     }
 
     /**
-     * The requirements a test holds, which is what a red one prints.
+     * The requirements a test names, which is what a red one prints.
      *
      * @return list<array{id: string, title: string, file: string}>
      */
@@ -254,7 +243,7 @@ final class Requirements
      * One file. Read on its own rather than through all(), which keys by id and
      * would hide the second file that claims one.
      *
-     * @return array{id: string, group: string, file: string, heading: string, written: string, title: string, status: string, judged: string, restsOn: array<int, string>, statement: string, heldBy: string, tests: list<string>}
+     * @return array{id: string, group: string, file: string, heading: string, written: string, title: string, status: string, judged: string, restsOn: array<int, string>, statement: string, testedBy: string, tests: list<string>}
      */
     public static function read(string $path): array
     {
@@ -262,11 +251,11 @@ final class Requirements
         $head = Entry::head($contents);
         $matter = $head['matter'];
 
-        // What holds the entry and is not a test: a `bin/cli` command, a half
-        // nothing guards, a clause that says what one of the tests holds. The
+        // What checks the entry and is not a test: a `bin/cli` command, a half
+        // no test checks, a clause that says what one of the tests checks. The
         // tests themselves are the front matter, generated from the
         // `#[Requirement]` attributes they carry — `D-DOC-049`.
-        $heldBy = self::field($contents, 'Held by');
+        $testedBy = self::field($contents, 'Tested by');
 
         return [
             'id' => Entry::value($matter, 'id'),
@@ -276,10 +265,10 @@ final class Requirements
             'written' => $head['written'],
             'title' => Entry::value($matter, 'title'),
             'status' => Entry::value($matter, 'status'),
-            // The day a session read this entry, found nothing holds it, and
+            // The day a session read this entry, found no test names it, and
             // decided it stays that way. `bin/cli unresolved:list` names what
             // nobody has answered for, and a todo that names the id was the
-            // only answer it could see — so a requirement no test can hold,
+            // only answer it could see — so a requirement no test can check,
             // which is a legitimate state, could never leave the read.
             'judged' => Entry::value($matter, 'judged'),
             // The decisions this requirement stands on. A decision can be
@@ -287,12 +276,12 @@ final class Requirements
             // is the silent case decisions/ exists to prevent.
             'restsOn' => Entry::names($matter, 'restsOn'),
             'statement' => $head['statement'],
-            'heldBy' => $heldBy,
-            // A test method where one holds it, a whole test class where the
+            'testedBy' => $testedBy,
+            // A test method where one names it, a whole test class where the
             // class is the answer — `VersionsTest` in full is a claim about
             // every method in it, and a list of them one at a time would go
             // stale on the next one written.
-            'tests' => Entry::names($matter, 'heldBy'),
+            'tests' => Entry::names($matter, 'testedBy'),
         ];
     }
 
@@ -300,7 +289,7 @@ final class Requirements
     /**
      * A section's body, to the next heading or the end of the file.
      *
-     * They were bold labels on a paragraph until 2026-08-02. `Held by` names
+     * They were bold labels on a paragraph until 2026-08-02. `Tested by` names
      * more than one test on 60 of the 123 entries and nine on one of them. A
      * comma-separated sentence is not what that is, see `D-DOC-004`.
      */

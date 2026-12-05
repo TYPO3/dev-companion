@@ -28,9 +28,9 @@ search over. The step that finds them is one grep in the skill that needs them.
   `typo3/sysext/frontend/Tests/Functional/SiteHandling/`. Six are the 15984 case
   across `SlugLinkGeneratorTest.php`. Three are "Currently fails since cHash is
   verified after(!) redirect to page 1100" across three files.
-- The wider sets do not hold what the tool would be for. `markTestSkipped` and
-  `markTestIncomplete` come to 50, and the reasons are nearly all the machine
-  rather than a defect. No APCu, no Redis, no ImageMagick, Windows, a
+- The wider sets do not contain what the tool would be for. `markTestSkipped`
+  and `markTestIncomplete` come to 50, and the reasons are nearly all the
+  machine rather than a defect. No APCu, no Redis, no ImageMagick, Windows, a
   case-sensitive filesystem, non-Composer mode. Two of the fifty are defects the
   project knows.
 - `@todo` inside `Tests/` comes to 208, and a sample says most are notes about

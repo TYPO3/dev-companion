@@ -33,8 +33,8 @@ fourth on the same query rather than a call per value.**
 - The column has to belong to the table the way a filter's columns do. A column
   the table does not have comes back as such rather than as an empty result.
 - A value nothing carries is not in the answer. The distribution is what the
-  table holds, and a caller reads a status no row carries off its absence. That
-  is how that session found the two statuses no content element can select.
+  table contains, and a caller reads a status no row carries off its absence.
+  That is how that session found the two statuses no content element can select.
 - One column and not several. Two would be a cross-tabulation, which is a
   different answer with a different shape, and no session has asked for it.
 

@@ -33,8 +33,8 @@ shape.**
 
 ## Decided
 
-- **Step 4 of the ladder, wording.** The rule arrived and did not say that it
-  holds for a document too.
+- **Step 4 of the ladder, wording.** The rule arrived and did not say that it is
+  true for a document too.
 - **One sentence in the *Report* section**, after the sentence about the file.
   It says that a document is this report, in this order and with every part.
 - **Closed on the spot.** The change is one sentence in a published skill, and

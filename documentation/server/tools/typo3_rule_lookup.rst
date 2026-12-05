@@ -42,11 +42,11 @@ Takes
     # the query did not. The whole page comes back, no search, no version filter. A
     # call carries query or documentId, never both.
     documentId: string  # optional
-    # The TYPO3 version the answer has to hold on, for example "13.4" or "14". The
-    # answer leaves out a section bound to another major. Defaults to every major
-    # this repository declares typo3/cms-core for, or to the installation this
+    # The TYPO3 version the answer has to be true on, for example "13.4" or "14".
+    # The answer leaves out a section bound to another major. Defaults to every
+    # major this repository declares typo3/cms-core for, or to the installation this
     # server started in. Where there is neither, every section comes back with the
-    # range it holds for. Ignored for documentId, which returns the document as
+    # range it is true for. Ignored for documentId, which returns the document as
     # written.
     targetVersion: string  # optional
 
@@ -69,13 +69,13 @@ Answers with
       - documentId: string
         # Title of the knowledge document.
         title: string
-        # The typo3://guides resource that holds the full document.
+        # The typo3://guides resource that contains the full document.
         uri: string
         # Heading of the matched section.
         heading: string
         # The section as the file has it, format included.
         body: string
-        # The TYPO3 majors this section holds for, in words. Empty means every
+        # The TYPO3 majors this section is true for, in words. Empty means every
         # covered major, which is what a section that declares nothing says.
         versions: string  # optional
         # Share of the query terms the section covers, 0 to 1. Zero where no search
@@ -103,8 +103,8 @@ Answers with
     # answer is for. core: a patch to the TYPO3 core itself. project: the site
     # repository around an installation. extension: a package in it, a sitepackage
     # or a third-party one. uncertain: nothing in the call placed the work, and the
-    # answer is the core's own. any: a document read whole by its id that holds for
-    # every kind of work, and the answer to an id no document has.
+    # answer is the core's own. any: a document read whole by its id that is true
+    # for every kind of work, and the answer to an id no document has.
     scope: string
     # The headings the query matched, where more than one match was in one document
     # and the answer is that document whole rather than the excerpts. Empty on every
@@ -128,7 +128,7 @@ Answers with
 Answered
 --------
 
-Derived by ``bin/cli tools:index``, and ``bin/cli tools:check`` holds it, the
+Derived by ``bin/cli tools:index``, and ``bin/cli tools:check`` checks it, the
 same as everything above this heading. This tool reads nothing an installation
 contains. What reaches its answer is the bundled knowledge and which TYPO3
 major the caller is on. So what comes back stands in a file rather than in a
@@ -152,7 +152,7 @@ Called with:
 
         .. code-block:: text
 
-            A section carries the range it holds for where it has one. What is bound elsewhere: call typo3_hint_lookup with targetVersion for a convention, and typo3_test_run_guide with targetVersion for a runTests.sh command.
+            A section carries the range it is true for where it has one. What is bound elsewhere: call typo3_hint_lookup with targetVersion for a convention, and typo3_test_run_guide with targetVersion for a runTests.sh command.
 
             ## Deprecations
             Source: TYPO3 Core Commit Message Rules (typo3://guides/core/contribution/commit-messages) — matches 100% of the query terms
@@ -216,7 +216,7 @@ Called with:
             method on a class that is not final is an override point. Every subclass that
             declares the old signature fatals as it loads.
 
-            - The obligation exists because a subclass can override the member. It holds
+            - The obligation exists because a subclass can override the member. It applies
               even where nobody has found an override. `Breaking-101133` files a changed
               parameter of `IconFactory->getIcon()` against "custom extensions extending the
               method". `Breaking-110218` declares `LogRecord` final and calls the affected
@@ -346,7 +346,7 @@ Called with:
                         "title": "TYPO3 Core Commit Message Rules",
                         "uri": "typo3://guides/core/contribution/commit-messages",
                         "heading": "Changed Signatures",
-                        "body": "A signature change is the third breaking move beside a removal and a narrowing.\nAn added parameter is one, an optional parameter included. A public or protected\nmethod on a class that is not final is an override point. Every subclass that\ndeclares the old signature fatals as it loads.\n\n- The obligation exists because a subclass can override the member. It holds\n  even where nobody has found an override. `Breaking-101133` files a changed\n  parameter of `IconFactory->getIcon()` against \"custom extensions extending the\n  method\". `Breaking-110218` declares `LogRecord` final and calls the affected\n  installations very unlikely.\n- A member marked `@internal` takes an `Important` instead. `Important-107342`\n  extended `FormPersistenceManagerInterface::listForms()` by two optional\n  arguments and reached `13.4.x` on that ground. The change still owes an entry.\n  Only its type changes, and that is what lets such a change reach a release\n  line.\n- Neither owes a matcher, and both are `NotScanned`. A matcher keys on where\n  code calls a member. An override is not a call, and an added optional\n  parameter leaves every existing call site valid.\n- So a signature change decides the target branch first. A maintained release\n  line takes no breaking change. So a fix for a release line cannot change the\n  signature at all. Only an additive fix reaches that line. That is a method of\n  its own, or state on an object the callee already receives. Do not first\n  declare the class or the method final. That is itself a `[!!!]` change, which\n  a release line does not take either.\n- Nothing in a core checkout reports any of this. No core class has to override\n  the method. So the unit, functional, coding-guidelines and static-analysis\n  runs are all green on the change.\n- A member promoted from protected to public is not a signature change and owes\n  none of it. The core promotes one in a plain `[TASK]` or `[BUGFIX]` commit\n  that carries no changelog file. Such a patch reaches a maintained release\n  line, which a breaking change cannot. The changelog records only the opposite\n  move: `Deprecation-86047` narrows public members of\n  `TypoScriptFrontendController` to protected. A subclass that re-declares the\n  member as protected fatals with \"Access level … must be public\". The core\n  files nothing for that either.",
+                        "body": "A signature change is the third breaking move beside a removal and a narrowing.\nAn added parameter is one, an optional parameter included. A public or protected\nmethod on a class that is not final is an override point. Every subclass that\ndeclares the old signature fatals as it loads.\n\n- The obligation exists because a subclass can override the member. It applies\n  even where nobody has found an override. `Breaking-101133` files a changed\n  parameter of `IconFactory->getIcon()` against \"custom extensions extending the\n  method\". `Breaking-110218` declares `LogRecord` final and calls the affected\n  installations very unlikely.\n- A member marked `@internal` takes an `Important` instead. `Important-107342`\n  extended `FormPersistenceManagerInterface::listForms()` by two optional\n  arguments and reached `13.4.x` on that ground. The change still owes an entry.\n  Only its type changes, and that is what lets such a change reach a release\n  line.\n- Neither owes a matcher, and both are `NotScanned`. A matcher keys on where\n  code calls a member. An override is not a call, and an added optional\n  parameter leaves every existing call site valid.\n- So a signature change decides the target branch first. A maintained release\n  line takes no breaking change. So a fix for a release line cannot change the\n  signature at all. Only an additive fix reaches that line. That is a method of\n  its own, or state on an object the callee already receives. Do not first\n  declare the class or the method final. That is itself a `[!!!]` change, which\n  a release line does not take either.\n- Nothing in a core checkout reports any of this. No core class has to override\n  the method. So the unit, functional, coding-guidelines and static-analysis\n  runs are all green on the change.\n- A member promoted from protected to public is not a signature change and owes\n  none of it. The core promotes one in a plain `[TASK]` or `[BUGFIX]` commit\n  that carries no changelog file. Such a patch reaches a maintained release\n  line, which a breaking change cannot. The changelog records only the opposite\n  move: `Deprecation-86047` narrows public members of\n  `TypoScriptFrontendController` to protected. A subclass that re-declares the\n  member as protected fatals with \"Access level … must be public\". The core\n  files nothing for that either.",
                         "versions": "",
                         "coverage": 1,
                         "score": 30,
@@ -400,7 +400,7 @@ Called with:
                     }
                 ],
                 "owed": [
-                    "A section carries the range it holds for where it has one. What is bound elsewhere: call typo3_hint_lookup with targetVersion for a convention, and typo3_test_run_guide with targetVersion for a runTests.sh command.",
+                    "A section carries the range it is true for where it has one. What is bound elsewhere: call typo3_hint_lookup with targetVersion for a convention, and typo3_test_run_guide with targetVersion for a runTests.sh command.",
                     "Where the task is the whole procedure rather than the fact you searched for, read the page — typo3_rule_lookup with documentId, which needs no resource list.",
                     "The hints also cover this — call typo3_hint_lookup with the id"
                 ]
@@ -432,7 +432,7 @@ Called with:
             - Reporting a TYPO3 Vulnerability: Who Receives a Report, What the Report Carries, What You Leave Undone With It, A Finding That Is Already Public
             - Looking at a Change in a Real Browser: Which Installation Shows It, Reaching a DDEV Site From a Container, Where the Harness and Its Output Go
             - Proving a TypoScript Condition Verdict: What Does Not Answer It, The Marker Only the Branch Produces, A Marker You Put There on Purpose, Which URL You Request, The Negative Control, What Stands Between Two Runs
-            - Proving a Rendering Held Across a Change: What to Capture, and Why Not the Templates, Capture Twice Before You Edit Anything, What Has to Run Between the Two Captures, Reading the Diff, What It Does Not Prove
+            - Proving a Rendering Survived a Change: What to Capture, and Why Not the Templates, Capture Twice Before You Edit Anything, What Has to Run Between the Two Captures, Reading the Diff, What It Does Not Prove
             - The Prose a Patch Carries: Say What Is, Name Who Acts, One Thought per Sentence, End on the Object, Name the Place Instead of Pointing at It, Use the Words the Codebase Uses, A Longer Correct Sentence Beats a Short Broken One, Keep the Sentence Short and Plain, One Term for One Thing, Across the Patch, Read the Prose as One Text, One Fact, One Place, Say Why, Length Is a Ceiling, The Check Before You Hand It Over
             - The Changelog Entry a Core Patch Owes: Which Change Owes a Changelog File, Where a Changelog File Goes, What a Changelog File Is Called, What a Changelog File Carries, What Checks a Changelog File, Reading Changelog Entries Instead of Writing One
             - TYPO3 Core Commit Message Rules: Who Reads It, Summary Line, Work in Progress, Body, The Longest Line The Hook Accepts, Relationships, Release Targets, The Trailers A Core Commit Carries, What The Commit Hook Writes, Breaking Changes, Changed Signatures, Deprecations, The Changelog Entry a Message Announces
@@ -443,7 +443,7 @@ Called with:
             - TYPO3 Core Contribution Rules: Contribution Flow, Code Style, Testing, Documentation, Review Readiness
             - TYPO3 Contribution Sources: Core Contribution Guide, Local Policy
             - Exercising Asset Publishing in a Functional Test: The Symlink Publisher Is Active, and Not Because of the Context, Publishing Does Nothing for a Package Inside the Public Path, A Regular File at the Target Is What Fails, What the Test Instance Pins
-            - Proving What a Rendering Change Renders: The Probe, Putting the Snippet Into TypoScript, Reading What It Rendered, Saying Which Part of the Response Changed, Printing What a Service Holds Mid-Request, Why the userFunc Carries an Attribute, Where lib.parseFunc_RTE Comes From, Running It, Removing the Probe
+            - Proving What a Rendering Change Renders: The Probe, Putting the Snippet Into TypoScript, Reading What It Rendered, Saying Which Part of the Response Changed, Printing What a Service Contains Mid-Request, Why the userFunc Carries an Attribute, Where lib.parseFunc_RTE Comes From, Running It, Removing the Probe
             - TYPO3 Core Script Help: Invoking runTests.sh, Common Commands, When a Suite Fails for the Install Rather Than the Code, The Pre-Commit Hook, Script Notes
             - Timing a Code Path Between Two Revisions: The Probe, The Same Number Twice, A Claim in the Commit Message, A Command the Test Setup Runs, What the Number Leaves Out, Removing the Probe
             - Settling an API Question on a Declared Major That Is Not Installed: Which Majors the Question Is About, What the Changelog Settles and What It Does Not, Reading the Branch, What Reading Proves, and What It Does Not
@@ -451,7 +451,7 @@ Called with:
             - Setting Up an Extension Manual: Documentation/guides.xml, Documentation/Index.rst, The two conventional files, Rendering it before you publish it
             - Setting Up PHPUnit in a TYPO3 Extension: Build/UnitTests.xml, Build/FunctionalTests.xml, What you change in the copied files, Where the Configuration Sits in a Project, Running the suites, Database credentials for the functional suite, What a run leaves behind
             - Booting a Clone Into a Running Installation: What the Clone Does Not Carry, The Order the Steps Go In, Why You Start the Environment Twice, Where the Data Comes From, Making the Installation Agree With the Code, The Login the Dump Did Not Bring, The Host You Serve the Site Under, What Says the Boot Worked
-            - Renaming an Extension That Already Holds Content: What Moves Itself and What Does Not, Where TYPO3 Stores an Identifier as a Value, The Trap That Is Not a Substitution, What Proves It
+            - Renaming an Extension That Already Contains Content: What Moves Itself and What Does Not, Where TYPO3 Stores an Identifier as a Value, The Trap That Is Not a Substitution, What Proves It
             - Setting Up Playwright in a TYPO3 Project: Build/playwright.config.ts, Build/tests/browser/helper/login.setup.ts, Build/tests/browser/frontend/pages.spec.ts, Build/tests/browser/e2e/backend.spec.ts, Reaching into a module, An Assertion Is Evidence Once It Has Been Seen to Fail, The environment the suite reads, What the login setup asserts, and why it differs by version, When the extension itself is the Composer root, What you do not commit
 
             For backend UI components use typo3_component_lookup, and call typo3_server_scope for what this server covers at all. If the topic should be covered here, leave a feedback with typo3_feedback_record.
@@ -538,7 +538,7 @@ Called with:
                     },
                     {
                         "id": "any/testing/proving-a-rendering-held",
-                        "title": "Proving a Rendering Held Across a Change",
+                        "title": "Proving a Rendering Survived a Change",
                         "topics": [
                             "What to Capture, and Why Not the Templates",
                             "Capture Twice Before You Edit Anything",
@@ -689,7 +689,7 @@ Called with:
                             "Putting the Snippet Into TypoScript",
                             "Reading What It Rendered",
                             "Saying Which Part of the Response Changed",
-                            "Printing What a Service Holds Mid-Request",
+                            "Printing What a Service Contains Mid-Request",
                             "Why the userFunc Carries an Attribute",
                             "Where lib.parseFunc_RTE Comes From",
                             "Running It",
@@ -782,7 +782,7 @@ Called with:
                     },
                     {
                         "id": "project/refactoring/renaming-an-installed-extension",
-                        "title": "Renaming an Extension That Already Holds Content",
+                        "title": "Renaming an Extension That Already Contains Content",
                         "topics": [
                             "What Moves Itself and What Does Not",
                             "Where TYPO3 Stores an Identifier as a Value",

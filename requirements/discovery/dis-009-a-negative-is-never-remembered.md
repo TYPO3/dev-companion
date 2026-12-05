@@ -1,8 +1,8 @@
 ---
 id: R-DIS-009
 title: 'A negative is never remembered'
-status: held
-heldBy:
+status: tested
+testedBy:
   - InstanceTest::anInstallationThatAppearsDuringTheSessionIsFound
   - Typo3CliTest::aStoppedProjectIsAskedAgainAfterItStarts
   - Typo3CliTest::aStoppedProjectThisMachineCanRunIsAskedAgainAfterItStarts

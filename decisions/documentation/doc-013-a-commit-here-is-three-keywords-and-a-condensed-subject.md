@@ -43,7 +43,7 @@ The two measures could not both be right. This repository's own
   column. It reached commit bodies because the same hand wrote both, not because
   anything said it applied.
 - The history is not the rule. 708 subjects stay past 52 and nothing goes back
-  over them; the rule holds from here.
+  over them; the rule is true from here.
 - Nothing checks it. The `commit-msg` hook the card offered would have been the
   first thing in this checkout to refuse a commit, where `.githooks/pre-commit`
   repairs and never refuses. A hook that only warns prints what the reread
@@ -53,7 +53,7 @@ The two measures could not both be right. This repository's own
 
 - That a condensed subject fits 52 characters. The history's median is 61, so
   this is a bet that the extra nine are the sentence rather than the subject.
-- That a reread holds it, which is the bet the prose rule already makes and the
+- That a reread is enough, which is the bet the prose rule already makes and the
   one `D-DOC-002` records.
 
 ## Wrong if
@@ -68,9 +68,9 @@ The two measures could not both be right. This repository's own
 
 ## Confirmed on 2026-08-23
 
-Measured over 779 commits. The keyword half held without an exception, and no
-change here has needed one of the core's two. The first **Wrong if** has fired:
-397 subjects are 52 characters or longer at a median of 58, and nothing
+Measured over 779 commits. The keyword half was true without an exception, and
+no change here has needed one of the core's two. The first **Wrong if** has
+fired: 397 subjects are 52 characters or longer at a median of 58, and nothing
 converges. Exactly one is past 72, where most used to be past 52.
 
 So the practice follows the tool's two severities rather than one demand, and

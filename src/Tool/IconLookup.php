@@ -80,7 +80,7 @@ final class IconLookup extends ReadOnlyTool
     {
         return Schema::installationAnswer([
             'query' => Schema::string(),
-            'matchCount' => Schema::integer('For a complete identifier, 1 only when the registry holds that exact identifier and otherwise 0. For a concept search, the number of icons that match.'),
+            'matchCount' => Schema::integer('For a complete identifier, 1 only when the registry contains that exact identifier and otherwise 0. For a concept search, the number of icons that match.'),
             'suggestionCount' => Schema::integer('Related identifiers returned beside an identifier validation. The actions-/content- usage prefix alone never makes an icon a suggestion.'),
             'exactMatch' => ['type' => 'boolean', 'description' => 'Whether the query was a registered identifier. False for a query shaped like one that is not registered — the listed icons are then suggestions, not the answer.'],
             'answeredBy' => Schema::answeredBy(self::answersFrom()),
@@ -95,7 +95,7 @@ final class IconLookup extends ReadOnlyTool
             ], ['identifier', 'category', 'aliasOf', 'source'])),
             'validated' => Schema::listOf(Schema::object([
                 'identifier' => Schema::string('As it was passed.'),
-                'registered' => ['type' => 'boolean', 'description' => 'Whether the registry holds this exact identifier. False is the answer, not an empty result.'],
+                'registered' => ['type' => 'boolean', 'description' => 'Whether the registry contains this exact identifier. False is the answer, not an empty result.'],
                 'category' => Schema::string(),
                 'aliasOf' => Schema::nullableString('The identifier this one is an alias of.'),
                 'source' => Schema::string('Where it is registered. Empty where it is not.'),

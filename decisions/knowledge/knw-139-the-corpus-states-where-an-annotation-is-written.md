@@ -18,7 +18,7 @@ no rule about what to write.
 
 ## Evidence
 
-- The maintainer ruled on 2026-09-01 that this is a rule and holds for code in
+- The maintainer ruled on 2026-09-01 that this is a rule and is true for code in
   general rather than for the core alone. `D-FBK-053` reads the migrated memory
   it arrived in.
 - The narrow convention is the core's own. A type argument on `querySelectorAll`

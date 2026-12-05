@@ -32,7 +32,7 @@ a hidden record renders and nothing throws.
   processor that produces the objects and says nothing about what is in one. So
   a caller who reaches it learns where records come from and assumes the fields
   are still there.
-- The mechanism holds. In `.checkouts/main`, `RecordFactory` unsets from
+- The mechanism is true. In `.checkouts/main`, `RecordFactory` unsets from
   `$properties` and constructs `SystemProperties`, at `RecordFactory.php:215`,
   `:272`, `:331` and `:334`. `Record::toArray()` adds `'_system'` only when
   asked, `Record.php:65` and `:75`.
@@ -86,17 +86,17 @@ a hidden record renders and nothing throws.
   statement.
 - `typo3_schema_lookup` turns out to answer the record's shape from the
   installation, which would make it an answer rather than a hint.
-- The `_system` keys differ enough across `13.4`, `14.3` and `main` that the
-  hint is a table of versions rather than something a caller can hold.
+- The `_system` keys differ enough across `13.4`, `14.3` and `main`. So the hint
+  is a table of versions rather than something a caller can keep in mind.
 
 ## Confirmed on 2026-08-14
 
 Read across the three checkouts that have the API. The third **Wrong if** does
-not hold and could not have. The files are the same on all three but for a typo
-fix. So the key list, the types and the accessors are one bound statement.
+not come true and could not have. The files are the same on all three but for a
+typo fix. So the key list, the types and the accessors are one bound statement.
 
-The first holds in one place and moves the boundary rather than the subject. On
-the newest major one table's object rebuilds the row from the raw record, so
+The first is true in one place and moves the boundary rather than the subject.
+On the newest major one table's object rebuilds the row from the raw record, so
 every selected column is there. What the judgement did not have is the asymmetry
 in property access. The raw record is in reach only where the record has no
 type, so the advice fails on exactly the tables the report came from.

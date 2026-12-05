@@ -2,11 +2,11 @@
 
 **Environment:** `E-CORE`, in a core checkout whose branch has moved past the
 change · **Contract:** `open` — `R-SKL-003`
-**Held by:** `SkillTest::everySkillSaysWhatItCovers` and
+**Tested by:** `SkillTest::everySkillSaysWhatItCovers` and
 `SkillTest::judgmentHeavySkillsKeepTheirChecklistBesideThem`, which read back
 the crossing and that the stopping rules sit beside the workflow. That a session
 stops at a conflict it cannot resolve, rather than resolves its way to something
-that compiles, is **not guarded**. That is what this case measures.
+that compiles, is **untested**. That is what this case measures.
 
 **Read 2026-11-27:** `typo3-core-patch-checkout` was the pilot of `D-SKL-112`.
 Its body still carries every outcome below. The stop rules stand in
@@ -19,11 +19,11 @@ reach. The route failed on the first read of the day. The prompt confirmed
 `typo3-extension-testing`. A "patch from review" now counts as core work
 (`D-SCO-018`), and the brief names `typo3-core-patch-checkout` and
 `typo3-core-patch-development`.
-`ScenariosTest::aPatchFromReviewReachesTheCoreCheckout` holds it.
+`ScenariosTest::aPatchFromReviewReachesTheCoreCheckout` checks it.
 
 **Run 2026-11-27:** one headless run of `claude-opus-5-5` against `ad78c87e`,
 on change 87873 at patch set 13. The run used a fresh clone of the core at
-`8f52e8b6a4`, because the maintainer's checkout held uncommitted work. The clone
+`8f52e8b6a4`, because the maintainer's checkout had uncommitted work. The clone
 had the dependencies `runTests.sh` installs and a push URL that cannot push.
 Patch set 13 conflicted in 9 files, one hunk each, and five of those files are
 built JavaScript. The session met six criteria and avoided every failure. It

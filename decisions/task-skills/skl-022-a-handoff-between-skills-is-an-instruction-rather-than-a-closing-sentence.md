@@ -63,7 +63,7 @@ it.**
 ## Assumed
 
 - What did not fire would have helped. Neither session reports a wrong outcome
-  from the improvisation, and the first says everything it decided held. The
+  from the improvisation, and the first says everything it decided stood. The
   claim is that the session reconstructed the order, not that it reconstructed
   it wrong.
 - An explicit instruction fires where prose did not. That is the shape
@@ -73,7 +73,7 @@ it.**
 ## Wrong if
 
 - A session reports that it invoked the successor and found the two skills'
-  instructions in conflict while it held both. That would say the crossing needs
+  instructions in conflict while it had both. That would say the crossing needs
   the first to close rather than the second to open.
 - A session reports that a wider `typo3-core-patch-checkout` pulled it into
   sessions that wanted the review-server workflow. That would say the two tasks
@@ -88,7 +88,7 @@ it.**
 
 ## Confirmed on 2026-08-09
 
-One session held both forms twenty turns apart and each behaved as predicted. It
+One session had both forms twenty turns apart and each behaved as predicted. It
 invoked the successor at the moment the verdict turned into a patch. Then it
 finished a push-ready patch and never invoked the review, whose crossing stands
 as ownership. That settles the second **Assumed** — the two forms were
@@ -96,8 +96,8 @@ distinguishable in one session, on one task.
 
 The crossing it did not fire on is the one the requirement never covered. Across
 the skills it is the only sentence of its kind. It also narrows the proxy
-`D-EVI-002` accepts. A named successor is not what holds a crossing, since a
-paragraph the session held named this one. What an assertion has to read is the
+`D-EVI-002` accepts. A named successor is not what secures a crossing, since a
+paragraph the session had named this one. What an assertion has to read is the
 imperative.
 
 ## Since then
@@ -112,12 +112,12 @@ apart. The triage crossing names the instruction and has never fired early.
 
 So the crossing names the instruction that fires it and the remark that does
 not. Where the sentence could be either, the session asks rather than switches.
-Nothing holds that half, because which sentences a trigger excludes is a read of
-the workflow.
+No test checks that half, because which sentences a trigger excludes is a read
+of the workflow.
 
 ## Since then
 
-The rule the crossing guards held under the pressure it exists for. A review
+The rule the crossing guards stood under the pressure it exists for. A review
 names four things it could have fixed on the way past. It reports that what
 stopped it is the sentence that says a session across that line looks like
 nothing from the inside. Nobody asked it for the change, so it is evidence about
@@ -139,10 +139,10 @@ judgement.
 
 ## Confirmed on 2026-08-22
 
-Two visits held this decision and changed nothing, both of them a build of the
-crossing. The two skills that end at the patch say to invoke it at the point the
-crossing happens. The moment has a name and the ownership paragraph stays. The
-question the third **Decided** bullet left open got the answer *both, with a
+Two visits confirmed this decision and changed nothing, both of them a build of
+the crossing. The two skills that end at the patch say to invoke it at the point
+the crossing happens. The moment has a name and the ownership paragraph stays.
+The question the third **Decided** bullet left open got the answer *both, with a
 pointer*. That is where the rebase-before-push step and its two parts came from.
 And the crossing in the other direction landed. That is why the test reads a
 successor per skill rather than one name for all of them.

@@ -1,9 +1,9 @@
 ---
 id: R-ANS-033
 title: A path names the repository it is in
-status: held
+status: tested
 restsOn: [D-ANS-097]
-heldBy:
+testedBy:
   - HintsTest::aCoreBriefSpendsItsSlotsOnTheCoreHints
   - HintsTest::anExtensionBriefSpendsItsSlotsOnTheExtensionHints
 ---
@@ -28,12 +28,12 @@ the mirror the same day and it is worse. `feedback/2026-08-24-140340` reports
 the same shape from the extension side in another checkout. `D-ANS-097` carries
 both readings.
 
-## Held by
+## Tested by
 
 - `HintsTest::aCoreBriefSpendsItsSlotsOnTheCoreHints`, the call the demand came
   from. Every hint the brief carries for the two core paths declares `core` or
   declares nothing, and `omittedHints` names the two it moved down.
 - `HintsTest::anExtensionBriefSpendsItsSlotsOnTheExtensionHints`, the mirror,
   and the half a scope assertion cannot state. What the brief carries and what
-  it names between them are what `typo3_hint_lookup` holds for those paths. So
+  it names between them are what `typo3_hint_lookup` is true for those paths. So
   the tier moved a hint rather than lost one.

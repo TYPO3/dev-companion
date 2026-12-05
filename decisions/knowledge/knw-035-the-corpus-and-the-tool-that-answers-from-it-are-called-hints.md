@@ -6,7 +6,7 @@ status: open
 coveredBy:
   - ToolAnswersTest::everyToolTheTableDrivesHasARecordedAnswer
   - ToolNamingTest::everyToolNameWrittenInTheKnowledgeBaseIsRegistered
-  - ToolSurfaceTest::theIndexReachesEveryToolAndTheDirectoryHoldsNoOther
+  - ToolSurfaceTest::theIndexReachesEveryToolAndTheDirectoryContainsNoOther
 ---
 
 # D-KNW-035 — The corpus and the tool that answers from it are called hints
@@ -14,7 +14,7 @@ coveredBy:
 **The corpus is `knowledge/hints/`, the class that loads it is
 `Knowledge\Hints`, and the tool that answers from it is `typo3_hint_lookup`.**
 
-`architecture` no longer described what the corpus holds, and it was the only
+`architecture` no longer described what the corpus contains, and it was the only
 place in the repository that still used the word for it.
 
 ## Evidence
@@ -60,7 +60,7 @@ place in the repository that still used the word for it.
 ## Wrong if
 
 - A session reports `typo3_hint_lookup` as unknown, which would mean a client
-  holds a tool list from before the rename and nothing told it.
+  has a tool list from before the rename and nothing told it.
 - A caller's brief comes back without hints because it reads `architectureHints`
   from the payload.
 - The word `architecture` returns for part of this corpus. That would mean the

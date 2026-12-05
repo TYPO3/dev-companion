@@ -1,8 +1,8 @@
 ---
 id: R-KNW-005
 title: 'Where a mechanism fails silently, the hint names the failure'
-status: held
-heldBy:
+status: tested
+testedBy:
   - HintsTest::aNavigationIsAnsweredWhereMenusAreActuallyConfigured
   - HintsTest::anAssetThatNeverReachesThePageIsAnsweredByItsLayout
   - HintsTest::theTemplateTrapsThatFailWithoutAnErrorAreNamed
@@ -25,7 +25,7 @@ resolved into the response. A layout root that put the page frame inside every
 content element. And `excludeDoktypes` that replaced the default list so that
 every storage folder appeared in the menu (2026-07-29).
 
-## Held by
+## Tested by
 
 - `HintsTest::anAssetThatNeverReachesThePageIsAnsweredByItsLayout`, the other
   half: the named failure is what makes the hint reachable by it

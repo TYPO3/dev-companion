@@ -50,7 +50,7 @@ manifest declares it, and the environment as a separate object.
   `ddev composer <name>` for a composer script, `ddev exec` for the rest, which
   are the two forms the prose already names.
 - **Queued.** It is a tool's declared schema, which the ladder keeps off the
-  spot whatever the judgement run holds.
+  spot whatever the judgement run has.
 - **The prose stays.** It carries why, and the field carries what to run. A
   field that replaced the sentence would leave the caller who runs it on the
   host with no reason for the failure.
@@ -78,7 +78,7 @@ manifest declares it, and the environment as a separate object.
 ## Since then
 
 Built the same day as the field, composed from the two things the answer already
-held. It is the declared command as it is where nothing can go in front of it.
+had. It is the declared command as it is where nothing can go in front of it.
 Tests assert both sides of the flag where the prose half already had one.
 
 The report's second half got a measurement rather than a place on the card. On a

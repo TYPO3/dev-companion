@@ -1,9 +1,9 @@
 ---
 id: R-SKL-015
 title: 'A rule quoted at a patch is verified in the checkout'
-status: held
+status: tested
 restsOn: [D-KNW-043, D-SKL-005]
-heldBy:
+testedBy:
   - SkillTest::aRuleQuotedAtTheIssueIsVerifiedInTheCheckout
 ---
 
@@ -17,14 +17,14 @@ forbids something is the one it rests on hardest.
 
 A tracker comment and a documentation page are claims about the code, the way a
 path and an identifier are. The assessment that opens a core patch is where one
-of them decides whether there is a patch at all. The review names what holds the
-claim: the class, its docblock, the tests that cover the form under dispute.
+of them decides whether there is a patch at all. The review names what supports
+the claim: the class, its docblock, the tests that cover the form under dispute.
 
 Enforced in code, warned about as fragile and advised in prose are three
 different rules, and two neighbour APIs regularly carry different ones. So the
 review carries the strength rather than rounds it up. A rule hardened on the way
 into an assessment closes the report on a prohibition nothing in the checkout
-holds. It reads exactly like one with a check behind it.
+supports. It reads exactly like one with a check behind it.
 
 ## From
 

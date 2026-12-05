@@ -1,12 +1,12 @@
 ---
 id: R-AUD-003
 title: 'Commit conventions differ by audience'
-status: held
+status: tested
 restsOn: [D-GUI-017]
-heldBy:
+testedBy:
   - CommitMessageTest::outsideTheCoreATrailerTheCallerWroteIsStillKept
   - CommitMessageTest::outsideTheCoreNoTrailerIsAddedAndNoneIsDemanded
-  - CommitMessageTest::outsideTheCoreTheSubjectAndBodyRulesStillHold
+  - CommitMessageTest::outsideTheCoreTheSubjectAndBodyRulesStillApply
   - CommitMessageTest::theSecurityKeywordIsTheRepositoryOwnOutsideTheCore
 ---
 

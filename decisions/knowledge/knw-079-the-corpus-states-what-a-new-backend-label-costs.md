@@ -39,9 +39,9 @@ fourth thing a session does to a label rather than a second subject.
 ## Decided
 
 - One hint rather than a sentence in `page-cache-flushing`. That hint is which
-  cache holds a rendered page's old output, asked from `fluid`, `typoscript` and
-  `php`. To reach this caller would mean two more domain tags on a long hint.
-  The answer here is a browser cache as much as a server one.
+  cache contains a rendered page's old output, asked from `fluid`, `typoscript`
+  and `php`. To reach this caller would mean two more domain tags on a long
+  hint. The answer here is a browser cache as much as a server one.
 - `labels.json` rather than `backend-ui.json`. The subject is what happens to a
   label, and the hint a caller needs next is in the same file. That is
   `translation-domain`, for the name the module has in an import.
@@ -67,7 +67,7 @@ fourth thing a session does to a label rather than a second subject.
 ## Assumed
 
 - That a caller arrives with the failure rather than with the feature. The
-  statements stand in order for somebody who holds a throw. The import stands as
+  statements stand in order for somebody who has a throw. The import stands as
   where the module comes from rather than as how to write one.
 - That the hard reload is the whole of the browser half. Nothing here drove a
   browser. This run read the `max-age` and the identifier the URL carries. It

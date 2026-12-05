@@ -22,9 +22,9 @@ else.
   5.9 million written out. The context a call reads again was 124k at its peak
   and 82k on average. So a call costs about as much as the session so far.
 - ~~Not one of the 5414 went out beside another: every turn carried exactly
-  one.~~ Wrong, and the visits below say why. The shape of the count cannot hold
-  two calls, so it reads as one per turn whatever the sessions did. Grouped on
-  the message, 2020 of them went out beside another.
+  one.~~ Wrong, and the visits below say why. The shape of the count cannot
+  contain two calls, so it reads as one per turn whatever the sessions did.
+  Grouped on the message, 2020 of them went out beside another.
 - 4046 were `bash`, and 2092 of those were `cat`, `sed`, `grep` and `ls`. The
   sessions reached for the file tool 624 times, the search tool 15 times across
   all 82, and the glob tool never.
@@ -47,7 +47,7 @@ else.
   is about.
 - `bin/cli todo:next` names the file the todo is, in the line under the title.
   The command has just read it, and a session without it searches a directory
-  that also holds everybody else's claims.
+  that also contains everybody else's claims.
 - Rejected: the pages every session opens inline in the handover. The six of
   them are 103 KB against roughly five calls saved, and unlike a call every call
   that follows pays for them again.
@@ -103,13 +103,13 @@ later.
 
 None of the three **Wrong if** fired. What the feedback reports and this
 confirms is the second bullet: the rule moved the cheap-`bash` share once and
-has not moved it since. Nothing holds any of it and nothing here can, since a
+has not moved it since. Nothing checks any of it and nothing here can, since a
 call pattern lives in transcripts outside this checkout.
 
 ## Since then
 
 The first measure from the **caller's** side is in, and it profiles a session
-that uses the server rather than works here. The statement holds where it
+that uses the server rather than works here. The statement is true where it
 stands. The server's 17% of the calls is about 17% of the cost. So what this
 server costs its caller tracks how often the caller calls it rather than how
 much any one answer said. The profile also separates calls from requests, which

@@ -226,11 +226,11 @@ line names the reason.**
 
 1. The suite writes into the checkout and has no report-only form.
 2. You asked the user before the skip, and the user said no.
-3. No worktree holds the patch, and nobody was there to ask.
+3. No worktree has the patch, and nobody was there to ask.
 4. The review skipped it to finish faster. A narrower suite that passed and a
    scope the session chose are this reason too, and the line says so.
 
-**Where a worktree holds the patch, the third reason is false.** A suite left
+**Where a worktree has the patch, the third reason is false.** A suite left
 unrun there has the fourth reason.
 
 **Never skip for speed the test under a High finding or a finding that blocks
@@ -246,7 +246,7 @@ checkout.** The worktree leaves the reader's branch and uncommitted work alone.
 So a review that must not touch the checkout has a reason for a worktree. It has
 no reason to skip the run.
 
-Where no worktree holds the patch yet, ask the user whether to create one. Ask
+Where no worktree has the patch yet, ask the user whether to create one. Ask
 before you skip the run, never instead of the run. A skip after that question
 names the question and its answer on its `Not run:` line.
 
@@ -269,7 +269,7 @@ often only a probe can show that.
 
 **Put the tree back to what the probe found, which is not always the committed
 state.** `git checkout -- <path>` restores the file from the index, and in a
-review the index holds the patch set. On a file with no other change, that
+review the index contains the patch set. On a file with no other change, that
 undoes the probe. On a file that also has a change the user asked you for, it
 undoes that change too. Nothing reports the loss.
 

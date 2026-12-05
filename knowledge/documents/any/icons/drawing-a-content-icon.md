@@ -19,7 +19,7 @@ reads.
 Every one of the 115 icons in the core's own `content` set is
 `viewBox="0 0 16 16"`. That is what a read of
 `typo3/sysext/core/Resources/Public/Icons/T3Icons/svgs/content/` found on
-2026-09-01. That is the whole of what the set holds in common. You compose the
+2026-09-01. That is the whole of what the set has in common. You compose the
 icon inside that box; you do not scale one into it. A shape drawn at a larger
 size and reduced loses the pixel grid the flat fills sit on.
 

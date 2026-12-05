@@ -25,7 +25,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  */
 #[AsCommand(
     name: 'components:check',
-    description: 'the versions each component entry holds on, the markup it was read off, and the derived classes and elements, against .checkouts/',
+    description: 'the versions each component entry is true on, the markup it was read off, and the derived classes and elements, against .checkouts/',
 )]
 final class ComponentCheck
 {
@@ -41,10 +41,10 @@ final class ComponentCheck
     }
 
     /**
-     * Derives again which majors each entry holds on and which its class list
-     * alone holds on, and reports where either differs from what it records.
+     * Derives again which majors each entry is true on and which its class list
+     * alone is true on, and reports where either differs from what it records.
      *
-     * An entry holds on a version when everything it describes is there: its
+     * An entry is true on a version when everything it describes is there: its
      * Sass sources, and every class and custom property it names that the
      * newest covered version has. An absent custom property is not a detail,
      * because a caller who pastes one that does not exist gets CSS that
@@ -80,19 +80,19 @@ final class ComponentCheck
         Voice::heading($output, 'Component bindings');
         $problems = 0;
         foreach ($components as $component) {
-            $holds = [];
-            $classesHold = [];
+            $applies = [];
+            $classesApply = [];
             foreach ($covered as $version) {
                 $sourced = self::isSourcedOn($component, $sources, $version, $checkouts);
                 $major = $version['major'];
-                $holds[$major] = $sourced
+                $applies[$major] = $sourced
                     && self::writesEvery(self::contractOf($component), $sources, 'scss', $major, $newest)
                     && self::writesEvery(self::attributesOf($component), $sources, 'ts', $major, $newest);
-                $classesHold[$major] = $sourced && self::writesEvery(self::classesOf($component), $sources, 'scss', $major, $newest);
+                $classesApply[$major] = $sourced && self::writesEvery(self::classesOf($component), $sources, 'scss', $major, $newest);
             }
 
-            $problems += self::reportBinding($output, $component, 'since', RangeReport::since($holds));
-            $problems += self::reportBinding($output, $component, 'classesSince', RangeReport::since($classesHold));
+            $problems += self::reportBinding($output, $component, 'since', RangeReport::since($applies));
+            $problems += self::reportBinding($output, $component, 'classesSince', RangeReport::since($classesApply));
         }
         Voice::row($output, sprintf('%d components against %s', count($components), implode(', ', array_column($covered, 'branch'))));
 
@@ -113,7 +113,7 @@ final class ComponentCheck
         }
 
         Voice::problem($output, sprintf(
-            '%s: records %s%s, holds %s',
+            '%s: records %s%s, applies %s',
             $component['name'],
             $recorded === null ? 'no binding' : 'since v' . $recorded,
             $field === 'since' ? '' : ' for its class list',
@@ -151,7 +151,7 @@ final class ComponentCheck
      * The question covers only what the newest covered version writes. A
      * Bootstrap class the core never spells out, btn-secondary comes from a
      * state map loop, is absent on every version. It says nothing about which
-     * ones an entry holds on.
+     * ones an entry is true on.
      *
      * @param array<int, string> $named
      * @param array<int, array{scss: string, ts: string}> $sources
@@ -184,7 +184,7 @@ final class ComponentCheck
      * The attribute names in an entry's markup. The TypeScript is where the
      * core reads one, so a markup that rests on a behaviour binds where that
      * behaviour arrives: `popovertarget` binds the dropdown to v14, where the
-     * class list alone holds from v13 (`D-CAT-011`).
+     * class list alone is true from v13 (`D-CAT-011`).
      *
      * @param array<string, mixed> $component
      * @return array<int, string>
@@ -276,7 +276,7 @@ final class ComponentCheck
                 }
                 $selector = (string) ($component['demoSelector'] ?? '');
                 $template = (string) file_get_contents($file);
-                // An entry that derives nothing holds to the whole file, for
+                // An entry that derives nothing keeps to the whole file, for
                 // the reason a demo with no example at all is: nothing is
                 // handed over, so what a rewrite could change is whether the
                 // judgment behind the entry still stands.
@@ -316,7 +316,7 @@ final class ComponentCheck
             implode(', ', array_column($covered, 'branch')),
         ));
         Voice::row($output, sprintf(
-            '%d of them name the component nowhere and %d entries name no demo, so their markup is held by nothing',
+            '%d of them name the component nowhere and %d entries name no demo, so no test checks their markup',
             $unnamed,
             $withoutDemo,
         ));

@@ -20,7 +20,7 @@ and each invented the same replacement.
 ## Evidence
 
 - `feedback/2026-08-24-205223` reviewed Gerrit 95392 in the user's own checkout,
-  which held 23 branches of their work. `typo3_task_guide` and
+  which had 23 branches of their work. `typo3_task_guide` and
   `typo3_test_run_guide` both returned `checkGruntClean` with the `git add *`
   caveat. The session did not run it, and it reports the caveat as correct. What
   it did instead was `git show` of the committed `.js` across the change. Then a
@@ -118,8 +118,8 @@ and each invented the same replacement.
 
 Measured in throwaway worktrees off the bare repository, one at each tip. The
 build ran in both without an install, succeeded, and left the tree clean. So the
-second **Assumed** holds and the third **Wrong if** does not — the procedure is
-a worktree and not a clone.
+second **Assumed** is true and the third **Wrong if** does not — the procedure
+is a worktree and not a clone.
 
 One commit's hunk reverted and a second build modified the source and the one
 generated file that belongs to it. The cleanliness suite ran in the same

@@ -23,7 +23,7 @@
       "CI=true ./Build/Scripts/runTests.sh -s checkExtensionScannerRst"
     ],
     "tools": [
-      "typo3_commit_message_guide with workflow=\"core\" and isDeprecation=true, for the keyword and prefix rules a message pushed to Gerrit is held to"
+      "typo3_commit_message_guide with workflow=\"core\" and isDeprecation=true, for the keyword and prefix rules a message pushed to Gerrit must meet"
     ]
   },
   {
@@ -55,7 +55,7 @@
       "CI=true ./Build/Scripts/runTests.sh -s checkExtensionScannerRst"
     ],
     "tools": [
-      "typo3_commit_message_guide with workflow=\"core\" and isBreaking=true, for the message a change pushed to Gerrit is held to"
+      "typo3_commit_message_guide with workflow=\"core\" and isBreaking=true, for the message a change pushed to Gerrit must meet"
     ]
   },
   {
@@ -85,8 +85,8 @@
     "rulesQuery": "",
     "checklist": [
       "Read the range the package declares before naming a target. The Composer manifest and ext_emconf.php both declare it and a difference between the two is itself a finding, because for a non-Composer installation ext_emconf.php is the only constraint that governs.",
-      "The installed major is one point in that range. A judgement made against it alone holds for that point, and every other declared major is a question about a branch this installation does not have.",
-      "Ask it per symbol rather than per package. A class that stands on both branches can have gained a method on the newer one, a return type can be nullable on one side, and a constant can hold a different set of entries.",
+      "The installed major is one point in that range. A judgement made against it alone is true for that point, and every other declared major is a question about a branch this installation does not have.",
+      "Ask it per symbol rather than per package. A class that stands on both branches can have gained a method on the newer one, a return type can be nullable on one side, and a constant can contain a different set of entries.",
       "The lowest declared major decides every shape in the package. A registration form, attribute or API introduced later cannot replace one that still has to work there, so a runtime branch on the version is what the declared range requires rather than debt to clean up.",
       "Prove every combination the declaration claims rather than the one the installation supplies. A cell that will not resolve is the finding, and a cell nobody ran is named as unrun — the matrix is the claim the package makes about itself.",
       "Dropping a major is the user's decision and never one taken to make the code simpler. Widening to a new one keeps every version currently declared unless the request says otherwise.",
@@ -215,7 +215,7 @@
     ],
     "checks": [],
     "tools": [
-      "typo3_record_lookup, where the installation already holds the records: the rows of any table this installation has TCA for, with the columns the call names, the count per page, and the distribution of one column beside the rows departing from its TCA default. That last one is what decides whether a CType, a default or a markup class can be dropped, and the row that departs is what a cleanup breaks.",
+      "typo3_record_lookup, where the installation already contains the records: the rows of any table this installation has TCA for, with the columns the call names, the count per page, and the distribution of one column beside the rows departing from its TCA default. That last one is what decides whether a CType, a default or a markup class can be dropped, and the row that departs is what a cleanup breaks.",
       "typo3_backend_module_lookup, before choosing the identifier, the parent or the route: it reports what this installation already registers",
       "typo3_hint_lookup with id=backend-modules, for the registration file, what a module builds into its doc header, and what its own POST answers with",
       "typo3_translation_domain_lookup, for the XLF the module's labels are declared through"
@@ -354,7 +354,7 @@
     "checklist": [
       "Where no test asserts the change, opening the page is what settles it, so do it rather than offer it. Report a view nobody opened as unverified, in that word, rather than as something that was not available.",
       "Flush the cache group the change left stale before you open it, or the instance shows what it built before the change. A changed constructor, Services.yaml, Services.php or an autoconfigured attribute needs typo3 cache:flush --group=di.",
-      "Seeing it once is not coverage. Where the behaviour has to keep holding, the spec that asserts it is the step after this one."
+      "Seeing it once is not coverage. Where the behaviour has to stay true, the spec that asserts it is the step after this one."
     ],
     "checks": [],
     "tools": [
@@ -653,8 +653,8 @@
     "rulesQuery": "",
     "checklist": [
       "Where the review is of a change, enumerate what it removes or renames before judging it: the public classes, methods and properties it takes away, and the signature of anything that stays. A task text names what a change is about and never what it takes away, so this is the one surface no other item here can state for you.",
-      "Hold each removal in a core patch to what it owes, in the diff rather than in the summary: a matcher entry below typo3/sysext/install/Configuration/ExtensionScanner/Php/ keyed by the removed symbol, a Breaking or Deprecation changelog file its restFiles names, and the [!!!] prefix where the change is breaking. @internal on the member settles nothing. What settles it is whether anything outside the core calls the member, and the core has removed @internal members both ways.",
-      "Run CI=true ./Build/Scripts/runTests.sh -s checkRst and CI=true ./Build/Scripts/runTests.sh -s checkExtensionScannerRst over a core diff that removes something. The second holds a matcher to the changelog file it names and nothing holds a changelog to the matcher it lacks, so a missing matcher is found by reading the removals against the matcher files.",
+      "Check each removal in a core patch against what it owes, in the diff rather than in the summary: a matcher entry below typo3/sysext/install/Configuration/ExtensionScanner/Php/ keyed by the removed symbol, a Breaking or Deprecation changelog file its restFiles names, and the [!!!] prefix where the change is breaking. @internal on the member settles nothing. What settles it is whether anything outside the core calls the member, and the core has removed @internal members both ways.",
+      "Run CI=true ./Build/Scripts/runTests.sh -s checkRst and CI=true ./Build/Scripts/runTests.sh -s checkExtensionScannerRst over a core diff that removes something. The second checks a matcher against the changelog file it names, and nothing checks a changelog against the matcher it lacks, so a missing matcher is found by reading the removals against the matcher files.",
       "A finding names the location, what the code there does, and the rule or documentation it contradicts. Short of those three it is a question rather than a violation, and reporting it as one costs the maintainer exactly the reading the review skipped.",
       "Run the checks this repository declares rather than recommending them, and read a green result as what its commands cover: an entry no command covers is a gap in the check layer, which is a finding of its own.",
       "Hand each finding over with its consequence and what would remediate it, and route the work to whoever does it. A review changes nothing itself, so the report is what it produces."
@@ -663,7 +663,7 @@
     "tools": [
       "typo3_project_describe, for the TYPO3 and PHP versions this repository supports and the commands it declares",
       "typo3_extension_describe, for what each extension in scope registers",
-      "typo3_configuration_lookup, where a finding turns on a configuration default: what this installation resolved after every extension has had its say, which the shipped DefaultConfiguration.php cannot state. A configurationPath names a subtree as readily as a leaf, so which writers LOG/writerConfiguration holds is one call."
+      "typo3_configuration_lookup, where a finding turns on a configuration default: what this installation resolved after every extension has had its say, which the shipped DefaultConfiguration.php cannot state. A configurationPath names a subtree as readily as a leaf, so which writers LOG/writerConfiguration contains is one call."
     ],
     "surfaces": [
       {
@@ -840,7 +840,7 @@
       "typo3_project_describe, for the TYPO3 and PHP versions the package declares and which of its commands are checks",
       "typo3_hint_lookup with the changed paths, one call per subsystem the diff touches",
       "typo3_documentation_lookup with targetVersion per declared major, for the surfaces a changelog's silence cannot answer for",
-      "typo3_commit_message_guide with workflow=\"project\", for the convention the message is held to where the repository writes TYPO3 keywords"
+      "typo3_commit_message_guide with workflow=\"project\", for the convention the message must follow where the repository writes TYPO3 keywords"
     ]
   },
   {
@@ -907,7 +907,7 @@
       "Read the legacy pages for the shapes that recur — a team list, a fee table, a bullet list with links — rather than for what a crawler would have to parse. Those shapes are the elements, and what the source cannot express is exactly where the new model is decided.",
       "The core html element is not a migration target. Its template renders bodytext through f:format.raw, so whatever the import stored is handed to the visitor as it stands, and a page that arrived as one of them has been pasted rather than migrated.",
       "Count what the migration will produce before it runs. The count is knowable from the source, and it decides where the records are maintained and what renders them — both of which are retrofitted at a cost once the import has filled the table.",
-      "The installation only holds the content model, so setting it up is not what this task opens with. A session that starts there ends up designing the model out of whatever the scraper produced."
+      "The installation only contains the content model, so setting it up is not what this task opens with. A session that starts there ends up designing the model out of whatever the scraper produced."
     ],
     "checks": [],
     "tools": [
@@ -1017,7 +1017,7 @@
     "rulesQuery": "",
     "checklist": [
       "In a DDEV project the lifecycle hooks in .ddev/config.yaml — post-start, post-import-db, pre-pull, post-pull — and the pull providers under .ddev/providers/ are the install and the import: they are what installs the dependencies, updates the schema and creates the backend user, so typing equivalent commands beside them boots something this repository does not describe. typo3_project_describe reports the environment and the composer scripts, and those hooks are read from the file itself.",
-      "Where no installation exists yet, the order is typo3 setup for config/system/settings.php, the admin user and the schema, then typo3 extension:setup for the extension setup and the content a required distribution package imports, then typo3 cache:flush. The setup command refuses a database that already holds tables, so a script that runs a second time needs its own guard on settings.php — --force rewrites the settings files and not the schema.",
+      "Where no installation exists yet, the order is typo3 setup for config/system/settings.php, the admin user and the schema, then typo3 extension:setup for the extension setup and the content a required distribution package imports, then typo3 cache:flush. The setup command refuses a database that already contains tables, so a script that runs a second time needs its own guard on settings.php — --force rewrites the settings files and not the schema.",
       "Seed a distribution by requiring its package and running typo3 extension:setup. Since v14 the setup command's --distribution and --create-site are inert in Composer mode as soon as a required package ships Initialisation/data.xml: every Composer-required package counts as an active distribution, so the command reports that the options have no effect and writes no site configuration at all.",
       "Since v14 a site configuration that arrives with an import lands on base /<identifier>/, because Import::processSiteConfigurations() overwrites what the export carried — the importer cannot know the URL of the installation it is importing into. A seeded installation therefore answers 404 at its own root until that base is corrected in config/sites/<identifier>/config.yaml, and the cause is not in the distribution package.",
       "A second site under the same host is the other way a frontend answers 404 while the backend works. TYPO3 matches every site's routes at once and a base carrying a host beats a bare path, so the site on base: / loses every request to the one that names the host, whatever the two paths are. Give the second site that host in its base as well, and read every site's base with typo3_project_describe before treating the message as a slug problem.",
@@ -1025,14 +1025,14 @@
       "Leave config/system/additional.php to DDEV where DDEV writes it. While the #ddev-generated marker line is in that file it is rewritten by every start that finds an installed TYPO3, and it supplies the database connection, the container's ImageMagick paths, Mailpit and SYS/trustedHostsPattern — so hand-writing those is redundant, and switching settings management off costs the trusted hosts exception the router's host name raises. Where the installation does not use DDEV's database container, on SQLite or with omit_containers: [db], that generated mysqli connection overrides what typo3 setup wrote into settings.php: take the file over by removing the marker line and leaving its database section out.",
       "A clone is where that detection finds nothing: DDEV reads vendor/typo3/cms-core/Classes/Information/Typo3Version.php to decide the file belongs there at all, so the ddev start that necessarily precedes composer install writes no additional.php, and every request answers exception 1396795884 for the trusted hosts pattern while typo3 setup reports success. Start the environment again once the dependencies are installed, which ends the ordering for good — a post-start hook that installs them does not close it, because the detection runs before the hooks. Committing a project-owned additional.php is the other way out rather than the first: it is there from the first request, and it puts installation state under version control. A repository that deploys from the checkout already carries that state, and an extension repository does not — the Composer root is the package there and config/ is ignored whole, which typo3_hint_lookup with id=extension-repository-installation states.",
       "Verify by requesting the site and the backend rather than by reading a green start. DDEV's fail_on_hook_fail defaults to false, so a post-start hook that installs the instance can fail while ddev start reports success — an install hook belongs behind fail_on_hook_fail: true.",
-      "Before the boot is reported done, establish how this package expects a fresh instance to be filled and name it to the user: the shipped Initialisation/ data file, a console command it ships, a site set an existing site has to depend on, or none of them — in which case the procedure is written down only in the package's own manual, and typo3_extension_describe reports where that manual is. An installation that answers and holds nothing to look at is not yet what was asked for, and for many extensions the step is a backend module rather than anything the console can do."
+      "Before the boot is reported done, establish how this package expects a fresh instance to be filled and name it to the user: the shipped Initialisation/ data file, a console command it ships, a site set an existing site has to depend on, or none of them — in which case the procedure is written down only in the package's own manual, and typo3_extension_describe reports where that manual is. An installation that answers and contains nothing to look at is not yet what was asked for, and for many extensions the step is a backend module rather than anything the console can do."
     ],
     "checks": [],
     "tools": [
       "typo3_project_describe, for what this repository declares: the TYPO3 and PHP it runs, the environment it ships, and the commands in its composer.json",
       "typo3_hint_lookup with id=installation-boot, for what a clone owes the installation before it answers: the schema an imported database is behind on, the caches it brought with it, the backend user nobody has the password for, the host the site configuration names, and where the files were expected",
       "typo3_hint_lookup with id=project-configuration-files, for which file configures what in an installation, and with id=extension-asset-build for the build a repository declares",
-      "typo3_hint_lookup with id=fresh-instance-seeding, for the ways a package declares that it fills a fresh instance and for what holds when it declares none",
+      "typo3_hint_lookup with id=fresh-instance-seeding, for the ways a package declares that it fills a fresh instance and for what is true when it declares none",
       "typo3_hint_lookup with id=site-base-collision, for which of two sites answers a request when both bases fit it, and for what the 404 that shows it does and does not say",
       "typo3_hint_lookup with id=autogenerated-site-configuration, for where a site nobody wrote came from, what the core puts in it besides the sub-path base, and which page types it is written for",
       "typo3_hint_lookup with id=page-not-found-within-a-site, for what the not-found means once a site did answer: which message is a path the router never resolved and which is a page it withheld, and what a hidden or deleted root page does to the tree under it",
@@ -1072,7 +1072,7 @@
     "tools": [
       "typo3_hint_lookup with id=content-elements, for what the element owns and how the record type is registered, then with id=extbase and id=frontend-records for the two sides of the Extbase fork",
       "typo3_extension_describe, for the architecture this extension already has: each content element it registers with a kind of element or plugin, and the templates they render through",
-      "typo3_record_lookup, where the installation already holds the records: the rows of any table this installation has TCA for, with the columns the call names, the count per page, and the distribution of one column beside the rows departing from its TCA default. That last one is what decides whether a CType, a default or a markup class can be dropped, and the row that departs is what a cleanup breaks."
+      "typo3_record_lookup, where the installation already contains the records: the rows of any table this installation has TCA for, with the columns the call names, the count per page, and the distribution of one column beside the rows departing from its TCA default. That last one is what decides whether a CType, a default or a markup class can be dropped, and the row that departs is what a cleanup breaks."
     ],
     "owes": [
       "any/testing/browser-check"
@@ -1114,7 +1114,7 @@
       "typo3_schema_lookup, for the column this field produces and whether ext_tables.sql has to declare it at all",
       "typo3_hint_lookup with id=tca-formengine and id=tca-schema-api, for the conventions the field is written under",
       "typo3_extension_describe, for what the table and the extension around it already register",
-      "typo3_record_lookup, for how many rows the new column lands on — a table that already holds four figures is where the default the column takes for existing records is a decision rather than a detail"
+      "typo3_record_lookup, for how many rows the new column lands on — a table that already contains four figures is where the default the column takes for existing records is a decision rather than a detail"
     ]
   },
   {
@@ -1163,7 +1163,7 @@
       "Lay the package out in the tree typo3_hint_lookup with id=sitepackage-layout gives, also where the builder wrote the first files. The hint says what each directory is for, and names the core's theme as a model to read where the installed major ships one.",
       "Put every template under one template root, with the page layouts and the content element layouts in subdirectories of their own. typo3_hint_lookup with id=sitepackage-templates says why a shared Layouts/ without them renders the page frame inside every element.",
       "Declare each page layout in a file of its own, under the name its page template carries. typo3_hint_lookup with id=sitepackage-backend-layouts says whether those files belong to the set or to the extension.",
-      "Ship the data migration with the package where the installation already holds content and the change touches what its rows name, such as a page layout identifier or a content type. A script that runs once moves one installation, and a second installation of the package keeps the old value. typo3_hint_lookup with id=upgrade-wizards gives the interface. A site with nothing in it owes nothing here.",
+      "Ship the data migration with the package where the installation already contains content and the change touches what its rows name, such as a page layout identifier or a content type. A script that runs once moves one installation, and a second installation of the package keeps the old value. typo3_hint_lookup with id=upgrade-wizards gives the interface. A site with nothing in it owes nothing here.",
       "Reach lib.contentElement with the reference operator =< rather than copy it, and reach lib.fluidPage only where the set that defines it is a dependency. typo3_hint_lookup with id=sitepackage-typoscript-reference says which package defines each.",
       "Decide whether the site keeps fluid_styled_content before you write its first content element. typo3_hint_lookup with id=sitepackage-fluid-styled-content says what goes with the dependency, the rendering of every Extbase plugin included.",
       "Compute the contrast of the focus colour against every surface a link sits on before you call the design done. typo3_hint_lookup with id=sitepackage-focus-contrast says what the ring owes and how one token serves a dark component.",
@@ -1201,7 +1201,7 @@
     "condition": "only if the task adds or changes a setting a site set defines; the site configuration itself — its base, its error handling — is not this and is not covered, and its languages are site-language",
     "rulesQuery": "",
     "checklist": [
-      "Decide who the value is for before deciding where it goes. A value an integrator changes per site is a set setting; a value that never differs between sites is the package's own and needs no setting at all. It is not a TypoScript constant either. Sets arrived in TYPO3 v13 and settings.definitions.yaml replaced constants there, so a package on that line or above writes a setting and a package still serving v12 has no set to put one in — typo3_hint_lookup with id=site-set-settings carries the range each statement holds on.",
+      "Decide who the value is for before deciding where it goes. A value an integrator changes per site is a set setting; a value that never differs between sites is the package's own and needs no setting at all. It is not a TypoScript constant either. Sets arrived in TYPO3 v13 and settings.definitions.yaml replaced constants there, so a package on that line or above writes a setting and a package still serving v12 has no set to put one in — typo3_hint_lookup with id=site-set-settings carries the range each statement is true on.",
       "Define it and give it a value in two different places. The definition — its type, its default, its label — belongs to the set that owns it, and what a site actually runs with is the value that site's configuration supplies; a default that is only ever written once is a definition nobody had to make.",
       "Say which set owns it. A package that ships several sets has to answer why this setting sits in this one, and a setting a dependent set needs is a setting the depended-on set defines.",
       "The conventions are typo3_hint_lookup with id=site-sets for what a set is and id=site-set-settings for the settings themselves; a package moving constants over asks id=site-set-migration, which is about what the move leaves behind rather than about the new setting."
@@ -1268,7 +1268,7 @@
     "rulesQuery": "",
     "checklist": [
       "Find the event that is really dispatched before writing a listener for it. An event class that reads plausibly and is dispatched nowhere is a listener that never runs and throws nothing, which is the failure this task shape has instead of an error.",
-      "How a listener is registered is bound to the TYPO3 line and is not stated here: typo3_hint_lookup with id=events-extension-points carries both mechanisms with the versions each holds on, and a package serving two majors gets both from it.",
+      "How a listener is registered is bound to the TYPO3 line and is not stated here: typo3_hint_lookup with id=events-extension-points carries both mechanisms with the versions each applies to, and a package serving two majors gets both from it.",
       "Say what happens when another listener has already run. Ordering is declared or it is not there, and a listener that quietly assumes it goes first is correct until somebody installs a second extension.",
       "A hook is not the fallback. Where a subsystem still has hook-based extension points that is a fact about that subsystem — ask its own hint with the intent, and take the narrower event where there is one."
     ],

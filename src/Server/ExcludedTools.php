@@ -10,10 +10,10 @@ use TYPO3\DevCompanion\Tool\Registry;
  * The tools a caller has asked to keep out of the offer.
  *
  * The only subtraction this server makes, and the caller makes it. What was
- * here before decided per checkout instead, which is a reason that holds for
+ * here before decided per checkout instead, which is a reason that is true for
  * the repository and not for the task, `R-AUD-002`. Which half of an answer is
- * worth its place stands in the answer, per topic and per path. A tool held
- * back costs the caller the doorway and leaves it the knowledge.
+ * worth its place stands in the answer, per topic and per path. A tool left
+ * out costs the caller the doorway and leaves it the knowledge.
  */
 final class ExcludedTools
 {
@@ -59,7 +59,7 @@ final class ExcludedTools
      * What the caller wrote is not that list. A name no tool answers to and one
      * that names a tool the filter does not reach both came back here as
      * excluded. That told a client it has lost a capability it has, out of the
-     * instruction budget `R-ANS-013` holds.
+     * instruction budget `R-ANS-013` covers.
      *
      * @return array<int, string>
      */

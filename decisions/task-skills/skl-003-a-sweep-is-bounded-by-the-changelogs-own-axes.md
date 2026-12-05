@@ -41,7 +41,7 @@ returns nothing and the silence reads as a clean bill for the next major.
   bounded by where words are not". The `query` field says "omit to list a
   version or a type as a whole". `D-ANS-006` established that read when it added
   the field.
-- A test of the feedback's own proposal shows it does not hold.
+- A test of the feedback's own proposal shows it is not true.
   `typo3_hint_lookup` for the sitepackage's YAML path on 14 returns the
   site-set, page-rendering and layout hints and no statement about `#109412`.
   The hints answer conventions. The tag and nothing else reached the entry the
@@ -58,13 +58,13 @@ returns nothing and the silence reads as a clean bill for the next major.
   contract installed into somebody else's project, which
   [judging.md](../../documentation/records/judging.rst) puts on the far side of
   the autonomous line. The change also has to move `R-SKL-005` and the assertion
-  above, which currently hold the wording that is wrong.
+  above, which currently contain the wording that is wrong.
 - **This entry rejects the feedback's suggestion, on the evidence above.**
   Architecture hints are not sufficient evidence for an empty sweep. What makes
   the substitution attractive is that the hints come filtered to the target
   version and carry predecessor statements. So they read like a version answer.
-  What they carry is where a convention holds, and a deprecation nothing in the
-  corpus describes is not in them.
+  What they carry is where a convention applies, and a deprecation nothing in
+  the corpus describes is not in them.
 - The overlap the feedback names is real and is not a licence. Both lookups
   speak about version boundaries, and only one of them is a record of what
   changed.

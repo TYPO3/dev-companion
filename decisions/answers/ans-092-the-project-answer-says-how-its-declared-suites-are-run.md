@@ -120,5 +120,5 @@ follows it.
 The matcher and not the prose decided how much could go in. The body had room
 for two statements and not three. At three the dilution put one statement below
 the coverage floor and the hint no longer answered a question it owns. The two
-facts the todo held back had their measurement in a project started for it and
+facts the todo kept back had their measurement in a project started for it and
 deleted afterwards.

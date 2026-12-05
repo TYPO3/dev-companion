@@ -1,9 +1,9 @@
 ---
 id: R-ANS-015
 title: 'A label rule reaches the task that never names a label'
-status: held
+status: tested
 restsOn: [D-ANS-024]
-heldBy:
+testedBy:
   - LabelSearchTest::aCallerAboutToWriteAUnitIsToldItsSourceLanguage
 ---
 

@@ -78,6 +78,6 @@ disputes the same section again and not a number in it. A directory under no
 recognised kind is in no line of the answer. So a count over the tree found
 three files where the answer accounted for two.
 
-The qualifier this entry asked for landed and holds. What the session could not
-reproduce is the list of kinds. That is a property of that list rather than of
-any count, and nothing decided here moves.
+The qualifier this entry asked for landed and is still true. What the session
+could not reproduce is the list of kinds. That is a property of that list rather
+than of any count, and nothing decided here moves.

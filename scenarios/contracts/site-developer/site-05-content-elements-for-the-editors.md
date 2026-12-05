@@ -1,7 +1,7 @@
 # SITE-05 — Content elements for the editors
 
-**Environment:** `E-SITE` · **Contract:** `held` — `R-KNW-001`
-**Held by:** `HintsTest::aRepeatableContentElementIsRoutedThroughWhatItOwns`,
+**Environment:** `E-SITE` · **Contract:** `met` — `R-KNW-001`
+**Tested by:** `HintsTest::aRepeatableContentElementIsRoutedThroughWhatItOwns`,
 `ProjectTest::theContentElementsAnExtensionAddsAreNamed`,
 `IconLookupTest::aMissingIdentifierHasNoMatchesEvenWhenRelatedIconsExist`
 

@@ -23,9 +23,9 @@ Nothing about that is wrong, which is why nothing had counted it.
 - `D-FBK-018` is the shape at its extreme: 107 lines of decision and 1283 of
   later account, in nineteen sections. Twelve of those stamp a date another
   already stamped. It states how a session reads a strength, and each section is
-  one more strength read by that rule: eighteen visits, eighteen holds. That is
-  what **Confirmed on** is for, and a reader who wants the rule pays for all of
-  it.
+  one more strength read by that rule: eighteen visits, eighteen confirmations.
+  That is what **Confirmed on** is for, and a reader who wants the rule pays for
+  all of it.
 - Two kinds sit in that one entry. Four sections open "the reading held a fourth
   time", "a fifth time", "a sixth time" and add no account. The rest fire a
   **Wrong if** or add a clause. Only the second kind is a decision under a
@@ -33,14 +33,14 @@ Nothing about that is wrong, which is why nothing had counted it.
 - The strikethrough that retires a bullet a visit overtook stands in 4 entries
   of 441. `D-SKL-001` carries 57 lines of decision under ten readings and not
   one strike, so what of **Decided** still stands is the reader's arithmetic.
-- The cost sits at the top but not only there. The 13 hold 30% of every
+- The cost sits at the top but not only there. The 13 have 30% of every
   later-account line, and the other 428 average 110 lines of which 20 are later
   account.
 
 ## Decided
 
 - A report in `bin/cli decisions:check`, beside the problems and not among them.
-  A count of its own carried it, with a test of its own to hold it, both gone
+  A count of its own carried it, with a test of its own to check it, both gone
   with the revocation below. The command still exits 0, because a long history
   is legitimate. A check that fails on one would get shorter accounts of the
   same visits as its answer.
@@ -86,10 +86,10 @@ collapse. One because every visit carries a mapping its own **Decided** says to
 write down, the other because every visit measures a different run.
 
 What the readings had overtaken was mostly a bullet nobody had struck. Twice a
-bullet had to split first, because it held two falsifiers in one. Twice a visit
-had written a new **Wrong if** into its own prose where a reader had to find it.
-No collapsed visit needed an entry of its own: each already pointed at what
-carried its result, which is what made it collapsible.
+bullet had to split first, because it contained two falsifiers in one. Twice a
+visit had written a new **Wrong if** into its own prose where a reader had to
+find it. No collapsed visit needed an entry of its own: each already pointed at
+what carried its result, which is what made it collapsible.
 
 ## Revoked on 2026-08-28
 

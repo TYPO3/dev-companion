@@ -119,6 +119,6 @@ reported query now returns its entry.
 Where the read goes was the open half, and `D-ANS-041` settles it. The tool
 scans the names on every call and opens the titles only where those names carry
 nothing. So a call that already answers costs what it did. The **Wrong if**
-about a spelling the caller does not type does not hold for the title, because
-the match is containment. The other two are open, restated against the read as
-it now stands.
+about a spelling the caller does not type is not true for the title, because the
+match is containment. The other two are open, restated against the read as it
+now stands.

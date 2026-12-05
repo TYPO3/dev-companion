@@ -19,13 +19,13 @@ built a path.
 ## Evidence
 
 - `todo/` on the day of the move: three queued files loose beside `readme.md`,
-  and four directories. `progress/`, `waiting/` and `recurring/` held todos and
-  `reference/` held two pages that are not work at all. `Todo::read()` addressed
-  the queue as the empty string and `Todo::parse()` built the path from a
-  ternary on the kind. A release of a claim wrote a bare `todo/` prefix. One
-  state of four, spelled differently in three places.
+  and four directories. `progress/`, `waiting/` and `recurring/` contained todos
+  and `reference/` contained two pages that are not work at all. `Todo::read()`
+  addressed the queue as the empty string and `Todo::parse()` built the path
+  from a ternary on the kind. A release of a claim wrote a bare `todo/` prefix.
+  One state of four, spelled differently in three places.
 - Nothing has ever stayed because it reached its end. `feedback/archive/` is the
-  only directory here that holds closed items, and
+  only directory here that contains closed items, and
   [`R-FBK-002`](../../requirements/feedback/fbk-002-a-feedback-that-was-worked-off-stays-answerable-for.md)
   says what it is for. `typo3_feedback_list` answers an agent somewhere else,
   and that agent cannot read a deletion out of a commit.
@@ -65,9 +65,9 @@ built a path.
   entry is the reason it was not one.
 - A fourth directory arrives beside the three and is neither a stage nor plainly
   beside them. That would mean the split into stages and non-stages does not
-  hold the cases.
-- `reference/` grows back into a backlog. It already holds one page with three
-  unrelated items, which is the shape
+  contain the cases.
+- `reference/` grows back into a backlog. It already contains one page with
+  three unrelated items, which is the shape
   [`D-FBK-008`](fbk-008-one-todo-is-one-file-and-the-queue-is-in-the-names.md)
   split `todo.md` away from. A second such page would say the store has a hole
   that people fill there.
@@ -92,4 +92,4 @@ deletion.
 
 The second **Wrong if** watched for a fourth directory beside the three. What
 arrived is the opposite, one of the three turned out to be answerable from git,
-and the split into stages and non-stages held it.
+and the split into stages and non-stages stayed whole.

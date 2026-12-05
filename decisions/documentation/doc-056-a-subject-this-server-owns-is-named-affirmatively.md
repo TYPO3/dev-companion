@@ -79,5 +79,5 @@ The **Decided** sections had their read, which the entry had left as an
 assumption, and two of the 38 were not the one kind. One names step 2 rather
 than step 1a: the rule was in the corpus and the gap is a clause it does not
 name. The other names no step at all and decides where a hint goes. Both got
-titles in the families they belong to. The other 36 hold, four with a second
-half beside step 1a and three that name the queue and number no rung.
+titles in the families they belong to. The other 36 stand as they are, four with
+a second half beside step 1a and three that name the queue and number no rung.

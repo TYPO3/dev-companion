@@ -17,15 +17,15 @@ coveredBy:
 The enum has had the cases since `D-KNW-005` and nothing wrote them. So a
 statement could say "this obliges a core patch" and could not say "this is what
 a repository outside the core has to do". It said nothing, which reads as `any`:
-it holds wherever anybody writes TYPO3.
+it is true wherever anybody writes TYPO3.
 
 ## Evidence
 
 - Four hints are audience-specific and declared nothing: `core-tests` and
   `project-extension-tests` in `php.json`, `project-repository-layout` and
   `extension-repository-layout` in `general.json`. Their titles say whose they
-  are and no field did. So `R-AUD-005`, an answer says who it obliges, held for
-  the core half of the corpus only.
+  are and no field did. So `R-AUD-005`, an answer says who it obliges, was met
+  for the core half of the corpus only.
 - At least seven more read the same way. `extension-documentation`,
   `extension-asset-build`, `extension-static-analysis`, `sitepackage-layout`,
   `sitepackage-initial-content`, `installation-upgrade`, `site-sets`. Each is a

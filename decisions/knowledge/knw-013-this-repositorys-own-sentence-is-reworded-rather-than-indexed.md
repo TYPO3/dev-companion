@@ -32,7 +32,7 @@ cross-version testing", a package no covered line ships.
 
 - The measure `D-KNW-009` names, repeated over the 107 texts this repository now
   has to hand, 41 scenario prompts and 66 hint titles. Plus the eleven test
-  queries `HintsTest` and that entry hold. All four candidates ran against the
+  queries `HintsTest` and that entry check. All four candidates ran against the
   same corpus with a diff against the same baseline.
 - **A phrase in `Domains::KEYWORDS[PHP]`** for that sentence can only be the
   bare `test`, so that is what the measure covered. It moves three texts and
@@ -44,7 +44,7 @@ cross-version testing", a package no covered line ships.
   `SKILL-01` no longer moves. The keyword still pays for nothing.
 - **A statement about the supported range in `project-extension-tests`** moves
   nothing at all: none of the 107 texts, and neither of the two queries. It is a
-  second copy of a statement the corpus already holds, and reach is not what it
+  second copy of a statement the corpus already has, and reach is not what it
   changes.
 - **Vocabulary on `extension-repository-layout`** decides the second hop.
   `supported TYPO3 version` and `cross-version` move two texts and only towards
@@ -73,9 +73,9 @@ cross-version testing", a package no covered line ships.
   repository chose pays for its own phrase twice. The keyword lists get longer
   and the sentence stays vague. The Quality surface is the suite *and* the
   versions it runs on, which is the half the feedback's audit never asked about.
-- `D-KNW-009`'s **Decided** holds and is what the two halves are. The checklist
-  sentence is the domain hop, the two patterns are the hint hop, and neither
-  reaches the rule without the other.
+- `D-KNW-009`'s **Decided** is true and is what the two halves are. The
+  checklist sentence is the domain hop, the two patterns are the hint hop, and
+  neither reaches the rule without the other.
 - No sixth entry in `Domains::KEYWORDS[PHP]`, and the bare `test` stays out on
   the same measurement that kept it out before.
 - No second statement of the range rule in `project-extension-tests`. Where a

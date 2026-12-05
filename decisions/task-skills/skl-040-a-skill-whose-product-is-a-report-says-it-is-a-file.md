@@ -37,7 +37,7 @@ the one thing nothing told it not to and prints it into the chat.
 - `skills/typo3-core-patch-review/references/checklist.md` reports a modified or
   untracked file beside the commit as a review surface. So the checkout under
   review is the one place the file may not go, and the feedback's second point
-  holds as read.
+  stands as read.
 - `bin/cli feedback:list` on 2026-08-14: 12 open, 10 of them out of one core
   checkout. This is the only feedback there — open or archived — that reports
   the form of a report rather than its content.
@@ -80,8 +80,8 @@ the one thing nothing told it not to and prints it into the chat.
 
 Asked the same day this entry came in, the maintainer answered that the report
 may stay in the chat. What it has to be is copyable, and formatted HTML is what
-a reader cannot transfer. The second **Wrong if** above is the one that held,
-and it held within the hour. So the statement names one way to be copyable as
+a reader cannot transfer. The second **Wrong if** above is the one that fired,
+and it fired within the hour. So the statement names one way to be copyable as
 the requirement, and `D-SKL-042` carries the property instead.
 
 What this entry read stands. The three sections specify a report exhaustively

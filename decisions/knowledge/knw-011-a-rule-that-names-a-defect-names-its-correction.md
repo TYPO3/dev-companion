@@ -26,7 +26,7 @@ consistent with the rule.
   Files hints in full. Nothing in that answer says what to do with the file.
 - Step 1a is out. `bin/cli hints:probe` on the feedback's own query reaches
   `language-files`, and the rule landed in `8f0f589` on 2026-07-30, a day before
-  this feedback. `R-KNW-033` holds it and a test names it.
+  this feedback. `R-KNW-033` covers it and a test names it.
 - The session that reported had the rule. Its sibling feedback of the same
   audit, `2026-07-31-193109`, lists "Settings.definitions.yaml labels — all
   German, no English source" among what it found. What it got wrong is only the
@@ -34,8 +34,8 @@ consistent with the rule.
 - Its own result offered both remedies at once: "Add en.xlf files with English
   source (or switch source to en and add de.xlf)". The second is the convention
   and the first is not, and the hint separates them nowhere.
-- The TYPO3 claim holds, read in `.checkouts/14.3`. Every core source file under
-  `Resources/Private/Language/` carries no prefix and declares
+- The TYPO3 claim is true, read in `.checkouts/14.3`. Every core source file
+  under `Resources/Private/Language/` carries no prefix and declares
   `source-language="en"`. Locale-prefixed files exist for de, fr, da, ru and
   others; the only `en.`-prefixed XLF in the tree is a Fluid test fixture.
 - Adding an `en.`-prefixed file does not correct the defect. `LabelFileResolver`
@@ -53,8 +53,8 @@ consistent with the rule.
 ## Decided
 
 - Step 4 of the ladder, and queued rather than closed on the spot. The rewrite
-  states an author's procedure, which is a statement about TYPO3 and has to hold
-  on every branch this server covers.
+  states an author's procedure, which is a statement about TYPO3 and has to be
+  true on every branch this server covers.
 - Not step 3. The route is a second question and does not answer this one. No
   wording anywhere below `knowledge/` names the correction, so a hint that
   arrived earlier would have left the same two remedies open.
@@ -71,7 +71,7 @@ consistent with the rule.
 ## Wrong if
 
 - The corrected wording lands and a later run still recommends an `en.`-prefixed
-  file. Then the wording was not what held the reader back, and the gap is step
+  file. Then the wording was not what kept the reader back, and the gap is step
   2 instead.
 - The audit-shaped query is what fails.
   `bin/cli hints:probe "TYPO3 extension conformance audit of a site package"`

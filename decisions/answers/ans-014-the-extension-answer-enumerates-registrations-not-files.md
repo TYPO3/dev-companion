@@ -90,7 +90,7 @@ anybody chose.
   is available from files nobody can get it out of. They touch the tool's
   declared schema, so they go to the queue rather than close on the spot.
   [`R-ANS-014`](../../requirements/answers/ans-014-a-registration-is-answered-wherever-it-is-declared.md)
-  records what must hold.
+  records what must be true.
 - That todo settles what each of the three is in TYPO3. The session read only
   `route-enhancers.yaml` in core here, and neither the form-set mechanism nor
   the general shape of a FlexForm bound to a plugin. A fix named from this
@@ -101,7 +101,7 @@ anybody chose.
 
 - That the session which reported it called the server this checkout builds.
   Both client entries in that project name it, and `fc80db8` predates the
-  report; nothing records what that working tree held at 21:45.
+  report; nothing records what that working tree contained at 21:45.
 - That one sitepackage is enough to show the gap. One extension showed three
   kinds. Whether the list is three or ten is the todo's first step rather than
   something this run established.
@@ -127,6 +127,6 @@ anybody chose.
 
 The strength this entry reads as the other side of the same property is not the
 confirmation it looks like. The four artifacts are the exception this entry
-names, the ones whose absence has no file to stumble over. The exception holds
+names, the ones whose absence has no file to stumble over. The exception is true
 for three of them. The answer renders three present or absent in one line, and
 the fourth only where there is something to render.

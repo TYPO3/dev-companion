@@ -17,7 +17,7 @@ final class UnresolvedTest extends TestCase
 {
     /**
      * The read exists so that nothing unfinished can be invisible, which only
-     * holds if it is the whole of the unfinished work. A read that shows some
+     * stays true if it is the whole of the unfinished work. A read that shows some
      * of it is worse than none: it reads as a complete list.
      */
     #[Test]
@@ -25,7 +25,7 @@ final class UnresolvedTest extends TestCase
     {
         $expected = [];
         foreach (Requirements::all() as $requirement) {
-            if (!Requirements::state($requirement)->isGuarded()) {
+            if (!Requirements::state($requirement)->isTested()) {
                 // The value rather than the case: the read prints, and it
                 // declares `state` as a string. A comparison of the enum passed
                 // for as long as every requirement had a guard. The two empty
@@ -54,7 +54,7 @@ final class UnresolvedTest extends TestCase
      *
      * Read as two lists rather than entry by entry. The read is empty on any
      * day every requirement has a guard. A loop over nothing is a test that
-     * reports a pass while it holds no such thing.
+     * reports a pass while it checks no such thing.
      */
     #[Test]
     public function anEntryIsQueuedWhenAnItemNamesIt(): void
@@ -69,8 +69,8 @@ final class UnresolvedTest extends TestCase
 
     /**
      * The second answer, and the one the read could not see before this. A
-     * requirement no test can hold is a legitimate state, so an entry whose
-     * **Held by** says so stays in the listing for good. Every session that ran
+     * requirement no test can check is a legitimate state, so an entry whose
+     * **Tested by** says so stays in the listing for good. Every session that ran
      * `judge what nothing has answered for` derived the same judgement about
      * the same entries again.
      *
@@ -86,7 +86,7 @@ final class UnresolvedTest extends TestCase
         $requirements = Requirements::all();
 
         $judged = array_column(array_filter($reading, static fn(array $r): bool => $r['judged'] !== ''), 'id');
-        self::assertNotSame([], $judged, 'no unguarded requirement has been judged, which the reading would have to say instead');
+        self::assertNotSame([], $judged, 'no untested requirement has been judged, which the reading would have to say instead');
 
         foreach ($reading as $entry) {
             self::assertSame(
@@ -106,7 +106,7 @@ final class UnresolvedTest extends TestCase
      * oldest named is one somebody has already been back to.
      *
      * Both spellings counted while the corpus had two. It has one since
-     * `D-DOC-039`, which is the entry this holds and where the numbers are.
+     * `D-DOC-039`, which is the entry this names and where the numbers are.
      */
     #[Decision('D-DOC-039')]
     #[Test]
@@ -135,26 +135,26 @@ final class UnresolvedTest extends TestCase
     /**
      * Which open decisions still wait for a reader: the ones no test declares.
      *
-     * Whoever makes a test fail reads the entry it holds, because the failure
-     * prints it. So `held` is what narrows a listing of 155 to the 35 a session
+     * Whoever makes a test fail reads the entry it names, because the failure
+     * prints it. So `tested` is what narrows a listing of 155 to the 35 a session
      * can still owe — `D-DOC-054`.
      */
     #[Decision('D-DOC-054')]
     #[Test]
-    public function anOpenDecisionATestHoldsIsNotWaitingForAReader(): void
+    public function anOpenDecisionATestNamesIsNotWaitingForAReader(): void
     {
         $decisions = Decisions::all();
         $open = Unresolved::decisions();
 
-        $held = array_filter($open, static fn(array $d): bool => $d['held']);
-        self::assertNotSame([], $held, 'no open decision is held by a test, which the report would have to say instead');
-        self::assertNotSame($open, array_values($held), 'every open decision is held, which the report would have to say instead');
+        $tested = array_filter($open, static fn(array $d): bool => $d['tested']);
+        self::assertNotSame([], $tested, 'no open decision has a test, which the report would have to say instead');
+        self::assertNotSame($open, array_values($tested), 'every open decision has a test, which the report would have to say instead');
 
         foreach ($open as $decision) {
             self::assertSame(
                 $decisions[$decision['id']]['tests'] !== [],
-                $decision['held'],
-                $decision['id'] . ' is reported as ' . ($decision['held'] ? 'held' : 'unheld') . ', and its front matter says otherwise',
+                $decision['tested'],
+                $decision['id'] . ' is reported as ' . ($decision['tested'] ? 'tested' : 'untested') . ', and its front matter says otherwise',
             );
         }
     }

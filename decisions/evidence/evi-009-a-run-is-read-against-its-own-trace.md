@@ -12,8 +12,8 @@ coveredBy:
 **`bin/cli scenarios:check` names every tool a run's evidence quotes that its
 own trace does not carry, and reports it rather than fails on it.**
 
-A recorded run holds the claim and what backs it in one file, and until now only
-a reader compared the two.
+A recorded run contains the claim and what backs it in one file, and until now
+only a reader compared the two.
 
 ## Evidence
 
@@ -32,7 +32,7 @@ a reader compared the two.
 - It reports because the two cases read alike from here. A judgment that quotes
   a call the session never made, and one that names a tool in order to say it
   never ran. `REVIEW-03` is the second and points at the first.
-- Rejected: a hold of it as a problem. That fails the suite on a judgment that
+- Rejected: a block on it as a problem. That fails the suite on a judgment that
   does its job. The cheapest repair is to drop the tool's name from the sentence
   a reader needs.
 
@@ -46,7 +46,7 @@ a reader compared the two.
 
 ## Wrong if
 
-- It never fires again, so what it holds is one run's defect that somebody
+- It never fires again, so what it contains is one run's defect that somebody
   already wrote down.
 - Somebody edits a run to satisfy it: the name dropped from the sentence rather
   than the call added to the trace.

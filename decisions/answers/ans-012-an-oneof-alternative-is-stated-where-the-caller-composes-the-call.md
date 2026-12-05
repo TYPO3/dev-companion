@@ -99,11 +99,11 @@ and neither states the rule.
 ## Since then
 
 On 2026-08-04, a session hit the same rejection and the **Wrong if** did not
-hold. `feedback/2026-08-04-175819` composed a search and spelled its argument
-`query`, which this tool does not have. The validator ignored the unknown
-property, the `oneOf` failed on both branches, and the message named `queries`
-and `page` exactly as this entry describes. The session read it and called
-correctly on the second attempt.
+come true. `feedback/2026-08-04-175819` composed a search and spelled its
+argument `query`, which this tool does not have. The validator ignored the
+unknown property, the `oneOf` failed on both branches, and the message named
+`queries` and `page` exactly as this entry describes. The session read it and
+called correctly on the second attempt.
 
 ## Since then
 

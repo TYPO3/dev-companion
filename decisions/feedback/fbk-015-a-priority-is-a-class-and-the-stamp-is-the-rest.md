@@ -32,7 +32,7 @@ that queue work at once cannot pick the same one.
 - The page of what is deliberately not queued, on 2026-08-02. Its four catalog
   items say of themselves that nothing blocks them and that they serve no open
   feedback. That is "why it is below everything that does". That is a priority,
-  as prose in a file outside the queue because the queue had no way to hold it.
+  as prose in a file outside the queue because the queue had no way to keep it.
 
 ## Decided
 
@@ -45,7 +45,7 @@ that queue work at once cannot pick the same one.
   feedback before anybody has decided what the feedback is worth. So nothing
   needs a default, and a default would have hidden the state.
 - The stamp in the name is the order below the word, in the shape a feedback is
-  already named in. `read()` sorts by name and PHP's sort holds equals in place,
+  already named in. `read()` sorts by name and PHP's sort keeps equals in place,
   so the second half of the order costs nothing.
 - A claim keeps its name. The number was a place in one order and had to go
   where that order did not reach. The stamp is when the work arrived, which is

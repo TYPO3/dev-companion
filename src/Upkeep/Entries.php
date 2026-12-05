@@ -73,7 +73,7 @@ final class Entries
      * them each names.
      *
      * A backticked name is how this corpus points at the code. `RecordsTest`
-     * holds every one of them to a class that has it, so a name here resolves
+     * checks every one of them against a class that has it, so a name here resolves
      * or the suite is already red.
      *
      * @param array<int, string> $classes
@@ -100,7 +100,7 @@ final class Entries
 
     /**
      * The test classes whose code names one of these classes, with the entries
-     * each of them holds.
+     * each of them names.
      *
      * What would go red, as far as a text can say it. A test that names the
      * class runs over it, and the entries it declares are what that failure
@@ -116,7 +116,7 @@ final class Entries
         }
 
         $declared = [];
-        foreach ([...Sources::held('Decision'), ...Sources::held('Requirement')] as $id => $tests) {
+        foreach ([...Sources::testNames('Decision'), ...Sources::testNames('Requirement')] as $id => $tests) {
             foreach ($tests as $test) {
                 $declared[explode('::', $test)[0]][] = $id;
             }

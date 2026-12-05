@@ -48,8 +48,8 @@ output". Whether that output can be had at all is what this settles.
   side. That is the columns TYPO3 adds for a table, and nothing about the live
   schema.
 
-- Nothing holds it yet: what this entry settles is that the answer exists, and
-  the todo that builds it is what a test can hold.
+- No test checks it yet. What this entry settles is that the answer exists, and
+  the todo that builds it is what a test can check.
 ## Assumed
 
 - The class is `@internal` on both branches and the probe would call it anyway,
@@ -88,8 +88,8 @@ is the connection. Read in both DBAL versions the environments install. So a
 MySQL, MariaDB or PostgreSQL installation loses this answer while its server is
 down, and a SQLite one never does. Even the first three keep it where the
 parameters state a `serverVersion`. Measured on 2026-08-04 with no driver on the
-machine to open the database with. What holds is the rest: no schema, no SQL,
-and an empty `Table` per TCA table.
+machine to open the database with. What stays true is the rest: no schema, no
+SQL, and an empty `Table` per TCA table.
 
 ## Revoked on 2026-08-04
 

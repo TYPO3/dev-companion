@@ -11,8 +11,8 @@ coveredBy:
 
 # D-DIS-033 — A start outside any repository is told to state the version
 
-**Where no directory from the start directory up to the filesystem root holds a
-`.git` or a `composer.json`, the instructions open with `instructions.outside`
+**Where no directory from the start directory up to the filesystem root contains
+a `.git` or a `composer.json`, the instructions open with `instructions.outside`
 from `knowledge/server-scope.json`. It replaces `Installer::ABSENT` and the
 opening on `typo3_project_describe`. stderr says the same and names
 `TYPO3_DEV_COMPANION_ROOT`.**
@@ -28,7 +28,7 @@ opening on `typo3_project_describe`. stderr says the same and names
   `~/.codex/config.toml` serves every project, and the Codex documentation names
   no default for `cwd`. That is the second half of the **Wrong if** of
   `D-DIS-006`.
-- `D-DIS-029` came from a session in the TYPO3 Explained repository, which holds
+- `D-DIS-029` came from a session in the TYPO3 Explained repository, which has
   no installation and wanted the skills. So the criterion is a repository, not a
   TYPO3 installation: that repository keeps `Installer::ABSENT`.
 - The budget leaves 11 characters at the largest assembly, measured on
@@ -67,5 +67,5 @@ opening on `typo3_project_describe`. stderr says the same and names
 
 - A session started outside any repository reports that it ran `install`, or
   opened with `typo3_project_describe`.
-- A session in a repository that holds neither marker, such as a Mercurial
+- A session in a repository that has neither marker, such as a Mercurial
   checkout, reports the outside opening.

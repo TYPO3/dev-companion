@@ -26,7 +26,7 @@ use TYPO3\DevCompanion\Upkeep\Fixture;
  * the installations below carry an autoloader shaped like one. Nothing
  * simulates the probe for that. It goes to a real interpreter, boots what the
  * autoloader gives it, and answers as data. That is how the same mechanism
- * holds the payload, the declared autoloader path, the three states and the
+ * contains the payload, the declared autoloader path, the three states and the
  * attribution evidence they run through.
  */
 final class Typo3RuntimeTest extends TestCase
@@ -100,7 +100,7 @@ final class Typo3RuntimeTest extends TestCase
     {
         // `env` is a program, and this case is about the answer for a stated
         // console whose first word is one and still names no interpreter.
-        // Whether this machine has an `env` is not what it holds. Read off the
+        // Whether this machine has an `env` is not what it contains. Read off the
         // real `PATH`, it passed here and failed on a machine with only PHP.
         // The answer there was the one for a program that does not exist.
         $ran = self::createStub(CommandRunner::class);
@@ -149,7 +149,7 @@ final class Typo3RuntimeTest extends TestCase
     /**
      * A form data group is a graph, and what the caller wants is what it
      * resolves to. The fixture's order service reverses rather than resolves.
-     * So this holds that the probe reports the service's answer and not the
+     * So this test checks that the probe reports the service's answer and not the
      * order of the registry. A passthrough could not tell those apart, and an
      * order written into the probe would be the second implementation it exists
      * to avoid.
@@ -187,7 +187,7 @@ final class Typo3RuntimeTest extends TestCase
 
     /**
      * The navigation component a module resolves to comes from its parent, and
-     * the registry is what resolves it. This holds that the probe reports that
+     * the registry is what resolves it. This test checks that the probe reports that
      * value. `web_list` declares none and comes back with page-tree navigation,
      * which is the answer no read of a `Configuration/Backend/Modules.php`
      * gives — `D-ANS-077`.
@@ -453,7 +453,7 @@ final class Typo3RuntimeTest extends TestCase
      * a payload every read carries. One nothing writes makes a tool say the
      * installation could not answer, which is what a caller acts on.
      *
-     * Nothing else here can hold the probe. It runs in the installation, so no
+     * Nothing else here can contain the probe. It runs in the installation, so no
      * test loads it — `D-COD-004`. The reads above drive it through a TYPO3
      * shaped like the real one rather than read the file.
      */

@@ -1,8 +1,8 @@
 ---
 id: R-KNW-001
 title: 'Upgrade wizards and DataProcessors have hints of their own'
-status: held
-heldBy:
+status: tested
+testedBy:
   - HintsTest::aPathAloneReachesTheHintForTheSubsystemItIsIn
 ---
 

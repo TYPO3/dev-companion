@@ -31,7 +31,7 @@ refused the call.
 - Every answer that names a Forge issue already carries it as an integer: the
   rows of `typo3_forge_lookup` and the changes on review.
 - `D-ANS-017` rules out the union of the two types, and
-  `ToolContractTest::noArgumentDeclaresMoreThanOneType` holds that.
+  `ToolContractTest::noArgumentDeclaresMoreThanOneType` checks that.
 
 ## Decided
 

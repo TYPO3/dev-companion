@@ -32,7 +32,7 @@ the foundation. This one did, twice, as an argument for what could not change.
 - The words are absent. `GraphicalFunctions`, `getForLocalProcessing`,
   `imageMagickConvert`, `getImgResource` and `GIFBUILDER` occur nowhere below
   `knowledge/` or `skills/`.
-- What the feedback claims about TYPO3 holds, read in `.checkouts/main` at
+- What the feedback claims about TYPO3 is true, read in `.checkouts/main` at
   `c71b2bdb2f`, 15.0.0-dev. `LocalImageProcessor::processCropScaleMask()` is the
   single line `$task->getSourceFile()->getForLocalProcessing(false)`, and
   everything under it takes `string $originalFileName`; `processPreview()` does
@@ -120,9 +120,9 @@ the foundation. This one did, twice, as an argument for what could not change.
 ## Since then
 
 Read across all four checkouts, and one premise the todo carried is wrong. The
-two entry points said never to hold a FAL object do wrap a path into one. They
-take paths, which is what the feedback saw. What is in reach without FAL is the
-graphics class itself, so the hint states the correction rather than the
+two entry points said never to contain a FAL object do wrap a path into one.
+They take paths, which is what the feedback saw. What is in reach without FAL is
+the graphics class itself, so the hint states the correction rather than the
 suggestion's wording. The conclusion the feedback drew still stands.
 
 Half the first **Wrong if** fires. The unwrap call is the same on all four and

@@ -1,8 +1,8 @@
 ---
 id: R-ANS-002
 title: 'The reason is in the data, not only in the text'
-status: held
-heldBy:
+status: tested
+testedBy:
   - CodeAgeTest::aCheckoutThatMovedAfterTheStartMakesEveryAnswerSaySo
   - CommitMessageGuideTest::theGuideTheDraftNamesIsInTheDataToo
   - HintsTest::anExtensionReviewBriefCarriesTheSurfacesOfTheChecklist

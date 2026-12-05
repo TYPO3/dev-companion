@@ -1,9 +1,9 @@
 ---
 id: R-ANS-031
 title: 'A symptom reaches the hint that explains it'
-status: held
+status: tested
 restsOn: [D-ANS-084]
-heldBy:
+testedBy:
   - HintsTest::aQuotedErrorMessageCrossesTheGateTheWayAPlainPhraseDoes
   - HintsTest::aSymptomReachesTheHintThatExplainsItFromAnotherDomain
   - HintsTest::aTypeScriptTestPathIsNotAnsweredWithPhpunit
@@ -31,7 +31,7 @@ the sweep, every hint title and every scenario prompt, the rule crosses the gate
 twice and both crossings answer. The two wider rules it stood against cross 9
 and 39 times and displace answers.
 
-## Held by
+## Tested by
 
 - `HintsTest::aTypeScriptTestPathIsNotAnsweredWithPhpunit`, the other half: a
   phrase the selected layers claim themselves does not cross

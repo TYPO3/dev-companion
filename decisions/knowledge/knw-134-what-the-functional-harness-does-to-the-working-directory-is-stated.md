@@ -29,7 +29,7 @@ thing it did not carry, and it is the one a path-resolution test turns on.
   Two functional runs of about 25 seconds each, plus the wrong conclusion.
 - **Read in `.checkouts/testing-framework` on 2026-08-28, on all three lines.**
   `Testbase::setUpInstanceCoreLinks()` calls `chdir($instancePath)`, line 222 on
-  `8`, line 215 on `9` and on `main`. So it holds for every covered major and
+  `8`, line 215 on `9` and on `main`. So it is true for every covered major and
   the statement takes no bound.
 - **It runs once per test case class.** `FunctionalTestCase::setUp()` calls it
   in the `isFirstTest` branch, and that flag is a static that tracks the current

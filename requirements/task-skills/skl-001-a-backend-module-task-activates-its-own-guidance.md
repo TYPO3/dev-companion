@@ -1,8 +1,8 @@
 ---
 id: R-SKL-001
 title: 'A backend-module task activates its own guidance'
-status: held
-heldBy:
+status: tested
+testedBy:
   - InstallerTest
   - SkillTest
 ---

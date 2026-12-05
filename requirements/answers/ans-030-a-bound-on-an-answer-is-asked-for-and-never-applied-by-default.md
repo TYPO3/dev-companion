@@ -1,9 +1,9 @@
 ---
 id: R-ANS-030
 title: 'A bound on an answer is asked for and never applied by default'
-status: held
+status: tested
 restsOn: [D-ANS-064]
-heldBy:
+testedBy:
   - ForgeTest::theJournalComesBackWholeUnlessACallerAsksForLessOfIt
   - ForgeTest::thePingsAreWhatALimitedReaderDropsAndTheChangesSurviveThem
   - HintsTest::aNarrowedSuiteListNamesTheDomainsItWithheldAndCountsThem
@@ -38,11 +38,11 @@ did before; the pings were what the bound spent itself on. The change numbers
 those notes carry are a field of their own by then, so the filter costs no
 handle.
 
-## Held by
+## Tested by
 
 - `HintsTest::aNarrowedSuiteListNamesTheDomainsItWithheldAndCountsThem`, on the
   other payload that takes a bound: the `paths` that narrow a suite list.
 
 The count of what the filter dropped is what says the bot list has gone stale,
-and no test can hold that. An author nobody has named passes the filter, and
+and no test can check that. An author nobody has named passes the filter, and
 only a zero in the answer shows it.

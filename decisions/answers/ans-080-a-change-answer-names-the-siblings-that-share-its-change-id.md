@@ -15,7 +15,7 @@ coveredBy:
 **`typo3_gerrit_lookup` answers a change with its own Change-Id and with the
 other changes that carry it, whichever handle the caller named it by.** A
 backport is a change of its own on the release branch, linked to the original by
-that id and by nothing else. Which of the two handles a reviewer holds decides
+that id and by nothing else. Which of the two handles a reviewer has decides
 today whether the answer names it.
 
 ## Evidence
@@ -56,7 +56,7 @@ today whether the answer names it.
   reproduces. On 2026-08-14 `issue: "109254"` named both changes with `changeId`
   empty on each, so the forge answer cannot make the hop either.
 - The strength half of this feedback is already read. `D-ANS-068` records the
-  fetch of `refs/changes/69/95169/2` in its 2026-08-12 section. Tests hold the
+  fetch of `refs/changes/69/95169/2` in its 2026-08-12 section. Tests check the
   two forge fields the report asks to keep. `ForgeLookup::outputSchema()`
   requires `subject` and `reviews`, and
   `ForgeTest::aReviewChangeIsLiftedOutOfTheProseThatCarriesIt` asserts the

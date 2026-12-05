@@ -127,7 +127,7 @@ them here goes out of date in somebody else's checkout, and nothing reports it.
    blocker against what the branch has today.** Examples are "it needs an event
    that does not exist" or "there is no API for this yet". The reason was true
    on the day somebody wrote it. The branch may have changed since. The issue
-   text looks the same whether the reason still holds or not.
+   text looks the same whether the reason still applies or not.
 
 ## Decide what kind of change this is
 
@@ -326,7 +326,7 @@ your own change where this checkout no longer has it. That skill gets the patch
 set into the checkout and puts the checkout back afterwards. It hands back the
 working copy, the patch set it fetched, and whether it had to rebase the patch.
 
-Your own change that this checkout still holds needs no handover. That is the
+Your own change that this checkout still contains needs no handover. That is the
 case when the tree is clean and `git cat-file -e <commit>` finds the commit.
 `typo3_gerrit_lookup` gives that commit for the current patch set. Then
 `git switch -c review/<change number> <commit>` is the whole step, and the work

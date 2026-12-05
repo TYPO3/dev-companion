@@ -67,7 +67,7 @@ final class Paths
      * asks for.
      *
      * `R-COD-003`: a unit test writes into no directory this repository keeps.
-     * The cases that hold a record, a filter and an archive have to write a
+     * The cases that check a record, a filter and an archive have to write a
      * feedback to have one. They used to write it into the real `feedback/`,
      * which leaves a fixture in the corpus whenever a run does not finish. The
      * archive follows it, because the two are one store.

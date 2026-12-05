@@ -61,7 +61,7 @@
       "alt text"
     ],
     "hints": [
-      "ResourceFactory turns what a record holds into an object: getFileObject($uid) for a sys_file uid, getFileReferenceObject($uid) for a sys_file_reference, getFileObjectFromCombinedIdentifier('<storage>:<identifier>') for the form a storage writes, and retrieveFileOrFolderObject() where the input could be any of them.",
+      "ResourceFactory turns what a record contains into an object: getFileObject($uid) for a sys_file uid, getFileReferenceObject($uid) for a sys_file_reference, getFileObjectFromCombinedIdentifier('<storage>:<identifier>') for the form a storage writes, and retrieveFileOrFolderObject() where the input could be any of them.",
       "A FileReference is not the file. It carries the fields of the reference record — the title, the alternative text, the crop — over the ones of the sys_file behind it, which getOriginalFile() returns. Reading the title off the original is how a caption set by an editor goes missing.",
       "File metadata is reached through the MetaDataAspect of a file — $file->getMetaData() — rather than by querying sys_file_metadata.",
       "The contents come from getContents(), the address for a link or a tag from getPublicUrl(). A public URL may be null, because a storage does not have to be publicly reachable."
@@ -234,7 +234,7 @@
       "clearing processed files"
     ],
     "hints": [
-      "Two caches hold a processed image, and each has a key of its own. A FAL variant is a sys_file_processedfile row and the file it names. What GraphicalFunctions writes is a file below typo3temp/assets/images/ under the public path, in a Composer installation and in the classic layout alike. fal-processing says how a task reaches either.",
+      "Two caches store a processed image, and each has a key of its own. A FAL variant is a sys_file_processedfile row and the file it names. What GraphicalFunctions writes is a file below typo3temp/assets/images/ under the public path, in a Composer installation and in the classic layout alike. fal-processing says how a task reaches either.",
       "The row is found by original uid, task type and configurationsha1, the sha1 of the sanitised configuration ConfigurationService serialises. Its file is <name>_<checksum>.<extension> in the storage's processing folder: _processed_ by default, the storage record's processingfolder where one is set, and typo3temp/assets/_processed_/ for the fallback storage.",
       {
         "text": "The rows of one original are read once per request, behind a runtime cache the repository flushes for that original on add(), update() and remove().",

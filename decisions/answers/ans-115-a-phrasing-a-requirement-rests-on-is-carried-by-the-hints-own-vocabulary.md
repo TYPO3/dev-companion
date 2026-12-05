@@ -55,7 +55,7 @@ on the second kind hangs on hints its writer will never read.
   again.
 - A new wording of the query failed. It is the wording the feedback behind
   `D-KNW-022` arrived in, and a test that asks an easier question than the
-  caller does holds nothing.
+  caller does proves nothing.
 - `bin/cli hints:probe` prints what each term of the query weighs. Per hit it
   prints which of the three ways in admitted it and how far the coverage stands
   from the floor. A session that has just written a hint reads there which word
@@ -63,7 +63,7 @@ on the second kind hangs on hints its writer will never read.
 
 ## Assumed
 
-- The 58 query literals are representative of what `HintsTest` holds. The sweep
+- The 58 query literals are representative of what `HintsTest` checks. The sweep
   left out queries that reach `find()` through a variable or a data provider. A
   thin margin among them would look exactly like this one.
 - Admission is the fragile part. A weight shift also reorders what passed. So an
@@ -79,7 +79,7 @@ on the second kind hangs on hints its writer will never read.
 
 ## Since then
 
-A measurement of both **Assumed** on 2026-08-27 showed that neither held as
+A measurement of both **Assumed** on 2026-08-27 showed that neither was true as
 written, which `D-ANS-124` records. The queries that reach `find()` through a
 variable, a data provider or a tool are 456 rather than the 58 literals swept
 here. They are the same shape. 66 of the pairs they return fall out at one

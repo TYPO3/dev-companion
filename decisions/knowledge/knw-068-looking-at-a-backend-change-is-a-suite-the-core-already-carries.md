@@ -81,5 +81,5 @@ reads from `/dev/tty`, so a headless session loses the instance and reads
 SUCCESS. A later run showed that the cleanup a run ended before is what leaves
 containers up, and the entries name the two commands that recover. On 2026-09-23
 the script began to forward a spec path on `main` and `14.3`, so "passes nothing
-through" holds on `13.4` alone —
+through" is true on `13.4` alone —
 [`D-KNW-162`](knw-162-the-e2e-suite-passes-a-spec-through-where-the-script-does.md).

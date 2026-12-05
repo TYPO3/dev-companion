@@ -92,12 +92,12 @@ Read on 2026-08-24 against `.checkouts/14.3` and the derived files.
 The third **Wrong if** is partly real. Of the eleven uncovered actions two are
 not components at all. Four demonstrate a web component and the element
 dimension answers them, and two already had coverage under another name. So the
-listing is a menu of pages with a few non-components among them, and the rule
-holds with those counted. Two entries stayed to write.
+listing is a menu of pages with a few non-components among them, and the rule is
+true with those counted. Two entries stayed to write.
 
 The same read settled the three open questions. **A listed component makes its
 classes answerable**, because the entry is the unit. A per-class mark existed,
 measured wrong in both directions and went out again. **Below the oldest major a
 styleguide ships on, the selection made above it applies.** And the boundary
 binds by version, which
-`CatalogTest::noEntryAnswersForAMajorItsStyleguideDidNotListItOn` now holds.
+`CatalogTest::noEntryAnswersForAMajorItsStyleguideDidNotListItOn` now passes.

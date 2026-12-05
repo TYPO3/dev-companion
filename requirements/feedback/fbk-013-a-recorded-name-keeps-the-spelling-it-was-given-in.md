@@ -1,9 +1,9 @@
 ---
 id: R-FBK-013
 title: 'A recorded name keeps the spelling it was given in'
-status: held
+status: tested
 restsOn: [D-FBK-039]
-heldBy:
+testedBy:
   - FeedbackTest::aNameFromOutsideThisServerKeepsItsCapitals
   - FeedbackTest::aNameIsFoundHoweverItsSeparatorsAreSpelled
   - FeedbackTest::aRecordedNameKeepsTheSpellingItWasGivenIn

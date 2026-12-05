@@ -62,8 +62,8 @@ about what a wrong path in that list costs.
   `Tests/Functional`, and leaves the enumeration to the checkout.
 - The statement is unbound. The resolve loop is the same on every phpunit the
   covered branches pin, so no `since` and no `until`.
-- A test that names this entry holds the note, as with the notes beside it.
-  Nothing sweeps the wording, so what a test holds is that the mechanism, the
+- A test that names this entry checks the note, as with the notes beside it.
+  Nothing sweeps the wording, so what a test checks is that the mechanism, the
   all-or-nothing and the cost are still stated.
 
 ## Assumed

@@ -86,7 +86,7 @@ URL. It answered it with about sixty `curl` round trips against docs.typo3.org.
   schema, which the ladder puts on the reviewed side however well established
   the mechanism is.
 - The answer comes from the inventory rather than from `/permalink/`. One
-  inventory already held answers every identifier of that manual, where the
+  inventory already in hand answers every identifier of that manual. The
   status-code route is one request each and reports a fallback as a hit.
 - The reverse direction is the same table read the other way. So the map from an
   old URL to the identifier that replaces it is in scope rather than a second

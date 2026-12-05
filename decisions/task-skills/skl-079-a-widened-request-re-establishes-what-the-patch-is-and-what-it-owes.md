@@ -82,7 +82,7 @@ Measured on 2026-08-27 in this branch, against `feedback/2026-08-24-225243`.
   its own section. So the wording can point at them rather than restate them.
 - The feedback's second ask is not part of this. `D-KNW-127` answers it, and the
   report shrinks to this half in the same commit.
-- `coveredBy: []`, because nothing exists yet. What could hold this is a
+- `coveredBy: []`, because nothing exists yet. What could check this is a
   `SkillTest` sentence over the skill body, and it belongs to the commit that
   writes the wording.
 
@@ -124,7 +124,7 @@ A fix moved rather than grew on 2026-10-21.
 [`feedback/2026-10-21-153139-deprecation-sweep`](../../feedback/archive/2026-10-21-153139-deprecation-sweep-ran-for-ext-extbase-and-was.md)
 swept v15 with `ext:extbase` for a change to `ObjectStorageConverter`. The fix
 then went to `SelectViewHelper` in ext:fluid, and the session did not sweep
-again. The section spoke of a request that widens, and a move is not one. It
-now says that a move to another system extension owes the sweep with that
+again. The section spoke of a request that widens, and a move is not one. It now
+says that a move to another system extension owes the sweep with that
 extension's tag. The brief's half of the suggestion stays unbuilt: a
 `typo3_task_guide` call cannot see an earlier call of the same task.

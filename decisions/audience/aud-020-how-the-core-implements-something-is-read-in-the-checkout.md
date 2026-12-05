@@ -35,7 +35,7 @@ registry composed them.**
 - One clause in the sentence that already lists what is the caller's to read.
   The first sentence gives back the characters: it names the same four things in
   fewer words. With the stale notice in front the instructions measured 2037
-  characters on 2026-10-05, and `R-ANS-013` holds them to 2048.
+  characters on 2026-10-05, and `R-ANS-013` limits them to 2048.
 - `doesNotCover` names the case in its topic. Its `instead` names the module
   lookup as the answer for what a registry made of the code.
 - Not built: a lookup that answers which class and which line implement a

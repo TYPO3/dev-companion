@@ -35,7 +35,7 @@ write a commit message. That is for work that writes no file.
 - The five items that came back are properties of the setup command, from
   `knowledge/task-intents.json`. The password it does not print, the install
   tool password it derives from the same value. The reset path for both, and
-  `--create-site` beside a sitepackage. Each holds for the creation of an
+  `--create-site` beside a sitepackage. Each is true for the creation of an
   installation and none of them for the start of one that exists.
 - The corpus already carries the condition the absent value would settle. Both
   `installation-setup` and `installation-upgrade` end their `condition` with
@@ -131,6 +131,6 @@ The terms entry could not count as decided and is empty. `CHANGE_TYPE_TERMS`
 reaches the domains and with them the checks and the next lookups. The hints
 match from the paths and the task text and never see the change type. So the
 hint half of that feedback is open, and what it needs is a statement about the
-subject rather than a domain signal. The first **Wrong if** holds and less holds
-it since `D-GUI-009` ended the filter of the intent out of a call that states a
-type.
+subject rather than a domain signal. The first **Wrong if** has not fired.
+`D-GUI-009` made it less likely when it ended the filter of the intent out of a
+call that states a type.

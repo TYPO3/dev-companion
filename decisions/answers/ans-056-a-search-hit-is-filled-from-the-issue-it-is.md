@@ -14,8 +14,8 @@ coveredBy:
 does not carry, for the whole page. The answer does not leave them empty.**
 
 `/search.json` answers with a title and a URL. A record that carries the other
-four as empty strings states three things. The issue has no area, nobody holds
-it and nothing has ever moved on it. All four of those are claims.
+four as empty strings states three things. The issue has no area, nobody has it
+and nothing has ever moved on it. All four of those are claims.
 
 ## Evidence
 
@@ -33,7 +33,7 @@ it and nothing has ever moved on it. All four of those are claims.
   issues and that endpoint defaults to the open ones.
 - Age is what the caller asked the search path about. The triage skill's first
   step is entirely about which issues are old. The wording route is how a
-  session reaches an issue whose number nobody holds.
+  session reaches an issue whose number nobody has.
 - [`D-ANS-054`](ans-054-the-backlog-is-a-third-way-into-the-tracker.md) decided
   the other way on 2026-08-05: a hit is a title, so the four come back empty.
   This is the same question with one session's account of that answer in front

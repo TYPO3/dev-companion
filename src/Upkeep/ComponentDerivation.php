@@ -180,7 +180,7 @@ final class ComponentDerivation
     }
 
     /**
-     * The last major a fact holds on, or null where it reaches the newest one.
+     * The last major a fact is true on, or null where it reaches the newest one.
      * An open range stands as an absent `until` throughout `knowledge/`, so a
      * fact that is still true says nothing rather than names today's major.
      *

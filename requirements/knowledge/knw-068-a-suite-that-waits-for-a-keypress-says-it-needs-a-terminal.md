@@ -1,9 +1,9 @@
 ---
 id: R-KNW-068
 title: 'A suite that waits for a keypress says it needs a terminal'
-status: held
+status: tested
 restsOn: [D-KNW-068]
-heldBy:
+testedBy:
   - KnowledgeTest::aSuiteThatWaitsForAKeypressSaysItNeedsATerminal
 ---
 
@@ -27,13 +27,13 @@ something it did wrong.
 
 A false green is the failure a session cannot see. It is the same shape
 [`R-KNW-049`](knw-049-a-check-that-can-pass-without-reading-anything-says-so.md)
-holds `cglGit` to. It is the reason the condition sits in the entry that offers
-the command rather than one entry away.
+requires of `cglGit`. It is the reason the condition sits in the entry that
+offers the command rather than one entry away.
 
 The entry names what tears the instance down rather than only that it happened.
 The cleanup at the end of every run kills the containers on that run's network.
-So the outcome holds for a run that reaches that cleanup and for no other. A run
-killed earlier, a wait that failed or a wrapper that ended, leaves
+So the outcome is true for a run that reaches that cleanup and for no other. A
+run killed earlier, a wait that failed or a wrapper that ended, leaves
 `ac-web-<suffix>` and `ac-phpfpm-<suffix>` up with the instance still served. A
 session that reads the outcome as unconditional reports a live instance as gone.
 

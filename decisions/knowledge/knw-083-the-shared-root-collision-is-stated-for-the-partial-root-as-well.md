@@ -25,11 +25,11 @@ followed it subdivided `Layouts/` and put its own
   calls, a directory diff of the two partial roots among them, to find out why.
 - The collision is in the tree on every covered major, read in `.checkouts/` at
   the branch heads this worktree carries.
-  `typo3/sysext/fluid_styled_content/Resources/Private/Partials/Header/` holds
-  `All`, `Date`, `Header` and `SubHeader` on 12.4, 13.4, 14.3 and `main`. They
-  are bare `.html` on the first two, `.fluid.html` on the others. Beside them
-  stand `Footer/All`, `Media/`, `Bullets/Type-0` to `Type-2`, `Table/Columns`
-  and `DropIn/`.
+  `typo3/sysext/fluid_styled_content/Resources/Private/Partials/Header/`
+  contains `All`, `Date`, `Header` and `SubHeader` on 12.4, 13.4, 14.3 and
+  `main`. They are bare `.html` on the first two, `.fluid.html` on the others.
+  Beside them stand `Footer/All`, `Media/`, `Bullets/Type-0` to `Type-2`,
+  `Table/Columns` and `DropIn/`.
 - `Header/All` is what renders it, so the failure is not local to the element
   the partial was for. It renders `Header/Header` with `header`, `layout`,
   `positionClass`, `link` and `default`, the same five arguments on 12.4 and on

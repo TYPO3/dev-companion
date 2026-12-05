@@ -27,7 +27,7 @@ name a first hit are the part of it nothing outside their own hint reaches.
   a tool included. A log of the arguments of `find()` through one suite run
   collected them.
 - The perturbation is `D-ANS-115`'s. One term's document frequency rises by `k`
-  carriers with the candidate count held fixed, which takes that term's weight
+  carriers with the candidate count kept fixed, which takes that term's weight
   from `log(N/c)` to `log(N/(c+k))`. Then the suite runs again. It sat as a
   patch on `find()` for the length of the sweep.
 - At `k=1`, the event that made a test red on 2026-08-26, nothing in `HintsTest`
@@ -68,7 +68,7 @@ name a first hit are the part of it nothing outside their own hint reaches.
 - `bin/cli hints:probe` prints no order margin. First place stands before any
   weight read in 358 of the 456 queries, and the rest stand a median 47% apart.
   So it would be a read nobody has a use for.
-- `coveredBy: []`, because a test that holds this ships the perturbation as a
+- `coveredBy: []`, because a test that checks this ships the perturbation as a
   seam in `find()`. That is a sweep's parameter in the answer path, for a read
   taken twice.
 

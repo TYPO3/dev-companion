@@ -166,7 +166,7 @@ final class TermSearch
             }
 
             // A term nothing carries counts as if the square root of the corpus
-            // held it. That is halfway between the rarest term there is and no
+            // contained it. That is halfway between the rarest term there is and no
             // term at all. Nothing can cover it, so what it does is lower the
             // coverage of everything else, and the fraction decides which way
             // that cuts. A weight of nothing let "how do I write a good sonnet"

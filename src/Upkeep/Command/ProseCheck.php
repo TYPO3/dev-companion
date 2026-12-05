@@ -13,8 +13,8 @@ use TYPO3\DevCompanion\Upkeep\Wrap;
 /**
  * What the prose rules in AGENTS.md cost when nothing reads them.
  *
- * A test or a check holds every other rule that file states, and a reader who
- * rereads the paragraph held "one point per sentence". This command counts. It
+ * A test or a check enforces every other rule that file states, and a reader who
+ * rereads the paragraph keeps "one point per sentence". This command counts. It
  * fails on two things: the bold sentence a requirement or a decision opens
  * with, and a sentence in a checked directory over its measure (`D-DOC-070`). It
  * reports the rest, over the three corpora `D-DOC-035` names.
@@ -137,7 +137,7 @@ final class ProseCheck
             static fn(array $table): bool => $table['cell'] > Wrap::COLUMN,
         ));
         Voice::heading($output, sprintf(
-            '%d of %d tables hold a cell no line of %d columns fits',
+            '%d of %d tables contain a cell no line of %d columns fits',
             count($wide),
             count($tables),
             Wrap::COLUMN,

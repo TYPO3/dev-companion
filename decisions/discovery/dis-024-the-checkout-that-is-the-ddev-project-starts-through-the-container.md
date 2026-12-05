@@ -27,10 +27,10 @@ this server are two questions. The installer answered the first with the second.
   entry rewritten by hand to `ddev exec php bin/typo3-dev-companion` answered
   the same lookup whole.
 - **Run again on 2026-09-15** as `InstallerTest`'s new case, an `Installer`
-  built on a project that holds the entrypoint at `bin/` beside a
+  built on a project that has the entrypoint at `bin/` beside a
   `.ddev/config.yaml`. It wrote the absolute path, as the report says.
 - **Composer links no binary of the root package**, so `vendor/bin` and the bin
-  directory hold nothing in the checkout. That is why the read of those two
+  directory contain nothing in the checkout. That is why the read of those two
   answered null and the DDEV branch never ran.
 
 ## Decided
@@ -44,7 +44,7 @@ this server are two questions. The installer answered the first with the second.
   package.
 - **The `${workspaceFolder}` shape gets the same path**, because the answer is
   the entrypoint relative to the project and every branch of `startedBy()` reads
-  it. `D-DIS-016` says which clients that shape holds for.
+  it. `D-DIS-016` says which clients that shape is true for.
 - **The requirement widens by the same case.** `R-DIS-015` names the checkout
   beside the bin directory, and its host-path clause names the project that is
   neither.
@@ -52,7 +52,7 @@ this server are two questions. The installer answered the first with the second.
 ## Assumed
 
 - That a project below this checkout is not one. The prefix comparison answers
-  null for it, and the absolute path stands, which is what held before.
+  null for it, and the absolute path stands, which is what was true before.
 
 ## Wrong if
 

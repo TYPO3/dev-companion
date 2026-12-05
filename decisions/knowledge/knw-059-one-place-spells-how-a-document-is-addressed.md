@@ -19,14 +19,14 @@ literals in classes that had no business with it.
 ## Evidence
 
 - `Result\Prose` built the URI three times from a literal, `Tool\HintLookup`
-  twice, and `Sdk\ResourceHandler` held the constant the other two did not use.
+  twice, and `Sdk\ResourceHandler` had the constant the other two did not use.
 - The two that did not use it may not. `Result\` and `Tool\` are above the SDK
   adapter, and a reach into `Sdk\` for a name would invert that.
 - The id is already the one way a caller reaches a document:
   `Documents::search()`, `read()`, `description()`, `isCoreOnly()`, `forHint()`,
   `TaskIntents`'s rule list, `ScriptLookup`'s one document. That half was
   uniform and stays as it is.
-- What is not a problem of one address is the resource **name**. The SDK holds
+- What is not a problem of one address is the resource **name**. The SDK limits
   it to alphanumerics, underscores and hyphens, so `Server\Factory` flattens the
   id there. That is a protocol constraint rather than a second identifier,
   `D-KNW-058`.

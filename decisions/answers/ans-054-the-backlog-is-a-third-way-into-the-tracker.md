@@ -19,9 +19,9 @@ coveredBy:
 enumeration, and resolves the area a caller names against the project's own
 categories.**
 
-The two ways in that existed both start from something the caller already holds:
-a number, or the words of a report. A triage holds neither. No number finds the
-issue nobody has looked at since 2015, because nobody holds it. No wording finds
+The two ways in that existed both start from something the caller already has: a
+number, or the words of a report. A triage has neither. No number finds the
+issue nobody has looked at since 2015, because nobody has it. No wording finds
 it either, because its wording is the one nobody thought of. This server could
 not answer that question, and it cost the caller a hand written Redmine URL.
 That is the shape `D-FBK-027` names as what earns a tool.
@@ -52,12 +52,12 @@ That is the shape `D-FBK-027` names as what earns a tool.
   identity in all three, and `AGENTS.md` gives two tools with one output schema
   one verb.
 - The record gained `category`, `assignedTo`, `createdOn` and `updatedOn`. Who
-  holds an issue says whether it is free to take; the two dates are the two
+  has an issue says whether it is free to take; the two dates are the two
   different questions a caller asks about age. A search hit answers the four
   empty, because a hit is a title and the fields are not in it.
 - `total` comes back with every page. A caller shown thirty of 2487 that reads
   them as the set has measured the limit rather than the backlog.
-- The tool fetches the categories and holds them for a day, and the source does
+- The tool fetches the categories and keeps them for a day, and the source does
   not carry them. The core can add to a list in the code and nothing reports it,
   and the addition is exactly the subsystem somebody would filter for.
 - A word that matches no category reads nothing and says which areas exist. Sent
@@ -129,5 +129,5 @@ difference and reads the other way round. An enumeration by age is a triage's
 entry point. A duplicate of a defect somebody has just found is at the end
 neither order reaches, because both ascend.
 
-Measured: one area holds 437 open issues against the 26 the routing rests on. So
-a caller sent here for that question reads a fraction of them.
+Measured: one area has 437 open issues against the 26 the routing rests on. So a
+caller sent here for that question reads a fraction of them.

@@ -79,7 +79,7 @@ core's own call.
 - A repository outside the core turns up with a `Build/Scripts/runTests.sh` of
   its own. Then the drop takes the one call that would have answered for it.
 - A fifth intent line arrives core-only and unmarked. The test this entry adds
-  asserts one route, so only a reread holds the population.
+  asserts one route, so only a reread covers the population.
 
 ## Since then
 

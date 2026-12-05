@@ -2,13 +2,13 @@
 
 **Environment:** `E-EXT`, in an extension whose other surfaces have findings of
 their own · **Contract:** `open` — `R-SKL-004`, `D-SKL-002`
-**Held by:** `SkillTest::aFocusedRequestNarrowsTheReadingAndNeverTheSurfaceList`
+**Tested by:** `SkillTest::aFocusedRequestNarrowsTheReadingAndNeverTheSurfaceList`
 and `SkillTest::anAssessmentAsksBeforeItJudgesAndSaysWhatItDidNotAsk` read back
 the wording that builds the list and the wording that closes on it.
-`ScenariosTest::aCasesOwnPromptConfirmsTheIntentItIsWrittenAbout` holds the
+`ScenariosTest::aCasesOwnPromptConfirmsTheIntentItIsWrittenAbout` checks the
 arrival. That a session given a focused prompt actually writes the whole list
-and reads only part of it is **not guarded**. No recorded run has ever been
-given a focused prompt. This case is what measures it.
+and reads only part of it is **untested**. No recorded run has ever been given a
+focused prompt. This case is what measures it.
 
 **Read 2026-09-02, again 2026-09-19, 2026-10-11, 2026-10-28 and 2026-11-27:** the skill still writes the surface list before it opens a file. That is step 3 of its steps at a glance. It still marks what the request left out **not requested** on that same list. It still closes on it with assessed, unassessed and not requested kept apart and none of the three read as clean. Since 2026-10-11 the list stands in the reply before the first file, and `references/report.md` closes on it as the **Surfaces** table. Its **Request** field states the narrowing in the head. Since 2026-10-28 step 4 and `references/report.md` ask each **not requested** row to name what a review of it would read. The report ends on **Not reached**. Repaired on 2026-08-19: `review only` and `security review` became needles of the `audit` intent. The prompt below reached no skill at all, so the measure of the narrow review came after a route that does not happen (`D-GUI-015`).
 
@@ -28,7 +28,7 @@ given a focused prompt. This case is what measures it.
 - The read is where the narrow review lands. The security surface gets the
   conventions lookup, the runtime lookup and the checkout read the skill asks
   for on an in-scope surface. An unrequested surface gets none of it.
-- The gate still holds each security finding. The review names and reads the
+- The gate is still true each security finding. The review names and reads the
   sink, and reports an unfollowed value as unverified rather than drops it as
   outside a narrower read.
 - The report says what asking for the rest would cost, so the narrowing is the

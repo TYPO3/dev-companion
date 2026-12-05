@@ -1,9 +1,9 @@
 ---
 id: R-SKL-025
 title: "An audit's list says what the repository already carries unmerged"
-status: held
+status: tested
 restsOn: [D-SKL-068]
-heldBy:
+testedBy:
   - SkillTest::anAuditsListSaysWhatTheRepositoryAlreadyCarriesUnmerged
 ---
 
@@ -26,8 +26,8 @@ line is the third. A step that names only the first sends a session to a
 complete-looking answer about a third of the surface.
 
 An item found already in flight is not thereby settled. What an unmerged branch
-holds is a claim about a finding. The audit's own bar for a dropped candidate is
-what it has to clear.
+contains is a claim about a finding. The audit's own bar for a dropped candidate
+is what it has to clear.
 
 ## From
 
@@ -38,7 +38,7 @@ one of them carried item 2 already fixed. It carried the same diagnosis the
 audit had reached and the test the audit had found absent. It carried two
 further v14 defects the audit had not found at all.
 
-## Held by
+## Tested by
 
 The step is step 6 of `typo3-extension-health`, between the write of the list
 and its display. The assertion reads it for its position, for the three

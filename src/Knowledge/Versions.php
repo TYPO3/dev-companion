@@ -16,7 +16,7 @@ use TYPO3\DevCompanion\Paths;
  * may not exist on the LTS a site runs. A handover of it anyway produces code
  * that fails at runtime, silently: a translation domain that resolves to
  * nothing, a content column nothing can address. So a statement carries the
- * majors it holds for, and the answer either drops it or renders the range
+ * majors it is true for, and the answer either drops it or renders the range
  * beside it.
  *
  * knowledge/versions.json declares the covered versions, and everything that
@@ -105,7 +105,7 @@ final class Versions
      *
      * Nothing is a legitimate state and not an error. A knowledge base with no
      * installation around it still answers. Then every statement comes back
-     * with the range it holds for instead of a filter by one.
+     * with the range it is true for instead of a filter by one.
      */
     public static function target(?string $stated = null): ?int
     {
@@ -115,7 +115,7 @@ final class Versions
     }
 
     /**
-     * The majors an answer has to hold on at once.
+     * The majors an answer has to be true on at once.
      *
      * One installation runs one version, and for a site project that is the
      * whole question. An extension is the other case. It declares
@@ -336,12 +336,12 @@ final class Versions
     }
 
     /**
-     * Whether a statement bound to [since, until] holds on the target version.
+     * Whether a statement bound to [since, until] is true on the target version.
      *
      * Without a target nothing filters out. The caller gets the range instead,
      * which is the honest answer when nobody said which version this is for.
      */
-    public static function holds(?int $since, ?int $until, ?int $target): bool
+    public static function appliesTo(?int $since, ?int $until, ?int $target): bool
     {
         if ($target === null) {
             return true;
@@ -355,7 +355,7 @@ final class Versions
      * does.
      *
      * Rendered beside the statement rather than woven into it, so the sentence
-     * stays the same sentence on every version it holds for.
+     * stays the same sentence on every version it is true for.
      */
     public static function label(?int $since, ?int $until): string
     {

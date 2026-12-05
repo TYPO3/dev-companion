@@ -11,7 +11,7 @@ use TYPO3\DevCompanion\Upkeep\Checkouts;
 use TYPO3\DevCompanion\Upkeep\Todo;
 
 /**
- * A queue of the test's own, for the cases that need a todo in it to hold.
+ * A queue of the test's own, for the cases that need a todo in it to read.
  *
  * The queue empties, which is not the repository run dry but the state the
  * sightings start from. Three cases opened with `assertNotSame([],
@@ -95,7 +95,7 @@ trait QueuedTodo
     /**
      * The queue this case writes into, made once and pointed at.
      *
-     * Empty rather than a copy of the real one. What these cases hold is what a
+     * Empty rather than a copy of the real one. What these cases contain is what a
      * claim, a release and the order `todo:next` reads do to a queue. Every one
      * of them says which todos are in it first. A copy would make the case
      * depend on what this checkout happens to carry, which is the dependency

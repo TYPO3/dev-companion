@@ -18,18 +18,18 @@ release. A reader believes a wrong signature as readily as a right one.
 ## Which Majors the Question Is About
 
 `typo3_project_describe` reports `coreConstraint`, which is what the package
-requires of `typo3/cms-core`. The code has to hold on that range, and the
+requires of `typo3/cms-core`. The code has to work on that range, and the
 installed version is one point in it. If you judge compatibility against the
 installed version alone, you judge only one of the declared majors.
 
 The knowledge answers already cover all of them. `typo3_hint_lookup` and
-`typo3_task_guide` keep a statement that holds on any declared major and name
+`typo3_task_guide` keep a statement that is true on any declared major and name
 which those are. `targetVersion` narrows to one. None of them reads the core's
 own source. Only that source shows the members and signatures a class has.
 
 The question is per symbol rather than per package. A class that stands on both
 branches can have gained a method on the newer one. A return type can be
-nullable on one side. A constant can hold a different set of entries.
+nullable on one side. A constant can contain a different set of entries.
 
 ## What the Changelog Settles and What It Does Not
 

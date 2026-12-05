@@ -146,12 +146,12 @@ final class EnvironmentCreate
         // two checkouts that ask for an E-SITE ask for one name. Taking it over
         // would stop the other one's environment with no word of it — but only
         // while there is a checkout to take it from. A worktree that made an
-        // environment and was then removed leaves the name held on behalf of a
+        // environment and was then removed leaves the name reserved for a
         // directory nobody can visit, and a refusal in its name is a dead end.
         $registered = Environments::projects()[$project] ?? null;
         if ($registered !== null && Environments::abandoned($registered)) {
             Voice::note($output, sprintf(
-                'DDEV still holds %s for %s, which is not there any more.',
+                'DDEV is still true %s for %s, which is not there any more.',
                 $project,
                 $registered['approot'] === '' ? 'a directory it no longer names' : $registered['approot'],
             ));
@@ -275,7 +275,7 @@ final class EnvironmentCreate
      *
      * Here rather than in the build, because the distribution's
      * `composer create-project` runs into this directory and refuses one that
-     * already holds `packages/`. What that costs is a second `extension:setup`
+     * already contains `packages/`. What that costs is a second `extension:setup`
      * after the build's own, which is seconds — `D-EVI-010`.
      */
     private function ownExtension(OutputInterface $output, string $path): bool

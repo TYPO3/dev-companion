@@ -1,8 +1,8 @@
 ---
 id: R-AUD-006
 title: 'The query language is English'
-status: held
-heldBy:
+status: tested
+testedBy:
   - ScopeTest::theQueryLanguageIsStatedWhereTheCallingAgentReadsIt
 ---
 
@@ -19,7 +19,7 @@ answer back afterwards. That instruction is the entire mitigation for a limit
 nothing else covers, so it stands where an agent reads it. That is a length as
 well as a place, and
 [`R-ANS-013`](../answers/ans-013-the-instructions-fit-what-a-client-keeps.md)
-holds that half. The places are the `instructions` sent at initialize and
+checks that half. The places are the `instructions` sent at initialize and
 `typo3_server_scope` for a client that does not surface them. The third is the
 free-text parameters of the tools that match against prose. This binds what may
 enter `knowledge/` too: a statement in another language is one nothing can find.

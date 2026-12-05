@@ -29,7 +29,7 @@ base used to have in common.
   ([`D-VER-003`](../versions/ver-003-the-fluid-engine-gets-no-version-axis-of-its-own.md)).
 - Its root is a table of contents `Documentation::index()` reads: 189 pages at
   14.3, `Global/If.html` among them. That was the first **Wrong if** of
-  `D-ANS-023` and it did not hold.
+  `D-ANS-023` and it was not true.
 - The pages excerpt. The If page opens with "This ViewHelper implements an
   if/else condition"; the Then page is 184 characters and still says what it is
   for.
@@ -50,9 +50,9 @@ base used to have in common.
   a fifth book is one entry in whichever collection publishes it.
 - The book keeps the title its publisher gives it, "Fluid ViewHelper Reference",
   measured rather than feared — see the fifth piece of evidence.
-- What has to hold on is
+- What has to be true on is
   [`R-DOC-003`](../../requirements/documentation/doc-003-a-viewhelper-question-is-answered-from-the-manual-that-documents-viewhelpers.md),
-  and the two tests under **Covered by** hold it.
+  and the two tests under **Covered by** check it.
 - Not decided here: the tokenizer. `f:if` reaches `Global/Else.html` and not
   `Global/If.html`, because `TermSearch::terms()` drops every word under three
   characters and `then` is a stopword. The lever is `TermSearch`, which the hint
@@ -64,7 +64,7 @@ base used to have in common.
   covered releases ask for.
 - One book more is worth one fetch more per call. The lookup already fetches
   every indexed root before it scores anything.
-- What one afternoon measured holds for questions nobody asked that day.
+- What one afternoon measured is true for questions nobody asked that day.
 
 ## Wrong if
 

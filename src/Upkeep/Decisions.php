@@ -56,7 +56,7 @@ final class Decisions
      * would catch that closes the entry. Everything below that line arrived
      * later than the entry did.
      *
-     * The tests that hold an entry are `coveredBy` in its front matter, because
+     * The tests that check an entry are `coveredBy` in its front matter, because
      * nothing runs over them. Where a test would catch the **Wrong if**, its
      * name is what turns the promise into something the suite keeps. A renamed
      * test then fails a check instead of leaves the claim an orphan.
@@ -132,7 +132,7 @@ final class Decisions
     }
 
     /**
-     * The decisions a test holds, which is what a red one prints.
+     * The decisions a test checks, which is what a red one prints.
      *
      * @return list<array{id: string, title: string, file: string}>
      */
@@ -142,13 +142,13 @@ final class Decisions
     }
 
     /**
-     * Entries that point at this repository's code and that no test holds, most
+     * Entries that point at this repository's code and that no test checks, most
      * references first.
      *
      * Not a defect and nothing fails on it. Most entries here are about process
      * and nothing runs over them. A check that demanded a `coveredBy` would get
      * a test name chosen to satisfy it. What it reports is the one tie that
-     * holds an entry to the code: a test named in `coveredBy` fails when the
+     * checks an entry against the code: a test named in `coveredBy` fails when the
      * behaviour moves.
      *
      * A revoked entry stays out, because no test may declare it, `D-DOC-052`.
@@ -307,10 +307,9 @@ final class Decisions
                 'ref' => $decision['id'],
                 'path' => ($group === '' ? $decision['group'] . '/' : '') . $decision['file'],
                 'says' => sprintf('%s · %s', $decision['title'], $decision['date'])
-                    . ($status === DecisionStatus::Confirmed ? ' · confirmed' : '')
                     . ($decision['revokedBy'] === '' ? '' : ' → ' . $decision['revokedBy']),
             ];
-            $sections[$status?->stillHolds() === false ? self::REVOKED : ($group === '' ? $decision['group'] : '')][] = $entry;
+            $sections[$status?->stillApplies() === false ? self::REVOKED : ($group === '' ? $decision['group'] : '')][] = $entry;
         }
 
         $listing = '';
@@ -392,7 +391,7 @@ final class Decisions
      * something, a date in `readings:` where it changed nothing, `D-DOC-066`.
      *
      * The heading is what this matches, in the one spelling `bin/cli
-     * decisions:check` holds since the 51 bold paragraphs changed. A **Since
+     * decisions:check` checks since the 51 bold paragraphs changed. A **Since
      * then** named inside a sentence is a reference to one and not one.
      *
      * @param list<string> $readings

@@ -1,9 +1,9 @@
 ---
 id: R-PRJ-011
 title: 'A project root is a repository that declares TYPO3'
-status: held
+status: tested
 restsOn: [D-ANS-085]
-heldBy:
+testedBy:
   - InstanceTest::aNamedInstallationThatIsNotThereIsNotWalkedPast
   - InstanceTest::aPackageInsideAnInstalledProjectIsNotTheProjectRoot
   - InstanceTest::aProjectRootIsRecognisedByWhatItsOwnManifestDeclares
@@ -34,7 +34,7 @@ and no console.
 `feedback/2026-08-18-070333` (2026-08-18), a fresh clone of
 `github.com/TYPO3GmbH/blog` with no `vendor/`, no `.build/` and no `config/`.
 `typo3_project_describe` answered `cause: no-installation` and nothing else,
-because the root it found had to hold Composer's installed metadata. The session
-read `composer.json`, `package.json` and `.ddev/config.yaml` out of the checkout
-by hand instead. A wider rule for what counts as a root answers it. `D-ANS-085`
-names a rule that admits too much as the way that goes wrong.
+because the root it found had to contain Composer's installed metadata. The
+session read `composer.json`, `package.json` and `.ddev/config.yaml` out of the
+checkout by hand instead. A wider rule for what counts as a root answers it.
+`D-ANS-085` names a rule that admits too much as the way that goes wrong.

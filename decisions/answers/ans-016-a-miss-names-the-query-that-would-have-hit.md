@@ -4,9 +4,9 @@ title: 'A miss names the query that would have hit'
 date: 2026-08-02
 status: open
 coveredBy:
-  - LabelSearchTest::aQueryNoResourceHoldsWholeIsToldSo
-  - LabelSearchTest::aResourceHoldingNothingNamesTheResourcesThatDo
-  - LabelSearchTest::aResourceHoldingPartOfTheQueryIsNotReplacedByAListing
+  - LabelSearchTest::aQueryNoResourceContainsWholeIsToldSo
+  - LabelSearchTest::aResourceContainingNothingNamesTheResourcesThatDo
+  - LabelSearchTest::aResourceContainingPartOfTheQueryIsNotReplacedByAListing
   - LabelSearchTest::aResourceThatChangedNothingIsNotBlamedForTheMiss
   - LabelSearchTest::anEmptyResultNamesTheLargestPartOfTheQueryThatDoesReach
   - LabelSearchTest::theSubsetThatNarrowsBestComesFirst
@@ -64,7 +64,7 @@ the numbers and stops there.
   subset itself.
 - `R-ANS-006` is where this already stands. "A miss says what there would have
   been to find, and what it names can be asked for outright" is general. Only
-  the hint corpus holds it. The changelog miss names five numbers, and a caller
+  the hint corpus has it. The changelog miss names five numbers, and a caller
   can ask for none of the five.
 - Recorded against the answer rather than against the search. `D-ANS-006` left
   the matcher right and this leaves it right; the gap is between the empty

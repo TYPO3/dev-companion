@@ -1,8 +1,8 @@
 ---
 id: R-DIS-006
 title: 'Nothing is started as a side effect of a lookup'
-status: held
-heldBy:
+status: tested
+testedBy:
   - Typo3CliTest::aDdevProjectThatIsNotRunningIsReported
 ---
 

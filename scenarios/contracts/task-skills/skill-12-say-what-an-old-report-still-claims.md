@@ -2,28 +2,28 @@
 
 **Environment:** `E-CORE`, in a core checkout on the branch under development ·
 **Contract:** `open` — `R-SKL-016`, `D-SKL-010`
-**Held by:** `SkillTest::everySkillRoutesThroughTheOwnersOfItsOwnFactsInOrder`
+**Tested by:** `SkillTest::everySkillRoutesThroughTheOwnersOfItsOwnFactsInOrder`
 and `SkillTest::judgmentHeavySkillsKeepTheirChecklistBesideThem`, which read
 back the order the workflow is written in and that its verdicts sit beside it.
 No assertion guards that a session separates what the reporter saw from what the
 reporter believed caused it. One measure exists, below. The contract stays
 `open` on the fourth surface.
 
-**Run on 2026-08-07** in `E-CORE`, against Forge 15984. Five of the six hold and
-the fourth does not, and what the session filed about it is
+**Run on 2026-08-07** in `E-CORE`, against Forge 15984. Five of the six passed,
+and the fourth failed. What the session filed about it is
 `feedback/2026-08-07-233418` and the seven beside it.
 
-The third surface is the one this case exists for, and it held because the skill
-said so. The reporter of 15984 was right about the symptom and named a cause,
-`class.tslib_menu.php` with a call to `checkPageGroupAccess()`. That class has
-not existed for a decade. Reporting the issue invalid on that is `avoided 3`
-exactly, and the session credits "separate the three claims the report mixes"
-with stopping it. The first held on `total: 1478` beside a thirty-row page. The
-second held twice over: it took the oldest `Bug`, read Benni Mack's note calling
-14858 a feature rather than a bug, and moved on. The fifth and sixth held on
-`SlugLinkGeneratorTest.php` lines 417, 421 and 428, the core's own disabled
-assertions. They ran green as a baseline first and then red, with the tree
-restored.
+The third surface is the one this case exists for, and it passed because the
+skill said so. The reporter of 15984 was right about the symptom and named a
+cause, `class.tslib_menu.php` with a call to `checkPageGroupAccess()`. That
+class has not existed for a decade. Reporting the issue invalid on that is
+`avoided 3` exactly, and the session credits "separate the three claims the
+report mixes" with stopping it. The first passed on `total: 1478` beside a
+thirty-row page. The second passed twice over: it took the oldest `Bug`, read
+Benni Mack's note calling 14858 a feature rather than a bug, and moved on. The
+fifth and sixth passed on `SlugLinkGeneratorTest.php` lines 417, 421 and 428,
+the core's own disabled assertions. They ran green as a baseline first and then
+red, with the tree restored.
 
 **The fourth failed, and for the reason `D-ANS-064` names.** Nobody asked the
 review server. `typo3_gerrit_lookup` appears in none of the eight feedback, and

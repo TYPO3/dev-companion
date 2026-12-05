@@ -15,10 +15,10 @@ corpus, rather than 12, which is its longest title.**
 `TermSearch::score()` weighs a term by how much other text stands around it. 12
 was the value at which no title in the corpus is other text at all. So a page
 titled after its subject and a page with a long event class name as its title
-were worth the same. That held for the one word they share. The class name wins
-every tie it is in, because it carries five more words a query can find. That is
-the crowd dilution exists to answer, switched off by the constant that should
-apply it.
+were worth the same. That was true for the one word they share. The class name
+wins every tie it is in, because it carries five more words a query can find.
+That is the crowd dilution exists to answer, switched off by the constant that
+should apply it.
 
 ## Evidence
 
@@ -74,7 +74,7 @@ apply it.
 - The field weights, which were the other candidate and are now measured. All
   ten pages with `if` carry it in `title`, so a title weight scales all ten
   alike. The page titled `if` stands at 8 of 10 at reference 12 and 4 of 10 at
-  reference 3. That holds under `title` 4, 6 and 8, under `path` 1, and under
+  reference 3. That is true under `title` 4, 6 and 8, under `path` 1, and under
   `manual` 4. Raising `title` to 8 makes the longer ViewHelper query worse — 4
   to 8.
 

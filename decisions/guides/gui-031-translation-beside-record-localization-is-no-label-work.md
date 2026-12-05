@@ -30,14 +30,13 @@ whose paths name none of them gets it `weak`.**
 
 - A list of record localization words in `Domains`. Where the task carries one,
   `Domains::withoutRecordTranslation()` takes every translat… word out before
-  both the domain and the intent match. A word for a label itself, such as
-  `xlf` or `label`, still names the domain.
+  both the domain and the intent match. A word for a label itself, such as `xlf`
+  or `label`, still names the domain.
 - The label intent declares `Resources/Private/Language/` and `.xlf` as its
   paths, the mechanism `D-GUI-028` built. That covers a task that says
-  "translation" with no localization word and a path outside the language
-  files.
-- No domain for record localization. The hints about overlays sit under PHP,
-  TCA and persistence, and the task words already reach them.
+  "translation" with no localization word and a path outside the language files.
+- No domain for record localization. The hints about overlays sit under PHP, TCA
+  and persistence, and the task words already reach them.
 
 ## Assumed
 

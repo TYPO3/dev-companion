@@ -34,7 +34,7 @@ A backend module renders inside an iframe and nothing in this corpus says so.
   answers what an author builds: a root class, its variants, its custom
   properties and markup to write. The session read that description and passed
   the tool over, which is the finding it reported as an unverified assumption.
-  The assumption held.
+  The assumption was true.
 - [writing-a-skill.md](../../documentation/contributing/writing-a-skill.rst)
   keeps backend markup out of a published skill, so
   `skills/typo3-extension-testing/references/playwright.md` cannot carry it
@@ -72,7 +72,7 @@ A backend module renders inside an iframe and nothing in this corpus says so.
 ## Since then
 
 A session read the selectors off the core rather than off the report, and the
-assumption did not hold as written. The two the report named are in the shipped
+assumption was not true as written. The two the report named are in the shipped
 element on every covered major, so the statement needs no bound. The tile
 carries its own class, id and data attributes.
 

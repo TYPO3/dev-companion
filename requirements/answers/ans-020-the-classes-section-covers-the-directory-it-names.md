@@ -1,9 +1,9 @@
 ---
 id: R-ANS-020
 title: 'The Classes section covers the directory it names'
-status: held
+status: tested
 restsOn: [D-ANS-045]
-heldBy:
+testedBy:
   - ProjectTest::aFluidRootIsRenderedAsADirectory
   - ProjectTest::everyDirectoryBelowClassesIsInTheAnswer
 ---
@@ -21,7 +21,7 @@ no other kind, into no total, absent. A caller who checked the section against
 [`D-ANS-008`](../../decisions/answers/ans-008-a-number-a-reader-cannot-reproduce-is-read-as-wrong.md)
 one level up: there it was a number nobody could reproduce, here it is the list.
 
-The same holds for what this answer states with no declaration behind it.
+The same is true for what this answer states with no declaration behind it.
 `fluidRoots` is three `is_dir()` calls. So the line that renders it stands apart
 from the service tags and the middlewares. It says the extension ships the
 directory rather than that it declared a root.
@@ -35,7 +35,7 @@ class in that extension that touches the public-resource URL API the audit asked
 about. Measured against `.checkouts/14.3` the same day, `core` reports 106 of
 the 1508 PHP files below its `Classes/`.
 
-## Held by
+## Tested by
 
 - `ProjectTest::everyDirectoryBelowClassesIsInTheAnswer`, the first half. The
   answer names every directory below `Classes/`, counts a PHP file directly in

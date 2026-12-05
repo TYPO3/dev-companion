@@ -45,10 +45,10 @@ final class CustomElements
         $found = [];
         foreach (self::read() as $element) {
             $tag = (string) $element['tag'];
-            if (!self::holdsOn($element, $target) || $element['demonstratedSince'] === null) {
+            if (!self::appliesOn($element, $target) || $element['demonstratedSince'] === null) {
                 continue;
             }
-            if (!Versions::holds((int) $element['demonstratedSince'], null, $target ?? (int) $element['demonstratedSince'])) {
+            if (!Versions::appliesTo((int) $element['demonstratedSince'], null, $target ?? (int) $element['demonstratedSince'])) {
                 continue;
             }
             foreach ($terms as $term) {
@@ -69,9 +69,9 @@ final class CustomElements
     }
 
     /** @param array<string, mixed> $element */
-    private static function holdsOn(array $element, ?int $target): bool
+    private static function appliesOn(array $element, ?int $target): bool
     {
-        return $target === null || Versions::holds((int) $element['since'], $element['until'] ?? null, $target);
+        return $target === null || Versions::appliesTo((int) $element['since'], $element['until'] ?? null, $target);
     }
 
     /** @return list<string> */

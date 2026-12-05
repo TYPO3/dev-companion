@@ -41,7 +41,7 @@ one a sentence about a tool. A run counted them eleven to one.
 - The room. Measured the same day, the worst assembly — the stale-skills notice
   with nothing excluded — stood at 2026 characters of the 2048
   [`R-ANS-013`](../../requirements/answers/ans-013-the-instructions-fit-what-a-client-keeps.md)
-  holds. The rewrite costs 2 and it stands at 2028.
+  stays met. The rewrite costs 2 and it stands at 2028.
 
 ## Decided
 
@@ -84,8 +84,8 @@ The mood is the whole change.
 
 The last **Decided** bullet stands settled the way this entry left it, and for a
 different reason. The project answer's guides listing already stands at its
-foot, and four sessions have held it while it routed none of them. `D-ANS-091`
-is the account, with what would make the answer the lever after all. On
-2026-08-24 the sentence's second half became the acts to call again at
-(`D-SKL-062`). The mood stays, so the first **Wrong if** still waits on a second
-run of the counted shape.
+foot, and four sessions have had it while it routed none of them. `D-ANS-091` is
+the account, with what would make the answer the lever after all. On 2026-08-24
+the sentence's second half became the acts to call again at (`D-SKL-062`). The
+mood stays, so the first **Wrong if** still waits on a second run of the counted
+shape.

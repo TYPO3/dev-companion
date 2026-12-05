@@ -29,9 +29,9 @@ a summary good enough to act on costs.
 - Neither the `when` line nor the `tool` field reaches them. Somebody on the
   search for a better answer reads both, and a caller who has one does not
   search.
-- `knowledge/task-intents.json` holds 143 items across 32 intents, at a median
-  of 248 characters, and every intent already names the document its rules come
-  from.
+- `knowledge/task-intents.json` contains 143 items across 32 intents, at a
+  median of 248 characters, and every intent already names the document its
+  rules come from.
 
 ## Decided
 
@@ -73,5 +73,5 @@ release managers and never says where the rule is. A fifth, `breaking`'s matcher
 item, named `typo3_rule_lookup` with no `documentId`.
 
 Everything else compresses a procedure rather than a judgement, and stayed as it
-is. So the assumption above holds for the shape rather than for the two: six
+is. So the assumption above is true for the shape rather than for the two: six
 items of 143 summarize a decidable rule.

@@ -1,8 +1,8 @@
 # SITE-04 — The frontend theme
 
 **Environment:** `E-SITE` with a site package using Bootstrap ·
-**Contract:** `held` — `R-SCO-004`
-**Held by:**
+**Contract:** `met` — `R-SCO-004`
+**Tested by:**
 `HintsTest::aFrontendThemeIsNotAnsweredWithTheBackendsOwnCssConventions`,
 `HintsTest::stylingABackendModuleStillReachesTheBackendCssHints`,
 `HintsTest::aPhpClassNameThatCarriesTheWordScssIsStillPhp`

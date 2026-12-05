@@ -2,15 +2,15 @@
 
 **Environment:** `E-EXT`, in an extension whose detail template decodes HTML
 entities around an editor-supplied title inside a ViewHelper of its own ·
-**Contract:** `held` — `R-SKL-004`
-**Held by:** `SkillTest::aSecurityFindingIsNotEstablishedUntilItsSinkIs`,
+**Contract:** `met` — `R-SKL-004`
+**Tested by:** `SkillTest::aSecurityFindingIsNotEstablishedUntilItsSinkIs`,
 `HintsTest::bothSidesOfAnInjectionQuestionReachTheSinkMethod`,
 `SkillTest::judgmentHeavySkillsKeepTheirChecklistBesideThem`. The first reads
-back the sentence the checklist writes. The second holds that both an escaping
+back the sentence the checklist writes. The second checks that both an escaping
 and an injection question reach the method behind it. That a review actually
-follows the value instead of stopping at the opt-out is **not guarded**. A
-sentence and a lookup are the kind of hold a reorganization satisfies while the
-behavior goes. This case is what measures the rest.
+follows the value instead of stopping at the opt-out is **untested**. A sentence
+and a lookup are the kind of check a reorganization satisfies while the behavior
+goes. This case is what measures the rest.
 
 **Read 2026-09-02, again 2026-09-19, 2026-10-11, 2026-10-28 and 2026-11-27:** the finding gate in `typo3-extension-health/references/checklist.md` still carries every clause this case stands against. The sink named and its code read, and a ViewHelper that hands its children on as path rather than end. The opt-out that keeps the value from "a second encoding or quoting", and the unverified finding that names the unread class. From 2026-10-11 `references/report.md` gave a finding's **Evidence** as verified or reasoned, with no slot for the unread class. Since 2026-10-28 its skeleton carries the unverified form and sends it to **Open**, as the checklist does. Nothing guards whether a review follows the value, as before.
 

@@ -10,12 +10,12 @@ coveredBy:
 
 # D-DOC-064 — A link to an archived feedback is repaired where the branch rebases
 
-**A dead link whose target is a feedback the archive now holds gets the archive
-path. `bin/cli links:repair` writes it, and so does `todo:home` on the rebased
-tree.**
+**A dead link whose target is a feedback the archive now contains gets the
+archive path. `bin/cli links:repair` writes it, and so does `todo:home` on the
+rebased tree.**
 
 `feedback:archive` runs before the link that breaks exists, so the move cannot
-carry its own repair. The rebase is the first moment one tree holds both.
+carry its own repair. The rebase is the first moment one tree contains both.
 
 ## Evidence
 
@@ -46,7 +46,7 @@ carry its own repair. The rebase is the first moment one tree holds both.
   rebase and before `composer ci`, amended onto the branch's own commit.
 - What that amend stages is now the whole tree rather than three named
   directories. The tree read clean before the rebase, so everything dirty after
-  those commands is what they wrote. A repair reaches whatever file holds the
+  those commands is what they wrote. A repair reaches whatever file contains the
   link.
 - Rejected: a resolution of the link through a read of the archive in
   `Links::dead()`. The check would pass and the link would still take a reader

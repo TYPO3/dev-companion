@@ -190,14 +190,15 @@ core mono repository. A copy has to correct two attributes.
 
 The testsuite directory becomes this package's own `Tests/Unit/` or
 `Tests/Functional/`. It is relative to the configuration file. So the path above
-holds for a configuration in `Build/`. It is wrong the moment you move the file
-somewhere else.
+is correct for a configuration in `Build/`. It is wrong the moment you move the
+file somewhere else.
 
 The `bootstrap` attribute points into the installed package instead. The two
-bootstraps hold nothing an extension configures — a `Testbase`, `ORIGINAL_ROOT`
-and two directories below `typo3temp/var/`. So do not copy them, because nobody
-updates the copy afterwards. The path above assumes `vendor/` beside `Build/`,
-which is the ordinary layout of a package installed as the Composer root.
+bootstraps contain nothing an extension configures — a `Testbase`,
+`ORIGINAL_ROOT` and two directories below `typo3temp/var/`. So do not copy them,
+because nobody updates the copy afterwards. The path above assumes `vendor/`
+beside `Build/`, which is the ordinary layout of a package installed as the
+Composer root.
 
 You do not choose between the two variants above. The PHPUnit version that the
 package's `typo3/testing-framework` release allows decides it. A configuration
@@ -213,8 +214,8 @@ layouts, and the project decides which:
 - The configuration at the project root, in `Build/`, beside `packages/` and
   `vendor/`. The bootstrap stays `../vendor/typo3/testing-framework/…`. The
   testsuite directory becomes `../packages/<extension key>/Tests/Unit/`. One
-  configuration then covers every package the repository holds, by a directory
-  each.
+  configuration then covers every package the repository contains, by a
+  directory each.
 - The configuration inside the package, in `packages/<extension key>/Build/`.
   The testsuite directory is `../Tests/Unit/` again, and the bootstrap grows:
   `../../../vendor/typo3/testing-framework/…`, because `vendor/` is three

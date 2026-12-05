@@ -67,7 +67,7 @@ repository is `Resolves: #ISSUE_NUMBER`, `Releases: RELEASE_TARGET` and a hard
 failure rather than a wrong default, and the maintainer read it the other way.
 Three audiences reach this server and one of them has a Forge issue.
 
-What holds instead is
+What stands instead is
 [`D-GUI-010`](gui-010-the-commit-workflow-defaults-to-the-repository-most-callers-are-in.md),
 whose **Wrong if** is a different list. What can go wrong now is a core patch
 whose absent trailer nobody names, not a project message nobody can commit. The

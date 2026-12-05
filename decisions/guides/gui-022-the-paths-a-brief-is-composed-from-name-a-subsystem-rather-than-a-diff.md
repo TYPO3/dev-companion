@@ -51,7 +51,7 @@ the judgement of that report established and what it declined to build.
   the sentence came from. `printSummary` prints `Container runtime: <bin>`,
   which is the line the session read.
 - No second session asks for either lever. `bin/cli feedback:list` on 2026-08-27
-  reports 18 open in 4 directories. Neither they nor the archive hold another
+  reports 18 open in 4 directories. Neither they nor the archive contain another
   report of a brief whose items did not bear on a mechanical change.
 
 ## Decided
@@ -112,6 +112,6 @@ Build/git-hooks/commit-msg and
 typo3/sysext/backend/Resources/Private/tsref.xml." The promise is
 [`R-ANS-036`](../../requirements/answers/ans-036-a-suite-list-names-the-paths-no-suite-covers.md).
 
-The second half stays open. On 2026-08-27 `bin/cli feedback:list` held no second
-report of it. The `SITE-11` pairs of November say nothing about a mechanical
-sweep either, so `T-260825-d38d` keeps the change type.
+The second half stays open. On 2026-08-27 `bin/cli feedback:list` listed no
+second report of it. The `SITE-11` pairs of November say nothing about a
+mechanical sweep either, so `T-260825-d38d` keeps the change type.

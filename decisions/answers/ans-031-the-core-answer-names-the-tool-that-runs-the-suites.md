@@ -15,8 +15,8 @@ them.**
 
 So the orphaned half of `feedback/2026-08-01-114807` is step 2 of the ladder,
 queued. A session read that sentence, looked for a runner by hand, and named one
-the checkout does not contain. The answer it held said the suites were not
-there. It did not say where they were.
+the checkout does not contain. The answer it had said the suites were not there.
+It did not say where they were.
 
 ## Evidence
 
@@ -45,8 +45,8 @@ there. It did not say where they were.
 - What it concluded is wrong about the checkout. It reports that it prefers
   "`Build/bin/phpunit` or the project's `Build/phpunit/*` runner with proper
   bootstrap". `/home/benji/projects/typo3-cms` has no `Build/bin/` at all, and
-  `Build/phpunit/` holds four files: `UnitTests.xml`, `FunctionalTests.xml` and
-  a bootstrap for each. None of them is a runner.
+  `Build/phpunit/` contains four files: `UnitTests.xml`, `FunctionalTests.xml`
+  and a bootstrap for each. None of them is a runner.
 - The answer is here, whole.
   `bin/cli hints:probe "run PHPUnit tests in the TYPO3 core checkout"` reaches
   `project-extension-tests`, and `knowledge/test-suite-hints.json` carries the
@@ -65,7 +65,7 @@ there. It did not say where they were.
   `typo3_project_describe` stands in the imperative ("Start every task with"),
   and `typo3_task_guide` in a sentence that describes what it gives. The session
   called the first and reports that it activated no other lookup.
-- The answer it did hold is where the question came up. Re-run on 2026-08-02
+- The answer it did have is where the question came up. Re-run on 2026-08-02
   from the same directory, `typo3_project_describe` opens "core-checkout, TYPO3
   15.0.0-dev, PHP ^8.5 declared and 8.5 in DDEV". Its commands paragraph opens
   "Commands this repository declares — these exist here, the core's testing
@@ -86,16 +86,17 @@ there. It did not say where they were.
 
 ## Decided
 
-- Step 2, delivery. Not 1a, because `knowledge/test-suite-hints.json` holds the
-  invocation and the probe reaches it. Not 1b, because `typo3_test_run_guide` is
-  the tool and `guide` is its verb. Not 3, because the routing entry exists and
-  fired for another model in the same directory on the same patch. It sits
-  behind a tool the task does not go to, which is what step 2 describes.
+- Step 2, delivery. Not 1a, because `knowledge/test-suite-hints.json` contains
+  the invocation and the probe reaches it. Not 1b, because
+  `typo3_test_run_guide` is the tool and `guide` is its verb. Not 3, because the
+  routing entry exists and fired for another model in the same directory on the
+  same patch. It sits behind a tool the task does not go to, which is what step
+  2 describes.
 - The placement is the sentence that names the absence. This is
   [`R-GUI-003`](../../requirements/guides/gui-003-a-guide-points-at-the-tool-that-performs-the-step.md)
   one directory over. A session reads the routing table once at its start, and
   takes the step out of whatever the last answer listed. That requirement covers
-  a brief and `ScopeTest` holds it on briefs alone. A scope answer that names a
+  a brief and `ScopeTest` checks it on briefs alone. A scope answer that names a
   step is the same shape.
 - Queued rather than closed on the spot. It changes `ProjectScope::text()` and
   the assertion in `ProjectTest::theAnswerNamesTheCommandsThatExistHere`, and

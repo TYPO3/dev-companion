@@ -11,7 +11,7 @@ change, the paths and the TYPO3 majors in front of you. It goes down to whether
 this fix owes a changelog entry. Where such a rule stays general it names the
 call that settles it, the branches a Releases: trailer takes among them. The
 answer is a task checklist with the hints and core checks that match. Not only
-for work that ends in a patch. Whether an open bug report still holds is
+for work that ends in a patch. Whether an open bug report is still true is
 changeType "triage", and a review of a body of code is "audit". An audit of a
 project or an extension comes back with the surfaces to write down before the
 first read. A boot of an installation is "operations", and the cause of a defect
@@ -48,7 +48,7 @@ Takes
     # task, because the answer reads every entry here as a file.
     paths: [string]  # optional
     # The TYPO3 version this task is for, for example "13.4" or "14". The answer
-    # leaves out conventions that do not hold there, those the repository needs for
+    # leaves out conventions that are not true there, those the repository needs for
     # another major it declares included. Defaults to every major this repository
     # declares typo3/cms-core for, or to the installation this server started in
     # where there is no declaration.
@@ -90,19 +90,20 @@ Answers with
     changeType: string
     # The TYPO3 major this repository runs — stated by the caller, or read from
     # the installation. Null means no version filtered anything. Where the
-    # repository serves several majors, targetVersions is what the answer holds for.
+    # repository serves several majors, targetVersions is what the answer is true
+    # for.
     targetVersion: integer or null  # optional
-    # Every TYPO3 major the answer holds for. One entry is the ordinary case.
+    # Every TYPO3 major the answer is true for. One entry is the ordinary case.
     # Several mean this repository declares typo3/cms-core for more than one of
-    # them, so the answer keeps a statement that holds on any. Where two statements
-    # about the same subject differ, the difference is the constraint the code lives
-    # under rather than drift. Empty when no version filtered anything.
+    # them, so the answer keeps a statement that is true on any. Where two
+    # statements about the same subject differ, the difference is the constraint the
+    # code lives under rather than drift. Empty when no version filtered anything.
     targetVersions: [integer]  # optional
     domains: [string]
     # One of: core, uncertain, project, extension. Which kind of work the call as a
-    # whole reads as. Anything but core means the answer holds core conventions that
-    # may transfer, not a checklist for the task. Where the paths disagree, scopes
-    # is the answer and this is what the task text alone says.
+    # whole reads as. Anything but core means the answer contains core conventions
+    # that may transfer, not a checklist for the task. Where the paths disagree,
+    # scopes is the answer and this is what the task text alone says.
     scope: string  # optional
     # The kinds of core work recognized in the task text.
     intents:  # optional
@@ -114,17 +115,18 @@ Answers with
         confidence: string
         # When a weakly matched intent applies. Empty for a strong match.
         condition: string
-    # Which of the skills above this project holds an older copy of, read from what
-    # stands published there against what this server writes now. Empty where every
-    # named copy is current, where this server never installed into this project,
-    # and where skills names none. So it is a subset of skills and never a statement
-    # that one is missing. What to do about it is one command, typo3-dev-companion
-    # update, and what it costs is a change to the caller's own checkout.
+    # Which of the skills above this project contains an older copy of, read from
+    # what stands published there against what this server writes now. Empty where
+    # every named copy is current, where this server never installed into this
+    # project, and where skills names none. So it is a subset of skills and never a
+    # statement that one is missing. What to do about it is one command,
+    # typo3-dev-companion update, and what it costs is a change to the caller's own
+    # checkout.
     staleSkills: [string]
     # The task skills that cover the recognized work, named so that a caller who
     # reached this server without one can load it. This server cannot see whether
-    # your project holds a copy, so skillsOwed names the typo3://skill resource it
-    # serves each one at as well. A review, a triage, a boot and a diagnosis name
+    # your project contains a copy, so skillsOwed names the typo3://skill resource
+    # it serves each one at as well. A review, a triage, a boot and a diagnosis name
     # only the workflows that change nothing either. intents still recognizes the
     # kind of change under review, and the workflow that writes one is not the one
     # you are in. Empty means no published skill covers what the brief recognized,
@@ -174,12 +176,12 @@ Answers with
     # is.
     surfacesOwed: string
     # What typo3_hint_lookup answers for these paths, quoted whole and carried here
-    # — the strongest few per group of paths, not everything it holds on them. The
-    # hint a recognized kind of work names first opens the list, fetched by id where
-    # the paths do not reach it. A hint that declares a different kind of repository
-    # from the paths given ranks below the ones that bind them. A rule taken from
-    # one of these belongs to that lookup. So a report that cites it names
-    # typo3_hint_lookup, and a caller who needs more of the subject calls it
+    # — the strongest few per group of paths, not everything it is true on them.
+    # The hint a recognized kind of work names first opens the list, fetched by id
+    # where the paths do not reach it. A hint that declares a different kind of
+    # repository from the paths given ranks below the ones that bind them. A rule
+    # taken from one of these belongs to that lookup. So a report that cites it
+    # names typo3_hint_lookup, and a caller who needs more of the subject calls it
     # directly. omittedHints names what the brief left out.
     hints:
       - id: string
@@ -192,17 +194,17 @@ Answers with
         # artifact and the paths of the mono repository are that case. "project" and
         # "extension" are the mirror. They say what the repository around an
         # installation, or a package on its own, has to do, and what is context
-        # inside the core. Null, the ordinary case, means it holds wherever somebody
-        # writes TYPO3: an API that throws throws in a sitepackage too.
+        # inside the core. Null, the ordinary case, means it is true wherever
+        # somebody writes TYPO3: an API that throws throws in a sitepackage too.
         scope: string or null
         hints:
-          - # The statement itself. It reads the same on every version it holds for;
-            # the range is beside it, never inside it.
+          - # The statement itself. It reads the same on every version it is true
+            # for; the range is beside it, never inside it.
             text: string
-            # First TYPO3 major this holds on. Null means as far back as this
+            # First TYPO3 major this is true on. Null means as far back as this
             # knowledge base reaches.
             since: integer or null
-            # Last TYPO3 major this holds on. Null means it still holds.
+            # Last TYPO3 major this is true on. Null means it is still true.
             until: integer or null
             # The same range as a sentence, empty when the statement binds to no
             # version.
@@ -213,15 +215,15 @@ Answers with
             # changelog artifact and the paths of the mono repository are that case.
             # "project" and "extension" are the mirror. They say what the repository
             # around an installation, or a package on its own, has to do, and what
-            # is context inside the core. Null, the ordinary case, means it holds
+            # is context inside the core. Null, the ordinary case, means it is true
             # wherever somebody writes TYPO3: an API that throws throws in a
             # sitepackage too.
             scope: string or null
-    # Whose the hints are, and whether typo3_hint_lookup holds more of them for
+    # Whose the hints are, and whether typo3_hint_lookup contains more of them for
     # these paths or nothing more. Where no hint matched, the call to make once the
     # paths are known.
     hintsOwed: string
-    # What typo3_hint_lookup also holds for these paths and this brief did not
+    # What typo3_hint_lookup also is true for these paths and this brief did not
     # carry, named rather than counted. A hint declared for another kind of
     # repository is here for that reason rather than for a weak match. Empty means
     # what it carries is everything that matched. A subject listed here and not in
@@ -243,13 +245,13 @@ Answers with
       - documentId: string
         # Title of the knowledge document.
         title: string
-        # The typo3://guides resource that holds the full document.
+        # The typo3://guides resource that contains the full document.
         uri: string
         # Heading of the matched section.
         heading: string
         # The section as the file has it, format included.
         body: string
-        # The TYPO3 majors this section holds for, in words. Empty means every
+        # The TYPO3 majors this section is true for, in words. Empty means every
         # covered major, which is what a section that declares nothing says.
         versions: string  # optional
         # Share of the query terms the section covers, 0 to 1. Zero where no search
@@ -277,7 +279,7 @@ Answers with
         checks: [string]
     # The suites of those same domains that rank strongest against the task text, 4
     # at most. A selection to pick a targeted run from rather than a list to run.
-    # What the task owes in any case is checks above, and neither list holds the
+    # What the task owes in any case is checks above, and neither list contains the
     # other. typo3_test_run_guide called with these paths returns the whole list
     # these come out of.
     testSuites:  # optional
@@ -339,7 +341,7 @@ Answers with
 Answered
 --------
 
-Derived by ``bin/cli tools:index``, and ``bin/cli tools:check`` holds it, the
+Derived by ``bin/cli tools:index``, and ``bin/cli tools:check`` checks it, the
 same as everything above this heading. This tool reads nothing an installation
 contains. What reaches its answer is the bundled knowledge and which TYPO3
 major the caller is on. So what comes back stands in a file rather than in a
@@ -379,7 +381,7 @@ Called with:
 
             Hints:
             The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide.
-            These are everything typo3_hint_lookup matches for these paths, so calling it again by path adds nothing; a subject it holds under another path or id is still a call away.
+            These are everything typo3_hint_lookup matches for these paths, so calling it again by path adds nothing; a subject it contains under another path or id is still a call away.
 
             ### PHP
 
@@ -429,7 +431,7 @@ Called with:
 
             Rules that apply to this task:
 
-            A section carries the range it holds for where it has one. What is bound elsewhere: call typo3_hint_lookup with targetVersion for a convention, and typo3_test_run_guide with targetVersion for a runTests.sh command.
+            A section carries the range it is true for where it has one. What is bound elsewhere: call typo3_hint_lookup with targetVersion for a convention, and typo3_test_run_guide with targetVersion for a runTests.sh command.
 
             ## Deprecations
             Source: TYPO3 Core Commit Message Rules (typo3://guides/core/contribution/commit-messages) — matches 100% of the query terms
@@ -495,7 +497,7 @@ Called with:
             - `CI=true ./Build/Scripts/runTests.sh -s checkRst`
             - `CI=true ./Build/Scripts/runTests.sh -s checkExtensionScannerRst`
 
-            Suites that match this task, strongest first. Each is one to decide about rather than one the list above left out, and typo3_test_run_guide holds the rest for these paths.
+            Suites that match this task, strongest first. Each is one to decide about rather than one the list above left out, and typo3_test_run_guide contains the rest for these paths.
             Before running one: Copy untracked work aside before starting a suite, and a new test file with its fixtures under a `Tests/` directory is exactly that. `runs: unknown` is what most suites carry, and it means nothing here reads what the core's own test code writes into the checkout the container mounts. One session lost four such files during a run and got them back only from a copy it had made on a hunch. Committing is the other way out and is not available to a session working the core's own rules, which is why the copy leads. The script itself removes files only in `-s clean`, `-s cleanBuild`, `-s cleanCache`, `-s cleanRenderedDocumentation` and `-s cleanTests`, so a file missing after any other suite did not go by `runTests.sh`.
             ## checkIntegrityPhp
             `CI=true ./Build/Scripts/runTests.sh -s checkIntegrityPhp`
@@ -535,10 +537,10 @@ Called with:
               Identify the XLF resource already used at the consuming code, then ask typo3_label_lookup with that resource. It applies the installation's resource overrides, but a match from another module or package is not reusable in this context. Where the console cannot be reached it reads the installed package's XLF file instead and says so; only where there is no installation at all is there nothing to ask.
 
             Next lookups for this task:
-            - typo3_commit_message_guide — with workflow="core" and isDeprecation=true, for the keyword and prefix rules a message pushed to Gerrit is held to
+            - typo3_commit_message_guide — with workflow="core" and isDeprecation=true, for the keyword and prefix rules a message pushed to Gerrit must meet
             - typo3_changelog_lookup — for what 14 changed about this area — the first stop when you have not built on it recently, not only a lookup after the fact
             - typo3_hint_lookup — with the concrete file paths, once they are known
-            - typo3_test_run_guide — for the targeted runTests.sh invocation — it lists every suite these domains hold, of which the testSuites above are the strongest few
+            - typo3_test_run_guide — for the targeted runTests.sh invocation — it lists every suite these domains contain, of which the testSuites above are the strongest few
             - typo3_task_guide — again, where the work enters a subject this task did not name — the first file under a test directory, the first run of a check the repository declares, the first branch or commit, the first edit to code or documentation the package ships
             - typo3_feedback_record — when one of these answers was wrong or incomplete
 
@@ -849,7 +851,7 @@ Called with:
                         ]
                     }
                 ],
-                "hintsOwed": "The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide. These are everything typo3_hint_lookup matches for these paths, so calling it again by path adds nothing; a subject it holds under another path or id is still a call away.",
+                "hintsOwed": "The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide. These are everything typo3_hint_lookup matches for these paths, so calling it again by path adds nothing; a subject it contains under another path or id is still a call away.",
                 "omittedHints": [],
                 "omittedHintsOwed": "",
                 "rules": [
@@ -950,7 +952,7 @@ Called with:
                 "nextTools": [
                     {
                         "tool": "typo3_commit_message_guide",
-                        "when": "with workflow=\"core\" and isDeprecation=true, for the keyword and prefix rules a message pushed to Gerrit is held to"
+                        "when": "with workflow=\"core\" and isDeprecation=true, for the keyword and prefix rules a message pushed to Gerrit must meet"
                     },
                     {
                         "tool": "typo3_changelog_lookup",
@@ -962,7 +964,7 @@ Called with:
                     },
                     {
                         "tool": "typo3_test_run_guide",
-                        "when": "for the targeted runTests.sh invocation — it lists every suite these domains hold, of which the testSuites above are the strongest few"
+                        "when": "for the targeted runTests.sh invocation — it lists every suite these domains contain, of which the testSuites above are the strongest few"
                     },
                     {
                         "tool": "typo3_task_guide",
@@ -974,9 +976,9 @@ Called with:
                     }
                 ],
                 "owed": [
-                    "A section carries the range it holds for where it has one. What is bound elsewhere: call typo3_hint_lookup with targetVersion for a convention, and typo3_test_run_guide with targetVersion for a runTests.sh command.",
+                    "A section carries the range it is true for where it has one. What is bound elsewhere: call typo3_hint_lookup with targetVersion for a convention, and typo3_test_run_guide with targetVersion for a runTests.sh command.",
                     "Where the task is the whole procedure rather than the fact you searched for, read the page — typo3_rule_lookup with documentId, which needs no resource list.",
-                    "Suites that match this task, strongest first. Each is one to decide about rather than one the list above left out, and typo3_test_run_guide holds the rest for these paths."
+                    "Suites that match this task, strongest first. Each is one to decide about rather than one the list above left out, and typo3_test_run_guide contains the rest for these paths."
                 ]
             }
 
@@ -1007,7 +1009,7 @@ Called with:
 
             Hints:
             The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide.
-            These are everything typo3_hint_lookup matches for these paths, so calling it again by path adds nothing; a subject it holds under another path or id is still a call away.
+            These are everything typo3_hint_lookup matches for these paths, so calling it again by path adds nothing; a subject it contains under another path or id is still a call away.
 
             ### PHP
 
@@ -1034,7 +1036,7 @@ Called with:
             - `CI=true ./Build/Scripts/runTests.sh -s lintScss`
             - `CI=true ./Build/Scripts/runTests.sh -s build`
 
-            Suites that match this task, strongest first. Each is one to decide about rather than one the list above left out, and typo3_test_run_guide holds the rest for these paths.
+            Suites that match this task, strongest first. Each is one to decide about rather than one the list above left out, and typo3_test_run_guide contains the rest for these paths.
             Before running one: Copy untracked work aside before starting a suite, and a new test file with its fixtures under a `Tests/` directory is exactly that. `runs: unknown` is what most suites carry, and it means nothing here reads what the core's own test code writes into the checkout the container mounts. One session lost four such files during a run and got them back only from a copy it had made on a hunch. Committing is the other way out and is not available to a session working the core's own rules, which is why the copy leads. The script itself removes files only in `-s clean`, `-s cleanBuild`, `-s cleanCache`, `-s cleanRenderedDocumentation` and `-s cleanTests`, so a file missing after any other suite did not go by `runTests.sh`.
             ## listExceptionCodes
             `CI=true ./Build/Scripts/runTests.sh -s listExceptionCodes`
@@ -1078,7 +1080,7 @@ Called with:
             - typo3_component_lookup — before writing backend markup or CSS classes
             - typo3_changelog_lookup — for what 14 changed about this area — the first stop when you have not built on it recently, not only a lookup after the fact
             - typo3_hint_lookup — with the concrete file paths, once they are known
-            - typo3_test_run_guide — for the targeted runTests.sh invocation — it lists every suite these domains hold, of which the testSuites above are the strongest few
+            - typo3_test_run_guide — for the targeted runTests.sh invocation — it lists every suite these domains contain, of which the testSuites above are the strongest few
             - typo3_commit_message_guide — with workflow="core", before committing — the default is a repository of your own and demands no Forge issue or release trailer
             - typo3_task_guide — again, where the work enters a subject this task did not name — the first file under a test directory, the first run of a check the repository declares, the first branch or commit, the first edit to code or documentation the package ships
             - typo3_feedback_record — when one of these answers was wrong or incomplete
@@ -1231,7 +1233,7 @@ Called with:
                         ]
                     }
                 ],
-                "hintsOwed": "The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide. These are everything typo3_hint_lookup matches for these paths, so calling it again by path adds nothing; a subject it holds under another path or id is still a call away.",
+                "hintsOwed": "The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide. These are everything typo3_hint_lookup matches for these paths, so calling it again by path adds nothing; a subject it contains under another path or id is still a call away.",
                 "omittedHints": [],
                 "omittedHintsOwed": "",
                 "rules": [],
@@ -1342,7 +1344,7 @@ Called with:
                     },
                     {
                         "tool": "typo3_test_run_guide",
-                        "when": "for the targeted runTests.sh invocation — it lists every suite these domains hold, of which the testSuites above are the strongest few"
+                        "when": "for the targeted runTests.sh invocation — it lists every suite these domains contain, of which the testSuites above are the strongest few"
                     },
                     {
                         "tool": "typo3_commit_message_guide",
@@ -1358,7 +1360,7 @@ Called with:
                     }
                 ],
                 "owed": [
-                    "Suites that match this task, strongest first. Each is one to decide about rather than one the list above left out, and typo3_test_run_guide holds the rest for these paths."
+                    "Suites that match this task, strongest first. Each is one to decide about rather than one the list above left out, and typo3_test_run_guide contains the rest for these paths."
                 ]
             }
 
@@ -1403,7 +1405,7 @@ Called with:
 
             Hints:
             The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide.
-            A brief carries the 4 strongest per group of paths, which is not everything the lookup holds on them — call it for the rest, by path, with a larger limit, or by id.
+            A brief carries the 4 strongest per group of paths, which is not everything the lookup is true on them — call it for the rest, by path, with a larger limit, or by id.
 
             # For typo3/sysext/core/Classes/Database/Query/QueryBuilder.php
 
@@ -1439,7 +1441,7 @@ Called with:
             - `CI=true ./Build/Scripts/runTests.sh -s functional`
             - `CI=true ./Build/Scripts/runTests.sh -s checkIntegrityPhp`
 
-            Suites that match this task, strongest first. Each is one to decide about rather than one the list above left out, and typo3_test_run_guide holds the rest for these paths.
+            Suites that match this task, strongest first. Each is one to decide about rather than one the list above left out, and typo3_test_run_guide contains the rest for these paths.
             Before running one: Copy untracked work aside before starting a suite, and a new test file with its fixtures under a `Tests/` directory is exactly that. `runs: unknown` is what most suites carry, and it means nothing here reads what the core's own test code writes into the checkout the container mounts. One session lost four such files during a run and got them back only from a copy it had made on a hunch. Committing is the other way out and is not available to a session working the core's own rules, which is why the copy leads. The script itself removes files only in `-s clean`, `-s cleanBuild`, `-s cleanCache`, `-s cleanRenderedDocumentation` and `-s cleanTests`, so a file missing after any other suite did not go by `runTests.sh`.
             ## checkIntegrityPhp
             `CI=true ./Build/Scripts/runTests.sh -s checkIntegrityPhp`
@@ -1464,10 +1466,10 @@ Called with:
             - Add or update the narrowest useful test coverage.
             - Run targeted tests first; broaden to CGL, functional, or npm checks when relevant.
             - Reproduce the bug first, ideally with a failing test that the fix turns green.
-            - Settle which release branches the fix goes to with typo3_commit_message_guide, which names the lines a change of this type takes and says what claiming an older one costs. Whether the defect is on them is your reading, and a checkout holding one branch cannot make it.
+            - Settle which release branches the fix goes to with typo3_commit_message_guide, which names the lines a change of this type takes and says what claiming an older one costs. Whether the defect is on them is your reading, and a checkout containing one branch cannot make it.
             - A bugfix owes a changelog entry only where it changes what an installation renders, is configured by, or has documented, and then it is an Important below typo3/sysext/core/Documentation/Changelog/. Write it into the <lts>.x directory of the oldest branch the Releases: trailer names, and into both .x directories where two maintained lines take the change. The whole rule is one typo3_rule_lookup call with documentId "core/contribution/changelog".
             - Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: find the event that is really dispatched before writing a listener for it. An event class that reads plausibly and is dispatched nowhere is a listener that never runs and throws nothing, which is the failure this task shape has instead of an error.
-            - Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: how a listener is registered is bound to the TYPO3 line and is not stated here: typo3_hint_lookup with id=events-extension-points carries both mechanisms with the versions each holds on, and a package serving two majors gets both from it.
+            - Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: how a listener is registered is bound to the TYPO3 line and is not stated here: typo3_hint_lookup with id=events-extension-points carries both mechanisms with the versions each applies to, and a package serving two majors gets both from it.
             - Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: say what happens when another listener has already run. Ordering is declared or it is not there, and a listener that quietly assumes it goes first is correct until somebody installs a second extension.
             - Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: a hook is not the fallback. Where a subsystem still has hook-based extension points that is a fact about that subsystem — ask its own hint with the intent, and take the narrower event where there is one.
             - Write the commit message with typo3_commit_message_guide and workflow="core": summarize the changed behavior, the affected area and the commands you ran, and it hands back a draft that carries the keyword, the trailers and the wrapping.
@@ -1490,7 +1492,7 @@ Called with:
             - typo3_hint_lookup — with id=events-extension-points, for the registration each covered line has and what an event class owes its listeners
             - typo3_extension_describe — for what the extension dispatching the event already registers
             - typo3_changelog_lookup — for what 14 changed about this area — the first stop when you have not built on it recently, not only a lookup after the fact
-            - typo3_test_run_guide — for the targeted runTests.sh invocation — it lists every suite these domains hold, of which the testSuites above are the strongest few
+            - typo3_test_run_guide — for the targeted runTests.sh invocation — it lists every suite these domains contain, of which the testSuites above are the strongest few
             - typo3_commit_message_guide — with workflow="core", before committing — the default is a repository of your own and demands no Forge issue or release trailer
             - typo3_task_guide — again, where the work enters a subject this task did not name — the first file under a test directory, the first run of a check the repository declares, the first branch or commit, the first edit to code or documentation the package ships
             - typo3_feedback_record — when one of these answers was wrong or incomplete
@@ -1665,7 +1667,7 @@ Called with:
                         ]
                     }
                 ],
-                "hintsOwed": "The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide. A brief carries the 4 strongest per group of paths, which is not everything the lookup holds on them — call it for the rest, by path, with a larger limit, or by id.",
+                "hintsOwed": "The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide. A brief carries the 4 strongest per group of paths, which is not everything the lookup is true on them — call it for the rest, by path, with a larger limit, or by id.",
                 "omittedHints": [
                     {
                         "id": "events-extension-points",
@@ -1755,10 +1757,10 @@ Called with:
                     "Add or update the narrowest useful test coverage.",
                     "Run targeted tests first; broaden to CGL, functional, or npm checks when relevant.",
                     "Reproduce the bug first, ideally with a failing test that the fix turns green.",
-                    "Settle which release branches the fix goes to with typo3_commit_message_guide, which names the lines a change of this type takes and says what claiming an older one costs. Whether the defect is on them is your reading, and a checkout holding one branch cannot make it.",
+                    "Settle which release branches the fix goes to with typo3_commit_message_guide, which names the lines a change of this type takes and says what claiming an older one costs. Whether the defect is on them is your reading, and a checkout containing one branch cannot make it.",
                     "A bugfix owes a changelog entry only where it changes what an installation renders, is configured by, or has documented, and then it is an Important below typo3/sysext/core/Documentation/Changelog/. Write it into the <lts>.x directory of the oldest branch the Releases: trailer names, and into both .x directories where two maintained lines take the change. The whole rule is one typo3_rule_lookup call with documentId \"core/contribution/changelog\".",
                     "Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: find the event that is really dispatched before writing a listener for it. An event class that reads plausibly and is dispatched nowhere is a listener that never runs and throws nothing, which is the failure this task shape has instead of an error.",
-                    "Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: how a listener is registered is bound to the TYPO3 line and is not stated here: typo3_hint_lookup with id=events-extension-points carries both mechanisms with the versions each holds on, and a package serving two majors gets both from it.",
+                    "Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: how a listener is registered is bound to the TYPO3 line and is not stated here: typo3_hint_lookup with id=events-extension-points carries both mechanisms with the versions each applies to, and a package serving two majors gets both from it.",
                     "Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: say what happens when another listener has already run. Ordering is declared or it is not there, and a listener that quietly assumes it goes first is correct until somebody installs a second extension.",
                     "Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: a hook is not the fallback. Where a subsystem still has hook-based extension points that is a fact about that subsystem — ask its own hint with the intent, and take the narrower event where there is one.",
                     "Write the commit message with typo3_commit_message_guide and workflow=\"core\": summarize the changed behavior, the affected area and the commands you ran, and it hands back a draft that carries the keyword, the trailers and the wrapping."
@@ -1804,7 +1806,7 @@ Called with:
                     },
                     {
                         "tool": "typo3_test_run_guide",
-                        "when": "for the targeted runTests.sh invocation — it lists every suite these domains hold, of which the testSuites above are the strongest few"
+                        "when": "for the targeted runTests.sh invocation — it lists every suite these domains contain, of which the testSuites above are the strongest few"
                     },
                     {
                         "tool": "typo3_commit_message_guide",
@@ -1820,6 +1822,6 @@ Called with:
                     }
                 ],
                 "owed": [
-                    "Suites that match this task, strongest first. Each is one to decide about rather than one the list above left out, and typo3_test_run_guide holds the rest for these paths."
+                    "Suites that match this task, strongest first. Each is one to decide about rather than one the list above left out, and typo3_test_run_guide contains the rest for these paths."
                 ]
             }

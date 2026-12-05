@@ -1,8 +1,8 @@
 ---
 id: R-COD-001
 title: 'Every entrypoint is driven by a test that goes through it'
-status: held
-heldBy:
+status: tested
+testedBy:
   - EntrypointTest::helpNamesTheCommandsAndTheClientsTheyTake
   - StdioServerTest::theServerAnnouncesItselfWithItsBoundary
   - UpkeepTest::everyReadingCommandRuns
@@ -15,8 +15,8 @@ finished until it has one.**
 
 A unit test reaches a class at a time, and that is the half of a command it
 cannot see. That is which arguments dispatch to it, which autoloader finds it,
-and what it resolves the paths it reads from. A test can hold a command to every
-rule it has while nobody can reach the command.
+and what it resolves the paths it reads from. A test can check a command against
+every rule it has while nobody can reach the command.
 
 ## From
 

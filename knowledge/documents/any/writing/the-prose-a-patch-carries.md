@@ -24,7 +24,7 @@ about the ones you keep.
 ## Say What Is
 
 Open on the statement. A sentence that starts with a denial makes the reader
-hold two things.
+keep two things in mind.
 
 - Rejected: "The expression is not the client's: it is handed over in the
   validation rule."
@@ -41,7 +41,7 @@ the comment exists to carry.
 
 ## One Thought per Sentence
 
-Where a sentence needs a colon, a dash or a semicolon to hold its second half,
+Where a sentence needs a colon, a dash or a semicolon to join its second half,
 it is two sentences. A colon introduces a list or a definition. It does not
 deliver a punchline.
 

@@ -87,7 +87,7 @@ Takes
     # one call: pass the package's Classes directory with the version and the type.
     paths: [string]  # optional
     # Maximum number of entries. Raise it to list a version and a type whole. The
-    # largest covered major holds 128 deprecations, and that sweep is one call
+    # largest covered major contains 128 deprecations, and that sweep is one call
     # rather than one per tag.
     limit: integer  # optional
 
@@ -249,9 +249,9 @@ The answer carries exactly one of these sets of fields:
 Answered
 --------
 
-Recorded on 2026-10-28 by ``bin/cli tools:record``. Of two working directories,
+Recorded on 2026-12-05 by ``bin/cli tools:record``. Of two working directories,
 because what this server answers depends on the one a client stands in. Neither
-fills the whole surface. Answered against core-checkout, TYPO3 14.3.8-dev, the
+fills the whole surface. Answered against core-checkout, TYPO3 14.3.11-dev, the
 14.3 core checkout below .checkouts/. Its console is out of reach:
 <installation> has no TYPO3 console — none of bin/typo3, vendor/bin/typo3
 exists. Its dependencies are not installed — vendor/autoload.php is not there
@@ -261,7 +261,7 @@ console answers. The tools that declare ``answeredBy`` carry an answer from
 each, under a heading that names which. Every other answer comes from the first
 alone, because nothing in it would differ. Nothing checks what is below this
 heading; everything above it is derived from the class that answers the call,
-and ``bin/cli tools:check`` holds it.
+and ``bin/cli tools:check`` checks it.
 
 changelog: hit
 ~~~~~~~~~~~~~~
@@ -397,7 +397,8 @@ From the 14.3 core checkout
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109438-ExtTablesPhpInExtensions.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109438-ExtTablesPhpInExtensions.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     }
                 ],
                 "versions": [
@@ -606,7 +607,8 @@ From the fixture installation
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109438-ExtTablesPhpInExtensions.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109438-ExtTablesPhpInExtensions.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     }
                 ],
                 "versions": [
@@ -660,7 +662,9 @@ From the 14.3 core checkout
 
         .. code-block:: text
 
-            392 of the 982 entries narrowed by version and type are tagged "FullyScanned" — showing the first 20:
+            397 of the 990 entries narrowed by version and type are tagged "FullyScanned" — showing the first 20:
+            - 15.0 Deprecation: TcaSchemaCapability::RestrictionWebMount (#110086) — removed in v16.0
+              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount.html — PHP-API, FullyScanned, ext:core
             - 15.0 Deprecation: StringUtility::multibyteStringPad() method (#110202) — removed in v16.0
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110202-StringUtilityMultibyteStringPad.html — PHP-API, FullyScanned, ext:core
             - 15.0 Deprecation: DataHandler->setCorrelationId() (#110285) — removed in v16.0
@@ -677,6 +681,14 @@ From the 14.3 core checkout
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110966-PathUtilityBasenameDirnameAndPathinfo.html — PHP-API, FullyScanned, ext:core
             - 15.0 Deprecation: BackendUtility::getModuleData() (#111116)
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111116-BackendUtilityGetModuleData.html — Backend, PHP-API, FullyScanned, ext:backend
+            - 15.0 Deprecation: Module access gates (#111236) — removed in v16.0
+              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111236-ModuleAccessGates.html — Backend, PHP-API, FullyScanned, ext:backend
+            - 15.0 Deprecation: DataHandler->clear_cacheCmd() (#111298)
+              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111298-DataHandlerClearCacheCmd.html — PHP-API, FullyScanned, ext:core
+            - 15.0 Deprecation: LanguageAspect::OVERLAYS_ON (#111326) — removed in v16.0
+              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111326-LanguageAspectOverlaysOn.html — PHP-API, FullyScanned, ext:core
+            - 15.0 Deprecation: Deprecate hooks for page permissions (#111328)
+              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111328-PagePermissionHooks.html — Backend, PHP-API, FullyScanned, ext:core
             - 14.3 Deprecation: Lowlevel DatabaseIntegrityCheck class (#107931) — removed in v15.0
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-107931-LowlevelDatabaseIntegrityCheck.html — PHP-API, FullyScanned, ext:lowlevel
             - 14.3 Deprecation: BackendUtility item list label methods (#109519) — removed in v15.0
@@ -691,18 +703,8 @@ From the 14.3 core checkout
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109551-GeneralUtilityGetIndpEnv.html — PHP-API, FullyScanned, ext:core
             - 14.2 Deprecation: BackendUserAuthentication::recordEditAccessInternals() and $errorMsg (#108568)
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108568-BackendUserAuthenticationRecordEditAccessInternals.html — PHP-API, FullyScanned, ext:core
-            - 14.2 Deprecation: BackendUtility TSconfig-related methods (#108761) — removed in v15.0
-              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108761-BackendUtilityTSconfigMethods.html — PHP-API, FullyScanned, ext:backend
-            - 14.2 Deprecation: BackendUtility localization-related methods (#108810) — removed in v15.0
-              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108810-BackendUtilityLocalizationMethods.html — PHP-API, FullyScanned, ext:backend
-            - 14.2 Deprecation: ExtensionManagementUtility::addFieldsToUserSettings (#108843) — removed in v15.0
-              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108843-ExtensionManagementUtilityAddFieldsToUserSettings.html — PHP-API, FullyScanned, ext:core
-            - 14.2 Deprecation: Deprecate PageRenderer->addInlineLanguageDomain() (#108963)
-              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108963-DeprecatePageRenderer-addInlineLanguageDomain.html — Backend, JavaScript, FullyScanned, ext:backend
-            - 14.2 Deprecation: Move language:update command and events to EXT:core (#109027) — removed in v15
-              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-109027-MoveLanguageUpdateCommandAndEventsToEXTcore.html — CLI, PHP-API, FullyScanned, ext:install
 
-            Read the file for the description and the migration, or ask again with the name of one entry as the query, such as "Deprecation-110202-StringUtilityMultibyteStringPad". That reaches the one entry and carries its migration section whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you.
+            Read the file for the description and the migration, or ask again with the name of one entry as the query, such as "Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount". That reaches the one entry and carries its migration section whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you.
             An entry marked manual is what docs.typo3.org renders today, after every merge, and it links by URL. For a major that is not released yet it is still being written. An identifier search reaches it by the PHP classes and methods it names, and by no other identifier.
             A deprecated API keeps working until the next major release. An entry that states a removal version overrides that, and some state one more than a major away. An empty removal is what the entry states, not a promise that no removal is planned.
 
@@ -712,7 +714,7 @@ From the 14.3 core checkout
 
             {
                 "query": "",
-                "matchCount": 392,
+                "matchCount": 397,
                 "matchedIn": "name",
                 "tags": [
                     "Backend",
@@ -776,6 +778,24 @@ From the 14.3 core checkout
                     {
                         "type": "Deprecation",
                         "version": "15.0",
+                        "issue": "110086",
+                        "title": "TcaSchemaCapability::RestrictionWebMount",
+                        "name": "Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount",
+                        "removal": "16.0",
+                        "migration": "",
+                        "tags": [
+                            "PHP-API",
+                            "FullyScanned",
+                            "ext:core"
+                        ],
+                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount.html",
+                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount.html",
+                        "publishedIn": "manual",
+                        "touches": []
+                    },
+                    {
+                        "type": "Deprecation",
+                        "version": "15.0",
                         "issue": "110202",
                         "title": "StringUtility::multibyteStringPad() method",
                         "name": "Deprecation-110202-StringUtilityMultibyteStringPad",
@@ -788,7 +808,8 @@ From the 14.3 core checkout
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110202-StringUtilityMultibyteStringPad.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110202-StringUtilityMultibyteStringPad.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -805,7 +826,8 @@ From the 14.3 core checkout
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110285-DataHandlerSetCorrelationId.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110285-DataHandlerSetCorrelationId.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -822,7 +844,8 @@ From the 14.3 core checkout
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110334-AbstractXmlSitemapDataProvider.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110334-AbstractXmlSitemapDataProvider.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -839,7 +862,8 @@ From the 14.3 core checkout
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110347-LazyLoadingProxyAndLazyObjectStorage.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110347-LazyLoadingProxyAndLazyObjectStorage.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -857,7 +881,8 @@ From the 14.3 core checkout
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110477-CommandRegistryGetSchedulableCommands.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110477-CommandRegistryGetSchedulableCommands.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -875,7 +900,8 @@ From the 14.3 core checkout
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110762-ResourceStorageGetStorageRecord.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110762-ResourceStorageGetStorageRecord.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -892,7 +918,8 @@ From the 14.3 core checkout
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110966-PathUtilityBasenameDirnameAndPathinfo.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110966-PathUtilityBasenameDirnameAndPathinfo.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -910,7 +937,82 @@ From the 14.3 core checkout
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111116-BackendUtilityGetModuleData.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111116-BackendUtilityGetModuleData.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
+                    },
+                    {
+                        "type": "Deprecation",
+                        "version": "15.0",
+                        "issue": "111236",
+                        "title": "Module access gates",
+                        "name": "Deprecation-111236-ModuleAccessGates",
+                        "removal": "16.0",
+                        "migration": "",
+                        "tags": [
+                            "Backend",
+                            "PHP-API",
+                            "FullyScanned",
+                            "ext:backend"
+                        ],
+                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111236-ModuleAccessGates.html",
+                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111236-ModuleAccessGates.html",
+                        "publishedIn": "manual",
+                        "touches": []
+                    },
+                    {
+                        "type": "Deprecation",
+                        "version": "15.0",
+                        "issue": "111298",
+                        "title": "DataHandler->clear_cacheCmd()",
+                        "name": "Deprecation-111298-DataHandlerClearCacheCmd",
+                        "removal": "",
+                        "migration": "",
+                        "tags": [
+                            "PHP-API",
+                            "FullyScanned",
+                            "ext:core"
+                        ],
+                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111298-DataHandlerClearCacheCmd.html",
+                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111298-DataHandlerClearCacheCmd.html",
+                        "publishedIn": "manual",
+                        "touches": []
+                    },
+                    {
+                        "type": "Deprecation",
+                        "version": "15.0",
+                        "issue": "111326",
+                        "title": "LanguageAspect::OVERLAYS_ON",
+                        "name": "Deprecation-111326-LanguageAspectOverlaysOn",
+                        "removal": "16.0",
+                        "migration": "",
+                        "tags": [
+                            "PHP-API",
+                            "FullyScanned",
+                            "ext:core"
+                        ],
+                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111326-LanguageAspectOverlaysOn.html",
+                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111326-LanguageAspectOverlaysOn.html",
+                        "publishedIn": "manual",
+                        "touches": []
+                    },
+                    {
+                        "type": "Deprecation",
+                        "version": "15.0",
+                        "issue": "111328",
+                        "title": "Deprecate hooks for page permissions",
+                        "name": "Deprecation-111328-PagePermissionHooks",
+                        "removal": "",
+                        "migration": "",
+                        "tags": [
+                            "Backend",
+                            "PHP-API",
+                            "FullyScanned",
+                            "ext:core"
+                        ],
+                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111328-PagePermissionHooks.html",
+                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111328-PagePermissionHooks.html",
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -927,7 +1029,8 @@ From the 14.3 core checkout
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-107931-LowlevelDatabaseIntegrityCheck.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-107931-LowlevelDatabaseIntegrityCheck.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -944,7 +1047,8 @@ From the 14.3 core checkout
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109519-BackendUtilityItemListLabelMethods.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109519-BackendUtilityItemListLabelMethods.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -961,7 +1065,8 @@ From the 14.3 core checkout
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109523-GeneralUtilityIsOnCurrentHostWithoutRequest.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109523-GeneralUtilityIsOnCurrentHostWithoutRequest.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -978,7 +1083,8 @@ From the 14.3 core checkout
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109544-GeneralUtilitySanitizeLocalUrlWithoutRequest.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109544-GeneralUtilitySanitizeLocalUrlWithoutRequest.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -995,7 +1101,8 @@ From the 14.3 core checkout
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109548-GeneralUtilityLocationHeaderUrlWithoutRequest.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109548-GeneralUtilityLocationHeaderUrlWithoutRequest.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -1012,7 +1119,8 @@ From the 14.3 core checkout
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109551-GeneralUtilityGetIndpEnv.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109551-GeneralUtilityGetIndpEnv.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -1029,94 +1137,8 @@ From the 14.3 core checkout
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108568-BackendUserAuthenticationRecordEditAccessInternals.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108568-BackendUserAuthenticationRecordEditAccessInternals.html",
-                        "publishedIn": "manual"
-                    },
-                    {
-                        "type": "Deprecation",
-                        "version": "14.2",
-                        "issue": "108761",
-                        "title": "BackendUtility TSconfig-related methods",
-                        "name": "Deprecation-108761-BackendUtilityTSconfigMethods",
-                        "removal": "15.0",
-                        "migration": "",
-                        "tags": [
-                            "PHP-API",
-                            "FullyScanned",
-                            "ext:backend"
-                        ],
-                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108761-BackendUtilityTSconfigMethods.html",
-                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108761-BackendUtilityTSconfigMethods.html",
-                        "publishedIn": "manual"
-                    },
-                    {
-                        "type": "Deprecation",
-                        "version": "14.2",
-                        "issue": "108810",
-                        "title": "BackendUtility localization-related methods",
-                        "name": "Deprecation-108810-BackendUtilityLocalizationMethods",
-                        "removal": "15.0",
-                        "migration": "",
-                        "tags": [
-                            "PHP-API",
-                            "FullyScanned",
-                            "ext:backend"
-                        ],
-                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108810-BackendUtilityLocalizationMethods.html",
-                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108810-BackendUtilityLocalizationMethods.html",
-                        "publishedIn": "manual"
-                    },
-                    {
-                        "type": "Deprecation",
-                        "version": "14.2",
-                        "issue": "108843",
-                        "title": "ExtensionManagementUtility::addFieldsToUserSettings",
-                        "name": "Deprecation-108843-ExtensionManagementUtilityAddFieldsToUserSettings",
-                        "removal": "15.0",
-                        "migration": "",
-                        "tags": [
-                            "PHP-API",
-                            "FullyScanned",
-                            "ext:core"
-                        ],
-                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108843-ExtensionManagementUtilityAddFieldsToUserSettings.html",
-                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108843-ExtensionManagementUtilityAddFieldsToUserSettings.html",
-                        "publishedIn": "manual"
-                    },
-                    {
-                        "type": "Deprecation",
-                        "version": "14.2",
-                        "issue": "108963",
-                        "title": "Deprecate PageRenderer->addInlineLanguageDomain()",
-                        "name": "Deprecation-108963-DeprecatePageRenderer-addInlineLanguageDomain",
-                        "removal": "",
-                        "migration": "",
-                        "tags": [
-                            "Backend",
-                            "JavaScript",
-                            "FullyScanned",
-                            "ext:backend"
-                        ],
-                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108963-DeprecatePageRenderer-addInlineLanguageDomain.html",
-                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108963-DeprecatePageRenderer-addInlineLanguageDomain.html",
-                        "publishedIn": "manual"
-                    },
-                    {
-                        "type": "Deprecation",
-                        "version": "14.2",
-                        "issue": "109027",
-                        "title": "Move language:update command and events to EXT:core",
-                        "name": "Deprecation-109027-MoveLanguageUpdateCommandAndEventsToEXTcore",
-                        "removal": "15",
-                        "migration": "",
-                        "tags": [
-                            "CLI",
-                            "PHP-API",
-                            "FullyScanned",
-                            "ext:install"
-                        ],
-                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-109027-MoveLanguageUpdateCommandAndEventsToEXTcore.html",
-                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-109027-MoveLanguageUpdateCommandAndEventsToEXTcore.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     }
                 ],
                 "versions": [
@@ -1196,7 +1218,7 @@ From the 14.3 core checkout
                 ],
                 "removalRule": "A deprecated API keeps working until the next major release. An entry that states a removal version overrides that, and some state one more than a major away. An empty removal is what the entry states, not a promise that no removal is planned.",
                 "owed": [
-                    "Read the file for the description and the migration, or ask again with the name of one entry as the query, such as \"Deprecation-110202-StringUtilityMultibyteStringPad\". That reaches the one entry and carries its migration section whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you."
+                    "Read the file for the description and the migration, or ask again with the name of one entry as the query, such as \"Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount\". That reaches the one entry and carries its migration section whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you."
                 ]
             }
 
@@ -1209,7 +1231,9 @@ From the fixture installation
 
         .. code-block:: text
 
-            142 of the 284 entries narrowed by version and type are tagged "FullyScanned" — showing the first 20:
+            147 of the 292 entries narrowed by version and type are tagged "FullyScanned" — showing the first 20:
+            - 15.0 Deprecation: TcaSchemaCapability::RestrictionWebMount (#110086) — removed in v16.0
+              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount.html — PHP-API, FullyScanned, ext:core
             - 15.0 Deprecation: StringUtility::multibyteStringPad() method (#110202) — removed in v16.0
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110202-StringUtilityMultibyteStringPad.html — PHP-API, FullyScanned, ext:core
             - 15.0 Deprecation: DataHandler->setCorrelationId() (#110285) — removed in v16.0
@@ -1226,6 +1250,14 @@ From the fixture installation
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110966-PathUtilityBasenameDirnameAndPathinfo.html — PHP-API, FullyScanned, ext:core
             - 15.0 Deprecation: BackendUtility::getModuleData() (#111116)
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111116-BackendUtilityGetModuleData.html — Backend, PHP-API, FullyScanned, ext:backend
+            - 15.0 Deprecation: Module access gates (#111236) — removed in v16.0
+              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111236-ModuleAccessGates.html — Backend, PHP-API, FullyScanned, ext:backend
+            - 15.0 Deprecation: DataHandler->clear_cacheCmd() (#111298)
+              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111298-DataHandlerClearCacheCmd.html — PHP-API, FullyScanned, ext:core
+            - 15.0 Deprecation: LanguageAspect::OVERLAYS_ON (#111326) — removed in v16.0
+              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111326-LanguageAspectOverlaysOn.html — PHP-API, FullyScanned, ext:core
+            - 15.0 Deprecation: Deprecate hooks for page permissions (#111328)
+              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111328-PagePermissionHooks.html — Backend, PHP-API, FullyScanned, ext:core
             - 14.3 Deprecation: Lowlevel DatabaseIntegrityCheck class (#107931) — removed in v15.0
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-107931-LowlevelDatabaseIntegrityCheck.html — PHP-API, FullyScanned, ext:lowlevel
             - 14.3 Deprecation: BackendUtility item list label methods (#109519) — removed in v15.0
@@ -1240,18 +1272,8 @@ From the fixture installation
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109551-GeneralUtilityGetIndpEnv.html — PHP-API, FullyScanned, ext:core
             - 14.2 Deprecation: BackendUserAuthentication::recordEditAccessInternals() and $errorMsg (#108568)
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108568-BackendUserAuthenticationRecordEditAccessInternals.html — PHP-API, FullyScanned, ext:core
-            - 14.2 Deprecation: BackendUtility TSconfig-related methods (#108761) — removed in v15.0
-              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108761-BackendUtilityTSconfigMethods.html — PHP-API, FullyScanned, ext:backend
-            - 14.2 Deprecation: BackendUtility localization-related methods (#108810) — removed in v15.0
-              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108810-BackendUtilityLocalizationMethods.html — PHP-API, FullyScanned, ext:backend
-            - 14.2 Deprecation: ExtensionManagementUtility::addFieldsToUserSettings (#108843) — removed in v15.0
-              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108843-ExtensionManagementUtilityAddFieldsToUserSettings.html — PHP-API, FullyScanned, ext:core
-            - 14.2 Deprecation: Deprecate PageRenderer->addInlineLanguageDomain() (#108963)
-              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108963-DeprecatePageRenderer-addInlineLanguageDomain.html — Backend, JavaScript, FullyScanned, ext:backend
-            - 14.2 Deprecation: Move language:update command and events to EXT:core (#109027) — removed in v15
-              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-109027-MoveLanguageUpdateCommandAndEventsToEXTcore.html — CLI, PHP-API, FullyScanned, ext:install
 
-            Read the file for the description and the migration, or ask again with the name of one entry as the query, such as "Deprecation-110202-StringUtilityMultibyteStringPad". That reaches the one entry and carries its migration section whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you.
+            Read the file for the description and the migration, or ask again with the name of one entry as the query, such as "Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount". That reaches the one entry and carries its migration section whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you.
             An entry marked manual is what docs.typo3.org renders today, after every merge, and it links by URL. For a major that is not released yet it is still being written. An identifier search reaches it by the PHP classes and methods it names, and by no other identifier.
             A deprecated API keeps working until the next major release. An entry that states a removal version overrides that, and some state one more than a major away. An empty removal is what the entry states, not a promise that no removal is planned.
 
@@ -1261,7 +1283,7 @@ From the fixture installation
 
             {
                 "query": "",
-                "matchCount": 142,
+                "matchCount": 147,
                 "matchedIn": "name",
                 "tags": [
                     "Backend",
@@ -1308,6 +1330,24 @@ From the fixture installation
                     {
                         "type": "Deprecation",
                         "version": "15.0",
+                        "issue": "110086",
+                        "title": "TcaSchemaCapability::RestrictionWebMount",
+                        "name": "Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount",
+                        "removal": "16.0",
+                        "migration": "",
+                        "tags": [
+                            "PHP-API",
+                            "FullyScanned",
+                            "ext:core"
+                        ],
+                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount.html",
+                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount.html",
+                        "publishedIn": "manual",
+                        "touches": []
+                    },
+                    {
+                        "type": "Deprecation",
+                        "version": "15.0",
                         "issue": "110202",
                         "title": "StringUtility::multibyteStringPad() method",
                         "name": "Deprecation-110202-StringUtilityMultibyteStringPad",
@@ -1320,7 +1360,8 @@ From the fixture installation
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110202-StringUtilityMultibyteStringPad.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110202-StringUtilityMultibyteStringPad.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -1337,7 +1378,8 @@ From the fixture installation
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110285-DataHandlerSetCorrelationId.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110285-DataHandlerSetCorrelationId.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -1354,7 +1396,8 @@ From the fixture installation
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110334-AbstractXmlSitemapDataProvider.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110334-AbstractXmlSitemapDataProvider.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -1371,7 +1414,8 @@ From the fixture installation
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110347-LazyLoadingProxyAndLazyObjectStorage.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110347-LazyLoadingProxyAndLazyObjectStorage.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -1389,7 +1433,8 @@ From the fixture installation
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110477-CommandRegistryGetSchedulableCommands.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110477-CommandRegistryGetSchedulableCommands.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -1407,7 +1452,8 @@ From the fixture installation
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110762-ResourceStorageGetStorageRecord.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110762-ResourceStorageGetStorageRecord.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -1424,7 +1470,8 @@ From the fixture installation
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110966-PathUtilityBasenameDirnameAndPathinfo.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110966-PathUtilityBasenameDirnameAndPathinfo.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -1442,7 +1489,82 @@ From the fixture installation
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111116-BackendUtilityGetModuleData.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111116-BackendUtilityGetModuleData.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
+                    },
+                    {
+                        "type": "Deprecation",
+                        "version": "15.0",
+                        "issue": "111236",
+                        "title": "Module access gates",
+                        "name": "Deprecation-111236-ModuleAccessGates",
+                        "removal": "16.0",
+                        "migration": "",
+                        "tags": [
+                            "Backend",
+                            "PHP-API",
+                            "FullyScanned",
+                            "ext:backend"
+                        ],
+                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111236-ModuleAccessGates.html",
+                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111236-ModuleAccessGates.html",
+                        "publishedIn": "manual",
+                        "touches": []
+                    },
+                    {
+                        "type": "Deprecation",
+                        "version": "15.0",
+                        "issue": "111298",
+                        "title": "DataHandler->clear_cacheCmd()",
+                        "name": "Deprecation-111298-DataHandlerClearCacheCmd",
+                        "removal": "",
+                        "migration": "",
+                        "tags": [
+                            "PHP-API",
+                            "FullyScanned",
+                            "ext:core"
+                        ],
+                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111298-DataHandlerClearCacheCmd.html",
+                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111298-DataHandlerClearCacheCmd.html",
+                        "publishedIn": "manual",
+                        "touches": []
+                    },
+                    {
+                        "type": "Deprecation",
+                        "version": "15.0",
+                        "issue": "111326",
+                        "title": "LanguageAspect::OVERLAYS_ON",
+                        "name": "Deprecation-111326-LanguageAspectOverlaysOn",
+                        "removal": "16.0",
+                        "migration": "",
+                        "tags": [
+                            "PHP-API",
+                            "FullyScanned",
+                            "ext:core"
+                        ],
+                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111326-LanguageAspectOverlaysOn.html",
+                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111326-LanguageAspectOverlaysOn.html",
+                        "publishedIn": "manual",
+                        "touches": []
+                    },
+                    {
+                        "type": "Deprecation",
+                        "version": "15.0",
+                        "issue": "111328",
+                        "title": "Deprecate hooks for page permissions",
+                        "name": "Deprecation-111328-PagePermissionHooks",
+                        "removal": "",
+                        "migration": "",
+                        "tags": [
+                            "Backend",
+                            "PHP-API",
+                            "FullyScanned",
+                            "ext:core"
+                        ],
+                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111328-PagePermissionHooks.html",
+                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111328-PagePermissionHooks.html",
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -1459,7 +1581,8 @@ From the fixture installation
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-107931-LowlevelDatabaseIntegrityCheck.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-107931-LowlevelDatabaseIntegrityCheck.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -1476,7 +1599,8 @@ From the fixture installation
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109519-BackendUtilityItemListLabelMethods.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109519-BackendUtilityItemListLabelMethods.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -1493,7 +1617,8 @@ From the fixture installation
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109523-GeneralUtilityIsOnCurrentHostWithoutRequest.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109523-GeneralUtilityIsOnCurrentHostWithoutRequest.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -1510,7 +1635,8 @@ From the fixture installation
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109544-GeneralUtilitySanitizeLocalUrlWithoutRequest.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109544-GeneralUtilitySanitizeLocalUrlWithoutRequest.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -1527,7 +1653,8 @@ From the fixture installation
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109548-GeneralUtilityLocationHeaderUrlWithoutRequest.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109548-GeneralUtilityLocationHeaderUrlWithoutRequest.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -1544,7 +1671,8 @@ From the fixture installation
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109551-GeneralUtilityGetIndpEnv.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109551-GeneralUtilityGetIndpEnv.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     },
                     {
                         "type": "Deprecation",
@@ -1561,94 +1689,8 @@ From the fixture installation
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108568-BackendUserAuthenticationRecordEditAccessInternals.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108568-BackendUserAuthenticationRecordEditAccessInternals.html",
-                        "publishedIn": "manual"
-                    },
-                    {
-                        "type": "Deprecation",
-                        "version": "14.2",
-                        "issue": "108761",
-                        "title": "BackendUtility TSconfig-related methods",
-                        "name": "Deprecation-108761-BackendUtilityTSconfigMethods",
-                        "removal": "15.0",
-                        "migration": "",
-                        "tags": [
-                            "PHP-API",
-                            "FullyScanned",
-                            "ext:backend"
-                        ],
-                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108761-BackendUtilityTSconfigMethods.html",
-                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108761-BackendUtilityTSconfigMethods.html",
-                        "publishedIn": "manual"
-                    },
-                    {
-                        "type": "Deprecation",
-                        "version": "14.2",
-                        "issue": "108810",
-                        "title": "BackendUtility localization-related methods",
-                        "name": "Deprecation-108810-BackendUtilityLocalizationMethods",
-                        "removal": "15.0",
-                        "migration": "",
-                        "tags": [
-                            "PHP-API",
-                            "FullyScanned",
-                            "ext:backend"
-                        ],
-                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108810-BackendUtilityLocalizationMethods.html",
-                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108810-BackendUtilityLocalizationMethods.html",
-                        "publishedIn": "manual"
-                    },
-                    {
-                        "type": "Deprecation",
-                        "version": "14.2",
-                        "issue": "108843",
-                        "title": "ExtensionManagementUtility::addFieldsToUserSettings",
-                        "name": "Deprecation-108843-ExtensionManagementUtilityAddFieldsToUserSettings",
-                        "removal": "15.0",
-                        "migration": "",
-                        "tags": [
-                            "PHP-API",
-                            "FullyScanned",
-                            "ext:core"
-                        ],
-                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108843-ExtensionManagementUtilityAddFieldsToUserSettings.html",
-                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108843-ExtensionManagementUtilityAddFieldsToUserSettings.html",
-                        "publishedIn": "manual"
-                    },
-                    {
-                        "type": "Deprecation",
-                        "version": "14.2",
-                        "issue": "108963",
-                        "title": "Deprecate PageRenderer->addInlineLanguageDomain()",
-                        "name": "Deprecation-108963-DeprecatePageRenderer-addInlineLanguageDomain",
-                        "removal": "",
-                        "migration": "",
-                        "tags": [
-                            "Backend",
-                            "JavaScript",
-                            "FullyScanned",
-                            "ext:backend"
-                        ],
-                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108963-DeprecatePageRenderer-addInlineLanguageDomain.html",
-                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108963-DeprecatePageRenderer-addInlineLanguageDomain.html",
-                        "publishedIn": "manual"
-                    },
-                    {
-                        "type": "Deprecation",
-                        "version": "14.2",
-                        "issue": "109027",
-                        "title": "Move language:update command and events to EXT:core",
-                        "name": "Deprecation-109027-MoveLanguageUpdateCommandAndEventsToEXTcore",
-                        "removal": "15",
-                        "migration": "",
-                        "tags": [
-                            "CLI",
-                            "PHP-API",
-                            "FullyScanned",
-                            "ext:install"
-                        ],
-                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-109027-MoveLanguageUpdateCommandAndEventsToEXTcore.html",
-                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-109027-MoveLanguageUpdateCommandAndEventsToEXTcore.html",
-                        "publishedIn": "manual"
+                        "publishedIn": "manual",
+                        "touches": []
                     }
                 ],
                 "versions": [
@@ -1675,7 +1717,7 @@ From the fixture installation
                 ],
                 "removalRule": "A deprecated API keeps working until the next major release. An entry that states a removal version overrides that, and some state one more than a major away. An empty removal is what the entry states, not a promise that no removal is planned.",
                 "owed": [
-                    "Read the file for the description and the migration, or ask again with the name of one entry as the query, such as \"Deprecation-110202-StringUtilityMultibyteStringPad\". That reaches the one entry and carries its migration section whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you."
+                    "Read the file for the description and the migration, or ask again with the name of one entry as the query, such as \"Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount\". That reaches the one entry and carries its migration section whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you."
                 ]
             }
 
@@ -1700,7 +1742,7 @@ From the 14.3 core checkout
         .. code-block:: text
 
             No changelog entry in this installation carries all of "quantumflux".
-            A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed still holds is typo3_documentation_lookup with targetVersion; whether a core patch of your own owes an entry is typo3_rule_lookup with documentId "core/contribution/changelog".
+            A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with targetVersion; whether a core patch of your own owes an entry is typo3_rule_lookup with documentId "core/contribution/changelog".
             15.0, 14.3, 14.3.x, 14.2, 14.1, 14.0, 13.4, 13.4.x, 13.3, 13.2, 13.1, 13.0, 12.4, 12.4.x, 12.3, 12.2, 12.1, 12.0 are read from docs.typo3.org — what it renders today, after every merge, which for a major that is not released yet is still being written. This installation ships 14.3, 14.3.x, 14.2, 14.1, 14.0, 13.4, 13.4.x, 13.3 and older.
 
     .. tab:: Data
@@ -1796,7 +1838,7 @@ From the 14.3 core checkout
                     }
                 ],
                 "owed": [
-                    "A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed still holds is typo3_documentation_lookup with targetVersion; whether a core patch of your own owes an entry is typo3_rule_lookup with documentId \"core/contribution/changelog\"."
+                    "A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with targetVersion; whether a core patch of your own owes an entry is typo3_rule_lookup with documentId \"core/contribution/changelog\"."
                 ]
             }
 
@@ -1810,7 +1852,7 @@ From the fixture installation
         .. code-block:: text
 
             No changelog entry in this installation carries all of "quantumflux".
-            A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed still holds is typo3_documentation_lookup with targetVersion; whether a core patch of your own owes an entry is typo3_rule_lookup with documentId "core/contribution/changelog".
+            A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with targetVersion; whether a core patch of your own owes an entry is typo3_rule_lookup with documentId "core/contribution/changelog".
             15.0, 14.3, 14.3.x, 14.2, 14.1, 14.0, 13.4, 13.4.x, 13.3, 13.2, 13.1, 13.0, 12.4, 12.4.x, 12.3, 12.2, 12.1, 12.0 are read from docs.typo3.org — what it renders today, after every merge, which for a major that is not released yet is still being written. This installation ships 14.3 and older.
 
     .. tab:: Data
@@ -1853,6 +1895,6 @@ From the fixture installation
                     }
                 ],
                 "owed": [
-                    "A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed still holds is typo3_documentation_lookup with targetVersion; whether a core patch of your own owes an entry is typo3_rule_lookup with documentId \"core/contribution/changelog\"."
+                    "A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with targetVersion; whether a core patch of your own owes an entry is typo3_rule_lookup with documentId \"core/contribution/changelog\"."
                 ]
             }

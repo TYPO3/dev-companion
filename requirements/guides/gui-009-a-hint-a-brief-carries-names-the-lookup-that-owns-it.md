@@ -1,9 +1,9 @@
 ---
 id: R-GUI-009
 title: 'A hint a brief carries names the lookup that owns it'
-status: held
+status: tested
 restsOn: [D-GUI-007]
-heldBy:
+testedBy:
   - HintsTest::aBriefThatCarriedEverythingDoesNotSendTheCallerBackForMore
   - HintsTest::theHintsABriefCarriesNameTheLookupTheyCameFrom
 ---

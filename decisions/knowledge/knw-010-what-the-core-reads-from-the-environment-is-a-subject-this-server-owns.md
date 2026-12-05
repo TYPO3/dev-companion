@@ -28,13 +28,14 @@ from it.
   values and secrets from environment variables" — and `R-KNW-032` states the
   same half. No file below `knowledge/` or `skills/` contains `%env(`, `getenv`
   or `TYPO3_CONTEXT`.
-- The TYPO3 claim holds on all four covered branches. `SystemEnvironmentBuilder`
-  reads `TYPO3_CONTEXT`, `TYPO3_PATH_ROOT` and `TYPO3_PATH_APP`, each also in a
-  `REDIRECT_` form and the context also as `HTTP_TYPO3_CONTEXT`. `%env()` is a
-  YAML placeholder resolved by `YamlFileLoader` through `EnvVariableProcessor`
-  and `EnvPlaceholderProcessor`, so it reaches site configuration and services
-  rather than `config/system/`. `TYPO3_ENCRYPTION_KEY` occurs nowhere in
-  `typo3/sysext/` on 12.4, 13.4 or 14.3.
+- The TYPO3 claim is true on all four covered branches.
+  `SystemEnvironmentBuilder` reads `TYPO3_CONTEXT`, `TYPO3_PATH_ROOT` and
+  `TYPO3_PATH_APP`, each also in a `REDIRECT_` form and the context also as
+  `HTTP_TYPO3_CONTEXT`. `%env()` is a YAML placeholder resolved by
+  `YamlFileLoader` through `EnvVariableProcessor` and `EnvPlaceholderProcessor`,
+  so it reaches site configuration and services rather than `config/system/`.
+  `TYPO3_ENCRYPTION_KEY` occurs nowhere in `typo3/sysext/` on 12.4, 13.4 or
+  14.3.
 - On `main` it occurs once, in
   `Changelog/15.0/Breaking-110319-EncryptionKeyCheckedBeforeLoadingExtLocalconf.rst`,
   as the project's own `getenv('TYPO3_ENCRYPTION_KEY')` in the migration

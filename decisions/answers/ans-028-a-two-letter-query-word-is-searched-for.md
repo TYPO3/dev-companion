@@ -96,7 +96,7 @@ short. Moving it means the list has to do its own.
   the version numbers `12` and `13` a prompt names. None of them moved an answer
   in the sweep, which is weaker evidence than it looks. It says they cost
   nothing, not that they earn anything.
-- What one afternoon measured holds for questions nobody asked that day. The
+- What one afternoon measured is true for questions nobody asked that day. The
   manual half of it ran against 14.3 as published that day.
 
 ## Wrong if
@@ -112,9 +112,9 @@ short. Moving it means the list has to do its own.
   answer with the TCA checkbox pages.
 - The hint and prose corpora turn out to have stayed the same only because their
   fields are long. A term nothing carries counts as if the square root of the
-  corpus held it. So an admitted word the corpus has no answer for lowers the
-  coverage of everything beside it. `record id uid field` returns three hints
-  where it returned five.
+  corpus applied to it. So an admitted word the corpus has no answer for lowers
+  the coverage of everything beside it. `record id uid field` returns three
+  hints where it returned five.
 
 ## Since then
 
@@ -122,9 +122,9 @@ The half this entry left to the todo stands, and it is
 [`D-ANS-032`](ans-032-the-manual-ranking-is-diluted-by-an-ordinary-titles-length.md).
 `Documentation::UNDILUTED_WORDS` is 3, picked against the 41 scenario prompts
 and the seven queries this repository already asserts an answer for, rather than
-against `f:if`. Both numbers this entry recorded from that measurement held. The
-page titled after the tag is fourth for both queries at a reference of 3, and
-all 41 prompts change. What it does not reach is the last of the tie. Three of
-the ten pages have the title `if`, no length reference separates identical
-titles, and the page is fourth rather than first. The lever that remains is the
-`f:` prefix. `f:or` and `f:then` stay in the todo, unchanged.
+against `f:if`. Both numbers this entry recorded from that measurement were
+true. The page titled after the tag is fourth for both queries at a reference of
+3, and all 41 prompts change. What it does not reach is the last of the tie.
+Three of the ten pages have the title `if`, no length reference separates
+identical titles, and the page is fourth rather than first. The lever that
+remains is the `f:` prefix. `f:or` and `f:then` stay in the todo, unchanged.

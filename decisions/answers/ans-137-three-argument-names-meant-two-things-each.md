@@ -11,7 +11,7 @@ coveredBy:
 
 **A read of every input property across the tools at once found three names that
 each covered two concepts. The rest of what looked uneven is a rule that
-holds.**
+applies.**
 
 ## Evidence
 

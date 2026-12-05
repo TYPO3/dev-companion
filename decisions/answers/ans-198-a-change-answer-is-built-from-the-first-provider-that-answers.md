@@ -52,8 +52,8 @@ of the six ways in Forger serves, measured against its API on 2026-11-27.
 
 ## Wrong if
 
-- A caller acts on an empty `commit` from a Forger answer as if the checkout
-  holds the wrong revision. Then a list answer needs the commit from the review
+- A caller acts on an empty `commit` from a Forger answer as if the checkout has
+  the wrong revision. Then a list answer needs the commit from the review
   server.
 - Forger serves the commit, the owner's address or a reviewer filter. Then the
   ways in it does not serve today move to it.

@@ -29,9 +29,9 @@ and its mechanism was not.
   `PublishingConfiguration::__construct()` falls back to `'auto'` only where
   neither an argument nor that setting supplies a value. It resolves `'auto'` to
   `link` under a development context and to `mirror` otherwise.
-- **So the report's mechanism is wrong and its conclusion holds.** It names the
-  functional test instance as what pins the value. What pins it is the core's
-  own shipped default, which a test instance inherits like any other
+- **So the report's mechanism is wrong and its conclusion is true.** It names
+  the functional test instance as what pins the value. What pins it is the
+  core's own shipped default, which a test instance inherits like any other
   installation. The symlink publisher is active either way.
 - **The second fact it names is there.** `ResourcePublishingContext` sets
   `isSourcePublic` from

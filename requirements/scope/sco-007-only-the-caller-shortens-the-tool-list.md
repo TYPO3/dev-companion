@@ -1,9 +1,9 @@
 ---
 id: R-SCO-007
 title: 'Only the caller shortens the tool list'
-status: held
+status: tested
 restsOn: [D-AUD-004]
-heldBy:
+testedBy:
   - ExcludedToolsTest
 ---
 
@@ -29,10 +29,10 @@ happened twice on a patch and six times on a test task (`E-SITE`, 2026-08-02).
 Weighed and removed under
 [`D-AUD-004`](../../decisions/audience/aud-004-every-client-is-offered-every-tool.md).
 
-## Held by
+## Tested by
 
-- `ExcludedToolsTest` in full. It holds that no kind of repository shortens the
-  list. It holds that a core-shaped task from a project gets its answer and the
-  tool it routes to. It holds that the scope both the tool answer and the
-  resource index build from routes to nothing excluded. It holds that nobody can
-  exclude the tool that explains a short list
+- `ExcludedToolsTest` in full. It checks that no kind of repository shortens the
+  list. It checks that a core-shaped task from a project gets its answer and the
+  tool it routes to. It checks that the scope both the tool answer and the
+  resource index build from routes to nothing excluded. It checks that nobody
+  can exclude the tool that explains a short list

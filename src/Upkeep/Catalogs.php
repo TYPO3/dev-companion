@@ -10,7 +10,7 @@ use TYPO3\DevCompanion\Paths;
  * The bundled catalogs below knowledge/catalog/, as they are on disk.
  *
  * Read rather than validated. `components:check`, `references:check` and
- * `system-extensions:check` hold what a catalog says to the core checkouts, and
+ * `system-extensions:check` check what a catalog says against the core checkouts, and
  * `components:paths` to one checkout of the caller's own. All four start here.
  */
 final class Catalogs

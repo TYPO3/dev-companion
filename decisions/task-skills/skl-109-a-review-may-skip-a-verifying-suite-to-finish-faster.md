@@ -18,12 +18,13 @@ reasons, and speed is the fourth. Its `Not run:` line names the reason.**
 ## Evidence
 
 - The fourth `REVIEW-03` run of 2026-10-28 (`scenarios/runs/REVIEW-03.json`) ran
-  headless in the worktree that holds the patch. It left `phpstan`, `lintPhp`
+  headless in the worktree that contains the patch. It left `phpstan`, `lintPhp`
   and the full unit and functional suites unrun, each labelled "by my own
   choice, not a valid reason". The first **Wrong if** of `D-SKL-106` fired for
   the second time, after three rewordings of the same section.
 - The same run gave "nobody was there to ask" for `e2e` and `unitJavascript`.
-  That reason is for a review where no worktree holds the patch, and one stood.
+  That reason is for a review where no worktree contains the patch, and one
+  stood.
 - The maintainer answered on 2026-10-28: a review may skip a suite to finish
   faster, and it notes each skip.
 - The fifth `REVIEW-03` run of 2026-10-28 skipped `functional` for speed, and
@@ -37,7 +38,7 @@ reasons, and speed is the fourth. Its `Not run:` line names the reason.**
 - The closed list keeps its three reasons and takes a fourth: the review skipped
   the suite to finish faster. A narrower suite that passed and a scope the
   session chose are that reason, under its name.
-- The skill says that the third reason is false where a worktree holds the
+- The skill says that the third reason is false where a worktree contains the
   patch. A suite left unrun there takes the fourth.
 - A skip for speed takes no question. The question stays the gate for a worktree
   the review would create, as `D-SKL-102` has it. A review creates no worktree

@@ -21,8 +21,8 @@ dropped. That is five review findings and an HTTP 500 on every page.
 - `feedback/2026-08-17-211306`. A build of a v14 demo site over 22
   `typo3_hint_lookup` calls, from a trace of its own transcript rather than from
   recall. It followed roughly half the neighbour ids it got. Two answers named
-  `project-build-and-scripts`, the session fetched it after the work, and it
-  held the answer to five of a reviewer's ten findings. An answer named
+  `project-build-and-scripts`, the session fetched it after the work, and it had
+  the answer to five of a reviewer's ten findings. An answer named
   `page-content-areas`, the session skipped it, and fetched it three calls later
   to diagnose the HTTP 500 it would have prevented.
 - The corpus today: 139 hints, of which 37 close on another hint's id, and 6 of
@@ -64,10 +64,10 @@ dropped. That is five review findings and an HTTP 500 on every page.
   pointer at it. A pointer that names a consequence the pointed-at hint denies
   is worse than the list it replaced. The reader who follows it arrives at the
   contradiction.
-- No requirement yet. What must hold from now on is what the counter-case leaves
-  open. Does a neighbour reference owe a consequence at all, or only where the
-  neighbour guards a failure. A requirement that asserts it today would be one
-  sentence ahead of its evidence.
+- No requirement yet. What must be true from now on is what the counter-case
+  leaves open. Does a neighbour reference owe a consequence at all, or only
+  where the neighbour guards a failure. A requirement that asserts it today
+  would be one sentence ahead of its evidence.
 - The card goes up to `normal`. The cost has a measure and the report names the
   same mechanism twice. But that is from one session rather than from two, which
   is what keeps it off `high`.
@@ -91,9 +91,10 @@ dropped. That is five review findings and an HTTP 500 on every page.
 - The six get their rewrite and a session reports that it skipped one anyway
   with the consequence in front of it. Then the wording is not the lever, where
   the offer sits is, and this is step 5 against `D-KNW-032` rather than step 4.
-- The correction to `page-content-areas` holds only for an identifier the layout
-  never declared, and a declared column that is empty renders quietly after all.
-  The pointer would then warn about a trap on the path the reader is not on.
+- The correction to `page-content-areas` is true only for an identifier the
+  layout never declared, and a declared column that is empty renders quietly
+  after all. The pointer would then warn about a trap on the path the reader is
+  not on.
 - A session reports the opposite cost: a pointer written as a warning followed
   into a hint the task did not need, crowding the limit. That is the second
   **Wrong if** of `D-KNW-032` from this side.

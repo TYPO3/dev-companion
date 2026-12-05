@@ -32,7 +32,7 @@ this settles.
   seconds, in three lines of text. The data validates against the tool's own
   output schema with zero errors. `ToolContractTest` asserts non-empty text,
   non-empty data and schema validity. A host out of reach changes which path the
-  test validates, not whether the assertion holds.
+  test validates, not whether the assertion is true.
 - What it costs when the host does answer: one table of contents per manual at
   14.3, 162 KB, 43 KB and 34 KB. Plus one request per result, and one more for
   the page. The search entry passes `limit: 3` rather than the default 6, so a
@@ -81,7 +81,7 @@ this settles.
   its schema rather than in a skip list around it.
 - The suite has to run where nothing may leave the network, or the host starts
   to refuse this user agent. Then the calls come out again, and the option to
-  take is the skip list rather than the second table. One place that holds every
+  take is the skip list rather than the second table. One place that lists every
   call is worth more than one place that validates every call.
 - Somebody re-runs the recording while the host is down and the page silently
   goes back to no answer. The head says which day it is of and says nothing
@@ -94,7 +94,7 @@ this settles.
 
 The three calls are still in the shared table and the suite is green on them.
 `typo3_documentation_lookup` answered `answered` for a live 14.3 search on
-2026-08-23. The third call, the version outside the covered ones, is what holds
+2026-08-23. The third call, the version outside the covered ones, is what covers
 the other half of the schema and never reaches the network at all.
 
 None of the four **Wrong if** has fired. No CI run has gone red on these.

@@ -8,7 +8,7 @@ coveredBy:
   - ExtensionTest::anIconBelowResourcesIsWhatSilencesTheRootOne
   - ExtensionTest::declaringOneOfTheTwoFieldsStillReadsTheFile
   - ExtensionTest::theRenamedFileBesideItIsWhatSilencesTheOldOne
-  - HintsTest::noHintStatesSomethingThatOnlyHoldsOnOneBranch
+  - HintsTest::noHintStatesSomethingThatOnlyAppliesOnOneBranch
   - ProjectTest::theDeprecatedFilesBlockNamesEveryPredicateItLookedAt
   - ProjectTest::theOrientationAnswerCarriesTheVerdictForTheRepositorysOwnExtensions
 ---
@@ -28,7 +28,7 @@ line beside four files nothing is wrong with, and says nothing about either.
   `Registration files: ext_localconf.php, ext_tables.php, ext_tables.sql, ext_emconf.php, Configuration/Services.yaml, Configuration/JavaScriptModules.php`.
   The two predicates are in the answer as a file listing, and
   `ext_localconf.php` beside them carries nothing.
-- Both predicates hold, read at their trigger sites in `.checkouts/14.3`.
+- Both predicates are true, read at their trigger sites in `.checkouts/14.3`.
   `Configuration\Extension\ExtTablesFactory` raises `E_USER_DEPRECATED` in
   `createCacheEntry()` and in `loadSingleExtTablesFiles()` for every active
   package that has an `ext_tables.php` and is not `isFrameworkType()`.
@@ -81,11 +81,11 @@ line beside four files nothing is wrong with, and says nothing about either.
 
 - ~~The statement turns out unwritable where it has to go. A hint binds by major
   integer, because `since` and `until` carry `12` to `15` across all of
-  `knowledge/`. `#109438` holds from 14.3, so `since: 14` is false for 14.0 to
-  14.2. `HintsTest::noHintStatesSomethingThatOnlyHoldsOnOneBranch` forbids the
+  `knowledge/`. `#109438` is true from 14.3, so `since: 14` is false for 14.0 to
+  14.2. `HintsTest::noHintStatesSomethingThatOnlyAppliesOnOneBranch` forbids the
   minor in the text.~~ Answered on 2026-08-02, in the read below. A statement
-  that starts to hold inside a major already binds to the whole of it here. So
-  `#109438` loses the granularity `#108345` had already lost.
+  that starts to be true inside a major already binds to the whole of it here.
+  So `#109438` loses the granularity `#108345` had already lost.
 - A later feedback reports the opposite cost. A caller reads an extension answer
   that volunteers deprecations as a compatibility verdict. It treats the absence
   of a signal as a clean bill for the next major.
@@ -102,7 +102,7 @@ registration left there is lost without a report.
 
 ## Confirmed on 2026-08-03
 
-The statement holds, reported by a session that had never read this entry. It
+The statement is true, reported by a session that had never read this entry. It
 calls the finding one it could not have derived from a file listing, for the
 reason this entry rests on. The trigger is the presence of the file rather than
 anything the extension calls. It reproduces.
@@ -131,7 +131,7 @@ rather than a line per file.
 
 The orientation answer volunteers the verdict for the extensions inside the
 repository since 2026-08-27. It stays the named tool's for the one a caller
-names. A session held that tool's description complete and in context under a
+names. A session had that tool's description complete and in context under a
 client that defers, and made no call. So a louder name for it is the alternative
 that had already failed. Read for an extension of origin `project` alone: a
 dependency's files are its maintainer's.

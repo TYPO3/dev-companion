@@ -56,7 +56,7 @@ final class Documents
     private const MAX_SECTION_LENGTH = 2400;
 
     /**
-     * How a section says which majors it holds for.
+     * How a section says which majors it is true for.
      *
      * Two labelled lines directly under the heading, the shape of a todo head,
      * so one habit covers both. They are data rather than a sentence,
@@ -222,11 +222,11 @@ final class Documents
             Scope::Core => "The TYPO3 core's own process, which does not transfer to extension or site work.",
             // Named rather than folded into the sentence below it. A document
             // about the setup of a package answers for the package. A line to a
-            // core contributor that it holds for their work too is how the
+            // core contributor that it is true for their work too is how the
             // core's own harness gets a rebuild by hand.
             Scope::Extension => 'Answers for a package rather than for the core repository, whose own harness is a different one.',
             Scope::Project => 'Answers for the repository around an installation rather than for the core repository.',
-            default => 'Holds for core contribution, extension development and site work alike.',
+            default => 'Applies to core contribution, extension development and site work alike.',
         };
     }
 
@@ -386,7 +386,7 @@ final class Documents
     }
 
     /**
-     * The sections that hold on the target, the way `Hints::forVersion()` keeps
+     * The sections that are true on the target, the way `Hints::forVersion()` keeps
      * a statement.
      *
      * The target is one major, or the several a repository serves at once. A
@@ -409,7 +409,7 @@ final class Documents
 
         return array_values(array_filter($sections, static function (array $section) use ($targets): bool {
             foreach ($targets as $major) {
-                if (Versions::holds($section['since'], $section['until'], $major)) {
+                if (Versions::appliesTo($section['since'], $section['until'], $major)) {
                     return true;
                 }
             }
@@ -540,7 +540,7 @@ final class Documents
      * Only the run of lines before the first line of content counts, so a
      * `**Since:**` further down is body text and binds nothing. The declaration
      * has one place, which is what spares a reader a search of a section for
-     * the range it holds on.
+     * the range it is true on.
      *
      * @param array<int, string> $lines
      * @return array{since: ?int, until: ?int, lines: array<int, string>}
@@ -621,7 +621,7 @@ final class Documents
         // A cut that lands between the two fences of a code block hands over a
         // first ``` with nothing to close it. Every line the caller reads after
         // that is inside a code block that never ends. Which byte the budget
-        // falls on is a property of the text above it, so this held only as
+        // falls on is a property of the text above it, so this was true only as
         // long as nobody edited the document. The half-open fence goes with the
         // cut.
         if (substr_count($cut, '```') % 2 !== 0) {

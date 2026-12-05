@@ -16,7 +16,7 @@ use TYPO3\DevCompanion\Upkeep\RangeReport;
 use TYPO3\DevCompanion\Upkeep\Voice;
 
 /**
- * Whether the version statements this repository binds still hold.
+ * Whether the version statements this repository binds are still true.
  *
  * None of these reads the catalog. They are claims about what a branch pins,
  * what a harness releases, what a script offers and when an API arrived. Each
@@ -37,7 +37,7 @@ final class VersionCheck
      * ages quietly into a wrong answer (`D-KNW-106`). Existence carries the
      * statement that the four boilerplate files are there to copy. Each needle
      * carries one sentence of `project-extension-tests`, named beside it, and
-     * what no needle covers is not guarded.
+     * what no needle covers is untested.
      *
      * @var array<string, array<int, string>>
      */
@@ -81,7 +81,7 @@ final class VersionCheck
     /**
      * Which Fluid engine each covered branch pins itself to.
      *
-     * `D-VER-003` gave Fluid no version axis of its own, which holds only while
+     * `D-VER-003` gave Fluid no version axis of its own, which is true only while
      * a branch admits exactly one engine major. The day one loosens its
      * constraint to span two, a `since:` on a Fluid statement stops to name an
      * engine. Nothing about the statement changes to say so. The read prints
@@ -297,7 +297,7 @@ final class VersionCheck
                     . (count($uncurated) > self::NAMED_UNCURATED ? sprintf(' and %d more', count($uncurated) - self::NAMED_UNCURATED) : ''),
         ));
 
-        return Voice::verdict($output, $problems, 'Every suite hint holds on the versions runTests.sh offers it.', Voice::count($problems, 'suite hint') . ' no longer read as the script does.');
+        return Voice::verdict($output, $problems, 'Every suite hint is true on the versions runTests.sh offers it.', Voice::count($problems, 'suite hint') . ' no longer read as the script does.');
     }
 
     /**
@@ -308,13 +308,13 @@ final class VersionCheck
      * documentation rather than the dispatch. 13.4 accepts `-s e2e-prepare` and
      * mentions it only inside the `e2e` line, "use e2e-prepare for manual
      * execution". So a suite that runs there read as absent, and the hint that
-     * says it arrives with v13 came back as the error. The same holds for
+     * says it arrives with v13 came back as the error. The same is true for
      * `accessibility-prepare`.
      *
      * A label with a `*` stays out. `build*` and `accessibility*` name no suite
-     * a list can hold, and no hint runs a command they are the only route to.
+     * a list can contain, and no hint runs a command they are the only route to.
      *
-     * Public because it is the one read in this command a test can hold without
+     * Public because it is the one read in this command a test can run without
      * a checkout on disk.
      *
      * @return array<int, string>

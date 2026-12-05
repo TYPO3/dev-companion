@@ -24,7 +24,7 @@ rule rather than the conflict behind it.
   `Co-Authored-By:` and the session trailer an agent writes about itself do not
   belong in a core commit message either. Nothing in a checkout states this,
   which is why this entry writes it down.
-- Every reading in `D-KNW-109` holds and now reads one way.
+- Every reading in `D-KNW-109` is true and now reads one way.
   `Build/git-hooks/commit-msg` deletes `^Signed-off-by:` and checks for nothing,
   and the official Contribution Guide asks for none of the three.
   `CONTRIBUTING.md` is silent, and about one merged commit in a hundred on
@@ -51,8 +51,8 @@ rule rather than the conflict behind it.
   own commits carry `Co-Authored-By:` and a session link, and nothing about them
   belongs to the core's rules.
 - A change to the rule is the maintainer's to make. A session that believes it
-  owes a trailer asks rather than derives an answer from whichever file it
-  holds, `R-KNW-075`.
+  owes a trailer asks rather than derives an answer from whichever file it has,
+  `R-KNW-075`.
 
 ## Assumed
 
@@ -71,7 +71,7 @@ rule rather than the conflict behind it.
   than what stands here.
 - Somebody drafts a core commit under `workflow="project"` and the refusal never
   runs. Then the check sits behind an argument the caller chooses, which is the
-  half no test can hold.
+  half no test can check.
 - The core's `AGENTS.md` drops the demand. Then the conflict this entry stands
   against is gone, and what stays is a list nobody disputes.
 

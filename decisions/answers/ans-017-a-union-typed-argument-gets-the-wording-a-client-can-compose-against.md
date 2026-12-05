@@ -82,7 +82,7 @@ offers. One model recorded four feedback in 49 seconds with none.
   list, since renamed
   `FeedbackTest::theRecorderStillTakesAListTheSchemaNoLongerDeclares`, stays
   green, because that test calls `Channel::record` directly. `R-FBK-001` is what
-  either has to keep held.
+  either has to keep true.
 - [`D-ANS-005`](ans-005-an-unsupported-question-is-answered-in-a-shape-of-its-own.md)
   and `D-ANS-012` both bet that a client which reads less of a schema than it
   declares gets a weaker promise and nothing worse. This is the counter-example:
@@ -122,4 +122,4 @@ the opposite about the shape.
 
 The string branch gives a client nothing less. The split is on whitespace and
 punctuation, and the description said so before and says so more plainly now.
-The wire holds the requirement for the first time.
+The wire checks the requirement for the first time.

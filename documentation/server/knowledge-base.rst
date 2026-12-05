@@ -52,7 +52,7 @@ The server reads it fresh on every request, except ``classes.json`` and
 So an edit to any other file takes effect at once, with no restart and no
 rebuild.
 
-Which TYPO3 lines a statement holds for is data on the statement, not a version
+Which TYPO3 lines a statement applies to is data on the statement, not a version
 number in its sentence: :doc:`versions`.
 
 How a statement is worded

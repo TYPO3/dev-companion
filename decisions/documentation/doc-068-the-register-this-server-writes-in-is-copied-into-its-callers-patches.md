@@ -43,11 +43,11 @@ reviews.
   `bin/cli prose:check` reads this repository. Nothing below `knowledge/` says
   how a comment in a patch should read, and the core's own `AGENTS.md` carries
   one sentence about when to write one.
-- **The report's cost claim does not hold.** It offers six lines of this
-  server's with a plain version each and says none is longer. Counted on
-  2026-09-09: three are longer, one of them by three times — "A miss is an
-  answer" against "An empty result is a result. It means nothing matched, not
-  that the search failed", which also breaks the ruleset's own first rule.
+- **The report's cost claim is not true.** It offers six lines of this server's
+  with a plain version each and says none is longer. Counted on 2026-09-09:
+  three are longer, one of them by three times — "A miss is an answer" against
+  "An empty result is a result. It means nothing matched, not that the search
+  failed", which also breaks the ruleset's own first rule.
 
 ## Decided
 
@@ -103,5 +103,5 @@ relative clauses. Half of the 50 that open on a colon introduce a list or a
 definition. "A miss is an answer" stayed, because the sentence under it explains
 it and the replacement was three times as long.
 
-`D-DOC-069` is the judgement this entry asked for. Three of the six hold here,
+`D-DOC-069` is the judgement this entry asked for. Three of the six apply here,
 one folded into the vocabulary rule, and two stay out.

@@ -16,7 +16,7 @@ namespace TYPO3\DevCompanion\Installation;
  * never does. So a tokenizer reads the file and the keys at the wanted level
  * come out of the token stream.
  *
- * The keys of *that* literal and of no other. A file is free to hold more than
+ * The keys of *that* literal and of no other. A file is free to contain more than
  * one array, and the extra ones sit at the same bracket depth as the returned
  * one. An `Icons.php` that builds its list in a `foreach` writes `['provider'
  * => …, 'source' => …]` once. A read of every literal at a depth reports

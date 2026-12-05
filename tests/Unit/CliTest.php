@@ -65,7 +65,7 @@ final class CliTest extends TestCase
      * todo stops the moment there is none. What that costs is a todo pointed at
      * a command that always exits 0. It never comes up, whatever its cadence
      * says, and `bin/cli todo:list` marks it due the whole time.
-     * `read-the-contract-cases-no-test-can-hold` sat 16 days past its date that
+     * `read-the-contract-cases-no-test-can-check` sat 16 days past its date that
      * way, and nothing failed, because nothing asks — `D-EVI-007`.
      */
     #[Decision('D-EVI-007')]
@@ -199,7 +199,7 @@ final class CliTest extends TestCase
     }
 
     /**
-     * The message every session of a parallel run starts with, held to the one
+     * The message every session of a parallel run starts with, limited to the one
      * property that makes it sendable. There is nothing in it to fill in.
      *
      * It is a test rather than a note because of how the failure looked. The
@@ -225,7 +225,7 @@ final class CliTest extends TestCase
     }
 
     /**
-     * The other half of that output, held to the same property.
+     * The other half of that output, limited to the same property.
      *
      * The blanks out of the message left one above it. *With that worktree as
      * its working directory* is a property a person satisfies. The run of
@@ -268,7 +268,7 @@ final class CliTest extends TestCase
      * checkout at all. Neither is visible from inside the session, which is why
      * the answer is the command's rather than the prompt's.
      *
-     * It holds wherever the suite runs, because it runs in the worktrees too.
+     * It is true wherever the suite runs, because it runs in the worktrees too.
      * On a claim the answer is that claim, on none it is a refusal, and the
      * queue is neither — `D-FBK-013`.
      */
@@ -276,7 +276,7 @@ final class CliTest extends TestCase
     #[Test]
     public function whatIsAskedForOneOfSeveralSessionsIsNeverTheQueue(): void
     {
-        // The queue is what must not come up, so there has to be one to hold
+        // The queue is what must not come up, so there has to be one to hand
         // back. The repository may have none of its own.
         $this->queueATodo();
 
@@ -333,7 +333,7 @@ final class CliTest extends TestCase
     }
 
     /**
-     * A todo's name is its id, and the worktree is how this repository holds
+     * A todo's name is its id, and the worktree is how this repository finds
      * one in hand rather than something a caller has to know.
      *
      * The command takes both for the same reason the id is what the file says.
@@ -342,7 +342,7 @@ final class CliTest extends TestCase
      */
     #[Decision('D-DOC-061')]
     #[Test]
-    public function aTodoIsNamedByItsIdAndNotByTheWorktreeHoldingIt(): void
+    public function aTodoIsNamedByItsIdAndNotByTheWorktreeOnItsBranch(): void
     {
         $queued = $this->queueATodo();
         $branch = Todo::branch($queued);

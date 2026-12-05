@@ -128,7 +128,7 @@ final class ExcludedToolsTest extends TestCase
      * whether or not it took a tool away. Measured on 2026-08-04 with
      * `TYPO3_DEV_COMPANION_EXCLUDE_TOOLS=typo3_project_scope`. The instructions
      * opened "typo3_project_scope is left out of your tool list" out of the
-     * budget `R-ANS-013` holds, while `typo3_project_describe` was in the list
+     * budget `R-ANS-013` covers, while `typo3_project_describe` was in the list
      * — `D-AUD-006`.
      */
     #[Requirement('R-SCO-009')]

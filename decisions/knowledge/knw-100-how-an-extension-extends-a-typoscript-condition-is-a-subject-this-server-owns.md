@@ -94,10 +94,10 @@ queue at `normal`.
 - That the two halves make one hint rather than two. Both feedback came out of
   one task. Whether the next caller arrives on the registration of a provider or
   on what a condition can see is not something this run can know.
-- That the statement holds unbound apart from the attribute. This run read both
-  channels, the `Resolver` constructor and the `makeInstance` line on `14.3`
-  alone, and compared only `DefaultProvider`'s registration across the four
-  checkouts.
+- That the statement is true unbound apart from the attribute. This run read
+  both channels, the `Resolver` constructor and the `makeInstance` line on
+  `14.3` alone, and compared only `DefaultProvider`'s registration across the
+  four checkouts.
 - That an event listener is the route an extension actually takes to feed a
   variable object. The feedback says so and `AbstractProvider`'s docblock agrees
   that the caller has to provide such a variable. Which event, and whether the
@@ -120,7 +120,7 @@ queue at `normal`.
 - The public-service requirement turns out not to bite an extension. Its own
   `Services.yaml` already registers its classes as public, or it ships none at
   all and `makeInstance` never consults the container. Half the entry would
-  describe core's habit rather than a rule that holds an extension author.
+  describe core's habit rather than a rule that binds an extension author.
 
 ## Confirmed on 2026-08-18
 
@@ -129,9 +129,9 @@ two halves became two hints, and not because a test settled the assumption. Two
 sessions worked both feedback on two branches at once. What makes that
 survivable is that callers ask the two in different words.
 
-The first **Wrong if** does not hold on any checkout. The interface declares two
+The first **Wrong if** is not true on any checkout. The interface declares two
 getters, the resolver is byte-identical, and it instantiates each provider with
-no argument at all. The third does not hold either. Where the requirement bites
+no argument at all. The third is not true either. Where the requirement bites
 answers the fourth. A provider with no dependencies never consults the
 container. The moment it takes one, the default visibility is what makes the
 lookup fall through, which is the case the report arrived with.

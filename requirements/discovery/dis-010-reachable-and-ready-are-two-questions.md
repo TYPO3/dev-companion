@@ -1,8 +1,8 @@
 ---
 id: R-DIS-010
 title: 'Reachable and ready are two questions'
-status: held
-heldBy:
+status: tested
+testedBy:
   - Typo3CliTest::aConsoleAlreadyInsideDdevIsReadyThroughItsDirectPhp
   - Typo3CliTest::aStoppedProjectOnHostPhpIsReportedAsAHalfAnswer
   - Typo3CliTest::anInstallWithNoPlatformCheckBoundsNothing

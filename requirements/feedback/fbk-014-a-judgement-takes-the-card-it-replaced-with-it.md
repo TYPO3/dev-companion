@@ -1,9 +1,9 @@
 ---
 id: R-FBK-014
 title: 'A judgement takes the card it replaced with it'
-status: held
+status: tested
 restsOn: [D-FBK-040]
-heldBy:
+testedBy:
   - TodoTest::noJudgementLeavesBehindTheCardItReplaced
   - TodoTest::theCardAJudgementReplacedIsFoundByTheStepItStillCarries
 ---
@@ -48,7 +48,7 @@ both.
 feedback four decisions had already cited and another todo already served.
 `bin/cli todo:check` reported `47 files, 0 problems` while both stood.
 
-## Held by
+## Tested by
 
 - `TodoTest::noJudgementLeavesBehindTheCardItReplaced` for the board as it
   stands, and

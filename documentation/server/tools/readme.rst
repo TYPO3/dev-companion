@@ -14,7 +14,7 @@ answer has.
 
 ``bin/cli tools:index`` writes the half of a page above its ``Answered`` heading from the classes that answer the calls. ``bin/cli tools:check`` fails where it has gone stale. A surface written out a second time by hand stops to describe the answer at the first change nobody carried across. What is
 below that heading is one of two things, and the sentence it opens with says
-which. Where a tool's answers read nothing an installation contains, they derive from the code and that same check holds them. Where they do, a call to an installation has to produce them. ``bin/cli tools:record`` writes those and nothing checks them. So such a page may say what it answered on a day the code has since moved past. The check counts how many of them predate the last change to ``knowledge/`` or ``src/``, and fails on none of them. Two tools have no answered
+which. Where a tool's answers read nothing an installation contains, they derive from the code and that same check covers them. Where they do, a call to an installation has to produce them. ``bin/cli tools:record`` writes those and nothing checks them. So such a page may say what it answered on a day the code has since moved past. The check counts how many of them predate the last change to ``knowledge/`` or ``src/``, and fails on none of them. Two tools have no answered
 half at all, on purpose, and say so in its place.
 
 A client may get fewer than these. ``TYPO3_DEV_COMPANION_EXCLUDE_TOOLS`` names the tools a caller does not want, and the two feedback tools exist only in a standalone checkout. ``typo3_server_scope`` names what stayed out.

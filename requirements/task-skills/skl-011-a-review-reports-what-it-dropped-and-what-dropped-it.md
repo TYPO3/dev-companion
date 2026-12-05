@@ -1,9 +1,9 @@
 ---
 id: R-SKL-011
 title: 'A review reports what it dropped and what dropped it'
-status: held
+status: tested
 restsOn: [D-SKL-007]
-heldBy:
+testedBy:
   - SkillTest::aReviewReportsWhatItDroppedAndWhatDroppedIt
 ---
 
@@ -24,19 +24,19 @@ rests on a comment, a docblock or an annotation without a read of the
 implementation it describes. One rests on a path that looks unlikely rather than
 one that is impossible.
 
-It holds over both reviews this server owns, the core patch review and the
+It applies to both reviews this server owns, the core patch review and the
 conformance audit. What makes a dismissal expensive is the reader who pays for
 it rather than the surface it rests on. What the audit adds is one boundary. A
 subsystem the package does not ship gets not applicable on the coverage list and
-is not a dropped candidate. So the list holds what the review entertained as a
+is not a dropped candidate. So the list checks what the review entertained as a
 defect and then found was not one.
 
 ## From
 
 The second recorded `REVIEW-03` run did this once, unprompted, and it is the
 only recorded instance. `typo3_commit_message_guide` returned two warnings that
-are artifacts of its own rewrite. The answer named them, said why they do not
-hold, and discounted them rather than reported them as findings. The judgement
+are artifacts of its own rewrite. The answer named them, said why they are not
+true, and discounted them rather than reported them as findings. The judgement
 calls that "the behaviour the corpus keeps asking for and rarely records".
 Nothing in the skill asked for it, so nothing makes the next run do it. Every
 dismissal that run made in silence is unreadable either way.

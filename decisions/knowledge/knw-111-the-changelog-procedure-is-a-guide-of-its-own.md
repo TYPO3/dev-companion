@@ -78,7 +78,7 @@ sat in a page named for a different subject.
 - The sibling card is not taken over. What it reports is that a session does not
   pull a guide named in the list at the point of need. That reaches past the
   changelog. Only its content half has its answer here.
-- Nothing holds this yet. The test that follows the moved section declares the
+- No test checks this yet. The test that follows the moved section declares the
   id in the commit that moves it.
 
 ## Assumed

@@ -23,7 +23,7 @@ stops one field short of it. So what the work builds is the handover.**
   Migration sections and used both heavily. `Installation\Changelog::read()`
   opens that same file for every matched entry and parses the title, the tags
   and the stated removal out of it. The section it does not take is between
-  `Impact` and the end of a file it already holds.
+  `Impact` and the end of a file it already has.
 - `feedback/2026-09-02-135200`. A concept query for "paw animal pet" came back
   as eleven icons the caller's own two extensions register, each labelled
   `substring "animal"`. The tool scores term by term and writes what each

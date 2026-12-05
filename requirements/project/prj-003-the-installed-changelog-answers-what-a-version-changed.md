@@ -1,8 +1,8 @@
 ---
 id: R-PRJ-003
 title: 'The installed changelog answers what a version changed'
-status: held
-heldBy:
+status: tested
+testedBy:
   - PackageSourcesTest::anInstallationWithoutAChangelogSaysSo
   - PackageSourcesTest::theChangelogIsNarrowedByTypeAndVersion
   - PackageSourcesTest::theChangelogOfTheInstalledCoreIsSearchable

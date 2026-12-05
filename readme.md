@@ -12,7 +12,7 @@ project and installation the agent works in, and supplies current, version-bound
 TYPO3 knowledge. It hands task-specific workflows to the skills that own them.
 
 It answers for TYPO3 **12.4**, **13.4**, **14.3** and **main**. A statement that
-does not hold on all of them names the ones it does. So an LTS never gets a
+is not true on all of them names the ones it does. So an LTS never gets a
 convention that only the development line has.
 
 The MCP client launches it as a subprocess over stdio, so there is no server to

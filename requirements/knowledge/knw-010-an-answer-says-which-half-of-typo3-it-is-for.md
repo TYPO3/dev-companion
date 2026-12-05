@@ -1,8 +1,8 @@
 ---
 id: R-KNW-010
 title: 'An answer says which half of TYPO3 it is for'
-status: held
-heldBy:
+status: tested
+testedBy:
   - HintsTest::theIconHintSaysWhichHalfOfTypo3ItIsAbout
   - IconLookupTest::everyAnswerSaysTheIdentifiersAreTheBackendRegistrys
   - IconLookupTest::theRoutingEntrySendsCallersThereForBackendWorkOnly

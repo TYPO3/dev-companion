@@ -30,7 +30,7 @@ them.
   21, and 91 files — it loses all three
   `backend/Tests/Functional/Template/Fixtures/*CopyToClipboard.php`, which are
   where those expectations actually are.
-- The two it never reaches hold no expectation. `ShortcutButtonTest` has a
+- The two it never reaches have no expectation. `ShortcutButtonTest` has a
   single `require sprintf(self::FIXTURES_PATH_PATTERN, ...)` and no literal of
   its own. The search reaches the fixture it loads, and that is what the edit
   changes. `FluidEmailTest` asserts no URI at that commit at all. Every

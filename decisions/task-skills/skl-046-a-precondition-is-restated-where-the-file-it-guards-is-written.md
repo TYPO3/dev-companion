@@ -65,7 +65,7 @@ rule stood.
   exists and the workflow that writes backend preview markup and CSS did not
   carry it. The bullet is placement, and its wording is the sibling skill's
   because the two guard the same surface. `ROUTING_SKILLS` records it, which is
-  what holds it.
+  what keeps it.
 - **Step 4, wording** for the label half. The rule arrived in the same bullet as
   the one that fired, so what remains is what it says. The bullet now states
   that the code that copies a label reference out of another extension consumes

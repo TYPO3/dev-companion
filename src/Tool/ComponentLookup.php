@@ -37,7 +37,7 @@ final class ComponentLookup extends ReadOnlyTool
 
     public static function description(): string
     {
-        return 'Look up TYPO3 backend UI components by name or topic. The searchable index is a curated subset of what the core itself files as a component. That is the Sass partials under Build/Sources/Sass/component/ and the custom elements under element/. A miss therefore means uncurated rather than outside the subject. The module chrome and other layout classes are candidates as much as badges and cards. Where the target is the active installation, its backend CSS, JavaScript, and installed styleguide templates supply the component contract. The curated catalog supplies the searchable names and fallback markup. Without usable installed sources, the bundled version-bound snapshot answers. Returns markup, classes, custom properties, and every source used. Which of those answered, and which core revision the bundled one comes from, is typo3_snapshot_scope. A class the query names outright gets an answer even where the answer withholds its entry for the target version. That answer is a name and the versions it holds on, never markup.';
+        return 'Look up TYPO3 backend UI components by name or topic. The searchable index is a curated subset of what the core itself files as a component. That is the Sass partials under Build/Sources/Sass/component/ and the custom elements under element/. A miss therefore means uncurated rather than outside the subject. The module chrome and other layout classes are candidates as much as badges and cards. Where the target is the active installation, its backend CSS, JavaScript, and installed styleguide templates supply the component contract. The curated catalog supplies the searchable names and fallback markup. Without usable installed sources, the bundled version-bound snapshot answers. Returns markup, classes, custom properties, and every source used. Which of those answered, and which core revision the bundled one comes from, is typo3_snapshot_scope. A class the query names outright gets an answer even where the answer withholds its entry for the target version. That answer is a name and the versions it is true on, never markup.';
     }
 
     public static function inputSchema(): array
@@ -46,7 +46,7 @@ final class ComponentLookup extends ReadOnlyTool
             'type' => 'object',
             'properties' => [
                 'query' => ['type' => 'string', 'description' => 'Component name, class, or topic, for example badge, card, search box, or input-group. Omit to list the catalog.'],
-                'targetVersion' => ['type' => 'string', 'description' => 'The TYPO3 version the markup has to hold for, for example "13.4" or "14". The answer withholds components nobody verified there. A class the query names still gets an answer where somebody verified the class list alone there. Defaults to the version of the installation this server started in. Where there is none, the whole catalog comes back and every entry carries the versions somebody verified it on.'],
+                'targetVersion' => ['type' => 'string', 'description' => 'The TYPO3 version the markup has to be true for, for example "13.4" or "14". The answer withholds components nobody verified there. A class the query names still gets an answer where somebody verified the class list alone there. Defaults to the version of the installation this server started in. Where there is none, the whole catalog comes back and every entry carries the versions somebody verified it on.'],
             ],
         ];
     }
@@ -56,7 +56,7 @@ final class ComponentLookup extends ReadOnlyTool
         return Schema::object([
             'query' => Schema::nullableString(),
             'targetVersion' => Schema::nullable(['type' => 'integer', 'description' => 'The TYPO3 major the answer is for, stated by the caller or read from the installation. Null means the answer withheld nothing and every entry carries the versions somebody verified it on.']),
-            'matchCount' => Schema::integer('How many components hold on the target version. Ones withheld for it are in withheld, not here.'),
+            'matchCount' => Schema::integer('How many components are true on the target version. Ones withheld for it are in withheld, not here.'),
             'components' => Schema::listOf(Schema::object([
                 'name' => Schema::string(),
                 'title' => Schema::string(),
@@ -86,7 +86,7 @@ final class ComponentLookup extends ReadOnlyTool
                 'component' => Schema::string('The withheld entry it belongs to.'),
                 'title' => Schema::string(),
                 'position' => Schema::nullable(['type' => 'string', 'enum' => ['around', 'on', 'below'], 'description' => 'Where the class sits relative to the component root on this version, read off the core stylesheet. around wraps it, on is the root element itself, below is an element inside it. Null where no selector places it, which is not a licence to put it anywhere.']),
-                'stylesWithin' => Schema::listOf(Schema::string(), 'What the core styles inside this class on this version: what it may hold, never what it requires.'),
+                'stylesWithin' => Schema::listOf(Schema::string(), 'What the core styles inside this class on this version: what it may contain, never what it requires.'),
                 'sassPaths' => Schema::listOf(Schema::string(), 'Where the core writes it.'),
             ] + Schema::verifiedOn(), ['class', 'component', 'title', 'position', 'stylesWithin', 'sassPaths', 'verifiedOn']), 'Classes the query named that somebody verified on the target version although not their entry, each with where it sits. No markup and no custom properties, because those are what withheld the entry.'),
             'elements' => Schema::listOf(Schema::object([
@@ -133,7 +133,7 @@ final class ComponentLookup extends ReadOnlyTool
             );
             if ($class['stylesWithin'] !== []) {
                 $lines[] = sprintf(
-                    '  The core styles %s inside it, which is what it may hold and not what it needs.',
+                    '  The core styles %s inside it, which is what it may contain and not what it needs.',
                     implode(', ', array_map(static fn(string $n): string => '`' . $n . '`', $class['stylesWithin'])),
                 );
             }
@@ -218,7 +218,7 @@ final class ComponentLookup extends ReadOnlyTool
         $target = Versions::target(isset($args['targetVersion']) ? (string) $args['targetVersion'] : null);
         $installed = InstalledComponents::isAvailable($target);
         $split = Components::splitByTarget(Components::find($query, $target), $target);
-        $components = $split['holds'];
+        $components = $split['applies'];
         $withheld = $split['withheld'];
         $withheldNote = Provenance::withheldNote($withheld, $target);
         $sourceNote = Provenance::sourceNote($installed);
@@ -405,7 +405,7 @@ final class ComponentLookup extends ReadOnlyTool
                 : sprintf(
                     'Answered for TYPO3 v%d: every component above was verified there, and one that was not is '
                         . 'withheld instead. The snapshot below says which revision the catalog was read from, not '
-                        . 'which versions an entry holds on — each entry states that itself.',
+                        . 'which versions an entry is true on — each entry states that itself.',
                     $target,
                 );
         }

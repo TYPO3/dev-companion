@@ -21,7 +21,7 @@ from the moment every entry named its own domains.
 
 - 120 hints in 34 subject files, and every answer identical before and after.
   The same 312 title and prompt queries reach the same hints in the same order,
-  and the ten miss-index listings hold the same sets. Only their order moved,
+  and the ten miss-index listings contain the same sets. Only their order moved,
   which is the file order the loader reads in.
 - `javascript` was a category in the file-name era that no file ever used, and
   it survived the tags as a constant. Nothing detected as it; `.js` counts as
@@ -50,8 +50,8 @@ from the moment every entry named its own domains.
 
 ## Assumed
 
-- 34 files is the granularity a maintainer wants. Some hold one hint, which is
-  what a subject nobody has written a second question for looks like.
+- 34 files is the granularity a maintainer wants. Some contain one hint, which
+  is what a subject nobody has written a second question for looks like.
 - Nothing outside this repository reads a hint file by name. The ids did not
   move and they are what `typo3_hint_lookup` takes.
 

@@ -17,7 +17,7 @@ use TYPO3\DevCompanion\Paths;
  * installed, which is exactly when the question comes up.
  *
  * So it is a catalog rather than a lookup against the installation. Read off
- * one checkout per covered version, with the range each key holds on. bin/cli
+ * one checkout per covered version, with the range each key is true on. bin/cli
  * system-extensions:check derives it again when a core release adds or drops
  * one.
  */
@@ -62,7 +62,7 @@ final class SystemExtensions
     {
         $entries = array_values(array_filter(
             self::load(),
-            static fn(array $entry): bool => Versions::holds($entry['since'], $entry['until'], $target),
+            static fn(array $entry): bool => Versions::appliesTo($entry['since'], $entry['until'], $target),
         ));
 
         $query = trim(mb_strtolower($query));

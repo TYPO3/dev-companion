@@ -43,7 +43,7 @@ reference is. The lookup does not carry it.
   does not carry the trap. Its Basic usage says everything inside the tag
   appears when the condition is true. Nothing there says what an `f:else` beside
   it does to that.
-- The claim the feedback makes about TYPO3 holds. Read in `typo3fluid/fluid`
+- The claim the feedback makes about TYPO3 is true. Read in `typo3fluid/fluid`
   5.3.1 — the engine 14.3 pins,
   [`D-VER-003`](../versions/ver-003-the-fluid-engine-gets-no-version-axis-of-its-own.md)
   — in a local installation's `vendor/`, because no core checkout has one.
@@ -100,16 +100,16 @@ reference is. The lookup does not carry it.
 The index has the book: each manual carries the collection it lives in, and one
 method builds every base from it.
 
-None of the three **Wrong if** held. The root is a table of contents and the
+None of the three **Wrong if** was true. The root is a table of contents and the
 index reads 189 pages out of it. The excerpts are prose, and the shortest of
 them still says what its page is for. No Fluid question loses its rank, because
 every page of the book carries the word, and a term everything carries separates
-nothing. The regressions asked for at the same time held.
+nothing. The regressions asked for at the same time passed.
 
 ## Revoked on 2026-08-02
 
 By the change this entry asked for. The statement is what the lookup did until
 that afternoon. An entry a reader may build on has to be one whose statement is
 true when they read it. The evidence and the confirmation stay. The gap was
-real, the measurement covered the three **Wrong if** and none held. That read is
-why the change looks the way it does. `D-ANS-026` holds from here.
+real, the measurement covered the three **Wrong if** and none were true. That
+read is why the change looks the way it does. `D-ANS-026` applies from here.

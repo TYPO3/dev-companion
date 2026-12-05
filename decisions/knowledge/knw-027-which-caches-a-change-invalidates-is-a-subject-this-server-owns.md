@@ -4,7 +4,7 @@ title: 'Which caches a change invalidates is a subject this server owns'
 date: 2026-08-02
 status: confirmed
 coveredBy:
-  - HintsTest::aChangeIsToldWhichCacheGroupHoldsItsOldOutput
+  - HintsTest::aChangeIsToldWhichCacheGroupContainsItsOldOutput
   - HintsTest::clearingACacheAndDeclaringOneAreDifferentQuestions
 ---
 
@@ -99,9 +99,9 @@ instead.
 
 ## Confirmed on 2026-08-03
 
-The statement held and the gap has closed. The first **Wrong if** fired and the
-entry's own instruction for it was right. The template identifier carries a hash
-of the file's modification time on all three engines. So a changed template
+The statement was true and the gap has closed. The first **Wrong if** fired and
+the entry's own instruction for it was right. The template identifier carries a
+hash of the file's modification time on all three engines. So a changed template
 lands under a new identifier and nobody reads the stale entry again. The
 deletion the feedback reported reached the one cache that was already correct.
 What answers with the old page is the page cache, whose identifier no template
@@ -123,5 +123,5 @@ every context but failsafe. `ContainerBuilder` keys the container on
 `PackageDependentCacheIdentifier`, which no class and no `Services.yaml` enters.
 The statement names `#[AsCommand]`, since `Services.php` registers
 `#[AsEventListener]` only from 13.4. The change landed in the same run
-(`D-FBK-052`). **Wrong if** still holds: a session that flushed `di` and saw the
-old wiring would show that the statement names the wrong cache.
+(`D-FBK-052`). **Wrong if** is still true: a session that flushed `di` and saw
+the old wiring would show that the statement names the wrong cache.

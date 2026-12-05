@@ -1,9 +1,9 @@
 ---
 id: R-GUI-014
 title: 'A brief names the acts the workflow question is asked again at'
-status: held
+status: tested
 restsOn: [D-SKL-062]
-heldBy:
+testedBy:
   - HintsTest::aBriefNamesTheActsTheWorkflowQuestionIsAskedAgainAt
 ---
 

@@ -36,8 +36,8 @@ boundary at all.
   and one six-letter word came back as a 72-character line with no
   `body-line-too-long` check. The hook's own regex accepts that draft as it is.
   So the report's primary claim, that every draft at the wrap width is one
-  character over, does not hold. `wrapParagraph()` with a word at
-  `<= BODY_WIDTH` is right as it stands.
+  character over, is not true. `wrapParagraph()` with a word at `<= BODY_WIDTH`
+  is right as it stands.
 - The core checkout's `AGENTS.md` says "**No line of the message may reach 72
   characters** — the hook rejects the commit, footer trailers included". That is
   one character stricter than the hook it names in the same sentence. It is the
@@ -71,11 +71,11 @@ boundary at all.
   report a defect the commit does not have.
 - Rejected: a line of exactly 72 as a caveat. Same objection, one step quieter —
   a caller who acts on it shortens a line nothing refused.
-- `CommitMessageGuideTest` holds that the answer states it, in both places it
+- `CommitMessageGuideTest` checks that the answer states it, in both places it
   can. The `line-length-boundary` check on a clean core draft, and
-  `body-line-too-long` on one that has a line over the width. Nothing holds that
-  the two numbers are the right ones, because the regex they came from is in a
-  checkout no unit test may reach.
+  `body-line-too-long` on one that has a line over the width. Nothing checks
+  that the two numbers are the right ones, because the regex they came from is
+  in a checkout no unit test may reach.
 
 ## Assumed
 

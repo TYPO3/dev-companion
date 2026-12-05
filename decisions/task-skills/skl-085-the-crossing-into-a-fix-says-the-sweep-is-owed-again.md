@@ -30,8 +30,7 @@ it applies is minutes later in another workflow.
   None of the step lists it then worked asks whether the sweep now owes.
 - **The rule was there and has not changed.** "The exemption ends where the
   workflow produces a change. A review asked to make the change is that other
-  workflow, and it starts this order again holding the files it is about to
-  write."
+  workflow, and it starts this order again with the files it is about to write."
 - **The skill marks the crossing itself.** Step 10 calls it the transition, and
   step 9 is where the work on the items starts, the last moment before the
   session writes anything.
@@ -53,7 +52,7 @@ it applies is minutes later in another workflow.
   and that is the one condition the clause names.
 - **Against a closing gate here**, which is `D-SKL-049`'s question and is
   waiting on an answer this does not pre-empt.
-- Held by `SkillTest::theChangelogsSilenceIsNotAnAnswerAboutWhatStillWorks`,
+- Checked by `SkillTest::theChangelogsSilenceIsNotAnAnswerAboutWhatStillWorks`,
   where this skill's own sentences about the sweep are already asserted.
 
 ## Assumed

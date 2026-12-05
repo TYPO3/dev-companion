@@ -97,7 +97,7 @@ final class StdioServerTest extends TestCase
         self::assertSame(['16x16'], $result['result']['serverInfo']['icons'][0]['sizes']);
         self::assertStringStartsWith('data:image/svg+xml;base64,', $result['result']['serverInfo']['icons'][0]['src']);
         self::assertStringContainsString('checkout', $result['result']['instructions']);
-        // Held here as well as in ScopeTest, because this is the string a
+        // Kept here as well as in ScopeTest, because this is the string a
         // client gets. What the SDK puts on the wire is what a client
         // truncates, and it truncates without a word to either side.
         self::assertLessThanOrEqual(
@@ -158,7 +158,7 @@ final class StdioServerTest extends TestCase
      * A client that opens with `server/discover` is served the modern
      * revision, and the Skills extension is declared where that revision
      * looks for it. A notification before it gets no answer, which the SDK's
-     * own transport has held since v0.10.0 (`D-ANS-184`). A subscription is
+     * own transport has stood since v0.10.0 (`D-ANS-184`). A subscription is
      * acknowledged, and a handshake after the first request is told which
      * revisions the connection speaks.
      */
@@ -457,7 +457,7 @@ final class StdioServerTest extends TestCase
     /**
      * The other prompt, offered because this checkout is where the feedback
      * channel is — `D-FBK-048`. What it hands over is the file the page
-     * includes, which is what holds the two to one text.
+     * includes, which is what ties the two to one text.
      */
     #[Decision('D-FBK-048')]
     #[Test]
@@ -811,7 +811,7 @@ final class StdioServerTest extends TestCase
      * for both at once, one sentence per branch. The SDK formats the leaves of
      * a failed `oneOf` one by one. A session read the last half as "page is
      * required" and reported the tool as unusable for search. The keyword stays
-     * and the rule stands where the caller composes the call, so this holds
+     * and the rule stands where the caller composes the call, so this test checks
      * what a client still validates against. `D-ANS-012` says what would show
      * that the fix hit the wrong half.
      */

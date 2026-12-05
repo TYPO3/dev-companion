@@ -20,8 +20,8 @@ answers where a call passes both.**
 
 ## Decided
 
-- **An added word rather than a rename.** A client installed months ago holds
-  the old schema, and `AGENTS.md` says to add a field rather than rename one.
+- **An added word rather than a rename.** A client installed months ago has the
+  old schema, and `AGENTS.md` says to add a field rather than rename one.
 - The `extension` parameter keeps its name, and its description now says it.
 
 ## Assumed

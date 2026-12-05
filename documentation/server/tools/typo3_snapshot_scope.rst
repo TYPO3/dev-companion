@@ -73,14 +73,14 @@ Answers with
         # What to verify the entry against on the target version.
         sassPaths: [string]  # optional
         demoPath: string or null  # optional
-        # The first TYPO3 major this entry holds on, or null when it holds on every
-        # covered version.
+        # The first TYPO3 major this entry is true on, or null when it is true on
+        # every covered version.
         since: integer or null  # optional
-        # The last TYPO3 major this entry holds on, or null when nothing has
+        # The last TYPO3 major this entry is true on, or null when nothing has
         # replaced it.
         until: integer or null  # optional
-        # The same range as a sentence, empty when the entry holds on every covered
-        # version.
+        # The same range as a sentence, empty when the entry is true on every
+        # covered version.
         verifiedOn: string
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
@@ -91,13 +91,13 @@ Answers with
 Answered
 --------
 
-Recorded on 2026-09-23 by ``bin/cli tools:record``. Answered against
-core-checkout, TYPO3 14.3.8-dev, the 14.3 core checkout below .checkouts/. Its
+Recorded on 2026-12-05 by ``bin/cli tools:record``. Answered against
+core-checkout, TYPO3 14.3.11-dev, the 14.3 core checkout below .checkouts/. Its
 console is out of reach: <installation> has no TYPO3 console — none of
 bin/typo3, vendor/bin/typo3 exists. Its dependencies are not installed —
 vendor/autoload.php is not there either, and composer install writes both.
 Nothing checks what is below this heading; everything above it is derived from
-the class that answers the call, and ``bin/cli tools:check`` holds it.
+the class that answers the call, and ``bin/cli tools:check`` checks it.
 
 catalog scope
 ~~~~~~~~~~~~~
@@ -126,7 +126,7 @@ Called with:
             - Re-check with: `bin/cli components:paths /path/to/typo3-core-checkout`
 
             Scope
-            - components: The bundled fallback and curated search index for backend UI components, with markup, Sass source paths, the TYPO3 majors each entry was verified on, and the styleguide actions that demonstrate it. When the target is the active installation, its backend CSS and JavaScript replace the class and custom-property contract, and an installed styleguide example replaces fallback markup where available. What is indexed is what the styleguide lists, which is the boundary of what a package may use: a component it does not demonstrate is not here, and a miss means the core keeps that surface to itself rather than that the subject is uncovered. Where each class sits and the majors it holds on are derived rather than curated, by bin/cli components:derive.
+            - components: The bundled fallback and curated search index for backend UI components, with markup, Sass source paths, the TYPO3 majors each entry was verified on, and the styleguide actions that demonstrate it. When the target is the active installation, its backend CSS and JavaScript replace the class and custom-property contract, and an installed styleguide example replaces fallback markup where available. What is indexed is what the styleguide lists, which is the boundary of what a package may use: a component it does not demonstrate is not here, and a miss means the core keeps that surface to itself rather than that the subject is uncovered. Where each class sits and the majors it applies to are derived rather than curated, by bin/cli components:derive.
             - systemExtensions: Every system extension of every covered TYPO3 line, read off one checkout per version: the extension key, the Composer package name to require it by, what it is for, and the majors that ship it. Complete rather than curated — `bin/cli system-extensions:check` re-derives it, so a release that adds or drops one is reported. The tracker area an extension's issues are filed under is carried beside that, for the keys that reach no area by their own spelling — curated rather than derived, and `bin/cli forge-categories:check` reads every one of them against the areas the project publishes.
 
             Counts
@@ -147,12 +147,12 @@ Called with:
                     "commit": "4c8b38b2dd07856c3e2666fbdfd77beead87ffe0",
                     "verifiedAt": "2026-07-28",
                     "verifyCommand": "bin/cli components:paths /path/to/typo3-core-checkout",
-                    "installedVersion": "14.3.8-dev",
+                    "installedVersion": "14.3.11-dev",
                     "skew": null
                 },
                 "verifyCommand": "bin/cli components:paths /path/to/typo3-core-checkout",
                 "scope": {
-                    "components": "The bundled fallback and curated search index for backend UI components, with markup, Sass source paths, the TYPO3 majors each entry was verified on, and the styleguide actions that demonstrate it. When the target is the active installation, its backend CSS and JavaScript replace the class and custom-property contract, and an installed styleguide example replaces fallback markup where available. What is indexed is what the styleguide lists, which is the boundary of what a package may use: a component it does not demonstrate is not here, and a miss means the core keeps that surface to itself rather than that the subject is uncovered. Where each class sits and the majors it holds on are derived rather than curated, by bin/cli components:derive.",
+                    "components": "The bundled fallback and curated search index for backend UI components, with markup, Sass source paths, the TYPO3 majors each entry was verified on, and the styleguide actions that demonstrate it. When the target is the active installation, its backend CSS and JavaScript replace the class and custom-property contract, and an installed styleguide example replaces fallback markup where available. What is indexed is what the styleguide lists, which is the boundary of what a package may use: a component it does not demonstrate is not here, and a miss means the core keeps that surface to itself rather than that the subject is uncovered. Where each class sits and the majors it applies to are derived rather than curated, by bin/cli components:derive.",
                     "systemExtensions": "Every system extension of every covered TYPO3 line, read off one checkout per version: the extension key, the Composer package name to require it by, what it is for, and the majors that ship it. Complete rather than curated — `bin/cli system-extensions:check` re-derives it, so a release that adds or drops one is reported. The tracker area an extension's issues are filed under is carried beside that, for the keys that reach no area by their own spelling — curated rather than derived, and `bin/cli forge-categories:check` reads every one of them against the areas the project publishes."
                 },
                 "counts": {

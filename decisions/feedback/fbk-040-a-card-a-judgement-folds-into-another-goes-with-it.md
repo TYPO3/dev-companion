@@ -74,4 +74,5 @@ second card is not a duplicate anybody can see.
 ## Since then
 
 On 2026-11-06 `Card::STEP` came down to the 25-word measure. The same commit
-rewrote the open cards, so the comparison keeps one text and no list of old ones.
+rewrote the open cards, so the comparison keeps one text and no list of old
+ones.

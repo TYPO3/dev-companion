@@ -69,13 +69,13 @@ final class TaskGuide extends ReadOnlyTool
     /**
      * The second half of `HINTS_SOURCE`, said only where it is true.
      *
-     * It printed without condition and claimed the lookup holds more whenever a
+     * It printed without condition and claimed the lookup contains more whenever a
      * brief carried hints at all. Beside it stood an `omittedHints` that was
      * empty and said the opposite in the same payload, which is the pointer
      * `R-GUI-012` exists to fill.
      */
     public const HINTS_TRUNCATED = 'A brief carries the %d strongest per group of paths, which is not '
-        . 'everything the lookup holds on them — call it for the rest, by path, with a larger limit, or by id.';
+        . 'everything the lookup is true on them — call it for the rest, by path, with a larger limit, or by id.';
 
     /**
      * The same half where the brief did carry everything the lookup matched.
@@ -85,7 +85,7 @@ final class TaskGuide extends ReadOnlyTool
      * next, so the answer says which it was.
      */
     public const HINTS_COMPLETE = 'These are everything typo3_hint_lookup matches for these paths, so calling '
-        . 'it again by path adds nothing; a subject it holds under another path or id is still a call away.';
+        . 'it again by path adds nothing; a subject it contains under another path or id is still a call away.';
 
     /**
      * Which hints the brief left, said before the brief rather than inside it
@@ -107,7 +107,7 @@ final class TaskGuide extends ReadOnlyTool
      * Where the task belongs, said in the answer that recognized it
      * (`D-SKL-013`).
      *
-     * This server cannot see whether the project holds a copy, so the line
+     * This server cannot see whether the project contains a copy, so the line
      * names both ways in. A session in opencode got the name alone and read
      * no resource (`D-DIS-034`). What the skill is worth is the order it
      * carries, and a brief is one call inside that order.
@@ -174,7 +174,7 @@ final class TaskGuide extends ReadOnlyTool
      * It stands in the data beside the list, because Claude Code hands the
      * model that half alone (`D-EVI-011`, `R-ANS-002`). The list goes into the
      * reply in every case: a client whose task tool is deferred never loads it.
-     * The report holds the lookups, because a field the session reads is not a
+     * The report contains the lookups, because a field the session reads is not a
      * step it takes.
      */
     public const SURFACES_OWED = 'Surfaces: write this list into your reply now, one line per surface with the '
@@ -302,7 +302,7 @@ final class TaskGuide extends ReadOnlyTool
             // have.
             'Settle which release branches the fix goes to with typo3_commit_message_guide, which names the '
                 . 'lines a change of this type takes and says what claiming an older one costs. Whether the '
-                . 'defect is on them is your reading, and a checkout holding one branch cannot make it.',
+                . 'defect is on them is your reading, and a checkout containing one branch cannot make it.',
             // The obligation the core's own conventions file leaves at
             // "user-facing changes need an entry". A session on a bugfix
             // answered it with a guess and said so (`D-AUD-014`). The directory
@@ -406,7 +406,7 @@ final class TaskGuide extends ReadOnlyTool
 
     public static function description(): string
     {
-        return 'Answers what one change owes, which a repository\'s own conventions file cannot. That file states its rules once for every task. This narrows them to the kind of change, the paths and the TYPO3 majors in front of you. It goes down to whether this fix owes a changelog entry. Where such a rule stays general it names the call that settles it, the branches a Releases: trailer takes among them. The answer is a task checklist with the hints and core checks that match. Not only for work that ends in a patch. Whether an open bug report still holds is changeType "triage", and a review of a body of code is "audit". An audit of a project or an extension comes back with the surfaces to write down before the first read. A boot of an installation is "operations", and the cause of a defect before anybody changes it is "diagnosis". All four get a brief of their own rather than the steps a patch owes. Built from bundled conventions only: it does not read your checkout, so it also names what you have to establish there yourself. It routes to the lookups that fit the task. It names the task skill that covers the work where a published one does. It names the guide that writes the work up where this server carries one. The hints for a set of paths without the checklist around them are typo3_hint_lookup, and a procedure read whole is typo3_rule_lookup. Work that reads as a project or third-party extension gets what transfers only. The answer leaves out the core checks, checklist items and steps that name something only the core repository has.';
+        return 'Answers what one change owes, which a repository\'s own conventions file cannot. That file states its rules once for every task. This narrows them to the kind of change, the paths and the TYPO3 majors in front of you. It goes down to whether this fix owes a changelog entry. Where such a rule stays general it names the call that settles it, the branches a Releases: trailer takes among them. The answer is a task checklist with the hints and core checks that match. Not only for work that ends in a patch. Whether an open bug report is still true is changeType "triage", and a review of a body of code is "audit". An audit of a project or an extension comes back with the surfaces to write down before the first read. A boot of an installation is "operations", and the cause of a defect before anybody changes it is "diagnosis". All four get a brief of their own rather than the steps a patch owes. Built from bundled conventions only: it does not read your checkout, so it also names what you have to establish there yourself. It routes to the lookups that fit the task. It names the task skill that covers the work where a published one does. It names the guide that writes the work up where this server carries one. The hints for a set of paths without the checklist around them are typo3_hint_lookup, and a procedure read whole is typo3_rule_lookup. Work that reads as a project or third-party extension gets what transfers only. The answer leaves out the core checks, checklist items and steps that name something only the core repository has.';
     }
 
     public static function inputSchema(): array
@@ -416,7 +416,7 @@ final class TaskGuide extends ReadOnlyTool
             'properties' => [
                 'task' => ['type' => 'string', 'minLength' => 1, 'description' => 'Short description of the TYPO3 core task, in English.'],
                 'paths' => ['type' => 'array', 'items' => ['type' => 'string'], 'default' => [], 'description' => 'The files the task is about, as they are in the repository they belong to. Pass them where the work touches more than one place. The answer places each on its own, so a core path and an extension path in one call get two verdicts. An extension key counts as a path. A subsystem with no path to name belongs in task, because the answer reads every entry here as a file.'],
-                'targetVersion' => ['type' => 'string', 'description' => 'The TYPO3 version this task is for, for example "13.4" or "14". The answer leaves out conventions that do not hold there, those the repository needs for another major it declares included. Defaults to every major this repository declares typo3/cms-core for, or to the installation this server started in where there is no declaration.'],
+                'targetVersion' => ['type' => 'string', 'description' => 'The TYPO3 version this task is for, for example "13.4" or "14". The answer leaves out conventions that are not true there, those the repository needs for another major it declares included. Defaults to every major this repository declares typo3/cms-core for, or to the installation this server started in where there is no declaration.'],
                 'changeType' => ['type' => 'string', 'enum' => ['bugfix', 'feature', 'cleanup', 'test', 'documentation', 'deprecation', self::AUDIT, self::TRIAGE, self::OPERATIONS, self::DIAGNOSIS, 'unknown'], 'default' => 'unknown', 'description' => 'What kind of change the task is. Four of them write no file and get a brief of their own instead of the steps a patch owes. audit asks for what a review of a body of code needs. triage asks for what a decision on an open bug report needs. That is whether it still happens, what a previous attempt cost, and what a maintainer needs before it can move. operations asks for what a run of an installation needs. That is the boot of the environment a repository declares, the import of its data and the build of its assets. diagnosis asks for what the search for the cause of a reported defect needs, before anybody has agreed what to change. A review of a report against code, a review of a diff and the reason something is broken are three briefs and not one. A task that describes any of the four gets that shape without the type stated.'],
             ],
             'required' => ['task'],
@@ -430,18 +430,18 @@ final class TaskGuide extends ReadOnlyTool
             'paths' => Schema::listOf(Schema::string(), 'The paths this brief is for. Empty where the call named none.'),
             'scopes' => Schema::scopes('Which kind of work each path is. Where every path is outside the core, the whole brief leaves out the core checks, the core-only checklist items and the submission route.'),
             'changeType' => Schema::string(),
-            'targetVersion' => Schema::nullable(['type' => 'integer', 'description' => 'The TYPO3 major this repository runs — stated by the caller, or read from the installation. Null means no version filtered anything. Where the repository serves several majors, targetVersions is what the answer holds for.']),
-            'targetVersions' => Schema::listOf(['type' => 'integer'], 'Every TYPO3 major the answer holds for. One entry is the ordinary case. Several mean this repository declares typo3/cms-core for more than one of them, so the answer keeps a statement that holds on any. Where two statements about the same subject differ, the difference is the constraint the code lives under rather than drift. Empty when no version filtered anything.'),
+            'targetVersion' => Schema::nullable(['type' => 'integer', 'description' => 'The TYPO3 major this repository runs — stated by the caller, or read from the installation. Null means no version filtered anything. Where the repository serves several majors, targetVersions is what the answer is true for.']),
+            'targetVersions' => Schema::listOf(['type' => 'integer'], 'Every TYPO3 major the answer is true for. One entry is the ordinary case. Several mean this repository declares typo3/cms-core for more than one of them, so the answer keeps a statement that is true on any. Where two statements about the same subject differ, the difference is the constraint the code lives under rather than drift. Empty when no version filtered anything.'),
             'domains' => Schema::listOf(Schema::string()),
-            'scope' => Schema::scope('Which kind of work the call as a whole reads as. Anything but core means the answer holds core conventions that may transfer, not a checklist for the task. Where the paths disagree, scopes is the answer and this is what the task text alone says.'),
+            'scope' => Schema::scope('Which kind of work the call as a whole reads as. Anything but core means the answer contains core conventions that may transfer, not a checklist for the task. Where the paths disagree, scopes is the answer and this is what the task text alone says.'),
             'intents' => Schema::listOf(Schema::object([
                 'id' => Schema::string(),
                 'title' => Schema::string(),
                 'confidence' => ['type' => 'string', 'enum' => ['strong', 'weak'], 'description' => 'weak: a word named the subject and not the work, or the intent is core-only and nothing in the task says this is core work. Either way it applies only under its condition.'],
                 'condition' => Schema::string('When a weakly matched intent applies. Empty for a strong match.'),
             ], ['id', 'title', 'confidence', 'condition']), 'The kinds of core work recognized in the task text.'),
-            'staleSkills' => Schema::listOf(Schema::string(), 'Which of the skills above this project holds an older copy of, read from what stands published there against what this server writes now. Empty where every named copy is current, where this server never installed into this project, and where skills names none. So it is a subset of skills and never a statement that one is missing. What to do about it is one command, typo3-dev-companion update, and what it costs is a change to the caller\'s own checkout.'),
-            'skills' => Schema::listOf(Schema::string(), 'The task skills that cover the recognized work, named so that a caller who reached this server without one can load it. This server cannot see whether your project holds a copy, so skillsOwed names the typo3://skill resource it serves each one at as well. A review, a triage, a boot and a diagnosis name only the workflows that change nothing either. intents still recognizes the kind of change under review, and the workflow that writes one is not the one you are in. Empty means no published skill covers what the brief recognized, which is not a statement that the work has no workflow.'),
+            'staleSkills' => Schema::listOf(Schema::string(), 'Which of the skills above this project contains an older copy of, read from what stands published there against what this server writes now. Empty where every named copy is current, where this server never installed into this project, and where skills names none. So it is a subset of skills and never a statement that one is missing. What to do about it is one command, typo3-dev-companion update, and what it costs is a change to the caller\'s own checkout.'),
+            'skills' => Schema::listOf(Schema::string(), 'The task skills that cover the recognized work, named so that a caller who reached this server without one can load it. This server cannot see whether your project contains a copy, so skillsOwed names the typo3://skill resource it serves each one at as well. A review, a triage, a boot and a diagnosis name only the workflows that change nothing either. intents still recognizes the kind of change under review, and the workflow that writes one is not the one you are in. Empty means no published skill covers what the brief recognized, which is not a statement that the work has no workflow.'),
             'skillsOwed' => Schema::string('What the caller does with skills, stated beside them: load them, and in which order. Empty where skills is.'),
             'staleSkillsOwed' => Schema::string('What the caller does with staleSkills, stated beside them: the command that updates them, or which copy a report names. Empty where staleSkills is.'),
             'guides' => Schema::listOf(Schema::guideReference(), 'The whole procedures that write this work up or that it owes. They are the corpus typo3_project_describe lists at orientation and this server serves as typo3://guides resources. Owes is the second half and the one a task text never asks for. A change that ends in a backend UI owes the browser check whether or not it says so. Named rather than carried: a brief is one call inside a procedure, and the page is one typo3_rule_lookup call by documentId. Empty means no page here writes up what the brief recognized. It does not say that none of them is worth a read; the whole list is in that orientation call.'),
@@ -451,12 +451,12 @@ final class TaskGuide extends ReadOnlyTool
                 'lookup' => Schema::string('The call this surface owes before anybody judges it, for the task item that names the surface.'),
             ], ['surface', 'hints', 'lookup']), 'The surfaces a review of a project or an extension writes into its reply before the first read, and closes on with each marked ' . self::SURFACE_STATUSES . '. Empty for every other brief, and for a review of the core, whose skill carries surfaces of its own.'),
             'surfacesOwed' => Schema::string('What the caller does with surfaces, stated beside them. Empty where surfaces is.'),
-            'hints' => Schema::listOf(Schema::hintRecord(), 'What typo3_hint_lookup answers for these paths, quoted whole and carried here — the strongest few per group of paths, not everything it holds on them. The hint a recognized kind of work names first opens the list, fetched by id where the paths do not reach it. A hint that declares a different kind of repository from the paths given ranks below the ones that bind them. A rule taken from one of these belongs to that lookup. So a report that cites it names typo3_hint_lookup, and a caller who needs more of the subject calls it directly. omittedHints names what the brief left out.'),
-            'hintsOwed' => Schema::string('Whose the hints are, and whether typo3_hint_lookup holds more of them for these paths or nothing more. Where no hint matched, the call to make once the paths are known.'),
+            'hints' => Schema::listOf(Schema::hintRecord(), 'What typo3_hint_lookup answers for these paths, quoted whole and carried here — the strongest few per group of paths, not everything it is true on them. The hint a recognized kind of work names first opens the list, fetched by id where the paths do not reach it. A hint that declares a different kind of repository from the paths given ranks below the ones that bind them. A rule taken from one of these belongs to that lookup. So a report that cites it names typo3_hint_lookup, and a caller who needs more of the subject calls it directly. omittedHints names what the brief left out.'),
+            'hintsOwed' => Schema::string('Whose the hints are, and whether typo3_hint_lookup contains more of them for these paths or nothing more. Where no hint matched, the call to make once the paths are known.'),
             'omittedHints' => Schema::listOf(Schema::object([
                 ...Schema::hintReference()['properties'],
                 'lookup' => Schema::string('The call this hint still owes, one per id.'),
-            ], ['id', 'title', 'category', 'lookup']), 'What typo3_hint_lookup also holds for these paths and this brief did not carry, named rather than counted. A hint declared for another kind of repository is here for that reason rather than for a weak match. Empty means what it carries is everything that matched. A subject listed here and not in hints is one the brief did not reach. It is the gap the pointer to that lookup stands for.'),
+            ], ['id', 'title', 'category', 'lookup']), 'What typo3_hint_lookup also is true for these paths and this brief did not carry, named rather than counted. A hint declared for another kind of repository is here for that reason rather than for a weak match. Empty means what it carries is everything that matched. A subject listed here and not in hints is one the brief did not reach. It is the gap the pointer to that lookup stands for.'),
             'omittedHintsOwed' => Schema::string('What the caller does with omittedHints, stated beside them: the lookup of each entry. Empty where omittedHints is.'),
             'rules' => Schema::listOf(Schema::knowledgeMatch(), 'Rule sections that apply to this task.'),
             'checks' => Schema::listOf(Schema::string(), 'Commands to run, ready to execute from the core root. They '
@@ -472,7 +472,7 @@ final class TaskGuide extends ReadOnlyTool
             'testSuites' => Schema::listOf(Schema::testSuiteRecord(), sprintf(
                 'The suites of those same domains that rank strongest against the task text, %d at most. A selection '
                 . 'to pick a targeted run from rather than a list to run. What the task owes in any case is checks '
-                . 'above, and neither list holds the other. typo3_test_run_guide called with these paths returns the '
+                . 'above, and neither list contains the other. typo3_test_run_guide called with these paths returns the '
                 . 'whole list these come out of.',
                 self::SUITES_PER_BRIEF,
             )),
@@ -523,7 +523,7 @@ final class TaskGuide extends ReadOnlyTool
         $coreWork = Scope::isCoreWork($paths, $task);
         $statedIntent = self::CHANGE_TYPE_INTENT[$changeType] ?? '';
         $statedIntents = $statedIntent === '' ? [] : [$statedIntent];
-        $intents = TaskIntents::heldToPaths(
+        $intents = TaskIntents::limitedToPaths(
             TaskIntents::scoped(TaskIntents::detect($task, $statedIntents), $scope, $coreWork),
             $paths,
             $statedIntents,
@@ -531,7 +531,7 @@ final class TaskGuide extends ReadOnlyTool
         // A stated change type is the caller's own classification and it keeps
         // the skeleton. "Review the patch that deprecates X" is author's work
         // in the reviewer's words. A brief that answered it as a review would
-        // leave out the steps that patch owes. The same holds for the boot half
+        // leave out the steps that patch owes. The same is true for the boot half
         // of "fix the post-start hook so the import runs". What the words add
         // stays, because the other caller is real too. That one states the type
         // of the patch under review rather than of their own work. An appendix
@@ -603,10 +603,10 @@ final class TaskGuide extends ReadOnlyTool
         // The tier below decides which hints a brief carries. Applied to a
         // slice already taken it would only reorder what it was meant to
         // choose. The same list is what the brief names as left rather than
-        // counts (R-GUI-012), so the pointer names what that tool holds for
+        // counts (R-GUI-012), so the pointer names what that tool is true for
         // these paths.
         $found = [];
-        $held = [];
+        $listed = [];
         $leads = self::leadHintIds($confirmed);
         $carried = [];
         foreach ($groups as $group) {
@@ -617,7 +617,7 @@ final class TaskGuide extends ReadOnlyTool
                 $group['scope'],
             );
             foreach ($ranked as $hint) {
-                $held[(string) $hint['id']] ??= [
+                $listed[(string) $hint['id']] ??= [
                     'id' => (string) $hint['id'],
                     'title' => (string) $hint['title'],
                     'category' => (string) $hint['category'],
@@ -637,12 +637,12 @@ final class TaskGuide extends ReadOnlyTool
         foreach (self::namedHintIds($intents) as $id) {
             $hint = Hints::byId($id, $targets);
             if ($hint !== null) {
-                $held[$id] ??= ['id' => $id, 'title' => (string) $hint['title'], 'category' => (string) $hint['category']];
+                $listed[$id] ??= ['id' => $id, 'title' => (string) $hint['title'], 'category' => (string) $hint['category']];
             }
         }
         $omitted = array_map(
             static fn(array $hint): array => [...$hint, 'lookup' => sprintf(self::OMITTED_LOOKUP, $hint['id'])],
-            array_values(array_diff_key($held, array_flip(array_column($hints['matchedHints'], 'id')))),
+            array_values(array_diff_key($listed, array_flip(array_column($hints['matchedHints'], 'id')))),
         );
         $testHints = array_slice(TestSuiteHints::find($task, $domains, $target), 0, self::SUITES_PER_BRIEF);
 
@@ -719,7 +719,7 @@ final class TaskGuide extends ReadOnlyTool
         }
         // Silent on the ordinary task, where one version is the whole question
         // and a line about it is noise. It speaks for the repository that
-        // serves several majors. Whether the answer holds for all of them, or
+        // serves several majors. Whether the answer is true for all of them, or
         // narrows to one because the caller stated it.
         if (count($targets) > 1 || VersionScope::severalDeclared() !== []) {
             $lines[] = VersionScope::line($targets);
@@ -875,7 +875,7 @@ final class TaskGuide extends ReadOnlyTool
                 // one for suites the first had dropped (`D-ANS-108`).
                 $lines[] = '';
                 $lines[] = $owed[] = 'Suites that match this task, strongest first. Each is one to decide about '
-                    . 'rather than one the list above left out, and typo3_test_run_guide holds the rest for these paths.';
+                    . 'rather than one the list above left out, and typo3_test_run_guide contains the rest for these paths.';
                 // The one caveat that belongs to the answer that hands over the
                 // command rather than to the one a session may never call. A
                 // suite can take untracked work with it, and this brief is step
@@ -929,7 +929,7 @@ final class TaskGuide extends ReadOnlyTool
             $checklist = [
                 self::PRODUCT_PREMISE,
                 'Establish what this repository is before reading a file: the TYPO3 and PHP versions it supports, '
-                    . 'and the commands it declares. Whether a finding holds is a property of them.',
+                    . 'and the commands it declares. Whether a finding is true is a property of them.',
                 'Inspect nearby code, tests, and established subsystem conventions.',
                 'Report what the review did not reach — a surface the request left out, a subsystem this '
                     . 'repository does not ship, a claim no read code settles. Silence there reads as coverage.',
@@ -939,7 +939,7 @@ final class TaskGuide extends ReadOnlyTool
                 self::PRODUCT_PREMISE,
                 'Establish what this repository declares before running anything: the TYPO3 and PHP it runs, the '
                     . 'environment it ships, and the commands it declares to start, import and build. What boots '
-                    . 'this installation is those files rather than a procedure that holds for every project.',
+                    . 'this installation is those files rather than a procedure that is true for every project.',
                 'Read the state you are starting from: which steps have run already, and what a failed attempt '
                     . 'left behind. A command that is safe against an empty installation is not safe against a '
                     . 'half-built one.',
@@ -1258,7 +1258,7 @@ final class TaskGuide extends ReadOnlyTool
      * The checks a brief states as due: the base suites of the domains the task
      * is in, then those of the confirmed intents, each once.
      *
-     * The base suites come first because they hold whatever the task turns out
+     * The base suites come first because they are true whatever the task turns out
      * to be, and because nothing else states them. An intent comes from the
      * words of the task, and a bugfix in FormEngine names no suite in any of
      * its words.
@@ -1359,7 +1359,7 @@ final class TaskGuide extends ReadOnlyTool
         // What the round trip buys, and nothing more. The `testSuites` above
         // are the strongest few of the list it returns. So what it adds is the
         // rest of them and the invocation notes (`D-KNW-067`).
-        $candidates[] = 'typo3_test_run_guide, for the targeted runTests.sh invocation — it lists every suite these domains hold, of which the testSuites above are the strongest few';
+        $candidates[] = 'typo3_test_run_guide, for the targeted runTests.sh invocation — it lists every suite these domains contain, of which the testSuites above are the strongest few';
         // The one step this brief describes and never pointed at. A caller who
         // read the routing table at the start of a session commits hours later,
         // from this list. Outside the core it is the follow-up call that has to

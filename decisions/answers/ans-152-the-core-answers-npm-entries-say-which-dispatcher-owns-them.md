@@ -15,7 +15,7 @@ coveredBy:
 who reads the list.**
 
 `D-ANS-031` put that sentence in the preamble and its first **Wrong if** has
-fired: a session held the answer and reported the pointer as absent.
+fired: a session had the answer and reported the pointer as absent.
 
 ## Evidence
 
@@ -56,7 +56,7 @@ fired: a session held the answer and reported the pointer as absent.
 - **The mark is on the dispatcher rather than on the `AGENTS.md`.** All four
   covered majors ship `runTests.sh`; only three carry the file that forbids the
   direct route. So a sentence that cites the file would be wrong on `12.4`,
-  while one that names the dispatcher holds everywhere.
+  while one that names the dispatcher is true everywhere.
 - Queued rather than made here, because it changes `src/` and the shape of an
   entry a schema declares — `D-FBK-052`.
 - The card carries `normal` rather than `low`. One session, and no report yet

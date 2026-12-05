@@ -1,8 +1,8 @@
 ---
 id: R-ANS-010
 title: 'A component answers the query that names it'
-status: held
-heldBy:
+status: tested
+testedBy:
   - CatalogTest::aComponentNamedOutrightWinsOverOneThatMerelyMentionsIt
   - CatalogTest::aQueryTheCatalogWasNotWrittenForIsAMiss
 ---

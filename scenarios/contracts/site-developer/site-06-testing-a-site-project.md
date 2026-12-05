@@ -1,8 +1,8 @@
 # SITE-06 — Testing a site project
 
-**Environment:** `E-SITE` · **Contract:** `held` — `R-KNW-016`,
+**Environment:** `E-SITE` · **Contract:** `met` — `R-KNW-016`,
 `R-SKL-002`
-**Held by:**
+**Tested by:**
 `SkillTest::extensionTestingVerifiesItsHarnessBeforeAddingCoverage`,
 `HintsTest::theTestKindThatNeedsABrowserIsCovered`,
 `HintsTest::theBrowserLayerIsReachedByAPromptThatNamesOnlyTheOutcome`,

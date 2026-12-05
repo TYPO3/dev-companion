@@ -52,7 +52,7 @@ against the output, it says the two sessions did not attempt the same thing.
   something this repository has never measured.
 - A measurement of the round trips needs one question, a settled answer, and the
   calls each side takes to reach it. The task has to be the same on both sides,
-  which a free-form scenario cannot hold.
+  which a free-form scenario cannot contain.
 
 ## Assumed
 

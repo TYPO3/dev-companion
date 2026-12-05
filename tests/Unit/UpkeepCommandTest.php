@@ -16,7 +16,7 @@ use TYPO3\DevCompanion\Tests\Support\Decision;
 use TYPO3\DevCompanion\Upkeep\Cli;
 
 /**
- * Holds `src/Upkeep/Command/` and the application to each other.
+ * Contains `src/Upkeep/Command/` and the application to each other.
  *
  * One class is one command, and `Upkeep\Cli` is the only place that switches
  * one on. That arrangement lets a class pass review and merge and never be

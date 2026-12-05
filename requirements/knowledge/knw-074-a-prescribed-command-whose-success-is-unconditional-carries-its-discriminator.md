@@ -1,9 +1,9 @@
 ---
 id: R-KNW-074
 title: 'A prescribed command whose success is unconditional carries its discriminator'
-status: held
+status: tested
 restsOn: [D-KNW-093]
-heldBy:
+testedBy:
   - HintsTest::aCommandThatAlwaysSucceedsCarriesItsDiscriminator
 ---
 

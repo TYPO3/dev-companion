@@ -60,7 +60,7 @@ that says what that file is for, went out before the answer took shape.
 The first half of the **Wrong if** did not happen. Eight forms from the wild
 answer for exactly the majors they serve, checked against composer/semver's own
 intersection rather than against a read.
-`VersionsTest::aSpellingFromTheWildAnswersForEveryMajorItServes` holds them row
+`VersionsTest::aSpellingFromTheWildAnswersForEveryMajorItServes` checks them row
 by row. One shape to the side did fire. A space between operator and version,
 which Composer takes and this did not, so a range in that form answered for no
 major at all. `Versions` collapses the space now. Composer's hyphen range occurs

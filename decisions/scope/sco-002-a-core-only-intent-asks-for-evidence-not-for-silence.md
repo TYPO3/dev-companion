@@ -57,4 +57,4 @@ is the demotion this entry decided, met in the one text the entry predicted. It
 stays cheap because the condition is a sentence the contributor settles from
 their own intent. A sysext path named in the same session turns it into a stated
 match. `ScopeTest::aCoreTaskNamingNoPathKeepsTheSubmissionRules` and
-`ScopeTest::aCorePathStillMakesTheSameWordAPatchSubmission` hold both halves.
+`ScopeTest::aCorePathStillMakesTheSameWordAPatchSubmission` check both halves.

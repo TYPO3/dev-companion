@@ -1,8 +1,8 @@
 ---
 id: R-DIS-003
 title: 'The console is looked for where the installation declares it'
-status: held
-heldBy:
+status: tested
+testedBy:
   - Typo3CliTest::aBinDirectoryOutsideTheRootIsNamed
   - Typo3CliTest::aConsoleInTheDeclaredBinDirectoryIsFound
   - Typo3CliTest::anAbsoluteBinDirectoryBelowTheRootIsTheSameDirectory

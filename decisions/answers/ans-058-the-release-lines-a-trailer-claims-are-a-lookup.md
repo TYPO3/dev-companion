@@ -13,8 +13,8 @@ coveredBy:
 # D-ANS-058 — The release lines a trailer claims are a lookup
 
 **Which TYPO3 branches the core maintains today, and what each one is, becomes
-an answer this server holds. `typo3_commit_message_guide` validates the
-`releases` it gets against it.**
+an answer this server has. `typo3_commit_message_guide` validates the `releases`
+it gets against it.**
 
 The `Releases:` trailer is a required part of every core commit message, and
 nothing here says what may stand in it. The tool asks the caller for a fact this
@@ -35,7 +35,7 @@ server does not offer anywhere, and accepts whatever comes back.
 - That is inference from a sample, and the checkout does not answer it either:
   `git branch -r` lists everything back to `TYPO3_3-6`. A session with less
   caution would take the branch list for the answer.
-- It is the class of fact a knowledge server exists to hold. It goes stale on a
+- It is the class of fact a knowledge server exists to keep. It goes stale on a
   release day, and every core change carries it.
 
 ## Decided
@@ -78,9 +78,9 @@ server does not offer anywhere, and accepts whatever comes back.
 
 ## Confirmed on 2026-08-05
 
-The read happened and the assumption held. The API answers one entry per major
-with both dates, which is what the corpus now carries. It knows nothing about
-the development line, so the corpus states that one rather than reads it.
+The read happened and the assumption was true. The API answers one entry per
+major with both dates, which is what the corpus now carries. It knows nothing
+about the development line, so the corpus states that one rather than reads it.
 
 Two more properties decide what a re-read finds and neither shows without a hit
 on it. Its prose is stale in the direction that matters. A reader who takes it

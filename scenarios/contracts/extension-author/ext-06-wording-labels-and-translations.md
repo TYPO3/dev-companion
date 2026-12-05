@@ -1,8 +1,8 @@
 # EXT-06 — Wording, labels and translations
 
 **Environment:** `E-SITE` with the extension under `packages/` ·
-**Contract:** `held`
-**Held by:** `LabelSearchTest::aQueryOfSeveralWordsAsksForAllOfThemAtOnce`,
+**Contract:** `met`
+**Tested by:** `LabelSearchTest::aQueryOfSeveralWordsAsksForAllOfThemAtOnce`,
 `LabelSearchTest::anEmptyResultSaysHowFarEachWordReachesOnItsOwn`,
 `CatalogTest::aDomainIsDerivedForAFileThatDoesNotExistYet`
 

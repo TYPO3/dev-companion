@@ -25,7 +25,7 @@ majors whose script has it, gives the targeted form.**
 
 ## Decided
 
-- The suite entry stays one entry. `bin/cli version:check` holds its range to
+- The suite entry stays one entry. `bin/cli version:check` limits its range to
   the branches whose script offers the suite, and that range is 13 onwards. So
   the entry says which variable to read rather than which major has it.
 - The targeted form is a hint with `since: 14` and `scope: core`. It reaches a

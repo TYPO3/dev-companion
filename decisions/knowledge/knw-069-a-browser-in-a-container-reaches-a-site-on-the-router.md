@@ -38,8 +38,8 @@ installation the report came from.
   configuration.
 - This run checked Node's resolution directly.
   `require.resolve('@playwright/test')` from a directory outside the one that
-  holds `node_modules` throws, and resolves once a `node_modules` symlink sits
-  beside it.
+  contains `node_modules` throws, and resolves once a `node_modules` symlink
+  sits beside it.
 - The core checkout ignores `/typo3temp/*` and none of `Build/typo3temp/`. So an
   output path relative to the directory the run started in lands in a committed
   directory.
@@ -59,7 +59,7 @@ installation the report came from.
   under `omittedHints` and skipped it. Its own vocabulary was the vocabulary of
   somebody who writes a spec.
 - The document names no `-s` suite. Which suites exist is per branch and lives
-  in `test-suite-hints.json`, which `KnowledgeTest` holds prose to.
+  in `test-suite-hints.json`, which `KnowledgeTest` limits prose to.
 
 - The page ends where the request reaches the site, and says so since
   2026-09-19. A session ran it end to end on first use, the wildcard host and
@@ -87,7 +87,7 @@ installation the report came from.
 
 ## Since then
 
-The session six hours after this document landed held the page's id and never
+The session six hours after this document landed had the page's id and never
 opened it. It told its reader five times that it could not judge the change
 visually. Re-run from its own paths, the suite guide names no page beside the
 two suites. The hint lookup selects a domain where this one is neither returned

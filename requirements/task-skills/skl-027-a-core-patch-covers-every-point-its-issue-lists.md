@@ -1,9 +1,9 @@
 ---
 id: R-SKL-027
 title: A core patch covers every point its issue lists
-status: held
+status: tested
 restsOn: [D-SKL-075]
-heldBy:
+testedBy:
   - SkillTest::aPatchCoversEveryPointItsIssueLists
 ---
 

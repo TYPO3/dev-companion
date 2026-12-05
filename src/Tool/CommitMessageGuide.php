@@ -171,7 +171,7 @@ final class CommitMessageGuide extends ReadOnlyTool
 
         $checks = $result['checks'];
         if ($parseChecks !== []) {
-            // "Nothing to complain about" only holds when nothing complained.
+            // "Nothing to complain about" only is true when nothing complained.
             // Dropped by code rather than by level, because what the wrap did
             // to the body reports at info too and is not a complaint.
             $checks = array_values(array_filter(

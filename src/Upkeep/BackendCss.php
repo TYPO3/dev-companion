@@ -84,7 +84,7 @@ final class BackendCss
 
     /**
      * What the core styles beneath `$class` out of the names handed in: the
-     * inventory a wrapper may hold rather than the structure it is. Limited to
+     * inventory a wrapper may contain rather than the structure it is. Limited to
      * names the caller already knows, because every other descendant selector
      * in the file is an implementation detail nobody asked about.
      *
@@ -152,7 +152,7 @@ final class BackendCss
             $selector = trim($head);
             $head = '';
             if ($selector === '' || $selector[0] === '@') {
-                // an at-rule: its own block holds the selectors, so read on
+                // an at-rule: its own block contains the selectors, so read on
                 continue;
             }
             foreach (explode(',', $selector) as $one) {
@@ -161,7 +161,7 @@ final class BackendCss
                     $out[$one] = true;
                 }
             }
-            // Skip the declarations, which hold no selector. The depth is
+            // Skip the declarations, which contain no selector. The depth is
             // tested first so that the close of the block leaves $i on the
             // brace: an increment past it here and again in the loop below
             // swallows the first character of the next selector, which a

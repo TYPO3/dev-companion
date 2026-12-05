@@ -80,4 +80,4 @@ hint alone.
 
 The first stays open and no read here can settle it. It waits for a feedback
 that reports that include as the line an extension does not need. The archive
-holds one report that names the file at all.
+has one report that names the file at all.

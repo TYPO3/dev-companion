@@ -12,7 +12,7 @@ coveredBy: []
 **A commit that touches `feedback/` runs `bin/cli todo:sync` in a tracked
 pre-commit hook and stages the cards it wrote.**
 
-Two guards held the relation and neither of them runs at a commit. A hook is
+Two guards checked the relation and neither of them runs at a commit. A hook is
 where the repair belongs, because that is the moment the pair comes apart.
 
 ## Evidence
@@ -39,7 +39,7 @@ where the repair belongs, because that is the moment the pair comes apart.
   `core.hooksPath`. So the hook arrives with the dev dependencies rather than in
   a setup step somebody has to hear about.
 - A failure of the command is not a failure of the commit. `vendor/` may be
-  absent and `bin/cli` may exit nonzero. CI holds the same relation either way,
+  absent and `bin/cli` may exit nonzero. CI checks the same relation either way,
   and a hook that blocks a commit it cannot repair is worse than the drift.
 - Rejected: the card from `typo3_feedback_record`, which would remove the step
   instead of guard it. `src/Feedback/` is the channel both halves share and
@@ -56,7 +56,7 @@ where the repair belongs, because that is the moment the pair comes apart.
   this commit points at a `.githooks/` that is not there, and git runs nothing
   and says nothing.
 - That `bin/cli todo:sync` still prints one written path per line. The hook
-  reads that output to know what to stage, and no test holds the format.
+  reads that output to know what to stage, and no test checks the format.
 
 ## Wrong if
 

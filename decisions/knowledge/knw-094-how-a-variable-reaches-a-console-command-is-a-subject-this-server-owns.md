@@ -60,8 +60,9 @@ variables into the web container.
   family a `.ddev/config.yaml` carries is what makes the caller believe the
   container is already configured. A caller reads that file and the hint in one
   breath, so they are one entry and one card.
-- Queued rather than closed on the spot. What holds about `ddev exec` is outside
-  this repository, and this run read this repository and started no container.
+- Queued rather than closed on the spot. What is true about `ddev exec` is
+  outside this repository, and this run read this repository and started no
+  container.
 - The reading settles a contradiction rather than confirming a suggestion. This
   repository records that `ddev exec` hands its line to bash, and the feedback
   records a string DDEV stat'ed as one binary name. So what `--raw` actually
@@ -117,9 +118,9 @@ What the session paid for is the raw flag, and it is stranger than one attempt
 could tell. Its presence is what switches, not the value given to it. Its own
 help says it defaults to the opposite of what the default does. The reading also
 confirms that there is a shell on that transport and every argument is spent
-through it. The third **Wrong if** does not hold, since a second project carries
+through it. The third **Wrong if** is not true, since a second project carries
 the same variables. So the statement says what those lines mean rather than what
-a configuration always holds.
+a configuration always has.
 
 ## Since then
 

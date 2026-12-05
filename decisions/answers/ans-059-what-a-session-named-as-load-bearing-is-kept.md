@@ -43,8 +43,8 @@ session named was on the side this server reads rather than computes.
 
 ## Decided
 
-- The strengths count as a boundary and not as a decision that holds. What they
-  confirm is where the two kinds of answer sit. A recorded run confirms a
+- The strengths count as a boundary and not as a decision that is true. What
+  they confirm is where the two kinds of answer sit. A recorded run confirms a
   decision, and none of these calls is one
   ([`D-FBK-018`](../feedback/fbk-018-a-strength-is-evidence-about-a-boundary-not-about-a-decision.md)).
 - What the session named as load-bearing may not quietly drop out. That is the

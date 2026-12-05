@@ -21,7 +21,8 @@ about it.
   repaired it from memory, with nothing here to confirm it at v14. That is
   `errorCode`, `errorHandler: Page`, `errorContentSource` as a `t3://page?uid=`
   reference. It called `page-not-found-within-a-site`, which is diagnostic and
-  names the configuration as the discriminator and does not say what it holds.
+  names the configuration as the discriminator and does not say what it
+  contains.
 - Read in `.checkouts/12.4`, `13.4`, `14.3` and `main`. `Site::__construct()`
   keys each `errorHandling` entry by its `errorCode`, and `getErrorHandler()`
   falls back to the entry with code `0` before it throws

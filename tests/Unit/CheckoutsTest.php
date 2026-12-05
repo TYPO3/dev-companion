@@ -16,7 +16,7 @@ use TYPO3\DevCompanion\Upkeep\Checkouts;
  *
  * `tools:record` refuses one that carries anything, because the record is
  * evidence about the checkout that command makes — `D-DOC-034`. What can be
- * wrong here is the read of git's answer, so that is what this holds. The git
+ * wrong here is the read of git's answer, so that is what this test checks. The git
  * call itself is the seam a test hands a runner to.
  */
 final class CheckoutsTest extends TestCase

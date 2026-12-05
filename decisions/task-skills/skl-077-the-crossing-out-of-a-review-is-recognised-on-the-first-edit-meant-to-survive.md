@@ -133,7 +133,7 @@ hand reports that it noticed its own next act instead.
   The discriminator does not separate the two at the moment of the act, and what
   remains is a trigger on the sentence alone.
 - A session edits a file meant to survive with the act-shaped clause in front of
-  it and does not cross. This skill's prose cannot hold the crossing, and
+  it and does not cross. This skill's prose cannot secure the crossing, and
   [`D-SKL-049`](skl-049-the-gate-at-the-end-of-a-workflow-waits-for-its-corrections.md)'s
   gate is what remains.
 - A session crosses on the act and makes none of the three calls the crossing

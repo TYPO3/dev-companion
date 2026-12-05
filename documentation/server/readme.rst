@@ -12,7 +12,7 @@ comes from.
 
         What a client gets at ``initialize`` and in the lists it fetches right
         after. It shows the result as the server sends it, the exact
-        instructions, the prompts, and what the tool list holds.
+        instructions, the prompts, and what the tool list contains.
 
     .. card:: :doc:`Tools <tools/index>`
 
@@ -35,7 +35,7 @@ comes from.
 
     .. card:: :doc:`versions`
 
-        How a statement shows that it holds for some TYPO3 versions only. Also
+        How a statement shows that it applies to some TYPO3 versions only. Also
         why a catalog withholds an entry rather than add a qualification.
 
     .. card:: :doc:`asking-the-installation`

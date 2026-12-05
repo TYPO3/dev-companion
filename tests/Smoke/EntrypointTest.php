@@ -55,7 +55,7 @@ final class EntrypointTest extends TestCase
      * `a4470ee` renamed `typo3_project_scope`, and the caller who had excluded
      * it got the tool back under its new name. Nothing on either side said so,
      * because nothing reads the list against the registry. stderr says it now,
-     * and this holds the half that matters more. stdout carries the protocol
+     * and this test checks the half that matters more. stdout carries the protocol
      * and nothing else, whatever stands beside it — `D-AUD-005`.
      */
     #[Decision('D-AUD-005')]

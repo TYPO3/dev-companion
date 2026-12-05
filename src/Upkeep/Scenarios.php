@@ -8,14 +8,14 @@ use Symfony\Component\Finder\Finder;
 use TYPO3\DevCompanion\Paths;
 
 /**
- * Reads scenarios/ back as data, and holds a recorded forward run to the
+ * Reads scenarios/ back as data, and checks a recorded forward run against the
  * scenario it says it is a run of.
  *
  * Two kinds live there and only one of them runs forward. An open forward
  * review below scenarios/forward/ asks for a review of the repository and
  * nothing more. It carries a `Status today`, and is what a recorded run
  * answers. A targeted contract case below scenarios/contracts/ names one task
- * shape so a test can hold its routing still. It carries a `Contract` state
+ * shape so a test can check its routing. It carries a `Contract` state
  * instead, and serves inspection only. Both are the same file shape, which is
  * why they parse through the same code and differ in one label.
  *
@@ -25,13 +25,13 @@ use TYPO3\DevCompanion\Paths;
  * criteria. This class parses it rather than restates it, so nobody can edit a
  * criterion in one place while it stays true in another.
  *
- * What the prose cannot hold is the run. A run happens in a client, against one
+ * What the prose cannot show is the run. A run happens in a client, against one
  * state of this server, and what it establishes is a judgment per criterion.
  * That judgment used to live in the head of whoever ran it, which is why a
  * recorded status drifts. The scenario says `covered` long after the run that
  * earned it stopped to be true, and nothing says so out loud.
  *
- * So a run is one file below scenarios/runs/, and it holds only what the run
+ * So a run is one file below scenarios/runs/, and it keeps only what the run
  * adds. Where it ran, against which server, which skills the session activated
  * and which tools it called with what, and one judgment with evidence per
  * criterion. Two things follow from that:
@@ -100,7 +100,7 @@ final class Scenarios
      * Every open forward review, keyed and sorted by id. These are the ones a
      * recorded run answers.
      *
-     * @return array<string, array{id: string, title: string, file: string, environment: string, status: string, requirements: array<int, string>, heldBy: string, prompt: string, needs: array<int, string>, outcomes: array<int, string>, failures: array<int, string>, criteria: string}>
+     * @return array<string, array{id: string, title: string, file: string, environment: string, status: string, requirements: array<int, string>, testedBy: string, prompt: string, needs: array<int, string>, outcomes: array<int, string>, failures: array<int, string>, criteria: string}>
      */
     public static function load(): array
     {
@@ -111,7 +111,7 @@ final class Scenarios
      * Every targeted contract case, keyed and sorted by id. Printed for
      * inspection; never recorded as a forward run.
      *
-     * @return array<string, array{id: string, title: string, file: string, environment: string, status: string, requirements: array<int, string>, heldBy: string, prompt: string, needs: array<int, string>, outcomes: array<int, string>, failures: array<int, string>, criteria: string}>
+     * @return array<string, array{id: string, title: string, file: string, environment: string, status: string, requirements: array<int, string>, testedBy: string, prompt: string, needs: array<int, string>, outcomes: array<int, string>, failures: array<int, string>, criteria: string}>
      */
     public static function contracts(): array
     {
@@ -119,7 +119,7 @@ final class Scenarios
     }
 
     /**
-     * @return array<string, array{id: string, title: string, file: string, environment: string, status: string, requirements: array<int, string>, heldBy: string, prompt: string, needs: array<int, string>, outcomes: array<int, string>, failures: array<int, string>, criteria: string}>
+     * @return array<string, array{id: string, title: string, file: string, environment: string, status: string, requirements: array<int, string>, testedBy: string, prompt: string, needs: array<int, string>, outcomes: array<int, string>, failures: array<int, string>, criteria: string}>
      */
     private static function read(string $directory, string $label): array
     {
@@ -133,7 +133,7 @@ final class Scenarios
             // Split on the headings rather than a scan line by line: every
             // field of a scenario is inside its own section, so the section is
             // the unit both this and the criteria digest stand on. One file
-            // holds one case, and a second heading in it is what the tests
+            // has one case, and a second heading in it is what the tests
             // catch rather than something to parse around.
             $parts = preg_split('/^#{1,2} (?=[A-Z]+-\d+\b)/m', $contents) ?: [];
             foreach (array_slice($parts, 1) as $section) {
@@ -167,7 +167,7 @@ final class Scenarios
     }
 
     /**
-     * @return array{id: string, title: string, file: string, environment: string, status: string, requirements: array<int, string>, heldBy: string, prompt: string, needs: array<int, string>, outcomes: array<int, string>, failures: array<int, string>, criteria: string}
+     * @return array{id: string, title: string, file: string, environment: string, status: string, requirements: array<int, string>, testedBy: string, prompt: string, needs: array<int, string>, outcomes: array<int, string>, failures: array<int, string>, criteria: string}
      */
     private static function parse(string $path, string $label, string $section): array
     {
@@ -193,7 +193,7 @@ final class Scenarios
             'environment' => self::field($section, 'Environment'),
             'status' => self::field($section, $label),
             'requirements' => self::requirements($section, $label),
-            'heldBy' => self::statement($section, 'Held by'),
+            'testedBy' => self::statement($section, 'Tested by'),
             'prompt' => $promptText,
             'needs' => self::bullets($section, 'What the agent needs from this server'),
             'outcomes' => $outcomes,
@@ -205,7 +205,7 @@ final class Scenarios
     /**
      * The whole of a labelled statement, wrapped lines folded back together.
      *
-     * No run can answer a contract case, so what holds it has to stand beside
+     * No run can answer a contract case, so what tests it has to stand beside
      * it: the tests that do, or that nothing does. The state line above it is a
      * claim either way, and this is the only thing that makes the claim
      * checkable.
@@ -246,7 +246,7 @@ final class Scenarios
         }
 
         // Only that paragraph: the same code appears in prose further down, and
-        // what matters here is what this scenario holds itself to.
+        // what matters here is what this scenario keeps itself to.
         $paragraph = Entry::firstParagraph(substr($section, $start));
         preg_match_all('/`(R-[A-Z]+-\d+)`/', $paragraph, $matches);
 
@@ -376,7 +376,7 @@ final class Scenarios
     /**
      * The tools a run's evidence quotes that its own trace does not carry.
      *
-     * A run holds the claim and what backs it in one file, and nothing read the
+     * A run has the claim and what backs it in one file, and nothing read the
      * two against each other. REVIEW-03 quotes two hints as `typo3_hint_lookup`
      * where `typo3_task_guide` returned them and no such call happened, which a
      * judge found by hand. It reports rather than fails. A judgment that names
@@ -428,7 +428,7 @@ final class Scenarios
 
     /**
      * @param array<string, mixed> $run
-     * @param array{id: string, title: string, file: string, environment: string, status: string, requirements: array<int, string>, heldBy: string, prompt: string, needs: array<int, string>, outcomes: array<int, string>, failures: array<int, string>, criteria: string}|null $scenario
+     * @param array{id: string, title: string, file: string, environment: string, status: string, requirements: array<int, string>, testedBy: string, prompt: string, needs: array<int, string>, outcomes: array<int, string>, failures: array<int, string>, criteria: string}|null $scenario
      * @return array<int, string>
      */
     private static function problems(string $file, array $run, ?array $scenario): array
@@ -492,7 +492,7 @@ final class Scenarios
         }
 
         // The empty run `record` writes, before the session it belongs to has
-        // happened. It claims nothing, so there is nothing to hold it to — and
+        // happened. It claims nothing, so there is nothing to check it against — and
         // a checker that fails on it stops the repository for as long as a run
         // is open, which is the one time it has to stay usable.
         if (self::isOpen($run)) {

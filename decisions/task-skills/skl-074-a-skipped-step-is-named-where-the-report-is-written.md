@@ -44,12 +44,12 @@ from three task shapes took the exemption and reported nothing.
   report section does. `typo3-core-patch-review` closes on the checklist's
   surfaces marked assessed, unassessed or not applicable, which are surfaces of
   the patch rather than steps of the order.
-- **What holds it today is blind to where it stands.**
+- **What checks it today is blind to where it stands.**
   `SkillTest::theDeprecationSweepIsSkippedWhereNoTypo3ApiIsTouched` asserts the
   sentence is somewhere in `skills/base.md`, and `R-SKL-005` carries it inside
   its paragraph about the sweep. A move leaves both green.
-- **The exemption itself held.** The session read the property, applied it to a
-  shape the examples do not name and got the right answer. That meets
+- **The exemption itself worked.** The session read the property, applied it to
+  a shape the examples do not name and got the right answer. That meets
   `D-SKL-037`'s first **Assumed** on a third shape. What failed is the reporting
   half of the same entry.
 - **The corpus was probed.** `bin/cli hints:probe` on the feedback's own subject
@@ -120,7 +120,7 @@ stayed local and the obligation over the order did not stay in either. The
 sentence now stands last in *The order*, after **Then** read the checkout. It
 covers every step rather than the two exemptions it stood under. A report names
 a step an earlier answer discharged for the same reason it names a skipped one.
-`SkillTest::theReportNamesTheStepsOfTheOrderItDidNotReach` holds where it
+`SkillTest::theReportNamesTheStepsOfTheOrderItDidNotReach` checks where it
 stands, which is what the old assertion could not.
 
 ## Since then
@@ -144,7 +144,7 @@ A core review that crossed into a patch on 2026-10-26 named no skipped step in
 its report and pushed first. That is the third sighting, from the two skills the
 form did not reach yet. `typo3-core-patch-review` now carries the form in its
 *Report* section, and `typo3-core-patch-development` carries it before it asks
-for the push. `D-SKL-072` holds the account.
+for the push. `D-SKL-072` gives the account.
 
 On 2026-11-27 the form became `Not reached: <step> — <why>` in every skill that
 carries it. The base now asks for the reason in the same words (`D-SKL-112`).

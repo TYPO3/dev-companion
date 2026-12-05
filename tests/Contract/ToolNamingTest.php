@@ -39,7 +39,7 @@ final class ToolNamingTest extends TestCase
         'record' => 'the tool writes into this server\'s own checkout',
     ];
 
-    /** Segments that separate nothing, because they hold for every tool here. */
+    /** Segments that separate nothing, because they are true for every tool here. */
     private const EMPTY_SEGMENTS = ['core', 'typo3'];
 
     /**

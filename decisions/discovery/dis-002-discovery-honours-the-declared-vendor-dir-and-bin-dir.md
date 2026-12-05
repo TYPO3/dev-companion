@@ -45,9 +45,9 @@ relative path does not work inside DDEV as it does on the host. The server never
 reads `working_dir` and calls `ddev exec` blind, so from a moved work directory
 the same call is exit 127. It worked as long as nothing had moved it, which is
 the default and not a guarantee. The absolute `bin-dir` half happened as written
-and the decision held there. The gap is that absolute is a form of the same
-directory. So the server writes one below the root relative to it now, which is
-the form both DDEV and the host need. `R-DIS-003` holds both.
+and the decision stayed correct there. The gap is that absolute is a form of the
+same directory. So the server writes one below the root relative to it now,
+which is the form both DDEV and the host need. `R-DIS-003` requires both.
 
 ## Since then
 
@@ -56,8 +56,9 @@ The repair has its measure and not yet its change. Both
 both work directories, and the second is the one that guesses nothing. DDEV sets
 `DDEV_APPROOT=/var/www/html` in the container itself, and `ddev exec` hands its
 arguments to the container's bash, which expands it. What that still needs is
-the DDEV version from which the variable holds. A form that silently resolves to
-`/.build/bin/typo3` on an older one is worse than the relative path it replaces.
-It is v1.24.5, which makes the mount the form that guesses nothing and the
-variable the one with a version on it. Made on 2026-08-02, with the account in
+the DDEV version from which the variable exists. A form that silently resolves
+to `/.build/bin/typo3` on an older one is worse than the relative path it
+replaces. It is v1.24.5, which makes the mount the form that guesses nothing and
+the variable the one with a version on it. Made on 2026-08-02, with the account
+in
 `D-DIS-007`.

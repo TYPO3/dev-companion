@@ -535,8 +535,7 @@ An entry that starts something other than this server belongs to somebody else.
 Then both commands refuse, say so and change nothing.
 
 The two commands change the command in that entry and nothing else. They keep
-everything you put beside it. That is mostly ``env``, which holds the
-:ref:`variables below <installing-what-the-entry-may-carry>`.
+everything you put beside it. That is mostly ``env``, which contains the :ref:`variables below <installing-what-the-entry-may-carry>`.
 
 In a ``.codex/config.toml`` or a ``.grok/config.toml``, they keep every line of
 the section that this package does not write. So where a value continues on the
@@ -548,7 +547,7 @@ only where they know where it ends.
 When they go stale
 ~~~~~~~~~~~~~~~~~~
 
-The record holds a digest of the published skills. A server started in the
+The record contains a digest of the published skills. A server started in the
 project compares that digest before the first call —
 `R-DIS-025 <../../requirements/discovery/dis-025-a-publication-that-went-stale-says-so-before-the-first-call.md>`_.
 
@@ -681,8 +680,7 @@ the three.
 :ref:`working-with-it-the-prompts` says how a client runs a prompt. It also says
 what Claude Code does with a summary that has a space in it.
 
-The task skills have one source, the directory ``skills/``. They hold routing
-and order, not a copy of tool answers. ``install`` publishes them from that
+The task skills have one source, the directory ``skills/``. They contain routing and order, not a copy of tool answers. ``install`` publishes them from that
 source.
 
 .. _installing-removing-it:
@@ -694,7 +692,7 @@ No command removes the server. Delete these three things by hand:
 
 * the ``typo3-dev-companion`` entry in the client file that the table under
   :ref:`naming the client <installing-clients>` names. Delete only that entry,
-  because the file can hold other servers;
+  because the file can contain other servers;
 
 * one directory per published skill, in the skills directory the table names;
 

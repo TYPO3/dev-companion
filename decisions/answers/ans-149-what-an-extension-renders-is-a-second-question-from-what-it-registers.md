@@ -28,7 +28,7 @@ questions no longer had one answer, and a caller could ask only one of them.
   `Shortcut.typoscript` deleted leaves an element editors can still select with
   nothing to render it.
 - The evidence was already read. `Extension::typoScriptValues()` walks
-  `Configuration/TypoScript/` and `Configuration/Sets/` alike and holds every
+  `Configuration/TypoScript/` and `Configuration/Sets/` alike and lists every
   assignment with the file it came from. So both facts are in hand before this
   change, and neither reached the answer.
 - The `Generic` case is the one nothing points at.

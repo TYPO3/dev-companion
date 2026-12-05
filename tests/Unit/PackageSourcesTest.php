@@ -308,7 +308,7 @@ final class PackageSourcesTest extends TestCase
 
     /**
      * What the second and third call of a sweep read off rather than guess,
-     * which `feedback/2026-08-03-164818` asks to keep. The tag list has a hold
+     * which `feedback/2026-08-03-164818` asks to keep. The tag list has a use
      * on a miss, where it is what to ask again with. On a hit it is in no
      * assertion and not among the keys `outputSchema()` requires. So a drop of
      * it would break nothing and leave a caller to bound a sweep with the tags
@@ -457,8 +457,8 @@ final class PackageSourcesTest extends TestCase
     /**
      * The branch the session of 2026-08-24 landed in, which named no tool at
      * all. `Subsets` skips a carried set the size of the query, so a miss of
-     * two words offers none whatever the changelog holds. `R-ANS-018` had its
-     * hold over the offer branch alone. Both corpora, because nothing in a miss
+     * two words offers none whatever the changelog contains. `R-ANS-018` had its
+     * check over the offer branch alone. Both corpora, because nothing in a miss
      * says which of the two shapes the question had. A caller with no re-query
      * left cannot recover from the wrong one — `D-ANS-110`.
      */

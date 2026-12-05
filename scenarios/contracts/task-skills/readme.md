@@ -1,6 +1,6 @@
 # Installed task-skill contracts
 
-These targeted cases hold the routing, evidence order, ownership, and workflow
+These targeted cases check the routing, evidence order, ownership, and workflow
 boundaries of the installed task skills. They are not open-ended forward
 reviews.
 

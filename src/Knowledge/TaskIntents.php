@@ -156,7 +156,7 @@ final class TaskIntents
      * A weak match never moves up, not even when it is the only one. The brief
      * does not know whether the task really is that kind of work. A line that
      * says so is more useful than a guess. The checklist and checks of a weak
-     * intent still come back, with the condition they hold under.
+     * intent still come back, with the condition they apply under.
      *
      * @param array<int, array<string, mixed>> $intents
      * @return array<int, array<string, mixed>>
@@ -170,7 +170,7 @@ final class TaskIntents
     }
 
     /**
-     * The detected intents, with the core-only ones held to the evidence there
+     * The detected intents, with the core-only ones limited to the evidence there
      * is for them.
      *
      * The words that select a core-only intent are ordinary ones, "push",
@@ -206,7 +206,7 @@ final class TaskIntents
     }
 
     /**
-     * The detected intents, with a word match held to the paths the caller
+     * The detected intents, with a word match limited to the paths the caller
      * named.
      *
      * An intent that declares the files its work touches is a word and nothing
@@ -219,7 +219,7 @@ final class TaskIntents
      * @param array<int, string> $stated
      * @return array<int, array<string, mixed>>
      */
-    public static function heldToPaths(array $intents, array $paths, array $stated): array
+    public static function limitedToPaths(array $intents, array $paths, array $stated): array
     {
         if ($paths === []) {
             return $intents;
@@ -379,7 +379,7 @@ final class TaskIntents
      * The rule sections behind the detected intents, deduplicated.
      *
      * @param array<int, array<string, mixed>> $intents
-     * @param int|array<int, int>|null $target The majors the answer has to hold on.
+     * @param int|array<int, int>|null $target The majors the answer has to be true on.
      * @return array<int, array{id: string, title: string, heading: string, body: string, since: ?int, until: ?int, score: int, coverage: float, truncated: bool}>
      */
     public static function rules(array $intents, int $limitPerIntent = 2, int|array|null $target = null): array

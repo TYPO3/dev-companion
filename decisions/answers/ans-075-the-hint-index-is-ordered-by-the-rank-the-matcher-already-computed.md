@@ -32,8 +32,8 @@ just ranked it seventh.
   rebuild of that hint's subject from the filesystem.
 - **The rank is in hand when the tool builds the index.** `Hints::index()` runs
   a second `load()` and orders what it finds by file, in the same `return` where
-  `find()` still holds the sorted `$scored`. Nothing separates a hint the
-  matcher ranked seventh from one that answered nothing.
+  `find()` still has the sorted `$scored`. Nothing separates a hint the matcher
+  ranked seventh from one that answered nothing.
 - **The index is two things, and only one of them can carry a rank.** Of the 52,
   seven passed and the limit cut them, and the coverage floor refused 39. The
   first seven carry a rank the matcher stands behind; the rest carry a score it
@@ -67,7 +67,7 @@ just ranked it seventh.
   the list the matcher already worked on. What follows from that is what the
   index no longer carries. A hint withheld for the frontend and one excluded
   because it displaces no longer appear by id. Nor does one whose statements do
-  not hold on the target. None of them was ever an answer this call would give.
+  not apply on the target. None of them was ever an answer this call would give.
 - **Flat, with the order said in the copy.** A tier marker in the payload would
   be a second concept for the reader. The first entry is what a caller acts on
   either way.

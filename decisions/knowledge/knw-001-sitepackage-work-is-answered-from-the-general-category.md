@@ -51,7 +51,7 @@ content element is broken in the page module». `bin/cli hints:probe` says how i
 got there — `text only(150)`, not one `appliesTo` pattern matched. The hint runs
 to 670 words against a corpus mean of 268. It describes the package from the
 backend that administers it, so a backend query reads well against its body. On
-the size, General holds 18 of 65 hints and supplied 35 of 54 matches over the
+the size, General has 18 of 65 hints and supplied 35 of 54 matches over the
 scenario prompts. 16 of 29 answers consist of it alone. `bin/cli hints:coverage`
 prints that from here on, and fails on none of it, because the number to watch
 is the growth.
@@ -68,7 +68,7 @@ alone. Nothing about it was ever about modules. It reads
 `Domains::namesOnlyTheBackend()` now: backend markers present, no frontend
 marker beside them. That is not `namesTheFrontend()` negated, where the backend
 markers win. A task that names both halves asks for both; `SITE-05` is one, and
-it keeps the layout. `SITE-08` holds the shape that failed.
+it keeps the layout. `SITE-08` checks the shape that failed.
 
 ## Since then
 

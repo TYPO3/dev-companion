@@ -53,7 +53,7 @@ one explained it again a directory away.
   the width; the group is a judgement nothing fails on.
 - A session that writes into a record directory this repository does not have
   yet has to guess which of the two conventions applies. `todo/` and
-  `scenarios/` still hold their own description.
+  `scenarios/` still have their own description.
 - Nobody reads the page whole any more, because it now carries where an entry
   goes and how to write it at once.
 
@@ -62,5 +62,5 @@ one explained it again a directory away.
 That last one fired, on 2026-08-04 and one day after this entry. Each kind now
 has two pages rather than one. What it is, with its states and what it stands
 on, beside where an entry goes and how to write it. The statement above stands:
-both pages are documentation, and the work directories still hold only what a
+both pages are documentation, and the work directories still contain only what a
 command writes into them.

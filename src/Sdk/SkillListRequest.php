@@ -11,7 +11,7 @@ use Mcp\Schema\JsonRpc\Request;
  * `skills/list` of the Skills extension: every skill this server serves, with
  * its front matter and its manifest.
  *
- * The cursor is taken and never needed. One page holds every published skill,
+ * The cursor is taken and never needed. One page contains every published skill,
  * and the spec forbids a manifest split across two.
  */
 final class SkillListRequest extends Request

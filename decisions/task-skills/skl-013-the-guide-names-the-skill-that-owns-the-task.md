@@ -75,10 +75,10 @@ queued them answered it on 2026-08-03. This entry closes both cards.
   `installation-operations`, and it is a draft and not out yet. A name this
   server answers with before that is one nobody can load. So the route is the
   second half of its publication and stands in that card.
-- **Publication is public and is what holds a name.** A skill exists for its
+- **Publication is public and is what reserves a name.** A skill exists for its
   readers once it is out
   ([writing-a-skill.md](../../documentation/contributing/writing-a-skill.rst)),
-  and `SkillTest::everySkillNamedInKnowledgeIsPublished` holds every name in
+  and `SkillTest::everySkillNamedInKnowledgeIsPublished` checks every name in
   `knowledge/` to it. It was the Installer::SKILLS list at the time of this
   decision and is `Installer::skills()` since 2026-08-04. That is the same
   statement read out of the skills' own front matter, see **Since then**.

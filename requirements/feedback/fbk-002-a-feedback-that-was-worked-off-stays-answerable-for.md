@@ -1,8 +1,8 @@
 ---
 id: R-FBK-002
 title: 'A feedback that was worked off stays answerable for'
-status: held
-heldBy:
+status: tested
+testedBy:
   - FeedbackTest::aNoteThatWasWorkedOffIsStillAnswerableFor
   - FeedbackTest::aNoteThatWasWorkedOffKeepsEverythingItSaid
 ---

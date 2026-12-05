@@ -9,8 +9,8 @@ coveredBy:
 
 # D-ANS-040 — A boundary guard is asked with a query that clears the floor
 
-**The test that holds a rule answer to name what it withheld asks a query whose
-section clears the coverage floor by a margin. Not one that sits on it.**
+**The test that requires a rule answer to name what it withheld asks a query
+whose section clears the coverage floor by a margin. Not one that sits on it.**
 
 Coverage is a share of the query's weight, and a term weighs by how few sections
 carry it. So every section added anywhere in the corpus moves every query's
@@ -27,7 +27,7 @@ away from a failure on a corpus that got better.
   new sections say `reviewers`, `Under Review` and `git-review`, so `review`
   went from 1.02 to 0.88 and `readiness` from 2.53 to 2.27. `site` and
   `package`, which that section never carried, rose with the corpus.
-- To hold the old query green, the new prose would have had to give up the two
+- To keep the old query green, the new prose would have had to give up the two
   words that are its subject. Those are the tracker status `"Under Review"` and
   the name of the `git-review` tool that reads `.gitreview`. Measured, that
   lands at 0.505 — eight thousandths again, in the other direction.

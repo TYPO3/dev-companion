@@ -13,7 +13,7 @@ use TYPO3\DevCompanion\Tests\Support\Decision;
 use TYPO3\DevCompanion\Tests\Support\Editorconfig;
 
 /**
- * What holds the shape of the source tree itself, rather than what any one
+ * What contains the shape of the source tree itself, rather than what any one
  * class does.
  */
 final class StructureTest extends TestCase
@@ -60,13 +60,13 @@ final class StructureTest extends TestCase
      *
      * Every precondition this suite has is a property of this repository: a
      * standalone checkout, a feedback archive in git, a knowledge base on disk.
-     * So each is an assertion instead. A precondition that no longer holds is a
+     * So each is an assertion instead. A precondition that no longer contains is a
      * failure with a sentence rather than a test that went away without a word
      * — `D-FBK-013`.
      */
     #[Decision('D-FBK-013')]
     #[Test]
-    public function noTestSkipsItselfInsteadOfHolding(): void
+    public function noTestSkipsItselfInsteadOfChecking(): void
     {
         $skipping = [];
         foreach (self::testFiles() as $file) {
@@ -276,7 +276,7 @@ final class StructureTest extends TestCase
     /**
      * Retrieval is lexical, and nothing here speaks to a database.
      *
-     * `D-ANS-003` decided both halves and nothing held either. An embedding
+     * `D-ANS-003` decided both halves and nothing checked either. An embedding
      * library would arrive as a dependency, and a generic SQL or schema tool
      * would arrive as a connection open in this process. What the entry rests
      * on is that version, scope, binding and source decide what an answer may

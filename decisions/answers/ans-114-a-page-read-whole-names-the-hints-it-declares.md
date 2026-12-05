@@ -46,19 +46,19 @@ on a fact the hint that page declares states verbatim.
   decided that placement, and its first **Wrong if** did not fire. It describes
   a session that has the iframe sentence and still writes locators that find
   nothing. This session never had the sentence.
-- The report's fifth point does not hold. It says the prepared instance is a
-  bare TYPO3 until `styleguide:generate --create` runs.
+- The report's fifth point is not true. It says the prepared instance is a bare
+  TYPO3 until `styleguide:generate --create` runs.
   `Build/Scripts/setupAcceptanceComposer.sh` generates the content during setup
   on every covered major. That is `styleguide:generate -c tca` and then
   `-c frontend` or `-c frontend-systemplate` on `.checkouts/main`, `14.3` and
   `13.4`, and `styleguide:generate -c -- all` on `12.4`. The reporter saw both
   trees already there, which is that script after its run.
-- Its second point holds and is unbound. `Build/tests/playwright/config.ts`
+- Its second point is true and is unbound. `Build/tests/playwright/config.ts`
   defaults the backend login to `admin` and `password`, overridden by
   `ACCESSIBILITY_BACKEND_ADMIN_USERNAME` and
   `ACCESSIBILITY_BACKEND_ADMIN_PASSWORD`, identically on all four checkouts.
   Nothing in `knowledge/` or `skills/` said so.
-- Its third point holds too and is `feedback/2026-08-24-225044`'s own subject.
+- Its third point is true too and is `feedback/2026-08-24-225044`'s own subject.
   `runPlaywright()` publishes the web container with `-p 127.0.0.1::80` and
   reads the result back with `docker port ac-web-${SUFFIX} 80/tcp`, so the port
   is ephemeral by construction. The 43837 the help text names is the Playwright
@@ -80,7 +80,7 @@ on a fact the hint that page declares states verbatim.
 - The credentials land in the same run. They come off the four checkouts here,
   so nothing about TYPO3 remains to look up. A queue entry would send the next
   session to the same file —
-  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-holds-the-evidence-makes-the-change.md).
+  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-has-the-evidence-makes-the-change.md).
   They go into `browser-check`, in the paragraph about the instance that carries
   them, because that is the page the session read.
 - The dropdown is not taken. The report's fourth point is that a control inside

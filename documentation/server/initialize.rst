@@ -107,8 +107,8 @@ What arrives after
   from, where the model does not call. :doc:`resources/ <resources/index>`
   describes it whole.
 
-What holds it
--------------
+What checks it
+--------------
 
 ``bin/cli tools:index`` writes everything after the marker. It reads it from a
 session it runs against ``Factory::create()`` in its own process.
@@ -180,13 +180,13 @@ The fourth member is ``instructions``, and it reads:
 
     Activate the typo3-* skill that covers the task: it makes these calls.
 
-    targetVersion or the version the server read filters the answers, and a statement that does not hold on every covered line carries its range.
+    targetVersion or the version the server read filters the answers, and a statement that is not true on every covered line carries its range.
 
     Query this server in English whatever language you speak with the user. Its match is lexical, so a query in another language reaches only the loanwords. Translate the subject before you call, and the answer back.
 
     typo3_server_scope says what it covers, by which tool, and which installation it reads. Every tool here is read-only except typo3_feedback_record, which creates a new markdown feedback under feedback/ and writes nothing else.
 
-1,936 characters of the 2,048 a client keeps, ``Coverage::INSTRUCTIONS_BUDGET``.
+1,934 characters of the 2,048 a client keeps, ``Coverage::INSTRUCTIONS_BUDGET``.
 
 The prompts
 -----------

@@ -32,21 +32,22 @@ questions it is, and what an answer carries that nobody asked for.
   forge.typo3.org URL. The answer to the literal request came from the web UI.
   Its own account is that what it needed was the shape of the set and not 621
   rows in its context.
-- The tool's defence of the cap holds for a topic and not for a person. That
+- The tool's defence of the cap is true for a topic and not for a person. That
   defence is that other words answer a set a caller would have to page through.
   There are no other words: `tracker`, `category` and a date each answer a
   smaller question than the one asked.
 - `feedback/archive/2026-08-19-134706`: "issues von Frank Nägler" is both sides
   at once, and the tracker ANDs its filters, so the pair answers issues somebody
-  filed *and* holds. The session made two calls and merged them by hand. #89326
-  is in one set and not the other, and neither answer says the other set exists.
+  filed *and* is assigned. The session made two calls and merged them by hand.
+  #89326 is in one set and not the other, and neither answer says the other set
+  exists.
 - `feedback/archive/2026-08-19-134717`: three calls, none with `category`, each
   answered with all 54 area names. That is roughly 600 tokens three times, more
   payload than the four issues under report.
 - Measured on 2026-08-19. The 621 issues one person had filed sit in 5 statuses,
-  5 trackers, 38 areas and 19 years. The four largest areas hold two thirds of
-  them. Reading them takes 7 requests and 4.3 seconds; the union of both sides
-  is 764 and takes 13.
+  5 trackers, 38 areas and 19 years. The four largest areas contain two thirds
+  of them. Reading them takes 7 requests and 4.3 seconds; the union of both
+  sides is 764 and takes 13.
 - Redmine answers no counts for a `group_by` over its JSON API, measured the
   same day. So the tool reads a shape rather than asks for one.
 - The other vocabularies this server echoes already answer only where they do
@@ -124,7 +125,7 @@ questions it is, and what an answer carries that nobody asked for.
 [`feedback/2026-10-21-154127-name-resolution`](../../feedback/archive/2026-10-21-154127-name-resolution-and-involving-worked-well.md)
 reports the union as a strength. `reportedBy` resolved a plain name to its
 account, where curl needed 400 issues and a filter. `involving` counted 18,
-which is 17 filed and 1 held, without the AND the tracker applies. The third
+which is 17 filed and 1 assigned, without the AND the tracker applies. The third
 **Wrong if** did not fire. The session read the side off `reportedBy` and
 `assignedTo`.
 

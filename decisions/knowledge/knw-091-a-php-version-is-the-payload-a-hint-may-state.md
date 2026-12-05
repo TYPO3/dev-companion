@@ -5,7 +5,7 @@ date: 2026-08-18
 status: open
 coveredBy:
   - HintsTest::eachCoveredLineCarriesItsOwnFloorAndTestedRange
-  - HintsTest::noHintStatesSomethingThatOnlyHoldsOnOneBranch
+  - HintsTest::noHintStatesSomethingThatOnlyAppliesOnOneBranch
 ---
 
 # D-KNW-091 — A PHP version is the payload a hint may state
@@ -13,13 +13,13 @@ coveredBy:
 **A hint may write a PHP version where it writes the word `PHP` in front of it.
 Every other `<major>.<minor>` stays out of the corpus.**
 
-`HintsTest::noHintStatesSomethingThatOnlyHoldsOnOneBranch` refused every
+`HintsTest::noHintStatesSomethingThatOnlyAppliesOnOneBranch` refused every
 `\d+\.\d+` in a hint, and what it is looking for is a statement silently tied to
 one branch. The interpreter a covered version requires is the opposite case. It
-is what the caller asked for, `since` and `until` say which branch it holds on,
-and `bin/cli checkouts:update` re-reads the file it came from. The exemption is
-the shape the guard already uses for `HTTP 404`, `doktype 254` and `PSR-14`. The
-number carries its word, so its exemption exempts nothing else.
+is what the caller asked for. `since` and `until` say which branch it is true
+on, and `bin/cli checkouts:update` re-reads the file it came from. The exemption
+is the shape the guard already uses for `HTTP 404`, `doktype 254` and `PSR-14`.
+The number carries its word, so its exemption exempts nothing else.
 
 ## Evidence
 

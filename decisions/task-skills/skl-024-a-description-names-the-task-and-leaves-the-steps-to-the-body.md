@@ -53,15 +53,15 @@ as the workflow itself.
 - What names a sibling skill stays, because it routes rather than summarises. A
   client reads a boundary sentence before the choice, and it is the only thing
   that can send the task elsewhere.
-- Where a cut clause held a word a user would type, the word stays as a trigger
-  rather than as a step. Patch checkout keeps the rebase onto the target branch,
-  and patch development keeps the changelog entry and the push to Gerrit. Patch
-  review keeps its surfaces as nouns.
+- Where a cut clause contained a word a user would type, the word stays as a
+  trigger rather than as a step. Patch checkout keeps the rebase onto the target
+  branch, and patch development keeps the changelog entry and the push to
+  Gerrit. Patch review keeps its surfaces as nouns.
 - The rule goes into
   [documentation/contributing/writing-a-skill.rst](../../documentation/contributing/writing-a-skill.rst)
   beside the two that already govern a description, and not into a requirement
   of its own. Nobody can read off the file which clause is a summary. So a
-  requirement would be `not guarded` and would repeat the page it points at.
+  requirement would be `untested` and would repeat the page it points at.
 
 ## Assumed
 
@@ -93,7 +93,7 @@ the body, it **narrows what the description names**. Every verb after the fetch
 moves the branch the session stands on. So a worktree review read as actively
 not its case, which is a stronger failure than a skim. The clause went, came
 back in a budget trim the same day, and went again.
-`SkillTest::aWorktreeTaskMatchesTheSkillThatOwnsTheCheckout` holds both halves
+`SkillTest::aWorktreeTaskMatchesTheSkillThatOwnsTheCheckout` checks both halves
 so the next trim cannot make the trade unseen.
 
 ## Since then

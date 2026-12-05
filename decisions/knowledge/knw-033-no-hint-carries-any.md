@@ -30,7 +30,7 @@ because a split inherits the tag of its origin.
 - Nothing lost its answer. The same ten prompts reach nothing as before, every
   hint's own title still reaches it, and the `any` share is 0 of 120.
 - Two domains had detection and nowhere to go, which is half of why
-  `general.json` held what it did: `xliff` and `docs`. Labels, the translation
+  `general.json` had what it did: `xliff` and `docs`. Labels, the translation
   domain, label retirement and the changelog are theirs.
 - Four vocabulary gaps showed up as answers that got worse, each with its fix
   where it belonged. `icon` and `upgrade` were not PHP words, `translate` was
@@ -74,9 +74,9 @@ because a split inherits the tag of its origin.
 
 ## Since then
 
-On 2026-10-28 a feedback reported that the withhold takes the WCAG statements
-of `css-accessibility-states` from a site. Contrast and a visible focus hold on
-both sides. The rule held: that hint carries `css` alone and is the backend's.
+On 2026-10-28 a feedback reported that the withhold takes the WCAG statements of
+`css-accessibility-states` from a site. Contrast and a visible focus apply on
+both sides. The rule stood: that hint carries `css` alone and is the backend's.
 The gap was a hint for the site. `sitepackage-focus-contrast` is that hint, with
 `fluid` as its third domain. It states the condition the ring owes: 3:1 against
 the adjacent colours, from the WCAG non-text contrast criterion at level AA. The
@@ -84,5 +84,5 @@ W3C understanding page for that criterion names the focus indicator. The probe
 of the feedback's own query now ranks it first.
 
 The other half of that report says the backend hint names the mechanism rather
-than that condition. A second feedback from the same session carries it, and
-its card `T-261028-cbdf` owns the rewrite.
+than that condition. A second feedback from the same session carries it, and its
+card `T-261028-cbdf` owns the rewrite.

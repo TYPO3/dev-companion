@@ -10,7 +10,7 @@ use TYPO3\DevCompanion\Knowledge\Versions;
  * A package the core pins rather than contains, and which release of it each
  * covered TYPO3 major reads against.
  *
- * `.checkouts/` holds the core alone. So a statement whose subject is one of
+ * `.checkouts/` contains the core alone. So a statement whose subject is one of
  * these packages would otherwise verify against whichever vendor tree happens
  * to be on the machine. That is evidence the next session cannot reproduce.
  * Each stands beside the core checkouts instead, at a tag rather than at a

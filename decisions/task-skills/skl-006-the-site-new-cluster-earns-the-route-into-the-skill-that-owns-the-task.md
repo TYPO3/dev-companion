@@ -41,7 +41,7 @@ judgements of which not one reached the rung where a session builds a skill.
   read all seven descriptions on 2026-08-02 and found two naming one side of a
   domain they own both sides of. The preview moved from ninth of eleven to
   second, and `SkillTest::aBackendPreviewTaskMatchesTheSkillThatOwnsTheElement`
-  holds the pair. No run has been through the new wording.
+  checks the pair. No run has been through the new wording.
 - **Fourteen independent judgements, and not one landed on 1b for a skill.**
 
   | Feedback                     | Rung                   | Where it was judged                   |
@@ -87,7 +87,7 @@ judgements of which not one reached the rung where a session builds a skill.
 - **Nothing goes to the archive and no card arrives.** Every one of the
   seventeen still has exactly one todo that serves it, so
   [`D-FBK-017`](../feedback/fbk-017-a-judgement-turns-a-feedback-into-work-and-the-work-closes-it.md)'s
-  invariant holds unchanged.
+  invariant stands unchanged.
 
 ## Assumed
 

@@ -30,7 +30,7 @@ the order and looks like the least important thing in the repository.
 - A fourth place beside the queue, what recurs and what stays for reference. A
   todo there has no number, because it has no place in an order. It carries
   `**Waiting on:**`, the question in the words it went out in, and
-  `bin/cli todo:check` holds it. The answer is what numbers it back into the
+  `bin/cli todo:check` checks it. The answer is what numbers it back into the
   queue.
 - That the way back is a recurrent todo rather than a habit. Every seven days
   `bin/cli todo:waiting` prints the blocked todos with their question and exits
@@ -65,8 +65,8 @@ the order and looks like the least important thing in the repository.
 
 ## Since then
 
-The first **Wrong if** fired on the number and stands struck. `waiting/` holds
-six where this entry named two or three as the point at which the directory has
+The first **Wrong if** fired on the number and stands struck. `waiting/` has six
+where this entry named two or three as the point at which the directory has
 become where todos rot. It has not.
 
 Two of the six went to the maintainer and the answer was *wait*, so each carries

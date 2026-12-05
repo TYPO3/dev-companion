@@ -32,7 +32,7 @@ next day, and no session has met any of the corrections yet.
   and corrected by `9111d6a8` and `1f189b5f`. Its third is the browser bullet of
   the section it is about, judged in
   [`D-SKL-045`](skl-045-a-build-workflow-names-the-guide-at-the-step-that-needs-it.md),
-  held by `R-SKL-024` and corrected by `4ec22687`.
+  checked by `R-SKL-024` and corrected by `4ec22687`.
 - What the three corrections have in common is the mechanism the summary names.
   A clause per hint id, a neighbour that says what it prevents, a guide named by
   `documentId` at the step that needs it. Each one changes what a caller reads

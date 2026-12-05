@@ -121,7 +121,7 @@ is the only one this server points at.
 
 ## Since then
 
-The first **Wrong if** fired on 2026-08-31. A session held two briefs with the
+The first **Wrong if** fired on 2026-08-31. A session had two briefs with the
 line. It went on to a harness, a rename, an icon set and a README without a
 second ask. What that leaves is the activation `D-SKL-033` stops at.
 

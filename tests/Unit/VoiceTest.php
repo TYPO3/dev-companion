@@ -13,7 +13,7 @@ use TYPO3\DevCompanion\Tests\Support\Decision;
 use TYPO3\DevCompanion\Upkeep\Voice;
 
 /**
- * The shapes every command prints in, held where the words are not. The mark,
+ * The shapes every command prints in, done where the words are not. The mark,
  * the colour, the blank line and the stream are what make two commands read as
  * one product — `D-DOC-067`.
  */
@@ -61,11 +61,11 @@ final class VoiceTest extends TestCase
         $decorated = new BufferedOutput(OutputInterface::VERBOSITY_NORMAL, true);
         $plain = new BufferedOutput();
 
-        Voice::ok($decorated, 'held');
-        Voice::ok($plain, 'held');
+        Voice::ok($decorated, 'done');
+        Voice::ok($plain, 'done');
 
-        self::assertSame("\033[32m✓\033[39m held\n", $decorated->fetch());
-        self::assertSame("✓ held\n", $plain->fetch());
+        self::assertSame("\033[32m✓\033[39m done\n", $decorated->fetch());
+        self::assertSame("✓ done\n", $plain->fetch());
     }
 
     /** A problem goes where `Cli::errors()` sends it, so the verdict on stdout survives a pipe. */

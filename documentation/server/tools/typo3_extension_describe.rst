@@ -19,8 +19,8 @@ files and never executes, so it answers on a fresh clone and for a third-party
 extension too. Call it with a key typo3_project_describe lists. A key the
 installation does not have gets the keys it does have as its answer, and no
 installation at all gets unsupported. It answers what the extension registers
-and never what editors store through it. How many rows one of its tables holds,
-on which page and what they are is typo3_record_lookup. Answers from:
+and never what editors store through it. How many rows one of its tables
+contains, on which page and what they are is typo3_record_lookup. Answers from:
 installation, packages.
 
 .. facts::
@@ -232,7 +232,7 @@ Answers with
     # the same name beside it. The check reads each from the extension's own tree,
     # which is where every one of these predicates lives. So no changelog sweep over
     # what its code calls reaches any of them. An empty list says none of the four
-    # holds here, not that the extension is ready for the next major. The check
+    # is true here, not that the extension is ready for the next major. The check
     # reads nothing else here for a deprecation, and typo3_changelog_lookup answers
     # that question.
     deprecatedFiles:  # optional
@@ -243,7 +243,7 @@ Answers with
         # The changelog entry, for typo3_changelog_lookup, which has the description
         # and the migration whole.
         changelog: string
-        # What the entry turns on, which is what holds here. That is the shipped
+        # What the entry turns on, which is what is true here. That is the shipped
         # file and what stands beside it: what composer.json declares, or the file
         # the core reads before this one.
         predicate: string
@@ -342,9 +342,9 @@ The answer carries exactly one of these sets of fields:
 Answered
 --------
 
-Recorded on 2026-10-28 by ``bin/cli tools:record``. Of two working directories,
+Recorded on 2026-12-05 by ``bin/cli tools:record``. Of two working directories,
 because what this server answers depends on the one a client stands in. Neither
-fills the whole surface. Answered against core-checkout, TYPO3 14.3.8-dev, the
+fills the whole surface. Answered against core-checkout, TYPO3 14.3.11-dev, the
 14.3 core checkout below .checkouts/. Its console is out of reach:
 <installation> has no TYPO3 console — none of bin/typo3, vendor/bin/typo3
 exists. Its dependencies are not installed — vendor/autoload.php is not there
@@ -354,7 +354,7 @@ console answers. The tools that declare ``answeredBy`` carry an answer from
 each, under a heading that names which. Every other answer comes from the first
 alone, because nothing in it would differ. Nothing checks what is below this
 heading; everything above it is derived from the class that answers the call,
-and ``bin/cli tools:check`` holds it.
+and ``bin/cli tools:check`` checks it.
 
 extension
 ~~~~~~~~~
@@ -410,7 +410,7 @@ From the 14.3 core checkout
             - Resources/Private/Language/Modules/pagetsconfig_pages.xlf — source-language en, no translations beside it
             - Resources/Private/Language/Modules/site_configuration.xlf — source-language en, no translations beside it
             - Resources/Private/Language/Modules/site_settings.xlf — source-language en, no translations beside it
-            - Resources/Private/Language/Modules/status.xlf — source-language not declared, no translations beside it
+            - Resources/Private/Language/Modules/status.xlf — source-language en, no translations beside it
             - Resources/Private/Language/Modules/user_settings.xlf — source-language en, no translations beside it
             - Resources/Private/Language/SudoMode.xlf — source-language en, no translations beside it
             - Resources/Private/Language/Wizards/general.xlf — source-language en, no translations beside it
@@ -418,7 +418,7 @@ From the 14.3 core checkout
             - Resources/Private/Language/Wizards/move_content_elements.xlf — source-language en, no translations beside it
             - Resources/Private/Language/Wizards/move_page.xlf — source-language en, no translations beside it
             - Resources/Private/Language/Wizards/page.xlf — source-language en, no translations beside it
-            - Resources/Private/Language/links.xlf — source-language not declared, no translations beside it
+            - Resources/Private/Language/links.xlf — source-language en, no translations beside it
             - Resources/Private/Language/locallang.xlf — source-language en, no translations beside it
             - Resources/Private/Language/locallang_alt_doc.xlf — source-language en, no translations beside it
             - Resources/Private/Language/locallang_browse_links.xlf — source-language en, no translations beside it
@@ -444,14 +444,14 @@ From the 14.3 core checkout
             - Resources/Private/Language/locallang_sitesettings_module.xlf — source-language en, no translations beside it
             - Resources/Private/Language/locallang_toolbar.xlf — source-language en, no translations beside it
             - Resources/Private/Language/locallang_view_help.xlf — source-language en, no translations beside it
-            - Resources/Private/Language/pages/messages.xlf — source-language not declared, no translations beside it
+            - Resources/Private/Language/pages/messages.xlf — source-language en, no translations beside it
             - Resources/Private/Language/qrcode.xlf — source-language en, no translations beside it
             - Resources/Private/Language/siteconfiguration_fieldinformation.xlf — source-language en, no translations beside it
             - Resources/Private/Language/user_profile.xlf — source-language en, no translations beside it
-            The source language is what each file declares, not what it should declare — typo3_hint_lookup owns that rule.
+            The source language is what each file declares, not what it should declare — typo3_hint_lookup states that rule.
             It ships no manual: `typo3-extension-documentation` is the workflow that writes one.
 
-            Read from the files, so this is what the extension declares — not what it does at runtime. A table or an icon list built in a loop, and anything a hook or an event listener changes, are not in this list; the files that could hold them are named above. The installation itself was not asked: <installation> has no TYPO3 console — none of bin/typo3, vendor/bin/typo3 exists. Its dependencies are not installed — vendor/autoload.php is not there either, and composer install writes both.
+            Read from the files, so this is what the extension declares — not what it does at runtime. A table or an icon list built in a loop, and anything a hook or an event listener changes, are not in this list; the files that could contain them are named above. The installation itself was not asked: <installation> has no TYPO3 console — none of bin/typo3, vendor/bin/typo3 exists. Its dependencies are not installed — vendor/autoload.php is not there either, and composer install writes both.
             ext_localconf.php is named above and read by nothing here. Each registers by running, so a hook, an RTE preset or a global Fluid namespace it sets is in none of the lists above. The booted installation answers the tables, content elements and icons it adds, and none of the rest.
 
     .. tab:: Data
@@ -929,7 +929,7 @@ From the 14.3 core checkout
                         },
                         {
                             "path": "Resources/Private/Language/Modules/status.xlf",
-                            "sourceLanguage": null,
+                            "sourceLanguage": "en",
                             "translations": []
                         },
                         {
@@ -969,7 +969,7 @@ From the 14.3 core checkout
                         },
                         {
                             "path": "Resources/Private/Language/links.xlf",
-                            "sourceLanguage": null,
+                            "sourceLanguage": "en",
                             "translations": []
                         },
                         {
@@ -1099,7 +1099,7 @@ From the 14.3 core checkout
                         },
                         {
                             "path": "Resources/Private/Language/pages/messages.xlf",
-                            "sourceLanguage": null,
+                            "sourceLanguage": "en",
                             "translations": []
                         },
                         {
@@ -1119,11 +1119,12 @@ From the 14.3 core checkout
                         }
                     ]
                 },
+                "catalogCaveat": null,
                 "deprecatedFilesOwed": "",
                 "answeredBy": "packages",
                 "owed": [
                     "typo3_schema_lookup with one of those table names answers what columns the core derives for it, with the type, the default and the length of each. That is the resolved schema rather than what the TCA file declares, and two tables generated from one TCA do not have to agree on the order they come back in.",
-                    "The source language is what each file declares, not what it should declare — typo3_hint_lookup owns that rule.",
+                    "The source language is what each file declares, not what it should declare — typo3_hint_lookup states that rule.",
                     "It ships no manual: `typo3-extension-documentation` is the workflow that writes one."
                 ]
             }
@@ -1155,7 +1156,7 @@ From the fixture installation
 
             Ships: manual none, readme none, tests none, language files 1
             - Resources/Private/Language/locallang.xlf — source-language en, no translations beside it
-            The source language is what each file declares, not what it should declare — typo3_hint_lookup owns that rule.
+            The source language is what each file declares, not what it should declare — typo3_hint_lookup states that rule.
             It ships no manual and no README: `typo3-extension-documentation` is the workflow that writes them.
             It ships no test: `typo3-extension-testing` is the workflow that sets the first one up.
 
@@ -1227,10 +1228,11 @@ From the fixture installation
                         }
                     ]
                 },
+                "catalogCaveat": null,
                 "deprecatedFilesOwed": "",
                 "answeredBy": "installation",
                 "owed": [
-                    "The source language is what each file declares, not what it should declare — typo3_hint_lookup owns that rule.",
+                    "The source language is what each file declares, not what it should declare — typo3_hint_lookup states that rule.",
                     "It ships no manual and no README: `typo3-extension-documentation` is the workflow that writes them.",
                     "It ships no test: `typo3-extension-testing` is the workflow that sets the first one up."
                 ]

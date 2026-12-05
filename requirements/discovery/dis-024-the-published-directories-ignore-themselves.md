@@ -1,9 +1,9 @@
 ---
 id: R-DIS-024
 title: 'The published directories ignore themselves'
-status: held
+status: tested
 restsOn: [D-DIS-010]
-heldBy:
+testedBy:
   - InstallerRecordTest::neitherCommandWritesIntoTheProjectsGitignore
   - InstallerTest::gitReportsTheProjectsOwnFiles
 ---
@@ -38,9 +38,9 @@ release yet, so whoever ran it undoes what a run of it wrote.
 The remark that an install of the skills always means a change to the
 `.gitignore`, 2026-08-03.
 
-## Held by
+## Tested by
 
 The first asks git rather than the files. It installs into a repository of its
-own, next to a skill the project wrote. It holds that `git status` reports the
-project's files and none of this package's. The second holds the `.gitignore` a
+own, next to a skill the project wrote. It checks that `git status` reports the
+project's files and none of this package's. The second checks the `.gitignore` a
 project brought with it against an install and an update over the top of it.

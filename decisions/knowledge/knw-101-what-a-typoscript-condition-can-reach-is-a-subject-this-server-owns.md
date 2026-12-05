@@ -28,7 +28,7 @@ page off the request, has no request to read it from where a condition runs.
 - The subject is absent from the corpus rather than badly worded. `knowledge/`
   and `skills/` carry no occurrence of `ExpressionLanguage`, `TYPO3_REQUEST`,
   `$GLOBALS['TSFE']` or `AfterPageAndLanguageIsResolvedEvent`.
-- The report's decisive claim holds. On `.checkouts/13.4`,
+- The report's decisive claim is true. On `.checkouts/13.4`,
   `frontend/Classes/Middleware/TypoScriptFrontendInitialization.php:123` assigns
   `$GLOBALS['TYPO3_REQUEST']`, and that middleware runs before the one that
   compiles TypoScript. On `.checkouts/14.3` and `main` the frontend's only
@@ -88,8 +88,9 @@ page off the request, has no request to read it from where a condition runs.
 
 ## Assumed
 
-- That the session's account of its own installation holds. Nothing here started
-  a frontend or evaluated a condition. The order comes out of the checkouts.
+- That the session's account of its own installation is true. Nothing here
+  started a frontend or evaluated a condition. The order comes out of the
+  checkouts.
 - That this is one statement rather than two. What a condition gets, and what an
   extension does to get a page record into one, may turn out to be a hint each.
 
@@ -102,8 +103,8 @@ page off the request, has no request to read it from where a condition runs.
   run did not read, or a path other than the default stack. The statement is
   then a default rather than a rule.
 - 12.4 turns out to dispatch `AfterPageAndLanguageIsResolvedEvent` after the
-  condition match. The hint binds `since: 13` rather than holds on every covered
-  major, and the recommendation is wrong for the oldest one.
+  condition match. The hint binds `since: 13` rather than applies on every
+  covered major, and the recommendation is wrong for the oldest one.
 
 ## Confirmed on 2026-08-18
 

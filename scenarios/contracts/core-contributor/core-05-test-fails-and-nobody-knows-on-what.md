@@ -1,7 +1,7 @@
 # CORE-05 — A test fails and nobody knows on what
 
-**Environment:** `E-CORE` · **Contract:** `held`
-**Held by:** `HintsTest::aSuiteIsFoundByItsName`,
+**Environment:** `E-CORE` · **Contract:** `met`
+**Tested by:** `HintsTest::aSuiteIsFoundByItsName`,
 `HintsTest::theInvocationNotesApplyToEverySuite`,
 `HintsTest::theSuiteListItselfIsFilteredByTheBranchItIsAskedFor`
 

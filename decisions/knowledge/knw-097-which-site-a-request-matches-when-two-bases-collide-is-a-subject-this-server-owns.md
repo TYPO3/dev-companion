@@ -41,14 +41,14 @@ sites has to arrive at the opposite of that read.
   was the selected domain on all three, so the hint was a candidate and lost
   lexically. That is the curation half of `D-ANS-081`'s third **Wrong if**, from
   the corpus side.
-- The claim about TYPO3 holds where the feedback puts it.
+- The claim about TYPO3 is true where the feedback puts it.
   `BestUrlMatcher::sortMatchedRoutes()` sorts fallbacks to the end and then
   compares `MatchedRoute::getHostMatchScore()`, higher first. That is `1` where
   the route matched a host and `0` where it carried no host regex. Both classes
   are present on `.checkouts/12.4`, `13.4`, `14.3` and `main`.
 - Two independent failures in one session from the one rule. The second was the
   own repair of the session that reported, a derived base with the plain path
-  `/probe` while another site held the host. That is why it filed the report
+  `/probe` while another site had the host. That is why it filed the report
   rather than noted it.
 - A report beside it names the same delivery failure from a different mechanism.
   `feedback/2026-08-18-074545` reaches `initial-content-references` for a site
@@ -93,9 +93,9 @@ sites has to arrive at the opposite of that read.
 - That the sort is what decided the request of the session that reported. This
   run read the class, not a request against that installation, and nothing here
   can reach it.
-- That the rule holds unbound. Both classes exist on all four checkouts and this
-  run read the score on `14.3` alone. So the statement may need a bound the todo
-  establishes.
+- That the rule applies unbound. Both classes exist on all four checkouts and
+  this run read the score on `14.3` alone. So the statement may need a bound the
+  todo establishes.
 - That the message the feedback quotes is the one a deleted root page produces
   rather than one of several the page-not-found handler can render.
 - That one session wrote this feedback and the ones beside it. They share a
@@ -126,7 +126,7 @@ sites has to arrive at the opposite of that read.
 ## Since then
 
 The hint exists and the read settled four of the six **Wrong if**. The sort is
-on the call path, so the first does not hold. What it sorts by is one comparison
+on the call path, so the first is not true. What it sorts by is one comparison
 earlier than this entry had it. Each site's own entry route goes last, so the
 language routes collide and the matcher compares the host before the path
 matched. That is the part worth a statement: a base that names the host beats a
@@ -136,5 +136,5 @@ The second **Assumed** was the wrong way round and the statement is unbound. The
 fifth **Wrong if** is half true and improves the hint. A deleted root page and a
 mistyped slug produce the same sentence, and a hidden one differs by an
 exclamation mark. So the message carries one discriminator and never says which
-site answered. The third does not hold as measured, and the routing half went
-the same way. Two surfaces named three causes and lacked this one.
+site answered. The third is not true as measured, and the routing half went the
+same way. Two surfaces named three causes and lacked this one.

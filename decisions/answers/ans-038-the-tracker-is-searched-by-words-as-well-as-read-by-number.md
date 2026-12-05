@@ -114,9 +114,9 @@ cross-reference stands only in the direction where the caller is not stuck.
 
 Written on 2026-08-24. The miss of a search now names the enumeration as a call
 to compose, in the caller's own words. The area's description carries the
-duplicate question beside the browse questions it already had. The test holds it
-through the registry, which is what the reader seam is for. The tool builds its
-own client, so a test of its text half had nowhere to hand a transport in.
+duplicate question beside the browse questions it already had. The test checks
+it through the registry, which is what the reader seam is for. The tool builds
+its own client, so a test of its text half had nowhere to hand a transport in.
 
 The feedback next to it is half of this rewrite. It reports four words that
 answer nothing where one of them answers five, and asks for a statement of the
@@ -127,10 +127,10 @@ combination rule.
 **A miss asks each of the caller's words on its own. The any-word re-read the
 section above proposed answers something else, measured.** That measurement ran
 on a query one of whose two words nobody had written. On the four words of the
-session that reported it, it does not hold. The union answers 14673 where the
-same URL without it answers none, ordered by issue number. So its first page is
-the newest issues with the commonest word, and none of the five the caller was
-after is in it.
+session that reported it, it is not true. The union answers 14673 where the same
+URL without it answers none, ordered by issue number. So its first page is the
+newest issues with the commonest word, and none of the five the caller was after
+is in it.
 
 So the call is spent and the question is not answered. One read per word is what
 answers it, which is what the feedback asked for in the first place.

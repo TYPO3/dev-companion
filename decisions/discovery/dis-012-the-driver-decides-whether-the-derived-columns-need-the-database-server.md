@@ -45,7 +45,7 @@ database out of reach entirely.
 
 - The description states no precondition. It says a boot of the installation
   asks the core for the columns. And that the tool says so rather than answers
-  empty when it cannot. That holds on every driver. The other
+  empty when it cannot. That is true on every driver. The other
   installation-backed descriptions name fallbacks and never preconditions, and a
   condition stated there makes a SQLite caller skip a call that would have
   answered.
@@ -59,7 +59,7 @@ database out of reach entirely.
   reader of a listing has the title and the status and nothing else.
 
 - Nothing runs over the split: it needs a MySQL installation with its server
-  stopped, which no environment here holds. `ToolContractTest` covers the two
+  stopped, which no environment here has. `ToolContractTest` covers the two
   unanswerable paths and not which driver produced one.
 ## Assumed
 
@@ -83,9 +83,9 @@ database out of reach entirely.
 
 ## Since then
 
-Re-read on 2026-08-23 and the split holds where a reader can see it. The SQLite
-driver returns its platform and never asks the version provider, in both DBAL
-versions the environments install. No covered branch overrides
+Re-read on 2026-08-23 and the split is still true where a reader can see it. The
+SQLite driver returns its platform and never asks the version provider, in both
+DBAL versions the environments install. No covered branch overrides
 `getDatabasePlatform()`, so Doctrine's path is the whole of it. The driver list
 reads more precisely than the third bullet. The check map is what "has a check
 for" means. The wider map beside it carries a removal mark with no check
@@ -94,4 +94,4 @@ here can produce, since every one is `pdo_sqlite`.
 
 On 2026-09-20 the `unavailable` it decided on reached the caller through
 `SchemaLookup` alone, and `RecordLookup` read the same topic as a table with no
-columns. `D-DIS-025` holds both readers to the reason.
+columns. `D-DIS-025` requires both readers to give the reason.

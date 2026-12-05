@@ -6,7 +6,7 @@ status: open
 restsOn: [D-DOC-044, D-DOC-048]
 coveredBy:
   - EntriesTest::aPathAnswersWithTheClassesItDeclares
-  - EntriesTest::aTestIsListedWhereItNamesTheClassAndHoldsAnEntry
+  - EntriesTest::aTestIsListedWhereItNamesTheClassAndAnEntry
   - EntriesTest::anEntryIsAnsweredForTheClassItNames
   - EntriesTest::bothCorporaAreOneListKeyedById
 ---
@@ -14,21 +14,21 @@ coveredBy:
 # D-DOC-050 — What is written about a class is a lookup
 
 **`bin/cli entries:lookup <path>` answers which decisions and requirements name
-the code at that path, and which tests hold them.**
+the code at that path, and which tests check them.**
 
 The attributes answer from the end that fails, which is after the change. This
 is the same bond read before one.
 
 ## Evidence
 
-- Read on 2026-08-23. A test holds 242 of 450 decisions and 219 of 222
+- Read on 2026-08-23. A test checks 242 of 450 decisions and 219 of 222
   requirements, so the run prints a change that breaks one, `D-DOC-044`.
 - The other end is not reachable at all. The attributes sit on tests, so a
   session that opens `src/Knowledge/Hints.php` sees nothing written about it
-  until something goes red. 85 decisions name a class of ours and no test holds
+  until something goes red. 85 decisions name a class of ours and no test checks
   them, where nothing ever goes red.
 - Both halves of the lookup already existed. `Sources` maps a class to the file
-  that declares it, and `RecordsTest` holds every backticked `Class::member` in
+  that declares it, and `RecordsTest` checks every backticked `Class::member` in
   the corpora to a class that has it. The gap was the command.
 
 ## Decided
@@ -36,9 +36,9 @@ is the same bond read before one.
 - One subject for both corpora, `Upkeep\Entries`, because "what do the records
   say about this" is one question. Which corpus an entry sits in is what the
   answer carries rather than what the caller asks.
-- A backticked class name is the reach. It is what `RecordsTest` already holds,
+- A backticked class name is the reach. It is what `RecordsTest` already checks,
   so a name in the answer resolves or the suite goes red.
-- A test class stands in the list with the entries it holds where a reader can
+- A test class stands in the list with the entries it checks where a reader can
   take them in. It stands with their count where a hundred of them would be the
   whole answer. What a long line says is how much rides on the class; the
   entries themselves are what the failure prints.
@@ -51,7 +51,7 @@ is the same bond read before one.
   `D-DOC-043`'s second **Assumed**, and this command is where it now costs
   something: a quiet answer reads as "no decision exists".
 - That a test which names a class runs over it. A test that names it in a
-  docblock and asserts nothing about it stands in the list and holds nothing.
+  docblock and asserts nothing about it stands in the list and checks nothing.
 
 ## Wrong if
 

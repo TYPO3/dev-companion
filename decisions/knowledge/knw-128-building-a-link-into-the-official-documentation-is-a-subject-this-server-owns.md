@@ -34,7 +34,7 @@ which core ViewHelper renders such a link.
   installation. The session grepped `Configuration/Fluid/Namespaces.php` instead
   of a call to it. That is a tool that exists, that the corpus names and that
   describes itself. Nothing in the corpus can close that.
-- The claim about TYPO3 holds, read on all four covered branches.
+- The claim about TYPO3 is true, read on all four covered branches.
   `Backend\ViewHelpers\Link\DocumentationViewHelper` is present on 12.4, 13.4,
   14.3 and main, extends `AbstractTagBasedViewHelper`, takes one required
   `identifier` argument and renders an `a` element.
@@ -56,7 +56,7 @@ which core ViewHelper renders such a link.
 - The core writes it into messages for users rather than only into templates. A
   `PackageManager` deprecation message, the `PAGEVIEW` and `FLUIDTEMPLATE`
   content objects, and the install tool's opcode-cache environment check.
-- The failsafe claim holds on all four. `ViewHelperResolver`'s
+- The failsafe claim is true on all four. `ViewHelperResolver`'s
   `FailsafeContainer` branch builds the ViewHelper through
   `GeneralUtility::makeInstance()`. `install/Classes/ServiceProvider.php` wires
   four ViewHelpers and `DocumentationViewHelper` is not among them. Five
@@ -72,22 +72,22 @@ which core ViewHelper renders such a link.
 
 - **Step 1a, closed on the spot.** The read happened in this run against all
   four checkouts, and a card would send the next session to the same files,
-  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-holds-the-evidence-makes-the-change.md).
+  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-has-the-evidence-makes-the-change.md).
   Nothing in `src/`, no declared schema and no skill contract moves.
 - One entry rather than two, `documentation-links` in
   `knowledge/hints/documentation.json`, in the `docs`, `fluid` and `php`
   domains. The subject is one, how to build such a link. A split would put the
   template half in `fluid-templates` and leave the PHP half with no home at all.
-  `php.json` holds the language and the contribution process, not core APIs. The
-  other two `docs` entries are about how to write documentation rather than how
-  to link to it.
+  `php.json` contains the language and the contribution process, not core APIs.
+  The other two `docs` entries are about how to write documentation rather than
+  how to link to it.
 - Unscoped, with the `@internal` mark stated instead. An extension's backend
   module asks the same question and the honest answer is the mechanism together
   with the absent promise. `scope: "core"` would withhold both.
 - The identifier, the appended branch, the forced attributes and the failsafe
-  route are unbound, because they hold on all four branches. Only the PHP call
-  carries a bound, in three statements: absent `until: 12`, an instance method
-  at `since: 13, until: 13`, static `since: 14`.
+  route are unbound, because they are true on all four branches. Only the PHP
+  call carries a bound, in three statements: absent `until: 12`, an instance
+  method at `since: 13, until: 13`, static `since: 14`.
 - **No routing line and no pointer from `fluid-templates`.** The entry ranks
   first on both queries on its `appliesTo` alone, so either would be a second
   place to keep true for nothing.

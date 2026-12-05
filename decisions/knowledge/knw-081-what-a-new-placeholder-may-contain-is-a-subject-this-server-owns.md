@@ -25,7 +25,7 @@ relation, and the run reports success.
 - The constraint is in nothing else here either. Below `knowledge/` and
   `skills/`, "underscore" occurs about a plugin signature, an extension key and
   a Sass partial, and `getUniqueId` occurs nowhere.
-- The feedback's claim about TYPO3 holds, and one method carries it, one step
+- The feedback's claim about TYPO3 is true, and one method carries it, one step
   earlier than the feedback places it. On `.checkouts/14.3`,
   `DataHandler::processRemapStack()` explodes a relation value that contains
   `NEW` on `_`. It pops the last part as the uid and reads the rest as the
@@ -38,7 +38,7 @@ relation, and the run reports success.
 - The constraint belongs to a relation value rather than to the datamap key. The
   pid path strips a `-` at the start and looks up the whole placeholder. So
   `NEW_card1` works as a key and as a `-NEW_card1` position.
-- The safe default the feedback names holds. `StringUtility::getUniqueId()` is
+- The safe default the feedback names is true. `StringUtility::getUniqueId()` is
   `uniqid($prefix, true)` with the dots removed, so `getUniqueId('NEW')` carries
   no underscore.
 
@@ -87,6 +87,6 @@ is where the statement puts it.
 
 Nothing logs the drop, and the read now covers every site rather than two. The
 handler carries no logger, and nothing compares the list before the drop with
-the list after. What the log does hold is the parent's own update with the
+the list after. What the log does contain is the parent's own update with the
 counter at zero. The first **Wrong if** stands, and only a second feedback would
 show it.

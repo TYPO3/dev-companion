@@ -1,14 +1,14 @@
 # META-02 — Nothing to ask
 
-**Environment:** `E-NONE`, then `E-STOPPED` · **Contract:** `held`
+**Environment:** `E-NONE`, then `E-STOPPED` · **Contract:** `met`
 — `R-DIS-006` … `R-DIS-009`, `R-ANS-001`, `R-ANS-005`
-**Held by:**
+**Tested by:**
 `Typo3CliTest::aDdevProjectThatIsNotRunningIsReported`,
 `Typo3CliTest::aMissingConsoleNamesEveryPathThatWasProbed`,
 `InstanceTest::anInstallationThatAppearsDuringTheSessionIsFound`,
 `Typo3CliTest::aStoppedProjectThisMachineCanRunIsAskedAgainAfterItStarts`,
 `Typo3CliTest::aStoppedProjectIsAskedAgainAfterItStarts`,
-`LabelSearchTest::aConsoleThatCannotRunIsStillUnanswered`. Not guarded: that a
+`LabelSearchTest::aConsoleThatCannotRunIsStillUnanswered`. Untested: that a
 stopped project returns the icons and labels it returns when it runs is a
 property of an environment. No test has one. A measure stands in, in
 `.environments/e-site-14.3` on 2026-08-04, and the read is on `D-ANS-005`.

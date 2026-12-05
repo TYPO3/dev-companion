@@ -15,9 +15,9 @@ That sighting hands over five feedback at a time rather than the directory.
 
 What recurs every session is the sighting: a read of `feedback/` and the backlog
 and a decision what of it becomes work. It came first, on the argument that a
-session should know what arrived before it starts. That holds while the pile is
-small, and `feedback/` is the one directory in this repository that fills from
-outside it.
+session should know what arrived before it starts. That is true while the pile
+is small, and `feedback/` is the one directory in this repository that fills
+from outside it.
 
 ## Evidence
 

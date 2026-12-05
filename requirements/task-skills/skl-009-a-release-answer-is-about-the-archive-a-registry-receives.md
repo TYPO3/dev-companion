@@ -41,7 +41,7 @@ in `knowledge/hints/extension.json` carries, and nothing in them is an order a
 workflow keeps. The card that carried the question went to the maintainer on
 2026-08-04, 2026-08-12 and 2026-08-19, and the third answer deleted it. Whether
 the release run earns a skill instead is open and nothing queues it. The run
-stops short of `ter:publish`, which needs a TER token nothing here holds. What
+stops short of `ter:publish`, which needs a TER token nothing here has. What
 revives the question is a filed session that brings the words, or somebody who
 wants the release driven end to end.
 
@@ -76,7 +76,7 @@ character in an entry keeps its meaning, so the `.` in `phpstan.neon` takes
 different file sets. It is readable neither in the archive nor in the list a
 maintainer would go and read.
 
-## Held by
+## Tested by
 
 Nothing. No skill orders this task, no tool answers it, and no scenario states
 what a session would have to produce.

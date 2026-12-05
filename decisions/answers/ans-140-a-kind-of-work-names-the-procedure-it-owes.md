@@ -26,7 +26,7 @@ the intent rather than reached through wider words in the intent itself.**
   module", "content element", "page module" and two more confirm the
   browser-check intent on a backend module brief.
   `KnowledgeTest::aBriefNamingOneKindOfWorkConfirmsThatKindAndNoOther` fails on
-  two of its cases. `D-SKL-051` is what that test holds: a second confirmed
+  two of its cases. `D-SKL-051` is what that test checks: a second confirmed
   intent arrives stated as fact, with a checklist, a skill and its own tools.
 
 ## Decided

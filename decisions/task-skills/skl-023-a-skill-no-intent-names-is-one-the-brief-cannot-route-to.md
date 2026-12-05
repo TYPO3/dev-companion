@@ -28,7 +28,7 @@ instead.**
   used none of it.
 - The cause is not a bad choice by the `audit` intent. No intent at all names
   `typo3-core-issue-triage`, and no intent's `match` or `matchWeak` carries the
-  word "triage". The same holds for `typo3-core-patch-checkout` and
+  word "triage". The same is true for `typo3-core-patch-checkout` and
   `typo3-extension-documentation`: nine of the twelve published skills are
   reachable from the guide and three are not.
 - So the guide answered with the nearest intent that did match, which for
@@ -44,7 +44,7 @@ instead.**
   rather than a preference. The client selects on descriptions and the guide
   selects on intents. A skill present in the first and absent from the second is
   in reach only for a caller who already knew it existed.
-- So a check holds the set rather than memory. At least one intent names every
+- So a check keeps the set rather than memory. At least one intent names every
   published skill. A new skill that arrives without one fails a check, before a
   session that got the wrong workflow discovers it.
 - What each of the three needs is not decided here. Triage is a task shape with

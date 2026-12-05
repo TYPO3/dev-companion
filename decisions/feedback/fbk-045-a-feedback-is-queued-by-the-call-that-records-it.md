@@ -42,7 +42,7 @@ on the checkout that committed and nowhere else.
   kept for a case the record call no longer produces is a second way for a card
   to come about. This repository writes cards one way.
 - `.githooks/` goes with the hook, and so does the `composer install` step that
-  pointed git at it. It held one hook and that hook was the sync.
+  pointed git at it. It had one hook and that hook was the sync.
 - What remains of the relation is the report. `bin/cli todo:check` names each
   open feedback no todo answers for, and
   `TodoTest::everyOpenFeedbackIsOnTheBoard` fails on it. The repair is a card in

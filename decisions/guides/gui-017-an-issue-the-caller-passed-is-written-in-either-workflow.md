@@ -31,9 +31,9 @@ committed without one.
   on the default branch. Read on 2026-08-21 from GitHub's "Linking a pull
   request to an issue".
 - The behaviour was deliberate and already guarded.
-  `CommitMessageTest::outsideTheCoreATrailerTheCallerWroteIsStillKept` has held
-  it since the project workflow existed, so what was wrong is what the tool says
-  about itself and not what it writes.
+  `CommitMessageTest::outsideTheCoreATrailerTheCallerWroteIsStillKept` has
+  checked it since the project workflow existed, so what was wrong is what the
+  tool says about itself and not what it writes.
 
 ## Decided
 

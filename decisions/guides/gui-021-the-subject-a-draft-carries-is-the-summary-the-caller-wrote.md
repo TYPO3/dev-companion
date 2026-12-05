@@ -24,7 +24,7 @@ them in a shell. It spent a call to confirm the one it chose.
   `releases=["main","14.3","13.4"]`, `issue="110534"`).
   `summary-length-preferred` came back with the same numbers the report quotes:
   56 characters, a 47-character summary, 9 for the prefix, 43 left. The draft
-  carried the 56-character subject. The report holds unchanged.
+  carried the 56-character subject. The report stands unchanged.
 - What a cut is, from the session's own four candidates. "Make the git based CGL
   suites work in worktrees" became "Make CGL suites work in git worktrees". That
   drops three words and moves a fourth to qualify something else. No rule over
@@ -43,7 +43,7 @@ them in a shell. It spent a call to confirm the one it chose.
   and the `Signed-off-by:` stayed, and the length check cleared.
   `CommitMessageGuide::answer()` merges the explicit arguments over the parsed
   ones, and only a code comment says so.
-- The report's second claim does not hold. A real `Signed-off-by:` came back in
+- The report's second claim is not true. A real `Signed-off-by:` came back in
   the draft of both runs; `parse()` refuses `Co-Authored-By` and
   `Claude-Session` and drops nothing else but its own placeholder. What the
   session read was `missing-sign-off` on a draft that never carried one.
@@ -83,7 +83,7 @@ them in a shell. It spent a call to confirm the one it chose.
 
 ## Assumed
 
-- The appendix read on 2026-08-27 is the rule that holds a contributor. The
+- The appendix read on 2026-08-27 is the rule that binds a contributor. The
   checkout states no length rule but the hook's, which measures 72 and nothing
   else — `D-GUI-020`.
 

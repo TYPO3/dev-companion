@@ -34,7 +34,7 @@ final class Entry
             'matter' => $opening['matter'],
             'heading' => $named[1] ?? '',
             // What the heading says the title is. The front matter is the
-            // title; this is what a check holds it to, so the two cannot drift.
+            // title; this is what a check compares it to, so the two cannot drift.
             'written' => $named[2] ?? '',
             // Everything under the first paragraph is what the entry was
             // written from, so the statement ends where that paragraph does.
@@ -95,7 +95,7 @@ final class Entry
     /**
      * The file name an entry takes, which is its id and its title.
      *
-     * One implementation, because the check that holds a name and whatever
+     * One implementation, because the check that reads a name and whatever
      * writes one have to agree on every character of it. An apostrophe or a
      * backtick goes rather than turns into a separator, so "a package's build"
      * reads `a-packages-build`. Every other run of what is neither a letter nor
@@ -110,7 +110,7 @@ final class Entry
     }
 
     /**
-     * The entries a test holds, which is what a red one prints.
+     * The entries a test names, which is what a red one prints.
      *
      * Read from the generated list, which the test's own `#[Decision]` or
      * `#[Requirement]` attributes wrote. So this answers with the entries that
@@ -124,19 +124,19 @@ final class Entry
      */
     public static function restingOn(array $entries, string $corpus, string $class, string $method): array
     {
-        $held = [];
+        $resting = [];
         foreach ($entries as $entry) {
             if (!in_array($class . '::' . $method, $entry['tests'], true) && !in_array($class, $entry['tests'], true)) {
                 continue;
             }
-            $held[] = [
+            $resting[] = [
                 'id' => $entry['id'],
                 'title' => $entry['title'],
                 'file' => $corpus . '/' . $entry['group'] . '/' . $entry['file'],
             ];
         }
 
-        return $held;
+        return $resting;
     }
 
     /**
@@ -149,8 +149,8 @@ final class Entry
      * what the front matter says.
      *
      * An entry no test names keeps what it came with: an empty list, or the
-     * `not guarded` a person wrote to say nothing holds it. Either says nothing
-     * holds the entry, where the absence of the key says nobody has asked.
+     * `untested` a person wrote to say no test names it. Either says no
+     * test names the entry, where the absence of the key says nobody has asked.
      *
      * @param list<string> $names
      */
@@ -163,11 +163,11 @@ final class Entry
         // Whatever value the key came with, so that one written as a word gives
         // way rather than stays for a second key to follow under it. Matching
         // only the empty and the `[]` forms put two `coveredBy:` into every
-        // entry somebody had written `not guarded` on.
+        // entry somebody had written `untested` on.
         $carries = '/^' . $key . ': *(.*)\R(?:  - .*\R)*/m';
         if (preg_match($carries, $contents, $already) === 1) {
-            // What a person wrote to say nothing holds it stays in their words.
-            // Rewriting `not guarded` to `[]` would say the same thing and lose
+            // What a person wrote to say no test names it stays in their words.
+            // Rewriting `untested` to `[]` would say the same thing and lose
             // that somebody heard the question and answered.
             if ($names === [] && !in_array(trim($already[1]), ['', '[]'], true)) {
                 return $contents;

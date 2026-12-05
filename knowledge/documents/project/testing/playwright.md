@@ -178,9 +178,9 @@ test('the page module opens for an authenticated editor', async ({ page }) => {
 
 ## Reaching into a module
 
-The spec above asserts the URL and nothing in the page, which is why it holds on
-any installation. A spec that asserts what a module renders needs one more fact.
-The backend shell puts the module into an iframe with the id
+The spec above asserts the URL and nothing in the page, which is why it contains
+on any installation. A spec that asserts what a module renders needs one more
+fact. The backend shell puts the module into an iframe with the id
 `typo3-contentIframe`, named `list_frame`. So a locator on `page` finds nothing
 inside a module, and such a spec starts with
 `page.frameLocator('#typo3-contentIframe')`. Nothing says so when it is absent.
@@ -189,8 +189,8 @@ The locators simply match no element.
 Inside the page module, one content element is `.t3-page-ce`. It carries
 `id="element-tt_content-<uid>"` with `data-table` and `data-uid` beside it, and
 its preview is `.t3-page-ce-body`. The header the page module draws for a record
-is inside that body. That is what lets a spec hold a preview template to "is the
-header there once or twice".
+is inside that body. That is what lets a spec check a preview template against
+"is the header there once or twice".
 
 The module menu is the `nav` with the id `modulemenu`. Its accessible name is a
 translated label. So a spec that addresses it by name asserts the backend's
@@ -298,7 +298,7 @@ path appears in a Playwright file.
 
 ## What you do not commit
 
-`.env.local` is the first entry. `Build/.auth/` holds the session the setup
+`.env.local` is the first entry. `Build/.auth/` contains the session the setup
 writes, and the suite generates it. So does it generate `var/playwright-report/`
 and `var/playwright-results/`. The configuration puts those below `var/`,
 because that is where a TYPO3 project already keeps what it does not deploy.

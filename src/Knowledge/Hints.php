@@ -30,7 +30,7 @@ final class Hints
      * They carry that name because they read as general otherwise. The Sass
      * structure, the `--typo3-*` custom properties and the Lit components are
      * the backend's, and a frontend theme that follows them follows the wrong
-     * conventions. Every other category, PHP, Fluid, TypoScript, holds for
+     * conventions. Every other category, PHP, Fluid, TypoScript, is true for
      * whatever somebody writes in it.
      */
     public const CATEGORY_CSS = 'Backend CSS';
@@ -220,16 +220,16 @@ final class Hints
     }
 
     /**
-     * One statement, with the versions it holds for.
+     * One statement, with the versions it is true for.
      *
      * A bare string is the ordinary case and means "everywhere this knowledge
      * base reaches". Only a statement that stops to be true somewhere has to
      * say where, and it says it as data rather than in the sentence. So the
-     * sentence stays the same sentence on every version it holds for, and a
+     * sentence stays the same sentence on every version it is true for, and a
      * filter, a render and a check can read the range.
      *
      * `scope` is the same idea for which kind of work a statement obliges
-     * rather than which version it holds on. It sits here for the same reason.
+     * rather than which version it is true on. It sits here for the same reason.
      * One sentence in an otherwise transferable hint is what a changelog
      * obligation is. A split of the hint to say so would copy the six
      * statements around it. Absent means Scope::Any. An API that throws is an
@@ -252,15 +252,15 @@ final class Hints
     }
 
     /**
-     * The same hints with every statement that does not hold on the target
+     * The same hints with every statement that is not true on the target
      * removed, and a hint that has nothing left removed with them.
      *
      * The target is one major, or the several a repository serves at once. A
-     * statement kept for the range is one that holds on at least one of them.
+     * statement kept for the range is one that is true on at least one of them.
      * An extension that declares `^13.4 || ^14.3` has to know both. The rule
      * that arrived in 14 and the one that is still true on 13. A drop of either
-     * makes the other read as the whole answer. Which majors a statement holds
-     * on it says beside itself, as always.
+     * makes the other read as the whole answer. Which majors a statement applies to
+     * it says beside itself, as always.
      *
      * @param array<int, Hint> $hints
      * @param int|array<int, int>|null $target
@@ -279,7 +279,7 @@ final class Hints
                 $hint['hints'],
                 static function (array $statement) use ($targets): bool {
                     foreach ($targets as $major) {
-                        if (Versions::holds($statement['since'], $statement['until'], $major)) {
+                        if (Versions::appliesTo($statement['since'], $statement['until'], $major)) {
                             return true;
                         }
                     }

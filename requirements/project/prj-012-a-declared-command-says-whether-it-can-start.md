@@ -1,9 +1,9 @@
 ---
 id: R-PRJ-012
 title: 'A declared command says whether it can start'
-status: held
+status: tested
 restsOn: [D-ANS-086]
-heldBy:
+testedBy:
   - ProjectTest::aBoundTheInterpreterClearsIsSaidToBeCleared
   - ProjectTest::aDeclaredCommandSaysWhetherItStartsOnThePhpThatWouldRunIt
   - ProjectTest::anInstallThatBoundsNothingIsSaidToBoundNothing

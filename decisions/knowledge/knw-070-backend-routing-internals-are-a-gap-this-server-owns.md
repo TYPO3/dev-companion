@@ -64,8 +64,8 @@ routing itself gets the registration conventions, which do not bear on the diff.
 
 ## Assumed
 
-- That the four facts hold widely enough to be one hint. The session read them
-  on the development line, and a fact that turns out to be one major's is a
+- That the four facts are true widely enough to be one hint. The session read
+  them on the development line, and a fact that turns out to be one major's is a
   `since` rather than a statement.
 - That a review session reaches this by path. The call that missed was
   path-scoped, so the `appliesTo` paths are what decide whether the hint arrives
@@ -80,11 +80,11 @@ routing itself gets the registration conventions, which do not bear on the diff.
   answer rather than a statement. `feedback/2026-08-11-055242` is the report
   that asks it, and its own card carries the judgement.
 - The research finds each fact bound to a different major. So the hint is a
-  table of versions rather than four sentences a reviewer can hold.
+  table of versions rather than four sentences a reviewer can keep in mind.
 
 ## Since then
 
-The second **Wrong if** does not hold. The tool answers six columns that carry
+The second **Wrong if** is not true. The tool answers six columns that carry
 neither the declared nor the resolved component. So the inheritance stays a
 statement and the hint stays the answer to it.
 

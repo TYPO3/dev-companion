@@ -1,9 +1,9 @@
 ---
 id: R-SKL-017
 title: "The commit step is named where a skill's workflow ends in a change"
-status: held
+status: tested
 restsOn: [D-GUI-010, D-SKL-014]
-heldBy:
+testedBy:
   - SkillTest::everySkillRoutesThroughTheOwnersOfItsOwnFactsInOrder
   - SkillTest::theCommitStepIsNamedWhereASkillsWorkflowEndsInAChange
   - SkillTest::theWorkflowStepRunsInEverySession
@@ -34,7 +34,7 @@ message to write. A commit line in a review's answer is the patch checklist
 
 The two core skills are not among them. Both name the guide already, both commit
 in the core, and the argument's default is the answer there.
-`workflow="project"` in either of them would drop the rules that hold a core
+`workflow="project"` in either of them would drop the rules that apply to a core
 patch.
 
 The step is in the skill body rather than in the order every task starts in.

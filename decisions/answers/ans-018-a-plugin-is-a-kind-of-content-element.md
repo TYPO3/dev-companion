@@ -14,10 +14,10 @@ coveredBy:
 is, and an Extbase plugin points at `plugin.tx_<identifier>` where an element
 points at a `templateName`.**
 
-Both are items of `tt_content.CType`, so one list holds them and the identifier
-alone tells them apart from nothing. A plugin reported as an element with no
-`templateName` cost a real audit a finding about two TypoScript files nobody was
-ever going to write.
+Both are items of `tt_content.CType`, so one list contains them and the
+identifier alone tells them apart from nothing. A plugin reported as an element
+with no `templateName` cost a real audit a finding about two TypoScript files
+nobody was ever going to write.
 
 ## Evidence
 
@@ -78,8 +78,8 @@ ever going to write.
   away in. An `Instance::typo3Major()` branch would have put a second shape of
   this answer into the code. The form it serves is gone in the newest covered
   major.
-- `typoScriptValues()` now holds reference lines — `plugin.tx_x < lib.y` — and
-  not only assignments. A store of `=` lines never saw a path that only a
+- `typoScriptValues()` now contains reference lines — `plugin.tx_x < lib.y` —
+  and not only assignments. A store of `=` lines never saw a path that only a
   reference names. That is the shortest way an extension configures a plugin at
   all.
 
@@ -87,8 +87,8 @@ ever going to write.
 
 - That `plugin.tx_<identifier>` is where the caller's next question goes, rather
   than the controller and action list. `configurePlugin()` in
-  `ext_localconf.php` holds that list and nothing here reads it, so the answer
-  names the file it can name.
+  `ext_localconf.php` contains that list and nothing here reads it, so the
+  answer names the file it can name.
 - That a plugin whose `registerPlugin()` arguments are not literals is rare
   enough to leave to the general rule. The answer reports such an identifier as
   an element again, with the `templateName` sentence that was wrong for the two
@@ -108,14 +108,14 @@ ever going to write.
   `$GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['extbase']['extensions']` is where the
   probe would read it.
 - A caller wanted the Fluid template file and `plugin.tx_<identifier>.view` did
-  not get them there. A site set holds the path, or the controller and action
+  not get them there. A site set contains the path, or the controller and action
   decide the template name. The pointer would then be one step short of the
   answer.
 
 ## Confirmed on 2026-08-23
 
-The split holds and no report names any of the four **Wrong if**. The second is
-the one this entry could only answer in prose, and the prose is there. The
+The split is true and no report names any of the four **Wrong if**. The second
+is the one this entry could only answer in prose, and the prose is there. The
 plugin paragraph says that before the newest major a plugin could register under
 the old list type rather than as its own content type. It says that the call is
 in a file nothing here reads.

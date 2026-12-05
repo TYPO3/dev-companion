@@ -54,7 +54,7 @@ has to read to the end of.
   English. Those were four paragraphs a visitor read past.
 - The four sections stay at the foot, as cards. That is `D-DOC-026`'s account as
   it stands: a visitor of the site is a user before they are a contributor.
-- `SiteTest::theSiteOpensOnTheDocumentationsOwnPage` holds the field list
+- `SiteTest::theSiteOpensOnTheDocumentationsOwnPage` checks the field list
   together with the title, because the order of the two is what makes the shape.
 
 ## Assumed
@@ -71,8 +71,8 @@ has to read to the end of.
 - A band title states more than the server does. A page written for a quick read
   is where a claim loses its qualification, and a heading is the line nobody
   rereads against the code.
-- A teaser's `:href:` goes stale in a way the render does not catch. It holds
-  the ones that no longer resolve, and nothing holds one that resolves to the
+- A teaser's `:href:` goes stale in a way the render does not catch. It catches
+  the ones that no longer resolve, and nothing catches one that resolves to the
   wrong page. `bin/cli links:check` does not read a directive option.
-- The prose the bands hold gets shorter every time somebody edits the page, and
-  what remains is a brochure the manual has to answer for.
+- The prose the bands contain gets shorter every time somebody edits the page,
+  and what remains is a brochure the manual has to answer for.

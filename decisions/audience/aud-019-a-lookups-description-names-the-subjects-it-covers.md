@@ -38,7 +38,7 @@ arrive, and that the description is a channel after all: the one a search reads.
   alone. `typo3_hint_lookup` covers one subject per file below
   `knowledge/hints/`, 38 that day, and its text named two of them. Both are the
   backend UI categories it names in order to withhold them.
-- **What already holds.** Every argument of every tool carries a description.
+- **What is already true.** Every argument of every tool carries a description.
   The `typo3_` prefix is the namespace the page asks for, so one search finds
   the group. The `instructions` are the system-prompt section it asks for.
 
@@ -49,7 +49,7 @@ arrive, and that the description is a channel after all: the one a search reads.
   `Hints::subjects()` is the read. A list somebody types is the second copy this
   repository never keeps.
 - `ToolContractTest::everyHintSubjectStandsInTheTextAClientSearchesAToolBy`
-  holds it over every tool's searchable text, so a subject a session adds
+  checks it over every tool's searchable text, so a subject a session adds
   arrives in the description with it.
 - The subjects and not the vocabulary. `middleware` stands in eight hint files
   and in no file name, so the description does not carry it. What a word inside

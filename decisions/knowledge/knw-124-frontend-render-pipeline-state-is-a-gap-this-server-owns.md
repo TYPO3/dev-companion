@@ -16,7 +16,7 @@ coveredBy:
 it.**
 
 The corpus answers what a page template receives and how to prove a rendering,
-and nothing about the state the renderer holds between the two. A session that
+and nothing about the state the renderer keeps between the two. A session that
 reviews a change to the pipeline itself gets the middleware conventions, which
 do not bear on the diff.
 
@@ -57,7 +57,7 @@ do not bear on the diff.
   renderer while it runs. Different paths reach them: `Classes/Page/`,
   `frontend/Classes/Http/` and the callers of both, against `PAGEVIEW` and a
   backend layout.
-- The boundary is the state the renderer holds across the phases of one request.
+- The boundary is the state the renderer keeps across the phases of one request.
   Which phase fills `bodyContent`, and that `renderPageWithUncachedObjects()`
   empties it and on purpose does not `reset()`. That the uncached content
   objects run with the rest of the state still full, and what `reset()` clears
@@ -86,8 +86,8 @@ do not bear on the diff.
 - That a review session reaches this by path. The call that missed was
   path-scoped, so the `appliesTo` paths decide whether the hint arrives at all.
 - That the phase order is one hint rather than a document. It is a mechanism a
-  reviewer holds during a read of a diff, not a procedure step by step. The
-  documents below `knowledge/documents/` are for the latter.
+  reviewer has in mind during a read of a diff, not a procedure step by step.
+  The documents below `knowledge/documents/` are for the latter.
 - That the 12.4 shape is worth a statement. `reset()` never touches the property
   there, so the question a caller on that line asks has another answer rather
   than none.
@@ -96,8 +96,8 @@ do not bear on the diff.
 
 - A session with the hint installed still goes to the checkout for the same
   facts, which would say the gap was routing rather than knowledge.
-- The enumeration turns out to differ on every covered line, so the hint is a
-  table of versions rather than statements a reviewer can hold.
+- The enumeration turns out to differ on every covered line. So the hint is a
+  table of versions rather than statements a reviewer can keep in mind.
 - `proving-a-rendering` turns out to be where sessions arrive anyway, which
   would make this a section of that document rather than a hint. Its "Printing
   What a Service Holds Mid-Request" section already carries one sentence of the

@@ -13,7 +13,7 @@ coveredBy: []
 **The PHP a patch must parse under is the floor of the oldest branch its
 `Releases:` trailer names. `knowledge/hints/php.json` now states that rule.**
 
-Step 1a of the ladder, closed on the spot. The corpus held both halves in two
+Step 1a of the ladder, closed on the spot. The corpus had both halves in two
 places that never met. Which interpreter each line requires, and what the
 trailer commits a change to. So the caller had to join them.
 
@@ -28,9 +28,9 @@ trailer commits a change to. So the caller had to join them.
   section of `knowledge/documents/core/contribution/commit-messages.md` states
   what the trailer claims and stops there. That is where the defect is, and
   whether its severity earns an older line.
-- The TYPO3 claim holds, read on all four checkouts. The `php` constraint is PHP
-  ^8.1 on the oldest covered line, PHP ^8.2 on the two middle ones and PHP ^8.5
-  on the development line. So a patch written on the development line and
+- The TYPO3 claim is true, read on all four checkouts. The `php` constraint is
+  PHP ^8.1 on the oldest covered line, PHP ^8.2 on the two middle ones and PHP
+  ^8.5 on the development line. So a patch written on the development line and
   released on either middle one drops three minor versions.
 - The trap is real and is one form rather than a family. `new X()->method()`
   occurs in 360 files below `typo3/sysext/` on the development line and in none
@@ -83,7 +83,7 @@ trailer commits a change to. So the caller had to join them.
 
 - A backport breaks on syntax the hint does not describe. Property hooks or
   asymmetric visibility that enter the development line, or a PHP 8.5 form after
-  them. The rule still holds and the bound statement under it is then a list,
+  them. The rule still applies and the bound statement under it is then a list,
   which is the shape `D-KNW-030` warns about. The hint splits rather than grows.
 - The development line drops `new_expression_parentheses`, or php-cs-fixer
   changes what its default does. Then the parentheses are the stable form after

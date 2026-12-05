@@ -1,9 +1,9 @@
 ---
 id: R-ANS-039
 title: 'The whole orientation fits what a client keeps'
-status: held
+status: tested
 restsOn: [D-ANS-194]
-heldBy:
+testedBy:
   - ScopeTest::theWholeOrientationFitsWhatAClientKeeps
 ---
 
@@ -22,7 +22,7 @@ displace words.
 The self-assessment of 2026-10-29. It read the Claude Code limit and measured
 the whole answer at 65,786 characters of data.
 
-## Held by
+## Tested by
 
 - The test counts the data half as the client counts it, as JSON with slashes
   and unicode unescaped.

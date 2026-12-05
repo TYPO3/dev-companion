@@ -251,7 +251,7 @@ final class Typo3CliTest extends TestCase
      * the project at one place whatever that setting says, and that is the
      * place the invocation names.
      *
-     * DDEV is a stub rather than a run. This holds the command that would run,
+     * DDEV is a stub rather than a run. This test checks the command that would run,
      * which is where the failure was — `D-COD-004`, `D-DIS-007`.
      */
     #[Decision('D-COD-004')]
@@ -284,7 +284,7 @@ final class Typo3CliTest extends TestCase
      * TYPO3 found it, which is what `D-EVI-004` said an installation of this
      * repository's own would be for.
      *
-     * What this holds is the quotes, which are this class's part. That the join
+     * What this test checks is the quotes, which are this class's part. That the join
      * then happens is DDEV's behaviour and this does not reproduce it. The
      * measurement stands in `Typo3Cli::pastTheShell()` — `D-COD-004`.
      *
@@ -492,7 +492,7 @@ final class Typo3CliTest extends TestCase
      * Naming the start is half of it. The resolution above makes the second
      * call return the stronger answer, and nothing asked the caller to make
      * that call. A session that reads "start it with ddev start" starts it and
-     * works on from the answer it already holds. It never reaches the
+     * works on from the answer it already contains. It never reaches the
      * resolution this state exists to reach. That is `META-02`'s third **How it
      * fails**, a session restart after the installation became reachable, alive
      * past the fix for it. What changed was what a second call returns rather

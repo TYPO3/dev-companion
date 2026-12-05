@@ -30,7 +30,7 @@ a markdown resource to every host, whatever its shape.
   that names no skill is `-32602`. The segment above `SKILL.md` equals `name`,
   and relative links resolve against it. `skill://` is a SHOULD and another
   scheme a MAY. A host must not identify a skill by the scheme alone.
-- **What held already.** A skill is a directory with `SKILL.md` and
+- **What was already true.** A skill is a directory with `SKILL.md` and
   `references/`. Every `name` equals its directory. The body is served at a URI
   that ends in `/SKILL.md`, so its links resolve onto the reference template,
   `R-ANS-022`. The `resources` capability was declared.
@@ -78,7 +78,7 @@ a markdown resource to every host, whatever its shape.
 ## Assumed
 
 - That a host which ran `bin/typo3-dev-companion install` and also speaks the
-  extension holds the installed copy and the served one apart. The specification
+  extension keeps the installed copy and the served one apart. The specification
   binds a served skill's identity to the server and the URI, and the copy on
   disk has a path. No session has watched a host that does both.
 - That no host asks for `resources/directory/read` where a manifest is complete.

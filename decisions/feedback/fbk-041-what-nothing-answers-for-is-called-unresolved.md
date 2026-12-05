@@ -19,11 +19,11 @@ session opens with.
 ## Evidence
 
 - The three sets, all present on this entry's day. The union the command printed
-  — an open requirement, one that is `not guarded`, a decision whose **Wrong
-  if** nobody has been back to. The first of those alone, which is what the
-  layout line in `AGENTS.md` called the backlog. And the feedback nobody has
-  judged, which is what the `status` description of `typo3_feedback_list` called
-  it — a schema a client reads.
+  — an open requirement, one that is `untested`, a decision whose **Wrong if**
+  nobody has been back to. The first of those alone, which is what the layout
+  line in `AGENTS.md` called the backlog. And the feedback nobody has judged,
+  which is what the `status` description of `typo3_feedback_list` called it — a
+  schema a client reads.
 - The word was already right in the code. `Upkeep\Unresolved` carries the
   definition of the union in its own docblock, and the command that prints it
   was the only thing still called `backlog`.

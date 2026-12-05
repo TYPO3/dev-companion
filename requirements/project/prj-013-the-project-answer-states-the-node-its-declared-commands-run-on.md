@@ -1,9 +1,9 @@
 ---
 id: R-PRJ-013
 title: 'The project answer states the Node its declared commands run on'
-status: held
+status: tested
 restsOn: [D-SCO-013, D-SCO-014]
-heldBy:
+testedBy:
   - ProjectTest::aNodeAWorkflowDecidesElsewhereIsStatedBack
   - ProjectTest::aRepositoryThatDeclaresNoNodeIsSaidToDeclareNone
   - ProjectTest::aRepositoryWithNoNpmSurfaceIsToldNothingAboutNode
@@ -24,10 +24,10 @@ The composer half of that command list has carried its interpreter since
 beside it carried none. The difference between the Node on the machine and the
 Node in CI is what a build breaks on.
 
-The answer reads it from the files as they stand, so `R-PRJ-001` still holds and
-the answer arrives on a fresh clone. Nothing runs, which is the whole of what it
-may not claim. It says what the repository declares, never that any of it ran.
-The Node the caller's own shell has is in none of these files.
+The answer reads it from the files as they stand, so `R-PRJ-001` is still true
+and the answer arrives on a fresh clone. Nothing runs, which is the whole of
+what it may not claim. It says what the repository declares, never that any of
+it ran. The Node the caller's own shell has is in none of these files.
 
 The answer reads a version where a file names one outright and states the file
 back where it does not. A `node-version` that is a matrix entry, an expression,
@@ -51,7 +51,7 @@ Its defect was that fantasticon wrote 65536 bytes instead of 5828 because Node
 24.19 raised `Buffer.poolSize`. It reproduced only in a container, because the
 machine ran 24.16 and CI ran 24.19.
 
-## Held by
+## Tested by
 
 The answer reads every `package.json` `Project::commands()` reads its npm
 scripts from. That is the root one, and the `Build/package.json` beside it that

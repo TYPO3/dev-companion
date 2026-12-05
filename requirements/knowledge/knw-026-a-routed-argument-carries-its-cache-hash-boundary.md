@@ -1,8 +1,8 @@
 ---
 id: R-KNW-026
 title: 'A routed argument carries its cache-hash boundary'
-status: held
-heldBy:
+status: tested
+testedBy:
   - HintsTest::routedArgumentsAreAnsweredWithTheirCacheHashBoundary
 ---
 

@@ -41,7 +41,7 @@ What goes here is the round trip rather than the sentence about it.
   `core/contribution/commit-messages` at 11742 bytes and the median at 4328.
 - **The cut is not always even whole.** `Documents::MAX_SECTION_LENGTH` cuts a
   section at 2400 bytes, and the excerpt then says so and names the same second
-  call. `KnowledgeTest::aCutScriptSectionSaysHowToReadThePageWhole` holds that
+  call. `KnowledgeTest::aCutScriptSectionSaysHowToReadThePageWhole` checks that
   for the script lookup.
 
 ## Decided
@@ -51,7 +51,7 @@ What goes here is the round trip rather than the sentence about it.
   the query happened to name says nothing about what the next question needs.
 - **The page as written**, front matter and sections outside the target
   included. That is what `documentId` already returns, and for the reason stated
-  there. A section left out for a major it does not hold on is a hole in a page.
+  there. A section left out for a major it is not true on is a hole in a page.
   Every bound section carries its own range under its heading. One behaviour,
   not two.
 - **`matchedHeadings` joins the answer; `matches` keeps its shape.** The caller
@@ -64,7 +64,7 @@ What goes here is the round trip rather than the sentence about it.
   when something does.
 - **The cut answer keeps everything it had.**
   [`R-ANS-028`](../../requirements/answers/ans-028-an-answer-that-names-a-document-says-how-to-read-it-whole.md)
-  and the foot line of `D-ANS-070` hold for an answer that really is a cut. That
+  and the foot line of `D-ANS-070` apply to an answer that really is a cut. That
   is the two thirds of queries that reach more than one page.
 
 ## Assumed
@@ -85,9 +85,9 @@ What goes here is the round trip rather than the sentence about it.
   label was wrong.
 - A session gets a page whole and searches into it a second time anyway. Then
   the cut never caused the round trip.
-- A caller on an LTS acts on a section of a handed-over page that holds on main
-  alone. Then the page as written is wrong for a search that carried a target,
-  whatever it is right for on `documentId`.
+- A caller on an LTS acts on a section of a handed-over page that is true on
+  main alone. Then the page as written is wrong for a search that carried a
+  target, whatever it is right for on `documentId`.
 - A document grows to where the page is no longer an answer. Then the
   concentrated case needs the ceiling the section cut already has.
 

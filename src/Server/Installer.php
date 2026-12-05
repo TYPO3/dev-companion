@@ -21,7 +21,7 @@ final class Installer
      *
      * Short because it competes for a budget that is already spent. What a
      * client keeps is 2048 characters, and the prefix that names excluded tools
-     * can take most of what remains. `R-ANS-013` holds the whole assembly to
+     * can take most of what remains. `R-ANS-013` covers the whole assembly to
      * it. So this says the one thing somebody has to act on and leaves what
      * differs to the line on stderr, which no budget bounds.
      */
@@ -255,10 +255,10 @@ final class Installer
     /**
      * What a publication of this set would write, as one string.
      *
-     * The record holds the names of the published set, and a name is what does
+     * The record contains the names of the published set, and a name is what does
      * not move on a rewrite of a skill. A body edited in this package leaves a
      * project with the old workflow under the current name. Every listing on
-     * both sides keeps to the same twelve words. So the record holds this
+     * both sides keeps to the same twelve words. So the record contains this
      * beside them. A run that finds it different from what the package would
      * write now is the run that says so.
      *
@@ -291,14 +291,14 @@ final class Installer
      * finds, and a tool name renamed since fails at the call rather than at the
      * load. The record is what this reads, so a project this package never
      * installed into is silent rather than wrong. Two things make it speak. A
-     * skills directory that no longer holds what went there (`R-DIS-024` has
+     * skills directory that no longer contains what went there (`R-DIS-024` has
      * those ignore themselves). And a digest that no longer matches, which a
      * record from before the digest existed counts as.
      */
     /**
      * What stands there where `install` recorded some clients. A session cannot
      * tell which client it runs in, and neither can the server. So the
-     * sentence names the directories that hold the skills, and sends every
+     * sentence names the directories that contain the skills, and sends every
      * other client to the resource, `D-DIS-035`.
      */
     public static function installedIn(string $project, int $room = PHP_INT_MAX): string
@@ -358,7 +358,7 @@ final class Installer
     }
 
     /**
-     * The skills directories a recorded client reads that no longer hold what
+     * The skills directories a recorded client reads that no longer contain what
      * went into them.
      *
      * One `is_dir` per recorded skill rather than a comparison of what is in
@@ -389,7 +389,7 @@ final class Installer
     }
 
     /**
-     * Which of the named skills a project holds an older copy of, in the order
+     * Which of the named skills a project contains an older copy of, in the order
      * of the ask.
      *
      * `outdated()` answers for the publication and goes out once, before any
@@ -1132,7 +1132,7 @@ final class Installer
      * What the last run left here: the skills it published, and the clients it
      * published them for.
      *
-     * A file from before the record held clients has no `agents`, and so has
+     * A file from before the record listed clients has no `agents`, and so has
      * one from a project set up with the generic `.mcp.json` alone. Both are an
      * empty list rather than an error. Nothing is wrong there, there is just
      * nothing an `update` without an agent could act on.
@@ -1162,7 +1162,7 @@ final class Installer
             static fn(mixed $agent): bool => is_string($agent)
                 && (isset(self::AGENTS[$agent]) || $agent === self::GENERIC),
         ));
-        // Absent in a state file from before the record held anything but
+        // Absent in a state file from before the record listed anything but
         // names, and absent is not current there. What is in the project never
         // had a check, and `outdated()` says so rather than reads silence as a
         // match.

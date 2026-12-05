@@ -52,7 +52,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-143`][D-ANS-143] — What a tool refuses is said to the caller that sent it · 2026-09-04
 - [`D-ANS-144`][D-ANS-144] — A declared property is reached by its own name · 2026-09-04
 - [`D-ANS-145`][D-ANS-145] — The answer that hands over a command carries what a run can take · 2026-09-04
-- [`D-ANS-146`][D-ANS-146] — What a brief still owes is said before the brief · 2026-09-04 · confirmed
+- [`D-ANS-146`][D-ANS-146] — What a brief still owes is said before the brief · 2026-09-04
 - [`D-ANS-147`][D-ANS-147] — What a session acts on is a fact the answer carried · 2026-09-04
 - [`D-ANS-148`][D-ANS-148] — The project answer names a kind of file no declared command checks · 2026-09-04
 - [`D-ANS-149`][D-ANS-149] — What an extension renders is a second question from what it registers · 2026-09-04
@@ -84,14 +84,14 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-122`][D-ANS-122] — A backlog row says whether the code its report cites is still there · 2026-08-27
 - [`D-ANS-123`][D-ANS-123] — An issue answer carries the issues its prose cites · 2026-08-27
 - [`D-ANS-124`][D-ANS-124] — A first-hit assertion rests on the hint's own vocabulary · 2026-08-27
-- [`D-ANS-125`][D-ANS-125] — One reviews field means the changes the review server holds · 2026-08-27
+- [`D-ANS-125`][D-ANS-125] — One reviews field means the changes the review server has · 2026-08-27
 - [`D-ANS-110`][D-ANS-110] — A changelog miss with no re-query names the manual and the rules · 2026-08-26
 - [`D-ANS-111`][D-ANS-111] — A change answer says which comment thread is open · 2026-08-26
 - [`D-ANS-112`][D-ANS-112] — A change answer establishes the patch without a fetch · 2026-08-26
 - [`D-ANS-113`][D-ANS-113] — A suite whose mark warns the caller off names what answers its question instead · 2026-08-26
 - [`D-ANS-105`][D-ANS-105] — The unsupported answer says what would make it answerable · 2026-08-25
 - [`D-ANS-106`][D-ANS-106] — A commit in a checkout is a handle the review lookup takes · 2026-08-25
-- [`D-ANS-107`][D-ANS-107] — The review backlog is enumerated the way the tracker is · 2026-08-25 · confirmed
+- [`D-ANS-107`][D-ANS-107] — The review backlog is enumerated the way the tracker is · 2026-08-25
 - [`D-ANS-108`][D-ANS-108] — A suite the pre-merge pipeline gates is a base check of its domain · 2026-08-25
 - [`D-ANS-109`][D-ANS-109] — The backlog names what one person could still review · 2026-08-25
 - [`D-ANS-097`][D-ANS-097] — A bounded answer spends its slots on the hints that bind its caller · 2026-08-24
@@ -102,7 +102,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-102`][D-ANS-102] — The project answer says whether the installed tree matches the lock · 2026-08-24
 - [`D-ANS-103`][D-ANS-103] — An id an answer names carries the URL that reaches it · 2026-08-24
 - [`D-ANS-104`][D-ANS-104] — The maintained release lines are placed where a task names a branch · 2026-08-24
-- [`D-ANS-096`][D-ANS-096] — An outside source is read in the form it publishes · 2026-08-23 · confirmed
+- [`D-ANS-096`][D-ANS-096] — An outside source is read in the form it publishes · 2026-08-23
 - [`D-ANS-091`][D-ANS-091] — The project answer leaves the second call to the instructions · 2026-08-21
 - [`D-ANS-092`][D-ANS-092] — The project answer says how its declared suites are run · 2026-08-21
 - [`D-ANS-093`][D-ANS-093] — A major's deprecations come back in one call · 2026-08-21
@@ -111,13 +111,13 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-086`][D-ANS-086] — The project answer carries the bound that stops a command · 2026-08-19
 - [`D-ANS-087`][D-ANS-087] — The project answer stays whole because a call is what costs · 2026-08-19
 - [`D-ANS-088`][D-ANS-088] — The orientation answer is asked for by section · 2026-08-19
-- [`D-ANS-089`][D-ANS-089] — A person is a filter on the backlog · 2026-08-19 · confirmed
+- [`D-ANS-089`][D-ANS-089] — A person is a filter on the backlog · 2026-08-19
 - [`D-ANS-090`][D-ANS-090] — A matched set larger than a page is answered by its shape · 2026-08-19
 - [`D-ANS-082`][D-ANS-082] — The project answer states how its three PHP numbers relate · 2026-08-18
 - [`D-ANS-084`][D-ANS-084] — A curated phrase crosses the domain gate · 2026-08-18
 - [`D-ANS-085`][D-ANS-085] — The project answer is read from the repository's own files · 2026-08-18
 - [`D-ANS-083`][D-ANS-083] — The unsupported answer is the whole diagnostic · 2026-08-17
-- [`D-ANS-079`][D-ANS-079] — A change answer carries its votes and its comments · 2026-08-14 · confirmed
+- [`D-ANS-079`][D-ANS-079] — A change answer carries its votes and its comments · 2026-08-14
 - [`D-ANS-080`][D-ANS-080] — A change answer names the siblings that share its Change-Id · 2026-08-14
 - [`D-ANS-077`][D-ANS-077] — The module answer carries the resolved navigation component and each module's routes · 2026-08-12
 - [`D-ANS-078`][D-ANS-078] — The icon lookup validates a list of identifiers in one call · 2026-08-12
@@ -129,7 +129,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-073`][D-ANS-073] — What can take a patch and where this one goes are two readings · 2026-08-10
 - [`D-ANS-068`][D-ANS-068] — A change answer carries the ref that fetches the patch set · 2026-08-09
 - [`D-ANS-070`][D-ANS-070] — A document is handed over by the call that reads it · 2026-08-09
-- [`D-ANS-064`][D-ANS-064] — An issue answer holds what a triage needs · 2026-08-08
+- [`D-ANS-064`][D-ANS-064] — An issue answer contains what a triage needs · 2026-08-08
 - [`D-ANS-065`][D-ANS-065] — The manual index is the inventory each manual publishes · 2026-08-08
 - [`D-ANS-066`][D-ANS-066] — One handle serves every read of one Fetch · 2026-08-08
 - [`D-ANS-069`][D-ANS-069] — A backlog row carries the review server and not the journal · 2026-08-08
@@ -137,11 +137,11 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-061`][D-ANS-061] — An answer that names a document hands it over · 2026-08-07
 - [`D-ANS-062`][D-ANS-062] — An anonymous read cannot tell a restricted change from an absent one · 2026-08-07
 - [`D-ANS-063`][D-ANS-063] — An option list is what the caller did not know to ask for · 2026-08-07
-- [`D-ANS-054`][D-ANS-054] — The backlog is a third way into the tracker · 2026-08-05 · confirmed
+- [`D-ANS-054`][D-ANS-054] — The backlog is a third way into the tracker · 2026-08-05
 - [`D-ANS-055`][D-ANS-055] — A change answers for an issue its commit message names · 2026-08-05
 - [`D-ANS-056`][D-ANS-056] — A search hit is filled from the issue it is · 2026-08-05
 - [`D-ANS-057`][D-ANS-057] — What hangs off an issue is named · 2026-08-05
-- [`D-ANS-058`][D-ANS-058] — The release lines a trailer claims are a lookup · 2026-08-05 · confirmed
+- [`D-ANS-058`][D-ANS-058] — The release lines a trailer claims are a lookup · 2026-08-05
 - [`D-ANS-059`][D-ANS-059] — What a session named as load-bearing is kept · 2026-08-05
 - [`D-ANS-048`][D-ANS-048] — A tool declares what can answer it, and both readers render that · 2026-08-04
 - [`D-ANS-049`][D-ANS-049] — An answer from outside is cached where the caller cannot change it · 2026-08-04
@@ -149,8 +149,8 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-051`][D-ANS-051] — A manual result carries how much of the question it covers · 2026-08-04
 - [`D-ANS-052`][D-ANS-052] — The configuration lookup answers for the installation as it stands · 2026-08-04
 - [`D-ANS-053`][D-ANS-053] — A rejected call names the argument that was not understood · 2026-08-04
-- [`D-ANS-033`][D-ANS-033] — The review server is read anonymously · 2026-08-03 · confirmed
-- [`D-ANS-035`][D-ANS-035] — The matcher entry is owed to what the changelog tag claims · 2026-08-03 · confirmed
+- [`D-ANS-033`][D-ANS-033] — The review server is read anonymously · 2026-08-03
+- [`D-ANS-035`][D-ANS-035] — The matcher entry is owed to what the changelog tag claims · 2026-08-03
 - [`D-ANS-036`][D-ANS-036] — A query in Fluid tags is searched in the book for them · 2026-08-03
 - [`D-ANS-037`][D-ANS-037] — A compound rule query is owed the section its score prefers · 2026-08-03
 - [`D-ANS-038`][D-ANS-038] — The tracker is searched by words as well as read by number · 2026-08-03
@@ -165,9 +165,9 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-047`][D-ANS-047] — A word behind a namespace prefix is searched as itself · 2026-08-03
 - [`D-ANS-005`][D-ANS-005] — An unsupported question is answered in a shape of its own · 2026-08-02
 - [`D-ANS-006`][D-ANS-006] — An identifier is found however it is spelled · 2026-08-02
-- [`D-ANS-007`][D-ANS-007] — `unsupported` and `unavailable` are two answers, and `cause` says why · 2026-08-02 · confirmed
+- [`D-ANS-007`][D-ANS-007] — `unsupported` and `unavailable` are two answers, and `cause` says why · 2026-08-02
 - [`D-ANS-008`][D-ANS-008] — A number a reader cannot reproduce is read as wrong · 2026-08-02
-- [`D-ANS-009`][D-ANS-009] — A shipped-file deprecation is found by the tool that lists the file · 2026-08-02 · confirmed
+- [`D-ANS-009`][D-ANS-009] — A shipped-file deprecation is found by the tool that lists the file · 2026-08-02
 - [`D-ANS-010`][D-ANS-010] — "Does it still work" is a question for the manual, not the changelog · 2026-08-02
 - [`D-ANS-011`][D-ANS-011] — A scope answer states what a manifest declares · 2026-08-02
 - [`D-ANS-012`][D-ANS-012] — An `oneOf` alternative is stated where the caller composes the call · 2026-08-02
@@ -176,22 +176,22 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-015`][D-ANS-015] — A registration the extension answer misreads is inside its boundary · 2026-08-02
 - [`D-ANS-016`][D-ANS-016] — A miss names the query that would have hit · 2026-08-02
 - [`D-ANS-017`][D-ANS-017] — A union-typed argument gets the wording a client can compose against · 2026-08-02
-- [`D-ANS-018`][D-ANS-018] — A plugin is a kind of content element · 2026-08-02 · confirmed
-- [`D-ANS-019`][D-ANS-019] — Three registration kinds are read the way core reads them · 2026-08-02 · confirmed
+- [`D-ANS-018`][D-ANS-018] — A plugin is a kind of content element · 2026-08-02
+- [`D-ANS-019`][D-ANS-019] — Three registration kinds are read the way core reads them · 2026-08-02
 - [`D-ANS-020`][D-ANS-020] — A deprecation is answered by the version that removes it · 2026-08-02
 - [`D-ANS-021`][D-ANS-021] — The manual lookup says why a short query ranks better · 2026-08-02
 - [`D-ANS-022`][D-ANS-022] — The matcher takes a hyphenated compound apart, measured over the corpus first · 2026-08-02
 - [`D-ANS-024`][D-ANS-024] — A rule reaches only the task that already names its subject · 2026-08-02
-- [`D-ANS-025`][D-ANS-025] — A query a hint carries whole is not diluted out of it · 2026-08-02 · confirmed
+- [`D-ANS-025`][D-ANS-025] — A query a hint carries whole is not diluted out of it · 2026-08-02
 - [`D-ANS-026`][D-ANS-026] — The ViewHelper reference is indexed · 2026-08-02
 - [`D-ANS-028`][D-ANS-028] — A two-letter query word is searched for · 2026-08-02
-- [`D-ANS-029`][D-ANS-029] — The scanner matcher is stated on the route a removal takes · 2026-08-02 · confirmed
+- [`D-ANS-029`][D-ANS-029] — The scanner matcher is stated on the route a removal takes · 2026-08-02
 - [`D-ANS-030`][D-ANS-030] — The changelog matcher runs over the title it prints · 2026-08-02
 - [`D-ANS-031`][D-ANS-031] — The core answer names the tool that runs the suites · 2026-08-02
 - [`D-ANS-032`][D-ANS-032] — The manual ranking is diluted by an ordinary title's length · 2026-08-02
 - [`D-ANS-004`][D-ANS-004] — The instruction budget is 2048 characters, on one client's evidence · 2026-07-31
-- [`D-ANS-002`][D-ANS-002] — Rarity, field length and corpus length decide a lookup's rank · 2026-07-30 · confirmed
-- [`D-ANS-003`][D-ANS-003] — Retrieval stays lexical and runtime inspection stays narrow · 2026-07-30 · confirmed
+- [`D-ANS-002`][D-ANS-002] — Rarity, field length and corpus length decide a lookup's rank · 2026-07-30
+- [`D-ANS-003`][D-ANS-003] — Retrieval stays lexical and runtime inspection stays narrow · 2026-07-30
 
 [D-ANS-197]: ans-197-an-issue-answer-is-built-from-the-first-provider-that-answers.md
 [D-ANS-198]: ans-198-a-change-answer-is-built-from-the-first-provider-that-answers.md
@@ -273,7 +273,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-ANS-122]: ans-122-a-backlog-row-says-whether-the-code-its-report-cites-is-still-there.md
 [D-ANS-123]: ans-123-an-issue-answer-carries-the-issues-its-prose-cites.md
 [D-ANS-124]: ans-124-a-first-hit-assertion-rests-on-the-hints-own-vocabulary.md
-[D-ANS-125]: ans-125-one-reviews-field-means-the-changes-the-review-server-holds.md
+[D-ANS-125]: ans-125-one-reviews-field-means-the-changes-the-review-server-has.md
 [D-ANS-110]: ans-110-a-changelog-miss-with-no-re-query-names-the-manual-and-the-rules.md
 [D-ANS-111]: ans-111-a-change-answer-says-which-comment-thread-is-open.md
 [D-ANS-112]: ans-112-a-change-answer-establishes-the-patch-without-a-fetch.md
@@ -318,7 +318,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-ANS-073]: ans-073-what-can-take-a-patch-and-where-this-one-goes-are-two-readings.md
 [D-ANS-068]: ans-068-a-change-answer-carries-the-ref-that-fetches-the-patch-set.md
 [D-ANS-070]: ans-070-a-document-is-handed-over-by-the-call-that-reads-it.md
-[D-ANS-064]: ans-064-an-issue-answer-holds-what-a-triage-needs.md
+[D-ANS-064]: ans-064-an-issue-answer-contains-what-a-triage-needs.md
 [D-ANS-065]: ans-065-the-manual-index-is-the-inventory-each-manual-publishes.md
 [D-ANS-066]: ans-066-one-handle-serves-every-read-of-one-fetch.md
 [D-ANS-069]: ans-069-a-backlog-row-carries-the-review-server-and-not-the-journal.md

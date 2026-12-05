@@ -32,7 +32,7 @@ of `feedback/2026-08-03-154508` was open behind that.
   install — `typo3 setup`, `--driver`, `app-dir`, `#ddev-generated`,
   `Initialisation/` — and the query's is the boot.
 - This run read the statements in `.checkouts/` on 12.4, 13.4, 14.3 and main.
-  Every one of them holds on all four, so none carries a range.
+  Every one of them is true on all four, so none carries a range.
   `extension:setup` migrates the schema of all active packages before the
   per-package setup and applies `add`, `change`, `create_table` and
   `change_table` only. That is `InstallUtility::updateDatabase()` on 12.4,
@@ -64,11 +64,11 @@ of `feedback/2026-08-03-154508` was open behind that.
   worth anything, and the user step is what opens the site afterwards. Spread
   over the install hints, a boot query would have to reach all five to get an
   order, and it reaches none of them.
-- **Filed in `project.json`, with `scope: project`.** The repository that holds
-  an installation is that file's subject, and `project-configuration-files` and
-  `project-build-and-scripts` are the two neighbours the boot crosses. The
-  installation created below an extension is `extension-repository-installation`
-  and stays there.
+- **Filed in `project.json`, with `scope: project`.** The repository that
+  contains an installation is that file's subject, and
+  `project-configuration-files` and `project-build-and-scripts` are the two
+  neighbours the boot crosses. The installation created below an extension is
+  `extension-repository-installation` and stays there.
 - **The patterns are the query's vocabulary and not the install's.** The
   patterns leave `ddev start` out on purpose, since it is `installation-setup`'s
   already. What names the boot is `ddev import-db`, `ddev pull`, `fresh clone`,

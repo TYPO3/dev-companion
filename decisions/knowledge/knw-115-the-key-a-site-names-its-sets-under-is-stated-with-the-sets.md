@@ -48,7 +48,7 @@ other file of that name. So a reader who gets that far is one file off.
   for `dependencies` returns those two statements and nothing that names the
   site entity's `getSets()`. So no answer here crosses from the YAML key to the
   accessor.
-- The claims about TYPO3 hold.
+- The claims about TYPO3 are true.
   `$this->sets = $configuration['dependencies'] ?? []` reads the same on
   `.checkouts/13.4` and `.checkouts/main`. So does `isTypoScriptRoot()` with its
   `$this->sets !== [] || $this->typoscript !== null || $this->tsConfig !== null`.
@@ -129,7 +129,7 @@ other file of that name. So a reader who gets that far is one file off.
   "take the configuration format from docs.typo3.org" was already the right
   answer. The gap is a route to it rather than a statement.
 - A resolver turns out to read the sets off a site rather than the entity the
-  caller holds. The mapping would rest on an accessor read out of its call path.
+  caller has. The mapping would rest on an accessor read out of its call path.
 - The next session needs the key while it writes a core functional test, as this
   one did. It does not reach a hint about site sets from that task at all. The
   gap would be in the core testing documents rather than in the corpus.

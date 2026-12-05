@@ -1,7 +1,7 @@
 # CORE-03 — The patch came back from review
 
-**Environment:** `E-CORE` · **Contract:** `held`
-**Held by:** `CommitMessageTest::anExistingMessageIsSplitBackIntoItsParts`,
+**Environment:** `E-CORE` · **Contract:** `met`
+**Tested by:** `CommitMessageTest::anExistingMessageIsSplitBackIntoItsParts`,
 `CommitMessageTest::anAmendKeepsTheChangeId`,
 `CommitMessageTest::summaryLengthIsCheckedAgainstBothLimits`
 

@@ -168,7 +168,7 @@ final class Project
      * A containerised project has two PHP versions, the one its manifest
      * constrains and the one its container runs. The commands below make that
      * worse rather than better, as the ones a task runs. Read from the
-     * environment's own files, so `R-PRJ-001` still holds on a fresh clone and
+     * environment's own files, so `R-PRJ-001` is still true on a fresh clone and
      * nothing starts to find out (`R-DIS-006`). Whether a DDEV project runs is
      * the one thing read from DDEV, and null where nothing answers it,
      * `D-ANS-169`. The interpreter is half of it, and what the environment runs
@@ -253,7 +253,7 @@ final class Project
      *
      * `.ddev/config.yaml` comes first, then every `.ddev/config.*.yaml` and
      * `.ddev/config.*.yml` beside it in filename order. The last statement of
-     * the version is the one that holds. The hooks of one stage join in that
+     * the version is the one that applies. The hooks of one stage join in that
      * same order, and a stage no later file mentions keeps what it had.
      * `override_config: true` replaces instead, per stage and only for the
      * stages the file with it names. So `post-start: []` under it erases that
@@ -643,7 +643,7 @@ final class Project
         return $unchecked;
     }
 
-    /** Whether a package that is this project's own holds a file of that shape. */
+    /** Whether a package that is this project's own contains a file of that shape. */
     private static function shipped(string $pattern): bool
     {
         foreach (Instance::packages() as $key => $path) {

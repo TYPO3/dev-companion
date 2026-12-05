@@ -67,14 +67,14 @@ what the maintainer wants, and the maintainer answered it on 2026-08-04.
   Read together they become one licence to shorten the order, which is what
   `055741` asked for and what it does not get.
 - **Each condition says what a wrong skip costs.** The order says once, in its
-  own preamble, that a session runs a step whose condition does not hold. A
-  reader takes a condition that reads as an invitation as one.
+  own preamble, that a session runs a step whose condition is not true. A reader
+  takes a condition that reads as an invitation as one.
 - **`R-SKL-005` carries the same two conditions in prose.** The requirement's
   body describes the order the base states and the two have to say one thing.
 
 ## Assumed
 
-- That a session can tell which of the two ways it arrived by. Both hold the
+- That a session can tell which of the two ways it arrived by. Both contain the
   same file, and only the one the guide named has the brief in its context.
   Nothing measures whether a session reads that difference off its own history.
 - That the path-specific half of the brief is worth the call for a session that
@@ -130,4 +130,4 @@ neither session cited the condition, weighed it or reported a skip. What failed
 is the first **Assumed**, which said nothing measures whether a session reads
 its own activation route off its history. Two now have a measure and neither
 did. The step-5 half stands and moves with the reasons, so `D-SKL-034` is what
-holds from here, with a different **Wrong if**.
+is true from here, with a different **Wrong if**.

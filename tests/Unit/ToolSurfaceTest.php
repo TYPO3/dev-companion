@@ -28,7 +28,7 @@ final class ToolSurfaceTest extends TestCase
      * The page derives from the declarations rather than stands beside them,
      * schemas included. So neither half can go stale against the other —
      * `D-DOC-016`, `D-DOC-011`. The initialize page derives from a session
-     * against the built server, and this holds it the same way — `D-DOC-071`.
+     * against the built server, and this test checks it the same way — `D-DOC-071`.
      */
     #[Decision('D-DOC-033')]
     #[Decision('D-DOC-011')]
@@ -60,7 +60,7 @@ final class ToolSurfaceTest extends TestCase
     #[Decision('D-KNW-035')]
     #[Decision('D-SCO-011')]
     #[Test]
-    public function theIndexReachesEveryToolAndTheDirectoryHoldsNoOther(): void
+    public function theIndexReachesEveryToolAndTheDirectoryContainsNoOther(): void
     {
         $pages = ToolSurface::pages();
         $index = (string) file_get_contents(ToolSurface::index());
@@ -119,7 +119,7 @@ final class ToolSurfaceTest extends TestCase
      * The measurement reads the corpus that already stands, so a page whose
      * shape changes takes the counter with it rather than reports zero.
      *
-     * The zero is the failure this holds against. The first parser read the
+     * The zero is the failure this test checks against. The first parser read the
      * `Data` label before it closed the text block above it. Every tool came
      * back with no text at all and a total that still looked plausible.
      *

@@ -4,31 +4,31 @@ What the server may conclude about the checkout it started in, how it finds it, 
 
 See [the requirements readme](../readme.md) for how a session writes an entry and when it adds one.
 
-- [`R-DIS-001`][R-DIS-001] — Discovery belongs to the stdio entrypoint alone · held
-- [`R-DIS-002`][R-DIS-002] — The packages are read from the declared vendor directory · held
-- [`R-DIS-003`][R-DIS-003] — The console is looked for where the installation declares it · held
-- [`R-DIS-004`][R-DIS-004] — The extension being worked on is part of its own installation · held
-- [`R-DIS-005`][R-DIS-005] — A repository with no installation around it is not one · held
-- [`R-DIS-006`][R-DIS-006] — Nothing is started as a side effect of a lookup · held
-- [`R-DIS-007`][R-DIS-007] — The installation and the console can be named outright · held
-- [`R-DIS-008`][R-DIS-008] — A failed discovery names where it looked · held
-- [`R-DIS-009`][R-DIS-009] — A negative is never remembered · held
-- [`R-DIS-010`][R-DIS-010] — Reachable and ready are two questions · held
-- [`R-DIS-011`][R-DIS-011] — The entrypoint installs its own client configuration · held
-- [`R-DIS-012`][R-DIS-012] — Codex setup installs the server and its skills · held
-- [`R-DIS-013`][R-DIS-013] — Every supported agent client can be installed into · held
-- [`R-DIS-014`][R-DIS-014] — An installed skill is a workflow, not a prompt fragment · held
-- [`R-DIS-015`][R-DIS-015] — The DDEV client entry names an entrypoint that exists · held
-- [`R-DIS-016`][R-DIS-016] — A repository that serves two majors is answered for both · held
-- [`R-DIS-017`][R-DIS-017] — An extension below Tests/ is the test setup's · held
-- [`R-DIS-018`][R-DIS-018] — A console command never inherits the client's stdin · held
-- [`R-DIS-019`][R-DIS-019] — A registry with no command is answered by the installation itself · held
-- [`R-DIS-020`][R-DIS-020] — The project records which clients are installed in it · held
-- [`R-DIS-021`][R-DIS-021] — The client entry is rewritten when the project outgrows it · held
-- [`R-DIS-022`][R-DIS-022] — A call can tell where it came from · held
-- [`R-DIS-023`][R-DIS-023] — An install says what is left before a tool can be called · held
-- [`R-DIS-024`][R-DIS-024] — The published directories ignore themselves · held
-- [`R-DIS-025`][R-DIS-025] — A publication that went stale says so before the first call · held
+- [`R-DIS-001`][R-DIS-001] — Discovery belongs to the stdio entrypoint alone
+- [`R-DIS-002`][R-DIS-002] — The packages are read from the declared vendor directory
+- [`R-DIS-003`][R-DIS-003] — The console is looked for where the installation declares it
+- [`R-DIS-004`][R-DIS-004] — The extension being worked on is part of its own installation
+- [`R-DIS-005`][R-DIS-005] — A repository with no installation around it is not one
+- [`R-DIS-006`][R-DIS-006] — Nothing is started as a side effect of a lookup
+- [`R-DIS-007`][R-DIS-007] — The installation and the console can be named outright
+- [`R-DIS-008`][R-DIS-008] — A failed discovery names where it looked
+- [`R-DIS-009`][R-DIS-009] — A negative is never remembered
+- [`R-DIS-010`][R-DIS-010] — Reachable and ready are two questions
+- [`R-DIS-011`][R-DIS-011] — The entrypoint installs its own client configuration
+- [`R-DIS-012`][R-DIS-012] — Codex setup installs the server and its skills
+- [`R-DIS-013`][R-DIS-013] — Every supported agent client can be installed into
+- [`R-DIS-014`][R-DIS-014] — An installed skill is a workflow, not a prompt fragment
+- [`R-DIS-015`][R-DIS-015] — The DDEV client entry names an entrypoint that exists
+- [`R-DIS-016`][R-DIS-016] — A repository that serves two majors is answered for both
+- [`R-DIS-017`][R-DIS-017] — An extension below Tests/ is the test setup's
+- [`R-DIS-018`][R-DIS-018] — A console command never inherits the client's stdin
+- [`R-DIS-019`][R-DIS-019] — A registry with no command is answered by the installation itself
+- [`R-DIS-020`][R-DIS-020] — The project records which clients are installed in it
+- [`R-DIS-021`][R-DIS-021] — The client entry is rewritten when the project outgrows it
+- [`R-DIS-022`][R-DIS-022] — A call can tell where it came from
+- [`R-DIS-023`][R-DIS-023] — An install says what is left before a tool can be called
+- [`R-DIS-024`][R-DIS-024] — The published directories ignore themselves
+- [`R-DIS-025`][R-DIS-025] — A publication that went stale says so before the first call
 
 [R-DIS-001]: dis-001-discovery-belongs-to-the-stdio-entrypoint-alone.md
 [R-DIS-002]: dis-002-the-packages-are-read-from-the-declared-vendor-directory.md

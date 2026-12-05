@@ -49,8 +49,8 @@ something no file says.
   "which language the code is in". What `lib.contentElement` provides is
   `sitepackage-fluid-styled-content` of 2026-09-01.
 - The corpus: one session, one directory, one night. `bin/cli feedback:list` on
-  2026-09-02 holds nothing else of either shape, and the code-language report
-  says of itself that most of the failure is the model's.
+  2026-09-02 has nothing else of either shape, and the code-language report says
+  of itself that most of the failure is the model's.
 
 ## Decided
 
@@ -68,7 +68,7 @@ something no file says.
   as complete.
 - The hint answers the caller's question in both cases, which is where a
   statement about TYPO3 belongs anyway.
-- Nothing holds this. A test asserts the demand rather than its absence, and
+- No test checks this. A test asserts the demand rather than its absence, and
   there is no field to assert against.
 
 ## Assumed

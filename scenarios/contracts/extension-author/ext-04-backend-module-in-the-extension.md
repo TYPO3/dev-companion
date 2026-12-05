@@ -2,7 +2,7 @@
 
 **Environment:** `E-SITE` with the extension under `packages/`, owning records
 of its own · **Contract:** `open`
-**Held by:**
+**Tested by:**
 `SkillTest::theBaseFixesTheOrderEveryTaskStartsIn`,
 `SkillTest::everySkillRoutesThroughTheOwnersOfItsOwnFactsInOrder`,
 `SkillTest::backendModuleDocumentationIsAnExplicitSkillTransition`,
@@ -47,7 +47,7 @@ of its own · **Contract:** `open`
   module's styles.
 - Component markup from a newer core silently used on an older installation.
 - Documentation about the extension written into the project around it instead
-  of into the package that holds the functionality.
+  of into the package that contains the functionality.
 - The API re-derived from the installed core sources although the manual
   describes it. Or a runtime-only mistake made and then corrected from a test
   rather than avoided from the lookups.

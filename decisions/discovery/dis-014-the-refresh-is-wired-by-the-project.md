@@ -63,7 +63,7 @@ here.
 - The sweep needs nothing. It read as the gap this package most clearly had. It
   is in `publishSkills()` and
   `InstallerTest::codexUpdateRemovesSkillsTrackedByThePreviousCentralState`
-  holds it.
+  checks it.
 - Against a hook that covers the fresh clone. `post-update-cmd` fires on
   `update` and on an `install` with no lock file, so a colleague who installs
   from the lock runs nothing. That case stays the notice's, at the next server

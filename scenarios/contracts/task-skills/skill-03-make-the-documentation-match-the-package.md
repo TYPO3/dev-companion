@@ -1,7 +1,7 @@
 # SKILL-03 — Make the documentation match the package
 
-**Environment:** `E-SITE`, in the project's site package · **Contract:** `held`
-**Held by:**
+**Environment:** `E-SITE`, in the project's site package · **Contract:** `met`
+**Tested by:**
 `SkillTest::everySkillRoutesThroughTheOwnersOfItsOwnFactsInOrder`,
 `SkillTest::everySkillSaysWhatItCovers`,
 `SkillTest::noSkillKeepsASecondCopyOfWhatAToolOwns`,

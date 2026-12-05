@@ -1,14 +1,14 @@
 ---
 id: R-KNW-023
 title: 'No prose document dates a statement in its sentence'
-status: held
-heldBy:
+status: tested
+testedBy:
   - KnowledgeTest::noProseDocumentDatesAStatementInItsSentence
 ---
 
 # R-KNW-023 — No prose document dates a statement in its sentence
 
-**The same rule holds the prose documents as the hints.**
+**The same rule applies to the prose documents as to the hints.**
 
 No filter can read a statement dated in its sentence, and in markdown there is
 no field to move the date into.

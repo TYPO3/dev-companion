@@ -46,8 +46,8 @@ server had looked for.
 
 - Two locations and no search: the root, and `Build/` beside it. A sweep for
   every `package.json` below the root would find `vendor/`, `node_modules/`,
-  `.Build/` and every package a monorepo holds. Each of those is a dependency's
-  manifest rather than something this repository declares.
+  `.Build/` and every package a monorepo contains. Each of those is a
+  dependency's manifest rather than something this repository declares.
 - The tool reads both rather than the first that exists. The objection the card
   raised was two manifests that declare one script name, and the prefix answers
   it. `npm run build` and `npm --prefix Build run build` are two commands a

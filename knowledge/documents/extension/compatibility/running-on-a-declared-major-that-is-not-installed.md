@@ -2,7 +2,7 @@
 description: >-
   How you stand a run against a TYPO3 major the package declares and the installation does not have up beside that installation, and what a green run there proves.
 whenToUse: >-
-  When a change has to hold on more than one declared major and the installation supplies one of them — before you write the claim about the other one down. It says what CI already covers, where the second Composer root goes, what it costs the installation, and how you tell a cell that could have failed from one that could not.
+  When a change has to work on more than one declared major and the installation supplies one of them — before you write the claim about the other one down. It says what CI already covers, where the second Composer root goes, what it costs the installation, and how you tell a cell that could have failed from one that could not.
 hints: []
 ---
 

@@ -4,20 +4,20 @@ The work directory: one file per requirement, in the group its id names. `bin/cl
 
 What a requirement is and what its states mean:
 [documentation/records/requirements.rst](../documentation/records/requirements.rst).
-Where an entry goes and how a session writes one: [documentation/records/writing-a-requirement.rst](../documentation/records/writing-a-requirement.rst), which `bin/cli requirements:check` holds every file to.
+Where an entry goes and how a session writes one: [documentation/records/writing-a-requirement.rst](../documentation/records/writing-a-requirement.rst), which `bin/cli requirements:check` checks every file against.
 
 ## Every requirement, by group
 
-**open** is an accepted requirement nobody has built yet, and `not guarded` is a built one no test names. Both are legitimate, nothing fails on either, and `bin/cli unresolved:list` reads them out.
+**open** is an accepted requirement nobody has built yet, and `untested` is a built one no test names. Both are legitimate, nothing fails on either, and `bin/cli unresolved:list` reads them out.
 
 ### audience
 
-- [`R-AUD-001`][R-AUD-001] — Core, extension and site work are each served · held
-- [`R-AUD-002`][R-AUD-002] — The audience is a property of the task · held
-- [`R-AUD-003`][R-AUD-003] — Commit conventions differ by audience · held
-- [`R-AUD-004`][R-AUD-004] — The knowledge is bound to versions · held
-- [`R-AUD-005`][R-AUD-005] — An answer says who it obliges · held
-- [`R-AUD-006`][R-AUD-006] — The query language is English · held
+- [`R-AUD-001`][R-AUD-001] — Core, extension and site work are each served
+- [`R-AUD-002`][R-AUD-002] — The audience is a property of the task
+- [`R-AUD-003`][R-AUD-003] — Commit conventions differ by audience
+- [`R-AUD-004`][R-AUD-004] — The knowledge is bound to versions
+- [`R-AUD-005`][R-AUD-005] — An answer says who it obliges
+- [`R-AUD-006`][R-AUD-006] — The query language is English
 
 [R-AUD-001]: audience/aud-001-core-extension-and-site-work-are-each-served.md
 [R-AUD-002]: audience/aud-002-the-audience-is-a-property-of-the-task.md
@@ -28,31 +28,31 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 
 ### discovery
 
-- [`R-DIS-001`][R-DIS-001] — Discovery belongs to the stdio entrypoint alone · held
-- [`R-DIS-002`][R-DIS-002] — The packages are read from the declared vendor directory · held
-- [`R-DIS-003`][R-DIS-003] — The console is looked for where the installation declares it · held
-- [`R-DIS-004`][R-DIS-004] — The extension being worked on is part of its own installation · held
-- [`R-DIS-005`][R-DIS-005] — A repository with no installation around it is not one · held
-- [`R-DIS-006`][R-DIS-006] — Nothing is started as a side effect of a lookup · held
-- [`R-DIS-007`][R-DIS-007] — The installation and the console can be named outright · held
-- [`R-DIS-008`][R-DIS-008] — A failed discovery names where it looked · held
-- [`R-DIS-009`][R-DIS-009] — A negative is never remembered · held
-- [`R-DIS-010`][R-DIS-010] — Reachable and ready are two questions · held
-- [`R-DIS-011`][R-DIS-011] — The entrypoint installs its own client configuration · held
-- [`R-DIS-012`][R-DIS-012] — Codex setup installs the server and its skills · held
-- [`R-DIS-013`][R-DIS-013] — Every supported agent client can be installed into · held
-- [`R-DIS-014`][R-DIS-014] — An installed skill is a workflow, not a prompt fragment · held
-- [`R-DIS-015`][R-DIS-015] — The DDEV client entry names an entrypoint that exists · held
-- [`R-DIS-016`][R-DIS-016] — A repository that serves two majors is answered for both · held
-- [`R-DIS-017`][R-DIS-017] — An extension below Tests/ is the test setup's · held
-- [`R-DIS-018`][R-DIS-018] — A console command never inherits the client's stdin · held
-- [`R-DIS-019`][R-DIS-019] — A registry with no command is answered by the installation itself · held
-- [`R-DIS-020`][R-DIS-020] — The project records which clients are installed in it · held
-- [`R-DIS-021`][R-DIS-021] — The client entry is rewritten when the project outgrows it · held
-- [`R-DIS-022`][R-DIS-022] — A call can tell where it came from · held
-- [`R-DIS-023`][R-DIS-023] — An install says what is left before a tool can be called · held
-- [`R-DIS-024`][R-DIS-024] — The published directories ignore themselves · held
-- [`R-DIS-025`][R-DIS-025] — A publication that went stale says so before the first call · held
+- [`R-DIS-001`][R-DIS-001] — Discovery belongs to the stdio entrypoint alone
+- [`R-DIS-002`][R-DIS-002] — The packages are read from the declared vendor directory
+- [`R-DIS-003`][R-DIS-003] — The console is looked for where the installation declares it
+- [`R-DIS-004`][R-DIS-004] — The extension being worked on is part of its own installation
+- [`R-DIS-005`][R-DIS-005] — A repository with no installation around it is not one
+- [`R-DIS-006`][R-DIS-006] — Nothing is started as a side effect of a lookup
+- [`R-DIS-007`][R-DIS-007] — The installation and the console can be named outright
+- [`R-DIS-008`][R-DIS-008] — A failed discovery names where it looked
+- [`R-DIS-009`][R-DIS-009] — A negative is never remembered
+- [`R-DIS-010`][R-DIS-010] — Reachable and ready are two questions
+- [`R-DIS-011`][R-DIS-011] — The entrypoint installs its own client configuration
+- [`R-DIS-012`][R-DIS-012] — Codex setup installs the server and its skills
+- [`R-DIS-013`][R-DIS-013] — Every supported agent client can be installed into
+- [`R-DIS-014`][R-DIS-014] — An installed skill is a workflow, not a prompt fragment
+- [`R-DIS-015`][R-DIS-015] — The DDEV client entry names an entrypoint that exists
+- [`R-DIS-016`][R-DIS-016] — A repository that serves two majors is answered for both
+- [`R-DIS-017`][R-DIS-017] — An extension below Tests/ is the test setup's
+- [`R-DIS-018`][R-DIS-018] — A console command never inherits the client's stdin
+- [`R-DIS-019`][R-DIS-019] — A registry with no command is answered by the installation itself
+- [`R-DIS-020`][R-DIS-020] — The project records which clients are installed in it
+- [`R-DIS-021`][R-DIS-021] — The client entry is rewritten when the project outgrows it
+- [`R-DIS-022`][R-DIS-022] — A call can tell where it came from
+- [`R-DIS-023`][R-DIS-023] — An install says what is left before a tool can be called
+- [`R-DIS-024`][R-DIS-024] — The published directories ignore themselves
+- [`R-DIS-025`][R-DIS-025] — A publication that went stale says so before the first call
 
 [R-DIS-001]: discovery/dis-001-discovery-belongs-to-the-stdio-entrypoint-alone.md
 [R-DIS-002]: discovery/dis-002-the-packages-are-read-from-the-declared-vendor-directory.md
@@ -82,46 +82,46 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 
 ### answers
 
-- [`R-ANS-001`][R-ANS-001] — "Could not ask" never looks like "does not exist" · held
-- [`R-ANS-002`][R-ANS-002] — The reason is in the data, not only in the text · held
-- [`R-ANS-003`][R-ANS-003] — A component answer carries its source and its version · held
-- [`R-ANS-004`][R-ANS-004] — A tool implements the query language it documents · held
-- [`R-ANS-005`][R-ANS-005] — A console that answered "none" has answered · held
-- [`R-ANS-006`][R-ANS-006] — A miss says what there would have been to find · held
-- [`R-ANS-007`][R-ANS-007] — The discriminating terms of a query decide the answer · held
-- [`R-ANS-008`][R-ANS-008] — The files answer where the console cannot · held
-- [`R-ANS-008b`][R-ANS-008b] — A short term is not the prefix of a longer word · held
-- [`R-ANS-009`][R-ANS-009] — The instructions say when to call the lookups that come first · held
-- [`R-ANS-010`][R-ANS-010] — A component answers the query that names it · held
-- [`R-ANS-011`][R-ANS-011] — A content element is answered by what it owns · held
-- [`R-ANS-012`][R-ANS-012] — An answer that cannot read something says so · held
-- [`R-ANS-013`][R-ANS-013] — The instructions fit what a client keeps · held
-- [`R-ANS-014`][R-ANS-014] — A registration is answered wherever it is declared · held
-- [`R-ANS-015`][R-ANS-015] — A label rule reaches the task that never names a label · held
-- [`R-ANS-016`][R-ANS-016] — A content-element task is offered the Extbase fork · held
-- [`R-ANS-017`][R-ANS-017] — A removal is told what the scanner matcher requires · held
-- [`R-ANS-018`][R-ANS-018] — An answer names the tool for what it says is absent · held
-- [`R-ANS-019`][R-ANS-019] — A rendered-verification question reaches the layer that verifies it · held
-- [`R-ANS-020`][R-ANS-020] — The Classes section covers the directory it names · held
-- [`R-ANS-021`][R-ANS-021] — The review answer says which patch set it is about · held
-- [`R-ANS-022`][R-ANS-022] — A resource is picked out of a list · held
-- [`R-ANS-023`][R-ANS-023] — A review answer names only changes that name the issue · held
-- [`R-ANS-024`][R-ANS-024] — A field that is answered empty is one nothing could fill · held
-- [`R-ANS-025`][R-ANS-025] — An issue answer says what its comments refer to · held
-- [`R-ANS-026`][R-ANS-026] — A path names the subsystem · held
-- [`R-ANS-027`][R-ANS-027] — An answer that cannot separate two causes says so in the answer · held
-- [`R-ANS-028`][R-ANS-028] — An answer that names a document says how to read it whole · held
-- [`R-ANS-029`][R-ANS-029] — An answer that names a record says enough of it to judge whether to open it · held
-- [`R-ANS-030`][R-ANS-030] — A bound on an answer is asked for and never applied by default · held
-- [`R-ANS-031`][R-ANS-031] — A symptom reaches the hint that explains it · held
-- [`R-ANS-032`][R-ANS-032] — The instructions index the question each tool answers · held
-- [`R-ANS-033`][R-ANS-033] — A path names the repository it is in · held
-- [`R-ANS-034`][R-ANS-034] — A suite an answer offers says what running it does to the checkout · held
-- [`R-ANS-035`][R-ANS-035] — An answer that names a target branch names the lines that take a patch · held
-- [`R-ANS-036`][R-ANS-036] — A suite list names the paths no suite covers · held
-- [`R-ANS-037`][R-ANS-037] — An answer says how to read the current version rather than naming one · not guarded
-- [`R-ANS-038`][R-ANS-038] — A file-read label names what makes its resource usable · held
-- [`R-ANS-039`][R-ANS-039] — The whole orientation fits what a client keeps · held
+- [`R-ANS-001`][R-ANS-001] — "Could not ask" never looks like "does not exist"
+- [`R-ANS-002`][R-ANS-002] — The reason is in the data, not only in the text
+- [`R-ANS-003`][R-ANS-003] — A component answer carries its source and its version
+- [`R-ANS-004`][R-ANS-004] — A tool implements the query language it documents
+- [`R-ANS-005`][R-ANS-005] — A console that answered "none" has answered
+- [`R-ANS-006`][R-ANS-006] — A miss says what there would have been to find
+- [`R-ANS-007`][R-ANS-007] — The discriminating terms of a query decide the answer
+- [`R-ANS-008`][R-ANS-008] — The files answer where the console cannot
+- [`R-ANS-008b`][R-ANS-008b] — A short term is not the prefix of a longer word
+- [`R-ANS-009`][R-ANS-009] — The instructions say when to call the lookups that come first
+- [`R-ANS-010`][R-ANS-010] — A component answers the query that names it
+- [`R-ANS-011`][R-ANS-011] — A content element is answered by what it owns
+- [`R-ANS-012`][R-ANS-012] — An answer that cannot read something says so
+- [`R-ANS-013`][R-ANS-013] — The instructions fit what a client keeps
+- [`R-ANS-014`][R-ANS-014] — A registration is answered wherever it is declared
+- [`R-ANS-015`][R-ANS-015] — A label rule reaches the task that never names a label
+- [`R-ANS-016`][R-ANS-016] — A content-element task is offered the Extbase fork
+- [`R-ANS-017`][R-ANS-017] — A removal is told what the scanner matcher requires
+- [`R-ANS-018`][R-ANS-018] — An answer names the tool for what it says is absent
+- [`R-ANS-019`][R-ANS-019] — A rendered-verification question reaches the layer that verifies it
+- [`R-ANS-020`][R-ANS-020] — The Classes section covers the directory it names
+- [`R-ANS-021`][R-ANS-021] — The review answer says which patch set it is about
+- [`R-ANS-022`][R-ANS-022] — A resource is picked out of a list
+- [`R-ANS-023`][R-ANS-023] — A review answer names only changes that name the issue
+- [`R-ANS-024`][R-ANS-024] — A field that is answered empty is one nothing could fill
+- [`R-ANS-025`][R-ANS-025] — An issue answer says what its comments refer to
+- [`R-ANS-026`][R-ANS-026] — A path names the subsystem
+- [`R-ANS-027`][R-ANS-027] — An answer that cannot separate two causes says so in the answer
+- [`R-ANS-028`][R-ANS-028] — An answer that names a document says how to read it whole
+- [`R-ANS-029`][R-ANS-029] — An answer that names a record says enough of it to judge whether to open it
+- [`R-ANS-030`][R-ANS-030] — A bound on an answer is asked for and never applied by default
+- [`R-ANS-031`][R-ANS-031] — A symptom reaches the hint that explains it
+- [`R-ANS-032`][R-ANS-032] — The instructions index the question each tool answers
+- [`R-ANS-033`][R-ANS-033] — A path names the repository it is in
+- [`R-ANS-034`][R-ANS-034] — A suite an answer offers says what running it does to the checkout
+- [`R-ANS-035`][R-ANS-035] — An answer that names a target branch names the lines that take a patch
+- [`R-ANS-036`][R-ANS-036] — A suite list names the paths no suite covers
+- [`R-ANS-037`][R-ANS-037] — An answer says how to read the current version rather than naming one
+- [`R-ANS-038`][R-ANS-038] — A file-read label names what makes its resource usable
+- [`R-ANS-039`][R-ANS-039] — The whole orientation fits what a client keeps
 
 [R-ANS-001]: answers/ans-001-could-not-ask-never-looks-like-does-not-exist.md
 [R-ANS-002]: answers/ans-002-the-reason-is-in-the-data-not-only-in-the-text.md
@@ -166,9 +166,9 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 
 ### documentation
 
-- [`R-DOC-001`][R-DOC-001] — The live manuals answer for the version they were asked for · held
-- [`R-DOC-002`][R-DOC-002] — A manual search says what it matched on · held
-- [`R-DOC-003`][R-DOC-003] — A ViewHelper question is answered from the manual that documents ViewHelpers · held
+- [`R-DOC-001`][R-DOC-001] — The live manuals answer for the version they were asked for
+- [`R-DOC-002`][R-DOC-002] — A manual search says what it matched on
+- [`R-DOC-003`][R-DOC-003] — A ViewHelper question is answered from the manual that documents ViewHelpers
 
 [R-DOC-001]: documentation/doc-001-the-live-manuals-answer-for-the-version-they-were-asked-for.md
 [R-DOC-002]: documentation/doc-002-a-manual-search-says-what-it-matched-on.md
@@ -176,35 +176,35 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 
 ### task-skills
 
-- [`R-SKL-001`][R-SKL-001] — A backend-module task activates its own guidance · held
-- [`R-SKL-002`][R-SKL-002] — A testing task verifies the harness before relying on it · held
-- [`R-SKL-003`][R-SKL-003] — Crossing into another skill's work is an explicit transition · held
-- [`R-SKL-004`][R-SKL-004] — An assessment establishes its base before opening the checkout · held
-- [`R-SKL-005`][R-SKL-005] — The order a task starts in is written once · held
-- [`R-SKL-006`][R-SKL-006] — How a skill is written is written down once · held
-- [`R-SKL-007`][R-SKL-007] — An upgrade establishes what breaks before it chooses a range · held
-- [`R-SKL-008`][R-SKL-008] — A task skill does not run without the server it came from · held
-- [`R-SKL-009`][R-SKL-009] — A release answer is about the archive a registry receives · **open**
-- [`R-SKL-010`][R-SKL-010] — A skill's description names every side of what it owns · held
-- [`R-SKL-011`][R-SKL-011] — A review reports what it dropped and what dropped it · held
-- [`R-SKL-012`][R-SKL-012] — A finding is attributed to the change under review · held
-- [`R-SKL-013`][R-SKL-013] — A surface reported as assessed names what was read · held
-- [`R-SKL-014`][R-SKL-014] — A review reads what the project already says about the patch · held
-- [`R-SKL-015`][R-SKL-015] — A rule quoted at a patch is verified in the checkout · held
-- [`R-SKL-016`][R-SKL-016] — The assessment before a core patch reads the issue and the review server · held
-- [`R-SKL-017`][R-SKL-017] — The commit step is named where a skill's workflow ends in a change · held
-- [`R-SKL-018`][R-SKL-018] — A skill that hands over tells the session to invoke the next one · held
-- [`R-SKL-019`][R-SKL-019] — Every published skill is named by an intent the brief can reach · held
-- [`R-SKL-020`][R-SKL-020] — A workflow that ends in public stops when the finding is a vulnerability · held
-- [`R-SKL-021`][R-SKL-021] — Every description is written to the budget they share · held
-- [`R-SKL-022`][R-SKL-022] — A review surface names the lookup that can answer it · held
-- [`R-SKL-023`][R-SKL-023] — A skill whose product is a report says the report is copyable markdown · held
-- [`R-SKL-024`][R-SKL-024] — A build step a guide answers names the call that fetches it · held
-- [`R-SKL-025`][R-SKL-025] — An audit's list says what the repository already carries unmerged · held
-- [`R-SKL-026`][R-SKL-026] — A runtime lookup a step names says what it adds after the extension answer · held
-- [`R-SKL-027`][R-SKL-027] — A core patch covers every point its issue lists · held
-- [`R-SKL-028`][R-SKL-028] — A widened request re-establishes what the patch is and what it owes · held
-- [`R-SKL-029`][R-SKL-029] — A skill reading a project checks its pinned versions against the day's release · held
+- [`R-SKL-001`][R-SKL-001] — A backend-module task activates its own guidance
+- [`R-SKL-002`][R-SKL-002] — A testing task verifies the harness before relying on it
+- [`R-SKL-003`][R-SKL-003] — Crossing into another skill's work is an explicit transition
+- [`R-SKL-004`][R-SKL-004] — An assessment establishes its base before opening the checkout
+- [`R-SKL-005`][R-SKL-005] — The order a task starts in is written once
+- [`R-SKL-006`][R-SKL-006] — How a skill is written is written down once
+- [`R-SKL-007`][R-SKL-007] — An upgrade establishes what breaks before it chooses a range
+- [`R-SKL-008`][R-SKL-008] — A task skill does not run without the server it came from
+- [`R-SKL-009`][R-SKL-009] — A release answer is about the archive a registry receives
+- [`R-SKL-010`][R-SKL-010] — A skill's description names every side of what it owns
+- [`R-SKL-011`][R-SKL-011] — A review reports what it dropped and what dropped it
+- [`R-SKL-012`][R-SKL-012] — A finding is attributed to the change under review
+- [`R-SKL-013`][R-SKL-013] — A surface reported as assessed names what was read
+- [`R-SKL-014`][R-SKL-014] — A review reads what the project already says about the patch
+- [`R-SKL-015`][R-SKL-015] — A rule quoted at a patch is verified in the checkout
+- [`R-SKL-016`][R-SKL-016] — The assessment before a core patch reads the issue and the review server
+- [`R-SKL-017`][R-SKL-017] — The commit step is named where a skill's workflow ends in a change
+- [`R-SKL-018`][R-SKL-018] — A skill that hands over tells the session to invoke the next one
+- [`R-SKL-019`][R-SKL-019] — Every published skill is named by an intent the brief can reach
+- [`R-SKL-020`][R-SKL-020] — A workflow that ends in public stops when the finding is a vulnerability
+- [`R-SKL-021`][R-SKL-021] — Every description is written to the budget they share
+- [`R-SKL-022`][R-SKL-022] — A review surface names the lookup that can answer it
+- [`R-SKL-023`][R-SKL-023] — A skill whose product is a report says the report is copyable markdown
+- [`R-SKL-024`][R-SKL-024] — A build step a guide answers names the call that fetches it
+- [`R-SKL-025`][R-SKL-025] — An audit's list says what the repository already carries unmerged
+- [`R-SKL-026`][R-SKL-026] — A runtime lookup a step names says what it adds after the extension answer
+- [`R-SKL-027`][R-SKL-027] — A core patch covers every point its issue lists
+- [`R-SKL-028`][R-SKL-028] — A widened request re-establishes what the patch is and what it owes
+- [`R-SKL-029`][R-SKL-029] — A skill reading a project checks its pinned versions against the day's release
 
 [R-SKL-001]: task-skills/skl-001-a-backend-module-task-activates-its-own-guidance.md
 [R-SKL-002]: task-skills/skl-002-a-testing-task-verifies-the-harness-before-relying-on-it.md
@@ -238,19 +238,19 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 
 ### project
 
-- [`R-PRJ-001`][R-PRJ-001] — The project is describable from its files alone · held
-- [`R-PRJ-002`][R-PRJ-002] — One unreadable site configuration costs that site and no other · held
-- [`R-PRJ-003`][R-PRJ-003] — The installed changelog answers what a version changed · held
-- [`R-PRJ-004`][R-PRJ-004] — An upgrade is answered as an order of operations · held
-- [`R-PRJ-005`][R-PRJ-005] — What an extension registers is answered from the installation and its files · held
-- [`R-PRJ-006`][R-PRJ-006] — What an extension does not ship is answered too · held
-- [`R-PRJ-007`][R-PRJ-007] — A declared command says whether running it changes anything · held
-- [`R-PRJ-008`][R-PRJ-008] — The project answer says what runs it, not only what it declares · held
-- [`R-PRJ-009`][R-PRJ-009] — The project answer states the lifecycle its environment declares · held
-- [`R-PRJ-010`][R-PRJ-010] — The project answer relates its PHP numbers rather than listing them · held
-- [`R-PRJ-011`][R-PRJ-011] — A project root is a repository that declares TYPO3 · held
-- [`R-PRJ-012`][R-PRJ-012] — A declared command says whether it can start · held
-- [`R-PRJ-013`][R-PRJ-013] — The project answer states the Node its declared commands run on · held
+- [`R-PRJ-001`][R-PRJ-001] — The project is describable from its files alone
+- [`R-PRJ-002`][R-PRJ-002] — One unreadable site configuration costs that site and no other
+- [`R-PRJ-003`][R-PRJ-003] — The installed changelog answers what a version changed
+- [`R-PRJ-004`][R-PRJ-004] — An upgrade is answered as an order of operations
+- [`R-PRJ-005`][R-PRJ-005] — What an extension registers is answered from the installation and its files
+- [`R-PRJ-006`][R-PRJ-006] — What an extension does not ship is answered too
+- [`R-PRJ-007`][R-PRJ-007] — A declared command says whether running it changes anything
+- [`R-PRJ-008`][R-PRJ-008] — The project answer says what runs it, not only what it declares
+- [`R-PRJ-009`][R-PRJ-009] — The project answer states the lifecycle its environment declares
+- [`R-PRJ-010`][R-PRJ-010] — The project answer relates its PHP numbers rather than listing them
+- [`R-PRJ-011`][R-PRJ-011] — A project root is a repository that declares TYPO3
+- [`R-PRJ-012`][R-PRJ-012] — A declared command says whether it can start
+- [`R-PRJ-013`][R-PRJ-013] — The project answer states the Node its declared commands run on
 
 [R-PRJ-001]: project/prj-001-the-project-is-describable-from-its-files-alone.md
 [R-PRJ-002]: project/prj-002-one-unreadable-site-configuration-costs-that-site-and-no-other.md
@@ -268,15 +268,15 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 
 ### scope
 
-- [`R-SCO-001`][R-SCO-001] — Outside the core is recognised from structure, not wording · held
-- [`R-SCO-002`][R-SCO-002] — A scope outside the core changes the payload, entry by entry · held
-- [`R-SCO-003`][R-SCO-003] — A core-only intent needs evidence of core work · held
-- [`R-SCO-004`][R-SCO-004] — The backend CSS conventions are named as the backend's · held
-- [`R-SCO-005`][R-SCO-005] — Every tool applies the same outside-the-core check · held
-- [`R-SCO-006`][R-SCO-006] — Every topic says which kind of work it is for · held
-- [`R-SCO-007`][R-SCO-007] — Only the caller shortens the tool list · held
-- [`R-SCO-008`][R-SCO-008] — A subject the not-covered list omits is in scope · held
-- [`R-SCO-009`][R-SCO-009] — Individual tools can be excluded · held
+- [`R-SCO-001`][R-SCO-001] — Outside the core is recognised from structure, not wording
+- [`R-SCO-002`][R-SCO-002] — A scope outside the core changes the payload, entry by entry
+- [`R-SCO-003`][R-SCO-003] — A core-only intent needs evidence of core work
+- [`R-SCO-004`][R-SCO-004] — The backend CSS conventions are named as the backend's
+- [`R-SCO-005`][R-SCO-005] — Every tool applies the same outside-the-core check
+- [`R-SCO-006`][R-SCO-006] — Every topic says which kind of work it is for
+- [`R-SCO-007`][R-SCO-007] — Only the caller shortens the tool list
+- [`R-SCO-008`][R-SCO-008] — A subject the not-covered list omits is in scope
+- [`R-SCO-009`][R-SCO-009] — Individual tools can be excluded
 
 [R-SCO-001]: scope/sco-001-outside-the-core-is-recognised-from-structure-not-wording.md
 [R-SCO-002]: scope/sco-002-a-scope-outside-the-core-changes-the-payload-entry-by-entry.md
@@ -290,20 +290,20 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 
 ### guides
 
-- [`R-GUI-001`][R-GUI-001] — A guide's checks describe the draft it returned · held
-- [`R-GUI-002`][R-GUI-002] — The commit rules are available without the Gerrit trailers · held
-- [`R-GUI-003`][R-GUI-003] — A guide points at the tool that performs the step · held
-- [`R-GUI-004`][R-GUI-004] — A guide routes to the tools its subjects are answered by · held
-- [`R-GUI-005`][R-GUI-005] — The commit-message guide is also a prompt · held
-- [`R-GUI-006`][R-GUI-006] — A review is not answered with a checklist for changing something · held
-- [`R-GUI-007`][R-GUI-007] — A body the guide reflowed or left too long says so · held
-- [`R-GUI-008`][R-GUI-008] — A brief states what the change is for before its steps · held
-- [`R-GUI-009`][R-GUI-009] — A hint a brief carries names the lookup that owns it · held
-- [`R-GUI-010`][R-GUI-010] — A review brief names what the change removes · held
-- [`R-GUI-011`][R-GUI-011] — A readiness answer names the classification it was not given · held
-- [`R-GUI-012`][R-GUI-012] — A brief names the hints it left behind · held
-- [`R-GUI-013`][R-GUI-013] — A brief names the guide the recognized work is written up in · held
-- [`R-GUI-014`][R-GUI-014] — A brief names the acts the workflow question is asked again at · held
+- [`R-GUI-001`][R-GUI-001] — A guide's checks describe the draft it returned
+- [`R-GUI-002`][R-GUI-002] — The commit rules are available without the Gerrit trailers
+- [`R-GUI-003`][R-GUI-003] — A guide points at the tool that performs the step
+- [`R-GUI-004`][R-GUI-004] — A guide routes to the tools its subjects are answered by
+- [`R-GUI-005`][R-GUI-005] — The commit-message guide is also a prompt
+- [`R-GUI-006`][R-GUI-006] — A review is not answered with a checklist for changing something
+- [`R-GUI-007`][R-GUI-007] — A body the guide reflowed or left too long says so
+- [`R-GUI-008`][R-GUI-008] — A brief states what the change is for before its steps
+- [`R-GUI-009`][R-GUI-009] — A hint a brief carries names the lookup that owns it
+- [`R-GUI-010`][R-GUI-010] — A review brief names what the change removes
+- [`R-GUI-011`][R-GUI-011] — A readiness answer names the classification it was not given
+- [`R-GUI-012`][R-GUI-012] — A brief names the hints it left behind
+- [`R-GUI-013`][R-GUI-013] — A brief names the guide the recognized work is written up in
+- [`R-GUI-014`][R-GUI-014] — A brief names the acts the workflow question is asked again at
 
 [R-GUI-001]: guides/gui-001-a-guides-checks-describe-the-draft-it-returned.md
 [R-GUI-002]: guides/gui-002-the-commit-rules-are-available-without-the-gerrit-trailers.md
@@ -322,22 +322,22 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 
 ### feedback
 
-- [`R-FBK-001`][R-FBK-001] — A feedback is about as many tools as it is about · held
-- [`R-FBK-002`][R-FBK-002] — A feedback that was worked off stays answerable for · held
-- [`R-FBK-003`][R-FBK-003] — A forward run is a record, not a remembered status · held
-- [`R-FBK-004`][R-FBK-004] — Only an open prompt produces forward evidence · held
-- [`R-FBK-005`][R-FBK-005] — A feedback is attributed to the model that left it · held
-- [`R-FBK-006`][R-FBK-006] — A recorded feedback is reported where it actually is · held
-- [`R-FBK-007`][R-FBK-007] — The work already judged comes before judging more · held
-- [`R-FBK-008`][R-FBK-008] — A feedback's name says what only that feedback says · held
-- [`R-FBK-009`][R-FBK-009] — A todo is worked from what was read · held
-- [`R-FBK-010`][R-FBK-010] — Work somebody has in hand is offered to nobody else · held
-- [`R-FBK-011`][R-FBK-011] — A recorded feedback carries no secret out of the installation · held
-- [`R-FBK-012`][R-FBK-012] — A debrief reports the window the session could see · not guarded
-- [`R-FBK-013`][R-FBK-013] — A recorded name keeps the spelling it was given in · held
-- [`R-FBK-014`][R-FBK-014] — A judgement takes the card it replaced with it · held
-- [`R-FBK-015`][R-FBK-015] — A feedback field that was cut says so · held
-- [`R-FBK-016`][R-FBK-016] — A field that arrived carrying its call is refused · held
+- [`R-FBK-001`][R-FBK-001] — A feedback is about as many tools as it is about
+- [`R-FBK-002`][R-FBK-002] — A feedback that was worked off stays answerable for
+- [`R-FBK-003`][R-FBK-003] — A forward run is a record, not a remembered status
+- [`R-FBK-004`][R-FBK-004] — Only an open prompt produces forward evidence
+- [`R-FBK-005`][R-FBK-005] — A feedback is attributed to the model that left it
+- [`R-FBK-006`][R-FBK-006] — A recorded feedback is reported where it actually is
+- [`R-FBK-007`][R-FBK-007] — The work already judged comes before judging more
+- [`R-FBK-008`][R-FBK-008] — A feedback's name says what only that feedback says
+- [`R-FBK-009`][R-FBK-009] — A todo is worked from what was read
+- [`R-FBK-010`][R-FBK-010] — Work somebody has in hand is offered to nobody else
+- [`R-FBK-011`][R-FBK-011] — A recorded feedback carries no secret out of the installation
+- [`R-FBK-012`][R-FBK-012] — A debrief reports the window the session could see
+- [`R-FBK-013`][R-FBK-013] — A recorded name keeps the spelling it was given in
+- [`R-FBK-014`][R-FBK-014] — A judgement takes the card it replaced with it
+- [`R-FBK-015`][R-FBK-015] — A feedback field that was cut says so
+- [`R-FBK-016`][R-FBK-016] — A field that arrived carrying its call is refused
 
 [R-FBK-001]: feedback/fbk-001-a-feedback-is-about-as-many-tools-as-it-is-about.md
 [R-FBK-002]: feedback/fbk-002-a-feedback-that-was-worked-off-stays-answerable-for.md
@@ -358,82 +358,82 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 
 ### knowledge
 
-- [`R-KNW-001`][R-KNW-001] — Upgrade wizards and DataProcessors have hints of their own · held
-- [`R-KNW-002`][R-KNW-002] — A hint carries the words its subject is asked about in · held
-- [`R-KNW-003`][R-KNW-003] — A hint says how a subsystem is used · held
-- [`R-KNW-004`][R-KNW-004] — An authoring answer points at the reading side · held
-- [`R-KNW-005`][R-KNW-005] — Where a mechanism fails silently, the hint names the failure · held
-- [`R-KNW-006`][R-KNW-006] — Where the core ships the example, the answer names it · held
-- [`R-KNW-007`][R-KNW-007] — A hint that ends in an instruction carries its steps · held
-- [`R-KNW-008`][R-KNW-008] — Putting own records on a page is covered as one subject · held
-- [`R-KNW-009`][R-KNW-009] — Registering something so the core finds it is covered · held
-- [`R-KNW-010`][R-KNW-010] — An answer says which half of TYPO3 it is for · held
-- [`R-KNW-011`][R-KNW-011] — Extbase is covered as its own subject · held
-- [`R-KNW-012`][R-KNW-012] — Whether an extension is part of the core is answerable · held
-- [`R-KNW-013`][R-KNW-013] — A statement lives in the category it is asked from · held
-- [`R-KNW-014`][R-KNW-014] — A file list covers the one on its way out · held
-- [`R-KNW-015`][R-KNW-015] — Building the test harness is covered as its own subject · held
-- [`R-KNW-016`][R-KNW-016] — The test kind that needs a browser is covered · held
-- [`R-KNW-017`][R-KNW-017] — A convention read off the core carries its condition · held
-- [`R-KNW-018`][R-KNW-018] — Where an artifact can be verified is part of the answer · held
-- [`R-KNW-019`][R-KNW-019] — The core's own worked examples are indexed · held
-- [`R-KNW-020`][R-KNW-020] — The repository around the extension is a subject of its own · held
-- [`R-KNW-021`][R-KNW-021] — A hint is reachable by what it says · held
-- [`R-KNW-022`][R-KNW-022] — A hint is a candidate for the question it is asked from · held
-- [`R-KNW-023`][R-KNW-023] — No prose document dates a statement in its sentence · held
-- [`R-KNW-024`][R-KNW-024] — A check is offered only where the command exists · held
-- [`R-KNW-025`][R-KNW-025] — The two site-local settings sources carry their precedence · held
-- [`R-KNW-026`][R-KNW-026] — A routed argument carries its cache-hash boundary · held
-- [`R-KNW-027`][R-KNW-027] — EXT:form is covered as a subsystem · held
-- [`R-KNW-028`][R-KNW-028] — A surviving hook is named by the subsystem that calls it · held
-- [`R-KNW-029`][R-KNW-029] — A core-only convention points at its project counterpart · held
-- [`R-KNW-030`][R-KNW-030] — A non-English site reaches its label-language setup · held
-- [`R-KNW-031`][R-KNW-031] — A persisted alias is answered in both directions · held
-- [`R-KNW-032`][R-KNW-032] — Project configuration states who owns which file · held
-- [`R-KNW-033`][R-KNW-033] — A new label names its source language · held
-- [`R-KNW-034`][R-KNW-034] — Configuration is placed by the reach of its value · held
-- [`R-KNW-035`][R-KNW-035] — Backend-module guidance continues past registration · held
-- [`R-KNW-036`][R-KNW-036] — Label reuse stays at the usage context · held
-- [`R-KNW-037`][R-KNW-037] — A distributed extension has repository conventions of its own · held
-- [`R-KNW-038`][R-KNW-038] — A missing icon identifier has no matches · held
-- [`R-KNW-039`][R-KNW-039] — A backend module in a sitepackage stays backend-module work · held
-- [`R-KNW-040`][R-KNW-040] — An environment variable answer names what the core reads itself · held
-- [`R-KNW-041`][R-KNW-041] — A preview template answer says what the template is handed · held
-- [`R-KNW-042`][R-KNW-042] — A preview answer says what the default renderer already draws · held
-- [`R-KNW-043`][R-KNW-043] — A datamap answer says what the parent column holds · held
-- [`R-KNW-044`][R-KNW-044] — The fixture rule is stated with the empty database under it · held
-- [`R-KNW-045`][R-KNW-045] — Reading records is covered as its own subject · held
-- [`R-KNW-046`][R-KNW-046] — impexp is the way a page tree is established again · held
-- [`R-KNW-047`][R-KNW-047] — An extension copies the phpunit XML and not the bootstrap · held
-- [`R-KNW-048`][R-KNW-048] — Which processor claims a file is answered · held
-- [`R-KNW-049`][R-KNW-049] — A check that can pass without reading anything says so · held
-- [`R-KNW-050`][R-KNW-050] — A preview answer names what the preview draws from · held
-- [`R-KNW-051`][R-KNW-051] — A changelog question is told which type the change owes · held
-- [`R-KNW-052`][R-KNW-052] — The suite answer names the install a fresh checkout owes · held
-- [`R-KNW-053`][R-KNW-053] — The per-class database answer says what survives the run · held
-- [`R-KNW-054`][R-KNW-054] — Where FAL stops in the image pipeline is answered · held
-- [`R-KNW-055`][R-KNW-055] — A rendered-output change is told where the expectations hide · held
-- [`R-KNW-056`][R-KNW-056] — The placement answer names the document root as a place a script may not go · held
-- [`R-KNW-057`][R-KNW-057] — The push a session cannot take back is answered in full · held
-- [`R-KNW-058`][R-KNW-058] — The placement answer says which page may hold the record · held
-- [`R-KNW-059`][R-KNW-059] — A change is told which cache group holds its old output · held
-- [`R-KNW-060`][R-KNW-060] — The project configuration answer names what DDEV writes and what it cannot configure · held
-- [`R-KNW-061`][R-KNW-061] — A translation file is told what a missing `target-language` costs it · held
-- [`R-KNW-062`][R-KNW-062] — The import answer says what it rewrites in a site configuration · held
-- [`R-KNW-063`][R-KNW-063] — A template answer states that the file-name fallback runs once per root path · held
-- [`R-KNW-064`][R-KNW-064] — The Composer keys that install TYPO3 beneath an extension are answered · held
-- [`R-KNW-065`][R-KNW-065] — Booting a declared installation is answered as its own subject · held
-- [`R-KNW-066`][R-KNW-066] — A core PHP change is told what the class's public surface commits it to · held
-- [`R-KNW-067`][R-KNW-067] — The e2e answer states the price of a Playwright-only change · held
-- [`R-KNW-068`][R-KNW-068] — A suite that waits for a keypress says it needs a terminal · held
-- [`R-KNW-069`][R-KNW-069] — A new backend label is told what it costs before it resolves · held
-- [`R-KNW-070`][R-KNW-070] — A relation value says which placeholder spelling survives it · held
-- [`R-KNW-071`][R-KNW-071] — A clone is told when DDEV writes additional.php · held
-- [`R-KNW-072`][R-KNW-072] — Which interpreter a covered version needs is answerable before anything is installed · held
-- [`R-KNW-073`][R-KNW-073] — A step that reads from a cache says what invalidates it · held
-- [`R-KNW-074`][R-KNW-074] — A prescribed command whose success is unconditional carries its discriminator · held
-- [`R-KNW-075`][R-KNW-075] — A change to the core commit trailer rule is the maintainer's · **open**
-- [`R-KNW-076`][R-KNW-076] — The two routes out of a generated additional.php are given in order · held
+- [`R-KNW-001`][R-KNW-001] — Upgrade wizards and DataProcessors have hints of their own
+- [`R-KNW-002`][R-KNW-002] — A hint carries the words its subject is asked about in
+- [`R-KNW-003`][R-KNW-003] — A hint says how a subsystem is used
+- [`R-KNW-004`][R-KNW-004] — An authoring answer points at the reading side
+- [`R-KNW-005`][R-KNW-005] — Where a mechanism fails silently, the hint names the failure
+- [`R-KNW-006`][R-KNW-006] — Where the core ships the example, the answer names it
+- [`R-KNW-007`][R-KNW-007] — A hint that ends in an instruction carries its steps
+- [`R-KNW-008`][R-KNW-008] — Putting own records on a page is covered as one subject
+- [`R-KNW-009`][R-KNW-009] — Registering something so the core finds it is covered
+- [`R-KNW-010`][R-KNW-010] — An answer says which half of TYPO3 it is for
+- [`R-KNW-011`][R-KNW-011] — Extbase is covered as its own subject
+- [`R-KNW-012`][R-KNW-012] — Whether an extension is part of the core is answerable
+- [`R-KNW-013`][R-KNW-013] — A statement lives in the category it is asked from
+- [`R-KNW-014`][R-KNW-014] — A file list covers the one on its way out
+- [`R-KNW-015`][R-KNW-015] — Building the test harness is covered as its own subject
+- [`R-KNW-016`][R-KNW-016] — The test kind that needs a browser is covered
+- [`R-KNW-017`][R-KNW-017] — A convention read off the core carries its condition
+- [`R-KNW-018`][R-KNW-018] — Where an artifact can be verified is part of the answer
+- [`R-KNW-019`][R-KNW-019] — The core's own worked examples are indexed
+- [`R-KNW-020`][R-KNW-020] — The repository around the extension is a subject of its own
+- [`R-KNW-021`][R-KNW-021] — A hint is reachable by what it says
+- [`R-KNW-022`][R-KNW-022] — A hint is a candidate for the question it is asked from
+- [`R-KNW-023`][R-KNW-023] — No prose document dates a statement in its sentence
+- [`R-KNW-024`][R-KNW-024] — A check is offered only where the command exists
+- [`R-KNW-025`][R-KNW-025] — The two site-local settings sources carry their precedence
+- [`R-KNW-026`][R-KNW-026] — A routed argument carries its cache-hash boundary
+- [`R-KNW-027`][R-KNW-027] — EXT:form is covered as a subsystem
+- [`R-KNW-028`][R-KNW-028] — A surviving hook is named by the subsystem that calls it
+- [`R-KNW-029`][R-KNW-029] — A core-only convention points at its project counterpart
+- [`R-KNW-030`][R-KNW-030] — A non-English site reaches its label-language setup
+- [`R-KNW-031`][R-KNW-031] — A persisted alias is answered in both directions
+- [`R-KNW-032`][R-KNW-032] — Project configuration states who owns which file
+- [`R-KNW-033`][R-KNW-033] — A new label names its source language
+- [`R-KNW-034`][R-KNW-034] — Configuration is placed by the reach of its value
+- [`R-KNW-035`][R-KNW-035] — Backend-module guidance continues past registration
+- [`R-KNW-036`][R-KNW-036] — Label reuse stays at the usage context
+- [`R-KNW-037`][R-KNW-037] — A distributed extension has repository conventions of its own
+- [`R-KNW-038`][R-KNW-038] — A missing icon identifier has no matches
+- [`R-KNW-039`][R-KNW-039] — A backend module in a sitepackage stays backend-module work
+- [`R-KNW-040`][R-KNW-040] — An environment variable answer names what the core reads itself
+- [`R-KNW-041`][R-KNW-041] — A preview template answer says what the template is handed
+- [`R-KNW-042`][R-KNW-042] — A preview answer says what the default renderer already draws
+- [`R-KNW-043`][R-KNW-043] — A datamap answer says what the parent column contains
+- [`R-KNW-044`][R-KNW-044] — The fixture rule is stated with the empty database under it
+- [`R-KNW-045`][R-KNW-045] — Reading records is covered as its own subject
+- [`R-KNW-046`][R-KNW-046] — impexp is the way a page tree is established again
+- [`R-KNW-047`][R-KNW-047] — An extension copies the phpunit XML and not the bootstrap
+- [`R-KNW-048`][R-KNW-048] — Which processor claims a file is answered
+- [`R-KNW-049`][R-KNW-049] — A check that can pass without reading anything says so
+- [`R-KNW-050`][R-KNW-050] — A preview answer names what the preview draws from
+- [`R-KNW-051`][R-KNW-051] — A changelog question is told which type the change owes
+- [`R-KNW-052`][R-KNW-052] — The suite answer names the install a fresh checkout owes
+- [`R-KNW-053`][R-KNW-053] — The per-class database answer says what survives the run
+- [`R-KNW-054`][R-KNW-054] — Where FAL stops in the image pipeline is answered
+- [`R-KNW-055`][R-KNW-055] — A rendered-output change is told where the expectations hide
+- [`R-KNW-056`][R-KNW-056] — The placement answer names the document root as a place a script may not go
+- [`R-KNW-057`][R-KNW-057] — The push a session cannot take back is answered in full
+- [`R-KNW-058`][R-KNW-058] — The placement answer says which page may contain the record
+- [`R-KNW-059`][R-KNW-059] — A change is told which cache group contains its old output
+- [`R-KNW-060`][R-KNW-060] — The project configuration answer names what DDEV writes and what it cannot configure
+- [`R-KNW-061`][R-KNW-061] — A translation file is told what a missing `target-language` costs it
+- [`R-KNW-062`][R-KNW-062] — The import answer says what it rewrites in a site configuration
+- [`R-KNW-063`][R-KNW-063] — A template answer states that the file-name fallback runs once per root path
+- [`R-KNW-064`][R-KNW-064] — The Composer keys that install TYPO3 beneath an extension are answered
+- [`R-KNW-065`][R-KNW-065] — Booting a declared installation is answered as its own subject
+- [`R-KNW-066`][R-KNW-066] — A core PHP change is told what the class's public surface commits it to
+- [`R-KNW-067`][R-KNW-067] — The e2e answer states the price of a Playwright-only change
+- [`R-KNW-068`][R-KNW-068] — A suite that waits for a keypress says it needs a terminal
+- [`R-KNW-069`][R-KNW-069] — A new backend label is told what it costs before it resolves
+- [`R-KNW-070`][R-KNW-070] — A relation value says which placeholder spelling survives it
+- [`R-KNW-071`][R-KNW-071] — A clone is told when DDEV writes additional.php
+- [`R-KNW-072`][R-KNW-072] — Which interpreter a covered version needs is answerable before anything is installed
+- [`R-KNW-073`][R-KNW-073] — A step that reads from a cache says what invalidates it
+- [`R-KNW-074`][R-KNW-074] — A prescribed command whose success is unconditional carries its discriminator
+- [`R-KNW-075`][R-KNW-075] — A change to the core commit trailer rule is the maintainer's
+- [`R-KNW-076`][R-KNW-076] — The two routes out of a generated additional.php are given in order
 
 [R-KNW-001]: knowledge/knw-001-upgrade-wizards-and-dataprocessors-have-hints-of-their-own.md
 [R-KNW-002]: knowledge/knw-002-a-hint-carries-the-words-its-subject-is-asked-about-in.md
@@ -477,7 +477,7 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 [R-KNW-040]: knowledge/knw-040-an-environment-variable-answer-names-what-the-core-reads-itself.md
 [R-KNW-041]: knowledge/knw-041-a-preview-template-answer-says-what-the-template-is-handed.md
 [R-KNW-042]: knowledge/knw-042-a-preview-answer-says-what-the-default-renderer-already-draws.md
-[R-KNW-043]: knowledge/knw-043-a-datamap-answer-says-what-the-parent-column-holds.md
+[R-KNW-043]: knowledge/knw-043-a-datamap-answer-says-what-the-parent-column-contains.md
 [R-KNW-044]: knowledge/knw-044-the-fixture-rule-is-stated-with-the-empty-database-under-it.md
 [R-KNW-045]: knowledge/knw-045-reading-records-is-covered-as-its-own-subject.md
 [R-KNW-046]: knowledge/knw-046-impexp-is-the-way-a-page-tree-is-established-again.md
@@ -492,8 +492,8 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 [R-KNW-055]: knowledge/knw-055-a-rendered-output-change-is-told-where-the-expectations-hide.md
 [R-KNW-056]: knowledge/knw-056-the-placement-answer-names-the-document-root-as-a-place-a-script-may-not-go.md
 [R-KNW-057]: knowledge/knw-057-the-push-a-session-cannot-take-back-is-answered-in-full.md
-[R-KNW-058]: knowledge/knw-058-the-placement-answer-says-which-page-may-hold-the-record.md
-[R-KNW-059]: knowledge/knw-059-a-change-is-told-which-cache-group-holds-its-old-output.md
+[R-KNW-058]: knowledge/knw-058-the-placement-answer-says-which-page-may-contain-the-record.md
+[R-KNW-059]: knowledge/knw-059-a-change-is-told-which-cache-group-contains-its-old-output.md
 [R-KNW-060]: knowledge/knw-060-the-project-configuration-answer-names-what-ddev-writes-and-what-it-cannot-configure.md
 [R-KNW-061]: knowledge/knw-061-a-translation-file-is-told-what-a-missing-target-language-costs-it.md
 [R-KNW-062]: knowledge/knw-062-the-import-answer-says-what-it-rewrites-in-a-site-configuration.md
@@ -514,12 +514,12 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 
 ### code
 
-- [`R-COD-001`][R-COD-001] — Every entrypoint is driven by a test that goes through it · held
-- [`R-COD-002`][R-COD-002] — What the server ships is held to the prose rule · held
-- [`R-COD-003`][R-COD-003] — A unit test holds a small part and stubs what is outside it · not guarded
-- [`R-COD-004`][R-COD-004] — The versions this repository pins are checked against the day's release · not guarded
+- [`R-COD-001`][R-COD-001] — Every entrypoint is driven by a test that goes through it
+- [`R-COD-002`][R-COD-002] — What the server ships follows the prose rule
+- [`R-COD-003`][R-COD-003] — A unit test checks a small part and stubs what is outside it
+- [`R-COD-004`][R-COD-004] — The versions this repository pins are checked against the day's release
 
 [R-COD-001]: code/cod-001-every-entrypoint-is-driven-by-a-test-that-goes-through-it.md
-[R-COD-002]: code/cod-002-what-the-server-ships-is-held-to-the-prose-rule.md
-[R-COD-003]: code/cod-003-a-unit-test-holds-a-small-part-and-stubs-what-is-outside-it.md
+[R-COD-002]: code/cod-002-what-the-server-ships-follows-the-prose-rule.md
+[R-COD-003]: code/cod-003-a-unit-test-checks-a-small-part-and-stubs-what-is-outside-it.md
 [R-COD-004]: code/cod-004-the-versions-this-repository-pins-are-checked-against-the-days-release.md

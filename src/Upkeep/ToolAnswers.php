@@ -18,7 +18,7 @@ use TYPO3\DevCompanion\Tool\Registry;
  * A record and not a check, because it needs an installation and no test run
  * discovers one, `D-DOC-006`. The tools `ToolCalls::derived()` names read
  * nothing an installation contains, so `derivedSections()` writes their half
- * against `CoreFixture` and `tools:check` holds it. Of two working directories,
+ * against `CoreFixture` and `tools:check` checks it. Of two working directories,
  * because neither fills the surface alone. The second answer goes on the pages
  * of the tools that declare `answeredBy`, `D-DOC-012`.
  */
@@ -95,7 +95,7 @@ final class ToolAnswers
      * `knowledge/` is what those answers consist of and `src/` is what composes
      * them. So a commit to either can move an answer while every check stays
      * green. `tools:check` reads a page down to its `## Answered` heading.
-     * `ToolAnswersTest` holds what is below it to the schema and to nothing
+     * `ToolAnswersTest` checks what is below it to the schema and to nothing
      * about the content. Null where git cannot say, which is a checkout without
      * history rather than a record that is current.
      *
@@ -377,7 +377,7 @@ final class ToolAnswers
 
         return self::answered($name, sprintf(
             'Recorded on %s by ``bin/cli tools:record``. %s Nothing checks what is below this heading; everything '
-            . 'above it is derived from the class that answers the call, and ``bin/cli tools:check`` holds it.',
+            . 'above it is derived from the class that answers the call, and ``bin/cli tools:check`` checks it.',
             $today,
             self::of($of),
         ), $of);
@@ -448,7 +448,7 @@ final class ToolAnswers
         self::pointAt(CoreFixture::write());
 
         $opening = sprintf(
-            'Derived by ``bin/cli tools:index``, and ``bin/cli tools:check`` holds it, the same as everything above '
+            'Derived by ``bin/cli tools:index``, and ``bin/cli tools:check`` checks it, the same as everything above '
             . 'this heading. This tool reads nothing an installation contains. What reaches its answer is the '
             . 'bundled knowledge and which TYPO3 major the caller is on. So what comes back stands in a file rather '
             . 'than in a recording from one machine\'s checkout. Answered against %s, which declares TYPO3 %s.',

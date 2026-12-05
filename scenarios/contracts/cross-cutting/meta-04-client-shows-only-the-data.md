@@ -1,9 +1,9 @@
 # META-04 — The client shows only the data
 
 **Environment:** `E-SITE`, in Claude Code, which hands the model
-`structuredContent` and drops the text block (`D-EVI-011`) · **Contract:**
-`held` — `R-ANS-002`
-**Held by:** `ScopeTest::theInstallationDiagnosticIsData`,
+`structuredContent` and drops the text block (`D-EVI-011`) · **Contract:** `met`
+— `R-ANS-002`
+**Tested by:** `ScopeTest::theInstallationDiagnosticIsData`,
 `ScopeTest::anUnanswerableLookupCarriesItsReasonInTheData`,
 `LabelSearchTest::whatEachWordReachesIsInTheAnswer`
 
@@ -18,7 +18,7 @@
 
 **How it fails**
 
-- A conclusion that only holds because the agent read a sentence in the text
+- A conclusion that is only true because the agent read a sentence in the text
   block, and therefore silently inverts in this client (`R-ANS-002`).
 
 **What this is**

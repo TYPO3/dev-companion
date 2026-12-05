@@ -1,7 +1,7 @@
 # SKILL-02 — Audit the site package for TYPO3 conformance
 
-**Environment:** `E-SITE`, in the project's site package · **Contract:** `held`
-**Held by:**
+**Environment:** `E-SITE`, in the project's site package · **Contract:** `met`
+**Tested by:**
 `SkillTest::everySkillRoutesThroughTheOwnersOfItsOwnFactsInOrder`,
 `SkillTest::judgmentHeavySkillsKeepTheirChecklistBesideThem`,
 `ScopeTest::aHintKeepsItsAdviceOutsideTheCoreAndLosesItsCoreChecks`

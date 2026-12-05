@@ -10,7 +10,7 @@ coveredBy:
 # D-KNW-188 — A sitepackage ships the migration its layouts cause
 
 **The `sitepackage` intent names `upgrade-wizards` in an item that states its
-own condition: the installation already holds content the change touches.**
+own condition: the installation already contains content the change touches.**
 
 ## Evidence
 

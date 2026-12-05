@@ -9,8 +9,8 @@ coveredBy:
 
 # D-KNW-147 — A list of what is supported says what an unsupported key does
 
-**A hint that lists what a configuration file may hold says what a key outside
-the list does. A bare list reads as "and the rest is ignored".**
+**A hint that lists what a configuration file may contain says what a key
+outside the list does. A bare list reads as "and the rest is ignored".**
 
 The reader who takes that reading writes one key and takes a whole frontend
 down.
@@ -18,9 +18,9 @@ down.
 ## Evidence
 
 - `feedback/2026-09-03-235234`. `site-sets` listed the six files a set directory
-  may hold and said nothing about a key `config.yaml` may not carry. The session
-  put `routes:` into a project set to find out, and every page of every site
-  that depends on that set answered HTTP 500.
+  may contain and said nothing about a key `config.yaml` may not carry. The
+  session put `routes:` into a project set to find out, and every page of every
+  site that depends on that set answered HTTP 500.
 - Read in `.checkouts/13.4`, `.checkouts/14.3` and `.checkouts/main`.
   `YamlSetDefinitionProvider::createDefinition()` builds
   `new SetDefinition(...$setData)`, and `SetDefinition` is readonly with a fixed

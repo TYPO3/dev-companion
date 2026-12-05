@@ -85,7 +85,7 @@ final class IssueTrackerTest extends TestCase
         self::assertSame(['relates', 'duplicated'], array_column($issue['relations'], 'relation'));
         self::assertSame('Issue 105953', $issue['relations'][0]['subject']);
         self::assertSame([99203], array_column($issue['mentioned'], 'issue'));
-        // The handle the bot's note names and the change Forger holds are one
+        // The handle the bot's note names and the change Forger has are one
         // change, in the review server's own words.
         self::assertSame([95067], array_column($issue['reviews'], 'change'));
         self::assertSame('ABANDONED', $issue['reviews'][0]['status']);
@@ -113,7 +113,7 @@ final class IssueTrackerTest extends TestCase
 
     /** An index may be minutes behind, so a number it lacks asks the tracker too. */
     #[Test]
-    public function aNumberForgerDoesNotHoldIsAskedOfTheTracker(): void
+    public function aNumberForgerDoesNotHaveIsAskedOfTheTracker(): void
     {
         $forger = $this->createStub(IssueProvider::class);
         $forger->method('issue')->willReturn(['status' => 'empty', 'url' => Forger::HOST, 'row' => null, 'cause' => null]);

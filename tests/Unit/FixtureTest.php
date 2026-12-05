@@ -17,14 +17,14 @@ use TYPO3\DevCompanion\Upkeep\Fixture;
 use TYPO3\DevCompanion\Upkeep\ToolCalls;
 
 /**
- * The installation this repository writes, held to its purpose.
+ * The installation this repository writes, limited to its purpose.
  *
  * The second half of a tool's page is a record rather than a check. It needs an
  * installation and no test run discovers one — `D-DOC-006`. This is the
  * exception the fixture creates. It is an installation this repository produces
  * itself, so a fixture that no longer boots fails here rather than in the next
  * record. That record would write `unsupported` onto nine pages without a word.
- * This holds that it answers, not what it answers with, which is the record's.
+ * This test checks that it answers, not what it answers with, which is the record's.
  */
 final class FixtureTest extends TestCase
 {
@@ -87,13 +87,13 @@ final class FixtureTest extends TestCase
                 continue;
             }
             // And the three calls that reach the database. The fixture is a
-            // shape of an installation and holds no rows to read, so what it
+            // shape of an installation and contains no rows to read, so what it
             // stands in for here is the boundary. The other two calls of this
             // tool answer from it — `D-AUD-018`.
             if (str_starts_with($label, 'records: ') && str_contains($label, 'table of this project')) {
                 continue;
             }
-            if ($label === 'records: counted rather than read' || $label === 'records: what one column holds') {
+            if ($label === 'records: counted rather than read' || $label === 'records: what one column contains') {
                 continue;
             }
             $data = Registry::call($name, $arguments)->data;

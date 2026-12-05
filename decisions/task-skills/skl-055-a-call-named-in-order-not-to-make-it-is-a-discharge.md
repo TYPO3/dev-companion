@@ -35,7 +35,7 @@ half is everything else.
   `marks`, `takes` and `is what`. They stand as the object of a sentence that
   began three lines earlier. No shape separates a routing from a discharge. The
   discharge is the marked case and there is one of it.
-- A count per skill does not generalise. The guard this replaces held
+- A count per skill does not generalise. The guard this replaces kept
   `typo3-development-installation` at one mention of `typo3_server_scope`. A
   tool a skill legitimately routes to twice is ordinary, and that same body
   names `typo3_hint_lookup` eight times.
@@ -51,16 +51,16 @@ half is everything else.
   position from. That is the first mention outside a discharge, and `false`
   where every mention is one.
 - `everyDischargedCallIsWrittenAsOneAndRoutedNowhere` runs over the directory
-  and holds both directions: a discharge nobody recorded, and a recorded one
-  nobody wrote. So it holds the next skill that discharges a call whether or not
-  its author has seen the list.
+  and checks both directions: a discharge nobody recorded, and a recorded one
+  nobody wrote. So it checks the next skill that discharges a call whether or
+  not its author has seen the list.
 - The test reads the bodies flat. The construct is a sentence, and a rewrap at
   80 columns moves its line break through the middle of it.
 - Rejected: a vocabulary of discharge words, "skip", "already answered", "no
   need", matched against the sentence the routing stands in. It bans the phrases
   that have happened and lets the next one through. It misreads a routing whose
   own sentence carries one of the words.
-- Rejected: a hold on every mention of a tool as either a routing or a
+- Rejected: a check on every mention of a tool as either a routing or a
   discharge. Bodies that do not route to the four calls the base fixes name
   them, deliberately, so most mentions are neither.
 

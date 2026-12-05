@@ -27,8 +27,8 @@ next caller needs is the order, and a path does not carry one.
   `Configuration/RequestMiddlewares.php` in its `appliesTo`. It states that
   middleware registers there per request scope with `before` and `after` that
   name other middleware. `events-extension-points` states that event classes
-  live in `Classes/Event/` of the extension that dispatches them. That holds for
-  every extension where an entry would name one directory.
+  live in `Classes/Event/` of the extension that dispatches them. That is true
+  for every extension where an entry would name one directory.
 - The path is not what the session lacked. It reports a read of
   `RequestMiddlewares.php` on both branches along with both request handlers. It
   reports the cross-branch git read as the efficient part of the session, one
@@ -82,7 +82,7 @@ next caller needs is the order, and a path does not carry one.
 ## Since then
 
 The two entries are still unwritten and nothing asks for them again.
-`knowledge/catalog/reference/entries.json` holds the same seven, and the probe
+`knowledge/catalog/reference/entries.json` lists the same seven, and the probe
 this entry rests on returns the same numbers on 2026-08-23. "frontend middleware
 order per major, what each stage has assembled" reaches
 `routing-request-handling` at `appliesTo(10) + text(146)`, alone.

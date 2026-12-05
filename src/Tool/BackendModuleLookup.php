@@ -65,7 +65,7 @@ final class BackendModuleLookup extends ReadOnlyTool
                 'parent' => Schema::string('The parent it names. Empty where it names none, which makes it a first-level module and registers no route unless it also declares standalone.'),
                 'parentRegistered' => Schema::nullable(['type' => 'boolean', 'description' => 'Whether this installation has a module under that identifier. Null where the entry names no parent, and null where the value was not a plain string in the file.']),
                 'iconIdentifier' => Schema::string('The icon it names. Empty where it names none.'),
-                'iconRegistered' => Schema::nullable(['type' => 'boolean', 'description' => 'Whether the registry here holds that identifier. Null where the entry names no icon, and null where the value is not a plain string.']),
+                'iconRegistered' => Schema::nullable(['type' => 'boolean', 'description' => 'Whether the registry here contains that identifier. Null where the entry names no icon, and null where the value is not a plain string.']),
                 'labels' => Schema::string('The translation domain or LLL reference it names, as written. Empty where it names none, and empty where the value was not a plain string.'),
                 'labelsResource' => Schema::string('The XLF file this installation has behind that reference. Empty where none does, which for a domain means no label file here derives it.'),
                 'labelsRegistered' => Schema::nullable(['type' => 'boolean', 'description' => 'Whether the trans-unit the module title comes from is in that file: mlang_tabs_tab behind an LLL reference, title behind a domain. False with no labelsResource means nothing here resolves the reference at all. False with one means the file is here and the unit is not. Either way the module renders an empty title. Null where the entry names no labels, and null where the value is not a plain string.']),
@@ -81,7 +81,7 @@ final class BackendModuleLookup extends ReadOnlyTool
                 'access' => Schema::string('Who may call it: "user", "admin", "systemMaintainer".'),
                 'routes' => Schema::listOf(Schema::object([
                     'name' => Schema::string('The name the registration gives it; "_default" is what the module opens with.'),
-                    'identifier' => Schema::string('The route identifier the registry holds it under: the module identifier for "_default", "<module>.<name>" for every other one.'),
+                    'identifier' => Schema::string('The route identifier the registry contains it under: the module identifier for "_default", "<module>.<name>" for every other one.'),
                     'path' => Schema::string(),
                     'target' => Schema::string('Controller::method it dispatches to.'),
                 ], ['name', 'identifier', 'path', 'target']), 'Every route the module registers. Empty for a first-level module that is not standalone, which registers none.'),

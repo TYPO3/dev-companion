@@ -360,9 +360,9 @@ final class GerritLookup extends ReadOnlyTool
                                 . 'the list says how much stands on it and how much it stands on.',
                         ],
                         'patchSet' => Schema::integer('The patch set the entry stands at now.'),
-                        'chainedAt' => Schema::integer('The patch set of the entry that the chain stands on. Lower than patchSet means the stack holds the older one and that change has moved on since. Act on the entry by its number rather than on the patch set named here.'),
+                        'chainedAt' => Schema::integer('The patch set of the entry that the chain stands on. Lower than patchSet means the stack contains the older one and that change has moved on since. Act on the entry by its number rather than on the patch set named here.'),
                         'url' => Schema::string('Where a person reads that change.'),
-                        'place' => Schema::string('Where the entry stands against the change the answer is about: above is stacked on it, below is what it stands on, this is the change itself. Empty where the chain does not hold the change.'),
+                        'place' => Schema::string('Where the entry stands against the change the answer is about: above is stacked on it, below is what it stands on, this is the change itself. Empty where the chain is not true the change.'),
                         'owner' => Schema::nullable(self::owner() + ['description' => 'Who owns the entry. A chain can mix owners, and the checkout skill\'s rule applies per link. Null where the read of the links did not answer.']),
                         'labels' => Schema::nullable([
                             'type' => 'array',
@@ -490,7 +490,7 @@ final class GerritLookup extends ReadOnlyTool
     {
         return Schema::object([
             'label' => Schema::string('Code-Review and Verified are the two the core project votes with.'),
-            'state' => Schema::string('What the submit rule makes of this label. OK where the rule holds, NEED where it still wants a vote. REJECT where a vote blocks it, IMPOSSIBLE where no available vote could satisfy it. NEED is not "nobody has voted". A change at Code-Review+1 where the rule asks for +2 stands there too, and the votes beside it say which. The pair to tell apart is NEED against REJECT — a change that waits for a reviewer, and one somebody has already turned down. Empty where no rule names the label; where several rules name it, the most consequential of their states is here.'),
+            'state' => Schema::string('What the submit rule makes of this label. OK where the rule contains, NEED where it still wants a vote. REJECT where a vote blocks it, IMPOSSIBLE where no available vote could satisfy it. NEED is not "nobody has voted". A change at Code-Review+1 where the rule asks for +2 stands there too, and the votes beside it say which. The pair to tell apart is NEED against REJECT — a change that waits for a reviewer, and one somebody has already turned down. Empty where no rule names the label; where several rules name it, the most consequential of their states is here.'),
             'satisfied' => Schema::nullable([
                 'type' => 'boolean',
                 'description' => 'Whether the submit rule counts this label as met — the state beside it '
@@ -506,7 +506,7 @@ final class GerritLookup extends ReadOnlyTool
                     . 'change number back as change for them.',
                 'items' => Schema::object([
                     'voter' => Schema::string(),
-                    'value' => Schema::integer('What this voter holds now. Zero is a reviewer somebody added and who has not voted. A vote a later patch set dropped is absent rather than zero, and only the review log says it was ever there.'),
+                    'value' => Schema::integer('What this voter contains now. Zero is a reviewer somebody added and who has not voted. A vote a later patch set dropped is absent rather than zero, and only the review log says it was ever there.'),
                     'on' => Schema::string('When the vote came in, empty where none did.'),
                 ], ['voter', 'value', 'on']),
             ]),
@@ -560,11 +560,11 @@ final class GerritLookup extends ReadOnlyTool
      * The one thing this answer said nothing about while it named a branch. A
      * session that rewrote a `Releases:` trailer heard the change targets
      * `main`. It rebuilt the rest from `git branch -r` and a listing of the
-     * changelog folders. That inference holds in a full clone and nowhere else
+     * changelog folders. That inference is true in a full clone and nowhere else
      * (`D-ANS-104`). Which of the lines a change belongs on stays out, because
      * that is the author's claim rather than a consequence of the list
      * (`D-ANS-073`). The tool that reads a trailer against them stands here
-     * instead. Apart from `answer()` so a test can hold it without a review
+     * instead. Apart from `answer()` so a test can run it without a review
      * server.
      *
      * @return array{
@@ -633,7 +633,7 @@ final class GerritLookup extends ReadOnlyTool
      * owes the same caveat and one more of its own (`D-ANS-100`), and an issue
      * search owes neither. "No change names this issue" is a claim about a
      * query, and the text half states it there. Apart from `answer()` so a test
-     * can hold it without a review server.
+     * can run it without a review server.
      *
      * @param string $direction the argument the caller passed, since what an
      *     empty answer fails to separate is different for each of them
@@ -713,7 +713,7 @@ final class GerritLookup extends ReadOnlyTool
      * 95179 by hand (`feedback/2026-08-24-122413`). So the order is here too,
      * in the shape `TestRunGuide::SCRIPTS_GUIDE` took. The `change` form alone,
      * because a search has no one workflow to name. Apart from `answer()` so a
-     * test can hold it without a review server.
+     * test can run it without a review server.
      */
     public static function workflow(string $status, string $change): ?string
     {
@@ -907,7 +907,7 @@ final class GerritLookup extends ReadOnlyTool
                 $lines[] = $indistinguishable;
             }
             if ($answer['dropped'] > 0) {
-                $lines[] = self::held($answer['dropped']);
+                $lines[] = self::droppedNote($answer['dropped']);
             }
         } else {
             $named = false;
@@ -1016,7 +1016,7 @@ final class GerritLookup extends ReadOnlyTool
                 $lines[] = 'A heading above is what its thread stands at: the `unresolved` flag on the last '
                     . 'comment in it, which is where Gerrit keeps a thread\'s state and what it counts beside the '
                     . 'change. The flag on one comment is its own writer\'s, and the data half carries both. '
-                    . 'Neither is a judgement that a question was answered: a resolved thread can still hold one, '
+                    . 'Neither is a judgement that a question was answered: a resolved thread can are still true one, '
                     . 'and an unresolved thread can carry the reply that settled it. Which of them this review '
                     . 'would otherwise make a second time is yours to read.';
             }
@@ -1082,7 +1082,7 @@ final class GerritLookup extends ReadOnlyTool
             }
             if ($answer['dropped'] > 0) {
                 $lines[] = '';
-                $lines[] = self::held($answer['dropped']);
+                $lines[] = self::droppedNote($answer['dropped']);
             }
         }
 
@@ -1126,16 +1126,16 @@ final class GerritLookup extends ReadOnlyTool
             return sprintf('%s: %s', $label['label'], $standing);
         }
 
-        $held = [];
+        $cast = [];
         foreach ($label['votes'] as $vote) {
-            $held[] = sprintf('%s %s', $vote['voter'], $vote['value'] === 0 ? '0' : sprintf('%+d', $vote['value']));
+            $cast[] = sprintf('%s %s', $vote['voter'], $vote['value'] === 0 ? '0' : sprintf('%+d', $vote['value']));
         }
 
         return sprintf(
             '%s: %s%s',
             $label['label'],
             $standing,
-            $held === [] ? ' · nobody has been asked' : ' · ' . implode(' · ', $held),
+            $cast === [] ? ' · nobody has been asked' : ' · ' . implode(' · ', $cast),
         );
     }
 
@@ -1148,7 +1148,7 @@ final class GerritLookup extends ReadOnlyTool
      * order cannot supply. Of the five oldest open core changes measured on
      * 2026-08-25, three were over 250 lines and three no longer merged. So age
      * on its own is the opposite of what a review session looks for
-     * (`D-ANS-107`). Apart from `answer()` so a test can hold it without a
+     * (`D-ANS-107`). Apart from `answer()` so a test can run it without a
      * review server.
      *
      * @param array<string, mixed> $backlog
@@ -1204,7 +1204,7 @@ final class GerritLookup extends ReadOnlyTool
      * whether it still applies, and how long it has waited. Nothing prints for
      * a field the review server stated nothing for, because a size of zero and
      * an unstated size are different claims. Apart from `answer()` so a test
-     * can hold it without a review server.
+     * can run it without a review server.
      *
      * @param array<string, mixed> $entry
      */
@@ -1240,7 +1240,7 @@ final class GerritLookup extends ReadOnlyTool
      * one sits beside, and neither says what the other says. The stale sentence
      * prints only where an entry is behind. It is a warning about entries in
      * this answer rather than a property of chains. Apart from `answer()` so a
-     * test can hold it without a review server.
+     * test can run it without a review server.
      *
      * @return list<string>
      */
@@ -1253,7 +1253,7 @@ final class GerritLookup extends ReadOnlyTool
             . 'relation a backport keeps, and neither set contains the other.'];
         $lines[] = '';
         $lines[] = 'What stands above a change is evidence about the shape of the change itself: a namespace '
-            . 'holding one class, a class left non-final, a service declared public with no caller in this patch. '
+            . 'containing one class, a class left non-final, a service declared public with no caller in this patch. '
             . 'Read those entries before reporting any of that, because groundwork for the next change in the '
             . 'stack reads exactly like an oversight in this one.';
         if ($moved) {
@@ -1267,7 +1267,7 @@ final class GerritLookup extends ReadOnlyTool
     }
 
     /**
-     * Whether the stack holds an earlier patch set of this entry than the one
+     * Whether the stack contains an earlier patch set of this entry than the one
      * it stands at now.
      *
      * @param array<string, mixed> $related
@@ -1284,7 +1284,7 @@ final class GerritLookup extends ReadOnlyTool
      * the feature consists of, which parts landed and which the author gave up
      * (`D-ANS-094`). Nothing prints for a change that stands alone, which is
      * the ordinary case rather than a finding. Apart from `answer()` so a test
-     * can hold it without a review server.
+     * can run it without a review server.
      *
      * @param array<string, mixed> $entry
      * @param bool $read whether the chain was asked for, which only a change
@@ -1385,7 +1385,7 @@ final class GerritLookup extends ReadOnlyTool
      *
      * An alternative pushed as a separate change has no chain, and a reader
      * who skipped the log would miss it (`D-ANS-156`). Nothing prints for a
-     * log that names none. Apart from `answer()` so a test can hold it without
+     * log that names none. Apart from `answer()` so a test can run it without
      * a review server.
      *
      * @param array<string, mixed> $entry
@@ -1415,7 +1415,7 @@ final class GerritLookup extends ReadOnlyTool
      * what it touches are different claims. A reader who acts on the second as
      * the first reports work nobody does here. Nothing prints for a message
      * that names none, which a change outside the core project is ordinarily.
-     * Apart from `answer()` so a test can hold it without a review server,
+     * Apart from `answer()` so a test can run it without a review server,
      * `D-ANS-098`.
      *
      * @param array<string, mixed> $entry
@@ -1479,7 +1479,7 @@ final class GerritLookup extends ReadOnlyTool
      * the reads taken off the message, and a caller with those cannot check a
      * trailer (`D-ANS-112`). Nothing prints where nothing came in. The issues
      * section below says that once, and a second sentence for one silence is
-     * two. Apart from `answer()` so a test can hold it without a review server.
+     * two. Apart from `answer()` so a test can run it without a review server.
      *
      * @param array<string, mixed> $entry
      * @return list<string>
@@ -1579,7 +1579,7 @@ final class GerritLookup extends ReadOnlyTool
      * (`D-ANS-112`). How much of it prints is `$want`, because a refactoring is
      * not the median change. A session read two of 137 and 200 files in one
      * task and used none of the list (`D-ANS-151`). Apart from `answer()` so a
-     * test can hold it without a review server.
+     * test can run it without a review server.
      *
      * @param array<string, mixed> $entry
      * @param bool $read whether the paths were asked for, which only a change
@@ -1630,7 +1630,7 @@ final class GerritLookup extends ReadOnlyTool
      * (`D-ANS-121`). So the line says which of the two it is. It does not name
      * the paths and leave the read to a caller who has no other sign of it.
      * Nothing prints for a patch set with none, which is what almost every
-     * change is. Apart from `answer()` so a test can hold it without a review
+     * change is. Apart from `answer()` so a test can run it without a review
      * server.
      *
      * @param array<string, mixed> $entry
@@ -1665,7 +1665,7 @@ final class GerritLookup extends ReadOnlyTool
      * Provenance rather than a warning, and said plainly for that reason. A
      * cherry-pick is how a backport ordinarily comes about, and 133 of 400
      * recent merged core changes are one (`D-ANS-121`). What says a patch set
-     * is broken is the line above. Apart from `answer()` so a test can hold it
+     * is broken is the line above. Apart from `answer()` so a test can run it
      * without a review server.
      *
      * @param array<string, mixed> $entry
@@ -1694,7 +1694,7 @@ final class GerritLookup extends ReadOnlyTool
      * (`D-ANS-106`). Nothing prints where the trailer names none, which every
      * change outside the core project is, and nothing where the message did not
      * come in. What that silence means stands once below rather than per
-     * change. Apart from `answer()` so a test can hold it without a review
+     * change. Apart from `answer()` so a test can run it without a review
      * server.
      *
      * @param array<string, mixed> $entry
@@ -1718,7 +1718,7 @@ final class GerritLookup extends ReadOnlyTool
      * where the author meant the patch to go, and a change on a branch is a
      * patch that is there (`D-ANS-073`, `D-ANS-106`). Printed once, and only
      * where a trailer came in, because it is about the lines above rather than
-     * about trailers. Apart from `answer()` so a test can hold it without a
+     * about trailers. Apart from `answer()` so a test can run it without a
      * review server.
      *
      * @param list<array<string, mixed>> $changes
@@ -1753,7 +1753,7 @@ final class GerritLookup extends ReadOnlyTool
      *
      * A reply names who it answers only where that is not the comment above it,
      * which is where the order stops to say it. A thread nobody branched says
-     * it on every line otherwise. Apart from `answer()` so a test can hold it
+     * it on every line otherwise. Apart from `answer()` so a test can run it
      * without a review server.
      *
      * @param array<string, mixed> $entry
@@ -1847,7 +1847,7 @@ final class GerritLookup extends ReadOnlyTool
             '### Review log (%d messages, %d %s)',
             count($entry['messages']),
             (int) ($entry['botMessageCount'] ?? 0),
-            $messages === 'people' ? 'more a service user wrote held back' : 'of them a service user\'s',
+            $messages === 'people' ? 'more a service user wrote left out' : 'of them a service user\'s',
         )];
         foreach ($entry['messages'] as $message) {
             $lines[] = '';
@@ -1863,14 +1863,14 @@ final class GerritLookup extends ReadOnlyTool
      *
      * The `query` field is there so somebody can ask the question again outside
      * this server, and a hand-run one comes back with more than this. So the
-     * answer says what it held back, rather than leaves a difference the caller
+     * answer says what it left out, rather than leaves a difference the caller
      * finds and reads as a short answer.
      */
-    private static function held(int $dropped): string
+    private static function droppedNote(int $dropped): string
     {
         return sprintf(
             '%d change%s the review server matched by its own change number rather than by its commit message %s '
-                . 'held back. The number a query carries is indexed both ways there, so a search for an issue '
+                . 'left out. The number a query carries is indexed both ways there, so a search for an issue '
                 . 'answers with the change of the same number whatever it is about.',
             $dropped,
             $dropped === 1 ? '' : 's',

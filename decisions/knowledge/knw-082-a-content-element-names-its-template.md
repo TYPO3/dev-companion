@@ -23,13 +23,13 @@ sitepackage that trusted it would have named no template at all.
   installed `fluid_styled_content` before it wrote its TypoScript for six custom
   elements. It found the derivation absent there, and reports it would otherwise
   have configured nothing.
-- The claim holds, read in `.checkouts/14.3` at `627949e9dd`.
+- The claim is true, read in `.checkouts/14.3` at `627949e9dd`.
   `typo3/sysext/fluid_styled_content/Configuration/TypoScript/Helper/ContentElement.typoscript`
   sets `templateName = Default` as a plain value.
   `Configuration/TypoScript/ContentElement/Text.typoscript` is
   `tt_content.text =< lib.contentElement` followed by `templateName = Text`.
   There is one such file per element, and `setup.typoscript` imports each.
-- It holds on the branches below as well. Both files are the same in
+- It is true on the branches below as well. Both files are the same in
   `.checkouts/12.4` and `.checkouts/13.4`, so that half of the statement carries
   no version boundary.
 - The derivation is `theme_camino`'s and nothing else's.
@@ -48,7 +48,7 @@ sitepackage that trusted it would have named no template at all.
   and under `fluid_styled_content` alone an unnamed one is a visible error.
 - What the feedback expects of the failure is not what the tree says.
   `fluid_styled_content` ships no `Default` template on any covered branch.
-  `Resources/Private/Templates/` holds `Text`, `Textmedia`, `Generic` and the
+  `Resources/Private/Templates/` contains `Text`, `Textmedia`, `Generic` and the
   rest. `Default` is a *layout*, `Resources/Private/Layouts/Default.html` on
   12.4 and 13.4, `Default.fluid.html` on 14.3. So the copied `Default` resolves
   to no file rather than to a frame. The statement says what this run read

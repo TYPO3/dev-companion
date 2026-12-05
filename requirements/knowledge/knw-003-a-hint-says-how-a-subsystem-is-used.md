@@ -1,8 +1,8 @@
 ---
 id: R-KNW-003
 title: 'A hint says how a subsystem is used'
-status: held
-heldBy:
+status: tested
+testedBy:
   - HintsTest::theFrontendRenderingPathIsAnswered
 ---
 
@@ -23,8 +23,8 @@ A session that built a site with this server as its only reference. It found the
 catalog organised around "what must a patch satisfy to be merged". The questions
 were "how do I do X with this API" (2026-07-29).
 
-## Held by
+## Tested by
 
 - `HintsTest::theFrontendRenderingPathIsAnswered`, and the shape of
   `datahandler-persistence`, `sitepackage-initial-content`, `public-assets`,
-  `frontend-page-rendering`. Not guarded beyond that.
+  `frontend-page-rendering`. Untested beyond that.

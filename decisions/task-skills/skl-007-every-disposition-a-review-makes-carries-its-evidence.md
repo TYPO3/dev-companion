@@ -22,7 +22,7 @@ cheapest sentence in a review to write.
 
 - The second recorded `REVIEW-03` run carries all three dispositions and asked
   for none of them. It discounted two `typo3_commit_message_guide` warnings and
-  named why they do not hold. It attributed twice, established that the parser
+  named why they do not apply. It attributed twice, established that the parser
   the patch adds already exists on `origin/14.3` and marked the empty-tab
   finding new. It reported the security surface as assessed while it never made
   the finding of the run before it, four fields written past the `$fieldList`
@@ -49,7 +49,7 @@ cheapest sentence in a review to write.
   for input in reach stays permitted.
 - The conformance checklist here already states the asymmetric bar for one
   subject. A security verdict "has to be disproved before it can be dismissed",
-  and `SkillTest::aSecurityFindingIsNotEstablishedUntilItsSinkIs` holds it. The
+  and `SkillTest::aSecurityFindingIsNotEstablishedUntilItsSinkIs` checks it. The
   REVIEW-02 run that earned it did not drop a candidate; it reported one whose
   sink escapes. The bar stands for the subject and the reason under it is not
   about the subject. What makes a dismissal expensive is that its cost falls on
@@ -91,8 +91,8 @@ cheapest sentence in a review to write.
 
 ## Assumed
 
-- That a reviewer who writes a dismissal down also holds it to the bar, rather
-  than fills the section with candidates nobody seriously entertained.
+- That a reviewer who writes a dismissal down also checks it against the bar,
+  rather than fills the section with candidates nobody seriously entertained.
 - That a reviewer uses the pre-existing obligation to attribute a finding rather
   than to move an inconvenient one out of the report.
 - That a core patch set is small enough that a read of the later patches to
@@ -119,7 +119,7 @@ cheapest sentence in a review to write.
 The section covers the core patch review alone, on the read that an audit would
 raise more candidates than a reader sits through. The two recorded conformance
 runs say otherwise: each carries four dismissals in prose, none of them asked
-for. So the requirement holds over both checklists and the conformance one
+for. So the requirement applies to both checklists and the conformance one
 gained the same section, with one boundary the patch review does not need. The
 coverage list answers a subsystem the package does not ship, rather than a
 dropped candidate. The volume argument stays worth a watch in the direction it

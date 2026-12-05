@@ -1,9 +1,9 @@
 ---
 id: R-GUI-007
 title: 'A body the guide reflowed or left too long says so'
-status: held
+status: tested
 restsOn: [D-GUI-003]
-heldBy:
+testedBy:
   - CommitMessageGuideTest::aCheckedMessageStillSaysWhatTheWrappingJoined
   - CommitMessageTest::aBodyTheWrappingLeftAloneReportsNoReflow
   - CommitMessageTest::aLineOverTheWidthIsAnErrorForTheCoreAndAWarningOutsideIt
@@ -18,10 +18,10 @@ paragraph, and a line it leaves over 72 characters is an `error` under
 `workflow="core"`.** Under `workflow="project"` that second one stays a
 `warning`, because no hook runs there.
 
-The guide holds two rules: wrap at 72 characters, leave structure intact. Both
-cannot hold for a block whose lines are long, and the caller is the only one who
-can decide which to give up. So the answer says which one the draft gave up, in
-the place the caller already reads.
+The guide has two rules: wrap at 72 characters, leave structure intact. Both
+cannot be true for a block whose lines are long, and the caller is the only one
+who can decide which to give up. So the answer says which one the draft gave up,
+in the place the caller already reads.
 
 ## From
 

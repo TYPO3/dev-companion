@@ -37,7 +37,7 @@ repository's question and what makes core work cheap is not.
   `Language Manager (backend)` name subsystems `.checkouts/main` no longer
   ships. Every category on the session's own page of stale Bugs names one it
   still does.
-- "Browser-only" is not that no layer can hold it. Every covered branch has a
+- "Browser-only" is not that no layer can cover it. Every covered branch has a
   browser layer: Codeception on 12.4, both on 13.4, Playwright alone on `main`.
   Each needs an installed instance and a browser before a session sees anything,
   which is the cost rather than the absence.
@@ -92,9 +92,10 @@ how much the checkout already models it". The section closes as **Decided**
 asked: "Say which of those decided, and say of the rows you passed over that you
 passed over them."
 
-Nothing has run against it. `scenarios/runs/` holds three recorded forward runs
-and none is a triage. No feedback since 2026-08-09 comes from a triage session.
-The three that name triage at all are patch reviews that quote the neighbouring
-skill. So nothing has disturbed the three **Wrong if**, and nothing has held
-them. Each needs one session that works a real backlog. What it would report is
-which reading decided, which is the sentence the skill already asks for.
+Nothing has run against it. `scenarios/runs/` contains three recorded forward
+runs and none is a triage. No feedback since 2026-08-09 comes from a triage
+session. The three that name triage at all are patch reviews that quote the
+neighbouring skill. So nothing has disturbed the three **Wrong if**, and nothing
+has tested them. Each needs one session that works a real backlog. What it would
+report is which reading decided, which is the sentence the skill already asks
+for.

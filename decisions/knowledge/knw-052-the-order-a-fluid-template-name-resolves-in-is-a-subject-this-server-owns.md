@@ -39,7 +39,7 @@ vendor tree.
   `typo3_hint_lookup` per surface with that surface's concrete paths, so
   delivery and routing both work. The feedback's "that rename appears in no hint
   returned for Fluid or template paths" does not reproduce.
-- The claim about TYPO3 holds and its source is in the checkout,
+- The claim about TYPO3 is true and its source is in the checkout,
   `Documentation/Changelog/14.0/Feature-108166-FluidFileExtensionAndTemplateResolving.rst`
   in `.checkouts/14.3` at `faf60eea22`. It states the chain for one root path in
   six numbered candidates: `myTemplate.fluid.html`, `myTemplate.html`,
@@ -53,10 +53,10 @@ vendor tree.
   can still overload an extension that ships `*.fluid.html`. That is the
   sentence the audited pattern turns on and no answer here has.
 - The rename is real in the tree.
-  `.checkouts/14.3/typo3/sysext/backend/Resources/Private/Layouts/` holds
+  `.checkouts/14.3/typo3/sysext/backend/Resources/Private/Layouts/` contains
   `Login.fluid.html`, `Module.fluid.html`, `LinkBrowser.fluid.html`,
   `ElementBrowser.fluid.html` and `ElementBrowserWithNavigation.fluid.html`;
-  `.checkouts/13.4` holds the same five under the bare names. So a fork taken
+  `.checkouts/13.4` contains the same five under the bare names. So a fork taken
   from v13 keeps a file name the core no longer uses, and the file still
   resolves. That is why the verdict needed the order rather than the rename.
 - The same entry carries three further facts an audit needs and no hint has.
@@ -145,8 +145,8 @@ vendor tree.
 
 A session read the resolver where it runs, in an environment on the release the
 lock file pins. It appends the candidates per path, so the second **Wrong if**
-does not hold. The extension is one candidate of six rather than a requirement,
-so neither does the third.
+is not true. The extension is one candidate of six rather than a requirement, so
+neither does the third.
 
 That settles both assumptions, and the second was the research the todo owed.
 The order an author sees is the one the resolver walks, for neither reason the

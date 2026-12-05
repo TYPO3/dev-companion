@@ -16,7 +16,7 @@ single change somebody proposes against the package.
 the request asked for. A request for a review ends with the report. A request
 for changes passes through the same report on its way to them.
 
-Keep this skill as routing, assessment and order. It holds no TYPO3 fact that
+Keep this skill as routing, assessment and order. It contains no TYPO3 fact that
 depends on a version.
 
 ## Steps at a glance
@@ -30,7 +30,7 @@ Then ask for the conventions of each surface, read the checkout and write the
 report. A request for a review ends there.
 
 5. Write one item per finding.
-6. Find what the branches already hold for each item.
+6. Find what the branches already contain for each item.
 7. Show the list whole, and wait for agreement.
 8. Keep the list in the session.
 9. Group the items by skill, and run the deprecation sweep.
@@ -141,7 +141,7 @@ follows.
 ### A declared major the installation does not supply
 
 The base's first step reports `coreConstraint` beside `typo3Version`. A finding
-that depends on the version holds on the installed major. Where the constraint
+that depends on the version is true on the installed major. Where the constraint
 names only the installed major, this is one line on the coverage list and no
 call. Where it names a major the installation does not supply, that gap applies
 to every such finding.
@@ -168,7 +168,7 @@ reads the installed core. Read each file an entry names, or report the entry
 under **Open**.
 
 Where you run neither procedure, report the gap. Do not claim the finding for
-the whole declared range. The finding holds where you established it. Name the
+the whole declared range. The finding is true where you established it. Name the
 majors you did not establish it on.
 
 ## Report
@@ -251,7 +251,7 @@ told not to change files runs them. It reports what they printed under
    marked unassessed. The work on those items is to establish what the audit
    could not.
 
-6. Establish what the repository already holds for each item, and write it on
+6. Establish what the repository already contains for each item, and write it on
    the item before you show the list. A finding already fixed on an unmerged
    branch reads like one nobody touched. Then only the maintainer can tell the
    two apart.
@@ -267,7 +267,7 @@ told not to change files runs them. It reports what they printed under
    - **colliding**: an unmerged change reaches the same places without a settled
      finding.
 
-   "Read what a branch already holds" below says how to find that out.
+   "Read what a branch already contains" below says how to find that out.
 
 7. Show that list whole. Let the maintainer cut items, reorder them or stop
    before you make a single change. Do not start the work while you show the
@@ -283,19 +283,19 @@ A request can arrive with a report from an earlier session. Read it whole rather
 than run the audit again. Say which of the two you built the list from. That
 report is evidence about the checkout as it stood then.
 
-### Read what a branch already holds
+### Read what a branch already contains
 
 Run `git fetch --prune` first. Compare each branch against the base it targets,
 not against the one the audit ran on. Otherwise the remote-tracking branches
 answer for a state that has moved.
 
 1. `git diff --name-only <base>...<branch>` names the files the branch touches.
-   A branch that names none holds nothing the base does not already have.
+   A branch that names none contains nothing the base does not already have.
 
 2. Then run `git diff <base> <branch> -- <those files>`. An empty diff means one
-   thing: **the base already holds what the branch has in those files**.
+   thing: **the base already contains what the branch has in those files**.
 
-3. A non-empty diff does not mean that the branch holds something new. A fix
+3. A non-empty diff does not mean that the branch contains something new. A fix
    that landed and a file the base edited later give the same non-empty diff. So
    read the diff against the finding. Do not count it.
 
@@ -312,10 +312,10 @@ the `gh` tool and a login. Assume none of the three. Where it does not answer,
 say that you did not read the pull requests and ask the maintainer. Do not
 report the branches as the whole surface.
 
-An addressed item stays on the list. An unmerged branch holds a claim about the
-finding rather than the fix. So read it against the finding, the way you read
-the checkout. Remove it from the list only where the checklist section *When a
-candidate may be dropped* permits the drop.
+An addressed item stays on the list. An unmerged branch contains a claim about
+the finding rather than the fix. So read it against the finding, the way you
+read the checkout. Remove it from the list only where the checklist section
+*When a candidate may be dropped* permits the drop.
 
 ## Work the list off item by item
 

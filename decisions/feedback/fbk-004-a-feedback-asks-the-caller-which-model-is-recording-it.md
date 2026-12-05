@@ -62,9 +62,9 @@ Measured over every recorded feedback, 461 of them. 320 carry a `model` line and
 is `2026-07-31-172757` and the oldest with one is `2026-07-31-174524`. The field
 has arrived every time since it existed.
 
-The first half of **Wrong if** does not hold. `unknown` is 7 of the 320, all
-seven recorded between 18:55 and 19:06 on that first evening and none since.
-Nine distinct identifiers are on record: `claude-opus-5[1m]` 199 times,
+The first half of **Wrong if** is not true. `unknown` is 7 of the 320, all seven
+recorded between 18:55 and 19:06 on that first evening and none since. Nine
+distinct identifiers are on record: `claude-opus-5[1m]` 199 times,
 `claude-opus-5` 55, `opencode/deepseek-v4-flash-free` 31, and six more. Only
 `big-pickle`, three times, is not a released identifier.
 

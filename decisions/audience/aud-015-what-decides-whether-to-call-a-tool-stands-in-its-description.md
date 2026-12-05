@@ -35,7 +35,7 @@ says the tool supplies the set stands one property down in the input schema.
   priority bug fix or a grave defect, and the reported patch was neither.
 - The clause the session read is the last of six sentences: "the trailer is also
   compared with the branches that take a patch today". It promises validation,
-  so a caller who does not hold the set reads it as something to have already.
+  so a caller who does not have the set reads it as something to have already.
 - What that caller needed is the `releases` property of `inputSchema()`. It
   reads "Left out, the draft carries a RELEASE_TARGET placeholder and the checks
   name the lines taking a patch today".
@@ -69,7 +69,7 @@ says the tool supplies the set stands one property down in the input schema.
 ## Decided
 
 - The judgement is [judging.rst](../../documentation/records/judging.rst) step
-  4, wording. Not 1a, because `release-lines.json` holds the windows and the
+  4, wording. Not 1a, because `release-lines.json` lists the windows and the
   guide prints them. Not 1b, because no verb is absent and the tool that owns
   the trailer answers it. Not 3, because `knowledge/task-intents.json` names
   this tool for a core patch before the push. The `routing` block of
@@ -78,8 +78,8 @@ says the tool supplies the set stands one property down in the input schema.
   than 2. What did not arrive is the sentence in the input schema, and a move of
   that sentence up is the same change.
 - **Queued** rather than closed on the spot, because the change is in `src/`.
-  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-holds-the-evidence-makes-the-change.md)
-  keeps that half of the line whatever the judging run holds.
+  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-has-the-evidence-makes-the-change.md)
+  keeps that half of the line whatever the judging run has.
 - The surface is `CommitMessageGuide::description()`. The branch clause turns
   from a check into a supply. The tool names the lines that take a patch and
   where a change of this shape goes, whether or not the call carries `releases`.
@@ -91,7 +91,7 @@ says the tool supplies the set stands one property down in the input schema.
   [`D-AUD-014`](aud-014-a-description-opens-with-what-the-callers-own-route-cannot-do.md)
   set the same surface at on the same day, on one measured failure. This one has
   four sessions behind it and a trailer that was wrong.
-- Nothing holds it, so no requirement exists. The assertion would have to be
+- No test checks it, so no requirement exists. The assertion would have to be
   that one description says what one of its own parameters says. A check that
   reads for that is a keyword the next rewrite moves.
 

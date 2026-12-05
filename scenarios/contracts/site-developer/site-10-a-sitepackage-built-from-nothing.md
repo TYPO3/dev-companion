@@ -1,13 +1,13 @@
 # SITE-10 — A sitepackage built from nothing
 
-**Environment:** `E-SITE`, freshly installed · **Contract:** `held`
-**Held by:** `ScenariosTest::aCasesOwnPromptConfirmsTheIntentItIsWrittenAbout`
-holds that the prompt below confirms the `sitepackage` intent.
+**Environment:** `E-SITE`, freshly installed · **Contract:** `met`
+**Tested by:** `ScenariosTest::aCasesOwnPromptConfirmsTheIntentItIsWrittenAbout`
+checks that the prompt below confirms the `sitepackage` intent.
 `HintsTest::aNewSitepackageIsRoutedToEverySitepackageHint` and
-`HintsTest::aSitepackageIsGeneratedThroughTheBuildersApi` hold what that intent
+`HintsTest::aSitepackageIsGeneratedThroughTheBuildersApi` check what that intent
 and its first hint route to. That a session then builds the package the way the
-hints say is **not guarded**. A run of this case is what measures it, and the
-first run without a skill is the baseline for `typo3-sitepackage-development`
+hints say is **untested**. A run of this case is what measures it, and the first
+run without a skill is the baseline for `typo3-sitepackage-development`
 (`D-SKL-101`).
 
 **Read 2026-10-28, again 2026-11-27:** the prompt confirms the `sitepackage` intent, and the brief names `typo3-sitepackage-development`. The skill asks the design question once in step 2 and takes the builder's fields from its schema in step 3. Its step 6 ends on one rendered page per page layout. Ten recorded runs on 14.3 and 13.4 stand in `D-SKL-101`, the last of which rendered both layouts. No file below `scenarios/runs/` records them.

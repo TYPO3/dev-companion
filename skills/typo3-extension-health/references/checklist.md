@@ -43,7 +43,7 @@ entry by what the check establishes, not by the tool behind it:
 - **Syntax** — every shipped PHP file parses on every PHP version the package
   declares.
 - **Static analysis** — types, unreachable code, and calls that cannot succeed.
-  It runs over the paths of the package, at a level the project can hold today.
+  It runs over the paths of the package, at a level the project can meet today.
 - **Coding standards** — the TYPO3 coding guidelines as the project applies
   them. The editor-configuration and declared-PHP-range checks run beside them.
 - **Manifests and dependencies** — the manifest validates and carries no open
@@ -156,5 +156,5 @@ Two dismissals go wrong reliably:
   or a caller that cannot exist, at a line.
 
 The finding gate states this bar for a security verdict, where it is steepest.
-But the bar holds on every surface here. A wrong dismissal costs the maintainer,
-not the audit, whatever the subject.
+But the bar applies on every surface here. A wrong dismissal costs the
+maintainer, not the audit, whatever the subject.

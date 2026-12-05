@@ -40,7 +40,7 @@ final class TodoClaim
      * Where this machine says how a session starts on it.
      *
      * Ignored by git, because it is a property of the machine rather than of
-     * the repository — the same reason `.checkouts/` is. What it holds is one
+     * the repository — the same reason `.checkouts/` is. What it contains is one
      * command line, run once per worktree. That worktree is its working
      * directory, the message arrives on standard input, and `TODO_SESSION_ID`
      * is in its environment.
@@ -128,7 +128,7 @@ final class TodoClaim
      * Two ways a todo is not free, and they stand apart because they are
      * different things to do about it. One with a worktree is in hand, and that
      * is the arrangement at work. One whose branch stands with no worktree on
-     * it is work somebody left. The branch still holds the finished half, so it
+     * it is work somebody left. The branch is still true the finished half, so it
      * neither serves again nor goes here.
      *
      * The branches come in one call rather than one per todo, which is the same
@@ -140,14 +140,14 @@ final class TodoClaim
      */
     private static function untaken(OutputInterface $output, string $root, array $items): array
     {
-        $held = array_flip(Todo::inHand($root));
+        $claimed = array_flip(Todo::inHand($root));
         [$read, $said] = Checkouts::run(['git', '-C', $root, 'for-each-ref', '--format=%(refname:short)', 'refs/heads/todo/']);
         $branches = $read === 0 ? array_flip(array_filter(array_map(trim(...), preg_split('/\R/', trim($said)) ?: []))) : [];
 
         $free = [];
         foreach ($items as $todo) {
             $branch = Todo::branch($todo);
-            if (isset($held[$branch])) {
+            if (isset($claimed[$branch])) {
                 continue;
             }
             if (isset($branches[$branch])) {
@@ -234,7 +234,7 @@ final class TodoClaim
      *
      * Started detached rather than waited on. `Checkouts::run` captures and
      * waits, which is right for the git it serves and wrong for three agent
-     * sessions. A wait serialises them and holds the terminal for as long as
+     * sessions. A wait serialises them and blocks the terminal for as long as
      * the work takes. Each gets a log instead, named here, because a launch
      * that fails does it in the client rather than in the shell.
      *

@@ -25,7 +25,7 @@ resolves past them, which is how a session produces a patch nobody wrote.
 
 - `R-SKL-016` already fixes that the assessment before a patch reads the tracker
   and the review server. What it does not carry is the case where there is no
-  patch to assess yet. The session holds no issue number, and the backlog is the
+  patch to assess yet. The session has no issue number, and the backlog is the
   input.
 - The tracker offers no way to reach that backlog until `D-ANS-054`, so no skill
   could have routed to it.
@@ -62,7 +62,7 @@ resolves past them, which is how a session produces a patch nobody wrote.
 - The fetch went into `knowledge/documents/`, not into the skill. A skill may
   carry no command nobody asked the checkout for. A ref form in a file installed
   in somebody else's project is a fact no release here corrects.
-- Both shipped as drafts first, held back by a declaration in their own front
+- Both shipped as drafts first, kept back by a declaration in their own front
   matter that no longer exists — `D-SKL-087`. Published on 2026-08-05 after the
   maintainer read them, with the core suites and the DDEV project named at the
   step that reproduces. Those are the two facts the first draft left to

@@ -25,7 +25,7 @@ were one sentence short.
 - **Read in `.checkouts/` on 2026-09-15.**
   `typo3/sysext/fluid/Tests/Functional/ViewHelpers/SvgImageViewHelperTest.php`
   is on `13.4`, `14.3` and `main`, and it arrived with the native SVG crop.
-  `12.4` has no such file, and `ImageViewHelperTest.php` beside it holds the
+  `12.4` has no such file, and `ImageViewHelperTest.php` beside it contains the
   `EXT:` cases there. So the sentence that named the SVG suite unbound was wrong
   on the oldest branch, and the path goes in bound.
 - **The lock is tracked.** `composer.lock` is in the core's tree on `main`, and

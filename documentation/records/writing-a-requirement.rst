@@ -1,8 +1,8 @@
 Writing a requirement
 =====================
 
-This page covers where a requirement goes, what an entry holds and what it rests
-on. It also covers how a session judges an entry that stays open or unguarded.
+This page covers where a requirement goes, what an entry has and what it rests
+on. It also covers how a session judges an entry that stays open or untested.
 :doc:`requirements` says what a requirement is, what it rests on and what its
 states mean.
 
@@ -34,7 +34,7 @@ number. The groups:
   channel has to stay usable for
 * `knowledge/ <../../requirements/knowledge/readme.md>`__ — What the knowledge
   base has to cover
-* `code/ <../../requirements/code/readme.md>`__ — What must hold of the source
+* `code/ <../../requirements/code/readme.md>`__ — What must be true of the source
   itself
 
 Write the number three digits wide, in the file name and in the id alike. The
@@ -46,7 +46,7 @@ covers both. ``bin/cli requirements:check`` fails on any other width.
 Each group's ``readme.md`` says what that group is about, and
 ``bin/cli requirements:index`` generates the listing at the foot of it. The same
 command generates the listing at the foot of ``requirements/readme.md``. That
-listing holds the whole directory, under a heading per group. A listing kept by
+listing lists the whole directory, under a heading per group. A listing kept by
 hand is a second copy of the directory that only says what was true once.
 
 Use no third-level heading in the prose above either listing. The command reads
@@ -62,16 +62,16 @@ Where a feedback is the route, the entry comes when the session works the
 feedback off, not when the feedback arrives. A feedback nobody has judged yet is
 a feedback, not a requirement.
 
-What an entry holds
--------------------
+What an entry has
+-----------------
 
 .. code-block:: markdown
 
     ---
     id: R-DIS-009
     title: A negative is never remembered
-    status: held
-    heldBy:
+    status: tested
+    testedBy:
       - InstanceTest::anInstallationThatAppearsDuringTheSessionIsFound
     ---
 
@@ -92,8 +92,8 @@ What an entry holds
 
 
 * The front matter has the **title**, and the heading repeats it, so a reader of
-  the file sees it where a heading belongs. ``bin/cli requirements:check`` holds
-  the two to each other, so a rewrite of one is a rewrite of both.
+  the file sees it where a heading belongs. ``bin/cli requirements:check`` checks
+  the two against each other, so a rewrite of one is a rewrite of both.
 
   The title names the demand in twelve words or so, and leaves the demand itself
   to the bold sentence. :doc:`writing-a-decision` has the measure, and this
@@ -106,7 +106,7 @@ What an entry holds
   its date. It is evidence, not decoration. It tells the next person whether the
   requirement still describes a real failure.
 
-* ``heldBy`` lists the tests that hold the requirement, and it is **generated**.
+* ``testedBy`` lists the tests that check the requirement, and it is **generated**.
   The test declares ``#[Requirement('R-DIS-002')]``, and
   ``bin/cli requirements:cover`` writes the front matter from every such
   attribute.
@@ -116,11 +116,11 @@ What an entry holds
   `D-DOC-049 <../../decisions/documentation/doc-049-a-requirements-tests-are-declared-where-the-test-is.md>`_
   says why the attribute is the source and the entry the copy.
 
-* **Held by** is the section for what is not a test. That is a ``bin/cli``
-  command that derives the claim again, a clause that says what one of the tests
-  holds, or a half nothing guards. A bullet that is only a test name fails
+* **Tested by** is the section for what is not a test. That is a ``bin/cli``
+  command that derives the claim again, a clause about one of the tests, or a
+  half that no test checks. A bullet that is only a test name fails
   ``bin/cli requirements:check``, because that name belongs in the front matter.
-  An entry nothing holds keeps the section and says ``not guarded`` in as many
+  An entry no test checks keeps the section and says ``untested`` in as many
   words.
 
 What it rests on
@@ -132,10 +132,10 @@ A requirement may name the decisions it rests on in its front matter:
 
     ---
     id: R-FBK-007
-    status: held
+    status: tested
     restsOn: [D-FBK-012, D-FBK-016]
-    heldBy:
-      - SomeTest::theTestThatHoldsIt      # written by requirements:cover
+    testedBy:
+      - SomeTest::theTestThatChecksIt      # written by requirements:cover
     ---
 
 
@@ -150,10 +150,10 @@ so.
 Judging one that stays
 ----------------------
 
-**open** and **not guarded** are legitimate states. So no check may fail on
+**open** and **untested** are legitimate states. So no check may fail on
 them, and ``bin/cli unresolved:list`` reads them out instead. That read could
 not tell an entry nobody has decided about from one a session read and left
-alone on purpose. It named every unguarded entry every time. So every session
+alone on purpose. It named every untested entry every time. So every session
 that ran it derived the same judgement again.
 
 ``judged`` records that difference, as a date:
@@ -162,26 +162,26 @@ that ran it derived the same judgement again.
 
     ---
     id: R-COD-003
-    status: held
+    status: tested
     judged: 2026-08-22
     restsOn: [D-COD-004]
     ---
 
-The reason the entry stays goes into **Held by**: ``not guarded`` in as many
+The reason the entry stays goes into **Tested by**: ``untested`` in as many
 words. Where the reason is a decision, the reason is the entry the requirement
 rests on. The date says only that somebody went and read the entry.
 
 The judgement is a date, not a word, because it is about the entry as it read
 that day. Somebody can rewrite the entry under it, and nothing catches that.
-``bin/cli requirements:check`` holds the shape. The date lets a reader see that
+``bin/cli requirements:check`` checks the shape. The date lets a reader see that
 the judgement is older than what it judged. To judge an entry again, overwrite
 the date.
 
 What checks an entry
 --------------------
 
-``bin/cli requirements:check`` holds every file to the shape this page
-describes. ``composer test`` holds the same shape through ``RequirementsTest``,
+``bin/cli requirements:check`` checks every file against the shape this page
+describes. ``composer test`` checks the same shape through ``RequirementsTest``,
 except for the listing. The listing comes from every file in a group, so the
-command alone holds it, see
-`D-FBK-011 <../../decisions/feedback/fbk-011-the-suite-holds-what-one-branch-can-be-right-about.md>`_.
+command alone checks it, see
+`D-FBK-011 <../../decisions/feedback/fbk-011-the-suite-checks-what-one-branch-can-be-right-about.md>`_.

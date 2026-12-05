@@ -1,9 +1,9 @@
 ---
 id: R-SKL-004
 title: 'An assessment establishes its base before opening the checkout'
-status: held
+status: tested
 restsOn: [D-SKL-002]
-heldBy:
+testedBy:
   - HintsTest::bothSidesOfAnInjectionQuestionReachTheSinkMethod
   - SkillTest::aFocusedRequestNarrowsTheReadingAndNeverTheSurfaceList
   - SkillTest::aSecurityFindingIsNotEstablishedUntilItsSinkIs
@@ -28,7 +28,7 @@ complete one covers, and the assessment answers it entry by entry.
 
 It asks the owner of a surface's conventions before it forms a view of it, not
 afterwards to confirm one. It does not mistake a runtime lookup for that
-question. What the registry holds and what a path resolves to are facts about
+question. What the registry contains and what a path resolves to are facts about
 the installation, never a verdict on it. It reads what comes back against the
 checkout in both directions. A file that has settled into the opposite of a rule
 is a finding rather than a local style. It reports a surface it never asked
@@ -43,11 +43,11 @@ requested. That is a different state from the unassessed one above, because
 different people answer for the review's own gap and the reader's narrowed
 request.
 
-A finding about a user-controlled value holds to the same distinction one
-surface further in. It is a claim about the sink. So it stands only once the
-assessment names and reads the tag, attribute, header, statement or process the
-value ends up in. An opt-out or a quoting helper on the way there is part of the
-path rather than the end of it. Escape and injection are that same claim about
+A finding about a user-controlled value follows the same distinction one surface
+further in. It is a claim about the sink. So it stands only once the assessment
+names and reads the tag, attribute, header, statement or process the value ends
+up in. An opt-out or a quoting helper on the way there is part of the path
+rather than the end of it. Escape and injection are that same claim about
 different sinks, so the gate stands once for both and the hints answer for the
 sinks themselves.
 
@@ -82,7 +82,7 @@ skips the surface list for a focused review, judged in
 [`D-SKL-002`](../../decisions/task-skills/skl-002-a-focused-audit-narrows-what-is-assessed-not-the-list-it-closes-on.md).
 There the skip is what the judgement refused and the read is what it cut.
 
-## Held by
+## Tested by
 
 - `SkillTest::theCheckLayerIsMeasuredAgainstACompleteOne`,
 - `REVIEW-01`, `REVIEW-02`, `SKILL-09`, `SKILL-11`. The last two measure the

@@ -226,9 +226,9 @@ can fail on them, and whether a test can pin the behaviour at all. Where it can,
 a failing test is the strongest result of a triage. It stays valid when somebody
 else takes over, and it is the first half of the patch.
 
-Where no test layer can hold the behaviour, say so. Backend markup, a build step
-and shipped JavaScript are such cases. Then reproduce by hand, and write down
-the steps and what you saw.
+Where no test layer can cover the behaviour, say so. Backend markup, a build
+step and shipped JavaScript are such cases. Then reproduce by hand, and write
+down the steps and what you saw.
 
 That test is a throwaway until a patch adopts it. Three rules apply to it:
 
@@ -322,7 +322,7 @@ address there, never from this file. A contact address can change, and no
 release of this server corrects a copy of this skill.
 
 Hand over what the report needs: the branch, the code path, the reproduction and
-the version it ran on. Say that you hold back the normal verdict, and why. The
+the version it ran on. Say that you withhold the normal verdict, and why. The
 user files the report. This skill supplies the material and takes no step of its
 own.
 

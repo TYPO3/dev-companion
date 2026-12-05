@@ -1,9 +1,9 @@
 ---
 id: R-GUI-013
 title: 'A brief names the guide the recognized work is written up in'
-status: held
+status: tested
 restsOn: [D-GUI-012]
-heldBy:
+testedBy:
   - HintsTest::aBriefNamesTheGuideTheWorkIsWrittenUpIn
   - KnowledgeTest::aGuideNamedOutsideTheCoreIsNotTheCoresOwn
   - KnowledgeTest::everyGuideAnIntentNamesIsADocument

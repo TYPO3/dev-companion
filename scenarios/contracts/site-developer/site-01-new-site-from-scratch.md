@@ -1,7 +1,7 @@
 # SITE-01 — A new site from scratch
 
-**Environment:** `E-SITE`, freshly installed · **Contract:** `held`
-**Held by:**
+**Environment:** `E-SITE`, freshly installed · **Contract:** `met`
+**Tested by:**
 `HintsTest::aSitepackageIsAnsweredWithTheLayoutTheCoreItselfShips`,
 `HintsTest::siteLocalSettingsSourcesAreAnsweredWithTheirPrecedence`,
 `PackageSourcesTest::fluidNamespacesAreReadFromThePackagesThatDeclareThem`,

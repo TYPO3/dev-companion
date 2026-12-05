@@ -72,7 +72,7 @@ tried and how it failed, and none of it says the state changes.
 - **That** `Result\Unsupported` says which state the repository the caller
   stands in is in, and the boundary is the state rather than the fields. What
   comes out of an installed tree stays withheld, so `D-ANS-085`'s last
-  **Decided** holds. `cause: no-installation` is still the whole of what those
+  **Decided** is true. `cause: no-installation` is still the whole of what those
   tools answer about the installation.
 - `R-ANS-001` is not touched. What it forbids beside `unsupported` is a count to
   read as a count and a flag to read as a fact. And an empty list in place of a

@@ -1,9 +1,9 @@
 ---
 id: R-KNW-056
 title: 'The placement answer names the document root as a place a script may not go'
-status: held
+status: tested
 restsOn: [D-KNW-026, D-KNW-045]
-heldBy:
+testedBy:
   - HintsTest::whereAOneOffScriptMayNotGoNamesTheDocumentRoot
 ---
 

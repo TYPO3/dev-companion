@@ -1,8 +1,8 @@
 ---
 id: R-GUI-002
 title: 'The commit rules are available without the Gerrit trailers'
-status: held
-heldBy:
+status: tested
+testedBy:
   - ToolContractTest
 ---
 
@@ -20,7 +20,7 @@ applied is part of the answer, in the text and in the data.
 
 The same feedback.
 
-## Held by
+## Tested by
 
 - the three tests above, and
 - `ToolContractTest` for the `workflow` field the output schema now requires.

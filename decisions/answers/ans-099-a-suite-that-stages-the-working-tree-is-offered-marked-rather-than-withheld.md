@@ -99,7 +99,7 @@ to settle the instruction with a read of the script.
 - What the feedback asks for third goes to the queue as something to establish
   rather than as something to write. That is that the node suites run in a bare
   worktree while the PHP ones need `-s composerInstall` there first. The report
-  states it as an inference that held once.
+  states it as an inference that was true once.
 
 ## Assumed
 

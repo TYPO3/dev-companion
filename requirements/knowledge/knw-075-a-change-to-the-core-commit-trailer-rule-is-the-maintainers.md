@@ -3,7 +3,7 @@ id: R-KNW-075
 title: "A change to the core commit trailer rule is the maintainer's"
 status: open
 restsOn: [D-KNW-167]
-heldBy: not guarded
+testedBy: untested
 judged: 2026-08-28
 ---
 
@@ -36,15 +36,15 @@ the core's `AGENTS.md` and neither could have reached that source (`D-KNW-125`).
 Exercised again on 2026-10-07. The maintainer made the sign-off optional, and
 the session that recorded it asked for nothing beyond the ruling (`D-KNW-167`).
 
-## Held by
+## Tested by
 
-Nothing guards it. A test can hold what the list is, which
+Nothing guards it. A test can check what the list is, which
 `CommitMessageTest::aCoreDraftRefusesTheTrailersTheProjectDoesNotSet` does, and
-no test can hold that somebody asked before a change.
+no test can check that somebody asked before a change.
 
 Read on 2026-08-28 and left as it is. `open` is what "nothing to build" reads as
-here. What would make it `held` is a mechanism and there is none. What holds it
-instead is that it saw use: the reversal of 2026-08-25 came from the maintainer
-with a source no session could reach. What would show it wrong is a session that
-changes the trailer list without a question. That is the event the requirement
-names and nothing here can see.
+here. What would make it `tested` is a mechanism and there is none. What keeps
+it instead is that it saw use: the reversal of 2026-08-25 came from the
+maintainer with a source no session could reach. What would show it wrong is a
+session that changes the trailer list without a question. That is the event the
+requirement names and nothing here can see.

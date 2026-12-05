@@ -69,10 +69,10 @@ Takes
     # the subjects filed since the defect could have appeared is what settles a
     # negative. Pair it with createdSince, which turns that end into a set the count
     # says you have seen the whole of. Unresolved is the tracker's own set of open
-    # statuses: New, Accepted, Under Review, Needs Feedback, On Hold and Postponed.
-    # tracker, category, words, createdBefore, createdSince, updatedBefore,
-    # reportedBy, assignedTo, involving, breakdown and offset narrow this way in and
-    # no other; status widens it. Not with issue or query.
+    # statuses: New, Accepted, Under Review, Needs Feedback, On Contain and
+    # Postponed. tracker, category, words, createdBefore, createdSince,
+    # updatedBefore, reportedBy, assignedTo, involving, breakdown and offset narrow
+    # this way in and no other; status widens it. Not with issue or query.
     backlog: string  # optional
     # One of: all, people. Which comments come back with an issue. "all" is every
     # one of them, which is what a read of a single issue wants. The comments are
@@ -96,11 +96,11 @@ Takes
     # the way in for "are there known bugs in the RTE" and "the oldest issues in the
     # backend UI". It answers "has somebody already reported this" too: enumerate
     # the area and read the subjects. Where a system extension key names no area
-    # itself, it resolves to the area that holds that extension's issues. "impexp"
-    # reads "Import/Export (T3D)". A word that names none or several gets every area
-    # the project has as its answer. categoriesUsed carries the tracker's own
-    # spelling of the areas reached, which a report filed by hand has to carry. Pass
-    # "*" for the list of areas on its own, which reads no issues.
+    # itself, it resolves to the area that contains that extension's issues.
+    # "impexp" reads "Import/Export (T3D)". A word that names none or several gets
+    # every area the project has as its answer. categoriesUsed carries the tracker's
+    # own spelling of the areas reached, which a report filed by hand has to carry.
+    # Pass "*" for the list of areas on its own, which reads no issues.
     category: string  # optional
     # Only issues filed before this day, as YYYY-MM-DD. With createdSince it is the
     # far end of one window rather than a second filter.
@@ -120,12 +120,12 @@ Takes
     # Nägler", or "nägler". This answers "what has this person reported", which
     # query cannot. query matches text, and a name in the text is as often somebody
     # else who wrote it. The tool resolves the name against the core project's
-    # members. Where they hold no membership, it resolves it against the reporters
-    # and assignees of the issues that carry the name. A name that reaches several
-    # people resolves to none of them, and the answer says which they were. Pair it
-    # with status "all" for everything somebody has ever filed, and with breakdown
-    # for the shape of it rather than the first page. involving is the union of this
-    # and assignedTo.
+    # members. Where they contain no membership, it resolves it against the
+    # reporters and assignees of the issues that carry the name. A name that reaches
+    # several people resolves to none of them, and the answer says which they were.
+    # Pair it with status "all" for everything somebody has ever filed, and with
+    # breakdown for the shape of it rather than the first page. involving is the
+    # union of this and assignedTo.
     reportedBy: string  # optional
     # Only issues assigned to this person, by their name, resolved the same way as
     # reportedBy. What somebody reported is their history; what is assigned to them
@@ -210,8 +210,8 @@ Answers with
     # What each word of the query reaches on its own, which says which of them
     # emptied the answer. Two class names look alike from here and the tracker may
     # know only one, so the tool reads this rather than guesses. It asks on a miss
-    # alone, one read per word. That is why a query holds more than one word and no
-    # more than a few. Empty otherwise, and short of the query where the tracker
+    # alone, one read per word. That is why a query contains more than one word and
+    # no more than a few. Empty otherwise, and short of the query where the tracker
     # stopped its answers partway through it.
     terms:
       - # The word, lowercased as the search used it.
@@ -230,8 +230,8 @@ Answers with
     categoriesUsed: [string]
     # What reportedBy, assignedTo and involving resolved to, one entry per name the
     # call carried, in that order. The tool resolves a name against the core
-    # project's members. Where they hold no membership, it resolves it against the
-    # reporters and assignees of the issues that carry the name. Empty where the
+    # project's members. Where they contain no membership, it resolves it against
+    # the reporters and assignees of the issues that carry the name. Empty where the
     # call passed no name.
     people:
       - # One of: reportedBy, assignedTo, involving. Which argument the entry
@@ -254,7 +254,7 @@ Answers with
         # than a person who has filed nothing.
         candidates: [string]
     # How the matched set spreads, where breakdown is true. Null otherwise. results
-    # carries the rows beside it where the set is complete and holds 50 or fewer.
+    # carries the rows beside it where the set is complete and contains 50 or fewer.
     breakdown:
       # How many issues the counts are over. Equal to total where the read covered
       # the whole set.
@@ -280,8 +280,8 @@ Answers with
           # How many further buckets this dimension has, zero where it has none. The
           # tail of an area count is subsystems with one issue each.
           withheldBuckets: integer
-          # How many issues those hold together, so the listed buckets and this add
-          # up to read.
+          # How many issues those contain together, so the listed buckets and this
+          # add up to read.
           withheldCount: integer
     # What words were matched against, where the call passed words. Null otherwise.
     wordsScan:
@@ -542,11 +542,11 @@ Answers with
         # not moved by definition, so this is what says a 2015 report is about code
         # rewritten since. Read it before you open the checkout, as where a symbol
         # is rather than whether the defect reproduces. Read from the subject and
-        # the description, which is what the page carries. An enumerated row holds
-        # no comment, so a report that names its code only in one cites nothing
-        # here. Empty on a search hit, where nothing asks for it. Empty where the
-        # text names none, which is the ordinary case for a report about a TCA key,
-        # a TypoScript path or a table column.
+        # the description, which is what the page carries. An enumerated row
+        # contains no comment, so a report that names its code only in one cites
+        # nothing here. Empty on a search hit, where nothing asks for it. Empty
+        # where the text names none, which is the ordinary case for a report about a
+        # TCA key, a TypoScript path or a table column.
         cites:
           - # The class, or the path of the file, as the report names it: a
             # namespace without the backslash in front, and a path from
@@ -639,13 +639,13 @@ Answers with
 Answered
 --------
 
-Recorded on 2026-10-28 by ``bin/cli tools:record``. Answered against
-core-checkout, TYPO3 14.3.8-dev, the 14.3 core checkout below .checkouts/. Its
+Recorded on 2026-12-05 by ``bin/cli tools:record``. Answered against
+core-checkout, TYPO3 14.3.11-dev, the 14.3 core checkout below .checkouts/. Its
 console is out of reach: <installation> has no TYPO3 console — none of
 bin/typo3, vendor/bin/typo3 exists. Its dependencies are not installed —
 vendor/autoload.php is not there either, and composer install writes both.
 Nothing checks what is below this heading; everything above it is derived from
-the class that answers the call, and ``bin/cli tools:check`` holds it.
+the class that answers the call, and ``bin/cli tools:check`` checks it.
 
 forge: what an issue says and what was decided
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -664,25 +664,66 @@ Called with:
 
         .. code-block:: text
 
-            TYPO3 issue tracker: no issue matches "" at https://forge.typo3.org.
-            These words matched nothing, which is not that nobody reported it: an issue worded differently is invisible to a full-text search.
-            Every word has to be in the same issue, so one word nobody wrote empties the answer whatever else is in it.
-            Ask again with the two or three words that name the subject: a term nobody would have written — a method name, a class — is regularly the one that emptied it.
-            What no wording of the report reaches is enumerated instead: backlog "newest" with createdSince from the day the defect could first have been reported, and limit 50. Add category in your own words — "import export", "rte" — only where the area is certain: thousands of the open bugs carry no Category at all, and an area filter reaches none of them.
-            Those subjects settle whether somebody already reported this where total and the rows agree, and are the recent end of a larger set where they do not — narrow the window until they do.
-            Where the words are a person, pass them as reportedBy or assignedTo with backlog.
+            TYPO3 issue tracker: 15 issues match ""
+            A full-text match over subject, description and comments, on any of the words with their stems, ranked by Forger's relevance. Another wording finds another set, so this is which issues mention it rather than which one it duplicates. Read one whole by passing its number as issue.
+            Where those words are a person's name, this is the issues that mention them and not the issues that are theirs: pass the name as reportedBy or assignedTo with backlog for that, which is a different set and regularly two orders of magnitude larger.
+
+            ## #107184 Soft Reference Parser handle links of type external wrong
+            Bug · Under Review · filed by Daniel Siepmann · filed 2025-07-31 · last touched 2026-12-05 · https://forge.typo3.org/issues/107184
+
+            ## #111740 Token IDs of the URL soft reference parser do not depend on the record
+            Bug · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111740
+
+            ## #111739 Deprecate the array representation of soft reference parser results
+            Task · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111739
+
+            ## #111738 Replace soft reference tokens with SoftReference objects in impexp and lowlevel
+            Task · New · Import/Export (T3D) · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111738
+
+            ## #111737 Pass soft references as objects to link types of linkvalidator
+            Feature · New · Linkvalidator · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111737
+
+            ## #111736 Provide soft references as objects in AppendLinkHandlerElementsEvent
+            Feature · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111736
+
+            ## #111730 Provide soft references as value objects
+            Feature · Under Review · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111730
+
+            ## #85099 Attempt to delete without permission - error message shows up, but action works
+            Bug · Under Review · Pagetree · filed by Ralf Merz · filed 2018-05-28 · last touched 2026-12-05 · https://forge.typo3.org/issues/85099
+
+            ## #111734 Add StoreSubmission finisher
+            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111734
+
+            ## #111735 Backend module "Form submissions"
+            Feature · New · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111735
+
+            ## #111733 Store form submissions and list them in the backend
+            Epic · New · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111733
+
+            ## #111659 Prevent restoring form definitions via DataHandler undelete
+            Bug · Under Review · Form Framework · filed by Torben Hansen · filed 2026-11-29 · last touched 2026-12-05 · https://forge.typo3.org/issues/111659
+
+            ## #85772 EXT:form SaveToDatabaseFinisher cannot handle multi value fields
+            Bug · Under Review · Form Framework · filed by Vasyl Mosiychuk · filed 2018-08-07 · last touched 2026-12-05 · https://forge.typo3.org/issues/85772
+
+            ## #111731 Allow disabling and enabling steps in the form editor
+            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111731
+
+            ## #110142 Workspace: l18n_parent change cannot be published
+            Bug · Under Review · Workspaces · filed by Philipp Kitzberger · filed 2026-07-02 · last touched 2026-12-05 · https://forge.typo3.org/issues/110142
 
     .. tab:: Data
 
         .. code-block:: json
 
             {
-                "status": "empty",
-                "source": "https://forge.typo3.org",
-                "url": "https://forge.typo3.org/search.json?q=&issues=1&limit=15",
+                "status": "answered",
+                "source": "https://forger.typo3.com",
+                "url": "https://forger.typo3.com/api/v1/issues?q=&status=all&limit=15",
                 "query": "",
                 "placedAgainst": "",
-                "total": 0,
+                "total": 61398,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [],
@@ -690,13 +731,283 @@ Called with:
                 "breakdown": null,
                 "wordsScan": null,
                 "issue": null,
-                "results": [],
-                "readAt": "2026-10-28T17:31:14Z",
+                "results": [
+                    {
+                        "issue": 107184,
+                        "subject": "Soft Reference Parser handle links of type external wrong",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "Daniel Siepmann",
+                        "assignedTo": "",
+                        "createdOn": "2025-07-31T08:57:05Z",
+                        "updatedOn": "2026-12-05T13:11:22Z",
+                        "url": "https://forge.typo3.org/issues/107184",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111740,
+                        "subject": "Token IDs of the URL soft reference parser do not depend on the record",
+                        "tracker": "Bug",
+                        "status": "New",
+                        "category": "DataHandler aka TCEmain",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T12:53:08Z",
+                        "updatedOn": "2026-12-05T12:53:08Z",
+                        "url": "https://forge.typo3.org/issues/111740",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111739,
+                        "subject": "Deprecate the array representation of soft reference parser results",
+                        "tracker": "Task",
+                        "status": "New",
+                        "category": "DataHandler aka TCEmain",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T12:53:07Z",
+                        "updatedOn": "2026-12-05T12:53:07Z",
+                        "url": "https://forge.typo3.org/issues/111739",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111738,
+                        "subject": "Replace soft reference tokens with SoftReference objects in impexp and lowlevel",
+                        "tracker": "Task",
+                        "status": "New",
+                        "category": "Import/Export (T3D)",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T12:53:07Z",
+                        "updatedOn": "2026-12-05T12:53:07Z",
+                        "url": "https://forge.typo3.org/issues/111738",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111737,
+                        "subject": "Pass soft references as objects to link types of linkvalidator",
+                        "tracker": "Feature",
+                        "status": "New",
+                        "category": "Linkvalidator",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T12:52:24Z",
+                        "updatedOn": "2026-12-05T12:52:24Z",
+                        "url": "https://forge.typo3.org/issues/111737",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111736,
+                        "subject": "Provide soft references as objects in AppendLinkHandlerElementsEvent",
+                        "tracker": "Feature",
+                        "status": "New",
+                        "category": "DataHandler aka TCEmain",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T12:52:21Z",
+                        "updatedOn": "2026-12-05T12:52:21Z",
+                        "url": "https://forge.typo3.org/issues/111736",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111730,
+                        "subject": "Provide soft references as value objects",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "DataHandler aka TCEmain",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T10:20:14Z",
+                        "updatedOn": "2026-12-05T12:51:55Z",
+                        "url": "https://forge.typo3.org/issues/111730",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 85099,
+                        "subject": "Attempt to delete without permission - error message shows up, but action works",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "Pagetree",
+                        "reportedBy": "Ralf Merz",
+                        "assignedTo": "",
+                        "createdOn": "2018-05-28T16:39:35Z",
+                        "updatedOn": "2026-12-05T12:51:46Z",
+                        "url": "https://forge.typo3.org/issues/85099",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111734,
+                        "subject": "Add StoreSubmission finisher",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T12:32:13Z",
+                        "updatedOn": "2026-12-05T12:44:06Z",
+                        "url": "https://forge.typo3.org/issues/111734",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111735,
+                        "subject": "Backend module \"Form submissions\"",
+                        "tracker": "Feature",
+                        "status": "New",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T12:42:05Z",
+                        "updatedOn": "2026-12-05T12:42:05Z",
+                        "url": "https://forge.typo3.org/issues/111735",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111733,
+                        "subject": "Store form submissions and list them in the backend",
+                        "tracker": "Epic",
+                        "status": "New",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T12:23:53Z",
+                        "updatedOn": "2026-12-05T12:42:05Z",
+                        "url": "https://forge.typo3.org/issues/111733",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111659,
+                        "subject": "Prevent restoring form definitions via DataHandler undelete",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Torben Hansen",
+                        "assignedTo": "",
+                        "createdOn": "2026-11-29T16:21:06Z",
+                        "updatedOn": "2026-12-05T12:01:00Z",
+                        "url": "https://forge.typo3.org/issues/111659",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 85772,
+                        "subject": "EXT:form SaveToDatabaseFinisher cannot handle multi value fields",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Vasyl Mosiychuk",
+                        "assignedTo": "",
+                        "createdOn": "2018-08-07T13:42:20Z",
+                        "updatedOn": "2026-12-05T11:52:26Z",
+                        "url": "https://forge.typo3.org/issues/85772",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111731,
+                        "subject": "Allow disabling and enabling steps in the form editor",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T10:21:43Z",
+                        "updatedOn": "2026-12-05T11:26:11Z",
+                        "url": "https://forge.typo3.org/issues/111731",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 110142,
+                        "subject": "Workspace: l18n_parent change cannot be published",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "Workspaces",
+                        "reportedBy": "Philipp Kitzberger",
+                        "assignedTo": "",
+                        "createdOn": "2026-07-02T09:03:50Z",
+                        "updatedOn": "2026-12-05T10:57:31Z",
+                        "url": "https://forge.typo3.org/issues/110142",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    }
+                ],
+                "readAt": "2026-12-05T13:26:27Z",
                 "unavailable": null,
                 "owed": [
-                    "What no wording of the report reaches is enumerated instead: backlog \"newest\" with createdSince from the day the defect could first have been reported, and limit 50. Add category in your own words — \"import export\", \"rte\" — only where the area is certain: thousands of the open bugs carry no Category at all, and an area filter reaches none of them.",
-                    "Those subjects settle whether somebody already reported this where total and the rows agree, and are the recent end of a larger set where they do not — narrow the window until they do.",
-                    "Where the words are a person, pass them as reportedBy or assignedTo with backlog."
+                    "Read one whole by passing its number as issue.",
+                    "Where those words are a person's name, this is the issues that mention them and not the issues that are theirs: pass the name as reportedBy or assignedTo with backlog for that, which is a different set and regularly two orders of magnitude larger."
                 ]
             }
 
@@ -717,25 +1028,66 @@ Called with:
 
         .. code-block:: text
 
-            TYPO3 issue tracker: no issue matches "" at https://forge.typo3.org.
-            These words matched nothing, which is not that nobody reported it: an issue worded differently is invisible to a full-text search.
-            Every word has to be in the same issue, so one word nobody wrote empties the answer whatever else is in it.
-            Ask again with the two or three words that name the subject: a term nobody would have written — a method name, a class — is regularly the one that emptied it.
-            What no wording of the report reaches is enumerated instead: backlog "newest" with createdSince from the day the defect could first have been reported, and limit 50. Add category in your own words — "import export", "rte" — only where the area is certain: thousands of the open bugs carry no Category at all, and an area filter reaches none of them.
-            Those subjects settle whether somebody already reported this where total and the rows agree, and are the recent end of a larger set where they do not — narrow the window until they do.
-            Where the words are a person, pass them as reportedBy or assignedTo with backlog.
+            TYPO3 issue tracker: 15 issues match ""
+            A full-text match over subject, description and comments, on any of the words with their stems, ranked by Forger's relevance. Another wording finds another set, so this is which issues mention it rather than which one it duplicates. Read one whole by passing its number as issue.
+            Where those words are a person's name, this is the issues that mention them and not the issues that are theirs: pass the name as reportedBy or assignedTo with backlog for that, which is a different set and regularly two orders of magnitude larger.
+
+            ## #107184 Soft Reference Parser handle links of type external wrong
+            Bug · Under Review · filed by Daniel Siepmann · filed 2025-07-31 · last touched 2026-12-05 · https://forge.typo3.org/issues/107184
+
+            ## #111740 Token IDs of the URL soft reference parser do not depend on the record
+            Bug · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111740
+
+            ## #111739 Deprecate the array representation of soft reference parser results
+            Task · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111739
+
+            ## #111738 Replace soft reference tokens with SoftReference objects in impexp and lowlevel
+            Task · New · Import/Export (T3D) · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111738
+
+            ## #111737 Pass soft references as objects to link types of linkvalidator
+            Feature · New · Linkvalidator · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111737
+
+            ## #111736 Provide soft references as objects in AppendLinkHandlerElementsEvent
+            Feature · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111736
+
+            ## #111730 Provide soft references as value objects
+            Feature · Under Review · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111730
+
+            ## #85099 Attempt to delete without permission - error message shows up, but action works
+            Bug · Under Review · Pagetree · filed by Ralf Merz · filed 2018-05-28 · last touched 2026-12-05 · https://forge.typo3.org/issues/85099
+
+            ## #111734 Add StoreSubmission finisher
+            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111734
+
+            ## #111735 Backend module "Form submissions"
+            Feature · New · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111735
+
+            ## #111733 Store form submissions and list them in the backend
+            Epic · New · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111733
+
+            ## #111659 Prevent restoring form definitions via DataHandler undelete
+            Bug · Under Review · Form Framework · filed by Torben Hansen · filed 2026-11-29 · last touched 2026-12-05 · https://forge.typo3.org/issues/111659
+
+            ## #85772 EXT:form SaveToDatabaseFinisher cannot handle multi value fields
+            Bug · Under Review · Form Framework · filed by Vasyl Mosiychuk · filed 2018-08-07 · last touched 2026-12-05 · https://forge.typo3.org/issues/85772
+
+            ## #111731 Allow disabling and enabling steps in the form editor
+            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111731
+
+            ## #110142 Workspace: l18n_parent change cannot be published
+            Bug · Under Review · Workspaces · filed by Philipp Kitzberger · filed 2026-07-02 · last touched 2026-12-05 · https://forge.typo3.org/issues/110142
 
     .. tab:: Data
 
         .. code-block:: json
 
             {
-                "status": "empty",
-                "source": "https://forge.typo3.org",
-                "url": "https://forge.typo3.org/search.json?q=&issues=1&limit=15",
+                "status": "answered",
+                "source": "https://forger.typo3.com",
+                "url": "https://forger.typo3.com/api/v1/issues?q=&status=all&limit=15",
                 "query": "",
                 "placedAgainst": "",
-                "total": 0,
+                "total": 61398,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [],
@@ -743,13 +1095,283 @@ Called with:
                 "breakdown": null,
                 "wordsScan": null,
                 "issue": null,
-                "results": [],
-                "readAt": "2026-10-28T17:31:14Z",
+                "results": [
+                    {
+                        "issue": 107184,
+                        "subject": "Soft Reference Parser handle links of type external wrong",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "Daniel Siepmann",
+                        "assignedTo": "",
+                        "createdOn": "2025-07-31T08:57:05Z",
+                        "updatedOn": "2026-12-05T13:11:22Z",
+                        "url": "https://forge.typo3.org/issues/107184",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111740,
+                        "subject": "Token IDs of the URL soft reference parser do not depend on the record",
+                        "tracker": "Bug",
+                        "status": "New",
+                        "category": "DataHandler aka TCEmain",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T12:53:08Z",
+                        "updatedOn": "2026-12-05T12:53:08Z",
+                        "url": "https://forge.typo3.org/issues/111740",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111739,
+                        "subject": "Deprecate the array representation of soft reference parser results",
+                        "tracker": "Task",
+                        "status": "New",
+                        "category": "DataHandler aka TCEmain",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T12:53:07Z",
+                        "updatedOn": "2026-12-05T12:53:07Z",
+                        "url": "https://forge.typo3.org/issues/111739",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111738,
+                        "subject": "Replace soft reference tokens with SoftReference objects in impexp and lowlevel",
+                        "tracker": "Task",
+                        "status": "New",
+                        "category": "Import/Export (T3D)",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T12:53:07Z",
+                        "updatedOn": "2026-12-05T12:53:07Z",
+                        "url": "https://forge.typo3.org/issues/111738",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111737,
+                        "subject": "Pass soft references as objects to link types of linkvalidator",
+                        "tracker": "Feature",
+                        "status": "New",
+                        "category": "Linkvalidator",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T12:52:24Z",
+                        "updatedOn": "2026-12-05T12:52:24Z",
+                        "url": "https://forge.typo3.org/issues/111737",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111736,
+                        "subject": "Provide soft references as objects in AppendLinkHandlerElementsEvent",
+                        "tracker": "Feature",
+                        "status": "New",
+                        "category": "DataHandler aka TCEmain",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T12:52:21Z",
+                        "updatedOn": "2026-12-05T12:52:21Z",
+                        "url": "https://forge.typo3.org/issues/111736",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111730,
+                        "subject": "Provide soft references as value objects",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "DataHandler aka TCEmain",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T10:20:14Z",
+                        "updatedOn": "2026-12-05T12:51:55Z",
+                        "url": "https://forge.typo3.org/issues/111730",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 85099,
+                        "subject": "Attempt to delete without permission - error message shows up, but action works",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "Pagetree",
+                        "reportedBy": "Ralf Merz",
+                        "assignedTo": "",
+                        "createdOn": "2018-05-28T16:39:35Z",
+                        "updatedOn": "2026-12-05T12:51:46Z",
+                        "url": "https://forge.typo3.org/issues/85099",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111734,
+                        "subject": "Add StoreSubmission finisher",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T12:32:13Z",
+                        "updatedOn": "2026-12-05T12:44:06Z",
+                        "url": "https://forge.typo3.org/issues/111734",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111735,
+                        "subject": "Backend module \"Form submissions\"",
+                        "tracker": "Feature",
+                        "status": "New",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T12:42:05Z",
+                        "updatedOn": "2026-12-05T12:42:05Z",
+                        "url": "https://forge.typo3.org/issues/111735",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111733,
+                        "subject": "Store form submissions and list them in the backend",
+                        "tracker": "Epic",
+                        "status": "New",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T12:23:53Z",
+                        "updatedOn": "2026-12-05T12:42:05Z",
+                        "url": "https://forge.typo3.org/issues/111733",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111659,
+                        "subject": "Prevent restoring form definitions via DataHandler undelete",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Torben Hansen",
+                        "assignedTo": "",
+                        "createdOn": "2026-11-29T16:21:06Z",
+                        "updatedOn": "2026-12-05T12:01:00Z",
+                        "url": "https://forge.typo3.org/issues/111659",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 85772,
+                        "subject": "EXT:form SaveToDatabaseFinisher cannot handle multi value fields",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Vasyl Mosiychuk",
+                        "assignedTo": "",
+                        "createdOn": "2018-08-07T13:42:20Z",
+                        "updatedOn": "2026-12-05T11:52:26Z",
+                        "url": "https://forge.typo3.org/issues/85772",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111731,
+                        "subject": "Allow disabling and enabling steps in the form editor",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T10:21:43Z",
+                        "updatedOn": "2026-12-05T11:26:11Z",
+                        "url": "https://forge.typo3.org/issues/111731",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 110142,
+                        "subject": "Workspace: l18n_parent change cannot be published",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "Workspaces",
+                        "reportedBy": "Philipp Kitzberger",
+                        "assignedTo": "",
+                        "createdOn": "2026-07-02T09:03:50Z",
+                        "updatedOn": "2026-12-05T10:57:31Z",
+                        "url": "https://forge.typo3.org/issues/110142",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    }
+                ],
+                "readAt": "2026-12-05T13:26:27Z",
                 "unavailable": null,
                 "owed": [
-                    "What no wording of the report reaches is enumerated instead: backlog \"newest\" with createdSince from the day the defect could first have been reported, and limit 50. Add category in your own words — \"import export\", \"rte\" — only where the area is certain: thousands of the open bugs carry no Category at all, and an area filter reaches none of them.",
-                    "Those subjects settle whether somebody already reported this where total and the rows agree, and are the recent end of a larger set where they do not — narrow the window until they do.",
-                    "Where the words are a person, pass them as reportedBy or assignedTo with backlog."
+                    "Read one whole by passing its number as issue.",
+                    "Where those words are a person's name, this is the issues that mention them and not the issues that are theirs: pass the name as reportedBy or assignedTo with backlog for that, which is a different set and regularly two orders of magnitude larger."
                 ]
             }
 
@@ -771,25 +1393,66 @@ Called with:
 
         .. code-block:: text
 
-            TYPO3 issue tracker: no issue matches "" at https://forge.typo3.org.
-            These words matched nothing, which is not that nobody reported it: an issue worded differently is invisible to a full-text search.
-            Every word has to be in the same issue, so one word nobody wrote empties the answer whatever else is in it.
-            Ask again with the two or three words that name the subject: a term nobody would have written — a method name, a class — is regularly the one that emptied it.
-            What no wording of the report reaches is enumerated instead: backlog "newest" with createdSince from the day the defect could first have been reported, and limit 50. Add category in your own words — "import export", "rte" — only where the area is certain: thousands of the open bugs carry no Category at all, and an area filter reaches none of them.
-            Those subjects settle whether somebody already reported this where total and the rows agree, and are the recent end of a larger set where they do not — narrow the window until they do.
-            Where the words are a person, pass them as reportedBy or assignedTo with backlog.
+            TYPO3 issue tracker: 15 issues match ""
+            A full-text match over subject, description and comments, on any of the words with their stems, ranked by Forger's relevance. Another wording finds another set, so this is which issues mention it rather than which one it duplicates. Read one whole by passing its number as issue.
+            Where those words are a person's name, this is the issues that mention them and not the issues that are theirs: pass the name as reportedBy or assignedTo with backlog for that, which is a different set and regularly two orders of magnitude larger.
+
+            ## #107184 Soft Reference Parser handle links of type external wrong
+            Bug · Under Review · filed by Daniel Siepmann · filed 2025-07-31 · last touched 2026-12-05 · https://forge.typo3.org/issues/107184
+
+            ## #111740 Token IDs of the URL soft reference parser do not depend on the record
+            Bug · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111740
+
+            ## #111739 Deprecate the array representation of soft reference parser results
+            Task · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111739
+
+            ## #111738 Replace soft reference tokens with SoftReference objects in impexp and lowlevel
+            Task · New · Import/Export (T3D) · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111738
+
+            ## #111737 Pass soft references as objects to link types of linkvalidator
+            Feature · New · Linkvalidator · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111737
+
+            ## #111736 Provide soft references as objects in AppendLinkHandlerElementsEvent
+            Feature · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111736
+
+            ## #111730 Provide soft references as value objects
+            Feature · Under Review · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111730
+
+            ## #85099 Attempt to delete without permission - error message shows up, but action works
+            Bug · Under Review · Pagetree · filed by Ralf Merz · filed 2018-05-28 · last touched 2026-12-05 · https://forge.typo3.org/issues/85099
+
+            ## #111734 Add StoreSubmission finisher
+            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111734
+
+            ## #111735 Backend module "Form submissions"
+            Feature · New · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111735
+
+            ## #111733 Store form submissions and list them in the backend
+            Epic · New · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111733
+
+            ## #111659 Prevent restoring form definitions via DataHandler undelete
+            Bug · Under Review · Form Framework · filed by Torben Hansen · filed 2026-11-29 · last touched 2026-12-05 · https://forge.typo3.org/issues/111659
+
+            ## #85772 EXT:form SaveToDatabaseFinisher cannot handle multi value fields
+            Bug · Under Review · Form Framework · filed by Vasyl Mosiychuk · filed 2018-08-07 · last touched 2026-12-05 · https://forge.typo3.org/issues/85772
+
+            ## #111731 Allow disabling and enabling steps in the form editor
+            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111731
+
+            ## #110142 Workspace: l18n_parent change cannot be published
+            Bug · Under Review · Workspaces · filed by Philipp Kitzberger · filed 2026-07-02 · last touched 2026-12-05 · https://forge.typo3.org/issues/110142
 
     .. tab:: Data
 
         .. code-block:: json
 
             {
-                "status": "empty",
-                "source": "https://forge.typo3.org",
-                "url": "https://forge.typo3.org/search.json?q=&issues=1&limit=15",
+                "status": "answered",
+                "source": "https://forger.typo3.com",
+                "url": "https://forger.typo3.com/api/v1/issues?q=&status=all&limit=15",
                 "query": "",
                 "placedAgainst": "",
-                "total": 0,
+                "total": 61398,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [],
@@ -797,13 +1460,283 @@ Called with:
                 "breakdown": null,
                 "wordsScan": null,
                 "issue": null,
-                "results": [],
-                "readAt": "2026-10-28T17:31:14Z",
+                "results": [
+                    {
+                        "issue": 107184,
+                        "subject": "Soft Reference Parser handle links of type external wrong",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "Daniel Siepmann",
+                        "assignedTo": "",
+                        "createdOn": "2025-07-31T08:57:05Z",
+                        "updatedOn": "2026-12-05T13:11:22Z",
+                        "url": "https://forge.typo3.org/issues/107184",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111740,
+                        "subject": "Token IDs of the URL soft reference parser do not depend on the record",
+                        "tracker": "Bug",
+                        "status": "New",
+                        "category": "DataHandler aka TCEmain",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T12:53:08Z",
+                        "updatedOn": "2026-12-05T12:53:08Z",
+                        "url": "https://forge.typo3.org/issues/111740",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111739,
+                        "subject": "Deprecate the array representation of soft reference parser results",
+                        "tracker": "Task",
+                        "status": "New",
+                        "category": "DataHandler aka TCEmain",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T12:53:07Z",
+                        "updatedOn": "2026-12-05T12:53:07Z",
+                        "url": "https://forge.typo3.org/issues/111739",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111738,
+                        "subject": "Replace soft reference tokens with SoftReference objects in impexp and lowlevel",
+                        "tracker": "Task",
+                        "status": "New",
+                        "category": "Import/Export (T3D)",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T12:53:07Z",
+                        "updatedOn": "2026-12-05T12:53:07Z",
+                        "url": "https://forge.typo3.org/issues/111738",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111737,
+                        "subject": "Pass soft references as objects to link types of linkvalidator",
+                        "tracker": "Feature",
+                        "status": "New",
+                        "category": "Linkvalidator",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T12:52:24Z",
+                        "updatedOn": "2026-12-05T12:52:24Z",
+                        "url": "https://forge.typo3.org/issues/111737",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111736,
+                        "subject": "Provide soft references as objects in AppendLinkHandlerElementsEvent",
+                        "tracker": "Feature",
+                        "status": "New",
+                        "category": "DataHandler aka TCEmain",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T12:52:21Z",
+                        "updatedOn": "2026-12-05T12:52:21Z",
+                        "url": "https://forge.typo3.org/issues/111736",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111730,
+                        "subject": "Provide soft references as value objects",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "DataHandler aka TCEmain",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T10:20:14Z",
+                        "updatedOn": "2026-12-05T12:51:55Z",
+                        "url": "https://forge.typo3.org/issues/111730",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 85099,
+                        "subject": "Attempt to delete without permission - error message shows up, but action works",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "Pagetree",
+                        "reportedBy": "Ralf Merz",
+                        "assignedTo": "",
+                        "createdOn": "2018-05-28T16:39:35Z",
+                        "updatedOn": "2026-12-05T12:51:46Z",
+                        "url": "https://forge.typo3.org/issues/85099",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111734,
+                        "subject": "Add StoreSubmission finisher",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T12:32:13Z",
+                        "updatedOn": "2026-12-05T12:44:06Z",
+                        "url": "https://forge.typo3.org/issues/111734",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111735,
+                        "subject": "Backend module \"Form submissions\"",
+                        "tracker": "Feature",
+                        "status": "New",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T12:42:05Z",
+                        "updatedOn": "2026-12-05T12:42:05Z",
+                        "url": "https://forge.typo3.org/issues/111735",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111733,
+                        "subject": "Store form submissions and list them in the backend",
+                        "tracker": "Epic",
+                        "status": "New",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T12:23:53Z",
+                        "updatedOn": "2026-12-05T12:42:05Z",
+                        "url": "https://forge.typo3.org/issues/111733",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111659,
+                        "subject": "Prevent restoring form definitions via DataHandler undelete",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Torben Hansen",
+                        "assignedTo": "",
+                        "createdOn": "2026-11-29T16:21:06Z",
+                        "updatedOn": "2026-12-05T12:01:00Z",
+                        "url": "https://forge.typo3.org/issues/111659",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 85772,
+                        "subject": "EXT:form SaveToDatabaseFinisher cannot handle multi value fields",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Vasyl Mosiychuk",
+                        "assignedTo": "",
+                        "createdOn": "2018-08-07T13:42:20Z",
+                        "updatedOn": "2026-12-05T11:52:26Z",
+                        "url": "https://forge.typo3.org/issues/85772",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111731,
+                        "subject": "Allow disabling and enabling steps in the form editor",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T10:21:43Z",
+                        "updatedOn": "2026-12-05T11:26:11Z",
+                        "url": "https://forge.typo3.org/issues/111731",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 110142,
+                        "subject": "Workspace: l18n_parent change cannot be published",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "Workspaces",
+                        "reportedBy": "Philipp Kitzberger",
+                        "assignedTo": "",
+                        "createdOn": "2026-07-02T09:03:50Z",
+                        "updatedOn": "2026-12-05T10:57:31Z",
+                        "url": "https://forge.typo3.org/issues/110142",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    }
+                ],
+                "readAt": "2026-12-05T13:26:27Z",
                 "unavailable": null,
                 "owed": [
-                    "What no wording of the report reaches is enumerated instead: backlog \"newest\" with createdSince from the day the defect could first have been reported, and limit 50. Add category in your own words — \"import export\", \"rte\" — only where the area is certain: thousands of the open bugs carry no Category at all, and an area filter reaches none of them.",
-                    "Those subjects settle whether somebody already reported this where total and the rows agree, and are the recent end of a larger set where they do not — narrow the window until they do.",
-                    "Where the words are a person, pass them as reportedBy or assignedTo with backlog."
+                    "Read one whole by passing its number as issue.",
+                    "Where those words are a person's name, this is the issues that mention them and not the issues that are theirs: pass the name as reportedBy or assignedTo with backlog for that, which is a different set and regularly two orders of magnitude larger."
                 ]
             }
 
@@ -824,25 +1757,66 @@ Called with:
 
         .. code-block:: text
 
-            TYPO3 issue tracker: no issue matches "" at https://forge.typo3.org.
-            These words matched nothing, which is not that nobody reported it: an issue worded differently is invisible to a full-text search.
-            Every word has to be in the same issue, so one word nobody wrote empties the answer whatever else is in it.
-            Ask again with the two or three words that name the subject: a term nobody would have written — a method name, a class — is regularly the one that emptied it.
-            What no wording of the report reaches is enumerated instead: backlog "newest" with createdSince from the day the defect could first have been reported, and limit 50. Add category in your own words — "import export", "rte" — only where the area is certain: thousands of the open bugs carry no Category at all, and an area filter reaches none of them.
-            Those subjects settle whether somebody already reported this where total and the rows agree, and are the recent end of a larger set where they do not — narrow the window until they do.
-            Where the words are a person, pass them as reportedBy or assignedTo with backlog.
+            TYPO3 issue tracker: 15 issues match ""
+            A full-text match over subject, description and comments, on any of the words with their stems, ranked by Forger's relevance. Another wording finds another set, so this is which issues mention it rather than which one it duplicates. Read one whole by passing its number as issue.
+            Where those words are a person's name, this is the issues that mention them and not the issues that are theirs: pass the name as reportedBy or assignedTo with backlog for that, which is a different set and regularly two orders of magnitude larger.
+
+            ## #107184 Soft Reference Parser handle links of type external wrong
+            Bug · Under Review · filed by Daniel Siepmann · filed 2025-07-31 · last touched 2026-12-05 · https://forge.typo3.org/issues/107184
+
+            ## #111740 Token IDs of the URL soft reference parser do not depend on the record
+            Bug · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111740
+
+            ## #111739 Deprecate the array representation of soft reference parser results
+            Task · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111739
+
+            ## #111738 Replace soft reference tokens with SoftReference objects in impexp and lowlevel
+            Task · New · Import/Export (T3D) · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111738
+
+            ## #111737 Pass soft references as objects to link types of linkvalidator
+            Feature · New · Linkvalidator · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111737
+
+            ## #111736 Provide soft references as objects in AppendLinkHandlerElementsEvent
+            Feature · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111736
+
+            ## #111730 Provide soft references as value objects
+            Feature · Under Review · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111730
+
+            ## #85099 Attempt to delete without permission - error message shows up, but action works
+            Bug · Under Review · Pagetree · filed by Ralf Merz · filed 2018-05-28 · last touched 2026-12-05 · https://forge.typo3.org/issues/85099
+
+            ## #111734 Add StoreSubmission finisher
+            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111734
+
+            ## #111735 Backend module "Form submissions"
+            Feature · New · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111735
+
+            ## #111733 Store form submissions and list them in the backend
+            Epic · New · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111733
+
+            ## #111659 Prevent restoring form definitions via DataHandler undelete
+            Bug · Under Review · Form Framework · filed by Torben Hansen · filed 2026-11-29 · last touched 2026-12-05 · https://forge.typo3.org/issues/111659
+
+            ## #85772 EXT:form SaveToDatabaseFinisher cannot handle multi value fields
+            Bug · Under Review · Form Framework · filed by Vasyl Mosiychuk · filed 2018-08-07 · last touched 2026-12-05 · https://forge.typo3.org/issues/85772
+
+            ## #111731 Allow disabling and enabling steps in the form editor
+            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111731
+
+            ## #110142 Workspace: l18n_parent change cannot be published
+            Bug · Under Review · Workspaces · filed by Philipp Kitzberger · filed 2026-07-02 · last touched 2026-12-05 · https://forge.typo3.org/issues/110142
 
     .. tab:: Data
 
         .. code-block:: json
 
             {
-                "status": "empty",
-                "source": "https://forge.typo3.org",
-                "url": "https://forge.typo3.org/search.json?q=&issues=1&limit=15",
+                "status": "answered",
+                "source": "https://forger.typo3.com",
+                "url": "https://forger.typo3.com/api/v1/issues?q=&status=all&limit=15",
                 "query": "",
                 "placedAgainst": "",
-                "total": 0,
+                "total": 61398,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [],
@@ -850,13 +1824,283 @@ Called with:
                 "breakdown": null,
                 "wordsScan": null,
                 "issue": null,
-                "results": [],
-                "readAt": "2026-10-28T17:31:14Z",
+                "results": [
+                    {
+                        "issue": 107184,
+                        "subject": "Soft Reference Parser handle links of type external wrong",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "Daniel Siepmann",
+                        "assignedTo": "",
+                        "createdOn": "2025-07-31T08:57:05Z",
+                        "updatedOn": "2026-12-05T13:11:22Z",
+                        "url": "https://forge.typo3.org/issues/107184",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111740,
+                        "subject": "Token IDs of the URL soft reference parser do not depend on the record",
+                        "tracker": "Bug",
+                        "status": "New",
+                        "category": "DataHandler aka TCEmain",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T12:53:08Z",
+                        "updatedOn": "2026-12-05T12:53:08Z",
+                        "url": "https://forge.typo3.org/issues/111740",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111739,
+                        "subject": "Deprecate the array representation of soft reference parser results",
+                        "tracker": "Task",
+                        "status": "New",
+                        "category": "DataHandler aka TCEmain",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T12:53:07Z",
+                        "updatedOn": "2026-12-05T12:53:07Z",
+                        "url": "https://forge.typo3.org/issues/111739",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111738,
+                        "subject": "Replace soft reference tokens with SoftReference objects in impexp and lowlevel",
+                        "tracker": "Task",
+                        "status": "New",
+                        "category": "Import/Export (T3D)",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T12:53:07Z",
+                        "updatedOn": "2026-12-05T12:53:07Z",
+                        "url": "https://forge.typo3.org/issues/111738",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111737,
+                        "subject": "Pass soft references as objects to link types of linkvalidator",
+                        "tracker": "Feature",
+                        "status": "New",
+                        "category": "Linkvalidator",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T12:52:24Z",
+                        "updatedOn": "2026-12-05T12:52:24Z",
+                        "url": "https://forge.typo3.org/issues/111737",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111736,
+                        "subject": "Provide soft references as objects in AppendLinkHandlerElementsEvent",
+                        "tracker": "Feature",
+                        "status": "New",
+                        "category": "DataHandler aka TCEmain",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T12:52:21Z",
+                        "updatedOn": "2026-12-05T12:52:21Z",
+                        "url": "https://forge.typo3.org/issues/111736",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111730,
+                        "subject": "Provide soft references as value objects",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "DataHandler aka TCEmain",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T10:20:14Z",
+                        "updatedOn": "2026-12-05T12:51:55Z",
+                        "url": "https://forge.typo3.org/issues/111730",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 85099,
+                        "subject": "Attempt to delete without permission - error message shows up, but action works",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "Pagetree",
+                        "reportedBy": "Ralf Merz",
+                        "assignedTo": "",
+                        "createdOn": "2018-05-28T16:39:35Z",
+                        "updatedOn": "2026-12-05T12:51:46Z",
+                        "url": "https://forge.typo3.org/issues/85099",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111734,
+                        "subject": "Add StoreSubmission finisher",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T12:32:13Z",
+                        "updatedOn": "2026-12-05T12:44:06Z",
+                        "url": "https://forge.typo3.org/issues/111734",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111735,
+                        "subject": "Backend module \"Form submissions\"",
+                        "tracker": "Feature",
+                        "status": "New",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T12:42:05Z",
+                        "updatedOn": "2026-12-05T12:42:05Z",
+                        "url": "https://forge.typo3.org/issues/111735",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111733,
+                        "subject": "Store form submissions and list them in the backend",
+                        "tracker": "Epic",
+                        "status": "New",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T12:23:53Z",
+                        "updatedOn": "2026-12-05T12:42:05Z",
+                        "url": "https://forge.typo3.org/issues/111733",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111659,
+                        "subject": "Prevent restoring form definitions via DataHandler undelete",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Torben Hansen",
+                        "assignedTo": "",
+                        "createdOn": "2026-11-29T16:21:06Z",
+                        "updatedOn": "2026-12-05T12:01:00Z",
+                        "url": "https://forge.typo3.org/issues/111659",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 85772,
+                        "subject": "EXT:form SaveToDatabaseFinisher cannot handle multi value fields",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Vasyl Mosiychuk",
+                        "assignedTo": "",
+                        "createdOn": "2018-08-07T13:42:20Z",
+                        "updatedOn": "2026-12-05T11:52:26Z",
+                        "url": "https://forge.typo3.org/issues/85772",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111731,
+                        "subject": "Allow disabling and enabling steps in the form editor",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T10:21:43Z",
+                        "updatedOn": "2026-12-05T11:26:11Z",
+                        "url": "https://forge.typo3.org/issues/111731",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 110142,
+                        "subject": "Workspace: l18n_parent change cannot be published",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "Workspaces",
+                        "reportedBy": "Philipp Kitzberger",
+                        "assignedTo": "",
+                        "createdOn": "2026-07-02T09:03:50Z",
+                        "updatedOn": "2026-12-05T10:57:31Z",
+                        "url": "https://forge.typo3.org/issues/110142",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    }
+                ],
+                "readAt": "2026-12-05T13:26:27Z",
                 "unavailable": null,
                 "owed": [
-                    "What no wording of the report reaches is enumerated instead: backlog \"newest\" with createdSince from the day the defect could first have been reported, and limit 50. Add category in your own words — \"import export\", \"rte\" — only where the area is certain: thousands of the open bugs carry no Category at all, and an area filter reaches none of them.",
-                    "Those subjects settle whether somebody already reported this where total and the rows agree, and are the recent end of a larger set where they do not — narrow the window until they do.",
-                    "Where the words are a person, pass them as reportedBy or assignedTo with backlog."
+                    "Read one whole by passing its number as issue.",
+                    "Where those words are a person's name, this is the issues that mention them and not the issues that are theirs: pass the name as reportedBy or assignedTo with backlog for that, which is a different set and regularly two orders of magnitude larger."
                 ]
             }
 
@@ -879,17 +2123,17 @@ Called with:
         .. code-block:: text
 
             TYPO3 issue tracker: 3 issues match "cache busting"
-            A full-text match over subject, description and comments, in the tracker's own order and unranked. Another wording finds another set, so this is which issues mention it rather than which one it duplicates. Read one whole by passing its number as issue.
+            A full-text match over subject, description and comments, on any of the words with their stems, ranked by Forger's relevance. Another wording finds another set, so this is which issues mention it rather than which one it duplicates. Read one whole by passing its number as issue.
             Where those words are a person's name, this is the issues that mention them and not the issues that are theirs: pass the name as reportedBy or assignedTo with backlog for that, which is a different set and regularly two orders of magnitude larger.
 
-            ## #110991 Register default frontend JavaScript directly
-            Task · Under Review · filed by Wouter Wolters · assigned to Wouter Wolters · filed 2026-10-09 · last touched 2026-10-09 · https://forge.typo3.org/issues/110991
-
-            ## #107904 Cache-busting applied to folder paths
-            Bug · Closed · Frontend · filed by Simon Praetorius · filed 2025-10-29 · last touched 2025-12-02 · https://forge.typo3.org/issues/107904
+            ## #105403 f:image and cache busting issue
+            Bug · Closed · Fluid · filed by Frank Nägler · filed 2024-10-23 · last touched 2026-11-14 · https://forge.typo3.org/issues/105403
 
             ## #107869 Add option to not add cache busting to generated URIs
             Bug · Closed · filed by Helmut Hummel · filed 2025-10-27 · last touched 2025-12-02 · https://forge.typo3.org/issues/107869
+
+            ## #107904 Cache-busting applied to folder paths
+            Bug · Closed · Frontend · filed by Simon Praetorius · filed 2025-10-29 · last touched 2025-12-02 · https://forge.typo3.org/issues/107904
 
     .. tab:: Data
 
@@ -897,11 +2141,11 @@ Called with:
 
             {
                 "status": "answered",
-                "source": "https://forge.typo3.org",
-                "url": "https://forge.typo3.org/search.json?q=cache%20busting&issues=1&limit=3",
+                "source": "https://forger.typo3.com",
+                "url": "https://forger.typo3.com/api/v1/issues?q=cache+busting&status=all&limit=3",
                 "query": "cache busting",
                 "placedAgainst": "",
-                "total": 16,
+                "total": 3295,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [],
@@ -911,34 +2155,16 @@ Called with:
                 "issue": null,
                 "results": [
                     {
-                        "issue": 110991,
-                        "subject": "Register default frontend JavaScript directly",
-                        "tracker": "Task",
-                        "status": "Under Review",
-                        "category": "",
-                        "reportedBy": "Wouter Wolters",
-                        "assignedTo": "Wouter Wolters",
-                        "createdOn": "2026-10-09T16:40:20Z",
-                        "updatedOn": "2026-10-09T16:40:36Z",
-                        "url": "https://forge.typo3.org/issues/110991",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 107904,
-                        "subject": "Cache-busting applied to folder paths",
+                        "issue": 105403,
+                        "subject": "f:image and cache busting issue",
                         "tracker": "Bug",
                         "status": "Closed",
-                        "category": "Frontend",
-                        "reportedBy": "Simon Praetorius",
+                        "category": "Fluid",
+                        "reportedBy": "Frank Nägler",
                         "assignedTo": "",
-                        "createdOn": "2025-10-29T11:00:18Z",
-                        "updatedOn": "2025-12-02T12:04:43Z",
-                        "url": "https://forge.typo3.org/issues/107904",
+                        "createdOn": "2024-10-23T08:42:11Z",
+                        "updatedOn": "2026-11-14T18:22:49Z",
+                        "url": "https://forge.typo3.org/issues/105403",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -963,9 +2189,27 @@ Called with:
                         "cites": [],
                         "lastNoteOn": "",
                         "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 107904,
+                        "subject": "Cache-busting applied to folder paths",
+                        "tracker": "Bug",
+                        "status": "Closed",
+                        "category": "Frontend",
+                        "reportedBy": "Simon Praetorius",
+                        "assignedTo": "",
+                        "createdOn": "2025-10-29T11:00:18Z",
+                        "updatedOn": "2025-12-02T12:04:43Z",
+                        "url": "https://forge.typo3.org/issues/107904",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-10-28T17:31:14Z",
+                "readAt": "2026-12-05T13:26:27Z",
                 "unavailable": null,
                 "owed": [
                     "Read one whole by passing its number as issue.",
@@ -990,9 +2234,9 @@ Called with:
 
         .. code-block:: text
 
-            TYPO3 issue tracker: no issue matches "quantumflux transponder" at https://forge.typo3.org.
+            TYPO3 issue tracker: no issue matches "quantumflux transponder" at https://forger.typo3.com.
             These words matched nothing, which is not that nobody reported it: an issue worded differently is invisible to a full-text search.
-            Every word has to be in the same issue, so one word nobody wrote empties the answer whatever else is in it.
+            Forger finds any of the words with their stems, so no word of the query is in any issue it contains.
             Asked one word at a time: "quantumflux" reaches 0 · "transponder" reaches 0.
             No issue on the tracker carries "quantumflux" or "transponder". A query one of them is in is empty whatever else is in it, so drop them.
             What no wording of the report reaches is enumerated instead: backlog "newest" with createdSince from the day the defect could first have been reported, and limit 50. Add category in your own words — "import export", "rte" — only where the area is certain: thousands of the open bugs carry no Category at all, and an area filter reaches none of them.
@@ -1005,8 +2249,8 @@ Called with:
 
             {
                 "status": "empty",
-                "source": "https://forge.typo3.org",
-                "url": "https://forge.typo3.org/search.json?q=quantumflux%20transponder&issues=1&limit=15",
+                "source": "https://forger.typo3.com",
+                "url": "https://forger.typo3.com/api/v1/issues?q=quantumflux+transponder&status=all&limit=15",
                 "query": "quantumflux transponder",
                 "placedAgainst": "",
                 "total": 0,
@@ -1027,7 +2271,7 @@ Called with:
                 "wordsScan": null,
                 "issue": null,
                 "results": [],
-                "readAt": "2026-10-28T17:31:17Z",
+                "readAt": "2026-12-05T13:26:27Z",
                 "unavailable": null,
                 "owed": [
                     "What no wording of the report reaches is enumerated instead: backlog \"newest\" with createdSince from the day the defect could first have been reported, and limit 50. Add category in your own words — \"import export\", \"rte\" — only where the area is certain: thousands of the open bugs carry no Category at all, and an area filter reaches none of them.",
@@ -1053,58 +2297,350 @@ Called with:
 
         .. code-block:: text
 
-            TYPO3 issue tracker: no issue matches "file renderer RendererRegistry FileRendererInterface" at https://forge.typo3.org.
-            These words matched nothing, which is not that nobody reported it: an issue worded differently is invisible to a full-text search.
-            Every word has to be in the same issue, so one word nobody wrote empties the answer whatever else is in it.
-            Asked one word at a time: "file" reaches 14096 · "renderer" reaches 1197 · "RendererRegistry" reaches 5 · "FileRendererInterface" reaches 0.
-            No issue on the tracker carries "FileRendererInterface". A query it is in is empty whatever else is in it, so drop it.
-            "RendererRegistry" is the narrowest of the rest and reaches something: ask it on its own, then read the subjects.
-            What no wording of the report reaches is enumerated instead: backlog "newest" with createdSince from the day the defect could first have been reported, and limit 50. Add category in your own words — "import export", "rte" — only where the area is certain: thousands of the open bugs carry no Category at all, and an area filter reaches none of them.
-            Those subjects settle whether somebody already reported this where total and the rows agree, and are the recent end of a larger set where they do not — narrow the window until they do.
-            Where the words are a person, pass them as reportedBy or assignedTo with backlog.
+            TYPO3 issue tracker: 15 issues match "file renderer RendererRegistry FileRendererInterface"
+            A full-text match over subject, description and comments, on any of the words with their stems, ranked by Forger's relevance. Another wording finds another set, so this is which issues mention it rather than which one it duplicates. Read one whole by passing its number as issue.
+            Where those words are a person's name, this is the issues that mention them and not the issues that are theirs: pass the name as reportedBy or assignedTo with backlog for that, which is a different set and regularly two orders of magnitude larger.
+
+            ## #69543 Introduce $GLOBALS['TYPO3_CONF_VARS']['SYS']['mediafile_ext']
+            Feature · Closed · filed by Frans Saris · filed 2015-09-04 · last touched 2017-10-19 · https://forge.typo3.org/issues/69543
+
+            ## #96162 Extend Video via Text&Media to accept Player Options for Youtube
+            Task · New · Backend User Interface · filed by Anja Leichsenring · filed 2021-11-30 · last touched 2026-10-17 · https://forge.typo3.org/issues/96162
+
+            ## #111258 Expose generic QR code rendering through a public API and Fluid ViewHelper
+            Feature · Closed · Fluid · filed by David R. · filed 2026-10-27 · last touched 2026-10-27 · https://forge.typo3.org/issues/111258
+
+            ## #23996 Enable FlashMessages to fade out after delay
+            Bug · Closed · filed by Steffen Gebert · filed 2010-11-09 · last touched 2014-03-06 · https://forge.typo3.org/issues/23996
+
+            ## #99028 FormDataCompiler->compile returns a string instead of an array for a select field since TYPO3 v11.5.18
+            Bug · Closed · Backend API · filed by Chris Müller · filed 2022-11-09 · last touched 2022-11-26 · https://forge.typo3.org/issues/99028
+
+            ## #86934 No rendering of audio files with "Text & Media" when they contain cover art
+            Bug · Closed · Fluid Styled Content · filed by Jeff C · filed 2018-11-15 · last touched 2020-03-08 · https://forge.typo3.org/issues/86934
+
+            ## #86021 CSV-file-upload in CE table
+            Feature · Closed · filed by Kurt Kunig · filed 2018-08-29 · last touched 2020-03-02 · https://forge.typo3.org/issues/86021
+
+            ## #71486 Empty Compressed CSS file in iframe with external file in f:be.container
+            Bug · Closed · Fluid · filed by Manuel Kammermann · assigned to Mathias Schreiber · filed 2015-11-11 · last touched 2020-03-23 · https://forge.typo3.org/issues/71486
+
+            ## #23796 PHP Fatal error in t3lib_contextmenu_renderer_Abstract::renderAction()
+            Bug · Closed · filed by Stefano Kowalke · assigned to Steffen Kamper · filed 2010-10-20 · last touched 2011-03-29 · https://forge.typo3.org/issues/23796
+
+            ## #25175 More than one Frontend RTE duplicates entire Page
+            Bug · Closed · RTE (rtehtmlarea + ckeditor) · filed by z.c · filed 2011-02-25 · last touched 2015-06-15 · https://forge.typo3.org/issues/25175
+
+            ## #89993 Add documentation about difference between ViewHelpers be.container and be.pageRenderer
+            Task · Closed · Documentation · filed by Sybille Peters · filed 2019-12-19 · last touched 2021-08-04 · https://forge.typo3.org/issues/89993
+
+            ## #86714 Upgrade Wizard in Install Tool shows HTML tag <warning>
+            Bug · Closed · Install Tool · filed by Peter Kraume · filed 2018-10-22 · last touched 2024-07-09 · https://forge.typo3.org/issues/86714
+
+            ## #80142 EXT:form - Using layout-/partial-/templateRootPaths hard to understand
+            Task · Closed · Form Framework · filed by Josef Glatz · filed 2017-03-05 · last touched 2017-10-17 · https://forge.typo3.org/issues/80142
+
+            ## #105984 Inconsistent backend preview renderer behavior
+            Bug · Rejected · Backend API · filed by Rudolf Rohaczek · filed 2025-01-23 · last touched 2025-03-24 · https://forge.typo3.org/issues/105984
+
+            ## #62184 Exception using GIFBUILDER in css_styled_content texpic renderer
+            Bug · Closed · Content Rendering · filed by René Pflamm · assigned to Xavier Perseguers · filed 2014-10-13 · last touched 2017-10-23 · https://forge.typo3.org/issues/62184
 
     .. tab:: Data
 
         .. code-block:: json
 
             {
-                "status": "empty",
-                "source": "https://forge.typo3.org",
-                "url": "https://forge.typo3.org/search.json?q=file%20renderer%20RendererRegistry%20FileRendererInterface&issues=1&limit=15",
+                "status": "answered",
+                "source": "https://forger.typo3.com",
+                "url": "https://forger.typo3.com/api/v1/issues?q=file+renderer+RendererRegistry+FileRendererInterface&status=all&limit=15",
                 "query": "file renderer RendererRegistry FileRendererInterface",
                 "placedAgainst": "",
-                "total": 0,
-                "terms": [
-                    {
-                        "term": "file",
-                        "matchCount": 14096
-                    },
-                    {
-                        "term": "renderer",
-                        "matchCount": 1197
-                    },
-                    {
-                        "term": "RendererRegistry",
-                        "matchCount": 5
-                    },
-                    {
-                        "term": "FileRendererInterface",
-                        "matchCount": 0
-                    }
-                ],
+                "total": 13833,
+                "terms": [],
                 "categories": [],
                 "categoriesUsed": [],
                 "people": [],
                 "breakdown": null,
                 "wordsScan": null,
                 "issue": null,
-                "results": [],
-                "readAt": "2026-10-28T17:31:25Z",
+                "results": [
+                    {
+                        "issue": 69543,
+                        "subject": "Introduce $GLOBALS['TYPO3_CONF_VARS']['SYS']['mediafile_ext']",
+                        "tracker": "Feature",
+                        "status": "Closed",
+                        "category": "",
+                        "reportedBy": "Frans Saris",
+                        "assignedTo": "",
+                        "createdOn": "2015-09-04T22:34:59Z",
+                        "updatedOn": "2017-10-19T21:52:21Z",
+                        "url": "https://forge.typo3.org/issues/69543",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 96162,
+                        "subject": "Extend Video via Text&Media to accept Player Options for Youtube",
+                        "tracker": "Task",
+                        "status": "New",
+                        "category": "Backend User Interface",
+                        "reportedBy": "Anja Leichsenring",
+                        "assignedTo": "",
+                        "createdOn": "2021-11-30T13:11:45Z",
+                        "updatedOn": "2026-10-17T09:45:56Z",
+                        "url": "https://forge.typo3.org/issues/96162",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111258,
+                        "subject": "Expose generic QR code rendering through a public API and Fluid ViewHelper",
+                        "tracker": "Feature",
+                        "status": "Closed",
+                        "category": "Fluid",
+                        "reportedBy": "David R.",
+                        "assignedTo": "",
+                        "createdOn": "2026-10-27T17:52:28Z",
+                        "updatedOn": "2026-10-27T20:59:16Z",
+                        "url": "https://forge.typo3.org/issues/111258",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 23996,
+                        "subject": "Enable FlashMessages to fade out after delay",
+                        "tracker": "Bug",
+                        "status": "Closed",
+                        "category": "",
+                        "reportedBy": "Steffen Gebert",
+                        "assignedTo": "",
+                        "createdOn": "2010-11-09T18:36:09Z",
+                        "updatedOn": "2014-03-06T09:39:16Z",
+                        "url": "https://forge.typo3.org/issues/23996",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 99028,
+                        "subject": "FormDataCompiler->compile returns a string instead of an array for a select field since TYPO3 v11.5.18",
+                        "tracker": "Bug",
+                        "status": "Closed",
+                        "category": "Backend API",
+                        "reportedBy": "Chris Müller",
+                        "assignedTo": "",
+                        "createdOn": "2022-11-09T09:39:25Z",
+                        "updatedOn": "2022-11-26T21:00:54Z",
+                        "url": "https://forge.typo3.org/issues/99028",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 86934,
+                        "subject": "No rendering of audio files with \"Text & Media\" when they contain cover art",
+                        "tracker": "Bug",
+                        "status": "Closed",
+                        "category": "Fluid Styled Content",
+                        "reportedBy": "Jeff C",
+                        "assignedTo": "",
+                        "createdOn": "2018-11-15T13:58:49Z",
+                        "updatedOn": "2020-03-08T10:29:22Z",
+                        "url": "https://forge.typo3.org/issues/86934",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 86021,
+                        "subject": "CSV-file-upload in CE table",
+                        "tracker": "Feature",
+                        "status": "Closed",
+                        "category": "",
+                        "reportedBy": "Kurt Kunig",
+                        "assignedTo": "",
+                        "createdOn": "2018-08-29T15:04:31Z",
+                        "updatedOn": "2020-03-02T18:04:27Z",
+                        "url": "https://forge.typo3.org/issues/86021",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 71486,
+                        "subject": "Empty Compressed CSS file in iframe with external file in f:be.container",
+                        "tracker": "Bug",
+                        "status": "Closed",
+                        "category": "Fluid",
+                        "reportedBy": "Manuel Kammermann",
+                        "assignedTo": "Mathias Schreiber",
+                        "createdOn": "2015-11-11T13:36:10Z",
+                        "updatedOn": "2020-03-23T15:04:31Z",
+                        "url": "https://forge.typo3.org/issues/71486",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 23796,
+                        "subject": "PHP Fatal error in t3lib_contextmenu_renderer_Abstract::renderAction()",
+                        "tracker": "Bug",
+                        "status": "Closed",
+                        "category": "",
+                        "reportedBy": "Stefano Kowalke",
+                        "assignedTo": "Steffen Kamper",
+                        "createdOn": "2010-10-20T00:31:54Z",
+                        "updatedOn": "2011-03-29T17:46:25Z",
+                        "url": "https://forge.typo3.org/issues/23796",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 25175,
+                        "subject": "More than one Frontend RTE duplicates entire Page",
+                        "tracker": "Bug",
+                        "status": "Closed",
+                        "category": "RTE (rtehtmlarea + ckeditor)",
+                        "reportedBy": "z.c",
+                        "assignedTo": "",
+                        "createdOn": "2011-02-25T12:16:43Z",
+                        "updatedOn": "2015-06-15T10:53:57Z",
+                        "url": "https://forge.typo3.org/issues/25175",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 89993,
+                        "subject": "Add documentation about difference between ViewHelpers be.container and be.pageRenderer",
+                        "tracker": "Task",
+                        "status": "Closed",
+                        "category": "Documentation",
+                        "reportedBy": "Sybille Peters",
+                        "assignedTo": "",
+                        "createdOn": "2019-12-19T07:09:32Z",
+                        "updatedOn": "2021-08-04T22:22:42Z",
+                        "url": "https://forge.typo3.org/issues/89993",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 86714,
+                        "subject": "Upgrade Wizard in Install Tool shows HTML tag <warning>",
+                        "tracker": "Bug",
+                        "status": "Closed",
+                        "category": "Install Tool",
+                        "reportedBy": "Peter Kraume",
+                        "assignedTo": "",
+                        "createdOn": "2018-10-22T23:43:39Z",
+                        "updatedOn": "2024-07-09T12:00:29Z",
+                        "url": "https://forge.typo3.org/issues/86714",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 80142,
+                        "subject": "EXT:form - Using layout-/partial-/templateRootPaths hard to understand",
+                        "tracker": "Task",
+                        "status": "Closed",
+                        "category": "Form Framework",
+                        "reportedBy": "Josef Glatz",
+                        "assignedTo": "",
+                        "createdOn": "2017-03-05T00:06:19Z",
+                        "updatedOn": "2017-10-17T23:30:32Z",
+                        "url": "https://forge.typo3.org/issues/80142",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 105984,
+                        "subject": "Inconsistent backend preview renderer behavior",
+                        "tracker": "Bug",
+                        "status": "Rejected",
+                        "category": "Backend API",
+                        "reportedBy": "Rudolf Rohaczek",
+                        "assignedTo": "",
+                        "createdOn": "2025-01-23T14:49:59Z",
+                        "updatedOn": "2025-03-24T20:18:27Z",
+                        "url": "https://forge.typo3.org/issues/105984",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 62184,
+                        "subject": "Exception using GIFBUILDER in css_styled_content texpic renderer",
+                        "tracker": "Bug",
+                        "status": "Closed",
+                        "category": "Content Rendering",
+                        "reportedBy": "René Pflamm",
+                        "assignedTo": "Xavier Perseguers",
+                        "createdOn": "2014-10-13T10:59:14Z",
+                        "updatedOn": "2017-10-23T21:48:50Z",
+                        "url": "https://forge.typo3.org/issues/62184",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    }
+                ],
+                "readAt": "2026-12-05T13:26:27Z",
                 "unavailable": null,
                 "owed": [
-                    "What no wording of the report reaches is enumerated instead: backlog \"newest\" with createdSince from the day the defect could first have been reported, and limit 50. Add category in your own words — \"import export\", \"rte\" — only where the area is certain: thousands of the open bugs carry no Category at all, and an area filter reaches none of them.",
-                    "Those subjects settle whether somebody already reported this where total and the rows agree, and are the recent end of a larger set where they do not — narrow the window until they do.",
-                    "Where the words are a person, pass them as reportedBy or assignedTo with backlog."
+                    "Read one whole by passing its number as issue.",
+                    "Where those words are a person's name, this is the issues that mention them and not the issues that are theirs: pass the name as reportedBy or assignedTo with backlog for that, which is a different set and regularly two orders of magnitude larger."
                 ]
             }
 
@@ -1126,24 +2662,24 @@ Called with:
 
         .. code-block:: text
 
-            TYPO3 issue tracker: 3 of 1947 open issues of the TYPO3 Core project, oldest filed first
+            TYPO3 issue tracker: 3 of 1455 open issues of the TYPO3 Core project, oldest filed first
             This is a page and not the set. offset=3 reads the next page. words narrows it to a topic, and a narrower filter — an earlier date, one tracker — to a part of it. breakdown answers how the whole of it is distributed.
             Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.
             A row carries what the page came back with: the issues it is filed against, the files hanging off it, and the changes on review.typo3.org whose commit message names it, each with the state it is in. That state is where a change stands and not a verdict on the issue: an ABANDONED one is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect. A row with no such line is one nothing there names — or one the review server did not answer for, which this list does not separate.
 
             ## #14277 Start/Stop time for pages is ignored in standard menu objects
-            Feature · Under Review · Frontend · filed by Michael Stucki · unassigned · filed 2004-08-20 · last touched 2026-10-22 · https://forge.typo3.org/issues/14277
+            Feature · Under Review · Frontend · filed by Michael Stucki · unassigned · filed 2004-08-20 · last touched 2026-11-28 · https://forge.typo3.org/issues/14277
             Relation: relates #16815 — Bug · Closed · Sitemap ignoring "Start" and "End" flags · https://forge.typo3.org/issues/16815
             Relation: relates #98964 — Bug · Closed · Menu object caching creates too many records resulting in huge cache_hash table · https://forge.typo3.org/issues/98964
-            Review: change 96945 · NEW · https://review.typo3.org/c/Packages/TYPO3.CMS/+/96945
-            Review: change 61395 · ABANDONED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/61395
+            Review: change 96945 · NEW · https://review.typo3.org/c/Packages/TYPO3.CMS/+/96945/
+            Review: change 61395 · ABANDONED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/61395/
 
             ## #14858 extended clipboard: setCopyMode can`t be set to copy by default
             Bug · New · Backend User Interface · filed by Sacha Vorbeck · unassigned · filed 2005-07-11 · last touched 2026-01-23 · https://forge.typo3.org/issues/14858
-            Relation: relates #90676 — Epic · Accepted · Clipboard related bugs and features · https://forge.typo3.org/issues/90676
-            Relation: duplicates #70759 — Feature · Closed · Changing the default clipboard option from  "move elements"  to "copy elements" · https://forge.typo3.org/issues/70759
-            Review: change 70962 · ABANDONED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/70962
-            Review: change 38419 · ABANDONED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/38419
+            Relation: relates #90676 — Epic · Closed · Clipboard related bugs and features · https://forge.typo3.org/issues/90676
+            Relation: duplicated #70759 — Feature · Closed · Changing the default clipboard option from  "move elements"  to "copy elements" · https://forge.typo3.org/issues/70759
+            Review: change 70962 · ABANDONED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/70962/
+            Review: change 38419 · ABANDONED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/38419/
 
             ## #15984 menu.showAccessRestrictedPages doesn't replace link for  "include subpages"
             Bug · Accepted · Frontend · filed by Wolfgang Sassik · unassigned · filed 2006-04-05 · last touched 2026-04-15 · https://forge.typo3.org/issues/15984
@@ -1152,12 +2688,12 @@ Called with:
             Relation: relates #78825 — Bug · Closed · Wrong pid determination when opening a nested access restriced page · https://forge.typo3.org/issues/78825
             Relation: precedes #32756 — Bug · Closed · Massive Memory Leak in 4.5.8+ / 4.6 · https://forge.typo3.org/issues/32756
             Files (1): 3129.diff
-            Review: change 2545 · MERGED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/2545
-            Review: change 2544 · ABANDONED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/2544
-            Review: change 1186 · MERGED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/1186
+            Review: change 2544 · ABANDONED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/2544/
+            Review: change 2545 · MERGED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/2545/
+            Review: change 1186 · MERGED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/1186/
 
             ## What a page of the backlog opens
-            `typo3-core-issue-triage` is the workflow a caller holding this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:
+            `typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:
             - What has already happened to it. The row carries the change and the state it stands in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.
             - Whether the code it names is still there. The row carries every class, method and core file its text cites with where each stands in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.
             - The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.
@@ -1172,11 +2708,11 @@ Called with:
 
             {
                 "status": "answered",
-                "source": "https://forge.typo3.org",
-                "url": "https://forge.typo3.org/projects/typo3cms-core/issues.json?limit=3&include=relations%2Cattachments&status_id=open&sort=created_on%3Aasc",
+                "source": "https://forger.typo3.com",
+                "url": "https://forger.typo3.com/api/v1/issues?status=open&sort=oldest",
                 "query": "",
-                "placedAgainst": "14.3.8-dev",
-                "total": 1947,
+                "placedAgainst": "14.3.11-dev",
+                "total": 1455,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [],
@@ -1194,7 +2730,7 @@ Called with:
                         "reportedBy": "Michael Stucki",
                         "assignedTo": "",
                         "createdOn": "2004-08-20T08:45:13Z",
-                        "updatedOn": "2026-10-22T10:28:38Z",
+                        "updatedOn": "2026-11-28T09:40:34Z",
                         "url": "https://forge.typo3.org/issues/14277",
                         "relations": [
                             {
@@ -1219,12 +2755,12 @@ Called with:
                             {
                                 "change": 96945,
                                 "status": "NEW",
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/96945"
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/96945/"
                             },
                             {
                                 "change": 61395,
                                 "status": "ABANDONED",
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/61395"
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/61395/"
                             }
                         ],
                         "cites": [],
@@ -1249,11 +2785,11 @@ Called with:
                                 "url": "https://forge.typo3.org/issues/90676",
                                 "subject": "Clipboard related bugs and features",
                                 "tracker": "Epic",
-                                "status": "Accepted"
+                                "status": "Closed"
                             },
                             {
                                 "issue": 70759,
-                                "relation": "duplicates",
+                                "relation": "duplicated",
                                 "url": "https://forge.typo3.org/issues/70759",
                                 "subject": "Changing the default clipboard option from  \"move elements\"  to \"copy elements\"",
                                 "tracker": "Feature",
@@ -1265,12 +2801,12 @@ Called with:
                             {
                                 "change": 70962,
                                 "status": "ABANDONED",
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/70962"
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/70962/"
                             },
                             {
                                 "change": 38419,
                                 "status": "ABANDONED",
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/38419"
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/38419/"
                             }
                         ],
                         "cites": [],
@@ -1333,19 +2869,19 @@ Called with:
                         ],
                         "reviews": [
                             {
-                                "change": 2545,
-                                "status": "MERGED",
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/2545"
-                            },
-                            {
                                 "change": 2544,
                                 "status": "ABANDONED",
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/2544"
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/2544/"
+                            },
+                            {
+                                "change": 2545,
+                                "status": "MERGED",
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/2545/"
                             },
                             {
                                 "change": 1186,
                                 "status": "MERGED",
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/1186"
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/1186/"
                             }
                         ],
                         "cites": [],
@@ -1353,12 +2889,12 @@ Called with:
                         "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-10-28T17:31:39Z",
+                "readAt": "2026-12-05T13:26:27Z",
                 "unavailable": null,
                 "owed": [
                     "Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.",
                     "An ABANDONED change on a row is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect.",
-                    "`typo3-core-issue-triage` is the workflow a caller holding this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:\n- What has already happened to it. The row carries the change and the state it stands in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.\n- Whether the code it names is still there. The row carries every class, method and core file its text cites with where each stands in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.\n- The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.\n- Where the symptom appears. A rendered fragment, a stored row or a resolved value needs no installation; one that shows only after a backend interaction needs one standing up.\n- How far the mechanism reaches. One class and the behaviour in it is the settleable shape, and several with the order between them is an interaction.\n- What the suite already models. A case added to a test file that exists is a reproduction with no fixture to build.\n`typo3_changelog_lookup` is what says whether the area was reworked since, which is what turns a valid report into one about code that is gone. Say which reading decided, and say of the rows you passed over that you passed over them."
+                    "`typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:\n- What has already happened to it. The row carries the change and the state it stands in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.\n- Whether the code it names is still there. The row carries every class, method and core file its text cites with where each stands in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.\n- The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.\n- Where the symptom appears. A rendered fragment, a stored row or a resolved value needs no installation; one that shows only after a backend interaction needs one standing up.\n- How far the mechanism reaches. One class and the behaviour in it is the settleable shape, and several with the order between them is an interaction.\n- What the suite already models. A case added to a test file that exists is a reproduction with no fixture to build.\n`typo3_changelog_lookup` is what says whether the area was reworked since, which is what turns a valid report into one about code that is gone. Say which reading decided, and say of the rows you passed over that you passed over them."
                 ]
             }
 
@@ -1382,11 +2918,11 @@ Called with:
 
         .. code-block:: text
 
-            TYPO3 issue tracker: 3 of 12 open issues of the TYPO3 Core project, tracker Bug, in RTE (rtehtmlarea + ckeditor), longest untouched first
+            TYPO3 issue tracker: 3 of 11 open issues of the TYPO3 Core project, tracker Bug, in RTE (rtehtmlarea + ckeditor), longest untouched first
             This is a page and not the set. offset=3 reads the next page. words narrows it to a topic, and a narrower filter — an earlier date, one tracker — to a part of it. breakdown answers how the whole of it is distributed.
             Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.
             A row carries what the page came back with: the issues it is filed against, the files hanging off it, and the changes on review.typo3.org whose commit message names it, each with the state it is in. That state is where a change stands and not a verdict on the issue: an ABANDONED one is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect. A row with no such line is one nothing there names — or one the review server did not answer for, which this list does not separate.
-            A row that names code carries it: the classes, methods and core files its own text cites, each with whether the packages installed here still carry it, at TYPO3 14.3.8-dev. A report whose names are all gone is a candidate to drop without opening the checkout, and one whose names all stand is a candidate to read. It is read from the subject and the description, because the page carries no comment, and a name it could not place is unplaced rather than gone.
+            A row that names code carries it: the classes, methods and core files its own text cites, each with whether the packages installed here still carry it, at TYPO3 14.3.11-dev. A report whose names are all gone is a candidate to drop without opening the checkout, and one whose names all stand is a candidate to read. It is read from the subject and the description, because the page carries no comment, and a name it could not place is unplaced rather than gone.
             An area is where an issue was filed and not everything it is about. A report about this one regularly sits under another area, so what came back is a floor rather than the set — query the words as well where the question is about a subject. An issue carrying no Category at all is in no area, and thousands of the open bugs carry none, so no wording of this reaches one: ask again without category, narrowed by createdSince instead, where the question is whether it was reported.
             On this end a row also says when a person last commented. last touched moves on any edit, a field somebody changed on many issues at once included, so the comment is the measure of attention.
 
@@ -1398,21 +2934,24 @@ Called with:
             Relation: relates #88382 — Bug · Closed · Link wizard lists all content elements of a page regardless of source language · https://forge.typo3.org/issues/88382
             Relation: relates #92809 — Bug · Accepted · Anchor Links in Link Wizard not translated correctly · https://forge.typo3.org/issues/92809
 
-            ## #102053 ckeditor - fixAttrib.class.default of A-link not applied when link is inside a list element
-            Bug · New · RTE (rtehtmlarea + ckeditor) · filed by RVVN no-lastname-given · unassigned · filed 2023-09-27 · last touched 2023-09-28 · last comment 2023-09-28 · https://forge.typo3.org/issues/102053
-            Relation: relates #92756 — Bug · Closed · RTE - fixAttrib to A-link not applied when link is inside list · https://forge.typo3.org/issues/92756
-            Files (1): rvvn-issue-102053-fix.patch
-            Cites: TYPO3\CMS\Core\Html\RteHtmlParser::TS_transform_db — shipped by core
-
             ## #102595 Not possible to override richtextConfiguration via TSconfig if in a flexform
             Bug · Accepted · RTE (rtehtmlarea + ckeditor) · filed by Sybille Peters · unassigned · filed 2023-12-04 · last touched 2024-06-26 · last comment 2024-06-25 · https://forge.typo3.org/issues/102595
             Relation: relates #103532 — Bug · Under Review · Using TSconfig TCEFORM to change existing flexform field configuration does not work · https://forge.typo3.org/issues/103532
             Cites: PageTsconfig — shipped by backend and core
-            Review: change 83728 · NEW · https://review.typo3.org/c/Packages/TYPO3.CMS/+/83728
-            Review: change 83646 · ABANDONED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/83646
+            Review: change 83728 · NEW · https://review.typo3.org/c/Packages/TYPO3.CMS/+/83728/
+            Review: change 83646 · ABANDONED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/83646/
+
+            ## #104520 RteHtmlParser does not allow custom attribute configuration for <span> tags as children of a <p> tag
+            Bug · New · RTE (rtehtmlarea + ckeditor) · filed by Bastian Stargazer · unassigned · filed 2024-08-01 · last touched 2024-08-15 · last comment 2024-08-15 · https://forge.typo3.org/issues/104520
+            Relation: relates #66401 — Bug · Closed · span.allowedAttribs not taken into account · https://forge.typo3.org/issues/66401
+            Relation: relates #104622 — Bug · Closed · ckeditor font-size is removed after saving in V 12.4.18 · https://forge.typo3.org/issues/104622
+            Cites: typo3/sysext/core/Classes/Html/RteHtmlParser.php — shipped by core · typo3/sysext/rte_ckeditor/Configuration/RTE/Processing.yaml — shipped by rte_ckeditor
+            Review: change 85640 · ABANDONED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/85640/
+            Review: change 85462 · MERGED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/85462/
+            Review: change 85498 · MERGED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/85498/
 
             ## What a page of the backlog opens
-            `typo3-core-issue-triage` is the workflow a caller holding this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:
+            `typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:
             - What has already happened to it. The row carries the change and the state it stands in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.
             - Whether the code it names is still there. The row carries every class, method and core file its text cites with where each stands in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.
             - The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.
@@ -1427,11 +2966,11 @@ Called with:
 
             {
                 "status": "answered",
-                "source": "https://forge.typo3.org",
-                "url": "https://forge.typo3.org/projects/typo3cms-core/issues.json?limit=3&include=relations%2Cattachments&status_id=open&sort=updated_on%3Aasc&tracker_id=1&category_id=1001",
+                "source": "https://forger.typo3.com",
+                "url": "https://forger.typo3.com/api/v1/issues?status=open&sort=least-updated&tracker=Bug&category=RTE+%28rtehtmlarea+%2B+ckeditor%29",
                 "query": "",
-                "placedAgainst": "14.3.8-dev",
-                "total": 12,
+                "placedAgainst": "14.3.11-dev",
+                "total": 11,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [
@@ -1502,54 +3041,6 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 102053,
-                        "subject": "ckeditor - fixAttrib.class.default of A-link not applied when link is inside a list element",
-                        "tracker": "Bug",
-                        "status": "New",
-                        "category": "RTE (rtehtmlarea + ckeditor)",
-                        "reportedBy": "RVVN no-lastname-given",
-                        "assignedTo": "",
-                        "createdOn": "2023-09-27T18:40:33Z",
-                        "updatedOn": "2023-09-28T20:35:57Z",
-                        "url": "https://forge.typo3.org/issues/102053",
-                        "relations": [
-                            {
-                                "issue": 92756,
-                                "relation": "relates",
-                                "url": "https://forge.typo3.org/issues/92756",
-                                "subject": "RTE - fixAttrib to A-link not applied when link is inside list",
-                                "tracker": "Bug",
-                                "status": "Closed"
-                            }
-                        ],
-                        "attachments": [
-                            {
-                                "filename": "rvvn-issue-102053-fix.patch",
-                                "contentType": "text/plain",
-                                "size": 432,
-                                "on": "2023-09-27T18:39:53Z",
-                                "url": "https://forge.typo3.org/attachments/download/37988/rvvn-issue-102053-fix.patch"
-                            }
-                        ],
-                        "reviews": [],
-                        "cites": [
-                            {
-                                "name": "TYPO3\\CMS\\Core\\Html\\RteHtmlParser",
-                                "kind": "qualified",
-                                "method": "TS_transform_db",
-                                "state": "shipped",
-                                "in": [
-                                    {
-                                        "extension": "core",
-                                        "path": "typo3/sysext/core/Classes/Html/RteHtmlParser.php"
-                                    }
-                                ]
-                            }
-                        ],
-                        "lastNoteOn": "2023-09-28T07:04:56Z",
-                        "reviewAbandoned": false
-                    },
-                    {
                         "issue": 102595,
                         "subject": "Not possible to override richtextConfiguration via TSconfig if in a flexform",
                         "tracker": "Bug",
@@ -1575,12 +3066,12 @@ Called with:
                             {
                                 "change": 83728,
                                 "status": "NEW",
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/83728"
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/83728/"
                             },
                             {
                                 "change": 83646,
                                 "status": "ABANDONED",
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/83646"
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/83646/"
                             }
                         ],
                         "cites": [
@@ -1603,15 +3094,91 @@ Called with:
                         ],
                         "lastNoteOn": "2024-06-25T20:24:05Z",
                         "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 104520,
+                        "subject": "RteHtmlParser does not allow custom attribute configuration for <span> tags as children of a <p> tag",
+                        "tracker": "Bug",
+                        "status": "New",
+                        "category": "RTE (rtehtmlarea + ckeditor)",
+                        "reportedBy": "Bastian Stargazer",
+                        "assignedTo": "",
+                        "createdOn": "2024-08-01T13:58:22Z",
+                        "updatedOn": "2024-08-15T08:26:59Z",
+                        "url": "https://forge.typo3.org/issues/104520",
+                        "relations": [
+                            {
+                                "issue": 66401,
+                                "relation": "relates",
+                                "url": "https://forge.typo3.org/issues/66401",
+                                "subject": "span.allowedAttribs not taken into account",
+                                "tracker": "Bug",
+                                "status": "Closed"
+                            },
+                            {
+                                "issue": 104622,
+                                "relation": "relates",
+                                "url": "https://forge.typo3.org/issues/104622",
+                                "subject": "ckeditor font-size is removed after saving in V 12.4.18",
+                                "tracker": "Bug",
+                                "status": "Closed"
+                            }
+                        ],
+                        "attachments": [],
+                        "reviews": [
+                            {
+                                "change": 85640,
+                                "status": "ABANDONED",
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/85640/"
+                            },
+                            {
+                                "change": 85462,
+                                "status": "MERGED",
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/85462/"
+                            },
+                            {
+                                "change": 85498,
+                                "status": "MERGED",
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/85498/"
+                            }
+                        ],
+                        "cites": [
+                            {
+                                "name": "typo3/sysext/core/Classes/Html/RteHtmlParser.php",
+                                "kind": "file",
+                                "method": "",
+                                "state": "shipped",
+                                "in": [
+                                    {
+                                        "extension": "core",
+                                        "path": "typo3/sysext/core/Classes/Html/RteHtmlParser.php"
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "typo3/sysext/rte_ckeditor/Configuration/RTE/Processing.yaml",
+                                "kind": "file",
+                                "method": "",
+                                "state": "shipped",
+                                "in": [
+                                    {
+                                        "extension": "rte_ckeditor",
+                                        "path": "typo3/sysext/rte_ckeditor/Configuration/RTE/Processing.yaml"
+                                    }
+                                ]
+                            }
+                        ],
+                        "lastNoteOn": "2024-08-15T08:26:59Z",
+                        "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-10-28T17:31:40Z",
+                "readAt": "2026-12-05T13:26:28Z",
                 "unavailable": null,
                 "owed": [
                     "Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.",
                     "An ABANDONED change on a row is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect.",
                     "An area is where an issue was filed and not everything it is about. A report about this one regularly sits under another area, so what came back is a floor rather than the set — query the words as well where the question is about a subject. An issue carrying no Category at all is in no area, and thousands of the open bugs carry none, so no wording of this reaches one: ask again without category, narrowed by createdSince instead, where the question is whether it was reported.",
-                    "`typo3-core-issue-triage` is the workflow a caller holding this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:\n- What has already happened to it. The row carries the change and the state it stands in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.\n- Whether the code it names is still there. The row carries every class, method and core file its text cites with where each stands in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.\n- The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.\n- Where the symptom appears. A rendered fragment, a stored row or a resolved value needs no installation; one that shows only after a backend interaction needs one standing up.\n- How far the mechanism reaches. One class and the behaviour in it is the settleable shape, and several with the order between them is an interaction.\n- What the suite already models. A case added to a test file that exists is a reproduction with no fixture to build.\n`typo3_changelog_lookup` is what says whether the area was reworked since, which is what turns a valid report into one about code that is gone. Say which reading decided, and say of the rows you passed over that you passed over them."
+                    "`typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:\n- What has already happened to it. The row carries the change and the state it stands in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.\n- Whether the code it names is still there. The row carries every class, method and core file its text cites with where each stands in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.\n- The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.\n- Where the symptom appears. A rendered fragment, a stored row or a resolved value needs no installation; one that shows only after a backend interaction needs one standing up.\n- How far the mechanism reaches. One class and the behaviour in it is the settleable shape, and several with the order between them is an interaction.\n- What the suite already models. A case added to a test file that exists is a reproduction with no fixture to build.\n`typo3_changelog_lookup` is what says whether the area was reworked since, which is what turns a valid report into one about code that is gone. Say which reading decided, and say of the rows you passed over that you passed over them."
                 ]
             }
 
@@ -1634,7 +3201,7 @@ Called with:
         .. code-block:: text
 
             TYPO3 issue tracker: "quantumflux" names no area the core files issues under, so nothing was read. That is about the word and not about the backlog.
-            The areas are: AdminPanel, Authentication, Backend API, Backend JavaScript, Backend User Interface, Caching, Categorization API, CLI, Code Cleanup, composer / dependencies / third-party, Content Rendering, Content Security Policy, Dashboard, Database API (Doctrine DBAL), DataHandler aka TCEmain, Documentation, Extbase, Extbase + l10n, Extension Manager, felogin, File Abstraction Layer (FAL), Fluid, Fluid Styled Content, Form Framework, FormEngine aka TCEforms, Frontend, Image Cropping, Image Generation / GIFBUILDER, Import/Export (T3D), Indexed Search, Install Tool, Language Manager (backend), Link Handling & Redirect Handling, Linkvalidator, Localization, Locking / Session Handling, Logging, Mailer API, Miscellaneous, Pagetree, Performance, Recycler, Reports, RTE (rtehtmlarea + ckeditor), scheduler, Security, SEO, Site Handling, Site Sets & Routing, System/Bootstrap/Configuration, t3editor, Tests, Themes, TypoScript, WebHooks - Incoming = Reactions + Outgoing, Workspaces
+            The areas are: AdminPanel, Authentication, Backend API, Backend JavaScript, Backend User Interface, CLI, Caching, Categorization API, Code Cleanup, Communication, Content Rendering, Content Security Policy, Dashboard, DataHandler aka TCEmain, Database API (Doctrine DBAL), Documentation, Extbase, Extbase + l10n, Extension Manager, File Abstraction Layer (FAL), Fluid, Fluid Styled Content, Form Framework, FormEngine aka TCEforms, Frontend, Image Cropping, Image Generation / GIFBUILDER, Import/Export (T3D), Indexed Search, Install Tool, Language Manager (backend), Link Handling & Redirect Handling, Linkvalidator, Localization, Locking / Session Handling, Logging, Mailer API, Miscellaneous, Pagetree, Performance, RTE (rtehtmlarea + ckeditor), Recycler, Reports, SEO, Security, Site Handling, Site Sets & Routing, System/Bootstrap/Configuration, Tests, Themes, TypoScript, WebHooks - Incoming = Reactions + Outgoing, Workspaces, composer / dependencies / third-party, felogin, scheduler, t3editor
 
     .. tab:: Data
 
@@ -1642,10 +3209,10 @@ Called with:
 
             {
                 "status": "empty",
-                "source": "https://forge.typo3.org",
-                "url": "https://forge.typo3.org/projects/typo3cms-core/issues.json?limit=15&include=relations%2Cattachments&status_id=open&sort=created_on%3Aasc",
+                "source": "https://forger.typo3.com",
+                "url": "https://forger.typo3.com",
                 "query": "",
-                "placedAgainst": "14.3.8-dev",
+                "placedAgainst": "14.3.11-dev",
                 "total": 0,
                 "terms": [],
                 "categories": [
@@ -1654,21 +3221,20 @@ Called with:
                     "Backend API",
                     "Backend JavaScript",
                     "Backend User Interface",
+                    "CLI",
                     "Caching",
                     "Categorization API",
-                    "CLI",
                     "Code Cleanup",
-                    "composer / dependencies / third-party",
+                    "Communication",
                     "Content Rendering",
                     "Content Security Policy",
                     "Dashboard",
-                    "Database API (Doctrine DBAL)",
                     "DataHandler aka TCEmain",
+                    "Database API (Doctrine DBAL)",
                     "Documentation",
                     "Extbase",
                     "Extbase + l10n",
                     "Extension Manager",
-                    "felogin",
                     "File Abstraction Layer (FAL)",
                     "Fluid",
                     "Fluid Styled Content",
@@ -1690,20 +3256,22 @@ Called with:
                     "Miscellaneous",
                     "Pagetree",
                     "Performance",
+                    "RTE (rtehtmlarea + ckeditor)",
                     "Recycler",
                     "Reports",
-                    "RTE (rtehtmlarea + ckeditor)",
-                    "scheduler",
-                    "Security",
                     "SEO",
+                    "Security",
                     "Site Handling, Site Sets & Routing",
                     "System/Bootstrap/Configuration",
-                    "t3editor",
                     "Tests",
                     "Themes",
                     "TypoScript",
                     "WebHooks - Incoming = Reactions + Outgoing",
-                    "Workspaces"
+                    "Workspaces",
+                    "composer / dependencies / third-party",
+                    "felogin",
+                    "scheduler",
+                    "t3editor"
                 ],
                 "categoriesUsed": [],
                 "people": [],
@@ -1711,7 +3279,7 @@ Called with:
                 "wordsScan": null,
                 "issue": null,
                 "results": [],
-                "readAt": "2026-10-28T17:31:40Z",
+                "readAt": "2026-12-05T13:26:29Z",
                 "unavailable": null,
                 "owed": []
             }
@@ -1740,7 +3308,7 @@ Called with:
             This is a page and not the set. offset=3 reads the next page, and breakdown answers how the whole set is distributed — a tracker or a date answers a smaller question than the one asked.
             Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.
             A row carries what the page came back with: the issues it is filed against, the files hanging off it, and the changes on review.typo3.org whose commit message names it, each with the state it is in. That state is where a change stands and not a verdict on the issue: an ABANDONED one is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect. A row with no such line is one nothing there names — or one the review server did not answer for, which this list does not separate.
-            A row that names code carries it: the classes, methods and core files its own text cites, each with whether the packages installed here still carry it, at TYPO3 14.3.8-dev. A report whose names are all gone is a candidate to drop without opening the checkout, and one whose names all stand is a candidate to read. It is read from the subject and the description, because the page carries no comment, and a name it could not place is unplaced rather than gone.
+            A row that names code carries it: the classes, methods and core files its own text cites, each with whether the packages installed here still carry it, at TYPO3 14.3.11-dev. A report whose names are all gone is a candidate to drop without opening the checkout, and one whose names all stand is a candidate to read. It is read from the subject and the description, because the page carries no comment, and a name it could not place is unplaced rather than gone.
 
             ## #15488 miscellaneous extensions dont work
             Bug · Closed · filed by Frank Nägler · unassigned · filed 2006-01-23 · last touched 2006-01-24 · https://forge.typo3.org/issues/15488
@@ -1756,7 +3324,7 @@ Called with:
             Files (2): 0007759_41.patch, 0007759_42.patch
 
             ## What a page of the backlog opens
-            `typo3-core-issue-triage` is the workflow a caller holding this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:
+            `typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:
             - What has already happened to it. The row carries the change and the state it stands in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.
             - Whether the code it names is still there. The row carries every class, method and core file its text cites with where each stands in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.
             - The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.
@@ -1771,10 +3339,10 @@ Called with:
 
             {
                 "status": "answered",
-                "source": "https://forge.typo3.org",
-                "url": "https://forge.typo3.org/projects/typo3cms-core/issues.json?limit=3&include=relations%2Cattachments&status_id=%2A&sort=created_on%3Aasc&author_id=52",
+                "source": "https://forger.typo3.com",
+                "url": "https://forger.typo3.com/api/v1/issues?status=all&sort=oldest&author=52",
                 "query": "",
-                "placedAgainst": "14.3.8-dev",
+                "placedAgainst": "14.3.11-dev",
                 "total": 621,
                 "terms": [],
                 "categories": [],
@@ -1887,12 +3455,12 @@ Called with:
                         "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-10-28T17:31:41Z",
+                "readAt": "2026-12-05T13:26:29Z",
                 "unavailable": null,
                 "owed": [
                     "Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.",
                     "An ABANDONED change on a row is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect.",
-                    "`typo3-core-issue-triage` is the workflow a caller holding this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:\n- What has already happened to it. The row carries the change and the state it stands in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.\n- Whether the code it names is still there. The row carries every class, method and core file its text cites with where each stands in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.\n- The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.\n- Where the symptom appears. A rendered fragment, a stored row or a resolved value needs no installation; one that shows only after a backend interaction needs one standing up.\n- How far the mechanism reaches. One class and the behaviour in it is the settleable shape, and several with the order between them is an interaction.\n- What the suite already models. A case added to a test file that exists is a reproduction with no fixture to build.\n`typo3_changelog_lookup` is what says whether the area was reworked since, which is what turns a valid report into one about code that is gone. Say which reading decided, and say of the rows you passed over that you passed over them."
+                    "`typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:\n- What has already happened to it. The row carries the change and the state it stands in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.\n- Whether the code it names is still there. The row carries every class, method and core file its text cites with where each stands in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.\n- The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.\n- Where the symptom appears. A rendered fragment, a stored row or a resolved value needs no installation; one that shows only after a backend interaction needs one standing up.\n- How far the mechanism reaches. One class and the behaviour in it is the settleable shape, and several with the order between them is an interaction.\n- What the suite already models. A case added to a test file that exists is a reproduction with no fixture to build.\n`typo3_changelog_lookup` is what says whether the area was reworked since, which is what turns a valid report into one about code that is gone. Say which reading decided, and say of the rows you passed over that you passed over them."
                 ]
             }
 
@@ -1915,7 +3483,7 @@ Called with:
         .. code-block:: text
 
             TYPO3 issue tracker: "daniel" as assignedTo names more than one person, so nothing was read. That is about the name and not about the backlog.
-            Ask again with one of: Daniel Siepmann, Daniel Goerz, Daniel Lorenz, Daniel Gohlke, Daniel Windloff, Daniel Maier, Daniel Sattler
+            Ask again with one of: Daniel Siepmann, Daniel Forsch, Rémy DANIEL, Daniel Dorndorf, Daniel Kary, Daniel Windloff, Daniel Goerz, Daniel Hoffmann, Daniel Schultheis, Daniel Diesenreither, Daniel Haupt, Daniel Kleiner, Daniel Hettler, Daniel Elskamp, Daniel Kruse, Daniel Janek, Daniel Ostmann, Daniel Ablass
 
     .. tab:: Data
 
@@ -1923,10 +3491,10 @@ Called with:
 
             {
                 "status": "empty",
-                "source": "https://forge.typo3.org",
-                "url": "https://forge.typo3.org/projects/typo3cms-core/issues.json?limit=15&include=relations%2Cattachments&status_id=open&sort=created_on%3Aasc",
+                "source": "https://forger.typo3.com",
+                "url": "https://forger.typo3.com",
                 "query": "",
-                "placedAgainst": "14.3.8-dev",
+                "placedAgainst": "14.3.11-dev",
                 "total": 0,
                 "terms": [],
                 "categories": [],
@@ -1939,12 +3507,23 @@ Called with:
                         "id": 0,
                         "candidates": [
                             "Daniel Siepmann",
-                            "Daniel Goerz",
-                            "Daniel Lorenz",
-                            "Daniel Gohlke",
+                            "Daniel Forsch",
+                            "Rémy DANIEL",
+                            "Daniel Dorndorf",
+                            "Daniel Kary",
                             "Daniel Windloff",
-                            "Daniel Maier",
-                            "Daniel Sattler"
+                            "Daniel Goerz",
+                            "Daniel Hoffmann",
+                            "Daniel Schultheis",
+                            "Daniel Diesenreither",
+                            "Daniel Haupt",
+                            "Daniel Kleiner",
+                            "Daniel Hettler",
+                            "Daniel Elskamp",
+                            "Daniel Kruse",
+                            "Daniel Janek",
+                            "Daniel Ostmann",
+                            "Daniel Ablass"
                         ]
                     }
                 ],
@@ -1952,7 +3531,7 @@ Called with:
                 "wordsScan": null,
                 "issue": null,
                 "results": [],
-                "readAt": "2026-10-28T17:31:41Z",
+                "readAt": "2026-12-05T13:26:29Z",
                 "unavailable": null,
                 "owed": []
             }
@@ -1976,37 +3555,22 @@ Called with:
 
         .. code-block:: text
 
-            TYPO3 issue tracker: 3 of 3 open issues of the TYPO3 Core project, filed by or assigned to Frank Nägler, longest untouched first
+            TYPO3 issue tracker: 1 of 1 open issues of the TYPO3 Core project, filed by or assigned to Frank Nägler, longest untouched first
             That is the whole set on these filters.
             Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.
             A row carries what the page came back with: the issues it is filed against, the files hanging off it, and the changes on review.typo3.org whose commit message names it, each with the state it is in. That state is where a change stands and not a verdict on the issue: an ABANDONED one is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect. A row with no such line is one nothing there names — or one the review server did not answer for, which this list does not separate.
-            A row that names code carries it: the classes, methods and core files its own text cites, each with whether the packages installed here still carry it, at TYPO3 14.3.8-dev. A report whose names are all gone is a candidate to drop without opening the checkout, and one whose names all stand is a candidate to read. It is read from the subject and the description, because the page carries no comment, and a name it could not place is unplaced rather than gone.
             On this end a row also says when a person last commented. last touched moves on any edit, a field somebody changed on many issues at once included, so the comment is the measure of attention.
 
             ## #89326 Prevent duplicate redirects in auto redirects
             Bug · Accepted · Link Handling & Redirect Handling · filed by Guido Schmechel · assigned to Frank Nägler · filed 2019-10-01 · last touched 2023-11-09 · last comment 2023-03-07 · https://forge.typo3.org/issues/89326
             Relation: relates #89325 — Task · Resolved · Prevent duplicate redirects in backend module · https://forge.typo3.org/issues/89325
-            Relation: relates #89301 — Task · Accepted · Streamline automatic slug & redirects handling · https://forge.typo3.org/issues/89301
-            Relation: relates #92448 — Bug · New · changing slug again after reverting an auto update causes wrong URLs on sub pages · https://forge.typo3.org/issues/92448
-            Review: change 97034 · MERGED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/97034
-            Review: change 96706 · MERGED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/96706
-
-            ## #105403 f:image and cache busting issue
-            Bug · Needs Feedback · Fluid · filed by Frank Nägler · unassigned · filed 2024-10-23 · last touched 2026-09-03 · last comment 2026-09-03 · https://forge.typo3.org/issues/105403
-            Relation: relates #99203 — Feature · Closed · Re-introduce easy possibility to add paths via TypoScript · https://forge.typo3.org/issues/99203
-            Relation: relates #105953 — Bug · Closed · f:uri.resource cache busting not working and in addition causing PHP warninigs when open_basedir is enabled · https://forge.typo3.org/issues/105953
-            Cites: TYPO3Fluid\Fluid\Core\ViewHelper\Exception — no installed package ships it
-            Review: change 95067 · NEW · https://review.typo3.org/c/Packages/TYPO3.CMS/+/95067
-
-            ## #89259 Create new icons and replace icons for "Page enabled in menus" context menu
-            Task · Under Review · Backend User Interface · filed by Frank Nägler · assigned to Benjamin Kott · filed 2019-09-25 · last touched 2026-10-15 · https://forge.typo3.org/issues/89259
-            Relation: relates #85918 — Feature · Closed · Show "Page enabled in menus" in ContextMenu for pages · https://forge.typo3.org/issues/85918
-            Relation: relates #102497 — Task · New · Unify display and grouping of context menus · https://forge.typo3.org/issues/102497
-            Files (1): image.png
-            Review: change 93281 · NEW · https://review.typo3.org/c/Packages/TYPO3.CMS/+/93281
+            Relation: relates #89301 — Task · Closed · Streamline automatic slug & redirects handling · https://forge.typo3.org/issues/89301
+            Relation: relates #92448 — Bug · Closed · changing slug again after reverting an auto update causes wrong URLs on sub pages · https://forge.typo3.org/issues/92448
+            Review: change 97034 · MERGED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/97034/
+            Review: change 96706 · MERGED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/96706/
 
             ## What a page of the backlog opens
-            `typo3-core-issue-triage` is the workflow a caller holding this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:
+            `typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:
             - What has already happened to it. The row carries the change and the state it stands in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.
             - Whether the code it names is still there. The row carries every class, method and core file its text cites with where each stands in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.
             - The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.
@@ -2021,11 +3585,11 @@ Called with:
 
             {
                 "status": "answered",
-                "source": "https://forge.typo3.org",
-                "url": "https://forge.typo3.org/projects/typo3cms-core/issues.json?limit=3&include=relations%2Cattachments&author_id=52&status_id=open&sort=updated_on%3Aasc https://forge.typo3.org/projects/typo3cms-core/issues.json?limit=3&include=relations%2Cattachments&assigned_to_id=52&status_id=open&sort=updated_on%3Aasc",
+                "source": "https://forger.typo3.com",
+                "url": "https://forger.typo3.com/api/v1/issues?status=open&sort=least-updated&involving=52",
                 "query": "",
-                "placedAgainst": "14.3.8-dev",
-                "total": 3,
+                "placedAgainst": "14.3.11-dev",
+                "total": 1,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [],
@@ -2068,7 +3632,7 @@ Called with:
                                 "url": "https://forge.typo3.org/issues/89301",
                                 "subject": "Streamline automatic slug & redirects handling",
                                 "tracker": "Task",
-                                "status": "Accepted"
+                                "status": "Closed"
                             },
                             {
                                 "issue": 92448,
@@ -2076,7 +3640,7 @@ Called with:
                                 "url": "https://forge.typo3.org/issues/92448",
                                 "subject": "changing slug again after reverting an auto update causes wrong URLs on sub pages",
                                 "tracker": "Bug",
-                                "status": "New"
+                                "status": "Closed"
                             }
                         ],
                         "attachments": [],
@@ -2084,123 +3648,25 @@ Called with:
                             {
                                 "change": 97034,
                                 "status": "MERGED",
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/97034"
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/97034/"
                             },
                             {
                                 "change": 96706,
                                 "status": "MERGED",
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/96706"
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/96706/"
                             }
                         ],
                         "cites": [],
                         "lastNoteOn": "2023-03-07T17:53:01Z",
                         "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 105403,
-                        "subject": "f:image and cache busting issue",
-                        "tracker": "Bug",
-                        "status": "Needs Feedback",
-                        "category": "Fluid",
-                        "reportedBy": "Frank Nägler",
-                        "assignedTo": "",
-                        "createdOn": "2024-10-23T08:42:11Z",
-                        "updatedOn": "2026-09-03T12:21:57Z",
-                        "url": "https://forge.typo3.org/issues/105403",
-                        "relations": [
-                            {
-                                "issue": 99203,
-                                "relation": "relates",
-                                "url": "https://forge.typo3.org/issues/99203",
-                                "subject": "Re-introduce easy possibility to add paths via TypoScript",
-                                "tracker": "Feature",
-                                "status": "Closed"
-                            },
-                            {
-                                "issue": 105953,
-                                "relation": "relates",
-                                "url": "https://forge.typo3.org/issues/105953",
-                                "subject": "f:uri.resource cache busting not working and in addition causing PHP warninigs when open_basedir is enabled",
-                                "tracker": "Bug",
-                                "status": "Closed"
-                            }
-                        ],
-                        "attachments": [],
-                        "reviews": [
-                            {
-                                "change": 95067,
-                                "status": "NEW",
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/95067"
-                            }
-                        ],
-                        "cites": [
-                            {
-                                "name": "TYPO3Fluid\\Fluid\\Core\\ViewHelper\\Exception",
-                                "kind": "qualified",
-                                "method": "",
-                                "state": "notShipped",
-                                "in": []
-                            }
-                        ],
-                        "lastNoteOn": "2026-09-03T12:21:57Z",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 89259,
-                        "subject": "Create new icons and replace icons for \"Page enabled in menus\" context menu",
-                        "tracker": "Task",
-                        "status": "Under Review",
-                        "category": "Backend User Interface",
-                        "reportedBy": "Frank Nägler",
-                        "assignedTo": "Benjamin Kott",
-                        "createdOn": "2019-09-25T09:39:35Z",
-                        "updatedOn": "2026-10-15T20:06:12Z",
-                        "url": "https://forge.typo3.org/issues/89259",
-                        "relations": [
-                            {
-                                "issue": 85918,
-                                "relation": "relates",
-                                "url": "https://forge.typo3.org/issues/85918",
-                                "subject": "Show \"Page enabled in menus\" in ContextMenu for pages",
-                                "tracker": "Feature",
-                                "status": "Closed"
-                            },
-                            {
-                                "issue": 102497,
-                                "relation": "relates",
-                                "url": "https://forge.typo3.org/issues/102497",
-                                "subject": "Unify display and grouping of context menus",
-                                "tracker": "Task",
-                                "status": "New"
-                            }
-                        ],
-                        "attachments": [
-                            {
-                                "filename": "image.png",
-                                "contentType": "image/png",
-                                "size": 50552,
-                                "on": "2019-09-25T09:39:07Z",
-                                "url": "https://forge.typo3.org/attachments/download/34579/image.png"
-                            }
-                        ],
-                        "reviews": [
-                            {
-                                "change": 93281,
-                                "status": "NEW",
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/93281"
-                            }
-                        ],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-10-28T17:31:41Z",
+                "readAt": "2026-12-05T13:26:29Z",
                 "unavailable": null,
                 "owed": [
                     "Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.",
                     "An ABANDONED change on a row is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect.",
-                    "`typo3-core-issue-triage` is the workflow a caller holding this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:\n- What has already happened to it. The row carries the change and the state it stands in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.\n- Whether the code it names is still there. The row carries every class, method and core file its text cites with where each stands in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.\n- The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.\n- Where the symptom appears. A rendered fragment, a stored row or a resolved value needs no installation; one that shows only after a backend interaction needs one standing up.\n- How far the mechanism reaches. One class and the behaviour in it is the settleable shape, and several with the order between them is an interaction.\n- What the suite already models. A case added to a test file that exists is a reproduction with no fixture to build.\n`typo3_changelog_lookup` is what says whether the area was reworked since, which is what turns a valid report into one about code that is gone. Say which reading decided, and say of the rows you passed over that you passed over them."
+                    "`typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:\n- What has already happened to it. The row carries the change and the state it stands in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.\n- Whether the code it names is still there. The row carries every class, method and core file its text cites with where each stands in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.\n- The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.\n- Where the symptom appears. A rendered fragment, a stored row or a resolved value needs no installation; one that shows only after a backend interaction needs one standing up.\n- How far the mechanism reaches. One class and the behaviour in it is the settleable shape, and several with the order between them is an interaction.\n- What the suite already models. A case added to a test file that exists is a reproduction with no fixture to build.\n`typo3_changelog_lookup` is what says whether the area was reworked since, which is what turns a valid report into one about code that is gone. Say which reading decided, and say of the rows you passed over that you passed over them."
                 ]
             }
 
@@ -2227,11 +3693,11 @@ Called with:
             TYPO3 issue tracker: 764 issues of the TYPO3 Core project whatever their status, filed by or assigned to Frank Nägler, oldest filed first
             Counted over all 764 of them, as the shape of the set rather than its rows.
             Ask again without breakdown, narrowed to the part this points at, for the issues themselves.
-            Status: Closed 727 · Rejected 34 · Accepted 1 · Needs Feedback 1 · Under Review 1
+            Status: Closed 728 · Rejected 34 · Accepted 1 · Resolved 1
             Tracker: Task 401 · Bug 301 · Feature 54 · Epic 4 · Story 4
-            Area: none 178 · Backend User Interface 163 · Backend API 126 · Backend JavaScript 109 · FormEngine aka TCEforms 29 · Install Tool 26 · Documentation 13 · Code Cleanup 12 · TypoScript 10 · Frontend 9 · Site Handling, Site Sets & Routing 8 · Fluid 7 · and 29 more holding 74
-            Filed in: 2015 200 · 2014 124 · 2016 113 · 2018 104 · 2017 89 · 2019 62 · 2024 18 · 2022 12 · 2020 11 · 2023 5 · 2021 4 · 2006 3 · and 9 more holding 19
-            Last touched in: 2017 354 · 2018 225 · 2019 61 · 2020 24 · 2024 24 · 2015 18 · 2022 12 · 2021 11 · 2014 8 · 2016 8 · 2026 7 · 2023 6 · and 5 more holding 6
+            Area: none 178 · Backend User Interface 163 · Backend API 126 · Backend JavaScript 109 · FormEngine aka TCEforms 29 · Install Tool 26 · Documentation 13 · Code Cleanup 12 · TypoScript 10 · Frontend 9 · Site Handling, Site Sets & Routing 8 · Fluid 7 · and 29 more containing 74
+            Filed in: 2015 200 · 2014 124 · 2016 113 · 2018 104 · 2017 89 · 2019 62 · 2024 18 · 2022 12 · 2020 11 · 2023 5 · 2021 4 · 2006 3 · and 9 more containing 19
+            Last touched in: 2017 354 · 2018 225 · 2019 61 · 2020 24 · 2024 24 · 2015 18 · 2022 12 · 2021 11 · 2014 8 · 2016 8 · 2026 7 · 2023 6 · and 5 more containing 6
 
     .. tab:: Data
 
@@ -2239,10 +3705,10 @@ Called with:
 
             {
                 "status": "answered",
-                "source": "https://forge.typo3.org",
-                "url": "https://forge.typo3.org/projects/typo3cms-core/issues.json?limit=100&author_id=52&status_id=%2A&sort=created_on%3Aasc https://forge.typo3.org/projects/typo3cms-core/issues.json?limit=100&assigned_to_id=52&status_id=%2A&sort=created_on%3Aasc",
+                "source": "https://forger.typo3.com",
+                "url": "https://forger.typo3.com/api/v1/issues?status=all&sort=oldest&involving=52",
                 "query": "",
-                "placedAgainst": "14.3.8-dev",
+                "placedAgainst": "14.3.11-dev",
                 "total": 764,
                 "terms": [],
                 "categories": [],
@@ -2265,7 +3731,7 @@ Called with:
                             "buckets": [
                                 {
                                     "name": "Closed",
-                                    "count": 727
+                                    "count": 728
                                 },
                                 {
                                     "name": "Rejected",
@@ -2276,11 +3742,7 @@ Called with:
                                     "count": 1
                                 },
                                 {
-                                    "name": "Needs Feedback",
-                                    "count": 1
-                                },
-                                {
-                                    "name": "Under Review",
+                                    "name": "Resolved",
                                     "count": 1
                                 }
                             ],
@@ -2484,7 +3946,7 @@ Called with:
                 "wordsScan": null,
                 "issue": null,
                 "results": [],
-                "readAt": "2026-10-28T17:31:42Z",
+                "readAt": "2026-12-05T13:26:30Z",
                 "unavailable": null,
                 "owed": []
             }

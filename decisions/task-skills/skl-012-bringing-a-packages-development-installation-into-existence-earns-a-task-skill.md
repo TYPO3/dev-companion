@@ -44,12 +44,12 @@ answers the task with a core patch checklist.
   core branch and issue context, keep the patch focused, and write the commit
   message. That is `154508`'s diagnosis reproduced from the other project:
   `unknown` falls back to the patch shape.
-- **The intent that does match holds none of this.** The five
-  `installation-setup` items in `knowledge/task-intents.json` are the admin
-  password, the install tool password it becomes, and how to reset each. And to
-  leave `--create-site` out where a sitepackage seeds content. Every one of them
-  is what to report once a setup has run. None is how the installation the setup
-  runs against comes to exist.
+- **The intent that does match has none of this.** The five `installation-setup`
+  items in `knowledge/task-intents.json` are the admin password, the install
+  tool password it becomes, and how to reset each. And to leave `--create-site`
+  out where a sitepackage seeds content. Every one of them is what to report
+  once a setup has run. None is how the installation the setup runs against
+  comes to exist.
 - **The corpus is not reached by the query that produced the feedback.**
   `bin/cli hints:probe` on `162745`'s German query returns nothing, with 78
   hints as candidates. That is `R-AUD-006` at work rather than a miss, so the
@@ -72,7 +72,7 @@ answers the task with a core patch checklist.
   read that line as a limit "at the container and the webserver", and placed the
   console commands of `installation-upgrade` inside it. The DDEV file this
   cluster turns on is one this server already reads. `D-DIS-007` names the
-  console by its mount, `R-DIS-015` holds the DDEV client entry, and
+  console by its mount, `R-DIS-015` covers the DDEV client entry, and
   `typo3_project_describe` reports DDEV as the declared environment. That is
   what `154501` asks to widen rather than introduce.
 

@@ -27,7 +27,7 @@ architecture reversals.
   alone. No `appliesTo` entry in the corpus is about a page object somebody has
   to supply.
 - **The three mechanisms are here, spread over three hints.** `site-sets` states
-  that a site that names a set, or holds a `setup.typoscript` beside its
+  that a site that names a set, or has a `setup.typoscript` beside its
   `config.yaml`, renders without a `sys_template` row. A site with neither
   errors out. `installation-setup` states what `--create-site` writes on each
   major. `fresh-instance-seeding` states that a set fills nothing until a site
@@ -105,8 +105,8 @@ architecture reversals.
 - **Neither archived nor trimmed.** The statement that landed since answers what
   was rendering, which this feedback did not ask, and nothing below `knowledge/`
   says where a replacement comes from.
-- **Nothing holds this yet.** The test declares the id in the commit that writes
-  the statement.
+- **No test checks this yet.** The test declares the id in the commit that
+  writes the statement.
 
 ## Assumed
 

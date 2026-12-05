@@ -47,7 +47,7 @@ dead ends.
   a **Since then** and keeps it.
 - A **Since then** carries no date, so `Decisions::datedLines()` does not read
   it and the status still names the `Confirmed on` above it. No check changes.
-- **Where a revoked entry has a part that still holds, a decision that covers
+- **Where a revoked entry has a part that is still true, a decision that covers
   that part is what carries it, and `revokedBy` names it.** `D-DIS-002` left the
   DDEV half to the queue and `D-DIS-007` took it; `D-KNW-006` answered
   `D-KNW-001`'s domain half. Both were that pattern with the link absent, and
@@ -55,10 +55,10 @@ dead ends.
   [`D-DOC-003`](doc-003-a-decision-says-what-came-back.md) settled. It weighed
   an `amended` state for the partly-wrong entries and dropped it. A state that
   says "some of this is safe" does not say which. What it left the reader is the
-  revocation's own dated line, and what this adds is the entry that carries the
-  half that still holds.
+  revocation's own dated line. What this adds is the entry that carries the half
+  that is still true.
 - Not a check. Whether a **Wrong if** fired is a judgement, and nothing here can
-  hold a dated section's prose to one. What keeps this is the session that
+  check a dated section's prose to one. What keeps this is the session that
   writes the section and asks which of the two it is.
 - The concern the four raised is real and the title is where its answer lies. A
   confirmed entry that says "X is missing from the corpus" reads as a live gap.
@@ -78,11 +78,11 @@ dead ends.
   corpus" for a live gap and writes X a second time. The state would then carry
   a claim the title should carry, and the title sweep would not have been
   enough.
-- A revoked entry turns up whose `Revoked on` names a part that still holds and
-  no decision carries it. Four do today, `D-CAT-002`, `D-KNW-002`, `D-SCO-001`
-  and `D-SCO-004`, and `todo/open/2026-08-23-120000` is what reads them. If that
-  visit finds nobody owes a decision after all, this bullet is where the rule is
-  too strict.
+- A revoked entry turns up whose `Revoked on` names a part that is still true
+  and no decision carries it. Four do today, `D-CAT-002`, `D-KNW-002`,
+  `D-SCO-001` and `D-SCO-004`, and `todo/open/2026-08-23-120000` is what reads
+  them. If that visit finds nobody owes a decision after all, this bullet is
+  where the rule is too strict.
 - A session writes a `Revoked on` for work it carried out anyway. The rule would
   then be one nobody applies at the moment of need, and a report over the dated
   sections is the lever that remains.
@@ -93,6 +93,6 @@ The four revocations had their read against the repository and two wanted a
 successor; both now name one. A requirement carries the other two, so the rule
 is one word too narrow. What carries a part that survives is an entry of either
 kind. `revokedBy` names it only where that entry is a decision, because the
-field takes one decision id. A requirement held by a test that reads the
-sentence the revocation kept is the stronger carrier. One entry belongs on
-neither list: its revocations replace the mechanism whole.
+field takes one decision id. A requirement whose test reads the sentence the
+revocation kept is the stronger carrier. One entry belongs on neither list: its
+revocations replace the mechanism whole.

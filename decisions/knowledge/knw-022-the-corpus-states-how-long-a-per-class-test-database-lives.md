@@ -22,7 +22,7 @@ beside the live one.
   the configured name plus a hash of the class — so that account has to be
   allowed to create databases. Under DDEV that means root rather than the user
   the site itself runs as."
-- What the feedback reports about the name holds, read on the three refs
+- What the feedback reports about the name is true, read on the three refs
   [`D-KNW-002`](knw-002-a-hint-about-typo3-testing-framework-is-verified-against-tags-not-against-the-checkouts.md)
   pairs with the covered majors. `.checkouts/testing-framework/8` at 8.3.3, `9`
   at 9.6.1 and `main`. `FunctionalTestCase::setUp()` builds
@@ -75,7 +75,7 @@ beside the live one.
   the card below names the lifetime only.
 - The feedback is not archived. One todo serves it, which is
   [`D-FBK-017`](../feedback/fbk-017-a-judgement-turns-a-feedback-into-work-and-the-work-closes-it.md)'s
-  invariant held rather than a state left behind.
+  invariant kept rather than a state left behind.
 
 ## Assumed
 

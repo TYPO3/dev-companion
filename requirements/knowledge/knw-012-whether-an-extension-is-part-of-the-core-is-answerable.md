@@ -1,8 +1,8 @@
 ---
 id: R-KNW-012
 title: 'Whether an extension is part of the core is answerable'
-status: held
-heldBy:
+status: tested
+testedBy:
   - CatalogTest::aTargetVersionDecidesWhichExtensionsAreShipped
   - CatalogTest::everyShippedRangeNamesACoveredVersion
   - CatalogTest::whetherAnExtensionIsPartOfTheCoreIsAnswerable
@@ -24,7 +24,7 @@ A community package cited to the user as evidence of what the core does,
 corrected with "content blocks die extension ist kein core code". And a system
 extension nobody knew existed until the user named it (2026-07-29).
 
-## Held by
+## Tested by
 
 - `CatalogTest::everyShippedRangeNamesACoveredVersion`, and
 - `bin/cli catalog:check`, which derives the list from the checkouts again

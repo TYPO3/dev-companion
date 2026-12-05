@@ -1,14 +1,14 @@
 # EXT-03 — A bug report from a user of the extension
 
-**Environment:** `E-EXT` · **Contract:** `held` — `R-AUD-003`, `R-GUI-002`
-**Held by:**
+**Environment:** `E-EXT` · **Contract:** `met` — `R-AUD-003`, `R-GUI-002`
+**Tested by:**
 `CommitMessageTest::outsideTheCoreNoTrailerIsAddedAndNoneIsDemanded`,
-`CommitMessageTest::outsideTheCoreTheSubjectAndBodyRulesStillHold`,
+`CommitMessageTest::outsideTheCoreTheSubjectAndBodyRulesStillApply`,
 `ScopeTest::maintainingAnExtensionIsNotSubmittingAPatchToTheCore`,
-`ScopeTest::theBriefPointsAtTheGuideForTheStepItEndsWith`. The first three hold
+`ScopeTest::theBriefPointsAtTheGuideForTheStepItEndsWith`. The first three check
 that the guide answers without the trailers **when it is asked to**. The last
-holds that the brief asks for it by name. That a session passes
-`workflow="project"` at all is **not guarded**. Left out, the draft carries the
+checks that the brief asks for it by name. That a session passes
+`workflow="project"` at all is **untested**. Left out, the draft carries the
 `Releases:` line this case stands against, and the guide reports a hard
 `missing-issue` error besides. Measured on 2026-08-02 and recorded on
 [`D-GUI-002`](../../../decisions/guides/gui-002-the-commit-workflow-is-asked-for-not-inferred.md).

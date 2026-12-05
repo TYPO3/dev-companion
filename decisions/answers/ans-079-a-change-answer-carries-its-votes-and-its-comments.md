@@ -100,7 +100,7 @@ NoteDB meta ref as git history instead.
   keeps its sentence, that `meta` is a review history and not a commit anybody
   builds on. That is true and is not a route to recommend.
 - The todo owns the schema. That is the names of the vote, comment and message
-  records and which fields they hold. And whether the label answer names the
+  records and which fields they contain. And whether the label answer names the
   copy condition that dropped a vote or leaves that to the messages.
 
 ## Assumed
@@ -138,7 +138,7 @@ still open. The reply that stays unresolved is the case **Decided** refuses to
 judge, and both fields handed over was enough.
 
 The first did not fire either. The same session used the labels to see that the
-owner held a negative vote on their own change. That is a procedural read rather
+owner had a negative vote on their own change. That is a procedural read rather
 than a verdict borrowed from a vote.
 
 ## Confirmed on 2026-08-25

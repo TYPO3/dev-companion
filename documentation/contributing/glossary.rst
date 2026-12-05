@@ -10,7 +10,7 @@ word has one meaning, and the page gives it in one entry.
     :archive: To move a feedback to ``feedback/archive/`` once it has an answer.
     :cache: What ``Http\Cache`` keeps of an answer from a host outside this
         machine, per process. Each source states its *cache duration* in
-        seconds. The word for it is cache, never hold.
+        seconds. The word for it is cache.
     :catalog: The component catalog in ``knowledge/catalog/``.
     :checkout: One TYPO3 core worktree below ``.checkouts/``, this repository's
         own. ``bin/cli checkouts:update`` creates it.
@@ -33,10 +33,9 @@ word has one meaning, and the page gives it in one entry.
     :judge: To work out what should become of one open feedback, on evidence.
     :knowledge: Everything below ``knowledge/``: what the tools answer from.
     :record: The verb a feedback arrives by, and one of the six tool verbs.
-    :requirement: What must be true from now on, and what holds it there: one
-        file in ``requirements/``.
+    :requirement: What must be true from now on, and what keeps it true: one file in ``requirements/``.
     :result: What a tool returns: the text and the same answer as data.
-        ``src/Result/`` holds what several tools build one from — the shared
+        ``src/Result/`` contains what several tools build one from — the shared
         schemas, the renderers, the unanswered case.
     :run: One recorded execution of a forward review, in ``scenarios/runs/``.
     :scenario: One prompt and what has to come out of it, in ``scenarios/``.

@@ -27,7 +27,7 @@ prompts.
   the SDK's: `Builder::detectCapabilities()` derives them from what `Factory`
   registered, and the negotiation picks the revision. A page written from the
   constants copies the SDK's answer by hand. A subprocess over stdio gives the
-  wire itself, and `ToolSurfaceTest` holds every generated page in a unit test
+  wire itself, and `ToolSurfaceTest` checks every generated page in a unit test
   that starts nothing — `R-COD-003`.
 - **The SDK's `InMemoryTransport` drops what the server answers.** Its `send()`
   keeps the session id and nothing else, and the protocol queues a session's

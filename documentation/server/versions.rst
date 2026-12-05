@@ -1,14 +1,12 @@
 :navigation-title: Version binding
 
-Which versions an answer holds for
+Which versions an answer applies to
 ==================================
 
-This page covers how a statement in the knowledge base says which TYPO3 versions
-it holds for. It gives the form of that data and the rules that follow from it,
+This page covers how a statement in the knowledge base says which TYPO3 versions it applies to. It gives the form of that data and the rules that follow from it,
 for hints and for the catalogs.
 
-The rule is in `AGENTS.md <../../AGENTS.md>`_: a statement that does not hold on
-every covered TYPO3 says so as data.
+The rule is in `AGENTS.md <../../AGENTS.md>`_: a statement that is not true on every covered TYPO3 says so as data.
 
 ``knowledge/versions.json`` declares which versions the server covers, and no
 other file does. Every check that needs the list reads it from there.
@@ -25,10 +23,10 @@ line.
       bands "12.4 · ELTS,13.4 · LTS,14.3 · LTS,main · development"
       axis "Covered line"
     title "Version differences are data"
-    description "The covered lines form the timeline. A statement without since or until holds on all of it. Since and until bind one statement to the lines it holds on, and a check runs on both sides of that boundary."
+    description "The covered lines form the timeline. A statement without since or until is true on all of it. Since and until bind one statement to the lines it is true on, and a check runs on both sides of that boundary."
 
     row `no since / until`
-      sub "Holds on every covered line."
+      sub "True on every covered line."
       segments 4
     row `since: 14`
       sub "Absent on 13; present on 14."
@@ -39,16 +37,14 @@ line.
       segments 2 absent=2
 
     legend
-      ink "the statement holds"
+      ink "the statement is true"
       absent "the statement is absent"
 
 The form
 --------
 
-A statement that does not hold on all covered lines says so **as data, not as
-prose**. ``since`` and ``until`` give the major at which it starts and stops to
-hold. The answer renders that beside the sentence. A statement without either
-field holds everywhere the knowledge base reaches, and most statements do.
+A statement that is not true on all covered lines says so **as data, not as
+prose**. ``since`` and ``until`` give the major at which it starts and stops to apply. The answer renders that beside the sentence. A statement without either field is true everywhere the knowledge base reaches, and most statements do.
 
 .. code-block:: json
 
@@ -76,8 +72,7 @@ Binding a statement
   present. Name both branches in the commit message. Nobody can reconstruct that
   evidence later.
 
-* **Split a narrowed statement before you bind it.** ``until`` says the sentence
-  no longer holds. So a subject that survived under a new condition needs two
+* **Split a narrowed statement before you bind it.** ``until`` says the sentence is no longer true. So a subject that survived under a new condition needs two
   statements:
 
   * the unbound half that still describes it;
@@ -146,7 +141,7 @@ rules.
 ``scope: "project"`` and ``scope: "extension"`` mark the other direction: what a
 repository outside the core has to do (``D-KNW-007``).
 
-Without a marker, which is the usual case, a statement holds wherever somebody
+Without a marker, which is the usual case, a statement is true wherever somebody
 writes TYPO3. An API that throws, throws in a sitepackage too.
 ``VersionsTest::whoIsObligedIsWrittenAsDataToo`` limits the values to the
 knowledge cases of ``Knowledge\Scope``. A value outside them fails the test.

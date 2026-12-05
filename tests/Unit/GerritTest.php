@@ -16,7 +16,7 @@ use TYPO3\DevCompanion\Tests\Support\Requirement;
 use TYPO3\DevCompanion\Tool\GerritLookup;
 
 /**
- * The review server is somebody else's host, so this holds everything this side
+ * The review server is somebody else's host, so this test checks everything this side
  * does with what comes back. The prefix that has to come off, the question the
  * query asks, and the three ways an answer can fail to be one. The record
  * drives the live call, which is evidence rather than a check.
@@ -639,7 +639,7 @@ final class GerritTest extends TestCase
      */
     #[Requirement('R-ANS-021')]
     #[Test]
-    public function theAnswerCarriesThePatchSetACheckoutIsHeldAgainst(): void
+    public function theAnswerNamesThePatchSetACheckoutIsCheckedAgainst(): void
     {
         $asked = [];
         $gerrit = new Gerrit(function (string $url) use (&$asked): string {
@@ -682,7 +682,7 @@ final class GerritTest extends TestCase
     /**
      * A backport is a change of its own on the release branch, linked to the
      * original by the Change-Id and by nothing else — `D-ANS-080`. Which handle
-     * the caller holds decided until now whether it is in the answer at all.
+     * the caller has decided until now whether it is in the answer at all.
      * `feedback/2026-08-12-092654` reviewed 95169 and learned of its 13.4
      * sibling from the tracker.
      */
@@ -776,7 +776,7 @@ final class GerritTest extends TestCase
      * A commit is the handle a checkout hands over, and it reads on exactly as
      * a change number does — `D-ANS-106`.
      *
-     * `feedback/2026-08-24-173131` held three hashes and had no way to ask
+     * `feedback/2026-08-24-173131` had three hashes and had no way to ask
      * about them. `change:` refuses one, so the session spent four git calls
      * per commit and six where a backport came into it. One call answers the
      * change, the two backports and the branch each of them targets.
@@ -832,7 +832,7 @@ final class GerritTest extends TestCase
         self::assertStringContainsString('Releases: main, 13.4, 12.4', $answer['changes'][0]['message']);
 
         // The issue direction reads the same message, so it carries it too —
-        // which is the direction a triage holding an issue number is in.
+        // which is the direction a triage with an issue number is in.
         $searched = (new Gerrit(static fn(): string => self::BOTH))->changesForIssue(88556)['changes'][0];
 
         self::assertSame(['main', '14.3', '13.4'], $searched['releases']);
@@ -1029,7 +1029,7 @@ final class GerritTest extends TestCase
      * the change in question, and what it stands on.
      *
      * 92323 is the entry the two revision numbers are two facts on — the chain
-     * holds patch set 8 while the change stands at 10.
+     * contains patch set 8 while the change stands at 10.
      */
     private const RELATED = ")]}'\n"
         . '{"changes":['
@@ -1113,7 +1113,7 @@ final class GerritTest extends TestCase
 
     /**
      * The two revision numbers per entry are two facts, and the merged entry is
-     * where they come apart. The stack holds patch set 8 of change 92323 while
+     * where they come apart. The stack contains patch set 8 of change 92323 while
      * that change stands at 10.
      *
      * Acting on the patch set the chain names is the mistake carrying only that
@@ -1131,7 +1131,7 @@ final class GerritTest extends TestCase
             'chainedAt' => $chain[1]['chainedAt'],
             'patchSet' => $chain[1]['patchSet'],
         ]);
-        // The ordinary entry, where the chain holds what the change stands at.
+        // The ordinary entry, where the chain contains what the change stands at.
         self::assertSame([46, 46], [$chain[2]['chainedAt'], $chain[2]['patchSet']]);
     }
 
@@ -1329,8 +1329,8 @@ final class GerritTest extends TestCase
      * An agent that repeats an id to a person renders it as a link. A bare
      * number gives it nothing to render but a guess — `D-ANS-103`.
      *
-     * Both lines print from a record that already holds the URL for the issues
-     * and now holds it for the chain. So what the two halves say is one thing.
+     * Both lines print from a record that already contains the URL for the issues
+     * and now contains it for the chain. So what the two halves say is one thing.
      */
     #[Decision('D-ANS-103')]
     #[Test]
@@ -1400,7 +1400,7 @@ final class GerritTest extends TestCase
      *
      * `feedback/2026-08-24-100458` walked change 95375 to change 95015 to issue
      * #107080 to an abandoned patch that answered the question it had got
-     * twice. Its first call already held all three issues, inside a message
+     * twice. Its first call already had all three issues, inside a message
      * this tool did not hand over. The session read the second `Resolves:` line
      * by eye and nearly missed it.
      *
@@ -1910,7 +1910,7 @@ final class GerritTest extends TestCase
      * So a hit says the review is unread rather than that there is none of it.
      *
      * The issues its message names stay out for the other reason: the caller of
-     * a search holds the issue number already (`D-ANS-098`).
+     * a search contains the issue number already (`D-ANS-098`).
      */
     #[Decision('D-ANS-098')]
     #[Test]
@@ -2340,7 +2340,7 @@ final class GerritTest extends TestCase
         self::assertStringContainsString('private', $said);
 
         // A search over commit messages is a claim about a query, not about a
-        // record the caller is holding, and it has its own sentence.
+        // record the caller has, and it has its own sentence.
         self::assertNull(GerritLookup::indistinguishable('empty', 'issue'));
         // Nothing to hedge where something came back.
         self::assertNull(GerritLookup::indistinguishable('answered', 'change'));
@@ -2381,7 +2381,7 @@ final class GerritTest extends TestCase
     }
 
     /**
-     * `D-SKL-038`. A caller holding one change is about to review it or to
+     * `D-SKL-038`. A caller with one change is about to review it or to
      * fetch it, and both of those are a workflow this server publishes.
      *
      * `feedback/2026-08-12-092545` is the session that shows what the answer
@@ -2719,7 +2719,7 @@ final class GerritTest extends TestCase
      * The list comes from a file this server ships rather than from the review
      * server. So it comes back on every path through the tool, an empty search
      * and an unreachable host included. Its schema says so, which is what a
-     * client validating `structuredContent` holds it to.
+     * client validating `structuredContent` checks it against.
      */
     #[Requirement('R-ANS-035')]
     #[Test]

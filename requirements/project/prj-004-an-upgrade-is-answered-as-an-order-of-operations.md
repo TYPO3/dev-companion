@@ -1,8 +1,8 @@
 ---
 id: R-PRJ-004
 title: 'An upgrade is answered as an order of operations'
-status: held
-heldBy:
+status: tested
+testedBy:
   - HintsTest::upgradingAnInstallationIsAnsweredAsAnOrderOfOperations
 ---
 

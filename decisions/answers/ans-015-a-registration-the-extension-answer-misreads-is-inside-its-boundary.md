@@ -41,7 +41,7 @@ side. Two are registrations.
   `^8.4` against a runtime 8.3.23 that bash read, which is a declaration against
   the effective number. `feedback/2026-07-31-193611` carries that half and has a
   card of its own.
-- The German-label claim does not hold.
+- The German-label claim is not true.
   `Configuration/Sets/Printworks/settings.definitions.yaml` carries English
   labels throughout — "Company details", "Template root path" — and last changed
   on 2026-07-30 11:39, a day before the report. The XLF half has its answer: the

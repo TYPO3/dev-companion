@@ -26,9 +26,9 @@ record, and nothing raised anything.
   it against what that page renders.
 - The row selection is `pid`, `recursive` and `additionalWhere`, and the last
   defaults to nothing. So the filter the plugin applies on the page stands a
-  second time here, in another language, with nothing that holds the two
+  second time here, in another language, with nothing that keeps the two
   together.
-- The feedback's claim about restrictions does not hold as stated. The query
+- The feedback's claim about restrictions is not true as stated. The query
   builder carries `DefaultRestrictionContainer` — deleted, hidden, start and end
   time — and the provider adds `WorkspaceRestriction` on top. What is absent is
   the frontend group restriction, and there is no translation overlay. The query

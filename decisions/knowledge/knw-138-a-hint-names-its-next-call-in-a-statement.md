@@ -19,8 +19,8 @@ already answers them as prose in a quarter of its entries.
 ## Evidence
 
 - 26 of 160 hints name a `typo3_` tool in their statements, read on 2026-09-01 —
-  `fluid-templates` names four. `ToolNamingTest` already holds every one of
-  those names to the registry, so the prose has the guard a field would have.
+  `fluid-templates` names four. `ToolNamingTest` already ties every one of those
+  names to the registry, so the prose has the guard a field would have.
 - Both hints the feedback named were half right. `browser-tests` names
   `typo3_test_run_guide` in the statement about looking at a defect, and
   `frontend-dataprocessors` named no tool at all until this change.
@@ -38,7 +38,7 @@ already answers them as prose in a quarter of its entries.
 
 - No `tools` field and no `whereElse` field on a hint. The statement that
   implies it says what a hint implies, where the matcher searches it and
-  `ToolNamingTest` holds the name.
+  `ToolNamingTest` checks the name.
 - `D-ANS-129` is the same move on the other surface and came out the other way.
   A tool's answer names the next call in prose it composes per call, and a hint
   is a file somebody writes. The two are one idea and two questions.

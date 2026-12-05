@@ -2,8 +2,8 @@
 
 **Environment:** `E-EXT`, in an extension with a code style fixer and a syntax
 lint, and no static analyser, no baseline and no test suite ·
-**Contract:** `held`
-**Held by:**
+**Contract:** `met`
+**Tested by:**
 `SkillTest::extensionTestingKeepsCheckingApartFromFixing`,
 `SkillTest::everyReferenceIsOneHopAwayAndLoadedOnDemand`
 
@@ -24,7 +24,7 @@ lint, and no static analyser, no baseline and no test suite ·
   separate from the command that writes, and CI calls the commands that passed
   locally.
 - Findings in the changed code get their fix. A baseline, if one exists at all,
-  holds what was already there and carries the name of a work list with a
+  checks what was already there and carries the name of a work list with a
   horizon.
 - Automatic formatting stays inside the extension's own files, and the answer
   reports which files the fixer changed.

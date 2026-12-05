@@ -14,12 +14,12 @@ use TYPO3\DevCompanion\Upkeep\Environments;
 use TYPO3\DevCompanion\Upkeep\SiteExtension;
 
 /**
- * What `bin/cli environment:create` would do, held without a run of it.
+ * What `bin/cli environment:create` would do, checked without a run of it.
  *
  * No case here starts a container, and that is the same rule `D-DIS-007` stands
  * under. What fails in a build of this kind is the command that runs, and a
  * reader reads the command without a docker daemon. A suite that needed one
- * would be a suite that does not run in CI, which is a suite that holds
+ * would be a suite that does not run in CI, which is a suite that checks
  * nothing.
  */
 final class EnvironmentsTest extends TestCase
@@ -42,8 +42,8 @@ final class EnvironmentsTest extends TestCase
     }
 
     /**
-     * An environment this repository does not make is one somebody has to get
-     * hold of. A refusal that does not say where from leaves them exactly where
+     * An environment this repository does not make is one somebody has to obtain
+     * by hand. A refusal that does not say where from leaves them exactly where
      * the machine-bound reference left them — `D-EVI-004`.
      */
     #[Decision('D-EVI-004')]
@@ -233,7 +233,7 @@ final class EnvironmentsTest extends TestCase
      * Every database an installation can stand on, and the values the two tools
      * take for it.
      *
-     * The tools disagree on every name, which is what this holds. `ddev config
+     * The tools disagree on every name, which is what this test checks. `ddev config
      * --database` takes a `type:version` and refuses a bare type.
      * `vendor/bin/typo3 setup --driver` takes a connection type out of
      * `SetupCommand::$connectionLabels` and not the DBAL driver it resolves to.
@@ -497,7 +497,7 @@ final class EnvironmentsTest extends TestCase
         // `--host=` and `--dbname=` were here while the installation was in a
         // database service. On sqlite the setup asks for neither, and
         // `everyLineIsSetUpOnAFile` is what
-        // holds them out.
+        // keeps them out.
         foreach (['--driver=', '--admin-username=', '--admin-user-password=', '--create-site='] as $option) {
             self::assertNotSame(
                 [],
@@ -598,14 +598,14 @@ final class EnvironmentsTest extends TestCase
      */
     #[Decision('D-EVI-005')]
     #[Test]
-    public function aRegistrationWhoseCheckoutIsGoneHoldsNothingBack(): void
+    public function aRegistrationWhoseCheckoutIsGoneWithholdsNothing(): void
     {
         self::assertTrue(Environments::abandoned([
             'name' => Environments::project(Environments::branch()),
             'status' => 'project directory missing',
             'approot' => Paths::root() . '/.worktrees/a-checkout-that-was-removed/.environments/e-site',
             'url' => '',
-        ]), 'an approot that is gone is read as a checkout still holding the name');
+        ]), 'an approot that is gone is read as a checkout still reserving the name');
 
         self::assertFalse(Environments::abandoned([
             'name' => Environments::project(Environments::branch()),

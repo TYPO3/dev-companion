@@ -4,7 +4,7 @@ title: The root package counts as an installed package
 date: 2026-07-29
 status: confirmed
 coveredBy:
-  - InstanceTest::aMonorepoRootIsCountedBesideThePackagesItHolds
+  - InstanceTest::aMonorepoRootIsCountedBesideThePackagesItContains
   - InstanceTest::aRootAlsoInstalledIntoVendorIsOnePackage
 ---
 
@@ -21,7 +21,7 @@ packages, and a root package on its own is not an installation.**
 - A root package alone is not an installation. The root only joins when
   Composer's metadata yielded packages. So an extension repository whose
   dependencies nobody installed still reports no installation rather than one
-  that holds a single package and no console.
+  that contains a single package and no console.
 
 ## Wrong if
 
@@ -37,5 +37,5 @@ installation. The second collapses as the entry said. A root required through a
 path repository resolves to one realpath, so it stays the project's own. A read
 of the vendor path would have made the extension under work a dependency of the
 repository it is. The first displaces nothing. What a fixture cannot settle is
-what the extra entry costs a monorepo somebody works in. This entry holds no
-guess at which roots are containers, because nothing in the metadata carries it.
+what the extra entry costs a monorepo somebody works in. This entry has no guess
+at which roots are containers, because nothing in the metadata carries it.

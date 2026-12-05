@@ -60,8 +60,8 @@ imitate the neighbours in a codebase where two rules are off on purpose.
   [`D-FBK-027`](../feedback/fbk-027-the-server-builds-what-costs-its-caller-round-trips.md)
   excludes. The round trips are one, and the pointer is what makes it one.
 - No entry in `knowledge/catalog/reference/entries.json` beside
-  `Build/php-cs-fixer`. That catalog holds what somebody reads to imitate, and
-  the PHP one is there because a project adopts the core's rule set. Nobody
+  `Build/php-cs-fixer`. That catalog contains what somebody reads to imitate,
+  and the PHP one is there because a project adopts the core's rule set. Nobody
   adopts the core's ESLint configuration outside the core. So this is a pointer
   for a core patch and belongs in the hint that a core patch already reaches.
 

@@ -76,7 +76,7 @@ unit of decision, and a third value.
 
 ## Revoked on 2026-08-02
 
-The **Decided** that the payload keeps `outsideCore` did not hold. All five
+The **Decided** that the payload keeps `outsideCore` did not survive. All five
 output schemas lost the field: it is `scope !== core`, and every tool that
 carried it already carried the scope beside it. Scope::audienceOf() is
 `Scope::of()` and answers a case of the `Knowledge\Scope` enum rather than a

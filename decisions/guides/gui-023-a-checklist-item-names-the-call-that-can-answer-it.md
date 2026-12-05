@@ -13,7 +13,7 @@ coveredBy:
 tool here can, the item names the call instead of the read.**
 
 The bugfix checklist asked whether the defect also affects maintained older
-release branches, and a core checkout regularly holds one branch.
+release branches, and a core checkout regularly has one branch.
 
 ## Evidence
 
@@ -45,7 +45,7 @@ release branches, and a core checkout regularly holds one branch.
 - One session, and its account of what it did instead. That the substitution was
   the better answer is its judgement, and the tool's own text is what agrees
   with it here.
-- That a core checkout usually holds one branch. It is the shape of this
+- That a core checkout usually has one branch. It is the shape of this
   repository's own `.checkouts/`, one worktree per covered version, and what the
   session that reported had.
 
@@ -56,4 +56,4 @@ release branches, and a core checkout regularly holds one branch.
   across worktrees.
 - A session takes the tool's answer as settled about which branches carry the
   defect. That is the half the item keeps. A session that acts on the Releases
-  line alone would say the sentence did not hold it apart.
+  line alone would say the sentence did not keep it apart.

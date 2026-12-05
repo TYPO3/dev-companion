@@ -4,7 +4,7 @@ title: 'A hint is one question'
 date: 2026-08-03
 status: open
 coveredBy:
-  - HintsTest::aRelationInADatamapSaysWhatTheParentColumnEndsUpHolding
+  - HintsTest::aRelationInADatamapSaysWhatTheParentColumnEndsUpContaining
   - HintsTest::readingRecordsIsAnswered
   - HintsTest::theSeedingAdviceCarriesTheStepsItAsksFor
   - HintsTest::theSeedingAnswerNamesImpexpAsTheWayATreeIsEstablishedAgain
@@ -28,7 +28,7 @@ patch-review obligation. Which of them a caller got depended on how much of its
   the backend user, the datamap order) and in `core-tests` (the test base
   class). The axis was the file somebody had open, not the question.
 - The gap that axis hid is `R-KNW-045`. The vocabulary for a read of records was
-  on a hint with no statement about it. The corpus held one sentence that names
+  on a hint with no statement about it. The corpus had one sentence that names
   any read API.
 - After the split, `hints:coverage` reports a mean body of 278 against the
   300-word ceiling, up from 3 words of headroom to 22. No statement went. The

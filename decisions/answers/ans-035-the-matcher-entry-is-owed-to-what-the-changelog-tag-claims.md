@@ -99,8 +99,8 @@ the matchers.
   its matchers, and the tag is what such a sweep would have to measure.
 - That a caller who reaches `typo3_task_guide` words the removal so the
   `breaking` intent fires. "Remove public method X" matches and "Remove the
-  public method X" matches nothing, because `match` holds phrases and an article
-  breaks one.
+  public method X" matches nothing, because `match` contains phrases and an
+  article breaks one.
 
 ## Wrong if
 

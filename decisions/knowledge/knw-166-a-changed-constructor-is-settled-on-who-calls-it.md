@@ -33,7 +33,7 @@ Breaking one.**
 
 - The PHP rule stands for every audience. The practice stands as a core line.
 - The hint names no commit and no changelog file. Both examples are 14 and do
-  not hold on the branches before it, which `HintsTest` refuses.
+  not apply on the branches before it, which `HintsTest` refuses.
 - Nothing about release lines. `926b9a704b` is older than the 14.3 branch, so it
   is no backport and says nothing about what a release line takes.
 

@@ -45,7 +45,7 @@ stand open on a file, and whether anybody ever tried a fix.
 - `D-ANS-038` built the same second way into `typo3_forge_lookup`, and its third
   **Wrong if** names this tool as where the split would show first.
 - `D-ANS-033` assumes `message:` matches what a caller means. It does where the
-  caller holds an issue number, and a triage that starts from a bug report and a
+  caller has an issue number, and a triage that starts from a bug report and a
   file has none yet.
 
 ## Decided

@@ -1,9 +1,9 @@
 ---
 id: R-PRJ-010
 title: 'The project answer relates its PHP numbers rather than listing them'
-status: held
+status: tested
 restsOn: [D-ANS-082]
-heldBy:
+testedBy:
   - ProjectTest::aFloorTheCoreRefusesAndAnEnvironmentUnderItAreBothSaid
   - ProjectTest::aFloorTheEnvironmentRunsIsSaidToBeRun
   - ProjectTest::aProjectWithNoReadableFloorIsRelatedToNothing
@@ -26,7 +26,7 @@ needs is a range the project narrowed itself. A floor no configured environment
 runs is a claim every check passes without a test.
 
 The answer reads it from the constraints as the files spell them, so `R-PRJ-001`
-still holds and the answer arrives on a fresh clone. Nothing runs to find it
+is still true and the answer arrives on a fresh clone. Nothing runs to find it
 out, which is also the whole of what it may not claim. It says what the project
 promises, never that the promise works.
 
@@ -49,7 +49,7 @@ above what its own core required and ran every command on a third version. It
 executed no line on the one it claimed to support. It reports that it had
 already read the answer that would have shown it.
 
-## Held by
+## Tested by
 
 The read is minor-granular, which `Versions::admits()` is not. That one answers
 per TYPO3 major, so `^8.3` and `^8.2` are one answer to it. A session measured

@@ -1,9 +1,9 @@
 ---
 id: R-SKL-003
 title: "Crossing into another skill's work is an explicit transition"
-status: held
+status: tested
 restsOn: [D-EVI-002]
-heldBy:
+testedBy:
   - SkillTest::backendModuleDocumentationIsAnExplicitSkillTransition
 ---
 
@@ -24,8 +24,8 @@ functionality, not to the project around it.
 `EXT-04`, where the backend-module skill stayed active through edits of the
 project README and never activated the documentation skill (2026-07-30).
 
-## Held by
+## Tested by
 
 - `SkillTest::backendModuleDocumentationIsAnExplicitSkillTransition`,
-  `SKILL-07`. That a session performs the transition is not guarded, and will
-  not be; see `D-EVI-002`.
+  `SKILL-07`. That a session performs the transition is untested, and will not
+  be; see `D-EVI-002`.

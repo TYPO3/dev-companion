@@ -27,10 +27,10 @@ fire on.
 
 - Two fixtures of the same repository: a root `composer.json` of type
   `typo3-cms-extension` that declares `extra.typo3/cms.extension-key: blog`, and
-  a `.ddev/config.yaml`. They differ only in whether `vendor/` holds Composer's
-  metadata. Fresh, `Scope::of()` answers `uncertain` for `.ddev/config.yaml`,
-  `composer.json` and `blog` alike, which is what the feedback recorded.
-  Installed, the same three answer `project`, `project` and
+  a `.ddev/config.yaml`. They differ only in whether `vendor/` contains
+  Composer's metadata. Fresh, `Scope::of()` answers `uncertain` for
+  `.ddev/config.yaml`, `composer.json` and `blog` alike, which is what the
+  feedback recorded. Installed, the same three answer `project`, `project` and
   `extension`.
 - Three rungs are silent on the fresh clone, and every one of them for the same
   reason. `Instance::isSystemExtension()` reads `packages()`, so an extension
@@ -58,7 +58,7 @@ fire on.
   wrote rather than a directory somebody has to fill. A root that declares
   `typo3-cms-extension` is not a core checkout, and that answer needs no path
   argument at all.
-- The rung reads the manifest whether or not `vendor/` holds anything, so it
+- The rung reads the manifest whether or not `vendor/` contains anything, so it
   places the repository the same way in both states. The vendor directory
   decides what the server can read from an installation and says nothing about
   which repository this is. A rung that turns as `composer install` runs is the

@@ -36,9 +36,9 @@ which is where this one reached for SQL.
   `bin/cli hints:probe "IRRE inline child records written through DataHandler datamap parent field"`
   returns `datahandler-persistence` at `appliesTo(18) + text(324)`. Its seven
   statements are the datamap, the position pid and the backend user.
-- The feedback's claim about TYPO3 holds, and one method carries the answer. On
-  `.checkouts/14.3`, `DataHandler::checkValue_inline_processDBdata()` starts a
-  `RelationHandler` on the value array of child uids. Where the field declares
+- The feedback's claim about TYPO3 is true, and one method carries the answer.
+  On `.checkouts/14.3`, `DataHandler::checkValue_inline_processDBdata()` starts
+  a `RelationHandler` on the value array of child uids. Where the field declares
   `foreign_field` it calls `writeForeignField()` and stores `countItems(false)`
   in the parent's own column. The comment at the write site says the same: "list
   of children (csv) or number of relations (foreign_field)".
@@ -75,19 +75,19 @@ which is where this one reached for SQL.
 ## Wrong if
 
 - What the todo establishes depends on the relation kind rather than on the
-  datamap, so no single statement holds for "a relation in a datamap". The hint
-  then has to separate `inline` with `foreign_field`, `inline` without one, `MM`
-  and the plain csv case, or say nothing.
+  datamap, so no single statement is true for "a relation in a datamap". The
+  hint then has to separate `inline` with `foreign_field`, `inline` without one,
+  `MM` and the plain csv case, or say nothing.
 - The mechanism differs across 12.4, 13.4 and 14.3. The statement then needs a
   version range per branch, and the hint gains three statements where the todo
   planned one.
 
 ## Confirmed on 2026-08-02
 
-Both **Wrong if** had their read and neither held, so the statement landed as
-one and without a range. The relation kind does not split it. Two of the three
-branches end in the same counter, and only a relation with neither storage keeps
-the comma list. So it is "the parent column holds a count wherever the relation
-lives elsewhere" rather than four cases. The majors do not split it either. What
-differs is a default argument, a parameter type, and one field read off the
-schema instead of the global array.
+Both **Wrong if** had their read and neither was true, so the statement landed
+as one and without a range. The relation kind does not split it. Two of the
+three branches end in the same counter, and only a relation with neither storage
+keeps the comma list. So it is "the parent column holds a count wherever the
+relation lives elsewhere" rather than four cases. The majors do not split it
+either. What differs is a default argument, a parameter type, and one field read
+off the schema instead of the global array.

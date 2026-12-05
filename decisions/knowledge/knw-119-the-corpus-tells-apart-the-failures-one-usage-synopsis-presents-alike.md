@@ -26,7 +26,7 @@ three came back in the shape of an argument error.
   parenthesis, a pipe and a value with a space. None of them names a command
   written across several lines, and neither `synopsis` nor `secure enough`
   appears anywhere below `knowledge/` or `skills/`.
-- The password half holds, read from the checkout.
+- The password half is true, read from the checkout.
   `SetupCommand::getAdminUserPassword()` in `.checkouts/14.3` throws a
   `\RuntimeException` with `Administrator password not secure enough!` and the
   code `1669747614` wherever
@@ -38,7 +38,7 @@ three came back in the shape of an argument error.
   with 255. That is symfony/console v7.4, the line `.checkouts/14.3` pins at
   v7.4.13 and this repository has installed at v7.4.15. A TYPO3 exception code
   is nine digits, so every uncaught one exits 255 and prints the synopsis.
-- The empty flow mapping holds, read from the checkout.
+- The empty flow mapping is true, read from the checkout.
   `SiteWriter::createNewBasicSite()` writes `errorHandling`, `routes` and
   `dependencies` as empty arrays, and `SiteWriter::write()` dumps without the
   `Yaml::DUMP_EMPTY_ARRAY_AS_SEQUENCE` its sibling `writeSettings()` passes.
@@ -76,8 +76,8 @@ three came back in the shape of an argument error.
   cause.
 - That DDEV v1.25.1 is what the caller runs. `D-KNW-094` carries the same
   assumption and what it costs.
-- That the password and the flow-mapping halves hold on 12.4 and 13.4 too. This
-  run read only `.checkouts/14.3`.
+- That the password and the flow-mapping halves are true on 12.4 and 13.4 too.
+  This run read only `.checkouts/14.3`.
 
 ## Wrong if
 
@@ -89,7 +89,7 @@ three came back in the shape of an argument error.
   land. Then the gap was the wording of what is already there, and the fix is a
   rewrite rather than three statements.
 - The two read halves turn out to differ across the covered majors far enough
-  that one entry cannot hold them. Then they are separate statements and this
+  that one entry cannot contain them. Then they are separate statements and this
   entry's one card was the wrong shape.
 
 ## Confirmed on 2026-08-25

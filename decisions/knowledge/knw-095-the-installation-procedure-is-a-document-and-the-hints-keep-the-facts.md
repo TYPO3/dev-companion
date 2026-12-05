@@ -51,13 +51,13 @@ hint ids.
   four steps in order. Install the dependencies, start the environment, bring
   the data in, make the installation agree with the code. A hint states one
   thing, and `D-FBK-043` is where a document answers a structure instead.
-- The guides list is what a caller sees of that corpus, and it holds eleven
+- The guides list is what a caller sees of that corpus, and it lists eleven
   documents. One of them is `project/` scope and it is `project/testing/`. The
   domain the `instructions` open every task with has no entry there at all.
 - The corpus: 31 open feedback out of `/home/benji/projects/blog`, all of
   2026-08-18, and the installation cluster is the largest run in it. Every other
   card in that cluster is about the tool or the skill; this is the only one
-  about what the guides list holds.
+  about what the guides list contains.
 - `skills/typo3-development-installation/SKILL.md` orders both branches today,
   and `D-SKL-056` re-cuts it, decided against `feedback/2026-08-18-070448` and
   in hand on a branch of its own. The fork above **Boot what the repository

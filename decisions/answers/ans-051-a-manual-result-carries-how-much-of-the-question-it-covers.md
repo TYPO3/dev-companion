@@ -44,7 +44,7 @@ all.
   at 0.37 and tops out at 0.422. `login provider` returns it first at 1.00. So a
   floor that returns the first two is at 0.34 or under. One that empties
   `Fluid template file naming convention v14` is above 0.40.
-- Two queries `DocumentationTest` already holds go the same way.
+- Two queries `DocumentationTest` already checks go the same way.
   `TCA inline foreign_field foreign_sortby localization children` returns *IRRE
   / inline* first at 0.43.
   `FunctionalTestCase executeFrontendSubRequest CSV fixture TYPO3 14` returns
@@ -92,11 +92,11 @@ all.
   it and the card still waits on the measure.
 - **A reader a test hands in, so the text half is driven by one.** The tool
   builds its own `Documentation`, so a fixture had nowhere to go. Only a
-  docs.typo3.org that answers during a test run would have held the sentence.
-  `R-COD-003` says a unit test stubs what is outside it, and this is the seam
-  `Typo3Cli::useRunner()` already is for the console. It sat on `Documentation`
-  until `D-ANS-119` gave the two manual readers one inventory, and is
-  `Manuals::useReader()` since.
+  docs.typo3.org that answers during a test run would have confirmed the
+  sentence. `R-COD-003` says a unit test stubs what is outside it, and this is
+  the seam `Typo3Cli::useRunner()` already is for the console. It sat on
+  `Documentation` until `D-ANS-119` gave the two manual readers one inventory,
+  and is `Manuals::useReader()` since.
 
 ## Assumed
 
@@ -111,8 +111,8 @@ all.
   The 0.598 above is a wrong page that clears the half. So a caller who reads
   the number as "this page is about my question" reads more into it than it
   says.
-- That the numbers hold as the manuals grow. They are the 14.3 indexes on one
-  day. `D-ANS-040` recorded a query that fell from 0.508 to 0.462 because
+- That the numbers are true as the manuals grow. They are the 14.3 indexes on
+  one day. `D-ANS-040` recorded a query that fell from 0.508 to 0.462 because
   another corpus gained four sections elsewhere.
 
 ## Wrong if

@@ -64,5 +64,6 @@ The maintainer asked on 2026-10-15 whether "schreib mir ein issue" finds
   by hand. On a re-run, `typo3_task_guide` named `typo3_issue_report_guide` for
   its task. The session had followed `typo3-core-patch-development`, which named
   only `typo3_rule_lookup` and said that the user files the issue. The routing
-  held and the skill led away, so the skill now names the drafter. The proposed
-  rename to `typo3_issue_draft` stays the maintainer's call (`D-ANS-171`).
+  stayed correct and the skill led away, so the skill now names the drafter. The
+  proposed rename to `typo3_issue_draft` stays the maintainer's call
+  (`D-ANS-171`).

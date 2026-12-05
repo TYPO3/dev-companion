@@ -1,8 +1,8 @@
 ---
 id: R-DIS-019
 title: 'A registry with no command is answered by the installation itself'
-status: held
-heldBy:
+status: tested
+testedBy:
   - IconLookupTest::aRegistryReadFromTheFilesSaysThatInTheAnswerItself
   - Typo3RuntimeTest::aStatedConsoleIsKeptAsTheWayInAndPointedAtPhp
   - Typo3RuntimeTest::aStatedConsoleNoInterpreterCanBeDerivedFromIsSaidOutLoud
@@ -35,9 +35,9 @@ defects that do not exist.
 
 A `REVIEW-02` run against `georgringer/news` (2026-07-31) that the answer told
 the extension registers `provider` and `source`; and the measurement that
-followed it. On a set-up site with news installed the booted registry holds 1314
-icon identifiers against 1289 read from files. The 25 extra are the ones its
-`Configuration/Icons.php` builds in a `foreach` plus one TYPO3 derives from TCA.
-A second site without news agreed on all 1287. In the extension's own
+followed it. On a set-up site with news installed the booted registry contains
+1314 icon identifiers against 1289 read from files. The 25 extra are the ones
+its `Configuration/Icons.php` builds in a `foreach` plus one TYPO3 derives from
+TCA. A second site without news agreed on all 1287. In the extension's own
 repository, which has no `settings.php`, the same boot yields a failsafe
-container. It holds 1259 core icons and none of the extension's own.
+container. It contains 1259 core icons and none of the extension's own.

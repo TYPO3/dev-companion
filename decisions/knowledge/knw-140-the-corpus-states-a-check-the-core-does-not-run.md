@@ -23,8 +23,8 @@ that says nothing will raise it for you.
   expected type. `D-FBK-053` is the migration the report arrived in.
 - The reason does not rest on a package. `phpstan/phpstan-strict-rules` rejects
   the call and is in no covered checkout's `composer.json` and in no
-  `Build/phpstan/*.neon`. So a statement that rests on it would hold nowhere the
-  corpus answers for.
+  `Build/phpstan/*.neon`. So a statement that rests on it would be true nowhere
+  the corpus answers for.
 - The core's own analysis cannot raise it. `Build/phpstan/phpstan.neon` is at
   level 5 on every covered branch, and the four rules it adds are about
   `instanceof`, a forbidden attribute, named arguments and `unserialize()`.
@@ -50,7 +50,7 @@ that says nothing will raise it for you.
 
 - That a reviewer who raises this is the common case and a checker that runs it
   is the rare one. Nothing here measures either. What the hint states is what
-  the maintainer holds a patch to.
+  the maintainer requires of a patch.
 
 ## Wrong if
 

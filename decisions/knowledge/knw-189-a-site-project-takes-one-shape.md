@@ -4,13 +4,13 @@ title: A site project takes one shape
 date: 2026-11-06
 status: open
 coveredBy:
-  - HintsTest::eachProjectShapeSaysWhereItHolds
+  - HintsTest::eachProjectShapeSaysWhereItApplies
 ---
 
 # D-KNW-189 — A site project takes one shape
 
 **`sitepackage-start` states the shape of a site project, and
-`extension-repository-installation` says that its own shape holds for an
+`extension-repository-installation` says that its own shape is true for an
 extension repository.**
 
 ## Evidence
@@ -22,7 +22,7 @@ extension repository.**
 ## Decided
 
 - **The maintainer chose on 2026-11-06 to repair this now**, over waiting for
-  the run `T-261029-bb2b` holds back. That run therefore reads these two
+  the run `T-261029-bb2b` keeps back. That run therefore reads these two
   statements as changed, and the two runs of 2026-10-29 did not.
 
 ## Assumed

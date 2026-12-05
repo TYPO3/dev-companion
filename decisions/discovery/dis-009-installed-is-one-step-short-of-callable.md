@@ -62,7 +62,7 @@ with a correct entry beside it. Neither found a tool it could call.
   output, which is `src/`, and what remains to do differs per client. A judging
   run has established the gap and not the fix.
   [`R-DIS-023`](../../requirements/discovery/dis-023-an-install-says-what-is-left-before-a-tool-can-be-called.md)
-  says what must hold and a todo carries the next step.
+  says what must be true and a todo carries the next step.
 - Against a server that reaches further at runtime. Whether a client registers a
   project-scoped server is the client's to decide. The feedback's own
   suggestion, to expose the tools in the agent environment, names something out
@@ -113,5 +113,5 @@ sessions were not a stale process. Nor is it one sentence about a restart.
 Eleven clients give three different answers: two gate a workspace server behind
 an approval, two need nothing, and five document it nowhere. The record says
 unestablished rather than a guess. Per client is what the requirement had to be,
-and `R-DIS-023` holds it. The other three branches need a session nobody has
+and `R-DIS-023` states it. The other three branches need a session nobody has
 had.

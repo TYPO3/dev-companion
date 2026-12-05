@@ -21,17 +21,18 @@ audit cannot answer from the repository under audit. Tailor refuses to package
 unless ext_emconf.php names the version of the release. So that file still names
 it after the upload, and a published checkout reads exactly like one nobody has
 published. Pass extensionVersion as well to learn whether the registry already
-holds that number. It reports what the registry holds and judges no version
-free; the comparison against the working tree is yours. A key with nothing
-published under it gets that answer, which does not say that no such package
-exists. An extension that ships through Composer alone never registers here. A
-system extension of the core is never published here either, and the answer
-names its package and typo3_system_extension_lookup. The registry carries no
-price and no licence, so whether an extension has a paid edition is a question
-for the vendor's own page. What a release requires of the extension itself is
-typo3_hint_lookup with id="extension-ter-release". This tool reads only, with no
-credential. You register a key, upload a version and transfer an extension
-yourself, through Tailor and the token it carries. Answers from: network.
+contains that number. It reports what the registry contains and judges no
+version free; the comparison against the working tree is yours. A key with
+nothing published under it gets that answer, which does not say that no such
+package exists. An extension that ships through Composer alone never registers
+here. A system extension of the core is never published here either, and the
+answer names its package and typo3_system_extension_lookup. The registry carries
+no price and no licence, so whether an extension has a paid edition is a
+question for the vendor's own page. What a release requires of the extension
+itself is typo3_hint_lookup with id="extension-ter-release". This tool reads
+only, with no credential. You register a key, upload a version and transfer an
+extension yourself, through Tailor and the token it carries. Answers from:
+network.
 
 .. facts::
 
@@ -61,7 +62,7 @@ Takes
     query: string  # optional
     # Beside extension only. One version number to ask about, for example "14.0.1",
     # which is usually the one ext_emconf.php names. The answer says whether the
-    # registry holds it and, where it does, what that release declared. The
+    # registry contains it and, where it does, what that release declared. The
     # comparison reads it as the registry writes it, which is exactly three numbers.
     # A suffix of any kind belongs to no published version, because the upload route
     # accepts none.
@@ -106,14 +107,14 @@ Answers with
     # the registry's answer, never a question that failed. It is a fact about the
     # registry and not a judgement that the number is free to release.
     published: boolean or null
-    # How many versions the registry holds under the key in total, of which versions
-    # carries at most limit. Zero where it holds none, and zero in a search, whose
-    # counts searches carries.
+    # How many versions the registry contains under the key in total, of which
+    # versions carries at most limit. Zero where it contains none, and zero in a
+    # search, whose counts searches carries.
     total: integer
     # The published versions, highest number first. That is version order and not
     # upload order. A maintenance release on an older line sits further down and may
     # be the most recent upload of all. The days beside the numbers say so. Empty
-    # where the registry holds nothing under the key, and empty in a search.
+    # where the registry contains nothing under the key, and empty in a search.
     versions:
       - # The version as the registry has it.
         number: string
@@ -137,9 +138,9 @@ Answers with
       - # The Composer package name, which composer require takes. Empty where the
         # TER knows the extension under its key alone.
         package: string
-        # The extension key the TER holds it under, which extension takes in the
+        # The extension key the TER contains it under, which extension takes in the
         # next call. Empty where only Packagist found it, which does not say that
-        # the TER holds no key for it.
+        # the TER contains no key for it.
         key: string
         # What the package says it does.
         description: string
@@ -190,13 +191,13 @@ Answers with
 Answered
 --------
 
-Recorded on 2026-11-27 by ``bin/cli tools:record``. Answered against
-core-checkout, TYPO3 15.0.0-dev, the main core checkout below .checkouts/. Its
+Recorded on 2026-12-05 by ``bin/cli tools:record``. Answered against
+core-checkout, TYPO3 14.3.11-dev, the 14.3 core checkout below .checkouts/. Its
 console is out of reach: <installation> has no TYPO3 console — none of
 bin/typo3, vendor/bin/typo3 exists. Its dependencies are not installed —
 vendor/autoload.php is not there either, and composer install writes both.
 Nothing checks what is below this heading; everything above it is derived from
-the class that answers the call, and ``bin/cli tools:check`` holds it.
+the class that answers the call, and ``bin/cli tools:check`` checks it.
 
 ter: what is published under a key
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -216,15 +217,21 @@ Called with:
 
         .. code-block:: text
 
-            TYPO3 Extension Repository: https://extensions.typo3.org/api/v1/extension/blog/versions
-            Could not answer: The registry did not answer. It is reachable at https://extensions.typo3.org in a browser; nothing here can answer this offline, and no bundled list of releases could be right for it.
+            TYPO3 Extension Repository: blog — 32 published versions, highest 14.0.1 (stable, uploaded 2026-08-20)
+            https://extensions.typo3.org/extension/blog
+
+            ## The newest 3 of 32, by version number
+            Version order and not upload order: a release on an older line sits further down and may have been uploaded after the ones above it, which the days say.
+            - 14.0.1 · stable · uploaded 2026-08-20 · TYPO3 13, 14 · >=13.4.15 <=14.3.99
+            - 14.0.0 · stable · uploaded 2025-08-25 · TYPO3 13 · >=13.4.15 <=13.4.99
+            - 13.0.1 · stable · uploaded 2025-08-25 · TYPO3 12, 13 · >=12.4.22 <=13.4.99
 
     .. tab:: Data
 
         .. code-block:: json
 
             {
-                "status": "unavailable",
+                "status": "answered",
                 "source": "https://extensions.typo3.org",
                 "url": "https://extensions.typo3.org/api/v1/extension/blog/versions",
                 "page": "https://extensions.typo3.org/extension/blog",
@@ -232,14 +239,41 @@ Called with:
                 "query": "",
                 "extensionVersion": "",
                 "published": null,
-                "total": 0,
-                "versions": [],
+                "total": 32,
+                "versions": [
+                    {
+                        "number": "14.0.1",
+                        "state": "stable",
+                        "uploaded": "2026-08-20",
+                        "majors": [
+                            13,
+                            14
+                        ],
+                        "constraint": ">=13.4.15 <=14.3.99"
+                    },
+                    {
+                        "number": "14.0.0",
+                        "state": "stable",
+                        "uploaded": "2025-08-25",
+                        "majors": [
+                            13
+                        ],
+                        "constraint": ">=13.4.15 <=13.4.99"
+                    },
+                    {
+                        "number": "13.0.1",
+                        "state": "stable",
+                        "uploaded": "2025-08-25",
+                        "majors": [
+                            12,
+                            13
+                        ],
+                        "constraint": ">=12.4.22 <=13.4.99"
+                    }
+                ],
                 "matches": [],
                 "searches": [],
-                "unavailable": {
-                    "cause": "source-not-answering",
-                    "reason": "The registry did not answer. It is reachable at https://extensions.typo3.org in a browser; nothing here can answer this offline, and no bundled list of releases could be right for it."
-                },
+                "unavailable": null,
                 "owed": []
             }
 
@@ -262,30 +296,65 @@ Called with:
 
         .. code-block:: text
 
-            TYPO3 Extension Repository: https://extensions.typo3.org/api/v1/extension/blog/versions
-            Could not answer: The registry did not answer. It is reachable at https://extensions.typo3.org in a browser; nothing here can answer this offline, and no bundled list of releases could be right for it.
+            TYPO3 Extension Repository: blog — 32 published versions, highest 14.0.1 (stable, uploaded 2026-08-20)
+            https://extensions.typo3.org/extension/blog
+
+            The registry has published 14.0.1 · stable · uploaded 2026-08-20 · TYPO3 13, 14 · >=13.4.15 <=14.3.99.
+
+            ## The newest 3 of 32, by version number
+            Version order and not upload order: a release on an older line sits further down and may have been uploaded after the ones above it, which the days say.
+            - 14.0.1 · stable · uploaded 2026-08-20 · TYPO3 13, 14 · >=13.4.15 <=14.3.99
+            - 14.0.0 · stable · uploaded 2025-08-25 · TYPO3 13 · >=13.4.15 <=13.4.99
+            - 13.0.1 · stable · uploaded 2025-08-25 · TYPO3 12, 13 · >=12.4.22 <=13.4.99
 
     .. tab:: Data
 
         .. code-block:: json
 
             {
-                "status": "unavailable",
+                "status": "answered",
                 "source": "https://extensions.typo3.org",
                 "url": "https://extensions.typo3.org/api/v1/extension/blog/versions",
                 "page": "https://extensions.typo3.org/extension/blog",
                 "extension": "blog",
                 "query": "",
                 "extensionVersion": "14.0.1",
-                "published": null,
-                "total": 0,
-                "versions": [],
+                "published": true,
+                "total": 32,
+                "versions": [
+                    {
+                        "number": "14.0.1",
+                        "state": "stable",
+                        "uploaded": "2026-08-20",
+                        "majors": [
+                            13,
+                            14
+                        ],
+                        "constraint": ">=13.4.15 <=14.3.99"
+                    },
+                    {
+                        "number": "14.0.0",
+                        "state": "stable",
+                        "uploaded": "2025-08-25",
+                        "majors": [
+                            13
+                        ],
+                        "constraint": ">=13.4.15 <=13.4.99"
+                    },
+                    {
+                        "number": "13.0.1",
+                        "state": "stable",
+                        "uploaded": "2025-08-25",
+                        "majors": [
+                            12,
+                            13
+                        ],
+                        "constraint": ">=12.4.22 <=13.4.99"
+                    }
+                ],
                 "matches": [],
                 "searches": [],
-                "unavailable": {
-                    "cause": "source-not-answering",
-                    "reason": "The registry did not answer. It is reachable at https://extensions.typo3.org in a browser; nothing here can answer this offline, and no bundled list of releases could be right for it."
-                },
+                "unavailable": null,
                 "owed": []
             }
 
@@ -306,15 +375,15 @@ Called with:
 
         .. code-block:: text
 
-            TYPO3 Extension Repository: https://extensions.typo3.org/api/v1/extension/quantumflux_transponder/versions
-            Could not answer: The registry did not answer. It is reachable at https://extensions.typo3.org in a browser; nothing here can answer this offline, and no bundled list of releases could be right for it.
+            TYPO3 Extension Repository: nothing is published under the key "quantumflux_transponder" at https://extensions.typo3.org.
+            The registry contains no extension by that key. That is not a statement that no such package exists: one distributed through Composer alone is never registered here, and a key can be registered without a version having been uploaded to it yet.
 
     .. tab:: Data
 
         .. code-block:: json
 
             {
-                "status": "unavailable",
+                "status": "empty",
                 "source": "https://extensions.typo3.org",
                 "url": "https://extensions.typo3.org/api/v1/extension/quantumflux_transponder/versions",
                 "page": "https://extensions.typo3.org/extension/quantumflux_transponder",
@@ -326,10 +395,7 @@ Called with:
                 "versions": [],
                 "matches": [],
                 "searches": [],
-                "unavailable": {
-                    "cause": "source-not-answering",
-                    "reason": "The registry did not answer. It is reachable at https://extensions.typo3.org in a browser; nothing here can answer this offline, and no bundled list of releases could be right for it."
-                },
+                "unavailable": null,
                 "owed": []
             }
 
@@ -392,14 +458,13 @@ Called with:
 
         .. code-block:: text
 
-            Published extensions for "news": 0 on https://extensions.typo3.org, 291 extension packages on https://packagist.org
-            Not searched: The registry did not answer. It is reachable at https://extensions.typo3.org in a browser; nothing here can answer this offline, and no bundled list of releases could be right for it. What it holds is missing from this answer.
+            Published extensions for "news": 522 on https://extensions.typo3.org, 294 extension packages on https://packagist.org
 
-            - georgringer/news · 5933610 installs
+            - georgringer/news · key news · 14.1.3, uploaded 2026-12-03 · TYPO3 13, 14 · 5972696 installs
               News system - Versatile news system based on Extbase & Fluid and using the latest technologies provided by TYPO3 CMS.
-            - georgringer/eventnews · 694895 installs
+            - georgringer/eventnews · 699044 installs
               Extend EXT:news with event and calendar functionality
-            - georgringer/news-seo · 128625 installs
+            - georgringer/news-seo · 131001 installs
               Indivdual indexing/robot information for each news article record
 
             A version range here is what the author declared, not evidence that the release was tested on it. Read every version of one with typo3_ter_lookup and extension set to its key. Whether to take one or build your own is typo3_hint_lookup with id="extension-reuse".
@@ -422,16 +487,20 @@ Called with:
                 "matches": [
                     {
                         "package": "georgringer/news",
-                        "key": "",
+                        "key": "news",
                         "description": "News system - Versatile news system based on Extbase & Fluid and using the latest technologies provided by TYPO3 CMS.",
-                        "version": "",
-                        "uploaded": "",
-                        "majors": [],
-                        "constraint": "",
-                        "terDownloads": 0,
-                        "packagistDownloads": 5933610,
+                        "version": "14.1.3",
+                        "uploaded": "2026-12-03",
+                        "majors": [
+                            13,
+                            14
+                        ],
+                        "constraint": ">=13.4.29 <=14.99.99",
+                        "terDownloads": 4649800,
+                        "packagistDownloads": 5972696,
                         "foundIn": [
-                            "https://packagist.org"
+                            "https://packagist.org",
+                            "https://extensions.typo3.org"
                         ]
                     },
                     {
@@ -443,7 +512,7 @@ Called with:
                         "majors": [],
                         "constraint": "",
                         "terDownloads": 0,
-                        "packagistDownloads": 694895,
+                        "packagistDownloads": 699044,
                         "foundIn": [
                             "https://packagist.org"
                         ]
@@ -457,7 +526,7 @@ Called with:
                         "majors": [],
                         "constraint": "",
                         "terDownloads": 0,
-                        "packagistDownloads": 128625,
+                        "packagistDownloads": 131001,
                         "foundIn": [
                             "https://packagist.org"
                         ]
@@ -467,14 +536,14 @@ Called with:
                     {
                         "source": "https://extensions.typo3.org",
                         "url": "https://extensions.typo3.org/api/v1/extension?filter%5Bsearch%5D=news&per_page=3",
-                        "status": "unavailable",
-                        "total": 0
+                        "status": "answered",
+                        "total": 522
                     },
                     {
                         "source": "https://packagist.org",
                         "url": "https://packagist.org/search.json?q=news&type=typo3-cms-extension&per_page=3",
                         "status": "answered",
-                        "total": 291
+                        "total": 294
                     }
                 ],
                 "unavailable": null,
@@ -502,7 +571,6 @@ Called with:
 
         .. code-block:: text
 
-            Not searched: The registry did not answer. It is reachable at https://extensions.typo3.org in a browser; nothing here can answer this offline, and no bundled list of releases could be right for it. What it holds is missing from this answer.
             No published extension matches "quantumflux transponder". Another word for the subject may still find one.
 
     .. tab:: Data
@@ -525,7 +593,7 @@ Called with:
                     {
                         "source": "https://extensions.typo3.org",
                         "url": "https://extensions.typo3.org/api/v1/extension?filter%5Bsearch%5D=quantumflux%20transponder&per_page=10",
-                        "status": "unavailable",
+                        "status": "empty",
                         "total": 0
                     },
                     {

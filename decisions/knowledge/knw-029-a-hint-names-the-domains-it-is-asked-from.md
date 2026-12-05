@@ -20,14 +20,14 @@ that answers everything.
 
 ## Evidence
 
-- `bin/cli hints:coverage`: General holds 19 of 66 hints and supplies 39 of 62
+- `bin/cli hints:coverage`: General has 19 of 66 hints and supplies 39 of 62
   matches over the scenario prompts. 16 of 32 answers consist of it alone. That
   is what `D-KNW-001`'s **Wrong if** named, and it is a property of the shelf
   rather than of the hints. `content-elements` is PHP, Fluid and TypoScript at
   once and had no way to say it.
 - The grain the file name imposed is uneven in the same direction. Backend CSS
-  holds 19 hints of 115 words on average, one subject each. `php.json` holds 21
-  for the whole framework at 338, and `general.json` 19 at 418.
+  has 19 hints of 115 words on average, one subject each. `php.json` has 21 for
+  the whole framework at 338, and `general.json` 19 at 418.
   `datahandler-persistence` is one hint over eight statements that cover the
   datamap, relation resolution, record placement, the backend user, workspaces
   and the test obligation.
@@ -84,8 +84,8 @@ that answers everything.
 The first **Wrong if** fired, and the split is what showed it. The corpus went
 from 66 hints to 120 on 2026-08-03 and `general.json` grew with it, from 19
 entries to 38. Every one of them still carried `any`, because a split inherits
-the tag of its origin. The share does not move. General holds 38 of 120 hints
-and supplies 37 of 59 matches over the scenario prompts, 63% as before. 17 of 31
+the tag of its origin. The share does not move. General has 38 of 120 hints and
+supplies 37 of 59 matches over the scenario prompts, 63% as before. 17 of 31
 answers consist of it alone.
 
 So a corpus by subject does not dissolve the bucket on its own. What remains is

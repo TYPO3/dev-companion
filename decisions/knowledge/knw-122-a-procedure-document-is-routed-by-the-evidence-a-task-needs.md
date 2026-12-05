@@ -51,7 +51,7 @@ the page, and built the harness by hand over six container rounds.
 - `typo3_test_run_guide` is where a pointer of this kind already goes twice.
   `SCRIPTS_GUIDE` came after a session had every `runTests.sh` question answered
   there and never reached `typo3_script_lookup` (`D-ANS-061`).
-  `BROWSER_CHECK_GUIDE` came after a review held `any/testing/browser-check` and
+  `BROWSER_CHECK_GUIDE` came after a review had `any/testing/browser-check` and
   never opened it (`D-KNW-069`). Both rest on the same reading: the moment a
   caller is about to run something is the moment it is certainly reading. This
   is the third session to lose a page that tool could have named.
@@ -82,7 +82,7 @@ the page, and built the harness by hand over six container rounds.
 - The priority is `normal`. One session reported this page and three have now
   reported the shape, and `D-KNW-071` set `normal` for the page itself.
 - What the `guides` array carries is not this entry's. Two feedback report that
-  list as id-only and `D-GUI-012` holds it. A card that took them over would
+  list as id-only and `D-GUI-012` covers it. A card that took them over would
   merge a gate's wording with the mechanism that renders it.
 
 ## Assumed
@@ -110,9 +110,9 @@ the page, and built the harness by hand over six container rounds.
 The four gates were rewritten together and `typo3_test_run_guide` names the page
 wherever its answer carries a functional suite. The page kept one procedure.
 What the PHP subject needed was a marker per region of the response. And a
-`USER` fixture that prints what a service holds from inside the request. Both
-sit under the harness the TypoScript subject already had. What that fixture
-reads was the session's own finding, and `.checkouts/` says why. The rendered
-body reaches the page renderer after every content object has run, on every
-covered version. So a probe that reads it from inside one measures the moment
-rather than the page.
+`USER` fixture that prints what a service has from inside the request. Both sit
+under the harness the TypoScript subject already had. What that fixture reads
+was the session's own finding, and `.checkouts/` says why. The rendered body
+reaches the page renderer after every content object has run, on every covered
+version. So a probe that reads it from inside one measures the moment rather
+than the page.

@@ -100,8 +100,8 @@ has.
 - That a caller with the shortest sub-query that works in hand follows it. That
   is the same assumption `D-ANS-016` left open, and nothing here measures it
   either.
-- That the ranks hold as the manuals grow. They come off the 14.3 indexes on one
-  day, and a page added to `DatabaseRecords/` moves them.
+- That the ranks are true as the manuals grow. They come off the 14.3 indexes on
+  one day, and a page added to `DatabaseRecords/` moves them.
 
 ## Wrong if
 

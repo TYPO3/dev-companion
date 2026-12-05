@@ -67,7 +67,7 @@ live encryption key of the site it had just audited into this repository.
   spot. It changes a tool's declared schema and description, which a judgement
   run does not improvise.
   [`R-FBK-011`](../../requirements/feedback/fbk-011-a-recorded-feedback-carries-no-secret-out-of-the-installation.md)
-  says what must hold and a todo carries the next step.
+  says what must be true and a todo carries the next step.
 - What the guard is stays open. Wording on the fields, a refusal in
   `Channel::record()`, a redaction pass, or the wording alone. A judgement run
   has established the gap, not the fix.

@@ -18,7 +18,7 @@ use TYPO3\DevCompanion\Tool\Registry;
 /**
  * What the count answers, and the boundary it answers inside.
  *
- * The count exists because a session held the number 3101 twice and drew
+ * The count exists because a session had the number 3101 twice and drew
  * nothing from it. So the answer says what the number means for where an editor
  * edits the records. What a caller may ask it about is the other half. A table
  * this installation has TCA for, and the columns of a row beyond its fixed
@@ -246,7 +246,7 @@ final class RecordLookupTest extends TestCase
     /**
      * The one row that departs from the default, beside the distribution.
      *
-     * A distribution says what the table holds; which of it is the exception is
+     * A distribution says what the table contains; which of it is the exception is
      * what a cleanup turns on. The reported session's one `header_layout` row
      * out of 137 was the site's only h1 — `D-AUD-018`.
      */
@@ -352,7 +352,7 @@ final class RecordLookupTest extends TestCase
         ]);
 
         self::assertSame([['column' => 'status', 'value' => 'adopted']], $result->data['where']);
-        self::assertStringContainsString("tx_acme_thing where status = 'adopted' holds 104 rows", $result->text);
+        self::assertStringContainsString("tx_acme_thing where status = 'adopted' contains 104 rows", $result->text);
         // And the answer withholds the sentence about the edit surface, because
         // 104 of a filtered set says nothing about the page an editor opens.
         self::assertStringContainsString('That is the filtered set', $result->text);

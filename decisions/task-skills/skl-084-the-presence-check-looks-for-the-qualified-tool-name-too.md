@@ -74,7 +74,7 @@ The check carries it as of 2026-08-28, in the bullet above the one that stops
 the workflow. A client may carry this server's name in each tool's. So a session
 repeats an empty search for the bare name under the qualified form. Only then
 does it read it as an answer about the server.
-`SkillTest::theBaseFixesTheOrderEveryTaskStartsIn` holds the sentence.
+`SkillTest::theBaseFixesTheOrderEveryTaskStartsIn` checks the sentence.
 
 The sentence works and stops one word short. A second session read it and did
 not take the empty search for an absence, which is what it is there for. It paid

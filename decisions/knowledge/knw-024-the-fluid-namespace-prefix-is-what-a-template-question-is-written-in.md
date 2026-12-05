@@ -35,8 +35,8 @@ so `Domains::detect()` found no signal at all and returned the PHP fallback.
   second used the feedback's own words.
 - Nothing else moved. Over the 107 texts this repository has to hand, the
   detected domains and the first three hints are identical before and after.
-  Those are 41 scenario prompts and 66 hint titles. That holds for every one of
-  them.
+  Those are 41 scenario prompts and 66 hint titles. That is true for every one
+  of them.
 - The prefix cannot land inside a word. `Text::containsWord()` anchors at a word
   boundary, so `<f:if` and `f:render` reach `f:` and `conf:` or `if:` do not.
 

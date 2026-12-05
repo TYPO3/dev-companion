@@ -150,7 +150,7 @@ try {
     // One type=flex column resolved the way FormEngine resolves it, which is
     // the two calls TcaFlexPrepare makes and nothing else. The identifier, and
     // the structure that identifier parses to. Everything between them is the
-    // installation's: the events a package listens to, the file that holds a
+    // installation's: the events a package listens to, the file that contains a
     // sheet, the migration and the preparation. None of it is in the file the
     // TCA points at. The row is the caller's. FlexFormTools needs one to find
     // the key with, and nothing here loads one. Read only where a caller asked,
@@ -229,7 +229,7 @@ try {
                         ];
                     }
                 }
-                // A section holds container types and each of those holds
+                // A section contains container types and each of those contains
                 // fields, which is the one nesting a data structure has.
                 $section = ($element['section'] ?? '') === '1';
                 $containers = [];

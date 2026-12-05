@@ -58,7 +58,7 @@ reasons, and names that reason on its `Not run:` line.**
 
 The first **Wrong if** fired in the third `REVIEW-03` run of 2026-10-28. The
 session quoted the three reasons and skipped with a fourth. The second **Wrong
-if** held: neither git-based cgl suite stood on its lines. The guide now lists
+if** fired: neither git-based cgl suite stood on its lines. The guide now lists
 the suites a report owes a line, which the second bullet of **Decided** rejected
 (`D-SKL-107`).
 

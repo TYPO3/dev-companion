@@ -71,8 +71,8 @@ judgement.
   then read as a substitute for the call. What remains is to say in the skill
   what the brief cannot say: that four is not a subsystem sweep.
 - `HINTS_PER_GROUP` is ever raised to the lookup's own default. The second half
-  of the sentence no longer holds where the brief carries everything the lookup
-  would.
+  of the sentence is no longer true where the brief carries everything the
+  lookup would.
 
 ## Confirmed on 2026-08-03
 

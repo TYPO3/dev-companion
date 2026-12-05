@@ -33,11 +33,11 @@ the order because that is what the file's title names.
 
 ## Decided
 
-- Two copies stay. The rest do not pay for a rule that holds for two of the
-  published skills, and `D-SKL-026`'s listing arithmetic is what that budget is.
+- Two copies stay. The rest gain nothing from a rule that is true for two of the
+  published skills. `D-SKL-026`'s listing arithmetic is what that budget is.
 - The third copy is where it stops to be a copy. It moves into `skills/base.md`
-  where it holds for every task, or into a shared reference the installer copies
-  into the skills that name it.
+  where it is true for every task, or into a shared reference the installer
+  copies into the skills that name it.
 - `SkillTest::aParagraphThreeSkillsShareStopsBeingCopied` fails on it, so the
   count comes off the files rather than off memory.
 - Rejected: building the selective shared reference now. It costs the installer,

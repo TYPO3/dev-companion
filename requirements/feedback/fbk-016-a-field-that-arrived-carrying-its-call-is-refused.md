@@ -1,9 +1,9 @@
 ---
 id: R-FBK-016
 title: 'A field that arrived carrying its call is refused'
-status: held
+status: tested
 restsOn: [D-FBK-044]
-heldBy:
+testedBy:
   - FeedbackTest::aFieldCarryingTheCallItArrivedInIsRefused
   - FeedbackTest::aReportQuotingTheMarkersIsStillRecorded
 ---

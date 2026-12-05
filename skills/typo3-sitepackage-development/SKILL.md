@@ -179,7 +179,7 @@ With a shell, do these steps in this order:
    `id="installation-setup"` says where the installed major puts it. That is the
    site's own `setup.typoscript`, or a root `sys_template` row that clears.
    Replace the file's content with a comment, or hide the row. Delete neither,
-   and report what it held.
+   and report what it contained.
 
 ## 6. Render one page for each page layout
 
@@ -201,9 +201,9 @@ The files alone do not prove the package. A request to each page does.
    page TSconfig of the set loaded. Put a content element into that area the
    same way. Delete it the same way afterwards.
 
-4. Count the tags in each response. Each page holds one `<html>`, one `<head>`
-   and one `<body>`. A second set of these tags passes every other check. Remove
-   it from the templates, and keep the page object. Never meet the count with
+4. Count the tags in each response. Each page has one `<html>`, one `<head>` and
+   one `<body>`. A second set of these tags passes every other check. Remove it
+   from the templates, and keep the page object. Never meet the count with
    `config.disableAllHeaderCode`. That setting drops every asset the page object
    includes.
 

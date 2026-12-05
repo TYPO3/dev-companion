@@ -14,7 +14,7 @@ use TYPO3\DevCompanion\Paths;
  * `TYPO3_3-6` and says nothing about which of them still has maintenance,
  * `D-ANS-058`. This is not `knowledge/versions.json`, which declares which
  * majors this knowledge base is for, and the two lists may differ. The store
- * holds the windows rather than the state they imply, so only a branch that did
+ * contains the windows rather than the state they imply, so only a branch that did
  * not exist on the file's day is unknown.
  */
 final class ReleaseLines

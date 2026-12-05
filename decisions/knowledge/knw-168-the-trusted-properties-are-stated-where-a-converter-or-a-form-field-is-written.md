@@ -65,4 +65,4 @@ not fail. The session then found `BlogPostEditingControllerTest` in ext:extbase,
 which maps through real trusted properties. That file is on 13.4, 14.3 and main
 and not on 12.4. So a name in the hint would bind it, for what one search found.
 The hint stays, and the re-run brief for the same paths carries it. The test
-above holds the keep. The first **Wrong if** did not fire.
+above checks the keep. The first **Wrong if** did not fire.

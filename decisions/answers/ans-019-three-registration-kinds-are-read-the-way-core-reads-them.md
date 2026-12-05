@@ -132,7 +132,7 @@ the three kinds does not exist at all on the oldest covered major.
 
 ## Confirmed on 2026-08-23
 
-The three readings are where this put them and the four tests still hold them.
+The three readings are where this put them and the four tests still check them.
 Nothing has reported any of the four **Wrong if**. The second gained half an
 answer since. The schema of the entry names the field that switches a set off.
 So a caller who reads the data learns what does it rather than finds out that

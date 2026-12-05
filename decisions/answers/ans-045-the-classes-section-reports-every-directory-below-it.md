@@ -45,9 +45,9 @@ caller who trusts the promise never learns there was more to open.
   deliberately puts this section on the other one: it "describes what an
   extension's `Classes/` holds rather than what it registers". A section on the
   file side that reads thirteen of seventy directories is a filter nobody chose.
-- The `fluidRoots` half holds too. `Extension::fluidRoots()` is `is_dir()` over
-  three fixed names, and the extension under audit declares no Fluid root at
-  all. `Classes/EventListener/LoginTourEventListener.php:46` appends
+- The `fluidRoots` half is true too. `Extension::fluidRoots()` is `is_dir()`
+  over three fixed names, and the extension under audit declares no Fluid root
+  at all. `Classes/EventListener/LoginTourEventListener.php:46` appends
   `EXT:guidedtour/Resources/Private/Layouts` to `setLayoutRootPaths()` while the
   event runs.
 - Where that reads as a registration is the text and the description, not the
@@ -71,7 +71,7 @@ caller who trusts the promise never learns there was more to open.
   [judging.md](../../documentation/records/judging.rst) puts on the reviewed
   side of that line.
 - The priority is `high` for the classes half, and this is what set it. The
-  filter is silent, it holds for every extension this server answers for, and
+  filter is silent, it is true for every extension this server answers for, and
   `skills/typo3-extension-conformance` routes an audit at exactly this section.
 - The `fluidRoots` half is step 4, wording, and narrow. It is the rendered line
   and the tool description, not the schema field, which already says what it
@@ -120,6 +120,6 @@ and the cheaper shape buys that back at the price of the names.
 Extension::CLASS_KINDS is gone and `Extension::classes()` reads the directory.
 `Finder::create()->directories()->in($directory)->depth(0)` takes every
 directory below `Classes/`, so the bullet above describes a closed list that no
-longer decides anything. What it settled still holds: the section covers the
+longer decides anything. What it settled is still true: the section covers the
 directory it names. The mechanism under it is the opposite of the one recorded,
 a read rather than a list.

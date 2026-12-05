@@ -92,7 +92,7 @@ sentence.
   from it. A second vhost rooted elsewhere in the project goes out to visitors
   too, and DDEV ships an example for it. The sentence names only the first.
 - That DDEV is the local environment the caller is in. Another one serves
-  whatever its vhost roots at. The `web-dir` half of the sentence still holds
+  whatever its vhost roots at. The `web-dir` half of the sentence is still true
   there, and the `/var/www/html` half reads as the example it is.
 
 ## Wrong if

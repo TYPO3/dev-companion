@@ -13,7 +13,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
 
 /**
  * Keeps one TYPO3 core checkout per covered version below .checkouts/. So a
- * check of what a statement holds for runs against this repository's own
+ * check of what a statement is true for runs against this repository's own
  * sources. Not against whatever checkout happens to be on the machine.
  *
  * The versions come from knowledge/versions.json and from nowhere else. One

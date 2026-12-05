@@ -47,8 +47,8 @@ Frequently needed options:
 - `-a mysqli|pdo_mysql` selects the driver for mysql and mariadb.
 - `-i <version>` pins a database version, for example `-d mariadb -i 11.4`.
 - `-p <php minor>` selects the PHP version of the container.
-- `-n` turns the `cgl` suites into a dry run that only reports. The same holds
-  for any other suite the branch lists under it.
+- `-n` turns the `cgl` suites into a dry run that only reports. The same
+  contains for any other suite the branch lists under it.
 - `-c <chunk>/<total>` splits `-s functional`, and the browser suite where the
   branch has one, into chunks.
 - `-x` (with optional `-y <port>`) enables xdebug towards a listening IDE.
@@ -73,7 +73,7 @@ symptom. Run the install once in that directory first.
 
 A symlink of `vendor/` and `bin/` from another checkout does not replace the
 install. The target sits outside the one mount and does not resolve inside the
-container. That holds whether the link is absolute or relative.
+container. That is true whether the link is absolute or relative.
 
 `composer install` on the host installs the same dependencies, but it wants the
 PHP the branch requires. The container form is why `runTests.sh` exists. Either

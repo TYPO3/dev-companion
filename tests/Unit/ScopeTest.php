@@ -335,7 +335,7 @@ final class ScopeTest extends TestCase
      *
      * What it got back was four `runTests.sh` suites and a
      * `checkExtensionScannerRst`. That went into a repository whose `Build/`
-     * holds two phpunit configurations and a phpstan baseline — `D-SCO-012`.
+     * contains two phpunit configurations and a phpstan baseline — `D-SCO-012`.
      */
     #[Requirement('R-SCO-002')]
     #[Decision('D-SCO-012')]
@@ -391,7 +391,7 @@ final class ScopeTest extends TestCase
     #[Test]
     public function theInstructionsFitWhatAClientKeeps(): void
     {
-        // The sentence below this one is why the length has a hold at all. Both
+        // The sentence below this one is why the length has a limit at all. Both
         // release runs of 2026-07-31 got instructions cut from 3662 to 2048
         // characters. The half that fell off ended with "in English" —
         // `D-AUD-011`, `D-DIS-013`.
@@ -452,7 +452,7 @@ final class ScopeTest extends TestCase
     }
 
     /**
-     * CI has no install record, so the smoke test holds the bare string there
+     * CI has no install record, so the smoke test checks the bare string there
      * and the assembled one only on a machine that ran `install` — `D-ANS-004`.
      *
      * @param array<int, string> $directories
@@ -698,7 +698,7 @@ final class ScopeTest extends TestCase
      * 2006 bug still reproduces read that as addressed to work it did not do on
      * purpose. It skipped the guide and said it would make the same call again
      * from the same words (`D-AUD-009`). Triage, reproduction and pricing a fix
-     * are three task shapes `scenarios/` holds cases for.
+     * are three task shapes `scenarios/` contains cases for.
      */
     #[Decision('D-AUD-009')]
     #[Decision('D-AUD-020')]
@@ -788,7 +788,7 @@ final class ScopeTest extends TestCase
         $core = 'typo3/sysext/core/Classes/Database/Query/QueryBuilder.php';
 
         // Both orders of one call rather than two cases. What follows is about
-        // the same pair, and a provider would run it twice to hold a symmetry
+        // the same pair, and a provider would run it twice to check a symmetry
         // that is two lines here.
         foreach ([[$extension, $core], [$core, $extension]] as $paths) {
             $decided = array_column(Scope::ofEach($paths), 'scope', 'path');
@@ -985,7 +985,7 @@ final class ScopeTest extends TestCase
     }
 
     /**
-     * The half of `D-AUD-001`'s **Wrong if** that holds: on everything on
+     * The half of `D-AUD-001`'s **Wrong if** that applies: on everything on
      * record, the single signal answers what the combination answers.
      *
      * The case has to say what that is worth. Both runs are reviews of
@@ -1187,7 +1187,7 @@ final class ScopeTest extends TestCase
      * reader has to live with. Where nothing placed the work at all the brief
      * names the question it could not answer. A named path is what turns the
      * same words into a stated submission, which
-     * `aCorePathStillMakesTheSameWordAPatchSubmission` holds from the far side
+     * `aCorePathStillMakesTheSameWordAPatchSubmission` checks from the far side
      * — `D-SCO-002`.
      */
     #[Requirement('R-SCO-003')]
@@ -1242,7 +1242,7 @@ final class ScopeTest extends TestCase
     }
 
     /**
-     * The declined subject holds one question this server does answer, and it
+     * The declined subject contains one question this server does answer, and it
      * is the first one a caller asks. The interpreter goes into the environment
      * file before any install, and `php-versions` says which. The entry sent
      * the caller outside for all of it.
@@ -1343,7 +1343,7 @@ final class ScopeTest extends TestCase
      * whole session went on what a class declares on two majors, and the
      * boundary said that was not this server's. Praise tests an exclusion in no
      * way, since the session did what the `instead` prescribes before the
-     * answer arrived. So what holds it is an assertion, and the `why` stands
+     * answer arrived. So what checks it is an assertion, and the `why` stands
      * against `src/` rather than on trust. `D-FBK-018`.
      */
     #[Test]
@@ -1355,7 +1355,7 @@ final class ScopeTest extends TestCase
         ));
         self::assertCount(1, $excluded, 'nothing says PHP source as code is outside what this server reads');
 
-        // The half a core reviewer holds it for: whether a removed member was
+        // The half a core reviewer needs it for: whether a removed member was
         // public API is what decides whether the removal is breaking.
         self::assertStringContainsString('@internal', $excluded[0]['topic']);
         // The only half of an exclusion a caller acts on.
@@ -1534,7 +1534,7 @@ final class ScopeTest extends TestCase
      * claim itself, and it is the one field the test above already reads.
      *
      * The knowledge documents stay out for the same reason. They are the core's
-     * own contribution material, where "this holds for the core repository" is
+     * own contribution material, where "this is true for the core repository" is
      * true rather than the claim.
      *
      * @return array<string, string>
@@ -1942,7 +1942,7 @@ final class ScopeTest extends TestCase
     #[Test]
     public function aRuleQueryIsPointedAtTheHintCorpusItBelongsIn(): void
     {
-        // Which of the two corpora holds a subject is this server's business.
+        // Which of the two corpora has a subject is this server's business.
         // Site sets are a hint, the Gerrit workflow is prose, and the question
         // has the same form either way.
         $result = Registry::call('typo3_rule_lookup', ['query' => 'site set settings definitions']);
@@ -1966,13 +1966,13 @@ final class ScopeTest extends TestCase
         self::assertTrue(Scope::from($result->data['scope'])->isOutsideTheCore());
         // The commit conventions were this corpus's transferable half until
         // somebody read the document. It is the core's process throughout,
-        // Resolves, Change-Id, the changelog files, and its label said it holds
+        // Resolves, Change-Id, the changelog files, and its label said it applies
         // everywhere. Outside the core the prose now answers nothing here. What
         // a project caller needs is a tool rather than a second copy of this
         // page.
         self::assertSame([], $result->data['matches']);
         self::assertStringContainsString('typo3_commit_message_guide', $result->text);
-        // whatARuleAnswerWithheldIsNamed holds that a miss on the boundary gets
+        // whatARuleAnswerWithheldIsNamed checks that a miss on the boundary gets
         // a name, on a query that still reaches both halves. This one no longer
         // does. Since D-ANS-037 put the document title among the searched
         // fields, that document's own sections answer a query that names the
@@ -2054,7 +2054,7 @@ final class ScopeTest extends TestCase
             // is what a path lands in when nothing placed it. A topic that
             // cannot say who its document answers for is not thought through.
             // What the scope decides is the sentence the resource comes under,
-            // and only one of them may claim the document holds everywhere.
+            // and only one of them may claim the document is true everywhere.
             // That claim was the default until a document answered for a
             // package alone.
             $scope = $named[$document['id']];

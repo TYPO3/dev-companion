@@ -44,9 +44,9 @@ differ by a package, and no version-bound page can carry the difference.
 - The manual half is not redundant, and the same step names what `--help` does
   not carry. The value a connection option accepts is not necessarily the value
   that lands in the settings afterwards. The command refuses a database that
-  already holds tables.
+  already contains tables.
 - Step 4 is where the difference lands. `--distribution` is the seeding option,
-  and a caller holding the manual's list would reach for the one option this
+  and a caller who has the manual's list would reach for the one option this
   installation reports as disabled.
 - Both sources cost one call, so nothing here saves a round trip and
   `D-FBK-027`'s measure does not apply. What is at stake is whether the answer

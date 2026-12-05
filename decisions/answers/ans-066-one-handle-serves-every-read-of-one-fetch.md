@@ -49,7 +49,7 @@ PHP's curl does the same thing, which is what this settles.
 - Reuse is per instance and not per session. `Documentation` builds one `Fetch`
   and makes all ten reads through it, which is the whole of what the card asked
   for. A static handle would reach across lookups. It would decide, for the
-  tracker and the review server too, that this server holds a connection open to
+  tracker and the review server too, that this server keeps a connection open to
   a host. That host is one it does not read right now.
 
 - Nothing runs over it. The transport seam returns before the code reaches curl,
@@ -59,7 +59,7 @@ PHP's curl does the same thing, which is what this settles.
 ## Assumed
 
 - That the ten reads of one lookup are close enough in time for the host to
-  still hold the connection. docs.typo3.org did over the sixteen reads measured,
+  still keep the connection. docs.typo3.org did over the sixteen reads measured,
   and a lookup is faster than that.
 - That no caller shares one `Fetch` across hosts often enough to matter. Curl
   keeps a pool per handle rather than one connection. So a second host is a
@@ -72,17 +72,17 @@ PHP's curl does the same thing, which is what this settles.
 - What it saves disappears against a host that closes the connection per
   response. That would show as a manual lookup no faster than before this
   change.
-- A long session holds a connection to docs.typo3.org open between lookups. It
+- A long session keeps a connection to docs.typo3.org open between lookups. It
   must not: the handle goes with the `Fetch`, and the `Fetch` goes with the
   `Documentation` that built it.
 
 ## Since then
 
-Read on 2026-08-23, and the two halves a read can settle still hold. The handle
-is a nullable instance property the first read creates and never static. Each
-call sets every option a read varies on, and nothing resets it. That is what
-keeps a header from a survival into the next read while the connection under it
-stays.
+Read on 2026-08-23, and the two halves a read can settle are still true. The
+handle is a nullable instance property the first read creates and never static.
+Each call sets every option a read varies on, and nothing resets it. That is
+what keeps a header from a survival into the next read while the connection
+under it stays.
 
 The third **Wrong if** is what the lifetime says rather than a risk left open.
 The manual source builds its own reader per lookup, so the handle exists for one

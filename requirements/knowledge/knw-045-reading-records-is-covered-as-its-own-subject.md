@@ -1,8 +1,8 @@
 ---
 id: R-KNW-045
 title: 'Reading records is covered as its own subject'
-status: held
-heldBy:
+status: tested
+testedBy:
   - HintsTest::readingRecordsIsAnswered
 ---
 

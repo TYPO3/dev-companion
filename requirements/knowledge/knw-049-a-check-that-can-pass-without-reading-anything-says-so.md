@@ -1,10 +1,10 @@
 ---
 id: R-KNW-049
 title: 'A check that can pass without reading anything says so'
-status: held
+status: tested
 restsOn: [D-KNW-036]
-heldBy:
-  - KnowledgeTest::aSuiteThatAsksGitForItsFilesNamesWhereItDoesNotHold
+testedBy:
+  - KnowledgeTest::aSuiteThatAsksGitForItsFilesNamesWhereItDoesNotApply
 ---
 
 # R-KNW-049 — A check that can pass without reading anything says so
@@ -22,7 +22,7 @@ passed after it ran none, and nothing in the output it keeps says otherwise.
 The condition goes in the same entry as the command. A caller reads one entry
 and gets one command. Nothing carries them from the entry that offers it to a
 warning somewhere else in the corpus. Where an entry hands a check over without
-room for the condition, the command is the one that holds everywhere. The
+room for the condition, the command is the one that is true everywhere. The
 `checks` of a task intent are bare command strings. For coding standards that is
 `cgl -n`.
 

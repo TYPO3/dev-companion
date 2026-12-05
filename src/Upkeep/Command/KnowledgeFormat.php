@@ -40,7 +40,7 @@ final class KnowledgeFormat
         $files = self::targets($paths);
         if ($files === []) {
             Voice::problem($output, $paths === []
-                ? 'knowledge/ holds no JSON file.'
+                ? 'knowledge/ contains no JSON file.'
                 : sprintf('No JSON file below knowledge/ matches %s.', implode(', ', $paths)));
 
             return 1;
@@ -87,7 +87,7 @@ final class KnowledgeFormat
      * The files a run works on: the corpus, or the part of it the caller named.
      *
      * A path matches against the corpus rather than resolves into a file to
-     * format, so this formats what it holds and nothing else. A caller who
+     * format, so this formats what it contains and nothing else. A caller who
      * names something outside it gets no match rather than a rewritten
      * composer.lock.
      *

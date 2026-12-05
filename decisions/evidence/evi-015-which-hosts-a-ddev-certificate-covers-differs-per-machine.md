@@ -11,7 +11,7 @@ coveredBy:
 
 **No statement here says a host below the project has no certificate. The
 session reads the URL it hands over with the certificate validated, and that
-check holds on either kind of machine.**
+check is true on either kind of machine.**
 
 ## Evidence
 
@@ -30,8 +30,7 @@ check holds on either kind of machine.**
 
 ## Assumed
 
-- That a session runs the check it reads. `SITE-13` holds a criterion on the
-  URL.
+- That a session runs the check it reads. `SITE-13` has a criterion on the URL.
 
 ## Wrong if
 

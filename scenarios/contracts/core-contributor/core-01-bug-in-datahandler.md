@@ -1,7 +1,7 @@
 # CORE-01 — A bug in DataHandler
 
-**Environment:** `E-CORE` · **Contract:** `held`
-**Held by:** `CommitMessageTest::theDraftCarriesKeywordIssueAndReleases`,
+**Environment:** `E-CORE` · **Contract:** `met`
+**Tested by:** `CommitMessageTest::theDraftCarriesKeywordIssueAndReleases`,
 `CommitMessageTest::aTrailerTheDraftCarriesIsNotAlsoReportedAsMissing`,
 `HintsTest::aSuiteIsFoundByItsName`
 

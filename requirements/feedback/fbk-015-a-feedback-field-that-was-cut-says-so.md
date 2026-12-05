@@ -1,8 +1,8 @@
 ---
 id: R-FBK-015
 title: 'A feedback field that was cut says so'
-status: held
-heldBy:
+status: tested
+testedBy:
   - FeedbackTest::aFieldCutForLengthSaysSoInTheFileAndInTheAnswer
   - FeedbackTest::aFieldExactlyOnTheCapIsNotMarked
   - FeedbackTest::aSubjectShortenedForLengthSaysSoInTheAnswer
@@ -23,15 +23,15 @@ report that ended are the same file.
 
 The channel owes both halves, because they reach different readers. The marker
 is for whoever judges the feedback, who was not there. The answer is for the
-session that wrote it. That session is the last thing anywhere that still holds
-the part that went. It can record it again in fewer words while it does.
+session that wrote it. That session is the last thing anywhere that is still
+true the part that went. It can record it again in fewer words while it does.
 
 A field that is exactly as long as it may be gets no marker. Nothing came off
 it, and a marker there says of the report something that is not true.
 
 The subject carries the `...` its title ends in instead of a marker, because a
 listing shows a title. It owes the answer half like every other field, which is
-the half that reaches the session that still holds the line
+the half that reaches the session that is still true the line
 ([`D-FBK-049`](../../decisions/feedback/fbk-049-a-stored-field-states-the-cap-it-is-cut-at.md)).
 
 ## From

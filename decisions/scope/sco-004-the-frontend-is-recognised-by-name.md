@@ -42,17 +42,17 @@ the second one is one.
 
 ## Revoked on `2026-08-02`
 
-The withheld categories held and the sentence about the escape did not. Asked
-with a `fluid_styled_content` CSS path and a frontend task, both sections go and
-the corpus says the contributor loses nothing they wanted. The wrong part:
-`styleguide` worked and no answer named it, while the escape the notice did name
-addressed somebody who styles a backend module. The notice names both now, each
-with the case it is for. A mechanism a word reaches is no escape while the word
-appears in no answer this server writes.
+The withheld categories stayed true and the sentence about the escape did not.
+Asked with a `fluid_styled_content` CSS path and a frontend task, both sections
+go and the corpus says the contributor loses nothing they wanted. The wrong
+part: `styleguide` worked and no answer named it, while the escape the notice
+did name addressed somebody who styles a backend module. The notice names both
+now, each with the case it is for. A mechanism a word reaches is no escape while
+the word appears in no answer this server writes.
 
 ## Since then
 
-Tests hold both halves rather than argue them.
+Tests check both halves rather than argue them.
 `ScopeTest::aCoreContributorOnFrontendLosesTheBackendUiSections` is the loss and
 `ScopeTest::theNoticeNamesTheWordsThatBringTheBackendUiSectionsBack` is the
 escape. The second asserts the clause in the notice and then calls with it. A
@@ -62,4 +62,4 @@ string to everything except a caller who tries it.
 `R-SCO-004` carries the withheld categories, and nobody owes a successor
 decision. It names the two categories as the backend interface's. It says the
 answer withholds them with the reason where a task names the frontend, which is
-this entry's statement. The two tests above are among the five that hold it.
+this entry's statement. The two tests above are among the five that check it.

@@ -17,7 +17,7 @@ with no URL to print gains one.**
 
 An agent that repeats an id to a person renders it as a link. A bare number
 gives it nothing to render but a guess. Three lines in two tools hand over a
-number whose URL the data half already holds, or holds nowhere at all.
+number whose URL the data half already has, or has nowhere at all.
 
 ## Evidence
 
@@ -46,8 +46,8 @@ number whose URL the data half already holds, or holds nowhere at all.
   `HOST . '/c/' . $project . '/+/' . $number`.
 - The two are not interchangeable, measured against review.typo3.org on
   2026-08-24. `/c/95375` answers 302 to `/c/Packages/TYPO3.CMS/+/95375/`, so the
-  server resolves the short form to whichever project holds the number. `/c/1`
-  and `/c/200` answer 404, and the API confirms neither change exists — while
+  server resolves the short form to whichever project has the number. `/c/1` and
+  `/c/200` answer 404, and the API confirms neither change exists — while
   `/c/Packages/TYPO3.CMS/+/1` and `/c/Packages/TYPO3.CMS/+/200` both answer 200.
   The canonical path asserts a project and renders a page whether or not the
   change is there.
@@ -56,7 +56,8 @@ number whose URL the data half already holds, or holds nowhere at all.
   `- change 95375 · … · https://review.typo3.org/c/95375` while two of its own
   notes read
   `It is available at https://review.typo3.org/c/Packages/TYPO3.CMS/+/95375`.
-  `IssueTracker::handles()` matches the whole URL and returns the digits out of it.
+  `IssueTracker::handles()` matches the whole URL and returns the digits out of
+  it.
 - The chain can be exact without a further call.
   `/changes/91563/revisions/current/related` answers `project` beside
   `_change_number` on every entry, read on 2026-08-24 — the same two fields
@@ -68,7 +69,7 @@ number whose URL the data half already holds, or holds nowhere at all.
   named record carry enough to judge whether to open it, and all three answers
   satisfy it. Every one carries subject, tracker and status. The gap is the
   reach, not the judgement.
-- One session reported it. `bin/cli feedback:list` on 2026-08-24 holds 36 open
+- One session reported it. `bin/cli feedback:list` on 2026-08-24 lists 36 open
   across five checkouts, and no other names a URL.
 
 ## Decided
@@ -91,12 +92,13 @@ number whose URL the data half already holds, or holds nowhere at all.
 - Where the payload names the project, the tool builds the canonical form from
   it, which the change line already does and the chain now can.
 - Where the tool has only a number, the short form stays. It is what
-  `IssueTracker::reviews()` has from a note that predates the move. The server resolves
-  it to the right project, and it fails honestly on a number that names nothing.
+  `IssueTracker::reviews()` has from a note that predates the move. The server
+  resolves it to the right project, and it fails honestly on a number that names
+  nothing.
 - Where the note spells the URL out, the tool reads it rather than composes it
   again. That is the common case on the Forge path and it removes the guess from
   it.
-- `coveredBy: []` because the work sits in the queue and the tests that hold
+- `coveredBy: []` because the work sits in the queue and the tests that check
   this are part of it.
 - Each field's name, and how each of the three lines prints its URL, belongs to
   the work.

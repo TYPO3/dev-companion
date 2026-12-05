@@ -18,8 +18,8 @@ that would state the rules and the first one a session imitates.
 ## Evidence
 
 - **AGENTS.md read whole on 2026-09-10.** 201 sentences, of which 11 end on a
-  preposition, 20 carry "above", "below" or "here", and 12 hold a mid-sentence
-  colon.
+  preposition, 20 carry "above", "below" or "here", and 12 contain a
+  mid-sentence colon.
 - **Every one of the 11 sentence-end prepositions is an ordinary relative
   clause.** "The names their callers know them by", "the column it is already
   written at", "a queue to write into". The sentence the reviewer rejected went
@@ -27,15 +27,16 @@ that would state the rules and the first one a session imitates.
 - **17 of the 20 pointers point at nothing.** "Below `src/`" is a path, and
   "nothing here writes into the TYPO3 installation" means this repository. Three
   name a position in the file instead. The prose rule "below", the rules "below"
-  that hold whatever the markup, and the comment rules that apply "as above".
+  that apply whatever the markup, and the comment rules that apply "as above".
 - **The mid-sentence colons are mostly a definition or a list.** One is the
   shape the rule names, "Not a style question and not a matter of taste: a
   defect". It opens on a negation as well, which this file already forbids.
 - **The corpus behind AGENTS.md has the same shape.** Counted on the same day
   over `documentation/`, `decisions/` and `requirements/`: 18690 sentences, 774
   that end on a preposition, 2091 with one of the three pointers. The splitter
-  reads what a code block holds too, so each is an upper bound. Fourteen of each
-  had a read, and none was a sentence one of the six rules would have improved.
+  reads what a code block contains too, so each is an upper bound. Fourteen of
+  each had a read, and none was a sentence one of the six rules would have
+  improved.
 
 ## Decided
 
@@ -48,8 +49,8 @@ that would state the rules and the first one a session imitates.
 - **Against the trailing-preposition rule.** It would report every relative
   clause in the corpus, and none of the 11 in AGENTS.md is worth a rewrite.
 - **Against "name who acts" for the prose here.** The agentless passive is the
-  register of every requirement and decision. What must hold is the subject and
-  the session that holds it is not. It stays a rule for a patch's comments,
+  register of every requirement and decision. What must be true is the subject
+  and the session that checks it is not. It stays a rule for a patch's comments,
   where the actor is a class the codebase already names.
 - **Nothing new is counted.** `bin/cli prose:check` gains no measure, for the
   reason `D-DOC-002` gives about the body and
@@ -59,7 +60,7 @@ that would state the rules and the first one a session imitates.
   before the commit.
 - **The four sentences in AGENTS.md the new rules condemn were rewritten in the
   same commit.** A file that breaks the rule it states teaches the break.
-- `coveredBy: []`. What a test could hold is the count, and the count is what
+- `coveredBy: []`. What a test could check is the count, and the count is what
   this entry decided against.
 
 ## Assumed
@@ -88,10 +89,10 @@ broad. Of the 124 sentences it flagged, 113 open on a half that stands on its
 own, which is the rule-then-reason shape this file asks for. The rule now names
 the colon whose first half is only a setup.
 
-The pointer rule held. Of its 131 raw hits, 91 are the path idiom or a heading
+The pointer rule is right. Of its 131 hits, 91 are the path idiom or a heading
 named rather than pointed at, and 23 named a position instead. 19 of those were
-rewritten and 4 read as correct. One had already gone stale, and `git log -S` on
-the sentence is what settled it. `installing.rst` sent a reader to "the section
+rewritten and 4 read as correct. One was already stale, and `git log -S` on the
+sentence is what settled it. `installing.rst` sent a reader to "the section
 above" for its sources, which two reorganisations had moved away.
 
 `D-DOC-070` overturns the decline of "name who acts": on 2026-09-14 the

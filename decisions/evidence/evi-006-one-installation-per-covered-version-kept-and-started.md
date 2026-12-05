@@ -82,13 +82,13 @@ client on another covered line would get.
   another stability, another PHP.~~ Reversed on 2026-08-03, see **Since then**.
   It is all three of those and the command makes it anyway.
 - Rejected: one command that makes all of them. Which covered lines a machine
-  holds is a property of that machine and of what somebody is about to run.
+  has is a property of that machine and of what somebody is about to run.
   `status` already names the absent ones with the command that makes each.
 
 ## Assumed
 
 - That two installations are what the scenarios need, and the other released
-  lines come on the day a case asks for one. Nothing holds that. It is what the
+  lines come on the day a case asks for one. Nothing checks that. It is what the
   case files say today. 260 MB per line is cheap enough that a session can be
   wrong about it for the price of a `create`.
 - That the newest released line stays the version a case with no version runs

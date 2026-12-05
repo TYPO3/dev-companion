@@ -1,7 +1,7 @@
 ---
 id: R-ANS-037
 title: An answer says how to read the current version rather than naming one
-status: held
+status: tested
 judged: 2026-09-01
 ---
 
@@ -29,15 +29,15 @@ published skill.
 The maintainer's instruction of 2026-08-29. Nobody had read the corpus for
 version numbers of this kind, so what it cost stayed unmeasured.
 
-## Held by
+## Tested by
 
-`not guarded`. A session ran the sweep on 2026-09-01 over `knowledge/` and found
+`untested`. A session ran the sweep on 2026-09-01 over `knowledge/` and found
 nothing to rewrite: no answer offers an outside version as the one to adopt.
 What it did find is four kinds of number that stay. That is what a TYPO3 line
 declares as a floor, and a version quoted out of a tool's own output. It is a
 format's version such as XLIFF, and a phrase a query matches on such as "PHP 8.4
 syntax". A check would report all four. To tell them from a recommendation is a
-read rather than a pattern, and that is why nothing holds this.
+read rather than a pattern, and that is why no test checks this.
 
 `task-intents.json` is what the demand already looks like where an answer meets
 it. The answer about `typo3/coding-standards` names no release and says to let

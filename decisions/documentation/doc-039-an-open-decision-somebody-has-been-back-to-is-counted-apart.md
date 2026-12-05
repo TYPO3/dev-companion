@@ -43,9 +43,9 @@ showed as untouched.
   session can still do something about; the oldest open one may be the most
   thoroughly read file in the directory.
 - Rejected: a `checked:` date in the front matter, which is the first proposal.
-  `confirmed` already means somebody went back and it held. So the date would
-  have said what the status says for two of the three outcomes and repeated the
-  **Since then** for the third.
+  `confirmed` already means somebody went back and it was still true. So the
+  date would have said what the status says for two of the three outcomes and
+  repeated the **Since then** for the third.
 - Rejected: a rewrite of the 28 bold-paragraph entries into sections. Their
   paragraphs sit above **Decided** rather than at the foot and refer to what is
   around them. So a move of them is an edit per file rather than a substitution,

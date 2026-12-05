@@ -24,7 +24,7 @@ jobs:
           php-version: ${{ matrix.php }}
           coverage: none
 
-      # update rather than install: the lock holds one resolution, and what
+      # update rather than install: the lock has one resolution, and what
       # this matrix is for is what each PHP version can take. PHPUnit is the
       # case that made it matter — 11 on 8.2, 12 from 8.3, 13 from 8.4.1 — and
       # with the lock installed every leg would have run the same one.

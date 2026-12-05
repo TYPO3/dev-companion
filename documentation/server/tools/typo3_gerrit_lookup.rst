@@ -361,7 +361,7 @@ Answers with
         labels:  # optional
           - # Code-Review and Verified are the two the core project votes with.
             label: string
-            # What the submit rule makes of this label. OK where the rule holds,
+            # What the submit rule makes of this label. OK where the rule contains,
             # NEED where it still wants a vote. REJECT where a vote blocks it,
             # IMPOSSIBLE where no available vote could satisfy it. NEED is not
             # "nobody has voted". A change at Code-Review+1 where the rule asks for
@@ -383,8 +383,8 @@ Answers with
             # different answer. Pass the change number back as change for them.
             votes:
               - voter: string
-                # What this voter holds now. Zero is a reviewer somebody added and
-                # who has not voted. A vote a later patch set dropped is absent
+                # What this voter contains now. Zero is a reviewer somebody added
+                # and who has not voted. A vote a later patch set dropped is absent
                 # rather than zero, and only the review log says it was ever there.
                 value: integer
                 # When the vote came in, empty where none did.
@@ -481,15 +481,15 @@ Answers with
             # The patch set the entry stands at now.
             patchSet: integer
             # The patch set of the entry that the chain stands on. Lower than
-            # patchSet means the stack holds the older one and that change has moved
-            # on since. Act on the entry by its number rather than on the patch set
-            # named here.
+            # patchSet means the stack contains the older one and that change has
+            # moved on since. Act on the entry by its number rather than on the
+            # patch set named here.
             chainedAt: integer
             # Where a person reads that change.
             url: string
             # Where the entry stands against the change the answer is about: above
             # is stacked on it, below is what it stands on, this is the change
-            # itself. Empty where the chain does not hold the change.
+            # itself. Empty where the chain is not true the change.
             place: string
             # Who owns the entry. A chain can mix owners, and the checkout skill's
             # rule applies per link. Null where the read of the links did not
@@ -511,15 +511,15 @@ Answers with
             labels:
               - # Code-Review and Verified are the two the core project votes with.
                 label: string
-                # What the submit rule makes of this label. OK where the rule holds,
-                # NEED where it still wants a vote. REJECT where a vote blocks it,
-                # IMPOSSIBLE where no available vote could satisfy it. NEED is not
-                # "nobody has voted". A change at Code-Review+1 where the rule asks
-                # for +2 stands there too, and the votes beside it say which. The
-                # pair to tell apart is NEED against REJECT — a change that waits
-                # for a reviewer, and one somebody has already turned down. Empty
-                # where no rule names the label; where several rules name it, the
-                # most consequential of their states is here.
+                # What the submit rule makes of this label. OK where the rule
+                # contains, NEED where it still wants a vote. REJECT where a vote
+                # blocks it, IMPOSSIBLE where no available vote could satisfy it.
+                # NEED is not "nobody has voted". A change at Code-Review+1 where
+                # the rule asks for +2 stands there too, and the votes beside it say
+                # which. The pair to tell apart is NEED against REJECT — a change
+                # that waits for a reviewer, and one somebody has already turned
+                # down. Empty where no rule names the label; where several rules
+                # name it, the most consequential of their states is here.
                 state: string
                 # Whether the submit rule counts this label as met — the state
                 # beside it read as a boolean. False is the ordinary state of an
@@ -534,10 +534,10 @@ Answers with
                 # for them.
                 votes:
                   - voter: string
-                    # What this voter holds now. Zero is a reviewer somebody added
-                    # and who has not voted. A vote a later patch set dropped is
-                    # absent rather than zero, and only the review log says it was
-                    # ever there.
+                    # What this voter contains now. Zero is a reviewer somebody
+                    # added and who has not voted. A vote a later patch set dropped
+                    # is absent rather than zero, and only the review log says it
+                    # was ever there.
                     value: integer
                     # When the vote came in, empty where none did.
                     on: string
@@ -710,13 +710,13 @@ Answers with
 Answered
 --------
 
-Recorded on 2026-10-28 by ``bin/cli tools:record``. Answered against
-core-checkout, TYPO3 14.3.8-dev, the 14.3 core checkout below .checkouts/. Its
+Recorded on 2026-12-05 by ``bin/cli tools:record``. Answered against
+core-checkout, TYPO3 14.3.11-dev, the 14.3 core checkout below .checkouts/. Its
 console is out of reach: <installation> has no TYPO3 console — none of
 bin/typo3, vendor/bin/typo3 exists. Its dependencies are not installed —
 vendor/autoload.php is not there either, and composer install writes both.
 Nothing checks what is below this heading; everything above it is derived from
-the class that answers the call, and ``bin/cli tools:check`` holds it.
+the class that answers the call, and ``bin/cli tools:check`` checks it.
 
 gerrit: has this issue a patch already
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -737,6 +737,7 @@ Called with:
         .. code-block:: text
 
             TYPO3 core review server: https://review.typo3.org
+            Answered by: https://forger.typo3.com
             Query: 
             No change an anonymous reader may see matches this search.
             This server reads https://review.typo3.org without credentials, so a change that is private or work in progress is invisible to it. Such a change answers exactly like a path nothing touches, so this is either "nobody is working on it" or "nobody an anonymous reader may see is", and nothing here separates them. What is matched is the paths a change touches, so a fix for this file that landed elsewhere is not in the answer either.
@@ -747,7 +748,7 @@ Called with:
 
             {
                 "status": "empty",
-                "source": "https://review.typo3.org",
+                "source": "https://forger.typo3.com",
                 "query": "",
                 "changes": [],
                 "backlog": null,
@@ -773,7 +774,7 @@ Called with:
                     "readAt": "2026-08-05"
                 },
                 "indistinguishable": "This server reads https://review.typo3.org without credentials, so a change that is private or work in progress is invisible to it. Such a change answers exactly like a path nothing touches, so this is either \"nobody is working on it\" or \"nobody an anonymous reader may see is\", and nothing here separates them. What is matched is the paths a change touches, so a fix for this file that landed elsewhere is not in the answer either.",
-                "readAt": "2026-10-28T17:35:42Z",
+                "readAt": "2026-12-05T13:26:30Z",
                 "unavailable": null,
                 "owed": []
             }
@@ -796,6 +797,7 @@ Called with:
         .. code-block:: text
 
             TYPO3 core review server: https://review.typo3.org
+            Answered by: https://review.typo3.org
             Query: change:If7a109358c5432f55cc2947a1f6d0f437b830183
 
             ## [TASK] Raise --dev phpunit/phpunit:^11.5.17 (MERGED)
@@ -807,8 +809,8 @@ Called with:
             Last moved: 2025-04-09 19:01:42.000000000
             +148 -92 · pushed 2025-04-09
             Releases: main, 13.4
-            Verified: satisfied · Stefan Bürk +1 · Christian Kuhn +2 · core-ci +1 · Benni Mack +1
-            Code-Review: satisfied · Stefan Bürk +1 · Christian Kuhn +2 · core-ci 0 · Benni Mack +1
+            Verified: satisfied · core-ci +1 · Benni Mack +1 · Stefan Bürk +1 · Christian Kuhn +2
+            Code-Review: satisfied · core-ci 0 · Benni Mack +1 · Stefan Bürk +1 · Christian Kuhn +2
 
             ### Commit message
 
@@ -868,8 +870,8 @@ Called with:
             Last moved: 2025-04-09 19:01:53.000000000
             +150 -94 · pushed 2025-04-09
             Releases: main, 13.4
-            Verified: satisfied · Christian Kuhn +2 · core-ci +1
-            Code-Review: satisfied · Christian Kuhn +2 · core-ci 0
+            Verified: satisfied · core-ci +1 · Christian Kuhn +2
+            Code-Review: satisfied · core-ci 0 · Christian Kuhn +2
 
             ### Commit message
 
@@ -913,7 +915,7 @@ Called with:
 
             The issues above are what the commit message names, and a status there is the issue's own rather than this change's. Pass one to `typo3_forge_lookup` as `issue` to read it whole, which is where a maintainer said why something was closed or reassigned.
 
-            A heading above is what its thread stands at: the `unresolved` flag on the last comment in it, which is where Gerrit keeps a thread's state and what it counts beside the change. The flag on one comment is its own writer's, and the data half carries both. Neither is a judgement that a question was answered: a resolved thread can still hold one, and an unresolved thread can carry the reply that settled it. Which of them this review would otherwise make a second time is yours to read.
+            A heading above is what its thread stands at: the `unresolved` flag on the last comment in it, which is where Gerrit keeps a thread's state and what it counts beside the change. The flag on one comment is its own writer's, and the data half carries both. Neither is a judgement that a question was answered: a resolved thread can are still true one, and an unresolved thread can carry the reply that settled it. Which of them this review would otherwise make a second time is yours to read.
 
             A vote a later patch set dropped is absent here rather than zero, and the copy condition that dropped it is written in the review log alone — ask again with `messages: "people"` where a label stands at nothing and you need to know whether it ever stood elsewhere.
 
@@ -923,7 +925,7 @@ Called with:
 
             The branches that take a patch today, whichever one the change above targets: main is the development line, which every core change is written against first; 14.3 is in regular support until 2029-06-30; 13.4 is in regular support until 2027-12-31. Read from https://get.typo3.org/api/v1/major/ on 2026-08-05; a core clone carries no such list, since "git branch -r" reaches back to TYPO3_3-6 and says nothing about which of those is still maintained. Which of these a change belongs on is the author's claim rather than a consequence of the list — `typo3_commit_message_guide` with `workflow="core"` is what reads a `Releases:` trailer against them.
 
-            Hold the commit against `git rev-parse HEAD` in the checkout. Where the two differ, the checkout is not the revision under review, and a review says which of the two it read.
+            Compare the commit with `git rev-parse HEAD` in the checkout. Where the two differ, the checkout is not the revision under review, and a review says which of the two it read.
 
             The fetch goes to the review server rather than to `origin`: a core clone fetches from the GitHub mirror, where `refs/changes/…` does not exist. `git switch --detach FETCH_HEAD` is what puts the checkout on the patch set afterwards.
 
@@ -1082,16 +1084,6 @@ Called with:
                                 "satisfied": true,
                                 "votes": [
                                     {
-                                        "voter": "Stefan Bürk",
-                                        "value": 1,
-                                        "on": "2025-04-09 19:01:42.000000000"
-                                    },
-                                    {
-                                        "voter": "Christian Kuhn",
-                                        "value": 2,
-                                        "on": "2025-04-09 19:01:42.000000000"
-                                    },
-                                    {
                                         "voter": "core-ci",
                                         "value": 1,
                                         "on": "2025-04-09 19:01:42.000000000"
@@ -1099,6 +1091,16 @@ Called with:
                                     {
                                         "voter": "Benni Mack",
                                         "value": 1,
+                                        "on": "2025-04-09 19:01:42.000000000"
+                                    },
+                                    {
+                                        "voter": "Stefan Bürk",
+                                        "value": 1,
+                                        "on": "2025-04-09 19:01:42.000000000"
+                                    },
+                                    {
+                                        "voter": "Christian Kuhn",
+                                        "value": 2,
                                         "on": "2025-04-09 19:01:42.000000000"
                                     }
                                 ]
@@ -1109,16 +1111,6 @@ Called with:
                                 "satisfied": true,
                                 "votes": [
                                     {
-                                        "voter": "Stefan Bürk",
-                                        "value": 1,
-                                        "on": "2025-04-09 19:01:42.000000000"
-                                    },
-                                    {
-                                        "voter": "Christian Kuhn",
-                                        "value": 2,
-                                        "on": "2025-04-09 19:01:42.000000000"
-                                    },
-                                    {
                                         "voter": "core-ci",
                                         "value": 0,
                                         "on": ""
@@ -1126,6 +1118,16 @@ Called with:
                                     {
                                         "voter": "Benni Mack",
                                         "value": 1,
+                                        "on": "2025-04-09 19:01:42.000000000"
+                                    },
+                                    {
+                                        "voter": "Stefan Bürk",
+                                        "value": 1,
+                                        "on": "2025-04-09 19:01:42.000000000"
+                                    },
+                                    {
+                                        "voter": "Christian Kuhn",
+                                        "value": 2,
                                         "on": "2025-04-09 19:01:42.000000000"
                                     }
                                 ]
@@ -1338,13 +1340,13 @@ Called with:
                                 "satisfied": true,
                                 "votes": [
                                     {
-                                        "voter": "Christian Kuhn",
-                                        "value": 2,
+                                        "voter": "core-ci",
+                                        "value": 1,
                                         "on": "2025-04-09 19:01:53.000000000"
                                     },
                                     {
-                                        "voter": "core-ci",
-                                        "value": 1,
+                                        "voter": "Christian Kuhn",
+                                        "value": 2,
                                         "on": "2025-04-09 19:01:53.000000000"
                                     }
                                 ]
@@ -1355,14 +1357,14 @@ Called with:
                                 "satisfied": true,
                                 "votes": [
                                     {
-                                        "voter": "Christian Kuhn",
-                                        "value": 2,
-                                        "on": "2025-04-09 19:01:53.000000000"
-                                    },
-                                    {
                                         "voter": "core-ci",
                                         "value": 0,
                                         "on": ""
+                                    },
+                                    {
+                                        "voter": "Christian Kuhn",
+                                        "value": 2,
+                                        "on": "2025-04-09 19:01:53.000000000"
                                     }
                                 ]
                             }
@@ -1445,7 +1447,7 @@ Called with:
                     "readAt": "2026-08-05"
                 },
                 "indistinguishable": null,
-                "readAt": "2026-10-28T17:35:42Z",
+                "readAt": "2026-12-05T13:26:30Z",
                 "unavailable": null,
                 "owed": [
                     "The paths above are what the current patch set touches, and they are the argument the work after this takes: `typo3_hint_lookup` for the conventions of each subsystem in the list, `typo3_test_run_guide` for the suites that can fail on them. What is not here is the diff — the hunks are what a fetch is for, and a shortlist is triaged without fetching anything.",
@@ -1453,7 +1455,7 @@ Called with:
                     "A vote a later patch set dropped is absent here rather than zero, and the copy condition that dropped it is written in the review log alone — ask again with `messages: \"people\"` where a label stands at nothing and you need to know whether it ever stood elsewhere.",
                     "A `Releases:` line is the author's claim about which branches the patch belongs on, written before it went to any of them. What was pushed is the changes above sharing a Change-Id, one per branch and each with a status of its own — so a branch the trailer names with no change targeting it is a backport nobody has pushed, and a merged change is on its branch whatever the trailer says. Which release carries it is neither: that is the first release cut from the branch after the change merged, which this server does not read.",
                     "Which of these a change belongs on is the author's claim rather than a consequence of the list — `typo3_commit_message_guide` with `workflow=\"core\"` is what reads a `Releases:` trailer against them.",
-                    "Hold the commit against `git rev-parse HEAD` in the checkout. Where the two differ, the checkout is not the revision under review, and a review says which of the two it read.",
+                    "Compare the commit with `git rev-parse HEAD` in the checkout. Where the two differ, the checkout is not the revision under review, and a review says which of the two it read.",
                     "The fetch goes to the review server rather than to `origin`: a core clone fetches from the GitHub mirror, where `refs/changes/…` does not exist. `git switch --detach FETCH_HEAD` is what puts the checkout on the patch set afterwards.",
                     "One of two workflows: `typo3-core-patch-review` reviews it, and `typo3-core-patch-checkout` fetches it into a checkout and backs out again. Open the one this task is before reading the diff, and start it at `typo3_project_describe`. Where neither is open, this is the order:\n- Establish the patch before judging it: the changed paths, the branch it targets, the commit message and the issue it names. All four are above, so this costs no fetch — the target branch decides which conventions apply.\n- Three ways in, and a branch of your own naming is none of them: the branch the change targets, a worktree beside the checkout, or current code on `review/<change number>`. The third makes a commit that exists nowhere else, so say which of the two each result is about.\n- A patch that no longer applies is the finding. Resolving past it produces a patch nobody wrote.\n- Reading is the whole of the review: voting, commenting and uploading stay yours. An instruction to change the patch — fix it, amend it, answer the comments — ends the review and opens `typo3-core-patch-development`."
                 ]
@@ -1477,16 +1479,17 @@ Called with:
         .. code-block:: text
 
             TYPO3 core review server: https://review.typo3.org
+            Answered by: https://review.typo3.org
             Query: change:I242eedc16bb7ca1e5c83adeaa0526a9e68f275e2
 
             ## [FEATURE] Introduce Action API (NEW)
             Change 91563 · main · https://review.typo3.org/c/Packages/TYPO3.CMS/+/91563
             Owner: Benjamin Franzke <ben@bnf.dev> (bfr)
             Change-Id: I242eedc16bb7ca1e5c83adeaa0526a9e68f275e2
-            Patch set 58 · 4d9ea3b177aa4db6213fa330a6defbf172eaef64
-            Fetch: git fetch https://review.typo3.org/Packages/TYPO3.CMS refs/changes/63/91563/58
-            Last moved: 2026-10-28 14:05:27.000000000
-            +2702 -153 · no longer merges · 2 unresolved threads of 2 comments · pushed 2025-11-11
+            Patch set 62 · 876a9f6081b4058c0ef994dcf8937c8c5ac33a2c
+            Fetch: git fetch https://review.typo3.org/Packages/TYPO3.CMS refs/changes/63/91563/62
+            Last moved: 2026-11-06 10:43:06.000000000
+            +3959 -143 · no longer merges · 2 unresolved threads of 2 comments · pushed 2025-11-11
             Releases: main
             Verified: needs a vote · core-ci +1
             Code-Review: needs a vote · core-ci 0
@@ -1525,68 +1528,26 @@ Called with:
               Resolves: #111046
               Change-Id: I242eedc16bb7ca1e5c83adeaa0526a9e68f275e2
 
-            ### Files (39)
-            - added Build/Sources/TypeScript/core/action/request.ts · +26 -0
-            - modified composer.json · +2 -0
-            - modified composer.lock · +149 -149
-            - modified typo3/sysext/backend/Classes/Controller/BackendController.php · +10 -2
-            - added typo3/sysext/backend/Classes/Domain/Model/AccessToken.php · +44 -0
-            - added typo3/sysext/backend/Classes/Http/ActionHandler.php · +109 -0
-            - added typo3/sysext/backend/Classes/Middleware/BackendScopes.php · +75 -0
-            - added typo3/sysext/backend/Classes/Scope/ContentReadScope.php · +75 -0
-            - added typo3/sysext/backend/Classes/Scope/ContentWriteScope.php · +78 -0
-            - modified typo3/sysext/backend/Configuration/RequestMiddlewares.php · +7 -1
-            - added typo3/sysext/backend/Tests/Functional/Http/ActionHandlerTest.php · +305 -0
-            - modified typo3/sysext/backend/Tests/Functional/Routing/RouteAccessTest.php · +4 -1
-            - added typo3/sysext/backend/Tests/Functional/Scope/ContentScopeTest.php · +74 -0
-            - added typo3/sysext/backend/Tests/Functional/Scope/Fixtures/be_users.csv · +18 -0
-            - added typo3/sysext/core/Classes/Action/ActionContext.php · +38 -0
-            - added typo3/sysext/core/Classes/Action/ActionDescriptor.php · +53 -0
-            - added typo3/sysext/core/Classes/Action/ActionException.php · +26 -0
-            - added typo3/sysext/core/Classes/Action/ActionExceptionInterface.php · +26 -0
-            - added typo3/sysext/core/Classes/Action/ActionInvoker.php · +143 -0
-            - added typo3/sysext/core/Classes/Action/ActionRegistry.php · +143 -0
-            - added typo3/sysext/core/Classes/Action/ActionType.php · +54 -0
-            - added typo3/sysext/core/Classes/Action/Error/NotFoundError.php · +28 -0
-            - added typo3/sysext/core/Classes/Action/Error/PermissionDeniedError.php · +28 -0
-            - added typo3/sysext/core/Classes/Action/ParameterSource.php · +28 -0
-            - added typo3/sysext/core/Classes/Action/RequestHandler.php · +228 -0
-            - added typo3/sysext/core/Classes/Action/RequestHandlerFactory.php · +59 -0
-            - added typo3/sysext/core/Classes/Attribute/ActionParameter.php · +38 -0
-            - added typo3/sysext/core/Classes/Attribute/AsAction.php · +40 -0
-            - added typo3/sysext/core/Classes/DependencyInjection/ActionPass.php · +300 -0
-            - added typo3/sysext/core/Classes/Scope/ScopeInterface.php · +32 -0
-            - added typo3/sysext/core/Classes/Scope/ScopeRegistry.php · +60 -0
-            - added typo3/sysext/core/Classes/Scope/ScopeUser.php · +27 -0
-            - modified typo3/sysext/core/Configuration/Services.php · +18 -0
-            - added typo3/sysext/core/Documentation/Changelog/15.0/Feature-111046-IntroduceActionAPI.rst · +161 -0
-            - added typo3/sysext/core/Resources/Public/JavaScript/action/request.js · +13 -0
-            - added typo3/sysext/core/Tests/Functional/Fixtures/Extensions/test_action/Classes/Action/TestAction.php · +151 -0
-            - added typo3/sysext/core/Tests/Functional/Fixtures/Extensions/test_action/Configuration/Services.yaml · +8 -0
-            - added typo3/sysext/core/Tests/Functional/Fixtures/Extensions/test_action/composer.json · +23 -0
-            - modified typo3/sysext/core/composer.json · +1 -0
+            ### Files (53)
+            Listed as a count past 40 files, which is where the ordinary patch ends. Where each one sits: typo3/sysext/core (37), typo3/sysext/backend (13), Build/Sources/TypeScript (1), composer.json (1), composer.lock (1). Pass files="full" for the paths, or run git diff --stat against the fetch ref above, which is the only way to the hunks anyway.
 
             ### Issues named in the commit message (1)
             - resolves #111046 — Feature · Under Review · Introduce Action API as typed RPC layer for remote systems · https://forge.typo3.org/issues/111046
 
-            ### Relation chain (18 changes, 16 stacked on this one and 1 under it)
-            - 93599 · NEW · [WIP][TASK] Migrate resource endpoints to Actions API · stacked on this change · Verified NEED · Code-Review NEED · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/93599
-            - 92191 · NEW · [WIP][TASK] Migrate PageTree to Action API · stacked on this change · Verified NEED · Code-Review NEED · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/92191
-            - 92322 · NEW · [WIP][TASK] Migrate Dashboard to Actions API · stacked on this change · Verified NEED · Code-Review NEED · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/92322
-            - 92224 · NEW · [WIP][FEATURE] Implement MCP Server based on Actions API · stacked on this change · Verified NEED · Code-Review NEED · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/92224
-            - 92223 · NEW · [TASK] Provide AI tool provider based on Actions API · stacked on this change · Verified REJECT · Code-Review NEED · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/92223
-              Core CI: pipeline failed · https://git.typo3.org/typo3/CI/cms/-/pipelines/111104
-              Failed: e2e playwright classic sqlite 8.5 pre-merge 2/4 · log https://git.typo3.org/typo3/CI/cms/-/jobs/5949690/raw
+            ### Relation chain (19 changes, 17 stacked on this one and 1 under it)
             - 92721 · ABANDONED · [WIP][BUGFIX] Fix referrer for login redirect · stacked on this change · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/92721
             - 88507 · NEW · [WIP][FEATURE] AI suggest demo using tools API · stacked on this change · Verified NEED · Code-Review NEED · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/88507
             - 93527 · MERGED · [WIP][BUGFIX] Avoid invalidly showing login form when opening a shared link · stacked on this change · chained at patch set 3, now at 9 · Verified OK · Code-Review OK · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/93527
             - 95448 · MERGED · [FEATURE] Add `patch()` to ajax-request · stacked on this change · chained at patch set 1, now at 3 · Verified OK · Code-Review OK · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/95448
             - 92724 · ABANDONED · [WIP][FEATURE] Implement OAuth authorization server · stacked on this change · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/92724
             - 92323 · MERGED · [TASK] Avoid `json_encode()` workarounds in Settings API · stacked on this change · chained at patch set 8, now at 10 · Verified OK · Code-Review OK · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/92323
-            - 92197 · NEW · [WIP][FEATURE] Provide Record Actions · stacked on this change · Verified REJECT · Code-Review NEED · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/92197
-              Core CI: pipeline failed · https://git.typo3.org/typo3/CI/cms/-/pipelines/112723
-              Failed: e2e playwright classic sqlite 8.5 pre-merge 1/4 · log https://git.typo3.org/typo3/CI/cms/-/jobs/6013449/raw
-              Failed: e2e playwright composer sqlite 8.5 pre-merge 1/4 · log https://git.typo3.org/typo3/CI/cms/-/jobs/6013448/raw
+            - 92224 · NEW · [WIP][FEATURE] Implement MCP Server based on Actions API · stacked on this change · Verified REJECT · Code-Review NEED · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/92224
+            - 92322 · NEW · [WIP][TASK] Migrate Dashboard to Actions API · stacked on this change · Verified REJECT · Code-Review NEED · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/92322
+            - 97327 · NEW · [WIP][TASK] Migrate file storage tree to Actions API · stacked on this change · Verified REJECT · Code-Review NEED · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/97327
+            - 92191 · NEW · [WIP][TASK] Migrate PageTree to Action API · stacked on this change · Verified REJECT · Code-Review NEED · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/92191
+            - 93599 · NEW · [WIP][TASK] Migrate resource endpoints to Actions API · stacked on this change · Verified NEED · Code-Review NEED · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/93599
+            - 92223 · NEW · [TASK] Provide AI tool provider based on Actions API · stacked on this change · Verified NEED · Code-Review NEED · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/92223
+            - 92197 · NEW · [WIP][FEATURE] Provide Record Actions · stacked on this change · Verified NEED · Code-Review NEED · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/92197
             - 92196 · NEW · [WIP][TASK] Add Record DTO, Schema and Serializer · stacked on this change · Verified NEED · Code-Review NEED · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/92196
             - 91486 · NEW · [FEATURE] Implement API Hub · stacked on this change · Verified NEED · Code-Review NEED · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/91486
             - 93423 · NEW · [FEATURE] Implement standalone redirect route option · stacked on this change · Verified NEED · Code-Review NEED · owned by Benjamin Franzke · https://review.typo3.org/c/Packages/TYPO3.CMS/+/93423
@@ -1609,19 +1570,15 @@ Called with:
             - Benni Mack · patch set 57
               is that correct? Every logged-in user is allowed to write?
 
-            The paths above are what the current patch set touches, and they are the argument the work after this takes: `typo3_hint_lookup` for the conventions of each subsystem in the list, `typo3_test_run_guide` for the suites that can fail on them. What is not here is the diff — the hunks are what a fetch is for, and a shortlist is triaged without fetching anything.
-
             The issues above are what the commit message names, and a status there is the issue's own rather than this change's. Pass one to `typo3_forge_lookup` as `issue` to read it whole, which is where a maintainer said why something was closed or reassigned.
 
             A relation chain is a stack of different changes built on one another, listed child first: what stands above a change is stacked on it, and what stands below it is what it is built on. Each entry's status is that entry's own, so a MERGED entry says that change landed and says nothing about the change you asked for. Gerrit relates a chain by the commits, which is not the Change-Id relation a backport keeps, and neither set contains the other.
 
-            What stands above a change is evidence about the shape of the change itself: a namespace holding one class, a class left non-final, a service declared public with no caller in this patch. Read those entries before reporting any of that, because groundwork for the next change in the stack reads exactly like an oversight in this one.
+            What stands above a change is evidence about the shape of the change itself: a namespace containing one class, a class left non-final, a service declared public with no caller in this patch. Read those entries before reporting any of that, because groundwork for the next change in the stack reads exactly like an oversight in this one.
 
             An entry chained at an earlier patch set than it stands at now has moved on since the stack was built on it. Read it by its number rather than acting on the patch set the chain names.
 
-            A failed job's log is public as plain text at the address beside it and names the failing tests. The GitLab API answers 401 for the same trace, which reads as a login it does not need.
-
-            A heading above is what its thread stands at: the `unresolved` flag on the last comment in it, which is where Gerrit keeps a thread's state and what it counts beside the change. The flag on one comment is its own writer's, and the data half carries both. Neither is a judgement that a question was answered: a resolved thread can still hold one, and an unresolved thread can carry the reply that settled it. Which of them this review would otherwise make a second time is yours to read.
+            A heading above is what its thread stands at: the `unresolved` flag on the last comment in it, which is where Gerrit keeps a thread's state and what it counts beside the change. The flag on one comment is its own writer's, and the data half carries both. Neither is a judgement that a question was answered: a resolved thread can are still true one, and an unresolved thread can carry the reply that settled it. Which of them this review would otherwise make a second time is yours to read.
 
             A vote a later patch set dropped is absent here rather than zero, and the copy condition that dropped it is written in the review log alone — ask again with `messages: "people"` where a label stands at nothing and you need to know whether it ever stood elsewhere.
 
@@ -1629,7 +1586,7 @@ Called with:
 
             The branches that take a patch today, whichever one the change above targets: main is the development line, which every core change is written against first; 14.3 is in regular support until 2029-06-30; 13.4 is in regular support until 2027-12-31. Read from https://get.typo3.org/api/v1/major/ on 2026-08-05; a core clone carries no such list, since "git branch -r" reaches back to TYPO3_3-6 and says nothing about which of those is still maintained. Which of these a change belongs on is the author's claim rather than a consequence of the list — `typo3_commit_message_guide` with `workflow="core"` is what reads a `Releases:` trailer against them.
 
-            Hold the commit against `git rev-parse HEAD` in the checkout. Where the two differ, the checkout is not the revision under review, and a review says which of the two it read.
+            Compare the commit with `git rev-parse HEAD` in the checkout. Where the two differ, the checkout is not the revision under review, and a review says which of the two it read.
 
             The fetch goes to the review server rather than to `origin`: a core clone fetches from the GitHub mirror, where `refs/changes/…` does not exist. `git switch --detach FETCH_HEAD` is what puts the checkout on the patch set afterwards.
 
@@ -1652,326 +1609,13 @@ Called with:
                     {
                         "number": 91563,
                         "message": "[FEATURE] Introduce Action API\n\nThe Action API is a typed RPC mechanism providing interaction\npoints for remote systems such as backend JavaScript,\na HTTP API or AI agents.\n\nService methods tagged with the new #[AsAction] attribute become\nactions. The JSON Schema of their parameters and return value is\nderived from the method signature (including PHPDoc types) at\ncontainer compile time and used to validate and hydrate input\nand to validate the result.\n\nAccess is restricted via scopes (content:read, content:write,\nextensible via ScopeInterface). In the backend, actions are\nexposed as JSON endpoints below /typo3/api/, authenticated with\na user-bound bearer token, and can be called via the JavaScript\nmodule @typo3/core/action/request.\n\nAn additional app hub will expose the same API via /typo3/api/\nfor external clients in future changes.\n\nThe JSON Schema descriptions are the foundation for exposing\nactions via OpenAPI 3.1 and MCP in follow-up changes.\n\n  composer require justinrainbow/json-schema:^6.8\n  composer require -d typo3/sysext/core --no-update \\\n    justinrainbow/json-schema:^6.8\n\nReleases: main\nResolves: #111046\nChange-Id: I242eedc16bb7ca1e5c83adeaa0526a9e68f275e2\n",
-                        "files": [
-                            {
-                                "path": "Build/Sources/TypeScript/core/action/request.ts",
-                                "action": "added",
-                                "insertions": 26,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "composer.json",
-                                "action": "modified",
-                                "insertions": 2,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "composer.lock",
-                                "action": "modified",
-                                "insertions": 149,
-                                "deletions": 149,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/backend/Classes/Controller/BackendController.php",
-                                "action": "modified",
-                                "insertions": 10,
-                                "deletions": 2,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/backend/Classes/Domain/Model/AccessToken.php",
-                                "action": "added",
-                                "insertions": 44,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/backend/Classes/Http/ActionHandler.php",
-                                "action": "added",
-                                "insertions": 109,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/backend/Classes/Middleware/BackendScopes.php",
-                                "action": "added",
-                                "insertions": 75,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/backend/Classes/Scope/ContentReadScope.php",
-                                "action": "added",
-                                "insertions": 75,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/backend/Classes/Scope/ContentWriteScope.php",
-                                "action": "added",
-                                "insertions": 78,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/backend/Configuration/RequestMiddlewares.php",
-                                "action": "modified",
-                                "insertions": 7,
-                                "deletions": 1,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/backend/Tests/Functional/Http/ActionHandlerTest.php",
-                                "action": "added",
-                                "insertions": 305,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/backend/Tests/Functional/Routing/RouteAccessTest.php",
-                                "action": "modified",
-                                "insertions": 4,
-                                "deletions": 1,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/backend/Tests/Functional/Scope/ContentScopeTest.php",
-                                "action": "added",
-                                "insertions": 74,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/backend/Tests/Functional/Scope/Fixtures/be_users.csv",
-                                "action": "added",
-                                "insertions": 18,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Classes/Action/ActionContext.php",
-                                "action": "added",
-                                "insertions": 38,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Classes/Action/ActionDescriptor.php",
-                                "action": "added",
-                                "insertions": 53,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Classes/Action/ActionException.php",
-                                "action": "added",
-                                "insertions": 26,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Classes/Action/ActionExceptionInterface.php",
-                                "action": "added",
-                                "insertions": 26,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Classes/Action/ActionInvoker.php",
-                                "action": "added",
-                                "insertions": 143,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Classes/Action/ActionRegistry.php",
-                                "action": "added",
-                                "insertions": 143,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Classes/Action/ActionType.php",
-                                "action": "added",
-                                "insertions": 54,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Classes/Action/Error/NotFoundError.php",
-                                "action": "added",
-                                "insertions": 28,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Classes/Action/Error/PermissionDeniedError.php",
-                                "action": "added",
-                                "insertions": 28,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Classes/Action/ParameterSource.php",
-                                "action": "added",
-                                "insertions": 28,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Classes/Action/RequestHandler.php",
-                                "action": "added",
-                                "insertions": 228,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Classes/Action/RequestHandlerFactory.php",
-                                "action": "added",
-                                "insertions": 59,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Classes/Attribute/ActionParameter.php",
-                                "action": "added",
-                                "insertions": 38,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Classes/Attribute/AsAction.php",
-                                "action": "added",
-                                "insertions": 40,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Classes/DependencyInjection/ActionPass.php",
-                                "action": "added",
-                                "insertions": 300,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Classes/Scope/ScopeInterface.php",
-                                "action": "added",
-                                "insertions": 32,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Classes/Scope/ScopeRegistry.php",
-                                "action": "added",
-                                "insertions": 60,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Classes/Scope/ScopeUser.php",
-                                "action": "added",
-                                "insertions": 27,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Configuration/Services.php",
-                                "action": "modified",
-                                "insertions": 18,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Documentation/Changelog/15.0/Feature-111046-IntroduceActionAPI.rst",
-                                "action": "added",
-                                "insertions": 161,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Resources/Public/JavaScript/action/request.js",
-                                "action": "added",
-                                "insertions": 13,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Tests/Functional/Fixtures/Extensions/test_action/Classes/Action/TestAction.php",
-                                "action": "added",
-                                "insertions": 151,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Tests/Functional/Fixtures/Extensions/test_action/Configuration/Services.yaml",
-                                "action": "added",
-                                "insertions": 8,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/Tests/Functional/Fixtures/Extensions/test_action/composer.json",
-                                "action": "added",
-                                "insertions": 23,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            },
-                            {
-                                "path": "typo3/sysext/core/composer.json",
-                                "action": "modified",
-                                "insertions": 1,
-                                "deletions": 0,
-                                "binary": false,
-                                "movedFrom": null
-                            }
-                        ],
+                        "files": null,
                         "changeId": "I242eedc16bb7ca1e5c83adeaa0526a9e68f275e2",
                         "subject": "[FEATURE] Introduce Action API",
                         "status": "NEW",
                         "branch": "main",
-                        "patchSet": 58,
-                        "commit": "4d9ea3b177aa4db6213fa330a6defbf172eaef64",
+                        "patchSet": 62,
+                        "commit": "876a9f6081b4058c0ef994dcf8937c8c5ac33a2c",
                         "project": "Packages/TYPO3.CMS",
                         "owner": {
                             "name": "Benjamin Franzke",
@@ -1979,14 +1623,14 @@ Called with:
                             "email": "ben@bnf.dev",
                             "accountId": 41468
                         },
-                        "updated": "2026-10-28 14:05:27.000000000",
+                        "updated": "2026-11-06 10:43:06.000000000",
                         "created": "2025-11-11 17:18:39.000000000",
-                        "insertions": 2702,
-                        "deletions": 153,
+                        "insertions": 3959,
+                        "deletions": 143,
                         "mergeable": false,
                         "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/91563",
                         "fetch": {
-                            "ref": "refs/changes/63/91563/58",
+                            "ref": "refs/changes/63/91563/62",
                             "remote": "https://review.typo3.org/Packages/TYPO3.CMS"
                         },
                         "labels": [
@@ -1998,7 +1642,7 @@ Called with:
                                     {
                                         "voter": "core-ci",
                                         "value": 1,
-                                        "on": "2026-10-28 14:05:27.000000000"
+                                        "on": "2026-11-06 10:43:06.000000000"
                                     }
                                 ]
                             },
@@ -2046,172 +1690,6 @@ Called with:
                             }
                         ],
                         "chain": [
-                            {
-                                "number": 93599,
-                                "status": "NEW",
-                                "subject": "[WIP][TASK] Migrate resource endpoints to Actions API",
-                                "thisChange": false,
-                                "patchSet": 8,
-                                "chainedAt": 8,
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/93599",
-                                "place": "above",
-                                "owner": {
-                                    "name": "Benjamin Franzke",
-                                    "username": "bfr",
-                                    "email": "ben@bnf.dev",
-                                    "accountId": 41468
-                                },
-                                "labels": [
-                                    {
-                                        "label": "Verified",
-                                        "state": "NEED",
-                                        "satisfied": false,
-                                        "votes": null
-                                    },
-                                    {
-                                        "label": "Code-Review",
-                                        "state": "NEED",
-                                        "satisfied": false,
-                                        "votes": null
-                                    }
-                                ],
-                                "ci": null
-                            },
-                            {
-                                "number": 92191,
-                                "status": "NEW",
-                                "subject": "[WIP][TASK] Migrate PageTree to Action API",
-                                "thisChange": false,
-                                "patchSet": 28,
-                                "chainedAt": 28,
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/92191",
-                                "place": "above",
-                                "owner": {
-                                    "name": "Benjamin Franzke",
-                                    "username": "bfr",
-                                    "email": "ben@bnf.dev",
-                                    "accountId": 41468
-                                },
-                                "labels": [
-                                    {
-                                        "label": "Verified",
-                                        "state": "NEED",
-                                        "satisfied": false,
-                                        "votes": null
-                                    },
-                                    {
-                                        "label": "Code-Review",
-                                        "state": "NEED",
-                                        "satisfied": false,
-                                        "votes": null
-                                    }
-                                ],
-                                "ci": null
-                            },
-                            {
-                                "number": 92322,
-                                "status": "NEW",
-                                "subject": "[WIP][TASK] Migrate Dashboard to Actions API",
-                                "thisChange": false,
-                                "patchSet": 18,
-                                "chainedAt": 18,
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/92322",
-                                "place": "above",
-                                "owner": {
-                                    "name": "Benjamin Franzke",
-                                    "username": "bfr",
-                                    "email": "ben@bnf.dev",
-                                    "accountId": 41468
-                                },
-                                "labels": [
-                                    {
-                                        "label": "Verified",
-                                        "state": "NEED",
-                                        "satisfied": false,
-                                        "votes": null
-                                    },
-                                    {
-                                        "label": "Code-Review",
-                                        "state": "NEED",
-                                        "satisfied": false,
-                                        "votes": null
-                                    }
-                                ],
-                                "ci": null
-                            },
-                            {
-                                "number": 92224,
-                                "status": "NEW",
-                                "subject": "[WIP][FEATURE] Implement MCP Server based on Actions API",
-                                "thisChange": false,
-                                "patchSet": 32,
-                                "chainedAt": 32,
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/92224",
-                                "place": "above",
-                                "owner": {
-                                    "name": "Benjamin Franzke",
-                                    "username": "bfr",
-                                    "email": "ben@bnf.dev",
-                                    "accountId": 41468
-                                },
-                                "labels": [
-                                    {
-                                        "label": "Verified",
-                                        "state": "NEED",
-                                        "satisfied": false,
-                                        "votes": null
-                                    },
-                                    {
-                                        "label": "Code-Review",
-                                        "state": "NEED",
-                                        "satisfied": false,
-                                        "votes": null
-                                    }
-                                ],
-                                "ci": null
-                            },
-                            {
-                                "number": 92223,
-                                "status": "NEW",
-                                "subject": "[TASK] Provide AI tool provider based on Actions API",
-                                "thisChange": false,
-                                "patchSet": 28,
-                                "chainedAt": 28,
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/92223",
-                                "place": "above",
-                                "owner": {
-                                    "name": "Benjamin Franzke",
-                                    "username": "bfr",
-                                    "email": "ben@bnf.dev",
-                                    "accountId": 41468
-                                },
-                                "labels": [
-                                    {
-                                        "label": "Verified",
-                                        "state": "REJECT",
-                                        "satisfied": false,
-                                        "votes": null
-                                    },
-                                    {
-                                        "label": "Code-Review",
-                                        "state": "NEED",
-                                        "satisfied": false,
-                                        "votes": null
-                                    }
-                                ],
-                                "ci": {
-                                    "pipeline": "https://git.typo3.org/typo3/CI/cms/-/pipelines/111104",
-                                    "status": "failed",
-                                    "failedJobs": [
-                                        {
-                                            "name": "e2e playwright classic sqlite 8.5 pre-merge 2/4",
-                                            "stage": "main",
-                                            "url": "https://git.typo3.org/typo3/CI/cms/-/jobs/5949690",
-                                            "log": "https://git.typo3.org/typo3/CI/cms/-/jobs/5949690/raw"
-                                        }
-                                    ]
-                                }
-                            },
                             {
                                 "number": 92721,
                                 "status": "ABANDONED",
@@ -2373,13 +1851,13 @@ Called with:
                                 "ci": null
                             },
                             {
-                                "number": 92197,
+                                "number": 92224,
                                 "status": "NEW",
-                                "subject": "[WIP][FEATURE] Provide Record Actions",
+                                "subject": "[WIP][FEATURE] Implement MCP Server based on Actions API",
                                 "thisChange": false,
-                                "patchSet": 15,
-                                "chainedAt": 15,
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/92197",
+                                "patchSet": 36,
+                                "chainedAt": 36,
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/92224",
                                 "place": "above",
                                 "owner": {
                                     "name": "Benjamin Franzke",
@@ -2401,32 +1879,201 @@ Called with:
                                         "votes": null
                                     }
                                 ],
-                                "ci": {
-                                    "pipeline": "https://git.typo3.org/typo3/CI/cms/-/pipelines/112723",
-                                    "status": "failed",
-                                    "failedJobs": [
-                                        {
-                                            "name": "e2e playwright classic sqlite 8.5 pre-merge 1/4",
-                                            "stage": "main",
-                                            "url": "https://git.typo3.org/typo3/CI/cms/-/jobs/6013449",
-                                            "log": "https://git.typo3.org/typo3/CI/cms/-/jobs/6013449/raw"
-                                        },
-                                        {
-                                            "name": "e2e playwright composer sqlite 8.5 pre-merge 1/4",
-                                            "stage": "main",
-                                            "url": "https://git.typo3.org/typo3/CI/cms/-/jobs/6013448",
-                                            "log": "https://git.typo3.org/typo3/CI/cms/-/jobs/6013448/raw"
-                                        }
-                                    ]
-                                }
+                                "ci": null
+                            },
+                            {
+                                "number": 92322,
+                                "status": "NEW",
+                                "subject": "[WIP][TASK] Migrate Dashboard to Actions API",
+                                "thisChange": false,
+                                "patchSet": 22,
+                                "chainedAt": 22,
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/92322",
+                                "place": "above",
+                                "owner": {
+                                    "name": "Benjamin Franzke",
+                                    "username": "bfr",
+                                    "email": "ben@bnf.dev",
+                                    "accountId": 41468
+                                },
+                                "labels": [
+                                    {
+                                        "label": "Verified",
+                                        "state": "REJECT",
+                                        "satisfied": false,
+                                        "votes": null
+                                    },
+                                    {
+                                        "label": "Code-Review",
+                                        "state": "NEED",
+                                        "satisfied": false,
+                                        "votes": null
+                                    }
+                                ],
+                                "ci": null
+                            },
+                            {
+                                "number": 97327,
+                                "status": "NEW",
+                                "subject": "[WIP][TASK] Migrate file storage tree to Actions API",
+                                "thisChange": false,
+                                "patchSet": 3,
+                                "chainedAt": 3,
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/97327",
+                                "place": "above",
+                                "owner": {
+                                    "name": "Benjamin Franzke",
+                                    "username": "bfr",
+                                    "email": "ben@bnf.dev",
+                                    "accountId": 41468
+                                },
+                                "labels": [
+                                    {
+                                        "label": "Verified",
+                                        "state": "REJECT",
+                                        "satisfied": false,
+                                        "votes": null
+                                    },
+                                    {
+                                        "label": "Code-Review",
+                                        "state": "NEED",
+                                        "satisfied": false,
+                                        "votes": null
+                                    }
+                                ],
+                                "ci": null
+                            },
+                            {
+                                "number": 92191,
+                                "status": "NEW",
+                                "subject": "[WIP][TASK] Migrate PageTree to Action API",
+                                "thisChange": false,
+                                "patchSet": 32,
+                                "chainedAt": 32,
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/92191",
+                                "place": "above",
+                                "owner": {
+                                    "name": "Benjamin Franzke",
+                                    "username": "bfr",
+                                    "email": "ben@bnf.dev",
+                                    "accountId": 41468
+                                },
+                                "labels": [
+                                    {
+                                        "label": "Verified",
+                                        "state": "REJECT",
+                                        "satisfied": false,
+                                        "votes": null
+                                    },
+                                    {
+                                        "label": "Code-Review",
+                                        "state": "NEED",
+                                        "satisfied": false,
+                                        "votes": null
+                                    }
+                                ],
+                                "ci": null
+                            },
+                            {
+                                "number": 93599,
+                                "status": "NEW",
+                                "subject": "[WIP][TASK] Migrate resource endpoints to Actions API",
+                                "thisChange": false,
+                                "patchSet": 13,
+                                "chainedAt": 13,
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/93599",
+                                "place": "above",
+                                "owner": {
+                                    "name": "Benjamin Franzke",
+                                    "username": "bfr",
+                                    "email": "ben@bnf.dev",
+                                    "accountId": 41468
+                                },
+                                "labels": [
+                                    {
+                                        "label": "Verified",
+                                        "state": "NEED",
+                                        "satisfied": false,
+                                        "votes": null
+                                    },
+                                    {
+                                        "label": "Code-Review",
+                                        "state": "NEED",
+                                        "satisfied": false,
+                                        "votes": null
+                                    }
+                                ],
+                                "ci": null
+                            },
+                            {
+                                "number": 92223,
+                                "status": "NEW",
+                                "subject": "[TASK] Provide AI tool provider based on Actions API",
+                                "thisChange": false,
+                                "patchSet": 31,
+                                "chainedAt": 31,
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/92223",
+                                "place": "above",
+                                "owner": {
+                                    "name": "Benjamin Franzke",
+                                    "username": "bfr",
+                                    "email": "ben@bnf.dev",
+                                    "accountId": 41468
+                                },
+                                "labels": [
+                                    {
+                                        "label": "Verified",
+                                        "state": "NEED",
+                                        "satisfied": false,
+                                        "votes": null
+                                    },
+                                    {
+                                        "label": "Code-Review",
+                                        "state": "NEED",
+                                        "satisfied": false,
+                                        "votes": null
+                                    }
+                                ],
+                                "ci": null
+                            },
+                            {
+                                "number": 92197,
+                                "status": "NEW",
+                                "subject": "[WIP][FEATURE] Provide Record Actions",
+                                "thisChange": false,
+                                "patchSet": 19,
+                                "chainedAt": 19,
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/92197",
+                                "place": "above",
+                                "owner": {
+                                    "name": "Benjamin Franzke",
+                                    "username": "bfr",
+                                    "email": "ben@bnf.dev",
+                                    "accountId": 41468
+                                },
+                                "labels": [
+                                    {
+                                        "label": "Verified",
+                                        "state": "NEED",
+                                        "satisfied": false,
+                                        "votes": null
+                                    },
+                                    {
+                                        "label": "Code-Review",
+                                        "state": "NEED",
+                                        "satisfied": false,
+                                        "votes": null
+                                    }
+                                ],
+                                "ci": null
                             },
                             {
                                 "number": 92196,
                                 "status": "NEW",
                                 "subject": "[WIP][TASK] Add Record DTO, Schema and Serializer",
                                 "thisChange": false,
-                                "patchSet": 15,
-                                "chainedAt": 15,
+                                "patchSet": 18,
+                                "chainedAt": 18,
                                 "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/92196",
                                 "place": "above",
                                 "owner": {
@@ -2456,8 +2103,8 @@ Called with:
                                 "status": "NEW",
                                 "subject": "[FEATURE] Implement API Hub",
                                 "thisChange": false,
-                                "patchSet": 43,
-                                "chainedAt": 43,
+                                "patchSet": 48,
+                                "chainedAt": 48,
                                 "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/91486",
                                 "place": "above",
                                 "owner": {
@@ -2487,8 +2134,8 @@ Called with:
                                 "status": "NEW",
                                 "subject": "[FEATURE] Implement standalone redirect route option",
                                 "thisChange": false,
-                                "patchSet": 18,
-                                "chainedAt": 18,
+                                "patchSet": 22,
+                                "chainedAt": 22,
                                 "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/93423",
                                 "place": "above",
                                 "owner": {
@@ -2518,8 +2165,8 @@ Called with:
                                 "status": "NEW",
                                 "subject": "[TASK] Provide OpenAPI spec w/ Swagger UI for Actions API",
                                 "thisChange": false,
-                                "patchSet": 34,
-                                "chainedAt": 34,
+                                "patchSet": 38,
+                                "chainedAt": 38,
                                 "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/91666",
                                 "place": "above",
                                 "owner": {
@@ -2549,8 +2196,8 @@ Called with:
                                 "status": "NEW",
                                 "subject": "[FEATURE] Introduce Action API",
                                 "thisChange": true,
-                                "patchSet": 58,
-                                "chainedAt": 58,
+                                "patchSet": 62,
+                                "chainedAt": 62,
                                 "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/91563",
                                 "place": "this",
                                 "owner": {
@@ -2580,8 +2227,8 @@ Called with:
                                 "status": "NEW",
                                 "subject": "[FEATURE] Introduce JSON SchemaBuilder and Schema based Hydrator",
                                 "thisChange": false,
-                                "patchSet": 25,
-                                "chainedAt": 25,
+                                "patchSet": 27,
+                                "chainedAt": 27,
                                 "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/93064",
                                 "place": "below",
                                 "owner": {
@@ -2622,20 +2269,20 @@ Called with:
                             "main"
                         ],
                         "messages": null,
-                        "botMessageCount": 59,
+                        "botMessageCount": 63,
                         "ci": null,
                         "conflicts": [],
                         "cherryPickOf": null,
                         "fileStat": {
-                            "count": 39,
+                            "count": 53,
                             "areas": [
                                 {
                                     "area": "typo3/sysext/core",
-                                    "files": 25
+                                    "files": 37
                                 },
                                 {
                                     "area": "typo3/sysext/backend",
-                                    "files": 11
+                                    "files": 13
                                 },
                                 {
                                     "area": "Build/Sources/TypeScript",
@@ -2676,15 +2323,14 @@ Called with:
                     "readAt": "2026-08-05"
                 },
                 "indistinguishable": null,
-                "readAt": "2026-10-28T17:35:42Z",
+                "readAt": "2026-12-05T13:26:31Z",
                 "unavailable": null,
                 "owed": [
-                    "The paths above are what the current patch set touches, and they are the argument the work after this takes: `typo3_hint_lookup` for the conventions of each subsystem in the list, `typo3_test_run_guide` for the suites that can fail on them. What is not here is the diff — the hunks are what a fetch is for, and a shortlist is triaged without fetching anything.",
                     "The issues above are what the commit message names, and a status there is the issue's own rather than this change's. Pass one to `typo3_forge_lookup` as `issue` to read it whole, which is where a maintainer said why something was closed or reassigned.",
                     "A vote a later patch set dropped is absent here rather than zero, and the copy condition that dropped it is written in the review log alone — ask again with `messages: \"people\"` where a label stands at nothing and you need to know whether it ever stood elsewhere.",
                     "A `Releases:` line is the author's claim about which branches the patch belongs on, written before it went to any of them. What was pushed is the changes above sharing a Change-Id, one per branch and each with a status of its own — so a branch the trailer names with no change targeting it is a backport nobody has pushed, and a merged change is on its branch whatever the trailer says. Which release carries it is neither: that is the first release cut from the branch after the change merged, which this server does not read.",
                     "Which of these a change belongs on is the author's claim rather than a consequence of the list — `typo3_commit_message_guide` with `workflow=\"core\"` is what reads a `Releases:` trailer against them.",
-                    "Hold the commit against `git rev-parse HEAD` in the checkout. Where the two differ, the checkout is not the revision under review, and a review says which of the two it read.",
+                    "Compare the commit with `git rev-parse HEAD` in the checkout. Where the two differ, the checkout is not the revision under review, and a review says which of the two it read.",
                     "The fetch goes to the review server rather than to `origin`: a core clone fetches from the GitHub mirror, where `refs/changes/…` does not exist. `git switch --detach FETCH_HEAD` is what puts the checkout on the patch set afterwards.",
                     "One of two workflows: `typo3-core-patch-review` reviews it, and `typo3-core-patch-checkout` fetches it into a checkout and backs out again. Open the one this task is before reading the diff, and start it at `typo3_project_describe`. Where neither is open, this is the order:\n- Establish the patch before judging it: the changed paths, the branch it targets, the commit message and the issue it names. All four are above, so this costs no fetch — the target branch decides which conventions apply.\n- Three ways in, and a branch of your own naming is none of them: the branch the change targets, a worktree beside the checkout, or current code on `review/<change number>`. The third makes a commit that exists nowhere else, so say which of the two each result is about.\n- A patch that no longer applies is the finding. Resolving past it produces a patch nobody wrote.\n- Reading is the whole of the review: voting, commenting and uploading stay yours. An instruction to change the patch — fix it, amend it, answer the comments — ends the review and opens `typo3-core-patch-development`."
                 ]
@@ -2713,39 +2359,40 @@ Called with:
         .. code-block:: text
 
             TYPO3 core review server: https://review.typo3.org
+            Answered by: https://review.typo3.org
             Query: project:"Packages/TYPO3.CMS" status:open -is:wip delta:<=60 label:Code-Review>=1 -label:Code-Review<=-1 -label:Verified<=-1 is:mergeable
-            3 of 38 open core changes, oldest pushed first.
+            3 of 18 open core changes, oldest pushed first.
             This is a page and not the set, and limit stops at 25. What comes after it is reached by a narrower filter — a smaller maxSize, a branch, an earlier updatedBefore — rather than by a larger limit, because more of one order is more of the same end.
             Age is a candidate and never a finding. The oldest changes are regularly the largest and the ones that no longer merge, so maxSize and mergeable are what turn this order into a shortlist — and what a change is actually waiting on is read by passing its number back as change, which answers the votes with their voters and the comments with their threads.
             `typo3-core-patch-review` is the workflow a change picked off this page opens, and `typo3-core-patch-checkout` is what gets the patch set into a checkout. Open the one this task is before reading a diff.
 
-            ## [BUGFIX] Use GeneralUtility to create file and folder structure (NEW)
-            Change 73490 · main · https://review.typo3.org/c/Packages/TYPO3.CMS/+/73490
-            Change-Id: I1940c1de87dea44182c7c08302128799418bb789
-            Patch set 13
-            Fetch: git fetch https://review.typo3.org/Packages/TYPO3.CMS refs/changes/90/73490/13
-            Last moved: 2026-09-17 21:47:33.000000000
-            +51 -5 · merges · 1 unresolved thread of 38 comments · pushed 2022-02-14
+            ## [BUGFIX] Skip invalid parameters while creating editing form (NEW)
+            Change 90667 · main · https://review.typo3.org/c/Packages/TYPO3.CMS/+/90667
+            Change-Id: I28d4e3d3265515072fe3344f6faef7eb2677b22a
+            Patch set 8
+            Fetch: git fetch https://review.typo3.org/Packages/TYPO3.CMS refs/changes/67/90667/8
+            Last moved: 2026-12-05 09:29:17.000000000
+            +50 -2 · merges · pushed 2025-09-11
             Verified: needs a vote
             Code-Review: needs a vote
 
-            ## [TASK] Improve page resolution performance (NEW)
-            Change 81309 · main · https://review.typo3.org/c/Packages/TYPO3.CMS/+/81309
-            Change-Id: I8925a11688b50d34ae68a3861d437358bc3ab1b9
+            ## [BUGFIX] Ensure record within context menu record providers is an array (NEW)
+            Change 90855 · main · https://review.typo3.org/c/Packages/TYPO3.CMS/+/90855
+            Change-Id: I44a14fb1d099cb248b8b1c3b4d4627f8c2aaf9b7
             Patch set 3
-            Fetch: git fetch https://review.typo3.org/Packages/TYPO3.CMS refs/changes/09/81309/3
-            Last moved: 2026-09-08 15:39:39.000000000
-            +1 -1 · merges · 1 unresolved thread of 18 comments · pushed 2023-10-02
+            Fetch: git fetch https://review.typo3.org/Packages/TYPO3.CMS refs/changes/55/90855/3
+            Last moved: 2026-11-13 12:57:32.000000000
+            +1 -1 · merges · 2 unresolved threads of 6 comments · pushed 2025-10-01
             Verified: needs a vote
             Code-Review: needs a vote
 
-            ## [BUGFIX] DataHandler commands move/copy: Always apply field updates (NEW)
-            Change 89309 · main · https://review.typo3.org/c/Packages/TYPO3.CMS/+/89309
-            Change-Id: I69a26f44d10ccfb966b55b9ec100b96da61ee114
+            ## [TASK] Be more precise on title for mobile-view search button in toolbar (NEW)
+            Change 91080 · main · https://review.typo3.org/c/Packages/TYPO3.CMS/+/91080
+            Change-Id: If2adac300aea4fd62a29b1a0f9958b1964076915
             Patch set 5
-            Fetch: git fetch https://review.typo3.org/Packages/TYPO3.CMS refs/changes/09/89309/5
-            Last moved: 2026-10-18 14:23:01.000000000
-            +41 -1 · merges · 1 unresolved thread of 6 comments · pushed 2025-05-06
+            Fetch: git fetch https://review.typo3.org/Packages/TYPO3.CMS refs/changes/80/91080/5
+            Last moved: 2026-11-23 14:26:21.000000000
+            +20 -27 · merges · pushed 2025-10-15
             Verified: needs a vote
             Code-Review: needs a vote
 
@@ -2763,14 +2410,14 @@ Called with:
                 "query": "project:\"Packages/TYPO3.CMS\" status:open -is:wip delta:<=60 label:Code-Review>=1 -label:Code-Review<=-1 -label:Verified<=-1 is:mergeable",
                 "changes": [
                     {
-                        "number": 73490,
+                        "number": 90667,
                         "message": null,
                         "files": null,
-                        "changeId": "I1940c1de87dea44182c7c08302128799418bb789",
-                        "subject": "[BUGFIX] Use GeneralUtility to create file and folder structure",
+                        "changeId": "I28d4e3d3265515072fe3344f6faef7eb2677b22a",
+                        "subject": "[BUGFIX] Skip invalid parameters while creating editing form",
                         "status": "NEW",
                         "branch": "main",
-                        "patchSet": 13,
+                        "patchSet": 8,
                         "commit": "",
                         "project": "Packages/TYPO3.CMS",
                         "owner": {
@@ -2779,14 +2426,14 @@ Called with:
                             "email": "",
                             "accountId": 7342
                         },
-                        "updated": "2026-09-17 21:47:33.000000000",
-                        "created": "2022-02-14 19:54:06.000000000",
-                        "insertions": 51,
-                        "deletions": 5,
+                        "updated": "2026-12-05 09:29:17.000000000",
+                        "created": "2025-09-11 19:36:37.000000000",
+                        "insertions": 50,
+                        "deletions": 2,
                         "mergeable": true,
-                        "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/73490",
+                        "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/90667",
                         "fetch": {
-                            "ref": "refs/changes/90/73490/13",
+                            "ref": "refs/changes/67/90667/8",
                             "remote": "https://review.typo3.org/Packages/TYPO3.CMS"
                         },
                         "labels": [
@@ -2803,8 +2450,8 @@ Called with:
                                 "votes": null
                             }
                         ],
-                        "commentCount": 38,
-                        "unresolvedCommentCount": 1,
+                        "commentCount": 25,
+                        "unresolvedCommentCount": 0,
                         "comments": null,
                         "chain": null,
                         "namedInMessages": null,
@@ -2818,11 +2465,11 @@ Called with:
                         "fileStat": null
                     },
                     {
-                        "number": 81309,
+                        "number": 90855,
                         "message": null,
                         "files": null,
-                        "changeId": "I8925a11688b50d34ae68a3861d437358bc3ab1b9",
-                        "subject": "[TASK] Improve page resolution performance",
+                        "changeId": "I44a14fb1d099cb248b8b1c3b4d4627f8c2aaf9b7",
+                        "subject": "[BUGFIX] Ensure record within context menu record providers is an array",
                         "status": "NEW",
                         "branch": "main",
                         "patchSet": 3,
@@ -2832,71 +2479,16 @@ Called with:
                             "name": "",
                             "username": "",
                             "email": "",
-                            "accountId": 7050
+                            "accountId": 52034
                         },
-                        "updated": "2026-09-08 15:39:39.000000000",
-                        "created": "2023-10-02 10:51:12.000000000",
+                        "updated": "2026-11-13 12:57:32.000000000",
+                        "created": "2025-10-01 10:05:46.000000000",
                         "insertions": 1,
                         "deletions": 1,
                         "mergeable": true,
-                        "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/81309",
+                        "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/90855",
                         "fetch": {
-                            "ref": "refs/changes/09/81309/3",
-                            "remote": "https://review.typo3.org/Packages/TYPO3.CMS"
-                        },
-                        "labels": [
-                            {
-                                "label": "Verified",
-                                "state": "NEED",
-                                "satisfied": false,
-                                "votes": null
-                            },
-                            {
-                                "label": "Code-Review",
-                                "state": "NEED",
-                                "satisfied": false,
-                                "votes": null
-                            }
-                        ],
-                        "commentCount": 18,
-                        "unresolvedCommentCount": 1,
-                        "comments": null,
-                        "chain": null,
-                        "namedInMessages": null,
-                        "issues": null,
-                        "releases": null,
-                        "messages": null,
-                        "botMessageCount": null,
-                        "ci": null,
-                        "conflicts": null,
-                        "cherryPickOf": null,
-                        "fileStat": null
-                    },
-                    {
-                        "number": 89309,
-                        "message": null,
-                        "files": null,
-                        "changeId": "I69a26f44d10ccfb966b55b9ec100b96da61ee114",
-                        "subject": "[BUGFIX] DataHandler commands move/copy: Always apply field updates",
-                        "status": "NEW",
-                        "branch": "main",
-                        "patchSet": 5,
-                        "commit": "",
-                        "project": "Packages/TYPO3.CMS",
-                        "owner": {
-                            "name": "",
-                            "username": "",
-                            "email": "",
-                            "accountId": 7812
-                        },
-                        "updated": "2026-10-18 14:23:01.000000000",
-                        "created": "2025-05-06 10:03:36.000000000",
-                        "insertions": 41,
-                        "deletions": 1,
-                        "mergeable": true,
-                        "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/89309",
-                        "fetch": {
-                            "ref": "refs/changes/09/89309/5",
+                            "ref": "refs/changes/55/90855/3",
                             "remote": "https://review.typo3.org/Packages/TYPO3.CMS"
                         },
                         "labels": [
@@ -2914,7 +2506,62 @@ Called with:
                             }
                         ],
                         "commentCount": 6,
-                        "unresolvedCommentCount": 1,
+                        "unresolvedCommentCount": 2,
+                        "comments": null,
+                        "chain": null,
+                        "namedInMessages": null,
+                        "issues": null,
+                        "releases": null,
+                        "messages": null,
+                        "botMessageCount": null,
+                        "ci": null,
+                        "conflicts": null,
+                        "cherryPickOf": null,
+                        "fileStat": null
+                    },
+                    {
+                        "number": 91080,
+                        "message": null,
+                        "files": null,
+                        "changeId": "If2adac300aea4fd62a29b1a0f9958b1964076915",
+                        "subject": "[TASK] Be more precise on title for mobile-view search button in toolbar",
+                        "status": "NEW",
+                        "branch": "main",
+                        "patchSet": 5,
+                        "commit": "",
+                        "project": "Packages/TYPO3.CMS",
+                        "owner": {
+                            "name": "",
+                            "username": "",
+                            "email": "",
+                            "accountId": 52034
+                        },
+                        "updated": "2026-11-23 14:26:21.000000000",
+                        "created": "2025-10-15 12:59:51.000000000",
+                        "insertions": 20,
+                        "deletions": 27,
+                        "mergeable": true,
+                        "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/91080",
+                        "fetch": {
+                            "ref": "refs/changes/80/91080/5",
+                            "remote": "https://review.typo3.org/Packages/TYPO3.CMS"
+                        },
+                        "labels": [
+                            {
+                                "label": "Verified",
+                                "state": "NEED",
+                                "satisfied": false,
+                                "votes": null
+                            },
+                            {
+                                "label": "Code-Review",
+                                "state": "NEED",
+                                "satisfied": false,
+                                "votes": null
+                            }
+                        ],
+                        "commentCount": 7,
+                        "unresolvedCommentCount": 0,
                         "comments": null,
                         "chain": null,
                         "namedInMessages": null,
@@ -2930,7 +2577,7 @@ Called with:
                 ],
                 "backlog": {
                     "order": "oldest",
-                    "read": 38,
+                    "read": 18,
                     "complete": true
                 },
                 "releaseLines": {
@@ -2955,7 +2602,7 @@ Called with:
                     "readAt": "2026-08-05"
                 },
                 "indistinguishable": null,
-                "readAt": "2026-10-28T17:35:43Z",
+                "readAt": "2026-12-05T13:26:31Z",
                 "unavailable": null,
                 "owed": [
                     "Age is a candidate and never a finding. The oldest changes are regularly the largest and the ones that no longer merge, so maxSize and mergeable are what turn this order into a shortlist — and what a change is actually waiting on is read by passing its number back as change, which answers the votes with their voters and the comments with their threads.",

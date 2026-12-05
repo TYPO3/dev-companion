@@ -19,7 +19,7 @@ use TYPO3\DevCompanion\Upkeep\Json;
  * The form of the knowledge base's JSON, and what a format run may not change.
  *
  * A reader trusts a formatter the way a reader trusts a whitespace commit:
- * nobody reads the diff. So this holds not the indentation but everything the
+ * nobody reads the diff. So this test checks not the indentation but everything the
  * indentation may not take with it. An empty object, the order of the keys, a
  * number as the writer typed it.
  */
@@ -107,7 +107,7 @@ final class JsonTest extends TestCase
             $found[] = substr($file->getPathname(), strlen(Paths::root()) + 1);
         }
 
-        self::assertNotSame([], $found, 'knowledge/ holds no JSON, so this test says nothing');
+        self::assertNotSame([], $found, 'knowledge/ contains no JSON, so this test says nothing');
         self::assertEqualsCanonicalizing($found, Json::files());
         self::assertSame([], array_filter(Json::files(), static fn(string $file): bool => !str_starts_with($file, 'knowledge/')));
     }
@@ -139,7 +139,7 @@ final class JsonTest extends TestCase
     }
 
     /**
-     * The corpus, held to the form. A file edited by hand and left at whatever
+     * The corpus, limited to the form. A file edited by hand and left at whatever
      * indentation the editor used is a diff that shows every line as changed.
      * The statement somebody meant to edit is somewhere in it, which is the
      * failure this prevents, and a review cannot see it.
@@ -168,7 +168,7 @@ final class JsonTest extends TestCase
 
     /**
      * A path matches against the corpus rather than resolves into a file to
-     * write, so the command formats what it holds and nothing else.
+     * write, so the command formats what it contains and nothing else.
      */
     #[Test]
     public function aPathOutsideTheKnowledgeBaseIsFormattedByNobody(): void

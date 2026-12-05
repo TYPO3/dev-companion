@@ -1,9 +1,9 @@
 ---
 id: R-DOC-002
 title: 'A manual search says what it matched on'
-status: held
+status: tested
 restsOn: [D-ANS-021]
-heldBy:
+testedBy:
   - DocumentationTest::aPageReadBackCarriesNoMatch
   - DocumentationTest::aQuestionTheTitleDoesNotCarryReachesThePageWhoseHeadingDoes
   - DocumentationTest::aResultNamesTheWordsOfTheQueryItWasMatchedOn

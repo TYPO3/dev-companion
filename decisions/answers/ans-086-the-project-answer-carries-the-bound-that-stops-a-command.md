@@ -41,7 +41,7 @@ nothing a caller could read for it.
   that declares neither.
 - The reader exists and is one method. `Instance::installedPhpBound()` parses
   that file for the console. `R-DIS-010` is the same distinction, that reachable
-  and ready are two questions. It already holds for the boot and not for the
+  and ready are two questions. It is already true for the boot and not for the
   commands the same server hands over.
 - The tree is the one this tool already reads. `typo3_project_describe` reports
   `installed` off the Composer metadata under the vendor directory the

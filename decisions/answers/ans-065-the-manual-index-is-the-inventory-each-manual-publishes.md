@@ -13,7 +13,7 @@ coveredBy:
 # D-ANS-065 — The manual index is the inventory each manual publishes
 
 **`Manual\Documentation` searches the `objects.inv` Sphinx writes beside every
-manual, held under its `ETag` and revalidated, rather than the links of the
+manual, kept under its `ETag` and revalidated, rather than the links of the
 rendered root.**
 
 What the root gave was the link text of a navigation tree, which is a theme's
@@ -68,12 +68,12 @@ named CSS or JavaScript reached it.
 - The index reads only `std:doc` out of the inventory. The other roles are the
   objects inside the pages: 748 TCA properties at 14.3, and every label and
   section title. What this searches is a table of contents (`R-DOC-001`).
-- The reader holds the index per URL with its entity tag and revalidates it on
+- The reader keeps the index per URL with its entity tag and revalidates it on
   every lookup. It does not sit in `Http\Cache`, which caches an answer for a
   chosen while because its source cannot say whether it is still current. This
   source can, so there is no while to choose and nothing goes stale. That branch
   has a measurement and no test. A transport is a body without a status or a
-  tag. So a test that hands one in never holds an index and never revalidates
+  tag. So a test that hands one in never keeps an index and never revalidates
   one. That is the same gap `Http\Fetch` already names for the map of a status
   onto an answer.
 - A body that is not an inventory is not an index. It is the same answer as a
@@ -93,9 +93,9 @@ named CSS or JavaScript reached it.
 - That the inventory stays beside every manual, in version 2 of the format. It
   is a build artefact of the same run that renders the pages. Sphinx writes it
   for the cross-project references other manuals resolve through it.
-- That the entity tag holds across representations. The host serves the same one
-  for the compressed and the plain body and answered 304 for it. So a request
-  for compression does not cost the revalidation.
+- That the entity tag stays true across representations. The host serves the
+  same one for the compressed and the plain body and answered 304 for it. So a
+  request for compression does not cost the revalidation.
 - That a session asks more than once. The first lookup costs 494 kB against the
   41.6 kB the roots cost, and every later one costs nothing. The break-even
   against what this replaced is twelve lookups in a session.
@@ -108,7 +108,7 @@ named CSS or JavaScript reached it.
   read. The book disappears from the search while its pages render fine, and the
   caller is told the source did not answer.
 - A session that makes one lookup is the ordinary one. Then this costs the host
-  ten times what the navigation tree cost and the held index never pays it back.
+  ten times what the navigation tree cost and the kept index never pays it back.
 - The longer stated titles cost more ranks than they buy. The functional testing
   chapter already answers with a sibling page rather than its index. A second
   query that does the same is the pattern rather than the exception.

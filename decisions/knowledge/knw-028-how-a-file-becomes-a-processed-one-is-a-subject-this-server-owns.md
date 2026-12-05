@@ -75,7 +75,7 @@ The actual gap is a statement in `knowledge/`.
   `file-abstraction-layer` in `knowledge/architecture-hints/php.json` carries
   five statements, about storages, drivers, `ResourceFactory`, the
   `MetaDataAspect` and functional coverage. None of them is about a processor.
-  The only "processor" the corpus holds is `frontend-dataprocessors`, which is a
+  The only "processor" the corpus has is `frontend-dataprocessors`, which is a
   different subsystem a lexical query can hand back instead.
 - It is inside the boundary rather than outside it. `doesNotCover` in
   `knowledge/server-scope.json` excludes "the core source itself: API

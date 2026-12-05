@@ -64,7 +64,7 @@ final class IssueTracker
     /**
      * The most buckets a dimension answers with. The tail of an area count is
      * twenty subsystems with one issue each. 38 areas over the 621 issues one
-     * person had filed on 2026-08-19, of which the largest four held two
+     * person had filed on 2026-08-19, of which the largest four contained two
      * thirds.
      */
     private const BUCKETS = 12;
@@ -368,7 +368,7 @@ final class IssueTracker
         $counted = null;
         if ($breakdown) {
             $counted = ['read' => count($rows), 'complete' => $page['complete'], 'counts' => self::counts($rows)];
-            // A set a page holds whole comes back with its rows. The counts
+            // A set a page contains whole comes back with its rows. The counts
             // alone sent a session back for the 18 rows they were read off
             // (`D-ANS-090`). Where the second read does not answer, the rows
             // stand as they came, which is a row with no relation rather than
@@ -768,11 +768,11 @@ final class IssueTracker
 
     /**
      * The handles the issue's own text names and the changes the provider
-     * holds for its number, as one list.
+     * is true for its number, as one list.
      *
      * Neither half contains the other. A change under discussion in a comment
      * whose commit message never named the issue is absent from the review
-     * server's answer, and the reverse holds too. An empty list means neither
+     * server's answer, and the reverse is true too. An empty list means neither
      * has one — `D-ANS-125`. Once per change number.
      *
      * @param list<array<string, mixed>> $named what the notes carry

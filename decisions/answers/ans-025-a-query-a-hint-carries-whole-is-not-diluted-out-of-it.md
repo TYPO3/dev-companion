@@ -34,7 +34,7 @@ half. So the hint is no longer a candidate for a question it used to answer.
   hint they belong to. Read over the categories a query with no domain signal
   selects at all. The gate of
   [`D-KNW-009`](../knowledge/knw-009-a-domain-keyword-is-a-phrasing-not-a-word.md)
-  sits upstream of this one and holds Backend CSS, Fluid and TypoScript out at
+  sits upstream of this one and keeps Backend CSS, Fluid and TypoScript out at
   3% whatever their length. **2427 of their 2438** body terms reach the 30
   always-selected hints under 544 words. The 10 over it, by **30 of 2273**. It
   is not a degradation with length, it is a cliff at one length.
@@ -42,7 +42,7 @@ half. So the hint is no longer a candidate for a question it used to answer.
   titles and in none of its patterns. `showitem`, `allowProperties`,
   `sys_registry` and `PidInList` reached nothing at all: 40 hints returned as
   the index. Tests written before this assert that three of the four are in
-  those hints. So the repository already held that the answer is there and that
+  those hints. So the repository already knew that the answer is there and that
   nobody could ask for it by name.
 - The shape
   [`D-ANS-022`](ans-022-the-matcher-takes-a-hyphenated-compound-apart-measured-over-the-corpus-first.md)

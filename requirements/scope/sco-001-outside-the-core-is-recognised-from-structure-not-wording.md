@@ -1,8 +1,8 @@
 ---
 id: R-SCO-001
 title: 'Outside the core is recognised from structure, not wording'
-status: held
-heldBy:
+status: tested
+testedBy:
   - ScopeTest::aDotfileKeepsItsDotWhenAPathIsNormalised
   - ScopeTest::aPackageShapedPathInACoreCheckoutIsCoreWork
   - ScopeTest::aPathInsideAnExtensionIsRecognisedByItsShape
@@ -42,7 +42,7 @@ reaches no installation is it the sole evidence there is, and then it answers.
 The server reads what a path carries before anything said about the call, which
 keeps two paths of one call apart
 ([`R-AUD-002`](../audience/aud-002-the-audience-is-a-property-of-the-task.md)).
-A path shape is evidence only where it can be, and that holds in both
+A path shape is evidence only where it can be, and that is true in both
 directions. `Build/Scripts/` and `Build/Sources/` are the core's own, and a bare
 `Build/` is any repository that compiles something. Neither is core evidence
 where the manifest at the root already says this checkout is not the core.

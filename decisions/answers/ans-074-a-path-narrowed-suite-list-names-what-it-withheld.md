@@ -13,7 +13,7 @@ path in one of them means a second call.**
 The answer named the two domains it kept and offered the whole list to anybody
 who wanted it. It said nothing about a path set that changes. A rework that grew
 a TypeScript file mid-session went to `runTests.sh -h` and a grep for a suite
-name this server holds.
+name this server has.
 
 ## Evidence
 
@@ -48,7 +48,7 @@ name this server holds.
   Seventeen suite names is the answer the narrower list exists to avoid; five
   domain names and a number is one line.
 - The condition sits where the narrower list does. A caller that reads the tool
-  description once and then holds an answer for the rest of a session is the
+  description once and then keeps an answer for the rest of a session is the
   case this answers. So the answer is what has to carry it.
 - Queued rather than closed on the spot. `src/Tool/TestRunGuide.php` builds the
   block, and the counterpart in `outputSchema()` is a contract, which
@@ -62,7 +62,7 @@ name this server holds.
 ## Assumed
 
 - One session. No other feedback in the corpus reports an answer that went stale
-  under an input set that grew. `bin/cli feedback:list` on 2026-08-11 holds 13
+  under an input set that grew. `bin/cli feedback:list` on 2026-08-11 lists 13
   open, all from one checkout.
 - That the withheld domains, named, are what prompts the second call. It is the
   lever `R-ANS-030` rests on, because a count is what makes a silence readable.

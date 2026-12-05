@@ -19,14 +19,14 @@ final class Prose
     /**
      * Where a range that is not this corpus's own travels.
      *
-     * A section says what it holds for beside itself since `D-VER-005`, so this
+     * A section says what it is true for beside itself since `D-VER-005`, so this
      * no longer stands in for a binding. What it still answers is the question
      * the ranges here cannot. A runTests.sh command binds to the suite in
      * test-suite-hints.json rather than to the section that quotes it. A
      * convention binds to the statement in the hints. A 12.4 reader who follows
      * the wrong one of those finds nothing.
      */
-    private const BOUND_ELSEWHERE = 'A section carries the range it holds for where it has one. '
+    private const BOUND_ELSEWHERE = 'A section carries the range it is true for where it has one. '
         . 'What is bound elsewhere: call typo3_hint_lookup with targetVersion for a convention';
 
     /**
@@ -90,7 +90,7 @@ final class Prose
      * page answers the task. A cut there buys nothing, because the second
      * search is the expensive part, `D-ANS-076`. How many hits that takes is
      * the caller's floor rather than this renderer's, `D-ANS-101`. The page
-     * goes over as it stands. A section left out for a major it does not hold
+     * goes over as it stands. A section left out for a major it is not true
      * on is a hole in a page. One of the matches may be the text above the
      * first heading. All of them cannot, since a page has one such section and
      * the floor takes two.
@@ -105,7 +105,7 @@ final class Prose
             . sprintf(
                 'Every section this query matched is in one document, so this is the page rather than the '
                     . 'excerpts — %s (%s), %d headings, of which the query matched %s%s. It is the page as written, so '
-                    . "a section that holds on other majors than yours is in it and says so under its heading.\n\n",
+                    . "a section that is true on other majors than yours is in it and says so under its heading.\n\n",
                 $results[0]['title'],
                 Documents::uri($documentId),
                 count($headings),
@@ -195,7 +195,7 @@ final class Prose
     }
 
     /**
-     * The pages the excerpts came out of, as the resources that hold them
+     * The pages the excerpts came out of, as the resources that contain them
      * whole.
      *
      * A search answers the section the query matched, and a procedure is
@@ -236,7 +236,7 @@ final class Prose
         }
 
         // Named as a call rather than as an address. The uri was here and three
-        // core sessions held one and never fetched the page. One of them
+        // core sessions had one and never fetched the page. One of them
         // finished a full patch review with no document read end to end. It
         // searched the checkout for a section the same document carried. A
         // `typo3://guides` address is delivery to a client that renders MCP
@@ -277,7 +277,7 @@ final class Prose
 
     /**
      * The same matched sections as data. The document they come from, how much
-     * of the query they cover, and the resource that holds the full text.
+     * of the query they cover, and the resource that contains the full text.
      *
      * @param array<int, array{id: string, title: string, heading: string, body: string, since: ?int, until: ?int, score: int, coverage: float, truncated: bool}> $results
      * @return array<int, array<string, mixed>>

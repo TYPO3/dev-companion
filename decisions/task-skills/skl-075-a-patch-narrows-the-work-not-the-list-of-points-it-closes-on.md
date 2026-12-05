@@ -78,7 +78,7 @@ Measured on 2026-08-25 in this branch, against `feedback/2026-08-24-162543`.
 - The card of `feedback/2026-08-24-225243` stays as it is rather than folds in.
   It asks for a different sentence and carries a second ask about a backend Lit
   step's error branch, and no judgement has read it.
-- `coveredBy: []` because nothing exists yet. What could hold this is a
+- `coveredBy: []` because nothing exists yet. What could check this is a
   `SkillTest` sentence over the skill body, and it belongs to the commit that
   writes the wording.
 
@@ -113,5 +113,5 @@ fourth rung. The other direction is one paragraph where a session decides to
 narrow. That is the shape `D-SKL-002` settled once already: the instruction at
 the point of the decision outranks a permission stated earlier. The two reasons
 go one to a place rather than twice. `R-SKL-027` is a requirement rather than
-the change. The demand holds while somebody rewrites the file that states it.
-What stays unmeasured is the first **Wrong if**.
+the change. The demand stays true while somebody rewrites the file that states
+it. What stays unmeasured is the first **Wrong if**.

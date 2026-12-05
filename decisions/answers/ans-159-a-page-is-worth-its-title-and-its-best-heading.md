@@ -43,8 +43,8 @@ configuration" reached nothing in twenty results.
   question stays first.
 - **The weights, not the fields.** A term is worth how few pages carry it. With
   the headings searched and not weighed, a word only headings carry counted as
-  if the square root of the corpus held it. Weighed over the headings too, the
-  sum falls from 67 to 53 at the same weight.
+  if the square root of the corpus applied to it. Weighed over the headings too,
+  the sum falls from 67 to 53 at the same weight.
 - **The excerpt.** A heading's anchor is an empty `<a>` at the top of its
   section, where a property's anchor is the section itself. The excerpt of a
   heading result was empty until the reader took the section around it.
@@ -73,7 +73,7 @@ configuration" reached nothing in twenty results.
 - That a heading names its section the way a title names its page. The
   twenty-five questions say so where the heading is a subject, and say nothing
   about the pages whose headings are "Example" and "Introduction".
-- That the weight holds across the four manuals. The sweep ran at 14.3 and the
+- That the weight is true across the four manuals. The sweep ran at 14.3 and the
   four inventories at the other covered versions carry the same roles.
 
 ## Wrong if

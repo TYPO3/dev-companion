@@ -1,9 +1,9 @@
 ---
 id: R-DIS-025
 title: 'A publication that went stale says so before the first call'
-status: held
+status: tested
 restsOn: [D-DIS-013]
-heldBy:
+testedBy:
   - InstallerRecordTest::aPublicationThatIsNoLongerTheCurrentOneSaysWhichWayItDrifted
   - ScopeTest::theInstructionsFitWhatAClientKeeps
   - StdioServerTest::aProjectWhoseSkillsNobodyHasUpdatedHasThemPutBack
@@ -11,7 +11,7 @@ heldBy:
 
 # R-DIS-025 — A publication that went stale says so before the first call
 
-**The record holds what the installer published, not only its names. A server
+**The record checks what the installer published, not only its names. A server
 started there says before the first call where it no longer matches.**
 
 A published skill is a copy. It reads as current whatever version wrote it, and
@@ -29,11 +29,11 @@ The line on stderr names what differs and the command that fixes it, for whoever
 is at a terminal. The instructions carry one short sentence, for the agent that
 is about to load a skill. It is short because
 [`R-ANS-013`](../answers/ans-013-the-instructions-fit-what-a-client-keeps.md)
-holds the whole assembly to what a client keeps.
-[`D-DIS-013`](../../decisions/discovery/dis-013-the-record-holds-a-digest-of-what-was-published.md)
+limits the whole assembly to what a client keeps.
+[`D-DIS-013`](../../decisions/discovery/dis-013-the-record-contains-a-digest-of-what-was-published.md)
 names the sentence it displaced.
 
-Three things make it speak. A skills directory that no longer holds what the
+Three things make it speak. A skills directory that no longer checks what the
 installer published there. A digest that no longer matches, and a record from
 before the digest existed. The first is not hypothetical. The published
 directories ignore themselves
@@ -48,7 +48,7 @@ The remark that the installed skills should always be current, and that nothing
 points out that an update is due (2026-08-06). The checkout it came from had a
 record that named twelve skills and no `.claude/skills` at all.
 
-## Held by
+## Tested by
 
 - `ScopeTest::theInstructionsFitWhatAClientKeeps`, which measures the notice
   beside the prefix that names excluded tools, since both fire at once

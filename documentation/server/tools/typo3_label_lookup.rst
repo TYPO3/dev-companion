@@ -41,8 +41,8 @@ Takes
     # for example
     # "EXT:my_sitepackage/Resources/Private/Language/Backend/Import.xlf". A match
     # from another resource is not a reuse candidate. Where no label in it reaches
-    # the query, the answer names the resources that do hold one. So you replace a
-    # guessed path with one that exists.
+    # the query, the answer names the resources that do contain one. So you replace
+    # a guessed path with one that exists.
     resource: string  # optional
     # Maximum number of labels to return.
     limit: integer  # optional
@@ -79,10 +79,10 @@ Answers with
     # make once the consuming code's resource is known. Empty where the call named
     # one.
     resourceOwed: string  # optional
-    # The resources that hold a label with every word of the query. Returned where
-    # the call named a resource and no label at all in it reaches the query. So you
-    # replace a guessed path with one that exists. Empty means no resource holds
-    # such a label.
+    # The resources that contain a label with every word of the query. Returned
+    # where the call named a resource and no label at all in it reaches the query.
+    # So you replace a guessed path with one that exists. Empty means no resource
+    # contains such a label.
     resources: [string]  # optional
     resourceDiagnostics:  # optional
       - # The XLF resource this diagnosis describes.
@@ -162,9 +162,9 @@ The answer carries exactly one of these sets of fields:
 Answered
 --------
 
-Recorded on 2026-10-28 by ``bin/cli tools:record``. Of two working directories,
+Recorded on 2026-12-05 by ``bin/cli tools:record``. Of two working directories,
 because what this server answers depends on the one a client stands in. Neither
-fills the whole surface. Answered against core-checkout, TYPO3 14.3.8-dev, the
+fills the whole surface. Answered against core-checkout, TYPO3 14.3.11-dev, the
 14.3 core checkout below .checkouts/. Its console is out of reach:
 <installation> has no TYPO3 console — none of bin/typo3, vendor/bin/typo3
 exists. Its dependencies are not installed — vendor/autoload.php is not there
@@ -174,7 +174,7 @@ console answers. The tools that declare ``answeredBy`` carry an answer from
 each, under a heading that names which. Every other answer comes from the first
 alone, because nothing in it would differ. Nothing checks what is below this
 heading; everything above it is derived from the class that answers the call,
-and ``bin/cli tools:check`` holds it.
+and ``bin/cli tools:check`` checks it.
 
 labels: hit
 ~~~~~~~~~~~
@@ -196,7 +196,7 @@ From the 14.3 core checkout
 
         .. code-block:: text
 
-            109 label(s) in <installation> match "save" — showing the first 25:
+            110 label(s) in <installation> match "save" — showing the first 25:
             - backend.alt_doc:buttons.confirm.duplicate_record_changed.yes
               "Yes, save and duplicate this record"
               EXT:backend/Resources/Private/Language/locallang_alt_doc.xlf
@@ -289,7 +289,7 @@ From the 14.3 core checkout
                 "query": "save",
                 "resource": null,
                 "resourceOwed": "A match is reusable only when its resource is the one already used at the consuming code. A label from another module or package is not a shared vocabulary merely because its text matches; call again with resource once that usage context is known.",
-                "matchCount": 109,
+                "matchCount": 110,
                 "labels": [
                     {
                         "ref": "backend.alt_doc:buttons.confirm.duplicate_record_changed.yes",
@@ -470,7 +470,7 @@ From the 14.3 core checkout
                 "terms": [
                     {
                         "term": "save",
-                        "matchCount": 109
+                        "matchCount": 110
                     }
                 ],
                 "resourceDiagnostics": [

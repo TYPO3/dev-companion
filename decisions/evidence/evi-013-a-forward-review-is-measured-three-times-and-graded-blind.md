@@ -46,8 +46,8 @@ the next change answered one run.
 - **A todo needs a criterion at two of three**, or a defect a reader confirms
   outside the run. Nothing on 2026-10-29 met the first, so the tuning stops at
   `efa5a1e4`.
-- The run files below `scenarios/runs/` stay one run per review. This entry
-  holds the rates.
+- The run files below `scenarios/runs/` stay one run per review. This entry has
+  the rates.
 
 ## Assumed
 

@@ -17,7 +17,7 @@ moment that arrives unless a person decides to bring it.
 
 ## Evidence
 
-- Twelve projects on one machine held a publication on 2026-08-29 and all twelve
+- Twelve projects on one machine had a publication on 2026-08-29 and all twelve
   had drifted. Every one of them had heard it at every session start for weeks,
   and nobody had acted on the notice.
 - `D-DIS-014` predicted this in its second **Wrong if**: the hook fires on

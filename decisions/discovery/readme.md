@@ -25,17 +25,17 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-DIS-017`][D-DIS-017] — The skills reach a project through the installer · 2026-08-12
 - [`D-DIS-018`][D-DIS-018] — What `install` writes stays inside the project · 2026-08-12
 - [`D-DIS-014`][D-DIS-014] — The refresh is wired by the project · 2026-08-08
-- [`D-DIS-016`][D-DIS-016] — How an entrypoint may be named is a per-client question · 2026-08-08 · confirmed
-- [`D-DIS-013`][D-DIS-013] — The record holds a digest of what was published · 2026-08-06
+- [`D-DIS-016`][D-DIS-016] — How an entrypoint may be named is a per-client question · 2026-08-08
+- [`D-DIS-013`][D-DIS-013] — The record contains a digest of what was published · 2026-08-06
 - [`D-DIS-011`][D-DIS-011] — What was read from the installation lives as long as the call · 2026-08-04
 - [`D-DIS-012`][D-DIS-012] — The driver decides whether the derived columns need the database server · 2026-08-04
 - [`D-DIS-010`][D-DIS-010] — What this package writes into a project ignores itself · 2026-08-03
-- [`D-DIS-007`][D-DIS-007] — The DDEV console is named by the mount, not by the variable · 2026-08-02 · confirmed
-- [`D-DIS-009`][D-DIS-009] — Installed is one step short of callable · 2026-08-02 · confirmed
+- [`D-DIS-007`][D-DIS-007] — The DDEV console is named by the mount, not by the variable · 2026-08-02
+- [`D-DIS-009`][D-DIS-009] — Installed is one step short of callable · 2026-08-02
 - [`D-DIS-006`][D-DIS-006] — The installation stays worked out from the directory the server was started in · 2026-08-01
-- [`D-DIS-005`][D-DIS-005] — A registry with no console command is read by booting the installation · 2026-07-31 · confirmed
-- [`D-DIS-001`][D-DIS-001] — The root package counts as an installed package · 2026-07-29 · confirmed
-- [`D-DIS-004`][D-DIS-004] — The version comes from the core package, not from the console · 2026-07-29 · confirmed
+- [`D-DIS-005`][D-DIS-005] — A registry with no console command is read by booting the installation · 2026-07-31
+- [`D-DIS-001`][D-DIS-001] — The root package counts as an installed package · 2026-07-29
+- [`D-DIS-004`][D-DIS-004] — The version comes from the core package, not from the console · 2026-07-29
 
 [D-DIS-036]: dis-036-install-writes-no-permission-into-a-cursor-project.md
 [D-DIS-037]: dis-037-a-stopped-ddev-project-answers-with-an-error-and-starts-nothing.md
@@ -58,7 +58,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-DIS-018]: dis-018-what-install-writes-stays-inside-the-project.md
 [D-DIS-014]: dis-014-the-refresh-is-wired-by-the-project.md
 [D-DIS-016]: dis-016-how-an-entrypoint-may-be-named-is-a-per-client-question.md
-[D-DIS-013]: dis-013-the-record-holds-a-digest-of-what-was-published.md
+[D-DIS-013]: dis-013-the-record-contains-a-digest-of-what-was-published.md
 [D-DIS-011]: dis-011-what-was-read-from-the-installation-lives-as-long-as-the-call.md
 [D-DIS-012]: dis-012-the-driver-decides-whether-the-derived-columns-need-the-database-server.md
 [D-DIS-010]: dis-010-what-this-package-writes-into-a-project-ignores-itself.md

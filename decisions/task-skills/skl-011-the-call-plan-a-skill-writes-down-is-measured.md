@@ -48,7 +48,7 @@ moved under it on the day a session followed it.
   then** put the document title into `Documents::FIELD_WEIGHTS` at weight 2 on
   2026-08-03, and gave a compound miss the subsets to re-ask with. A skill
   sentence about what a compound query reaches is therefore a statement about
-  `src/` that no test under `skills/` can hold true.
+  `src/` that no test under `skills/` can keep true.
 - The claim lived in one place — `skills/typo3-core-patch-review/SKILL.md` — and
   nothing established it. No decision states it and no test asserted it.
   `knowledge/server-scope.json`'s routing line says only *`typo3_rule_lookup`
@@ -66,7 +66,7 @@ moved under it on the day a session followed it.
   judges it.
 - The rewrite says what the measure showed rather than what the writer assumed.
   The sections have names by subject, obligations that share a document are one
-  call, and length rather than count is what drops a section. `SkillTest` holds
+  call, and length rather than count is what drops a section. `SkillTest` checks
   it, so a reorganisation cannot take it out silently.
 - **The session-level suppression the feedback offers is not built.** It would
   make `typo3_rule_lookup` remember a caller between calls, and

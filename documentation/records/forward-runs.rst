@@ -57,7 +57,7 @@ Running one
       `D-DIS-005 <../../decisions/discovery/dis-005-a-registry-with-no-console-command-is-read-by-booting-the-installation.md>`_
       watches for the second case. The registry lookups answer with a boot of the
       installation in a subprocess. A boot that writes outside the cache is the
-      symptom that decision named and cannot hold itself.
+      symptom that decision named and cannot detect itself.
 
       The transcript shows the other half of the same **Wrong if**. A lookup that
       answers ``answeredBy: packages`` against an installation that was up and
@@ -76,8 +76,7 @@ Running one
       example: one query per surface or one broad one, which version a lookup got,
       whether the session followed a returned id.
 
-      ``bin/cli scenarios:check`` and ``composer test`` then hold that run to its
-      review.
+      ``bin/cli scenarios:check`` and ``composer test`` then check that run against its review.
 
 Judging one
 -----------
@@ -123,10 +122,9 @@ and to grade a claim are two different things.
 What a run produces
 -------------------
 
-A run produces one file below `scenarios/runs/ <../../scenarios/runs/>`_. The
-file holds the environment, the server it ran against and the skills the session
-activated. It holds the tools the session reached for, what it asked them, and
-one judgment with evidence per criterion. The file holds no verdict, because the
+A run produces one file below `scenarios/runs/ <../../scenarios/runs/>`_. The file contains the environment, the server it ran against and the skills the session
+activated. It contains the tools the session reached for, what it asked them, and
+one judgment with evidence per criterion. The file contains no verdict, because the
 verdict follows from the judgments. A review whose mark disagrees with what its
 run establishes fails a check. It does not become a sentence nobody rereads.
 
@@ -151,12 +149,12 @@ each answer where the recurring work already looks:
   What a run teaches about behaviour belongs to that model, not to the next one.
 
 * A new contract case, where the session exposes a repeatable task or failure
-  shape worth a direct hold. That is the more valuable outcome of the two.
+  shape worth a check of its own. That is the more valuable outcome of the two.
 
 Whoever judged the run writes both, from the transcript. Some runs happen in an
 agent whose transcript nobody here can read. There the session alone can report
 the run. Ask it for its own debrief after the work ends.
-:doc:`asking-for-a-debrief` holds the generic prompt for that.
+:doc:`asking-for-a-debrief` contains the generic prompt for that.
 
 What comes back is weaker evidence than a transcript, and the run says so. It is
 what the session claims about itself, and the answer it gave still gets the
@@ -165,7 +163,7 @@ usual judgment.
 A defect the same session fixes is the exception. It becomes a requirement and
 the commit that closed it, not a feedback that would go to the archive on
 creation. Otherwise the usual route applies. A commit that archives the feedback
-works it off, and what has to hold afterwards goes into
+works it off, and what has to stay true afterwards goes into
 `requirements/ <../../requirements/readme.md>`_.
 
 For a ``gap`` review, do not file again what is already written down: its

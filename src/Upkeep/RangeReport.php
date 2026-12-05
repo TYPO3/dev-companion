@@ -60,24 +60,24 @@ final class RangeReport
     }
 
     /**
-     * The first covered major from which an entry holds without a gap up to the
-     * newest, or null when it holds everywhere. An entry with a hole in it
+     * The first covered major from which an entry is true without a gap up to the
+     * newest, or null when it is true everywhere. An entry with a hole in it
      * binds on the newest unbroken run, so what is older than the hole stays
      * out. A range cannot express a gap, and such an entry needs a split rather
      * than a number.
      *
-     * @param array<int, bool> $holds
+     * @param array<int, bool> $applies
      */
-    public static function since(array $holds): ?int
+    public static function since(array $applies): ?int
     {
         $since = null;
-        foreach (array_reverse($holds, true) as $major => $holdsHere) {
-            if (!$holdsHere) {
+        foreach (array_reverse($applies, true) as $major => $appliesHere) {
+            if (!$appliesHere) {
                 break;
             }
             $since = $major;
         }
 
-        return $since === array_key_first($holds) ? null : $since;
+        return $since === array_key_first($applies) ? null : $since;
     }
 }

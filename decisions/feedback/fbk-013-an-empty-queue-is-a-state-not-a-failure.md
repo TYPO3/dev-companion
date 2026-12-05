@@ -6,7 +6,7 @@ status: confirmed
 coveredBy:
   - CliTest::theSightingsWaitForAnEmptyQueue
   - CliTest::whatIsAskedForOneOfSeveralSessionsIsNeverTheQueue
-  - StructureTest::noTestSkipsItselfInsteadOfHolding
+  - StructureTest::noTestSkipsItselfInsteadOfChecking
   - TodoTest::everyTodoAnswersForSomethingThatCanStillBeRead
 ---
 
@@ -16,7 +16,7 @@ coveredBy:
 that this repository has a queue.**
 
 The queue is the one directory here that a commit exists to empty. What the
-three cases that held it non-empty produced was a red suite on the session that
+three cases that kept it non-empty produced was a red suite on the session that
 finished the last todo. That is the one session that had done nothing wrong.
 
 ## Evidence
@@ -46,9 +46,9 @@ finished the last todo. That is the one session that had done nothing wrong.
   covers `recurring/`, `progress/` and `waiting/` besides. What is never empty
   is what recurs, because nobody deletes a recurrent todo.
 - A precondition that is a state rather than a property of this checkout gets a
-  setup, not an assertion. `StructureTest::noTestSkipsItselfInsteadOfHolding`
+  setup, not an assertion. `StructureTest::noTestSkipsItselfInsteadOfChecking`
   already closed the other road out, and for the same reason in reverse. A test
-  may not quietly cease to hold anything either. A setup of the state is the
+  may not quietly cease to contain anything either. A setup of the state is the
   third answer, and it is the only one that leaves the case as it says it.
 - The fixture moves out of `TodoTest` into `tests/Support/`, where `Directory`
   and the two installation traits are. It was one copy in one file and now
@@ -56,7 +56,7 @@ finished the last todo. That is the one session that had done nothing wrong.
   drifted.
 - Nothing new arrives to say the queue is empty. The alarm was not absent, it
   was in the one place a session could not act on it. A check a commit cannot
-  pass is not a report, and AGENTS.md already holds that nothing may fail on a
+  pass is not a report, and AGENTS.md already states that nothing may fail on a
   state that is legitimately unfinished.
 
 ## Assumed
@@ -82,8 +82,8 @@ finished the last todo. That is the one session that had done nothing wrong.
   exactly the argument the sighting-before-the-queue order lost under
   `D-FBK-012`, made from the other side.
 - A case arrives that needs the queue to be *empty*. Then this fixture is a
-  precondition in the way rather than one that holds. The pair has to be able to
-  take the queue away as well as add to it.
+  precondition in the way rather than one that is true. The pair has to be able
+  to take the queue away as well as add to it.
 
 ## Confirmed on 2026-08-22
 
@@ -93,5 +93,5 @@ suite stayed green, and the three commands the entry names said so. The second
 session that empties the queue gets the sighting from the same command it worked
 from.
 
-The fixture holds where it stands, and nothing has needed an empty queue as a
+The fixture stays where it stands, and nothing has needed an empty queue as a
 precondition, which is the third **Wrong if**.

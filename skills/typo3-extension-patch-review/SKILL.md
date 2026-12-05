@@ -21,7 +21,7 @@ date in somebody else's project, where nobody can correct it.
 
 1. Establish the change and the versions you judge it against.
 2. Check whether the change is right where it lands.
-3. Check whether it holds on every TYPO3 major the package declares.
+3. Check whether it works on every TYPO3 major the package declares.
 4. Check whether a core API already does what the change builds by hand.
 5. Check the commit message against the convention of the repository.
 6. Read the merge state and the pipeline, and run the declared checks.
@@ -58,7 +58,7 @@ review depends on it. The base's first step discharges `typo3_project_describe`.
 That step already makes the call, so do not make it again. Its answer already
 gives that constraint and the commands the repository declares. The installation
 you run against is one version inside that constraint. A finding you establish
-there holds for that version.
+there is true for that version.
 
 ## 2. Whether the change is right where it lands
 
@@ -84,7 +84,7 @@ Whether a member that stays is public API, and what its signature is, comes from
 the checkout. No lookup answers it. Read it in the base's step after the
 lookups. A finding built on that read names the version you read it at.
 
-## 3. Whether it holds on every declared major
+## 3. Whether it works on every declared major
 
 The installation confirms a change on one of the majors the package declares.
 You settle the others by reading. Two procedures say how. Read each one whole,
@@ -126,7 +126,7 @@ Two things settle the rest. Neither is something you remember:
 
 - **Search the package and the installed core for call sites before you propose
   an alternative.** Whether an idiom is established is a count, not a taste, and
-  no lookup holds that count. Give the call sites with their paths and lines.
+  no lookup provides that count. Give the call sites with their paths and lines.
   One call site alone does not establish an idiom.
 
 - **Call `typo3_system_extension_lookup` before you recommend an API from

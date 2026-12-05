@@ -1,9 +1,9 @@
 ---
 id: R-SKL-012
 title: 'A finding is attributed to the change under review'
-status: held
+status: tested
 restsOn: [D-SKL-007]
-heldBy:
+testedBy:
   - SkillTest::aFindingSaysWhetherThePatchIntroducedIt
 ---
 

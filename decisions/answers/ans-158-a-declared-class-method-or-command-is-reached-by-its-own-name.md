@@ -35,7 +35,7 @@ anchor of the section that documents it.
   collections" and "Working with collections" by the split of its second half.
   `cache:flushtags` reached the two cache pages by its first. The `insteadOf`
   hint on a miss told the caller to drop to the property or ViewHelper, because
-  the index held nothing else.
+  the index contained nothing else.
 - **What it answers now, live at 14.3.** `AssetCollector`, its qualified name
   and `AssetCollector::addJavaScript` each answer first with the Assets section
   they name. `cache:flushtags` inside a sentence about a deploy answers first
@@ -63,7 +63,7 @@ anchor of the section that documents it.
 ## Assumed
 
 - That a name written in code form names the subject of the question. That is
-  `D-ANS-144`'s assumption, and it holds here for the same reason.
+  `D-ANS-144`'s assumption, and it is true here for the same reason.
 - That the three other manuals keep declaring none of these roles. A manual that
   starts to declare methods with generic names admits them by `::` only, which
   is the rule above.

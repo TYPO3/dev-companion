@@ -1,8 +1,8 @@
 ---
 id: R-SCO-008
 title: A subject the not-covered list omits is in scope
-status: held
-heldBy:
+status: tested
+testedBy:
   - ScopeTest::aTopicWithAHintIsNotDeclined
   - ScopeTest::noExclusionDeniesASourceTheServerReads
   - ScopeTest::theDeclaredInterpreterIsNotDeclined
@@ -20,7 +20,7 @@ The two ask for opposite reactions from a caller: leave for the documentation,
 or say what was absent. Nothing else in an answer tells them apart.
 
 A subject that is only partly outside names the covered part where it declines
-the rest. The topic line cannot say which half a caller holds, so a subject left
+the rest. The topic line cannot say which half a caller has, so a subject left
 whole reads as excluded whole.
 
 ## From

@@ -77,7 +77,7 @@ read the two producers out of the checkout itself.
 
 ## Assumed
 
-- That the session's account of its own installation holds: the `.d.ts`
+- That the session's account of its own installation is true: the `.d.ts`
   regenerated while the module the browser ran did not. Nothing here started a
   build or a browser.
 - That the answer is one statement rather than two. The server-side invalidation
@@ -93,8 +93,8 @@ read the two producers out of the checkout itself.
   is what `D-KNW-027` found when the same question came up for the Fluid
   template cache.
 - The statement lands on `language-files`. That hint is for an author, comes
-  from `xliff`, and holds on every covered major. This holds from 14 and comes
-  from a TypeScript task.
+  from `xliff`, and is true on every covered major. This is true from 14 and
+  comes from a TypeScript task.
 
 ## Confirmed on 2026-08-14
 

@@ -77,7 +77,7 @@ the base alone. The sweep's exemption in `skills/base.md` stays as it is.
 ## Since then
 
 - **The first Wrong if fired on 2026-10-28.** The fourth `REVIEW-02` run made
-  the call, got 41 entries, held 10 and missed Breaking-110702. The repair is
+  the call, got 41 entries, kept 10 and missed Breaking-110702. The repair is
   not the identifier query this entry named, which is 61 calls for that package.
   The line now asks for `paths`, and the answer keeps the entries naming a class
   the code uses — `D-ANS-192`.

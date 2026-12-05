@@ -18,9 +18,9 @@ use TYPO3\DevCompanion\Upkeep\Sources;
  * The shape of requirements/, as far as one branch can be right about it.
  *
  * The list at the foot of a group readme stays out on purpose. It derives from
- * every file in the group, and a branch that adds one may not touch it. A hold
+ * every file in the group, and a branch that adds one may not touch it. A check
  * here made a session choose between its own work and a green suite
- * (D-FBK-011). `bin/cli requirements:check` holds it, on the checkout where it
+ * (D-FBK-011). `bin/cli requirements:check` checks it, on the checkout where it
  * can be true.
  */
 final class RequirementsTest extends TestCase
@@ -61,7 +61,7 @@ final class RequirementsTest extends TestCase
     /**
      * The message is all the reader of that failure gets, and there is no
      * command to send them to. So it names both files and says that the move is
-     * by hand. Held here rather than by a read of it, because the checkout it
+     * by hand. Checked here rather than by a read of it, because the checkout it
      * fails on is the one checkout where nothing collides — `D-FBK-046`.
      */
     #[Decision('D-FBK-046')]
@@ -116,7 +116,7 @@ final class RequirementsTest extends TestCase
      * has read the whole demand. Everything else in the file explains it.
      */
     #[Test]
-    public function everyRequirementOpensWithTheSentenceThatHasToHold(): void
+    public function everyRequirementOpensWithTheSentenceThatHasToStayTrue(): void
     {
         foreach (Requirements::all() as $id => $requirement) {
             self::assertNotSame('', $requirement['title'], $id . ' has no title');
@@ -150,7 +150,7 @@ final class RequirementsTest extends TestCase
 
     /**
      * The sections are what a reader navigates an entry by, and the order
-     * carries meaning. Where the demand came from is evidence, and what holds
+     * carries meaning. Where the demand came from is evidence, and what tests
      * it there is the claim the suite keeps — `D-DOC-004`.
      */
     #[Decision('D-DOC-004')]
@@ -178,13 +178,13 @@ final class RequirementsTest extends TestCase
     }
 
     /**
-     * A requirement that is not open says what holds it: the tests that declare
+     * A requirement that is not open says what tests it: the tests that declare
      * it, or a section that says nothing does — `D-DOC-004`, `D-DOC-049`.
      */
     #[Decision('D-DOC-004')]
     #[Decision('D-DOC-049')]
     #[Test]
-    public function everyRequirementNamesWhatHoldsIt(): void
+    public function everyRequirementNamesItsTests(): void
     {
         foreach (Requirements::all() as $id => $requirement) {
             if (RequirementState::tryFrom($requirement['status']) === RequirementState::Open) {
@@ -192,40 +192,40 @@ final class RequirementsTest extends TestCase
             }
 
             self::assertTrue(
-                $requirement['tests'] !== [] || str_contains($requirement['heldBy'], 'not guarded'),
-                $id . ' names neither a test nor that it is not guarded',
+                $requirement['tests'] !== [] || str_contains($requirement['testedBy'], 'untested'),
+                $id . ' names neither a test nor that it is untested',
             );
         }
     }
 
     /**
      * The two ends are one source. The test declares `#[Requirement]` and
-     * `heldBy` derives from it — `D-DOC-049`, which is `D-DOC-048` for the
+     * `testedBy` derives from it — `D-DOC-049`, which is `D-DOC-048` for the
      * corpus that says what must be true.
      */
     #[Decision('D-DOC-049')]
     #[Test]
-    public function everyRequirementSaysWhatTheTestsHoldingItDeclare(): void
+    public function everyRequirementSaysWhatItsTestsDeclare(): void
     {
-        $held = Sources::held('Requirement');
+        $testNames = Sources::testNames('Requirement');
         $stale = [];
         foreach (Requirements::files() as $path) {
             $contents = (string) file_get_contents($path);
-            if (Entry::withNames($contents, 'heldBy', $held[Requirements::read($path)['id']] ?? []) !== $contents) {
+            if (Entry::withNames($contents, 'testedBy', $testNames[Requirements::read($path)['id']] ?? []) !== $contents) {
                 $stale[] = basename($path);
             }
         }
 
-        self::assertSame([], $stale, 'a heldBy the tests do not write — run bin/cli requirements:cover');
+        self::assertSame([], $stale, 'a testedBy the tests do not write — run bin/cli requirements:cover');
         self::assertSame(
             [],
-            array_values(array_diff(array_keys($held), array_keys(Requirements::all()))),
-            'a test declares it holds a requirement no entry has',
+            array_values(array_diff(array_keys($testNames), array_keys(Requirements::all()))),
+            'a test declares it names a requirement no entry has',
         );
     }
 
     /**
-     * A scenario holds itself to the requirements it names. One that names a
+     * A scenario keeps itself to the requirements it names. One that names a
      * requirement nobody can read any more is a claim about nothing.
      */
     #[Test]

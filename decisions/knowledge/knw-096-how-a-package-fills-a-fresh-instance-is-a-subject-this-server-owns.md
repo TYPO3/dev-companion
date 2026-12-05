@@ -64,7 +64,7 @@ step that asks with nothing to say.
 
 - **Step 1a, and taken on.** The gap is the knowledge that the question has more
   than one answer. Which ways a package may declare that it fills a fresh
-  instance, and what holds when it declares none.
+  instance, and what is true when it declares none.
 - **Where the boundary runs.** Inside: the ways a package declares it in files,
   the `Initialisation/` data file, a console command, a site set a site has to
   depend on. And the statement that a package that declares none of them fills
@@ -115,7 +115,7 @@ step that asks with nothing to say.
 ## Since then
 
 The read found more ways than the three this entry named, so its first **Wrong
-if** holds in the narrow sense. The statement stands and the list was short.
+if** is true in the narrow sense. The statement stands and the list was short.
 Core reads four files out of a package at setup rather than one. The last of
 them keys on its own hash, so it is the one shipped file that arrives again
 after an edit. From the newer major a package may also listen on an event and

@@ -26,7 +26,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  * a derivation. Two roots, because neither the newest covered core checkout
  * below `.checkouts/` nor the installation `Fixture` writes fills the surface
  * alone. Neither of them is somebody's own site, which only the machine that
- * holds it could record again, `D-DOC-006`. A checkout with anything
+ * has it could record again, `D-DOC-006`. A checkout with anything
  * `checkouts:update` did not put there meets a refusal, `D-DOC-034`.
  */
 #[AsCommand(

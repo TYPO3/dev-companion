@@ -20,7 +20,7 @@ and passed a body of three dashes with "no issues found".
 - The maintainer ruled the prose body a core rule on 2026-09-01, `D-FBK-053`,
   where the migrated memory it arrived in has its judgement.
 - The core writes it that way. Of the last thousand merged commits on `main`
-  with a body, read on 2026-09-02, 115 hold a list line. One is half or more
+  with a body, read on 2026-09-02, 115 contain a list line. One is half or more
   list lines.
 - That one is the shape the rule allows: `19a47d9521a` explains the ruleset
   change in a paragraph and then lists the rule names it dropped. So the
@@ -62,9 +62,9 @@ and passed a body of three dashes with "no issues found".
 
 On 2026-11-24 the first **Wrong if** fired in a variant. Patch set 2 of core
 change 97935 put its argument in four paragraphs and three sentence bullets
-between them. Half of the lines were prose, so the check passed it and the
-agent pushed it. The maintainer then chose one sentence bullet as the
-threshold. Over the last thousand merged commits on `main`, read the same day,
-67 bodies carry such an item. So the check now reports what about a fifteenth
-of the core's own bodies do, and the rule is stricter than the core on purpose.
-A list of names beside a paragraph still passes.
+between them. Half of the lines were prose, so the check passed it and the agent
+pushed it. The maintainer then chose one sentence bullet as the threshold. Over
+the last thousand merged commits on `main`, read the same day, 67 bodies carry
+such an item. So the check now reports what about a fifteenth of the core's own
+bodies do, and the rule is stricter than the core on purpose. A list of names
+beside a paragraph still passes.

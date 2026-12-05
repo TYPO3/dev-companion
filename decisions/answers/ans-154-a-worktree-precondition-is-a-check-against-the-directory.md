@@ -29,7 +29,7 @@ have none.
 - **Nothing broke, and that is the size of it.** The composerInstall entry
   already says a checkout that has `vendor/` needs it again only after the lock
   changed. So a session that read both ran a redundant container at worst.
-- **The other worktree warnings in the same answer hold whatever made the
+- **The other worktree warnings in the same answer are true whatever made the
   worktree.** `cglGit` and `cglHeaderGit` take their file list from git inside
   the container, and a worktree's gitdir sits outside the mount. So the suite
   reports success after it read nothing. `checkGruntClean` stages the whole

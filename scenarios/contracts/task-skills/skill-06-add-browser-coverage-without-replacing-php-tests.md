@@ -1,8 +1,8 @@
 # SKILL-06 — Add browser coverage without replacing PHP tests
 
 **Environment:** `E-SITE`, in a project with working PHPUnit tests but no
-browser runner · **Contract:** `held`
-**Held by:** `SkillTest::extensionTestingLoadsOnlyTheSelectedLayerGuide`,
+browser runner · **Contract:** `met`
+**Tested by:** `SkillTest::extensionTestingLoadsOnlyTheSelectedLayerGuide`,
 `HintsTest::theTestKindThatNeedsABrowserIsCovered`,
 `HintsTest::theBrowserLayerIsReachedByAPromptThatNamesOnlyTheOutcome`
 

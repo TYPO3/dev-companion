@@ -5,11 +5,10 @@ Working several todos at once
 
 This page covers how several sessions work several todos at once. It says how
 each session gets different work, where each writes, and how its work comes
-back. One session still works one todo as :doc:`working-a-todo` describes, and
-that page holds here unchanged. Nothing on this page replaces the read, the
+back. One session still works one todo as :doc:`working-a-todo` describes, and that page applies here unchanged. Nothing on this page replaces the read, the
 research or the question that a todo needs.
 
-Parallel work pays where the queue holds work that does not overlap. That is
+Parallel work pays where the queue contains work that does not overlap. That is
 most of what accumulates here: entries that each name a decision and touch
 different parts of the checkout. It does not pay for two todos about one file,
 and it does not pay for one todo.
@@ -28,8 +27,8 @@ The steps at a glance:
 
     flow canvas=960
       columns 1,1,1
-    title "Main holds state; branches hold work"
-    description "A worktree per todo says which session has it, and one branch holds each session's unfinished work. Completed branches return one at a time through rebase, checks and a fast-forward merge."
+    title "Main keeps state; branches keep work"
+    description "A worktree per todo says which session has it, and one branch keeps each session's unfinished work. Completed branches return one at a time through rebase, checks and a fast-forward merge."
 
     main `main`
       at 0,0
@@ -70,7 +69,7 @@ The steps at a glance:
 The worktree and the branch
 ---------------------------
 
-**The worktree says who has what, and the branch holds the work.**
+**The worktree says who has what, and the branch keeps the work.**
 
 That is the whole arrangement, and every rule on this page follows from it. A
 worktree on the branch of a todo says that somebody has that todo in hand. Every
@@ -83,14 +82,13 @@ answers the question from the worktrees that exist, and it cannot disagree with
 itself.
 
 **A todo's name is its id**, ``T-<yymmdd>-<hash>``. Every listing prints it, and
-every command takes it. The worktree is how this repository holds a todo in
-hand, and a caller does not need to know about it. So ``todo:home`` and
+every command takes it. The worktree is how this repository records a todo as in hand, and a caller does not need to know about it. So ``todo:home`` and
 ``todo:drop`` take the id. They also accept the directory name of the worktree,
 because it is there.
 
 So a session moves no file to take a todo on or to give it back. A todo whose
 worktree came down is workable again, with nothing to put back. A finished todo
-is a deletion that the branch already holds.
+is a deletion that the branch already contains.
 
 Taking them on
 --------------
@@ -112,7 +110,7 @@ branch.
 A session may have worked a todo before, and the branch that todo derives may
 still exist. The command then does not claim that todo. It names the branch that
 a session left the todo on, and neither reuses nor deletes it, because that
-branch still holds the finished half. A worktree that quietly attaches to an old
+branch still contains the finished half. A worktree that quietly attaches to an old
 branch is the one failure here that looks like success.
 
 The command also prints an overlap, in the three ways two claims can overlap.
@@ -269,7 +267,7 @@ The claim comes with them attached. Each rule gives its reason:
 
   ``todo:home`` runs both commands in the worktree once the rebase has made them
   right. It amends what they wrote onto the branch's own commit. Nothing in
-  ``composer ci`` checks the listing, on purpose. A suite that held the listing
+  ``composer ci`` checks the listing, on purpose. A suite that checked the listing
   would fail every branch that adds an entry, on the one line the branch may not
   touch (``D-FBK-011``).
 
@@ -342,7 +340,7 @@ Bringing the branches home
 --------------------------
 
 **Bring a finished run home now.** Check it, merge it and remove its worktree,
-and wait for none of the sessions still at work. Nine branches held back until
+and wait for none of the sessions still at work. Nine branches kept back until
 the tenth reports each need a bigger rebase when they finally move. ``main``
 went on without them, and the wait bought only a tidier moment. There is no
 batch here. There are ten sequences of the same steps, each started when its
@@ -357,7 +355,7 @@ commits.**
 
 **That command is the whole of it**, the way ``todo:claim`` is the whole of the
 setup. It exists for the same reason. The steps have to happen in one order, and
-prose cannot hold anybody to an order. With no name, it reports the worktrees
+prose cannot make anybody keep an order. With no name, it reports the worktrees
 that exist, and which of them has a tree that nobody committed. It refuses in a
 worktree, and it refuses off ``main``. A fast-forward onto somebody's branch is
 the failure that looks like success.
@@ -491,8 +489,7 @@ comes from the judgement, not from a file before it. Two of the ten judged
 different feedback into the same ``D-SKL-001``, and the rebase showed that as a
 conflict in the file.
 
-Usually both paragraphs belong. Each is an account of one read, which is what a
-**Since then** holds. So resolve the conflict with a heading for each, not with
+Usually both paragraphs belong. Each is an account of one read, which is what a **Since then** contains. So resolve the conflict with a heading for each, not with
 a choice between them.
 
 **A todo with a question parks here**, and it is the one thing the session could

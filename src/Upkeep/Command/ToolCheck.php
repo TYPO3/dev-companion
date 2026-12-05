@@ -23,7 +23,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  */
 #[AsCommand(
     name: 'tools:check',
-    description: 'hold the tool reference and the initialize page to the server, and say how old the recorded half is',
+    description: 'check the tool reference and the initialize page against the server, and say how old the recorded half is',
 )]
 final class ToolCheck
 {

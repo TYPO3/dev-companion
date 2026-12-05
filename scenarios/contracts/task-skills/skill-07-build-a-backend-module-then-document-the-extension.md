@@ -2,13 +2,13 @@
 
 **Environment:** `E-SITE`, in the project's site package ·
 **Contract:** `open` — `R-SKL-003`
-**Held by:**
+**Tested by:**
 `SkillTest::backendModuleDocumentationIsAnExplicitSkillTransition`,
 `SkillTest::theBaseFixesTheOrderEveryTaskStartsIn`,
 `SkillTest::everySkillRoutesThroughTheOwnersOfItsOwnFactsInOrder` and
 `ScenariosTest::aCasesOwnPromptConfirmsTheIntentItIsWrittenAbout`. The last
-holds the prompt below to the intent it is about rather than to a brief that
-names it. That a session actually hands over at that point is not guarded. This
+checks the prompt below to the intent it is about rather than to a brief that
+names it. That a session actually hands over at that point is untested. This
 case read by hand is what stands in for it (`D-EVI-002`)
 
 **Read 2026-09-02, again 2026-09-19, 2026-10-11, 2026-10-28 and 2026-11-27:** the backend-module workflow still stops itself where the documentation begins. Its step 5, "Hand over the documentation", invokes `typo3-extension-documentation` before the first edit to documentation. It hands over the extension key, the target version and the verified public behaviour. The prompt still confirms `backend-module` and `documentation`, and the brief names both skills. Repaired on 2026-08-19 in two halves. The gerund became three needles, `reviewing the`, `reviewing this`, `reviewing my`, so `audit` no longer fires on the subject the module serves. `documentation` became an intent of its own (`D-SKL-066`), because "document the public workflow" had reached only `changelog`, whose checklist is the core's release artifact.

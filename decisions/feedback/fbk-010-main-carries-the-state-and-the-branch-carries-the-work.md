@@ -64,8 +64,8 @@ touches its own file in `todo/` and no other, so the claims never conflict.
 - `progress/` grows a claim nobody has released in a fortnight. That would mean
   the state is cheap to enter and expensive to leave, the same failure a watch
   covers `waiting/` for. No recurrent todo asks after this one. Or a merge
-  conflicts inside `todo/`, which would mean the one file per todo does not hold
-  what this asks it to hold. Or claims still go out two at a time on work that
+  conflicts inside `todo/`, which would mean the one file per todo does not keep
+  what this asks it to keep. Or claims still go out two at a time on work that
   turns out to share a file. Then the overlap caveat reads the wrong signal: it
   counts entries a todo serves, and most of this queue serves a directory.
 
@@ -74,12 +74,12 @@ touches its own file in `todo/` and no other, so the claims never conflict.
 The boundary the fourth **Decided** drew has moved, and only that one.
 `bin/cli todo:claim` now commits the claims onto `main`, cuts a worktree per
 claim, installs in each and starts a session in each. It carries the arrangement
-out instead of names it. What held for as long as somebody with a page did the
-rest no longer held when a session did it. Three steps that must happen in one
-order are one step. The run that got the order wrong paid for it hours later, in
-a worktree, as a refusal nobody there could place. The page is still where the
-merge and the mid-work question live, because neither is a step this command
-could take.
+out instead of names it. What was true for as long as somebody with a page did
+the rest was no longer true when a session did it. Three steps that must happen
+in one order are one step. The run that got the order wrong paid for it hours
+later, in a worktree, as a refusal nobody there could place. The page is still
+where the merge and the mid-work question live, because neither is a step this
+command could take.
 
 ## Since then
 
@@ -114,7 +114,8 @@ carried it onto `main` and the release that moved one back are all gone.
 
 What it got right is what survives it. A branch and a worktree apiece, and a
 session that gets its own todo from the branch it stands on. And a question on
-record rather than to a person. The third and fourth **Decided** hold unchanged.
+record rather than to a person. The third and fourth **Decided** stand
+unchanged.
 
 The first **Wrong if** is what came true, in the shape it did not predict. It
 watched for a claim nobody released in a fortnight. What happened instead was

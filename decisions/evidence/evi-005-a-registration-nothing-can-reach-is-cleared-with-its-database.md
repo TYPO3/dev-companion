@@ -4,7 +4,7 @@ title: 'A registration nothing can reach is cleared with its database'
 date: 2026-08-02
 status: open
 coveredBy:
-  - EnvironmentsTest::aRegistrationWhoseCheckoutIsGoneHoldsNothingBack
+  - EnvironmentsTest::aRegistrationWhoseCheckoutIsGoneWithholdsNothing
   - EnvironmentsTest::clearingARegistrationTakesTheDatabaseThatWouldOutliveIt
 ---
 
@@ -16,7 +16,7 @@ goes too.**
 
 `D-EVI-004` made the environment creatable and left the second machine that runs
 the build stuck. The name is global and the directory is per checkout. So a
-worktree that made an environment and went away holds the name on behalf of a
+worktree that made an environment and went away keeps the name on behalf of a
 directory nobody can visit.
 
 ## Evidence
@@ -71,10 +71,10 @@ directory nobody can visit.
 - Where the approot **is** there, the refusal stands unchanged. That is a live
   checkout's environment, and a takeover would stop it in silence.
 - `environment:status` reports and never clears. It names the other checkout
-  where one holds the name, and otherwise keeps its name of the create command.
+  where one keeps the name, and otherwise keeps its name of the create command.
   That is now true because create clears what it can reach past.
 - The promise above `build()` gets a correction rather than a keep. "Every one
-  of them is idempotent or forced" does not hold at the setup step against a
+  of them is idempotent or forced" is not true at the setup step against a
   populated database. The sentence `environment:create` printed on failure,
   "this command carries on from it", was that same promise at the moment
   somebody reads it.
@@ -102,7 +102,7 @@ directory nobody can visit.
 - ~~A session loses a database it wanted to an approot that was only temporarily
   absent. Then the clear step needs to ask, or to keep the snapshot `delete`
   would otherwise take.~~ Priced out on 2026-08-22. The default driver is SQLite
-  and the build runs `omit_containers: [db]`, so the registration holds no
+  and the build runs `omit_containers: [db]`, so the registration has no
   database to lose.
 - `ddev delete` stops to work on a project whose directory is gone. That would
   put the two-command sequence back and leave the volume to the build.

@@ -13,8 +13,8 @@ use TYPO3\DevCompanion\Tool\Registry;
  * The prose this repository writes about itself, measured.
  *
  * AGENTS.md writes in ASD-STE100 and asks for one point per sentence. A test or
- * a check holds every other rule that file states; a reader who rereads the
- * paragraph held this one. A lead sentence of 96 words is what that cost, and
+ * a check enforces every other rule that file states; a reader who rereads the
+ * paragraph keeps this one. A lead sentence of 96 words is what that cost, and
  * that is where this class started.
  *
  * This class reports and does not judge. A sentence over the measure can be the
@@ -100,7 +100,7 @@ final class Prose
     public const NAME_WORDS = 12;
 
     /**
-     * What puts two claims in one name. A name states what has to hold. The
+     * What puts two claims in one name. A name states what has to be true. The
      * case it stands apart from is the docblock's, `D-DOC-051`.
      *
      * @var array<int, string>
@@ -272,7 +272,7 @@ final class Prose
      * The test names a reader has to take apart, the two-claim ones first.
      *
      * A reader meets a name in a failure list, where it is all there is. The
-     * file and the line say where, and the name says what had to hold. One that
+     * file and the line say where, and the name says what had to be true. One that
      * joins two claims with `RatherThan` or `AndNot` states a case and its
      * counter-case at once. The second half is what the docblock is for.
      *
@@ -381,7 +381,7 @@ final class Prose
      * The bold lead of every requirement and decision, split into sentences.
      *
      * Two sentences there are legitimate — a decision that removes something
-     * and says what replaced it is two points and reads as two. The check holds
+     * and says what replaced it is two points and reads as two. The check measures
      * each of them, not their sum.
      *
      * @return list<array{id: string, words: int, text: string}>

@@ -67,10 +67,10 @@ A session went to look for the first **Wrong if** instead of a wait for it, on
 2026-08-02, and the classification did carry it. The reader took a declared line
 as the tool in front of it. So `phpstan analyse && php-cs-fixer fix` and four
 shapes like it answered `check` while they rewrote the sources. The **Assumed**
-held per tool and broke on the line. A chain is the convention in a
+was true per tool and broke on the line. A chain is the convention in a
 `package.json`, where `tsc --noEmit && vite build` is one script. The reader
 reads every command on a line now.
-`ProjectTest::aCommandThatWritesIsNeverReportedAsACheck` holds the writers to
+`ProjectTest::aCommandThatWritesIsNeverReportedAsACheck` limits the writers to
 never get that answer. That makes a wait for a run that reports a modified
 checkout unnecessary. The decision stands. What was wrong was the read, not that
 the declaration is readable.
@@ -91,7 +91,7 @@ beside the property rather than a different read of it.
 
 ## Confirmed on 2026-08-22
 
-The mechanism holds. Each command declares `runs` as `check`, `change` or
+The mechanism is true. Each command declares `runs` as `check`, `change` or
 `unknown`, read off the body in `Project::runs()`, and
 `ProjectTest::aCommandThatWritesIsNeverReportedAsACheck` still keeps the writers
 off the first value. Neither **Wrong if** has fired. No run has reported a

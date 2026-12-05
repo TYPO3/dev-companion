@@ -5,7 +5,7 @@ date: 2026-08-02
 status: open
 coveredBy:
   - RequirementsTest::everyRequirementIsWrittenInTheSectionsTheFormatHas
-  - RequirementsTest::everyRequirementNamesWhatHoldsIt
+  - RequirementsTest::everyRequirementNamesItsTests
 ---
 
 # D-DOC-004 — A requirement is written in the same sections as a decision
@@ -50,8 +50,8 @@ in one entry. That reason does not exist here, and a different one does.
 
 - That the 123 entries survived a scripted rewrite. The converter split
   `Held by` on the backticked test names, which assumes the prose between two of
-  them belongs to the first. That held in every entry read by hand, and no check
-  would notice if it were wrong somewhere.
+  them belongs to the first. That was true in every entry read by hand, and no
+  check would notice if it were wrong somewhere.
 - That one paragraph of body prose between `From` and `Held by` was the only
   one. A count found it, in an entry written earlier the same day. It moved
   above `## From` rather than became part of it.
@@ -70,7 +70,7 @@ in one entry. That reason does not exist here, and a different one does.
 
 The page named above moved out of the feedback group, to
 `documentation/records/writing-a-requirement.rst`, and the decision page with
-it. Neither directory is a feedback's residue: a requirement is what must hold
-and a decision is what backs it, whatever route the demand arrived by. The shape
-this entry settled stays. Both still consist of the same sections, which is what
-made one page per kind worth a split at all.
+it. Neither directory is a feedback's residue. A requirement is what must be
+true and a decision is what backs it, whatever route the demand arrived by. The
+shape this entry settled stays. Both still consist of the same sections, which
+is what made one page per kind worth a split at all.

@@ -25,7 +25,7 @@ subject the earlier notes were about.
   "remains valid as far as it goes".
 - `bin/cli hints:probe` on its `Query` matches nothing and returns 22 hints as
   the index. That is not step 1a. The subject is what one session could see of
-  itself, which is neither TYPO3 nor anything `knowledge/` would hold.
+  itself, which is neither TYPO3 nor anything `knowledge/` would contain.
 - [`documentation/records/judging.rst`](../../documentation/records/judging.rst)
   does not assess whether a self-criticism is accurate. So a withdrawal can only
   move a judgement that took the claim as evidence rather than as the report it
@@ -38,7 +38,7 @@ subject the earlier notes were about.
   `typo3-content-element-development` opened on "frontend content elements" and
   reached `previews` ninth of eleven. The task was a backend preview the same
   skill covers in as many words. That came off the files here, and
-  `SkillTest::aBackendPreviewTaskMatchesTheSkillThatOwnsTheElement` holds the
+  `SkillTest::aBackendPreviewTaskMatchesTheSkillThatOwnsTheElement` checks the
   rewrite. The withdrawal moves the sentence about what the session called, not
   the result, and it stands in that entry.
 - `003533` — judged as
@@ -79,7 +79,7 @@ subject the earlier notes were about.
   They would also reach a session that files without the prompt. But they are a
   declared schema, which `judging.md` queues rather than improvises, and one
   incident is not the evidence for a contract change.
-- What must hold from now on is
+- What must be true from now on is
   [`R-FBK-012`](../../requirements/feedback/fbk-012-a-debrief-reports-the-window-the-session-could-see.md);
   this commit archives the feedback.
 

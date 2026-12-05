@@ -39,7 +39,7 @@
         "since": 14
       },
       {
-        "text": "A plugin is a CType like any other. The list_type detour, where one CType held every plugin and a second field chose between them, is gone, so what used to be a list_type value is a CType value now.",
+        "text": "A plugin is a CType like any other. The list_type detour, where one CType served every plugin and a second field chose between them, is gone, so what used to be a list_type value is a CType value now.",
         "since": 14
       },
       {

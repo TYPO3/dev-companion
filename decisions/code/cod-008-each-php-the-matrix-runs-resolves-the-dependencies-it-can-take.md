@@ -14,7 +14,7 @@ coveredBy: []
 runs the newest dependency it can take: PHPUnit 11, 12 or 13.**
 
 `D-COD-007` had PHPUnit stay at `^11.5` because 12 needs PHP 8.3 and this
-package declares 8.2. That read held the floor and gave up the ceiling, and the
+package declares 8.2. That read kept the floor and gave up the ceiling, and the
 ceiling was available. A constraint carries every major, and the resolver picks
 per PHP version.
 
@@ -41,9 +41,9 @@ per PHP version.
 
 - `phpunit/phpunit` is `^11.5 || ^12.5 || ^13.0`, and the resolver decides which
   one a PHP version gets.
-- `ci.yml` runs `composer update` rather than `composer install`. The lock holds
-  one resolution, and an install of it would have run one PHPUnit on every leg.
-  What the matrix is for is what each version can take.
+- `ci.yml` runs `composer update` rather than `composer install`. The lock
+  contains one resolution, and an install of it would have run one PHPUnit on
+  every leg. What the matrix is for is what each version can take.
 - The matrix gains 8.5, which is what `php >=8.2` already promises.
 - The lock stays committed and `documentation.yml` still installs it. So one
   workflow reads the resolution this checkout wrote and the other reads what

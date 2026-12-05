@@ -1,8 +1,8 @@
 ---
 id: R-ANS-006
 title: 'A miss says what there would have been to find'
-status: held
-heldBy:
+status: tested
+testedBy:
   - ForgeTest::aMissNamesTheEnumerationAsACallToCompose
   - ForgeTest::aMissNamesWhatEachWordReachesOnItsOwn
   - HintsTest::aHintCanBeAskedForByItsIdInsteadOfGuessedAt
@@ -12,8 +12,8 @@ heldBy:
   - KnowledgeTest::aMissThatWithheldADocumentSaysTheBoundaryEmptiedIt
   - KnowledgeTest::aSubsetIsNamedInTheWordsTheQueryWasWrittenIn
   - KnowledgeTest::whatAMissOffersToAskAgainWithReturnsSections
-  - LabelSearchTest::aQueryNoResourceHoldsWholeIsToldSo
-  - LabelSearchTest::aResourceHoldingNothingNamesTheResourcesThatDo
+  - LabelSearchTest::aQueryNoResourceContainsWholeIsToldSo
+  - LabelSearchTest::aResourceContainingNothingNamesTheResourcesThatDo
   - LabelSearchTest::anEmptyResultNamesTheLargestPartOfTheQueryThatDoesReach
   - PackageSourcesTest::aMissNamesTheLargestPartOfTheQueryThatWouldHaveHit
   - PackageSourcesTest::aMissNarrowedByAVersionOpensWithTheVersionThatEmptiedIt

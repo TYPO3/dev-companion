@@ -11,7 +11,7 @@ use TYPO3\DevCompanion\Tool\Registry;
 use TYPO3\DevCompanion\Tool\Source;
 
 /**
- * What a tool says its answer comes from, held to what it does.
+ * What a tool says its answer comes from, limited to what it does.
  *
  * Two readers take the declaration. A client reads it at the foot of every
  * description. typo3_server_scope groups the tools by it to say what is worth a

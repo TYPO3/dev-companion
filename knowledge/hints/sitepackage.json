@@ -80,7 +80,7 @@
       },
       "All of this is the extension. What sits around it in a project — where the browser tests go, what belongs in Build/, which scripts the repository exposes — is its own subject, because the core has no answer for it: it is not a project. That is the project repository layout hint.",
       {
-        "text": "Where the project does not have theme_camino, the tree is this. Configuration/Sets/<Set>/ holds config.yaml, settings.yaml where the set defines settings, setup.typoscript, page.tsconfig, TypoScript/ and BackendLayouts/. Resources/Private/Templates/ holds Pages/, Content/, Layouts/Pages/, Layouts/Content/ and Partials/. Resources/Private/Language/ holds the language files, and Resources/Public/ the CSS, the JavaScript and the icons.",
+        "text": "Where the project does not have theme_camino, the tree is this. Configuration/Sets/<Set>/ contains config.yaml, settings.yaml where the set defines settings, setup.typoscript, page.tsconfig, TypoScript/ and BackendLayouts/. Resources/Private/Templates/ contains Pages/, Content/, Layouts/Pages/, Layouts/Content/ and Partials/. Resources/Private/Language/ contains the language files, and Resources/Public/ the CSS, the JavaScript and the icons.",
         "since": 13
       },
       "Where the files themselves go is its own hint: sitepackage-templates for the template root, sitepackage-backend-layouts for the page layouts, sitepackage-typoscript-reference for how one object reaches another."
@@ -109,7 +109,7 @@
     ],
     "hints": [
       "A static design is converted into a sitepackage, not pasted into it. The page object writes the doctype, the html, head and body tags, the title, and every stylesheet and script. The page template renders only what stands inside the body, and a partial is a fragment of that body.",
-      "So a header partial that opens a document puts a second document into the first. That page answers with a success status and reports no error, while the browser moves the content out of the structure the stylesheet targets. The rendered response holds one <html>, one <head> and one <body>, and a count over that response is the check.",
+      "So a header partial that opens a document puts a second document into the first. That page answers with a success status and reports no error, while the browser moves the content out of the structure the stylesheet targets. The rendered response contains one <html>, one <head> and one <body>, and a count over that response is the check.",
       "The repair takes the skeleton out of the templates and keeps the page object. config.disableAllHeaderCode meets the same count from the other side: it keeps the document in the template and returns the body as the whole response. That drops includeCSS, the meta tags and every asset an extension registers, and frontend-render-pipeline-state says where that exit sits.",
       "Each other part of the design has a place of its own. The stylesheets and scripts go to includeCSS and includeJS of the page object, and an image the template names goes through f:uri.resource. The navigation is the menu processor rather than a list of page uids, and page-variables-and-processors says what the template is handed. A second kind of page in the design is a second page layout.",
       "A block that repeats in the design, such as a service tile or a notice, is a content element with fields. Markup in the page template behind a condition on a page uid is one an editor cannot change, and content-model-vs-markup says why."
@@ -214,7 +214,7 @@
       "lib.fluidPage is not defined"
     ],
     "hints": [
-      "An object reached with =< is a reference and not a copy: it is resolved while the page renders, out of the merged setup, so a data processor added to it in a file that is imported later still arrives. The copy operator < is the one where the order of the imports decides what the object ends up holding.",
+      "An object reached with =< is a reference and not a copy: it is resolved while the page renders, out of the merged setup, so a data processor added to it in a file that is imported later still arrives. The copy operator < is the one where the order of the imports decides what the object ends up with.",
       "lib.contentElement is fluid_styled_content's object, so a sitepackage that depends on that extension reaches it with tt_content.<CType> =< lib.contentElement.",
       {
         "text": "lib.fluidPage is theme_camino's object: the camino set defines lib.fluidPage = PAGEVIEW and renders page.<n> =< lib.fluidPage. A sitepackage that does not depend on that set has no lib.fluidPage, and a reference to it renders nothing. It writes page.<n> = PAGEVIEW itself, or defines its own lib object before it references one.",
@@ -260,7 +260,7 @@
         "text": "A plugin registered with the list subtype takes a second path through this extension: tt_content.list is one of its content element files and sets templateName = List.",
         "until": 13
       },
-      "The core's own elements are split across three extensions, and only the last part is this one's. EXT:frontend registers the CType and its TCA, EXT:backend draws the page module preview in StandardContentPreviewRenderer, and this extension holds the frontend rendering — Configuration/TypoScript/ContentElement/<Name>.typoscript and the template beside it. So dropping it leaves every core element still selectable and still previewed, and empty on the page. shortcut is the one to check first, because a site offering only its own elements tends to keep that one.",
+      "The core's own elements are split across three extensions, and only the last part is this one's. EXT:frontend registers the CType and its TCA, EXT:backend draws the page module preview in StandardContentPreviewRenderer, and this extension contains the frontend rendering — Configuration/TypoScript/ContentElement/<Name>.typoscript and the template beside it. So dropping it leaves every core element still selectable and still previewed, and empty on the page. shortcut is the one to check first, because a site offering only its own elements tends to keep that one.",
       "The Default layout renders Before, Header, Footer and After as optional sections whose fallback child is a partial — DropIn/Before/All, Header/All, Footer/All and DropIn/After/All. An element declaring none of those sections still renders those partials, so a layout written to replace this one owes the partials too or drops the sections deliberately.",
       "The styles.templates.* and styles.content.* settings the shipped objects read are declared by this extension and by no other. A constant nothing declares is left as its own text — ConstantAwareTokenStream::__toString() falls back to the token — so a reference surviving the removal puts the literal {$styles...} into the value instead of emptying it."
     ]

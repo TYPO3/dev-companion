@@ -1,9 +1,9 @@
 ---
 id: R-GUI-006
 title: 'A review is not answered with a checklist for changing something'
-status: held
+status: tested
 restsOn: [D-GUI-006, D-GUI-008]
-heldBy:
+testedBy:
   - HintsTest::aTaskThatChangesNothingIsNotAnsweredWithAPatchChecklist
   - HintsTest::workThatOperatesAnInstallationIsAnsweredWithABootBrief
 ---

@@ -20,7 +20,7 @@ somebody else, on every run.
 ## Evidence
 
 - What the block cost, measured on 2026-08-03 against the version before this
-  change, in a project whose `.gitignore` held one line of its own. 14 lines
+  change, in a project whose `.gitignore` had one line of its own. 14 lines
   after `install --agent=claude`, and 32 after a second and third client that
   read their skills from different paths. Nine skills times each distinct skills
   directory, plus the record, plus two markers.
@@ -58,7 +58,7 @@ somebody else, on every run.
   shape to keep in order for as long as anybody remembers why.
 - Against `.git/info/exclude`. It is not a file the project shares, which
   answers the whole objection. But it is still a file this package does not own,
-  and it holds for one clone rather than for the project. To find it means to
+  and it is true for one clone rather than for the project. To find it means to
   resolve a git directory through worktrees and submodules.
 - Against no ignore at all, with the choice left to the project. That is the
   honest account of "generated content is the project's business". It costs
@@ -75,8 +75,8 @@ somebody else, on every run.
   beside it; nothing establishes what any of them does with an unexpected
   dotfile.
 - That nobody runs a development build of this package in a project they do not
-  own. A project requires it from a local path repository, so this holds by the
-  way the package arrives rather than by anything asked of anybody.
+  own. A project requires it from a local path repository. So this is true by
+  the way the package arrives rather than by anything asked of anybody.
 
 ## Wrong if
 

@@ -42,7 +42,7 @@ does not report is the one that is absent.
   would be this server's decision on a project's standards, which `D-ANS-092`'s
   frame exists to refuse.
 - It stays on the line `D-ANS-133` draws. Both halves are reads of files: the
-  kinds the packages hold, and the checkers the declared bodies name. What is
+  kinds the packages contain, and the checkers the declared bodies name. What is
   new is the subtraction rather than an inference about what the repository
   meant.
 - The tool a declared line invokes decides coverage, against a curated map of

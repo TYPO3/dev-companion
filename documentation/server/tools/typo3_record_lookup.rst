@@ -15,7 +15,7 @@ question typo3_schema_lookup cannot answer. That tool returns the shape of the
 table, and this one returns what is in it. It is also the fact that decides
 where editors maintain records. A table with a few dozen rows fits the generic
 record list. One with three thousand on a single storage folder needs a module
-with its own filter and pages. Pass groupBy to get what values a column holds
+with its own filter and pages. Pass groupBy to get what values a column is true
 across the table. The TCA default stands beside them, with the uid of every row
 that departs from it. That answer decides whether a CType, a TCA default, a
 markup class or a template branch can go. The single row that departs is the one
@@ -104,7 +104,7 @@ Answers with
       # collection runs.
       deleted: integer
     # One entry per distinct value of the grouped column, the fullest first. A value
-    # with no rows is not here: the distribution is what the table holds, and you
+    # with no rows is not here: the distribution is what the table contains, and you
     # read a status nothing carries off its absence. Empty where groupBy was not
     # passed.
     groups:  # optional
@@ -133,7 +133,7 @@ Answers with
         pid: integer
         # What that row carries instead of the default.
         value: string or number or boolean or null
-    # One entry per page that holds a matched row, the fullest first. Empty where
+    # One entry per page that contains a matched row, the fullest first. Empty where
     # the call read no table.
     pages:  # optional
       - # The page the rows sit on. Zero is the root, which is where records that
@@ -228,9 +228,9 @@ The answer carries exactly one of these sets of fields:
 Answered
 --------
 
-Recorded on 2026-09-23 by ``bin/cli tools:record``. Of two working directories,
+Recorded on 2026-12-05 by ``bin/cli tools:record``. Of two working directories,
 because what this server answers depends on the one a client stands in. Neither
-fills the whole surface. Answered against core-checkout, TYPO3 14.3.8-dev, the
+fills the whole surface. Answered against core-checkout, TYPO3 14.3.11-dev, the
 14.3 core checkout below .checkouts/. Its console is out of reach:
 <installation> has no TYPO3 console — none of bin/typo3, vendor/bin/typo3
 exists. Its dependencies are not installed — vendor/autoload.php is not there
@@ -240,7 +240,7 @@ console answers. The tools that declare ``answeredBy`` carry an answer from
 each, under a heading that names which. Every other answer comes from the first
 alone, because nothing in it would differ. Nothing checks what is below this
 heading; everything above it is derived from the class that answers the call,
-and ``bin/cli tools:check`` holds it.
+and ``bin/cli tools:check`` checks it.
 
 records: a table of this project
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -401,8 +401,8 @@ From the fixture installation
                 "owed": []
             }
 
-records: what one column holds
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+records: what one column contains
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Called with:
 
@@ -546,7 +546,7 @@ From the fixture installation
 
         .. code-block:: text
 
-            "cache_pages" is not a table this installation has TCA for, so nothing was read. What TCA does not describe is the caches, the queues and the session store, and none of those holds a record.
+            "cache_pages" is not a table this installation has TCA for, so nothing was read. What TCA does not describe is the caches, the queues and the session store, and none of those contains a record.
             It has TCA for 3 tables, listed by the same call with no table named.
 
     .. tab:: Data

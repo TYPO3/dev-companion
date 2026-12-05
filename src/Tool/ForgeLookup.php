@@ -113,7 +113,7 @@ final class ForgeLookup extends ReadOnlyTool
                 'backlog' => [
                     'type' => 'string',
                     'enum' => ['oldest', 'stale', 'newest'],
-                    'description' => 'Enumerate the core project\'s unresolved issues instead of a read of one or a match of words. "oldest" orders them by filing date, "stale" by how long nobody has touched them, "newest" by what came in last. The filing date describes the report, and how long it has gone untouched describes the attention it got. An issue that is both is the candidate a triage looks for. "stale" with tracker and category is where a triage of the backlog starts. "newest" is where a duplicate of a defect somebody has just found is. A wording reaches only the issues with that wording. So a read of the subjects filed since the defect could have appeared is what settles a negative. Pair it with createdSince, which turns that end into a set the count says you have seen the whole of. Unresolved is the tracker\'s own set of open statuses: New, Accepted, Under Review, Needs Feedback, On Hold and Postponed. tracker, category, words, createdBefore, createdSince, updatedBefore, reportedBy, assignedTo, involving, breakdown and offset narrow this way in and no other; status widens it. Not with issue or query.',
+                    'description' => 'Enumerate the core project\'s unresolved issues instead of a read of one or a match of words. "oldest" orders them by filing date, "stale" by how long nobody has touched them, "newest" by what came in last. The filing date describes the report, and how long it has gone untouched describes the attention it got. An issue that is both is the candidate a triage looks for. "stale" with tracker and category is where a triage of the backlog starts. "newest" is where a duplicate of a defect somebody has just found is. A wording reaches only the issues with that wording. So a read of the subjects filed since the defect could have appeared is what settles a negative. Pair it with createdSince, which turns that end into a set the count says you have seen the whole of. Unresolved is the tracker\'s own set of open statuses: New, Accepted, Under Review, Needs Feedback, On Contain and Postponed. tracker, category, words, createdBefore, createdSince, updatedBefore, reportedBy, assignedTo, involving, breakdown and offset narrow this way in and no other; status widens it. Not with issue or query.',
                 ],
                 'notes' => [
                     'type' => 'string',
@@ -129,7 +129,7 @@ final class ForgeLookup extends ReadOnlyTool
                 'category' => [
                     'type' => 'string',
                     'minLength' => 1,
-                    'description' => 'Only issues the core files under this area, in your own words: "rte", "backend ui", "workspaces", "fluid". Matched against the project\'s own category names one word at a time, so a half-remembered name reaches the right area. A word that names several — "backend" — selects all of them and says which. It is the way in for "are there known bugs in the RTE" and "the oldest issues in the backend UI". It answers "has somebody already reported this" too: enumerate the area and read the subjects. Where a system extension key names no area itself, it resolves to the area that holds that extension\'s issues. "impexp" reads "Import/Export (T3D)". A word that names none or several gets every area the project has as its answer. categoriesUsed carries the tracker\'s own spelling of the areas reached, which a report filed by hand has to carry. Pass "*" for the list of areas on its own, which reads no issues.',
+                    'description' => 'Only issues the core files under this area, in your own words: "rte", "backend ui", "workspaces", "fluid". Matched against the project\'s own category names one word at a time, so a half-remembered name reaches the right area. A word that names several — "backend" — selects all of them and says which. It is the way in for "are there known bugs in the RTE" and "the oldest issues in the backend UI". It answers "has somebody already reported this" too: enumerate the area and read the subjects. Where a system extension key names no area itself, it resolves to the area that contains that extension\'s issues. "impexp" reads "Import/Export (T3D)". A word that names none or several gets every area the project has as its answer. categoriesUsed carries the tracker\'s own spelling of the areas reached, which a report filed by hand has to carry. Pass "*" for the list of areas on its own, which reads no issues.',
                 ],
                 'createdBefore' => [
                     'type' => 'string',
@@ -149,7 +149,7 @@ final class ForgeLookup extends ReadOnlyTool
                 'reportedBy' => [
                     'type' => 'string',
                     'minLength' => 1,
-                    'description' => 'Only issues this person filed, by their name rather than a tracker id: "Frank Nägler", or "nägler". This answers "what has this person reported", which query cannot. query matches text, and a name in the text is as often somebody else who wrote it. The tool resolves the name against the core project\'s members. Where they hold no membership, it resolves it against the reporters and assignees of the issues that carry the name. A name that reaches several people resolves to none of them, and the answer says which they were. Pair it with status "all" for everything somebody has ever filed, and with breakdown for the shape of it rather than the first page. involving is the union of this and assignedTo.',
+                    'description' => 'Only issues this person filed, by their name rather than a tracker id: "Frank Nägler", or "nägler". This answers "what has this person reported", which query cannot. query matches text, and a name in the text is as often somebody else who wrote it. The tool resolves the name against the core project\'s members. Where they contain no membership, it resolves it against the reporters and assignees of the issues that carry the name. A name that reaches several people resolves to none of them, and the answer says which they were. Pair it with status "all" for everything somebody has ever filed, and with breakdown for the shape of it rather than the first page. involving is the union of this and assignedTo.',
                 ],
                 'assignedTo' => [
                     'type' => 'string',
@@ -208,7 +208,7 @@ final class ForgeLookup extends ReadOnlyTool
             'query' => Schema::string('The words the search sent to the tracker, so you can ask a set that looks too narrow again in other words. Empty on a read by number and on an enumeration.'),
             'placedAgainst' => Schema::string('The TYPO3 version of the installation the tool placed the names in cites against, so a verdict about a symbol has a version. Empty where the tool found no installation, and then every cited name is unplaced: a statement about this machine and not about the code.'),
             'total' => Schema::integer('How many issues matched in total, of which results carries at most limit. Where the two differ the answer is a page and not the set. A narrower filter reaches more of it, and a bigger limit does not. Zero on a read by number.'),
-            'terms' => Schema::termCounts('What each word of the query reaches on its own, which says which of them emptied the answer. Two class names look alike from here and the tracker may know only one, so the tool reads this rather than guesses. It asks on a miss alone, one read per word. That is why a query holds more than one word and no more than a few. Empty otherwise, and short of the query where the tracker stopped its answers partway through it.'),
+            'terms' => Schema::termCounts('What each word of the query reaches on its own, which says which of them emptied the answer. Two class names look alike from here and the tracker may know only one, so the tool reads this rather than guesses. It asks on a miss alone, one read per word. That is why a query contains more than one word and no more than a few. Empty otherwise, and short of the query where the tracker stopped its answers partway through it.'),
             'categories' => Schema::listOf(Schema::string(), 'Every area the core files its issues under, read from the project itself. You correct a category word that matches none or several from the answer rather than from a second call. Answered where category did not resolve to exactly one area, and where it is "*". Empty otherwise, which says nothing about the project: the project administers the vocabulary and a copy here goes stale.'),
             'categoriesUsed' => Schema::listOf(Schema::string(), 'The categories the category word resolved to, in the tracker\'s own spelling. Empty where the call named none. Empty too where the word matched none, which answers no issues and is a statement about the word rather than about the backlog.'),
             'people' => Schema::listOf(Schema::object([
@@ -217,10 +217,10 @@ final class ForgeLookup extends ReadOnlyTool
                 'name' => Schema::string('The person it resolved to, in the tracker\'s own spelling. Empty where it resolved to nobody, which answers no issues and is a statement about the name rather than about the backlog.'),
                 'id' => Schema::integer('The tracker\'s own user id, which is what it filters by and the only thing it takes. Zero where the name resolved to nobody.'),
                 'candidates' => Schema::listOf(Schema::string(), 'The people the name could have meant, where it reached more than one. A name that reaches two resolves to neither and the tool reads nothing. Two people merged into one backlog is a wrong answer nothing says is wrong. Ask again with one of these. Empty where the name resolved, and where nothing here carries it. That is a name this server cannot place rather than a person who has filed nothing.'),
-            ], ['filter', 'asked', 'name', 'id', 'candidates']), 'What reportedBy, assignedTo and involving resolved to, one entry per name the call carried, in that order. The tool resolves a name against the core project\'s members. Where they hold no membership, it resolves it against the reporters and assignees of the issues that carry the name. Empty where the call passed no name.'),
+            ], ['filter', 'asked', 'name', 'id', 'candidates']), 'What reportedBy, assignedTo and involving resolved to, one entry per name the call carried, in that order. The tool resolves a name against the core project\'s members. Where they contain no membership, it resolves it against the reporters and assignees of the issues that carry the name. Empty where the call passed no name.'),
             'breakdown' => Schema::nullable([
                 'type' => 'object',
-                'description' => 'How the matched set spreads, where breakdown is true. Null otherwise. results carries the rows beside it where the set is complete and holds 50 or fewer.',
+                'description' => 'How the matched set spreads, where breakdown is true. Null otherwise. results carries the rows beside it where the set is complete and contains 50 or fewer.',
                 'properties' => [
                     'read' => Schema::integer('How many issues the counts are over. Equal to total where the read covered the whole set.'),
                     'complete' => ['type' => 'boolean', 'description' => 'Whether that is the whole matched set. False where the bound cut the read. Then the counts are over the first issues read in the order asked for, the oldest or the longest untouched. That is a shape of that end and not of the set. Narrow the filters for the whole one.'],
@@ -231,7 +231,7 @@ final class ForgeLookup extends ReadOnlyTool
                             'count' => Schema::integer(),
                         ], ['name', 'count']), 'The largest buckets first, and by name where two are the same size.'),
                         'withheldBuckets' => Schema::integer('How many further buckets this dimension has, zero where it has none. The tail of an area count is subsystems with one issue each.'),
-                        'withheldCount' => Schema::integer('How many issues those hold together, so the listed buckets and this add up to read.'),
+                        'withheldCount' => Schema::integer('How many issues those contain together, so the listed buckets and this add up to read.'),
                     ], ['dimension', 'buckets', 'withheldBuckets', 'withheldCount']), 'One entry per dimension, always the five.'),
                 ],
                 'required' => ['read', 'complete', 'counts'],
@@ -296,7 +296,7 @@ final class ForgeLookup extends ReadOnlyTool
                 'url' => Schema::string('Where a person reads it.'),
                 'relations' => Schema::listOf(self::relation(), 'The issues the tracker relates this one to, each with its subject, so a row that duplicates something already decided shows without a read. Answered on an enumeration and empty on a search hit, where nothing asked for them.'),
                 'attachments' => Schema::listOf(self::attachment(), 'The files on the issue, which on a report about a render are usually where the evidence is. A report whose evidence is a screenshot is a different candidate to one whose evidence is prose. Answered on an enumeration and empty on a search hit, where nothing asked for them.'),
-                'cites' => self::cites('Read from the subject and the description, which is what the page carries. An enumerated row holds no comment, so a report that names its code only in one cites nothing here. Empty on a search hit, where nothing asks for it.'),
+                'cites' => self::cites('Read from the subject and the description, which is what the page carries. An enumerated row contains no comment, so a report that names its code only in one cites nothing here. Empty on a search hit, where nothing asks for it.'),
                 'reviews' => Schema::listOf(Schema::object(
                     Schema::changeReference('NEW while the change is open, MERGED once it landed, ABANDONED once somebody gave it up: where it stood at the read of the page. Empty where the review server named no state.'),
                     ['change', 'status', 'url'],
@@ -681,7 +681,7 @@ final class ForgeLookup extends ReadOnlyTool
      * URL that reaches it. So which of them is worth an issue read settles here
      * rather than after a read of all of them. The number a reader repeats
      * carries where it points (`D-ANS-103`). Apart from the two answers that
-     * print it so a test can hold it without a tracker.
+     * print it so a test can run it without a tracker.
      *
      * @param array<string, mixed> $relation
      */
@@ -743,7 +743,7 @@ final class ForgeLookup extends ReadOnlyTool
                     'These words matched nothing, which is not that nobody reported it: an issue worded differently is '
                         . 'invisible to a full-text search.',
                     $forge->source() === Forger::HOST
-                        ? 'Forger finds any of the words with their stems, so no word of the query is in any issue it holds.'
+                        ? 'Forger finds any of the words with their stems, so no word of the query is in any issue it contains.'
                         : 'Every word has to be in the same issue, so one word nobody wrote empties the answer whatever '
                             . 'else is in it.',
                 ],
@@ -845,7 +845,7 @@ final class ForgeLookup extends ReadOnlyTool
      * form takes none of this, and neither does the recent end. A caller who
      * ordered by `newest` asks whether a defect has a report already. The
      * choice from the page is the one step that question cannot hand over
-     * (`D-ANS-116`). Apart from `answer()` so a test can hold it without a
+     * (`D-ANS-116`). Apart from `answer()` so a test can run it without a
      * tracker.
      */
     public static function workflow(string $status, string $order): ?string
@@ -855,7 +855,7 @@ final class ForgeLookup extends ReadOnlyTool
         }
 
         return "## What a page of the backlog opens\n"
-            . '`typo3-core-issue-triage` is the workflow a caller holding this page is in, and opening it comes '
+            . '`typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes '
             . 'before deciding anything about a row. Hand the page over rather than choosing from it: triaging a '
             . 'backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is '
             . "yours, read these in order and stop at the first that decides:\n"
@@ -921,7 +921,7 @@ final class ForgeLookup extends ReadOnlyTool
                 },
                 $named !== '' ? $named : 'nothing',
                 $counted['withheldBuckets'] > 0
-                    ? sprintf(' · and %d more holding %d', $counted['withheldBuckets'], $counted['withheldCount'])
+                    ? sprintf(' · and %d more containing %d', $counted['withheldBuckets'], $counted['withheldCount'])
                     : '',
             );
         }
@@ -1192,7 +1192,7 @@ final class ForgeLookup extends ReadOnlyTool
                 . ' somebody changed on many issues at once included, so the comment is the measure of attention.';
         }
         $lines = [...$lines, ...self::rows($answer['results'])];
-        // Under the rows and nowhere else. A breakdown returned above holds no
+        // Under the rows and nowhere else. A breakdown returned above contains no
         // candidates, and the paths that answered nothing have no row to decide.
         $workflow = self::workflow($answer['status'], $order);
         if ($workflow !== null) {

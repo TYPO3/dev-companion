@@ -45,10 +45,10 @@ final class Factory
      * what carries the meaning is the order rather than the number.
      *
      * The index says what all the others are and is the one to take where a
-     * picker takes only one. Below it, what holds whatever the caller works on
-     * is worth more than what holds inside a core checkout alone, `R-AUD-001`.
+     * picker takes only one. Below it, what is true whatever the caller works on
+     * is worth more than what is true inside a core checkout alone, `R-AUD-001`.
      * That audience is the whole of the axis, so a document and a skill that
-     * both hold anywhere stand at the same height.
+     * both are true anywhere stand at the same height.
      */
     private const INDEX_PRIORITY = 1.0;
     private const TRANSFERABLE_PRIORITY = 0.8;
@@ -83,7 +83,7 @@ final class Factory
 
         foreach (Registry::definitions() as $definition) {
             // The two schemas as the SDK spells them. A tool declares them as
-            // JSON Schema and `tests/Contract/` is what holds it to that. The
+            // JSON Schema and `tests/Contract/` is what checks it against that. The
             // shape below is the SDK's read of the same thing, and nothing
             // between here and the tool carries it.
             /** @var array{type: 'object', properties: array<string, mixed>, required: array<string>|null} $inputSchema */
@@ -217,7 +217,7 @@ final class Factory
             $resources[] = new ResourceDefinition(
                 uri: Documents::uri($document['id']),
                 // The id is a path since `D-KNW-058` and a resource name may
-                // not be. The SDK holds a name to alphanumerics, underscores
+                // not be. The SDK limits a name to alphanumerics, underscores
                 // and hyphens, and rejects the definition outright. Only the
                 // URI is free-form, so the separator flattens here and the
                 // address keeps its segments.

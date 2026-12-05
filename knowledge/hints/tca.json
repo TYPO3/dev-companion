@@ -115,14 +115,14 @@
         "since": 13
       },
       {
-        "text": "What the schema of one record type holds is a question of its own, and the answer is not \"the table's columns\": tca-sub-schema. A patch that swaps a table schema for a sub-schema without reading it drops every field the type's showitem does not name, and no core suite reports it.",
+        "text": "What the schema of one record type contains is a question of its own, and the answer is not \"the table's columns\": tca-sub-schema. A patch that swaps a table schema for a sub-schema without reading it drops every field the type's showitem does not name, and no core suite reports it.",
         "since": 13
       }
     ]
   },
   {
     "id": "tca-sub-schema",
-    "title": "What the Schema of One Record Type Holds",
+    "title": "What the Schema of One Record Type Contains",
     "domains": [
       "php"
     ],
@@ -139,7 +139,7 @@
     ],
     "hints": [
       {
-        "text": "A sub-schema holds the columns that record type's showitem names and nothing else. TcaSchemaBuilder::findRelevantFieldsForSubSchema() walks the showitem string, unpacks each --palette-- into the columns its palette names, drops --div-- tabs, and takes only what the columns section also declares. So a column that exists on the table and stands in no type's showitem is in the table schema and in no sub-schema, and code that resolves a field through the sub-schema stops seeing it.",
+        "text": "A sub-schema contains the columns that record type's showitem names and nothing else. TcaSchemaBuilder::findRelevantFieldsForSubSchema() walks the showitem string, unpacks each --palette-- into the columns its palette names, drops --div-- tabs, and takes only what the columns section also declares. So a column that exists on the table and stands in no type's showitem is in the table schema and in no sub-schema, and code that resolves a field through the sub-schema stops seeing it.",
         "since": 13
       },
       {
@@ -180,7 +180,7 @@
       "FormEngine assembles its data through providers registered per form data group in $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['formDataGroup']. The core declares the defaults in typo3/sysext/core/Configuration/DefaultConfiguration.php, but extensions add to them, so which groups and providers your installation really has is what typo3_configuration_lookup with configurationPath SYS/formEngine/formDataGroup answers.",
       "Each provider maps to an array with 'depends' and 'before', both listing other provider classes. That graph is what orders the run, not the order the entries are written in — so the fix for a provider that sees stale data is usually an added dependency, not a change inside the provider class.",
       "A provider that reads merged page TSconfig has to depend on PageTsConfigMerged, or it runs before the TSconfig it reads has been merged.",
-      "DefaultConfiguration.php holds the defaults of TYPO3_CONF_VARS, so an edit there changes behaviour in every installation. Say what changed and why in the patch description.",
+      "DefaultConfiguration.php contains the defaults of TYPO3_CONF_VARS, so an edit there changes behaviour in every installation. Say what changed and why in the patch description.",
       "Registering or reordering a provider is a runtime-configuration change. It is covered by a functional test that renders the form data, not by a unit test of the provider in isolation."
     ]
   },
@@ -205,7 +205,7 @@
     ],
     "hints": [
       {
-        "text": "A TCA type=datetime field that is not nullable never holds SQL NULL. QueryHelper::transformDateTimeToDatabaseValue() writes 0 for an integer column and the empty literal for a native one — '0000-00-00' for dbType=date, '0000-00-00 00:00:00' for datetime, '00:00:00' for time.",
+        "text": "A TCA type=datetime field that is not nullable never contains SQL NULL. QueryHelper::transformDateTimeToDatabaseValue() writes 0 for an integer column and the empty literal for a native one — '0000-00-00' for dbType=date, '0000-00-00 00:00:00' for datetime, '00:00:00' for time.",
         "since": 13
       },
       {
@@ -255,8 +255,8 @@
       "the drag order is not saved"
     ],
     "hints": [
-      "foreign_field is what makes the relation a child table rather than a list of uids: it names the column in the child that holds the parent uid, and the relation is read by querying the child for it. Without foreign_field and without MM the parent column stores a comma-separated list of child uids instead, and each child stays an ordinary record of its table with a lifecycle of its own.",
-      "foreign_table_field names the column in the child that holds the parent table name, and it is what lets one child table serve more than one parent table. It is written on save and added to the read query, so two parent tables sharing a child table without it read each other's rows wherever their uids collide.",
+      "foreign_field is what makes the relation a child table rather than a list of uids: it names the column in the child that contains the parent uid, and the relation is read by querying the child for it. Without foreign_field and without MM the parent column stores a comma-separated list of child uids instead, and each child stays an ordinary record of its table with a lifecycle of its own.",
+      "foreign_table_field names the column in the child that contains the parent table name, and it is what lets one child table serve more than one parent table. It is written on save and added to the read query, so two parent tables sharing a child table without it read each other's rows wherever their uids collide.",
       "foreign_sortby is one of four things that can order the children and it is not the required one. The read resolves foreign_sortby, then foreign_default_sortby, then the child's ctrl sortby, then its ctrl default_sortby; the write consults foreign_sortby and the child's ctrl sortby and nothing else. So a child with a ctrl sortby is ordered and re-ordered with no foreign_sortby at all, while a child carrying only a default_sortby reads in that order and the editor's drag persists nowhere.",
       "The child rows sit on a page, and that page's type decides whether the table may be there. A folder takes any table; a standard page takes pages, sys_category, sys_file_reference and sys_file_collection, plus whatever the installed extensions have added to that list. security.ignorePageTypeRestriction in the child's own ctrl is how a table joins it, and without it DataHandler refuses the record and the new-record wizard does not offer the table.",
       {

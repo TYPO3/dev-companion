@@ -102,4 +102,4 @@ above the caller.
   of declaration are not one question.
 - A tool other than `typo3_project_describe` starts to answer from a root with
   nothing installed below it. Then the two questions have run together and
-  `D-DIS-001`'s second **Assumed** no longer holds.
+  `D-DIS-001`'s second **Assumed** is no longer true.

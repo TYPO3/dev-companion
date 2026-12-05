@@ -148,7 +148,7 @@
         "text": "`reset()` does not clear `bodyContent` on this line either: the property is only ever overwritten by `setBodyContent()`, so every render after the first starts from what the one before it left.",
         "until": 12
       },
-      "This is the state the request holds, not which template produced the body: frontend-page-rendering answers that one, and typo3_rule_lookup(documentId \"core/testing/proving-a-rendering\") is how a rendering is proved."
+      "This is the state the request has, not which template produced the body: frontend-page-rendering answers that one, and typo3_rule_lookup(documentId \"core/testing/proving-a-rendering\") is how a rendering is proved."
     ]
   },
   {
@@ -174,7 +174,7 @@
     ],
     "hints": [
       {
-        "text": "The content of the page arrives as one variable holding the content areas, named by the `contentAs` option and \"content\" by default. A single area is addressed as {content.<identifier>} and rendered with <f:render.contentArea contentArea=\"{content.main}\" />.",
+        "text": "The content of the page arrives as one variable that contains the content areas, named by the `contentAs` option and \"content\" by default. A single area is addressed as {content.<identifier>} and rendered with <f:render.contentArea contentArea=\"{content.main}\" />.",
         "since": 14
       },
       {
@@ -200,7 +200,7 @@
         "since": 14
       },
       {
-        "text": "A declared column holding no content elements is the case that renders empty and reports nothing: the area is there with no records in it, and the ViewHelper answers with the empty string.",
+        "text": "A declared column that has no content elements is the case that renders empty and reports nothing: the area is there with no records in it, and the ViewHelper answers with the empty string.",
         "since": 14
       },
       {
@@ -389,7 +389,7 @@
   },
   {
     "id": "page-group-container",
-    "title": "Which Page Type Holds a Group of Pages",
+    "title": "Which Page Type Contains a Group of Pages",
     "domains": [
       "typoscript"
     ],

@@ -77,7 +77,7 @@
       "backend module rewrites"
     ],
     "hints": [
-      "%env(NAME)% is a YAML placeholder resolved by the core's YamlFileLoader, not a configuration syntax that holds everywhere, and it throws when the variable is unset rather than falling back. It reaches what that loader reads — a site's config.yaml and settings.yaml, the form framework's YAML, an RTE preset — and config/services.yaml resolves the same spelling through Symfony's own container, where the TYPO3: prefix additionally exposes Environment methods rather than the process environment. It does not reach config/system/settings.php or additional.php, which are plain PHP that no YAML loader sees.",
+      "%env(NAME)% is a YAML placeholder resolved by the core's YamlFileLoader, not a configuration syntax that works everywhere, and it throws when the variable is unset rather than falling back. It reaches what that loader reads — a site's config.yaml and settings.yaml, the form framework's YAML, an RTE preset — and config/services.yaml resolves the same spelling through Symfony's own container, where the TYPO3: prefix additionally exposes Environment methods rather than the process environment. It does not reach config/system/settings.php or additional.php, which are plain PHP that no YAML loader sees.",
       "A placeholder already in a site configuration survives the backend module but cannot be introduced there. The module loads config.yaml with imports processed and placeholders left alone, so the raw %env(NAME)% is what is edited, and SiteWriter runs YamlPlaceholderGuard over what comes back, which refuses a placeholder that was not in the file before. A value taken from the environment is therefore put into config.yaml by hand."
     ]
   },
@@ -211,7 +211,7 @@
         "since": 14
       },
       "Every covered line accepts the hash by hand. Enter the new password at the install tool login. The refusal says \"Given password does not match the install tool login password. Calculated hash:\" and carries the hash. Write that hash into BE/installToolPassword in config/system/settings.php.",
-      "The hash travels with the committed config/system/settings.php. Where an agent chose or printed the password, anybody who holds that value opens the install tool of every environment the repository reaches. Change the password before the project is deployed or public, or keep the value out of settings.php as project-configuration-files states.",
+      "The hash travels with the committed config/system/settings.php. Where an agent chose or printed the password, anybody who has that value opens the install tool of every environment the repository reaches. Change the password before the project is deployed or public, or keep the value out of settings.php as project-configuration-files states.",
       {
         "text": "The install tool has four backend modules under System: /module/system/maintenance, /module/system/settings, /module/system/upgrade and /module/system/environment. /typo3/install and /typo3/install.php redirect to /?__typo3_install, the standalone form, which needs the ENABLE_INSTALL_TOOL file and the install tool password.",
         "since": 14

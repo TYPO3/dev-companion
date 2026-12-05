@@ -1,9 +1,9 @@
 ---
 id: R-KNW-072
 title: 'Which interpreter a covered version needs is answerable before anything is installed'
-status: held
+status: tested
 restsOn: [D-KNW-086, D-KNW-091]
-heldBy:
+testedBy:
   - HintsTest::eachCoveredLineCarriesItsOwnFloorAndTestedRange
   - HintsTest::whichInterpreterAVersionNeedsIsAnsweredFirst
   - SkillTest::anInstallationIsBuiltInDependencyOrder

@@ -67,7 +67,7 @@ two disagree.
 
 - That the session called the server this checkout builds. The two commits are
   on `main` and predate the report, and nothing records what that working tree
-  held at 21:06.
+  contained at 21:06.
 - That one session wrote it. The report credits the server with the PHP finding
   and reports the same finding as read from a file. That is one account rather
   than two runs, and [judging.md](../../documentation/records/judging.rst)

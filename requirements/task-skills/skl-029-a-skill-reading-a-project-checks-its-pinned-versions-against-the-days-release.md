@@ -1,8 +1,8 @@
 ---
 id: R-SKL-029
 title: "A skill reading a project checks its pinned versions against the day's release"
-status: held
-heldBy:
+status: tested
+testedBy:
   - SkillTest::everySkillThatReadsAPinChecksItAgainstTheDaysRelease
 ---
 
@@ -36,7 +36,7 @@ The maintainer's instruction of 2026-08-29, and the session behind
 That session had the task to take an extension's dependencies to their newest
 versions. It found no skill that covers the build those versions sit in.
 
-## Held by
+## Tested by
 
 - `SkillTest::everySkillThatReadsAPinChecksItAgainstTheDaysRelease`, over the
   three skills whose task reads a pin. That is the asset build for the Node and

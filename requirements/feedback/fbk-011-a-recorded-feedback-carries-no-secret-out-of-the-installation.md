@@ -1,9 +1,9 @@
 ---
 id: R-FBK-011
 title: 'A recorded feedback carries no secret out of the installation'
-status: held
+status: tested
 restsOn: [D-FBK-019]
-heldBy:
+testedBy:
   - FeedbackTest::aLongBase64ValueIsTakenOutAndAWordIsNot
   - FeedbackTest::aPasswordInADatabaseUrlGoesWithoutTheHostGoingWithIt
   - FeedbackTest::aValueGoesAndTheNameThatSaysWhatItWasStays
@@ -46,7 +46,7 @@ key, once each. The file says once. Its query names the argument and
 recorded it, `77d242b`, says the same. So the second field is a place the value
 could go rather than one it went.
 
-## Held by
+## Tested by
 
 `Channel::record()` reads every field a feedback comes from before it writes any
 of them, and `Redaction` says what counts as a credential. That is a hexadecimal
@@ -61,8 +61,8 @@ where the value came from. They say that a value the installation keeps secret
 is not part of it. That is what asks the session not to paste one in the first
 place, and it is what the residue below rests on.
 
-Not guarded, and left to the words of the fields to carry. A base64 value with a
+Untested, and left to the words of the fields to carry. A base64 value with a
 `/` in it, which the corpus showed looks the same as a class path. base64url and
 the JWTs made of it, whose `-` and `_` run into every changelog identifier. A
 short secret on its own, with no name beside it and no shape to know it by. A
-session that does not paste them is what holds those.
+session that does not paste them is what protects those.

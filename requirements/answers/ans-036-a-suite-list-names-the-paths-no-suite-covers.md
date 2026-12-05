@@ -1,9 +1,9 @@
 ---
 id: R-ANS-036
 title: 'A suite list names the paths no suite covers'
-status: held
+status: tested
 restsOn: [D-GUI-022]
-heldBy:
+testedBy:
   - HintsTest::aCallWhoseEveryPathReachesASuiteNamesNoUncoveredPath
   - HintsTest::aPathNoSuiteCoversIsNamedInTheAnswer
 ---
@@ -29,11 +29,11 @@ as coverage". Judged on 2026-08-27 as
 That entry is also where the two halves the same report asked of
 `typo3_task_guide` got declined and queued.
 
-## Held by
+## Tested by
 
 `typo3_test_run_guide` is the carrier, as the one answer here that a caller
 narrows with the files it changed.
-`aCallWhoseEveryPathReachesASuiteNamesNoUncoveredPath` holds the bound. Where
+`aCallWhoseEveryPathReachesASuiteNamesNoUncoveredPath` checks the bound. Where
 every path reached a suite there is nothing to name, and the sentence would be
 noise. That is
 [`D-ANS-074`](../../decisions/answers/ans-074-a-path-narrowed-suite-list-names-what-it-withheld.md)'s

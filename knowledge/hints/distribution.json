@@ -69,7 +69,7 @@
         "text": "Shipping the site configuration from the development extension does not save that edit. Initialisation/Site/ is read only where the same package's own data file was imported in the same run, so a package carrying that directory alone has it copied nowhere and says nothing about it.",
         "since": 13
       },
-      "A development-only extension is where the demo page object lives without being released: a second package in the same repository, required through a Composer path repository in the root manifest, holding that page object and the template it renders and nothing the released extension needs.",
+      "A development-only extension is where the demo page object lives without being released: a second package in the same repository, required through a Composer path repository in the root manifest, with that page object and the template it renders and nothing the released extension needs.",
       "Its directory does not decide its extension key. extra.typo3/cms.extension-key in its own composer.json is what names it, and a Composer installation reads its package list from the artefact typo3/cms-composer-installers writes rather than from a directory listing.",
       {
         "text": "A classic installation falls back to the directory's own name where that key is missing, which is the one place the directory decides anything.",
@@ -79,8 +79,8 @@
         "text": "A classic installation refuses a typo3-cms- package that carries no such key, with exception 1348146451.",
         "since": 14
       },
-      "Keeping that directory out of the release is two lists rather than one. An export-ignore attribute in .gitattributes takes it out of git archive, and so out of the source archive a git host builds and Composer installs from; what the TER artefact holds is decided by Tailor's conf/ExcludeFromPackaging.php and never by that attribute, which is extension-ter-release.",
-      "fresh-instance-seeding is the other half of an empty installation, the ways a package fills one with content. site-sets is what a set may hold and how a site takes one up."
+      "Keeping that directory out of the release is two lists rather than one. An export-ignore attribute in .gitattributes takes it out of git archive, and so out of the source archive a git host builds and Composer installs from; what the TER artefact contains is decided by Tailor's conf/ExcludeFromPackaging.php and never by that attribute, which is extension-ter-release.",
+      "fresh-instance-seeding is the other half of an empty installation, the ways a package fills one with content. site-sets is what a set may contain and how a site takes one up."
     ]
   },
   {
@@ -209,10 +209,10 @@
       },
       "Once content exists, the console's impexp export writes the artifact and impexp import reads it back — which is also the way in for the first build, where there is nothing to export yet and hand-writing T3D is not an option: seed with DataHandler, then export.",
       "impexp:export takes one --table per table, and a custom table nobody named is missing from the export without a word: typo3 impexp:export --table=tt_content --table=tx_myext_product.",
-      "Images do not come along with the reference: --include-related=sys_file is what admits the sys_file record, and the bytes hang off that record rather than off the sys_file_reference. Naming sys_file under --table admits nothing, because a page tree holds no sys_file rows. The reference table still has to be named as well, under --table or under --include-related, and --include-related=sys_file_metadata is what brings the alt texts and titles with it.",
+      "Images do not come along with the reference: --include-related=sys_file is what admits the sys_file record, and the bytes hang off that record rather than off the sys_file_reference. Naming sys_file under --table admits nothing, because a page tree contains no sys_file rows. The reference table still has to be named as well, under --table or under --include-related, and --include-related=sys_file_metadata is what brings the alt texts and titles with it.",
       "Where the bytes then go is --save-files-outside-export-file: beside the export instead of base64 inside it, into a directory named after the file plus .files, each under its own sha1. That is the shape for an artifact that is committed. The import picks that directory up whenever it sits next to the file, extension:setup included, and reuses a file the target storage already has under the same identifier and hash rather than duplicating it.",
       "The export keeps the basename of the filename argument and drops the rest: EXT:my_package/Initialisation/data becomes data, and the file lands in the default import-export folder below fileadmin. Nothing rejects the path that was dropped, and the success message names where the file went. A package artifact is moved into place afterwards, its .files directory with it. EXT:<key>/Initialisation/data.xml is the form that works for impexp:import, which resolves its argument through GeneralUtility::getFileAbsFileName().",
-      "impexp:export answers [OK] whatever it left out, so the artifact is what says whether it worked. A correct one has a files_fal section beside header and records, and its .files directory holds one file per image.",
+      "impexp:export answers [OK] whatever it left out, so the artifact is what says whether it worked. A correct one has a files_fal section beside header and records, and its .files directory contains one file per image.",
       "impexp-import-placement is the other half, for a file being read back rather than written: what decides the page an imported record lands on."
     ]
   },

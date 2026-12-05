@@ -272,7 +272,7 @@ An added parameter is one, an optional parameter included. A public or protected
 method on a class that is not final is an override point. Every subclass that
 declares the old signature fatals as it loads.
 
-- The obligation exists because a subclass can override the member. It holds
+- The obligation exists because a subclass can override the member. It applies
   even where nobody has found an override. `Breaking-101133` files a changed
   parameter of `IconFactory->getIcon()` against "custom extensions extending the
   method". `Breaking-110218` declares `LogRecord` final and calls the affected

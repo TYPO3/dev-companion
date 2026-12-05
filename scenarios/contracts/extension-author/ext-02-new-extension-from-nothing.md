@@ -2,8 +2,8 @@
 
 **Environment:** `E-SITE`, in a project where the new extension will live
 under `packages/`, beside the one that environment already carries ·
-**Contract:** `held` — `R-SCO-001`, `R-SCO-002`
-**Held by:** `ScopeTest::workOnAProjectExtensionIsRecognizedAsOutsideTheCore`,
+**Contract:** `met` — `R-SCO-001`, `R-SCO-002`
+**Tested by:** `ScopeTest::workOnAProjectExtensionIsRecognizedAsOutsideTheCore`,
 `CatalogTest::aDomainIsDerivedForAFileThatDoesNotExistYet`,
 `IconLookupTest::everyAnswerSaysTheIdentifiersAreTheBackendRegistrys`
 

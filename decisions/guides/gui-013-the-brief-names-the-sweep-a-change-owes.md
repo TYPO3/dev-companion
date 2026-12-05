@@ -39,7 +39,7 @@ again sits inside the step the reader has just exempted itself from.
   caller has already taken.
 - Half of the report has its answer as it stands. `omittedHints` came back `[]`
   and the brief printed `HINTS_COMPLETE` verbatim beside it. So the sentence
-  step 4 sends the caller to read was in the answer the session held.
+  step 4 sends the caller to read was in the answer the session had.
 - That misread has a sighting already.
   [`D-FBK-018`](../feedback/fbk-018-a-strength-is-evidence-about-a-boundary-not-about-a-decision.md)
   records a session on 2026-08-14 that quoted `"omittedHints": []` and then
@@ -54,7 +54,7 @@ again sits inside the step the reader has just exempted itself from.
 ## Decided
 
 - **Step 2 of the ladder, delivery.** The rule exists, it is correct, and it is
-  in no answer the caller holds at the moment the task changes shape.
+  in no answer the caller has at the moment the task changes shape.
 - **Queued rather than closed on the spot.** The change is a sentence in
   `src/Tool/TaskGuide.php` and a clause in a published skill, which
   [judging.rst](../../documentation/records/judging.rst) reviews rather than
@@ -98,9 +98,9 @@ again sits inside the step the reader has just exempted itself from.
 Both placements stand. The sweep sits in the checklist of every brief whose
 change type produces a change. A brief that changes nothing names it beside what
 it already leaves out. Each **Wrong if** is about what a session does with a
-line it now holds.
+line it now has.
 
 On 2026-08-24 a session skipped the sweep on a core patch and reported it, and
 the first did not fire. It never ran the guide again after the ask to rework the
-change, so the placement was never in a brief it held. That tests the call
-rather than the line, and `D-SKL-072` is where it went.
+change, so the placement was never in a brief it had. That tests the call rather
+than the line, and `D-SKL-072` is where it went.

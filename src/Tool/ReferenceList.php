@@ -32,7 +32,7 @@ final class ReferenceList extends ReadOnlyTool
 
     public static function description(): string
     {
-        return 'List the worked examples the TYPO3 core ships of its own conventions, and what each one is a reference for. That is the theme extension, the styleguide, the Extbase fixture extension, the content element render, the browser test suite, the static analysis setup. Read one of these before you invent a layout or a test harness. They are the version-correct form of what a convention describes, and they pass today. Every hint here is a summary of one. Paths are relative to a core checkout; where the answer names a Composer package, an installation that has it holds the same files below vendor/.';
+        return 'List the worked examples the TYPO3 core ships of its own conventions, and what each one is a reference for. That is the theme extension, the styleguide, the Extbase fixture extension, the content element render, the browser test suite, the static analysis setup. Read one of these before you invent a layout or a test harness. They are the version-correct form of what a convention describes, and they pass today. Every hint here is a summary of one. Paths are relative to a core checkout; where the answer names a Composer package, an installation that has it contains the same files below vendor/.';
     }
 
     public static function inputSchema(): array

@@ -1,9 +1,9 @@
 ---
 id: R-SKL-008
 title: 'A task skill does not run without the server it came from'
-status: held
+status: tested
 restsOn: [D-EVI-002]
-heldBy:
+testedBy:
   - SkillTest::theBaseStopsTheTaskWhenTheServerIsNotConnected
 ---
 
@@ -30,8 +30,8 @@ Sessions that ran the installed skills against an unconnected server and
 returned a full answer regardless, repeatedly and without either side aware of
 it (2026-07-31).
 
-## Held by
+## Tested by
 
-- `SkillTest::theBaseStopsTheTaskWhenTheServerIsNotConnected`, which holds the
+- `SkillTest::theBaseStopsTheTaskWhenTheServerIsNotConnected`, which checks the
   precondition in `skills/base.md` and therefore in every published copy. That a
-  session stops is not guarded, and will not be; see `D-EVI-002`.
+  session stops is untested, and will not be; see `D-EVI-002`.

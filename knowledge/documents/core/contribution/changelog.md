@@ -60,7 +60,8 @@ entry a review may ask for, as part of review readiness. A `BUGFIX` owes none, a
 - Nobody deletes an entry from a younger branch. That is why `main` carries a
   directory per maintained line.
 - The third example in `Howto.rst` names a directory and then says the branch
-  does not have it. The rule its other two examples state is the one that holds.
+  does not have it. The rule its other two examples state is the one that is
+  true.
 
 ## What a Changelog File Is Called
 
@@ -103,8 +104,8 @@ entry a review may ask for, as part of review readiness. A `BUGFIX` owes none, a
 - `./Build/Scripts/runTests.sh -s checkRst` runs
   `Build/Scripts/validateRstFiles.php` over the whole changelog tree. It names
   the piece each file lacks.
-- `./Build/Scripts/runTests.sh -s checkExtensionScannerRst` holds a matcher to
-  the changelog file it names, in that direction only.
+- `./Build/Scripts/runTests.sh -s checkExtensionScannerRst` checks a matcher
+  against the changelog file it names, in that direction only.
 - Neither reports which of the four types the change owes. A wrong type passes
   every suite, so only a review can catch it.
 - `./Build/Scripts/runTests.sh -s checkRstRenderingSingle core` renders the

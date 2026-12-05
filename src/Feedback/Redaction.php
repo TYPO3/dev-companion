@@ -42,7 +42,7 @@ namespace TYPO3\DevCompanion\Feedback;
  * - The password in a URL that carries one, `mysqli://user:…@host`. A database
  *   DSN out of an installation, which is one string and not an assignment.
  *
- * **What it does not catch on purpose**, so that what holds is readable without
+ * **What it does not catch on purpose**, so that what it catches is readable without
  * a read of the code. A base64 value with `/` in it, which the corpus showed
  * looks the same as a class path. base64url and the JWTs that consist of it,
  * whose `-` and `_` run into every changelog identifier. And a short secret on

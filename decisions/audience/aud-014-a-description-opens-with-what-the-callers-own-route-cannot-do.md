@@ -13,8 +13,8 @@ coveredBy:
 tool's description opens with what that route cannot do.**
 
 [`D-AUD-013`](aud-013-a-competing-route-is-corrected-where-it-is-written.md)
-changed no surface of this server, because the one session on record had held
-both routes and taken the tool. Its first **Wrong if** has since happened.
+changed no surface of this server, because the one session on record had both
+routes and taken the tool. Its first **Wrong if** has since happened.
 
 ## Evidence
 
@@ -46,8 +46,8 @@ both routes and taken the tool. Its first **Wrong if** has since happened.
   recipe that promises the same thing.
 - The feedback is **queued** rather than closed on the spot, because the change
   is in `src/`.
-  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-holds-the-evidence-makes-the-change.md)
-  keeps that half of the line whatever the judging run holds.
+  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-has-the-evidence-makes-the-change.md)
+  keeps that half of the line whatever the judging run has.
 - The surface is the description. Rejected: the feedback's other option, a
   `doesNotCover` entry that declares the `curl` route the intended one. The tool
   passes the bot protection and tells a miss from a refusal, so a boundary drawn
@@ -58,7 +58,7 @@ both routes and taken the tool. Its first **Wrong if** has since happened.
 - The priority is `normal`, which is what `D-AUD-013` set the other half at on
   what the file is. This is the same file with a measured failure behind it
   rather than a predicted one.
-- Nothing holds it, so no requirement exists. The assertion would have to be
+- No test checks it, so no requirement exists. The assertion would have to be
   that one sentence of one description says what a file in another repository
   leaves out. A check that reads for that is a keyword the next rewrite moves.
 
@@ -86,7 +86,7 @@ both routes and taken the tool. Its first **Wrong if** has since happened.
 ## Since then
 
 A second tool lost to the same file, and it is the one the `instructions` name
-second. A session held the core's `AGENTS.md` in context and never called
+second. A session had the core's `AGENTS.md` in context and never called
 `typo3_task_guide`, whose schema it had loaded. So this is not a single case,
 and what the two share is a file read into every session in a core checkout.
 

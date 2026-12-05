@@ -35,13 +35,13 @@ hundreds. So what a reader cannot resolve from it is not resolvable at all.
 
 ## Decided
 
-- The rule is in `AGENTS.md` under the names section, because it holds for every
-  name this repository writes and not only for a test.
+- The rule is in `AGENTS.md` under the names section, because it is true for
+  every name this repository writes and not only for a test.
 - `Prose::names()` is the count and `bin/cli prose:check` prints it beside the
   titles, worst first. Nothing fails on it. A long name can be the honest one,
   and a rename driven by a counter produces a name that satisfies the counter.
 - Twelve words is where the report names a name, two past what the corpus reads
-  at. The number is a threshold on a report and not a limit anything holds.
+  at. The number is a threshold on a report and not a limit anything enforces.
 - The joins are a closed list, so the count is what somebody can look up rather
   than a heuristic that changes with the corpus.
 
@@ -58,6 +58,6 @@ hundreds. So what a reader cannot resolve from it is not resolvable at all.
 - The count falls while the names get worse — a claim dropped out of the name
   and never written into the docblock. The join is what the count covers, and
   nothing reads what replaced it.
-- A test genuinely holds two claims often enough that the rule reads as an
+- A test genuinely checks two claims often enough that the rule reads as an
   obstacle. Then the second claim was a second test, and this entry is what says
   so.

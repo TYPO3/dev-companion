@@ -23,7 +23,7 @@ changelog.
 
 - `feedback/2026-08-18-074350` reports a session that never asked, on the
   assumption that a changelog query would not reach the change. The assumption
-  holds, and for a reason no query shape fixes: there is no entry.
+  is true, and for a reason no query shape fixes: there is no entry.
 - The change is real and is a v14 one.
   `fluid_styled_content/Configuration/TypoScript/Helper/ContentElement.typoscript`
   carries `dataProcessing { 1770716912 = record-transformation }` in
@@ -108,13 +108,13 @@ A hint of its own fills the gap rather than a statement added to the neighbour.
 A caller with the exception and one who asks about template roots share the
 entry point and nothing else.
 
-The first **Wrong if** does not hold. The older major registers the processor
-too, and what the newer ones add is the wire-up, which is what the bound says.
-The second holds and the statement survives it. It states the rule as every
-field the schema declares a capability for and gives the core's list as what
-that comes to.
+The first **Wrong if** is not true. The older major registers the processor too,
+and what the newer ones add is the wire-up, which is what the bound says. The
+second is true and the statement survives it. It states the rule as every field
+the schema declares a capability for and gives the core's list as what that
+comes to.
 
-Both **Assumed** hold. The reported failure is a property of the transformation
-rather than of that row. The date fields are the same trap the other way round.
-Two failures the judgement did not know about are in the hint, because both come
-before the exception a caller would arrive with.
+Both **Assumed** are true. The reported failure is a property of the
+transformation rather than of that row. The date fields are the same trap the
+other way round. Two failures the judgement did not know about are in the hint,
+because both come before the exception a caller would arrive with.

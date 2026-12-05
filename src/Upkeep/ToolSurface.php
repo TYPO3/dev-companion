@@ -21,7 +21,7 @@ use TYPO3\DevCompanion\Tool\Source;
  * and it is one of two things. What a filled answer looks like usually needs an
  * installation to call, so it comes from a record and no check reads it. Each
  * of the two commands carries the other's half over untouched, which is what
- * lets one file hold both. Where a tool's answers read nothing an installation
+ * lets one file contain both. Where a tool's answers read nothing an installation
  * contains, that half derives here instead and falls inside the same check as
  * the fields above it. `ToolCalls::derived()` is the set and what measured it.
  */
@@ -144,7 +144,7 @@ final class ToolSurface
      * The derived half is the other case and comes from here rather than
      * carries over. Eight tools read nothing an installation contains, so their
      * answers follow from the registry and `knowledge/` the way the fields
-     * above them do. That is what puts them inside what `tools:check` holds —
+     * above them do. That is what puts them inside what `tools:check` checks —
      * `ToolCalls::derived()` is the set and why.
      *
      * @return array<string, string>
@@ -171,7 +171,7 @@ final class ToolSurface
      * Both `tools:index` and `tools:record` write the surface and then delete
      * what is not in what they wrote. So the other removes a page only one of
      * them knows about. There is one list of them and both read it. The
-     * initialize page is here because the same check holds it.
+     * initialize page is here because the same check checks it.
      *
      * @return array<string, string>
      */
@@ -497,7 +497,7 @@ final class ToolSurface
     }
 
     /**
-     * What a list holds, or the object itself. A field that is a value has
+     * What a list contains, or the object itself. A field that is a value has
      * nothing below it.
      *
      * @param array<string, mixed> $field

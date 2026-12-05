@@ -117,7 +117,7 @@ the checkout.
   `.checkouts/main` at 15.0.0-dev and over the same page. 14 of the 25 issues
   read whole cite something, which is the count the read above made by hand. 12
   of the 25 rows do, three above the 9 a row's subject and description carry.
-  The verdicts hold too: #61923's `makeCategorizable` and #72962's
+  The verdicts are true too: #61923's `makeCategorizable` and #72962's
   `DatabaseConnection` answer not shipped, #63810's
   `TypoScriptFrontendController::setSysLastChanged` answers not shipped on
   `main`, and #78546's `\Vendor\Ext\…` answers unplaced.
@@ -160,14 +160,14 @@ the checkout.
 ## Assumed
 
 - One session, which reported the cost twice — once as the gap and once as the
-  shape to build it in. The corpus holds no second triage and a session files
+  shape to build it in. The corpus has no second triage and a session files
   nothing unprompted, so that is one report rather than a rate.
 - That a name a report gives bare means the class an installed package ships
-  under it. The page read on 2026-08-27 holds the counter-case already:
-  `Example` belongs to an example extension and matches two core test fixtures.
-- That a caller on a triage of the core backlog stands in a tree that holds the
-  core. That is a checkout for a contributor, and `vendor/` for everybody else.
-  Both are `Source::Packages`.
+  under it. The page read on 2026-08-27 has the counter-case already: `Example`
+  belongs to an example extension and matches two core test fixtures.
+- That a caller on a triage of the core backlog stands in a tree that contains
+  the core. That is a checkout for a contributor, and `vendor/` for everybody
+  else. Both are `Source::Packages`.
 
 ## Wrong if
 

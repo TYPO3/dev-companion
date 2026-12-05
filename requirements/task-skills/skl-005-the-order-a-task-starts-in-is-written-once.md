@@ -1,9 +1,9 @@
 ---
 id: R-SKL-005
 title: 'The order a task starts in is written once'
-status: held
+status: tested
 restsOn: [D-EVI-003, D-SKL-003, D-SKL-004, D-SKL-034, D-SKL-037]
-heldBy:
+testedBy:
   - InstallerTest::codexInstallAndUpdateTrackTheirSkillsCentrally
   - SkillTest::anAssessmentAsksBeforeItJudgesAndSaysWhatItDidNotAsk
   - SkillTest::everySkillStartsFromTheBaseBeforeItsOwnEvidence
@@ -92,8 +92,8 @@ class that implements it and the one it inherits from. That is the step after
 the lookups rather than in place of them. What it replaces is a change to the
 code until it works. What it settles is what this installation does and never
 what TYPO3 supports. So a finding says the question stays unsettled beyond the
-installed version, and an answer built on the read names the version it holds
-for. The base names both dispositions, because a session that has to produce
+installed version, and an answer built on the read names the version it applies
+to. The base names both dispositions, because a session that has to produce
 working markup cannot write a finding.
 
 It also names the three things a finding can rest on. That is a file read at its

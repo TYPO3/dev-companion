@@ -1,7 +1,7 @@
 # SITE-03 — Something behaves differently than documented
 
-**Environment:** `E-SITE` · **Contract:** `held`
-**Held by:** `ScopeTest::anUnconsultedConfigurationPathIsNotReportedAsAbsent`,
+**Environment:** `E-SITE` · **Contract:** `met`
+**Tested by:** `ScopeTest::anUnconsultedConfigurationPathIsNotReportedAsAbsent`,
 `ProjectTest::whatAnExtensionRegistersIsReadFromItsOwnFiles`,
 `Typo3CliTest::aDdevProjectThatIsNotRunningIsReported`,
 `ConfigurationLookupTest` in full,

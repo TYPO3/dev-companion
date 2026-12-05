@@ -103,8 +103,7 @@ What adoption would cost
 ------------------------
 
 * ``typo3://`` **reserved as a whole.** Both trees move to a scheme of this
-  server's own. That is a rename in ``ResourceHandler`` and ``Documents``, which
-  hold the two prefixes. It is also a rename in every sentence that names the
+  server's own. That is a rename in ``ResourceHandler`` and ``Documents``, which contain the two prefixes. It is also a rename in every sentence that names the
   URI, in ``Factory``, ``Installer``, ``Result\Schema`` and several tool
   schemas.
 

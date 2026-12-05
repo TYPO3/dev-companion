@@ -70,12 +70,13 @@ kinds of change as well. So a review fell through to the patch checklist.
 
 ## Since then
 
-The statement holds and the enum was one value short of it: a task that changes
-nothing is not only a review. A session that booted a Composer project from a
-fresh clone had no value to state, and `unknown` gave it this skeleton. That is
-the patch checklist, reached from the other side. `D-GUI-008` is where that
-lands. It takes the mechanism this entry established and keeps the skeletons
-apart. "report what the review did not reach" is a step a boot does not take.
+The statement is true and the enum was one value short of it: a task that
+changes nothing is not only a review. A session that booted a Composer project
+from a fresh clone had no value to state, and `unknown` gave it this skeleton.
+That is the patch checklist, reached from the other side. `D-GUI-008` is where
+that lands. It takes the mechanism this entry established and keeps the
+skeletons apart. "report what the review did not reach" is a step a boot does
+not take.
 
 The second **Assumed** met its instance and is half true. A caller who states a
 type and describes a review can be a reviewer who names the type of the patch

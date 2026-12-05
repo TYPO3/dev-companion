@@ -9,7 +9,7 @@ use Mcp\Schema\JsonRpc\Request;
 
 /**
  * `skills/get` of the Skills extension: one skill's entry, by the URI of its
- * body. A host calls it for a URI it holds without the list, and to refresh an
+ * body. A host calls it for a URI it contains without the list, and to refresh an
  * entry whose manifest a read no longer matches.
  */
 final class SkillGetRequest extends Request

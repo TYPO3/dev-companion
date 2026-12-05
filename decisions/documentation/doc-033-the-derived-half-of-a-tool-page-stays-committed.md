@@ -24,7 +24,7 @@ the question. What decides it is what a reader takes the lines for.
   and every one of those touched the derived half. Nine touched the recorded
   half as well. So eighteen commits' entire documentation change lay in the
   derived half, and a generation would have left them with none.
-- The diff comes from a command rather than a choice. `ToolSurfaceTest` holds
+- The diff comes from a command rather than a choice. `ToolSurfaceTest` checks
   every page to the registry, so a commit that rewrites a description and leaves
   the page as it is fails `composer ci`. Nobody types these lines and nobody can
   skip them.

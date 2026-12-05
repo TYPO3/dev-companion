@@ -64,7 +64,7 @@ final class SiteTest extends TestCase
 
     /**
      * Whether a link written in one directory of the copy lands outside it,
-     * written out rather than asked of `Site`. This holds where the links
+     * written out rather than asked of `Site`. This test checks where the links
      * point, and a resolver borrowed from the code under test would assert that
      * the code agrees with itself.
      */
@@ -337,7 +337,7 @@ final class SiteTest extends TestCase
      */
     #[Decision('D-DOC-073')]
     #[Test]
-    public function noBoldTextHoldsALiteral(): void
+    public function noBoldTextContainsALiteral(): void
     {
         $source = Paths::root() . '/' . Site::SOURCE;
         $pages = Finder::create()->files()->in($source)->notPath('server/tools')->name('*.rst')->sortByName();
@@ -364,7 +364,7 @@ final class SiteTest extends TestCase
      * the ones this corpus writes are of the form *the todo is a claim*.
      *
      * `server/tools/` is not read. `ToolSurface` and `ToolAnswers` write those
-     * pages and `bin/cli tools:check` holds them. What heads a recorded answer
+     * pages and `bin/cli tools:check` checks them. What heads a recorded answer
      * there is the case it is of.
      */
     #[Decision('D-DOC-032')]

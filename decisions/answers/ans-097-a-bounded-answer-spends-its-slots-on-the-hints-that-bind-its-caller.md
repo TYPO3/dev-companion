@@ -64,9 +64,9 @@ of paths, and there the same hint takes a place from one that binds the caller.
   queue with it. `site-setting` matched weakly on the bare `setting` in its
   `matchWeak`. That is what that field is for: a word that names a subject and
   not the work. Each of its four checklist items arrived with the condition it
-  holds under in front. A gate on a weak intent by the paths is what the report
-  asks for. It would suppress a correct conditional item whenever a caller named
-  a subset of the files the task touches.
+  applies under in front. A gate on a weak intent by the paths is what the
+  report asks for. It would suppress a correct conditional item whenever a
+  caller named a subset of the files the task touches.
 
 ## Assumed
 
@@ -100,4 +100,4 @@ two above it do not, because both turn on a later caller's report.
 
 What the tier demotes is what the notice above a block has something to say
 about, so the order and the notice answer one question. The rule that nothing
-tells the two outside-core scopes apart holds for both.
+tells the two outside-core scopes apart is true for both.

@@ -1,8 +1,8 @@
 ---
 id: R-FBK-009
 title: 'A todo is worked from what was read'
-status: held
-heldBy:
+status: tested
+testedBy:
   - TodoTest::everyTodoIsHandedWithThePageThatSaysHowOneIsWorked
 ---
 
@@ -39,8 +39,8 @@ blocked, so one left in place goes to every session behind it.
 Nothing can check that the read happened. A todo worked from the checkouts has
 exactly the shape of one worked from memory, and what this repository produces
 goes into use unchecked. That is a statement in `knowledge/`, a skill in
-somebody else's project, a requirement that holds the next author. So the demand
-is that the procedure exists and travels with the todo rather than waits for a
+somebody else's project, a requirement the next author reads. So the demand is
+that the procedure exists and travels with the todo rather than waits for a
 lookup. `bin/cli todo:next` prints the pointer with every todo it hands over.
 
 ## From
@@ -50,8 +50,8 @@ order, what a finished todo leaves behind. How a session works one had a
 description nowhere, which left the read and the research to whatever the
 session brought with it.
 
-## Held by
+## Tested by
 
-- `TodoTest::everyTodoIsHandedWithThePageThatSaysHowOneIsWorked`, which holds
+- `TodoTest::everyTodoIsHandedWithThePageThatSaysHowOneIsWorked`, which checks
   `Todo::PROCEDURE`, the page it names and the line `bin/cli todo:next` prints
-  to each other. That a session read it is not guarded and cannot be.
+  to each other. That a session read it is untested and cannot be.

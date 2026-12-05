@@ -6,7 +6,7 @@ status: open
 coveredBy:
   - ProjectTest::aCheckoutWhoseLockedPackagesAreNotOnDiskIsToldWhatInstallsThem
   - ProjectTest::theAnswerNamesThePackagesTheInstallAndTheLockDisagreeOn
-  - ProjectTest::theInstallIsHeldAgainstTheLockPackageByPackage
+  - ProjectTest::theInstallIsCheckedAgainstTheLockPackageByPackage
 ---
 
 # D-ANS-102 — The project answer says whether the installed tree matches the lock
@@ -70,7 +70,7 @@ caller's own change never touched.
 - Not the autoload drift `feedback/archive/2026-08-07-130007` reported: a PSR-4
   mapping added to `composer.json` leaves the two package lists identical.
   Whether one field carries both is the todo's to settle.
-- Nothing holds this yet, so it carries no `coveredBy`. The test arrives with
+- No test checks this yet, so it carries no `coveredBy`. The test arrives with
   the change.
 
 ## Assumed

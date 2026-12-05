@@ -69,7 +69,7 @@ somebody remembered to write.
 - Three fields are enough for a caller to choose between two documents about one
   subject. The case that disproves it is two whose descriptions read alike.
 - A `whenToUse` written once stays true. Nothing measures it. It is prose in a
-  file the corpus keeps rather than in a copy somebody else holds, so a visit
+  file the corpus keeps rather than in a copy somebody else has, so a visit
   corrects it.
 
 ## Wrong if

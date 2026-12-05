@@ -26,7 +26,7 @@ final class Ter
     /**
      * What the registry accepts as an extension key, in its own words. The
      * pattern and the two lengths the `/extension/{key}/versions` route
-     * declares. Held here so a composer package name, which carries a slash and
+     * declares. Kept here so a composer package name, which carries a slash and
      * a dash, gets the answer "wrong kind of name". Not a read the host answers
      * `400` to.
      */
@@ -117,7 +117,7 @@ final class Ter
      * The extensions that match a query, in the order the registry ranks them.
      *
      * `filter[search]` is the parameter the list route reads. A `q` beside it
-     * is ignored, and the route then answers every extension it holds.
+     * is ignored, and the route then answers every extension it contains.
      * `current` is the newest version, null where nothing is uploaded under
      * the key.
      *

@@ -7,7 +7,7 @@ namespace TYPO3\DevCompanion\Upkeep;
 /**
  * Every tool driven once on a hit and once on a miss, as arguments.
  *
- * Two things read this and they need the same table. `ToolContractTest` holds
+ * Two things read this and they need the same table. `ToolContractTest` checks
  * every answer to the schema its tool declares, and `bin/cli tools:record`
  * writes down what a filled answer looks like. A second table would drift, and
  * the record would then illustrate calls nothing validates. It lives in
@@ -304,7 +304,7 @@ final class ToolCalls
                 'table' => 'tx_acme_events_event',
                 'count' => true,
             ]],
-            'records: what one column holds' => ['typo3_record_lookup', [
+            'records: what one column contains' => ['typo3_record_lookup', [
                 'table' => 'tx_acme_events_event',
                 'groupBy' => 'venue',
                 'count' => true,

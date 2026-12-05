@@ -24,7 +24,7 @@ direction, because it never says what the file that lacks the attribute does.
 
 ## Evidence
 
-- The TYPO3 claim holds, read in `.checkouts/14.3` at `faf60eea222`.
+- The TYPO3 claim is true, read in `.checkouts/14.3` at `faf60eea222`.
   `XliffLoader::parseXliff1()` opens on
   `$isDefaultLanguage = !isset($fileTag['target-language']);`, and the branch
   that guards takes `<source>` where the other takes `<target>`. Neither path
@@ -125,13 +125,13 @@ direction, because it never says what the file that lacks the attribute does.
 Step 1a landed as two statements, both bound: what the absent attribute does to
 the file, and that no schema check reports it.
 
-A session settled the third **Wrong if**, and it holds the other way round than
-the feedback read it. The specification makes three attributes required and this
-one optional, so the file whose translations the loader discards is valid XLIFF.
-The core check the feedback asked for exists. It validates those three and never
-reads this one. So the check belongs nowhere, and the hint states instead what a
-validator cannot see.
+A session settled the third **Wrong if**, and it is true the other way round
+than the feedback read it. The specification makes three attributes required and
+this one optional, so the file whose translations the loader discards is valid
+XLIFF. The core check the feedback asked for exists. It validates those three
+and never reads this one. So the check belongs nowhere, and the hint states
+instead what a validator cannot see.
 
-The reach holds with no change to a skill. What step 2 would be stands for
+The reach is true with no change to a skill. What step 2 would be stands for
 whoever finds the first **Wrong if** fired, and it is not in the queue. The
 decision bets on the statement's reach.

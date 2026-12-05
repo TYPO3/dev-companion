@@ -12,7 +12,7 @@ coveredBy:
 **The step that asserts an editor's view in a browser names the testing guide
 that answers it, by `documentId`.**
 
-A session held both testing guides' ids from `typo3_project_describe`, reached
+A session had both testing guides' ids from `typo3_project_describe`, reached
 the step, gave up on a scripted backend login and shipped six backend previews
 unverified. It called `typo3_rule_lookup` at no point in the session.
 
@@ -76,7 +76,7 @@ unverified. It called `typo3_rule_lookup` at no point in the session.
   `typo3-extension-testing`, which is where the infrastructure lives and where
   the first skill hands over. `D-SKL-004` decided its own such placement on who
   asks, which is the question here too.
-- **No requirement exists yet.** What would hold this is `R-SKL-022` one
+- **No requirement exists yet.** What would check this is `R-SKL-022` one
   workflow over: a surface a tool can answer names that tool. Whether it
   generalises past a review is a question the change settles rather than one
   settled before it.

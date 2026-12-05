@@ -1,16 +1,16 @@
 ---
 id: R-GUI-012
 title: 'A brief names the hints it left behind'
-status: held
+status: tested
 restsOn: [D-GUI-007]
-heldBy:
+testedBy:
   - HintsTest::aBriefNamesTheHintsItLeftBehind
 ---
 
 # R-GUI-012 — A brief names the hints it left behind
 
-**Where `typo3_task_guide` carries fewer hints than `typo3_hint_lookup` holds
-for the same paths, the brief names the ones it left.**
+**Where `typo3_task_guide` carries fewer hints than `typo3_hint_lookup` has for
+the same paths, the brief names the ones it left.**
 
 A sentence that states the count and not the subjects leaves a caller with four
 hint bodies and no way to judge the fifth. It could be a variation of one of
@@ -26,5 +26,5 @@ did not reach is visible before the caller opens a file.
 `9f6c6eb9093` (2026-08-03). It read the brief's four hints and made no separate
 `typo3_hint_lookup` call. It established `#[Autowire(lazy: true)]` for the
 patch's new service dependency with a grep of three call sites out of the
-checkout. `dependency-injection` is the seventh hint the lookup holds for the
+checkout. `dependency-injection` is the seventh hint the lookup is true for the
 five paths of that brief.

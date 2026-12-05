@@ -551,7 +551,7 @@ final class Extension
      * Two shapes resolve. One assignment of a string literal, and one of a
      * registerPlugin() call, which returns a signature it composes out of its
      * own arguments. A variable assigned twice, or assigned anything else,
-     * drops out rather than resolves to its first value. What it holds at the
+     * drops out rather than resolves to its first value. What it contains at the
      * call depends on the order the file runs in. That is the thing this parser
      * does not know on purpose.
      *

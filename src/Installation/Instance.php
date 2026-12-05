@@ -356,7 +356,7 @@ final class Instance
      * server beside rather than inside, a stack this server has never heard of.
      *
      * Unlike the working directory this derives from nothing, it is a decision
-     * someone made. So it holds for every entrypoint, the HTTP one included,
+     * someone made. So it is true for every entrypoint, the HTTP one included,
      * where it is the only way to name an installation at all.
      *
      * @return array{0: array{root: string, kind: string, startedFrom: string, via: string}|null, 1: string}
@@ -418,7 +418,7 @@ final class Instance
      * read.
      *
      * Read from the core package's Typo3Version class rather than from the
-     * console. The version decides whether an answer holds, so it has to be
+     * console. The version decides whether an answer applies, so it has to be
      * there exactly when the console is not. An installation whose database has
      * no schema still has a version, and that number is what keeps a v15 answer
      * away from a v13 caller.

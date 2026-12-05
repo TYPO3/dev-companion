@@ -72,14 +72,14 @@ three.
   [`D-ANS-073`](ans-073-what-can-take-a-patch-and-where-this-one-goes-are-two-readings.md)
   one level down.
 - The tracker half the feedback asks for is not built.
-  [`D-ANS-064`](ans-064-an-issue-answer-holds-what-a-triage-needs.md) decided
+  [`D-ANS-064`](ans-064-an-issue-answer-contains-what-a-triage-needs.md) decided
   that `reviews[]` carries handles because the state is one
   `typo3_gerrit_lookup` call away. A trailer there costs one review-server call
   per change on every issue read.
 - Queued rather than built in this run. It changes `src/` and a declared output
   schema, which
-  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-holds-the-evidence-makes-the-change.md)
-  leaves on the far side of the line whatever evidence the judging run holds.
+  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-has-the-evidence-makes-the-change.md)
+  leaves on the far side of the line whatever evidence the judging run has.
 - The card carries `normal`, set by the measured calls and the correction
   against the one session that reported both.
 

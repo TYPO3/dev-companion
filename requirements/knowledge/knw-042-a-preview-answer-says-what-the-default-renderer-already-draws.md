@@ -1,9 +1,9 @@
 ---
 id: R-KNW-042
 title: 'A preview answer says what the default renderer already draws'
-status: held
+status: tested
 restsOn: [D-KNW-021]
-heldBy:
+testedBy:
   - HintsTest::aPreviewAnswerSaysWhatTheDefaultRendererAlreadyDraws
 ---
 
@@ -23,8 +23,8 @@ what decides which line a template may write. A session told only that a header
 exists writes `{record.subheader}` and duplicates the second part instead of the
 first.
 
-The split binds to no major. It holds wherever `wrapPageModulePreview()` gets a
-header rendered apart, so the statement carries no version of its own.
+The split binds to no major. It is true wherever `wrapPageModulePreview()` gets
+a header rendered apart, so the statement carries no version of its own.
 
 It also has to be reachable from the symptom, which is the form the question
 arrives in. That is a header rendered twice, seen in the page module, by

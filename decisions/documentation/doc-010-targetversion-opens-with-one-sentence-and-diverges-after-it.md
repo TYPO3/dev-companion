@@ -34,9 +34,9 @@ because what one tool does without a version is not what another does.
 
 - The first sentence is the shared half and stands the same way each time. A
   caller who compares two tools sees the difference where there is one.
-- No shared helper. `Result\Schema` holds the shapes an answer consists of, and
-  an input parameter is not one. A helper that takes six different second halves
-  is the six texts with an indirection in front of them.
+- No shared helper. `Result\Schema` contains the shapes an answer consists of,
+  and an input parameter is not one. A helper that takes six different second
+  halves is the six texts with an indirection in front of them.
 - The repetition is paid in the payload rather than removed. Every tool ships
   its own schema, so one sentence written once would still travel six times.
 

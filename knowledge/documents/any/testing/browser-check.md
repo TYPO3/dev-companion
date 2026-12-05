@@ -29,7 +29,7 @@ styleguide: it demonstrates components, and it carries no content of its own
 beyond them.
 
 You enter the backend on it as `admin` with the password `password`.
-`Build/tests/playwright/config.ts` holds those two as the defaults, under
+`Build/tests/playwright/config.ts` contains those two as the defaults, under
 `ACCESSIBILITY_BACKEND_ADMIN_USERNAME` and
 `ACCESSIBILITY_BACKEND_ADMIN_PASSWORD`. A run overrides them the same way.
 
@@ -86,7 +86,7 @@ its backend. That add-on's own profile names the account command.
 
 Node resolves a dependency from the directory of the file that imports it,
 upwards. So a Playwright configuration outside the directory whose
-`node_modules` holds `@playwright/test` resolves nothing. A `node_modules`
+`node_modules` contains `@playwright/test` resolves nothing. A `node_modules`
 symlink beside the configuration makes it run from anywhere.
 
 Paths inside the configuration are relative to the directory you start the run

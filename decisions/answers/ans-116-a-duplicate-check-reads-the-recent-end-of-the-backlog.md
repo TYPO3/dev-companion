@@ -35,7 +35,7 @@ fifty as the set the answer promised.
   which `Forge::backlog()` sends as `created_on:asc` and `updated_on:asc`. A
   duplicate of a defect somebody has just found is at the other end of both.
 - The page does not cover a large area. Measured 2026-08-27 against the tracker:
-  Backend User Interface holds 437 open issues, 227 of them Bugs, and 153 filed
+  Backend User Interface has 437 open issues, 227 of them Bugs, and 153 filed
   within the last year. `limit` stops at 50 and there is no offset, so nothing
   that points at the recent end reaches the rest. `createdBefore` and
   `updatedBefore` both narrow away from it.
@@ -75,7 +75,8 @@ fifty as the set the answer promised.
   sentence is in `src/`, which is the line
   [`documentation/records/judging.rst`](../../documentation/records/judging.rst)
   draws around a judging run.
-- Nothing holds this yet. The test declares the id in the commit that builds it.
+- No test checks this yet. The test declares the id in the commit that builds
+  it.
 
 ## Assumed
 
@@ -88,7 +89,7 @@ fifty as the set the answer promised.
 
 ## Wrong if
 
-- The newest page does not hold the duplicate either, on the cases callers
+- The newest page does not contain the duplicate either, on the cases callers
   actually bring. Then the recent end is not where a duplicate is, and the
   question wants a match rather than an enumeration.
 - `query` settles a duplicate check in practice, and the empty answers this
@@ -109,7 +110,7 @@ than as a second that replaces the first.
 
 The window carries the coverage bullet rather than the area. A caller who
 narrows only by area hears that an issue filed under none is in no area at all.
-It hears the call that drops it. What the page cannot hold gets its answer at
+It hears the call that drops it. What the page cannot contain gets its answer at
 the end the caller asked about, and the fixed sentence points the other way.
 
 The way in is `backlog` since 2026-09-02, not `open` — `D-ANS-137`.

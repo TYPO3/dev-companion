@@ -48,7 +48,7 @@ consists of.
   `chain` turned a request that named one number into the three links it had to
   act on. `chainedAt` against `patchSet` on the merged link is why that chain's
   base was not an ancestor of `main`. Nothing in a checkout says either.
-- **The boundary at the diff held.**
+- **The boundary at the diff stayed.**
   [`feedback/2026-09-09-184232`](../../feedback/archive/2026-09-09-184232-reading-a-change-gives-its-file-list-and-line.md)
   wanted content, fetched with the answer's own `fetch.ref` and read it in the
   checkout. It calls that a good route no document states.

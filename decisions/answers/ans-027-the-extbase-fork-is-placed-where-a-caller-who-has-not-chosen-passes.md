@@ -98,8 +98,8 @@ before its date.
 - That the session named neither Extbase nor a plugin in the words it worked
   from before the architecture was chosen. Its own report is that Extbase was
   never considered, which is that in the session's words, and nothing records
-  the queries it phrased. The probe contrast holds either way: it is a property
-  of the corpus, not of that run.
+  the queries it phrased. The probe contrast is true either way: it is a
+  property of the corpus, not of that run.
 
 ## Wrong if
 
@@ -121,5 +121,5 @@ By the delivery this entry queued. The statement was the finding, and it no
 longer described this server the moment the intent started to carry the fork.
 Everything above it stays. The probe contrast, the hints that name no
 controller, and the reason the placement stayed open are why the successor looks
-the way it does. `D-ANS-039` holds from here, with a **Wrong if** that is a
+the way it does. `D-ANS-039` applies from here, with a **Wrong if** that is a
 different list.

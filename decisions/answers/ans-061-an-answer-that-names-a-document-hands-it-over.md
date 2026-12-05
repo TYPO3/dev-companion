@@ -77,7 +77,7 @@ in hand. They read none of the three.
 
 ## Since then
 
-On 2026-08-09, the second **Assumed** did not hold on first contact.
+On 2026-08-09, the second **Assumed** was not true on first contact.
 `feedback/2026-08-08-224406` is a core patch session that had the guide ids from
 `typo3_project_describe` in hand. It read the `documentId` parameter
 description, got the line this entry produced at the foot of its answer, and ran

@@ -44,7 +44,7 @@ and stale a week later.
 - Cut to fit, and the cut is data rather than an ellipsis in prose. A list keeps
   two entries and gains one that says how many followed; a string keeps 320
   characters and says how long it was. What remains parses as JSON, which is
-  what `ToolAnswersTest` holds.
+  what `ToolAnswersTest` checks.
 - Absolute paths stand as `<repository>`, `<installation>` and `<home>`, before
   the cut rather than after it. A path chopped in the middle is no longer a
   string a substitution recognises. The page ships inside this package and would
@@ -55,7 +55,7 @@ and stale a week later.
 
 ## Assumed
 
-- A reader who wants to know whether the recording still holds re-runs the
+- A reader who wants to know whether the recording is still true re-runs the
   command rather than trusts the page. That is what the head asks for and
   nothing enforces it.
 

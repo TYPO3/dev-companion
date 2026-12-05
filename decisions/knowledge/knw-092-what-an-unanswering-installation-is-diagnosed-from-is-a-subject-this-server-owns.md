@@ -32,7 +32,7 @@ rendered error page in a terminal does not cheaply have.
 - What the corpus does answer, it answers by the number. `installation-boot` and
   `project-configuration-files` both name exception 1396795884, and a probe with
   that number reaches both. The session had roughly 24,000 characters of HTML.
-- **The feedback's own remedy does not hold for the failure it reports.**
+- **The feedback's own remedy is not true for the failure it reports.**
   `AbstractExceptionHandler::writeLogEntries()` returns before it logs anything
   for a code in `IGNORED_EXCEPTION_CODES`. 1396795884 is the first entry of that
   list on `.checkouts/12.4`, `13.4`, `14.3` and `main`. The trusted-hosts 500
@@ -121,10 +121,10 @@ rendered error page in a terminal does not cheaply have.
   displaces `installation-boot` on a boot query. Its phrases would be the
   general words rather than the symptom, which is `D-ANS-084`'s second **Wrong
   if** from the corpus side.
-- The read finds the log holds the trusted-hosts exception after all. A writer
-  configured below the ignored check, or a handler that is not the core's. The
-  hint's central caveat would be wrong, and this entry would have rested on a
-  list read in one class.
+- The read finds the log contains the trusted-hosts exception after all. A
+  writer configured below the ignored check, or a handler that is not the
+  core's. The hint's central caveat would be wrong, and this entry would have
+  rested on a list read in one class.
 - A release drops the ignored list, or a project's own `writerConfiguration`
   turns out to be the ordinary case rather than the exception. The statement
   would be version-bound, or wrong more often than right.

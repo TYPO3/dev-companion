@@ -41,8 +41,8 @@ needs no list at all.
   `typo3/cms-felogin:start` both answer 307 with
   `/c/typo3/cms-felogin/main/en-us/Index.html#start`. The manual declares
   `typo3/cms-felogin`, the Composer package name, and the collection letter is
-  the only thing the path adds. The same holds for `typo3-theme-camino` and for
-  `typo3-cms-core`, which reaches the manual `changelog` also names.
+  the only thing the path adds. The same is true for `typo3-theme-camino` and
+  for `typo3-cms-core`, which reaches the manual `changelog` also names.
 - An extension outside the core lives on another axis. `georgringer-news:start`
   answers 307 with `/p/georgringer/news/main/en-us/`, and
   `/p/georgringer/news/14.3/` is 404. That manual's versions are the extension's
@@ -59,7 +59,7 @@ needs no list at all.
 
 - `knowledge/manuals.json` is the one list of manuals this server knows, and
   `Manual\Manuals` is what reads it. The constant `Documentation` carried was a
-  second list of the same manuals in PHP and is gone. The entries it held carry
+  second list of the same manuals in PHP and is gone. The entries it had carry
   `searched: true`, and which four those are stays the same.
 - The list names twelve manuals. The four searched, the core changelog, the
   three tutorials, the contribution guide, the documentation guide, the

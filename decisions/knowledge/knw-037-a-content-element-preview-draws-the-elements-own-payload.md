@@ -19,7 +19,7 @@ statement that could go false rather than one that is absent.
 ## Evidence
 
 - `theme_camino/Resources/Private/Templates/ContentPreviews/` on
-  `.checkouts/14.3` holds ten templates, not the nine `D-KNW-025` counted:
+  `.checkouts/14.3` contains ten templates, not the nine `D-KNW-025` counted:
   `Author`, `Hero`, `Linklist`, `Testimonial`, `Text`, `Textmedia`,
   `TextmediaTeaser`, `TextmediaTeaserGrid`, `Textpic`, `Textteaser`. All ten
   were read.

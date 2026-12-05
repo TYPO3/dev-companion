@@ -245,7 +245,7 @@ If a first change did not work, your reading was probably wrong. Read the source
 again before a second attempt.
 
 The source shows what this installation does, not what TYPO3 supports in
-general. So say in the finding that the answer holds only for the installed
+general. So say in the finding that the answer applies only to the installed
 version, and name that version.
 
 ## What each runtime lookup adds after the extension answer
@@ -293,7 +293,7 @@ replaces none of these calls:
   each one's form builds.
 
 - `typo3_record_lookup` — the rows of any table the installation has TCA for. It
-  says how many there are and on which pages. It says what one column holds
+  says how many there are and on which pages. It says what one column contains
   across them and which rows differ from its default. Step 2 has no row in its
   answer at all.
 

@@ -98,7 +98,7 @@ the session read two clients' code and then measured both.
   JSON, or as a cost that grew by the text's share.
 - A client folds `outputSchema` into the description it sends the model. Then
   the 73 percent of `tools/list` is a token tax there, and this entry's "no
-  token in either client" holds for two clients only.
+  token in either client" is true for two clients only.
 - The ratio between the halves flips for the tools that matter. It is per tool:
   `typo3_test_run_guide` records 67,715 bytes of text against 65,866 of data.
   `tools:measure` prints both, worst first.

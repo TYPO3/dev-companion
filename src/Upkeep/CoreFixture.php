@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace TYPO3\DevCompanion\Upkeep;
 
 /**
- * A core checkout this repository writes, which holds nothing but what it is.
+ * A core checkout this repository writes, which contains nothing but what it is.
  *
  * Eight tools read nothing an installation contains. What reaches their answer
  * is `knowledge/` and two declarations about the root. That it is the core
@@ -49,7 +49,7 @@ final class CoreFixture
         self::put($root . '/composer.json', self::json([
             'name' => 'typo3/cms',
             'description' => 'Written by TYPO3\\DevCompanion\\Upkeep\\CoreFixture so an answer that reads no installation '
-                . 'can be derived. It is not a TYPO3 checkout and holds none of one.',
+                . 'can be derived. It is not a TYPO3 checkout and contains none of one.',
             'type' => 'typo3-cms-core',
         ]));
         self::put($core . '/composer.json', self::json([

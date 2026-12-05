@@ -102,7 +102,7 @@ final class Todo
      *
      * `bin/cli todo:claim` moves files and names branches, which is the half of
      * the arrangement this repository controls. The other half is not something a
-     * command can carry out. The worktree that holds the branch, what a session
+     * command can carry out. The worktree that has the branch, what a session
      * does with a question it cannot settle, and who merges. A claim taken
      * without it is a lock nobody knows how to release.
      */
@@ -183,7 +183,7 @@ final class Todo
      * for.
      *
      * `R-COD-003`: a unit test writes into no directory this repository keeps.
-     * The cases that hold a claim and a release have to write a todo to have
+     * The cases that check a claim and a release have to write a todo to have
      * one. They used to write it into the real `todo/`. That was a fixture in
      * the queue a session reads. A marker in its name removed it afterwards,
      * and any run that died in between left it behind.
@@ -290,7 +290,7 @@ final class Todo
      *
      * Both halves come off the file rather than from a store. The word in the
      * front matter, and the stamp in the name that `read()` has already sorted
-     * by. PHP's sort holds equal elements in the order they came in, which is
+     * by. PHP's sort keeps equal elements in the order they came in, which is
      * what makes the second half free.
      *
      * @return array<int, Section>
@@ -355,7 +355,7 @@ final class Todo
      * forgotten is not one anything here can merge, and the logs `todo:claim`
      * writes live in there beside the real ones.
      *
-     * A detached one answers with the empty string and holds no todo, which is
+     * A detached one answers with the empty string and contains no todo, which is
      * the difference between this and `inHand()`. It is still a worktree
      * somebody has to be able to name, so it is not left out here.
      *
@@ -437,19 +437,19 @@ final class Todo
      *
      * @return array<string, Section>
      */
-    public static function held(?string $root = null): array
+    public static function branchesInHand(?string $root = null): array
     {
         $branches = array_flip(self::inHand($root));
 
-        $held = [];
+        $byBranch = [];
         foreach (self::items() as $todo) {
             $branch = self::branch($todo);
             if (isset($branches[$branch])) {
-                $held[$branch] = $todo;
+                $byBranch[$branch] = $todo;
             }
         }
 
-        return $held;
+        return $byBranch;
     }
 
     /**
@@ -656,7 +656,7 @@ final class Todo
      * Why what a todo names is unreadable, or null where it reads.
      *
      * Five things are legitimate to serve, and each one checks against the
-     * place that holds it rather than against a list kept here. A feedback is
+     * place that contains it rather than against a list kept here. A feedback is
      * the one worth the catch. It is the reason the todo is in the queue, and
      * the commit that closes it deletes the file. So a todo that still names
      * one is either finished or has a part left that nobody has trimmed it down

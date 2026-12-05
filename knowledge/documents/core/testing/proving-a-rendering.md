@@ -146,9 +146,9 @@ and the page content follow it, and `footerData` is the last thing before
 `</body>`. A marker that is absent altogether is a region TYPO3 never rendered.
 That is a different finding from one whose content moved.
 
-## Printing What a Service Holds Mid-Request
+## Printing What a Service Contains Mid-Request
 
-Where the question is what a service held while the page rendered, a `USER`
+Where the question is what a service contained while the page rendered, a `USER`
 object reads it inside the request. Its class goes in a `Fixtures/` directory
 beside the probe. The core's `autoload-dev` already maps the test namespace
 there, and the runner does not collect it as a test.

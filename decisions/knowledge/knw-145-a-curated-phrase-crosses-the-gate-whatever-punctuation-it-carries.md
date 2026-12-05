@@ -47,7 +47,7 @@ for does not have.
   second was expressible in the pattern it used.
 - Nothing else about the gate moves. It is still the task text alone, still a
   phrase no selected hint claims, and still no field on the answer.
-- The code states the path half and no test holds it. Every query that writes a
+- The code states the path half and no test checks it. Every query that writes a
   path out places its own domain with it. So no query reaches a path pattern
   where the gate has not already selected that hint's domain. A test that
   asserts it would pass with the rule deleted.

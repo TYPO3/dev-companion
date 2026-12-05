@@ -50,7 +50,7 @@ their content rather than their absence.
 ## Decided
 
 - `D-KNW-014` stands revoked in place rather than rewritten. Its statement was
-  that the answer is absent here, which no longer held the afternoon the
+  that the answer is absent here, which was no longer true the afternoon the
   statements landed. Neither of its **Wrong if** could fire against a gap that
   has closed.
 - `R-KNW-041` now rests on this entry rather than on the revoked one. The

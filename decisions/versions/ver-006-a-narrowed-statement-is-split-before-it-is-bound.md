@@ -8,7 +8,7 @@ status: confirmed
 # D-VER-006 — A narrowed statement is split before it is bound
 
 **A statement whose subject survived its boundary under a new condition splits,
-so `until` binds only the half that stopped to hold.**
+so `until` binds only the half that stopped to apply.**
 
 A reader takes a range as the whole truth set of the sentence it sits on, which
 is what `D-VER-001` chose it for. On a sentence with two claims, it expires
@@ -26,7 +26,7 @@ both, and the caller reads the half that survives as removed.
 - `.checkouts/13.4` reaches `getSiteSetup()` and `createSiteConfiguration()`
   with no distribution branch in `SetupCommand` at all. `.checkouts/14.3` and
   `.checkouts/main` guard the same call with `$distributions['active'] === []`
-  and warn where it does not hold. 14 narrowed the option and did not remove it.
+  and warn where it is not true. 14 narrowed the option and did not remove it.
   The clause that expired is "nothing suppresses them".
 - The cost runs both ways. A belief in its removal leaves the installation with
   what the same hint calls no way to learn its own URL. A belief that it is
@@ -65,9 +65,9 @@ both, and the caller reads the half that survives as removed.
 The second **Wrong if** happened twice and the rule absorbed both. A session
 read every `until`-bound statement against the four checkouts, and two carried a
 claim that outlived the boundary. `css-color-surface-tokens`, whose second half
-holds on all four branches, and `form-framework`, where the registration expires
-at 14 and the deprecation is what arrives there. Both split. Four more looked
-like the defect and are not. They survive as deprecated routes, and the
+is true on all four branches, and `form-framework`, where the registration
+expires at 14 and the deprecation is what arrives there. Both split. Four more
+looked like the defect and are not. They survive as deprecated routes, and the
 successor is where the answer sends a caller who reads them as removed anyway.
 The first **Wrong if** shows up in a session that acts on a split, not in a
 checkout.

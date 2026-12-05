@@ -66,4 +66,4 @@ the schema promised a fallback that would never arrive.
   says something true of no source.
 - The clause meets a client's tool-list budget and loses. 26 tools carry it in
   every session, and nothing here has weighed that against what a client will
-  hold.
+  accept.

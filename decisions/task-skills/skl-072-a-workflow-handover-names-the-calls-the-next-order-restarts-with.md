@@ -85,7 +85,7 @@ arrives at it with a base in hand it walked once and discharged.
 - **`normal` rather than `low`.** Three sessions from two directories report the
   cause within one day, and the lever is one clause.
 - **Refused: the "steps owed but not yet taken" list the feedback asks
-  `typo3_task_guide` for.** This server holds nothing between two calls
+  `typo3_task_guide` for.** This server keeps nothing between two calls
   ([`D-DIS-011`](../discovery/dis-011-what-was-read-from-the-installation-lives-as-long-as-the-call.md)).
   So it cannot see what the caller has already asked, and a list composed from
   one call's arguments would name steps the session took.
@@ -130,7 +130,7 @@ successor. So the session read the paragraph with the three calls as review
 prose rather than at a crossing. The session names the deprecation sweep as its
 concrete cost, in this clause's own terms, and did not run it. That is not the
 first **Wrong if**, which asks for a session that crosses. What it says is that
-nothing can reach the **Wrong if** until the trigger holds, and the trigger is
+nothing can reach the **Wrong if** until the trigger is true, and the trigger is
 `D-SKL-077`'s.
 
 ## Since then
@@ -143,4 +143,4 @@ gate `D-SKL-049` waits on, which the maintainer answered on 2026-10-21 with the
 `Not reached:` form. So the review skill carries that form in its *Report*
 section, and the patch skill before it asks for the push. Refused: an id one
 call hands out and another demands, and a question in the commit message guide.
-Both need state between calls, which this server does not hold (`D-DIS-011`).
+Both need state between calls, which this server does not keep (`D-DIS-011`).

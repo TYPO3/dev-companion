@@ -7,11 +7,11 @@ run: [composer outdated mcp/sdk]
 
 # Check whether `mcp/sdk` has released a newer version
 
-Take a patch or minor release on its own merit. `v0.10.0` shipped on
-2026-11-10 and is what `composer.lock` holds since 2026-11-27. It split the SDK
-into `Mcp\Schema`, `Mcp\Server` and `Mcp\Client`, and its own stdio transport
-answers nothing to a notification before the session. So the server runs that
-transport without an override (`D-ANS-184`).
+Take a patch or minor release on its own merit. `v0.10.0` shipped on 2026-11-10
+and is what `composer.lock` contains since 2026-11-27. It split the SDK into
+`Mcp\Schema`, `Mcp\Server` and `Mcp\Client`, and its own stdio transport answers
+nothing to a notification before the session. So the server runs that transport
+without an override (`D-ANS-184`).
 
 Watch for three things. One that adds a handshake revision above `2025-11-25`
 moves `PROTOCOL_VERSION` in `tests/Smoke/StdioServerTest.php`. The server

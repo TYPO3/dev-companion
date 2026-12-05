@@ -81,9 +81,9 @@ for. This is the entry it said the card would produce.
   The second `.ddev/config.*.yaml` this named beside it is no longer assumed.
   The work on `R-PRJ-008` measured it against DDEV v1.25.1. Those files do
   override `php_version`: DDEV merges `.ddev/config.yaml` first and the rest
-  after it in filename order, and the last statement holds. So the answer takes
-  all of them rather than the base file alone. A project that keeps its version
-  in the `config.local.yaml` DDEV gitignores gets the version it runs.
+  after it in filename order, and the last statement is true. So the answer
+  takes all of them rather than the base file alone. A project that keeps its
+  version in the `config.local.yaml` DDEV gitignores gets the version it runs.
 - That the session ran the shell's interpreter rather than the container's. The
   feedback says so itself, and nothing else records that run.
 
@@ -107,7 +107,7 @@ of the three **Wrong if** fired: the interpreter arrived, it was right, and the
 report credits it. That session went to `.ddev/config.yaml` by hand for the
 other thing the file states. Those are the hooks that install dependencies on
 start, update the schema on import and create the backend user. And the pull
-provider that makes the data import reproducible. So the placement holds and the
-field is short rather than wrong, which is
+provider that makes the data import reproducible. So the placement is true and
+the field is short rather than wrong, which is
 [`D-ANS-044`](ans-044-the-environment-answer-carries-the-lifecycle-it-declares.md)
 and `R-PRJ-009` after it.

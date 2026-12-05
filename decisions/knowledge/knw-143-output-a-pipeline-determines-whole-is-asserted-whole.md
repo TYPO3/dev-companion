@@ -19,7 +19,7 @@ settled it: this is about how a test asserts, which is `core-tests`.
 
 - `feedback/2026-09-01-210550`, with the boundary already in it. Icon markup
   carries a cache-bust value, so the same reason does not reach it.
-- That boundary is exact and holds. `SvgSpriteIconProvider` builds
+- That boundary is exact and is true. `SvgSpriteIconProvider` builds
   `<use xlink:href="...">` from `PathUtility::getSystemResourceUri()`. The
   default publisher writes package assets "to the public `_assets` directory
   using a hash as directory name". So the string carries a hash the change did

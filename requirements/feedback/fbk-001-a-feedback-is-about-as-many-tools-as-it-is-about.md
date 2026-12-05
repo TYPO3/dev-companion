@@ -1,8 +1,8 @@
 ---
 id: R-FBK-001
 title: 'A feedback is about as many tools as it is about'
-status: held
-heldBy:
+status: tested
+testedBy:
   - FeedbackTest::severalToolsStaySeveralTools
   - FeedbackTest::theListCanBeRestrictedToOneTool
   - FeedbackTest::theRecorderStillTakesAListTheSchemaNoLongerDeclares
@@ -20,7 +20,7 @@ what is open about one tool.
 They arrive as one string, with commas between them. The declared argument is a
 plain `string` since `D-ANS-017`, and the channel refuses a list on the wire.
 That is about what a client can compose, not about what a feedback may say, and
-this holds either way.
+this is true either way.
 
 ## From
 

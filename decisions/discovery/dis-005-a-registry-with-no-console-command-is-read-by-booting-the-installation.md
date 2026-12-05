@@ -15,16 +15,16 @@ The registry is not reconstructed from the files the packages ship.
 ## Evidence
 
 - Measured against two set-up sites on 2026-07-31. On one with
-  `georgringer/news` installed the booted registry holds 1314 icon identifiers
-  and the files yield 1289. The 25 that exist only after the boot are the ones
-  its `Configuration/Icons.php` builds in a `foreach`. Plus
+  `georgringer/news` installed the booted registry has 1314 icon identifiers and
+  the files yield 1289. The 25 that exist only after the boot are the ones its
+  `Configuration/Icons.php` builds in a `foreach`. Plus
   `tcarecords-tx_news_domain_model_news-default`, which TYPO3 derives from TCA
   and no file contains. On the other, without news, both sources agree on all
   1287. Not one identifier came from the files that the runtime does not have,
   so the parser is exact and short, never wrong.
 - The same probe against `georgringer/news` itself, an extension repository with
   `composer install` and no `settings.php`, returns a `FailsafeContainer`. It
-  holds 1259 core icons and none of the extension's own, while
+  has 1259 core icons and none of the extension's own, while
   `ExtensionManagementUtility::isLoaded('news')` answers `true`.
   `Bootstrap::init()` sets failsafe when `checkIfEssentialConfigurationExists()`
   fails, and every registry then answers a core-only subset that looks whole.

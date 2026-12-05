@@ -106,8 +106,8 @@ no credit for a message that conforms out of those habits.
 Implemented on 2026-08-04. A read of each body found where its own workflow
 ends, and the five that end in files take the step in every case. The
 unpublished draft carries it into its review. The two core skills stay as they
-were, since the project workflow in either would drop the rules that hold a core
-patch.
+were, since the project workflow in either would drop the rules that apply to a
+core patch.
 
 The second **Wrong if** fired the same day: a skill that only reviews had gained
 the step, because its own body carried an improvement branch. The maintainer's
@@ -124,5 +124,5 @@ commit step, once more on 2026-08-19. The answer changed because the file did.
 `typo3-extension-cleanup` and `typo3-extension-conformance` became one skill. So
 the workflow that ended in a review and the one that ended in a change are the
 same one, `D-SKL-064`. The step is in it, after the gate its report half closes
-on. What holds the placement is an order rather than the absence that held it in
-the audit.
+on. What fixes the placement is an order rather than the absence that fixed it
+in the audit.

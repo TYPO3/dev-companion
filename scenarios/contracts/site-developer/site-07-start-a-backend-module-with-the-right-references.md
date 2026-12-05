@@ -1,8 +1,8 @@
 # SITE-07 — Start a backend module with the right references
 
 **Environment:** `E-SITE`, with the site package under `packages/` ·
-**Contract:** `held` — `R-SKL-001`
-**Held by:**
+**Contract:** `met` — `R-SKL-001`
+**Tested by:**
 `SkillTest::theBaseFixesTheOrderEveryTaskStartsIn`,
 `SkillTest::everySkillRoutesThroughTheOwnersOfItsOwnFactsInOrder`,
 `HintsTest::aBackendModuleNamesItsShortcutApiAndPostRedirect`,

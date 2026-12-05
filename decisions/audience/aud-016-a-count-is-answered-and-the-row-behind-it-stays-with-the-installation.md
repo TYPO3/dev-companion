@@ -10,7 +10,7 @@ coveredBy: []
 # D-AUD-016 — A count is answered and the row behind it stays with the installation
 
 **A lookup on the subject `record` answers how many rows a project-owned table
-holds and where they sit. It reads no field of any row.**
+has and where they sit. It reads no field of any row.**
 
 `D-AUD-010` put every record on the installation's side. A count reads no field
 while it still runs over the data with the shell user's database access.
@@ -89,6 +89,6 @@ a read of records, a list or a count. A tool that only counts is not worth a
 tool of its own. `D-AUD-017` replaces it. The count survives inside it as one
 half of an ordinary lookup answer rather than as the whole of one.
 
-What still holds from here is the boundary around it: only the tables a
+What is still true from here is the boundary around it: only the tables a
 project-owned extension registers, and the access every answer states. What does
 not is the sentence that the tool reads no column of any row.

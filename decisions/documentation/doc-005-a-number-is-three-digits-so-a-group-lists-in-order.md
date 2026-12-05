@@ -75,7 +75,7 @@ opened with the tenth, and so did the index generated from it.
 
 ## Confirmed on 2026-08-22
 
-The width holds and the shape it was chosen for is what happened. The largest
+The width is right and the shape it was chosen for is what happened. The largest
 group is `D-KNW` at 105, so two digits would have run out three weeks after this
 entry. The rename the entry priced at 183 files would be back, against a corpus
 that has roughly doubled. `R-ANS-008b` is still the only letter suffix and still
@@ -83,7 +83,7 @@ lists where it belongs.
 
 Nothing has come back on the first **Wrong if**. The two-digit form survives in
 six places outside the git history, and all six quote it deliberately. Three in
-this entry and three in the test that holds it. No feedback, todo or run names
+this entry and three in the test that checks it. No feedback, todo or run names
 an id in it. The second **Wrong if** is further off than it was: 105 of 999.
 
 The third is the one a sweep cannot settle. Whether 1393 ids read as noise in

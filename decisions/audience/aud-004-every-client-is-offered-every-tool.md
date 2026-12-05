@@ -72,7 +72,7 @@ was the right one at all.
   absence of the tool.
 - The 2.4% turns out to measure the wrong thing. That is a client that pays per
   tool rather than per byte, or one whose limit is a count. Then the argument
-  that the profile bought nothing does not hold.
+  that the profile bought nothing is not true.
 
 ## Since then
 

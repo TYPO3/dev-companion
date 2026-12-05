@@ -17,7 +17,7 @@ use TYPO3\DevCompanion\Tests\Support\TemporaryInstallation;
  * The code a ten-year-old report names, and where the installed packages put
  * it.
  *
- * This holds both halves. The shapes a report writes a name in, which is the
+ * This test checks both halves. The shapes a report writes a name in, which is the
  * side a stale issue is unreadable without. And the three verdicts a name comes
  * back with. A wrong "gone" is the one failure this may not have, since it
  * discards a valid candidate unread.

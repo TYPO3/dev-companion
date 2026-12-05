@@ -1,8 +1,8 @@
 ---
 id: R-DIS-016
 title: 'A repository that serves two majors is answered for both'
-status: held
-heldBy:
+status: tested
+testedBy:
   - SkillTest::theBaseLeavesTheTargetVersionToTheDeclaration
   - VersionsTest::aConstraintIsReadByAskingItAboutEachCoveredMajor
   - VersionsTest::aStatedMajorSaysWhichOtherOneItLeftOut
@@ -15,13 +15,14 @@ heldBy:
 **A repository that declares `typo3/cms-core` for more than one covered major
 gets an answer for all of them at once.**
 
-`typo3_task_guide` and `typo3_hint_lookup` keep a statement that holds on any of
-them. They name the majors and the declaration in the answer, and report them as
+`typo3_task_guide` and `typo3_hint_lookup` keep a statement that is true on any
+of them. They name the majors and the declaration in the answer, and report them
+as
 `targetVersions`.
 
 A version the caller states still narrows to that one. Where that is below what
 the repository declares, the answer says so. It names the major it is for and
-the ones declared beside it, and says that it lacks the statements that hold
+the ones declared beside it, and says that it lacks the statements that are true
 only there. The two input descriptions say the same, so a caller states a
 version to narrow rather than to restate what sits installed. A constraint the
 server cannot read falls back to the installed version. The catalogs keep their

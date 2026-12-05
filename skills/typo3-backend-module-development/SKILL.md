@@ -91,7 +91,7 @@ the registration, and it does not undo the first registration.
   an extension, a sitepackage or a site project. The checks that apply are the
   ones that repository declares.
 - Call the lookups again when the target version, the extension or the
-  implementation choice changes. An earlier answer holds only for what you
+  implementation choice changes. An earlier answer applies only to what you
   asked.
 
 ## 4. Open the module

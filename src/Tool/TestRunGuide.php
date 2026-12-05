@@ -67,8 +67,8 @@ final class TestRunGuide extends ReadOnlyTool
                 'layers' => Schema::listOf(Schema::string(), 'The directories its Tests/ does have, for example Tests/Unit. Empty where it has no Tests/ at all.'),
             ], ['path', 'extension', 'layers']), 'Given paths below a system extension\'s Tests/ that the checkout does not have. runTests.sh hands such a path to PHPUnit, which prints Test file "…" not found, and the summary reads FAILURE. That is a missing path and no test that failed. Empty where every such path exists, and where no core checkout was found to look in.'),
             'withheld' => Schema::object([
-                'domains' => Schema::listOf(Schema::string(), 'Domains no given path reached. A path that lands in one of them means a second call, because this answer holds for the path set the call gave it.'),
-                'suites' => Schema::integer('How many suites those domains hold on the target version. A count rather than a list: the list is what the narrowed answer exists to avoid.'),
+                'domains' => Schema::listOf(Schema::string(), 'Domains no given path reached. A path that lands in one of them means a second call, because this answer is true for the path set the call gave it.'),
+                'suites' => Schema::integer('How many suites those domains are true on the target version. A count rather than a list: the list is what the narrowed answer exists to avoid.'),
             ], ['domains', 'suites'], 'What the narrowed answer left out. Both empty where nothing narrowed it.'),
             'suites' => Schema::listOf(Schema::testSuiteRecord(), 'Every suite of the domains above, the base ones '
                 . 'first. Where query scores on some of them, those alone, strongest first. This is the list typo3_task_guide narrows '
@@ -79,7 +79,7 @@ final class TestRunGuide extends ReadOnlyTool
             'verifyingOwed' => Schema::string('What a report on the change does with verifying, stated beside it. Empty '
                 . 'where verifying is.'),
             'invocation' => Schema::object([
-                'preconditions' => Schema::listOf(Schema::string(), 'What has to be true before any suite runs: the container the script starts, and the vendor/ and bin/ the checkout may not have. This is the question a caller holds at the moment it starts to check for vendor/bin/phpunit by hand. The shell\'s PHP is not the interpreter the answer is about.'),
+                'preconditions' => Schema::listOf(Schema::string(), 'What has to be true before any suite runs: the container the script starts, and the vendor/ and bin/ the checkout may not have. This is the question a caller has at the moment it starts to check for vendor/bin/phpunit by hand. The shell\'s PHP is not the interpreter the answer is about.'),
                 'beforeYouRun' => Schema::string('The one note about lost work rather than about a suite. '
                     . 'It says what a run can take with it, and what to do before you start one. Carried by '
                     . 'typo3_task_guide as well, because that is the call that hands over a command first.'),
@@ -159,7 +159,7 @@ final class TestRunGuide extends ReadOnlyTool
         }
 
         $hints = TestSuiteHints::find($query, $domains, $target);
-        // The mount holds the worktree and not its gitdir, so a suite that asks
+        // The mount contains the worktree and not its gitdir, so a suite that asks
         // git for its files reads none and reports SUCCESS (`D-SKL-109`).
         if (self::gitdirOutsideTheCheckout()) {
             $hints = array_map(
@@ -205,7 +205,7 @@ final class TestRunGuide extends ReadOnlyTool
                 . 'call again without paths to see all of them.',
                 self::named($domains)
             );
-            // The half a session that holds this answer through a rework needs.
+            // The half a session that has this answer through a rework needs.
             // A path set grows. An answer that names only what it kept reads as
             // the suites for the change rather than for the given paths
             // (`D-ANS-074`).
@@ -466,7 +466,7 @@ final class TestRunGuide extends ReadOnlyTool
     /**
      * The page the e2e suites hand the caller over to, named where they are.
      *
-     * A session on a backend CSS patch held `any/testing/browser-check` and
+     * A session on a backend CSS patch had `any/testing/browser-check` and
      * never opened it. It told its reader five times it could not judge the
      * change visually (`D-KNW-069`). The suite was already in front of it; the
      * page that says what to do with a styleguide instance without the content
@@ -490,7 +490,7 @@ final class TestRunGuide extends ReadOnlyTool
      * and skipped it. It then built the same harness by hand over six container
      * rounds (`D-KNW-122`). A suite answers whether it passed. A finding about
      * a render turns on what came out. That is the other question, and the one
-     * a caller holds at the moment it writes the test.
+     * a caller contains at the moment it writes the test.
      */
     public const RENDERING_PROBE_GUIDE = "## Seeing what it rendered rather than whether it passed\n"
         . 'A functional suite answers pass or fail, and a finding that turns on what a rendering contains needs '
@@ -499,7 +499,7 @@ final class TestRunGuide extends ReadOnlyTool
         . '- How the output is got out of a run that would otherwise print nothing, and why what a content object '
         . "echoes may never arrive.\n"
         . '- One marker per region of the response, so a rendering says which part of it changed rather than that '
-        . 'it changed, and how what a service holds mid-request is printed.';
+        . 'it changed, and how what a service contains mid-request is printed.';
 
     /**
      * What has to be true before any of the suites below can run.

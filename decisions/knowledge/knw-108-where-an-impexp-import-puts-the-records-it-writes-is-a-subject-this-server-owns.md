@@ -27,12 +27,12 @@ down again.
   `datahandler-seeding` and `initial-content-import-once`; the bare path
   `"typo3/sysext/impexp/Classes/Import.php"` ranks `system-extension-boundaries`
   first and `impexp-artifact` second.
-- What the corpus holds about impexp is three statements, and none of them says
+- What the corpus has about impexp is three statements, and none of them says
   what decides a record's pid. `impexp-artifact` is the export options an
   artifact needs, and `initial-content-import-once` is the registry row that
   stops a second import. `initial-content-references` is which relations survive
   one and what `Import::processSiteConfigurations()` rewrites.
-- Everything the feedback claims about the write path holds, read in
+- Everything the feedback claims about the write path is true, read in
   `.checkouts/main` at `3cbdea24dd`. `Export.php:192` writes each page
   translation into `header.pagetree` under its own uid. A comment says the uid
   index is there so the record counts as `insidePageTree`. The node carries a
@@ -109,8 +109,8 @@ down again.
 ## Wrong if
 
 - The import gains an order pass, so that a page no longer depends on when its
-  parent arrived. The statement would then hold on the majors below that release
-  and the bound would be the sentence worth the write.
+  parent arrived. The statement would then be true on the majors below that
+  release and the bound would be the sentence worth the write.
 - The core fixes the defect the session verified with an end to the double use
   of `header.pagetree`. The statement would then describe the LTS lines and not
   `main`, which is a bound rather than a deletion.

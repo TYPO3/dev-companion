@@ -19,10 +19,10 @@ have, and it says what runTests.sh prints for such a path.**
   `runTests.sh -s functional` on `typo3/sysext/belog/Tests/Functional`. belog
   has `Tests/Unit` alone. PHPUnit printed `Test file "…" not found`, and the
   summary said FAILURE. The session filtered its output and read a regression.
-- Re-run on 2026-10-21 against the server as it was. The guide said only that
-  no suite covers the path, which reads as a fact about the suites.
+- Re-run on 2026-10-21 against the server as it was. The guide said only that no
+  suite covers the path, which reads as a fact about the suites.
 - PHPUnit 11.5 in this repository prints the same message for a missing path.
-  `.checkouts/main/typo3/sysext/belog/Tests` holds `Unit` alone.
+  `.checkouts/main/typo3/sysext/belog/Tests` contains `Unit` alone.
 
 ## Decided
 
@@ -34,5 +34,5 @@ have, and it says what runTests.sh prints for such a path.**
 ## Wrong if
 
 - A session gets `missingPaths` and runs the path anyway, because the call came
-  after the run rather than before it. Then the sentence belongs in the
-  runner's notes that `typo3_script_lookup` answers.
+  after the run rather than before it. Then the sentence belongs in the runner's
+  notes that `typo3_script_lookup` answers.

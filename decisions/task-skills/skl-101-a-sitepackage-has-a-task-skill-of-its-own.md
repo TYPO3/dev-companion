@@ -137,4 +137,4 @@ The Opus run of `SITE-11` on 2026-11-27 never received `translation-domain`. The
 brief reached the `sitepackage` intent alone, and that intent names no label
 hint. The run wrote every label in the long `EXT:` form. Step 4 of the skill now
 lists `translation-domain` beside the other layout ids.
-`SkillTest::theSitepackageLayoutStepNamesTheLabelHint` holds it.
+`SkillTest::theSitepackageLayoutStepNamesTheLabelHint` checks it.

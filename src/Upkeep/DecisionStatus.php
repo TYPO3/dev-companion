@@ -22,10 +22,10 @@ enum DecisionStatus: string
     /** Recorded, and nobody has been back to it. Most entries, and legitimately so. */
     case Open = 'open';
 
-    /** Somebody went back, and it held. */
+    /** Somebody went back, and it stayed true. */
     case Confirmed = 'confirmed';
 
-    /** Somebody went back, and it does not hold. The entry stays; the record is the point. */
+    /** Somebody went back, and it is not true. The entry stays; the record is the point. */
     case Revoked = 'revoked';
 
     /**
@@ -42,7 +42,7 @@ enum DecisionStatus: string
     }
 
     /** Whether a reader may still build on this entry. */
-    public function stillHolds(): bool
+    public function stillApplies(): bool
     {
         return $this !== self::Revoked;
     }

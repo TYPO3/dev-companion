@@ -11,13 +11,13 @@ use TYPO3\DevCompanion\Result\ToolResult;
 use TYPO3\DevCompanion\Result\Unsupported;
 
 /**
- * What a table this installation has TCA for holds: how many rows, where they
- * sit, what one column holds across them, and the rows themselves.
+ * What a table this installation has TCA for contains: how many rows, where they
+ * sit, what one column is true across them, and the rows themselves.
  *
  * A session maintained 3101 records through the generic record list, read the
  * count twice and drew nothing from it (`feedback/archive/2026-08-31-233952`).
  * The count is one half of the answer and the rows are the other. Nobody can
- * judge what a table holds from a number alone. A second session decided the
+ * judge what a table contains from a number alone. A second session decided the
  * markup of a whole replacement layout from six `ddev mysql` queries and never
  * called this at all. The table it asked about met a refusal
  * (`feedback/archive/2026-09-04-053618`). So the boundary is TCA and nothing
@@ -64,7 +64,7 @@ final class RecordLookup extends ReadOnlyTool
 
     public static function description(): string
     {
-        return 'Read the rows of any table this installation has TCA for. That is pages, tt_content, a table of one of this project\'s own extensions, or one a dependency brings. It answers how many there are, which page they sit on, and whether they are live, hidden or deleted. It answers the rows themselves. That is uid, the label the table names in its own TCA, the timestamps, the two flags, and any column named in columns. That is what a backend visit tells you and the one question typo3_schema_lookup cannot answer. That tool returns the shape of the table, and this one returns what is in it. It is also the fact that decides where editors maintain records. A table with a few dozen rows fits the generic record list. One with three thousand on a single storage folder needs a module with its own filter and pages. Pass groupBy to get what values a column holds across the table. The TCA default stands beside them, with the uid of every row that departs from it. That answer decides whether a CType, a TCA default, a markup class or a template branch can go. The single row that departs is the one a cleanup breaks. Narrow it with where, which takes exact values for any column of the table, pid among them. Pass count to get the numbers without the rows, and limit to say how many rows come back. The tool refuses a table TCA does not describe, which is the caches, the queues and the session store. Omit the table to see which ones it will read. It reads with the shell user\'s database access rather than a backend user\'s, so no permission, workspace or language filter narrows what comes back. It never writes.';
+        return 'Read the rows of any table this installation has TCA for. That is pages, tt_content, a table of one of this project\'s own extensions, or one a dependency brings. It answers how many there are, which page they sit on, and whether they are live, hidden or deleted. It answers the rows themselves. That is uid, the label the table names in its own TCA, the timestamps, the two flags, and any column named in columns. That is what a backend visit tells you and the one question typo3_schema_lookup cannot answer. That tool returns the shape of the table, and this one returns what is in it. It is also the fact that decides where editors maintain records. A table with a few dozen rows fits the generic record list. One with three thousand on a single storage folder needs a module with its own filter and pages. Pass groupBy to get what values a column is true across the table. The TCA default stands beside them, with the uid of every row that departs from it. That answer decides whether a CType, a TCA default, a markup class or a template branch can go. The single row that departs is the one a cleanup breaks. Narrow it with where, which takes exact values for any column of the table, pid among them. Pass count to get the numbers without the rows, and limit to say how many rows come back. The tool refuses a table TCA does not describe, which is the caches, the queues and the session store. Omit the table to see which ones it will read. It reads with the shell user\'s database access rather than a backend user\'s, so no permission, workspace or language filter narrows what comes back. It never writes.';
     }
 
     public static function inputSchema(): array
@@ -112,7 +112,7 @@ final class RecordLookup extends ReadOnlyTool
                 'live' => Schema::integer(),
                 'hidden' => Schema::integer(),
                 'deleted' => Schema::integer(),
-            ], ['value', 'total', 'live', 'hidden', 'deleted']), 'One entry per distinct value of the grouped column, the fullest first. A value with no rows is not here: the distribution is what the table holds, and you read a status nothing carries off its absence. Empty where groupBy was not passed.'),
+            ], ['value', 'total', 'live', 'hidden', 'deleted']), 'One entry per distinct value of the grouped column, the fullest first. A value with no rows is not here: the distribution is what the table contains, and you read a status nothing carries off its absence. Empty where groupBy was not passed.'),
             'groupDefault' => Schema::scalar('What the grouped column\'s TCA declares as its default, so you read a value as the convention or as a departure from it. Null where groupBy was not passed and where the column declares no default, which is not the same answer as a default of zero.'),
             'departing' => Schema::listOf(Schema::object([
                 'uid' => Schema::integer('What the backend edits the row by.'),
@@ -125,7 +125,7 @@ final class RecordLookup extends ReadOnlyTool
                 'live' => Schema::integer(),
                 'hidden' => Schema::integer(),
                 'deleted' => Schema::integer(),
-            ], ['pid', 'total', 'live', 'hidden', 'deleted']), 'One entry per page that holds a matched row, the fullest first. Empty where the call read no table.'),
+            ], ['pid', 'total', 'live', 'hidden', 'deleted']), 'One entry per page that contains a matched row, the fullest first. Empty where the call read no table.'),
             'records' => Schema::listOf(Schema::object([
                 'uid' => Schema::integer('What the backend edits the record by, and what a URL into it carries.'),
                 'pid' => Schema::integer(),
@@ -218,7 +218,7 @@ final class RecordLookup extends ReadOnlyTool
                 implode("\n", [
                     sprintf(
                         '"%s" is not a table this installation has TCA for, so nothing was read. What TCA does '
-                        . 'not describe is the caches, the queues and the session store, and none of those holds '
+                        . 'not describe is the caches, the queues and the session store, and none of those contains '
                         . 'a record.',
                         $table,
                     ),
@@ -290,7 +290,7 @@ final class RecordLookup extends ReadOnlyTool
         return ToolResult::create(
             implode("\n", [
                 sprintf(
-                    '%s%s holds %d rows: %d live, %d hidden, %d deleted%s.',
+                    '%s%s contains %d rows: %d live, %d hidden, %d deleted%s.',
                     $table,
                     $where === [] ? '' : ' ' . self::filterSentence($where),
                     $counts['total'],
@@ -464,7 +464,7 @@ final class RecordLookup extends ReadOnlyTool
     /**
      * The default the grouped column declares, and the rows that are not it.
      *
-     * A distribution says what the table holds and not which of it is the
+     * A distribution says what the table contains and not which of it is the
      * exception, and the exception is what a cleanup breaks. One row of 137
      * carried a header layout no other row did and was the site's only h1
      * (`feedback/archive/2026-09-04-053618`). A column with no TCA default has
@@ -588,14 +588,14 @@ final class RecordLookup extends ReadOnlyTool
         }
         if ($fullest['total'] <= self::ROWS) {
             return sprintf(
-                'The fullest page holds %d, which is one page of the record list. Nothing here asks for an editing '
+                'The fullest page contains %d, which is one page of the record list. Nothing here asks for an editing '
                 . 'surface of its own.',
                 $fullest['total'],
             );
         }
 
         return sprintf(
-            'The fullest page holds %d, which is %d pages of the record list at %d rows each. An editor '
+            'The fullest page contains %d, which is %d pages of the record list at %d rows each. An editor '
             . 'maintaining that through the generic list has no filtering and no search over it, so this is where a '
             . 'backend module of its own is the question — typo3_backend_module_lookup reports what this '
             . 'installation already registers.',

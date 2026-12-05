@@ -1,8 +1,8 @@
 ---
 id: R-ANS-012
 title: 'An answer that cannot read something says so'
-status: held
-heldBy:
+status: tested
+testedBy:
   - ProjectTest::aRegistrationBuiltInALoopIsNotDeterminable
   - ProjectTest::anExtbasePluginIsToldApartFromAnElementWithoutATemplate
   - ProjectTest::anIdentifierThatTookADetourThroughAVariableIsStillRead

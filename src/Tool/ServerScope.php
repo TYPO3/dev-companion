@@ -35,7 +35,7 @@ final class ServerScope extends ReadOnlyTool
 
     /**
      * The parts of this answer a caller can ask for by name, each with what it
-     * holds, in the order the payload carries them.
+     * contains, in the order the payload carries them.
      *
      * The names are the payload's own field names. So a caller that asks again
      * for one of them names the field it already has rather than a word
@@ -85,7 +85,7 @@ final class ServerScope extends ReadOnlyTool
                 'sections' => [
                     'type' => 'array',
                     // The field names rather than a vocabulary of its own, and
-                    // without a repeat of what each one holds. The output
+                    // without a repeat of what each one contains. The output
                     // schema says that per field, and every answer says it
                     // again under withheld for the parts that are not in it.
                     'items' => ['type' => 'string', 'enum' => array_keys(self::SECTIONS)],
@@ -94,7 +94,7 @@ final class ServerScope extends ReadOnlyTool
                         . 'Omit it for all of them, which is the answer for a caller that does not yet know what '
                         . 'it can ask this server. Whatever you name, the answer keeps the purpose, the '
                         . 'instructions clients receive at initialize time, and the tools your list lacks. '
-                        . 'The withheld field says what each part left out would have held.',
+                        . 'The withheld field says what each part left out would have contained.',
                 ],
             ],
         ];
@@ -110,7 +110,7 @@ final class ServerScope extends ReadOnlyTool
                 'depth' => Schema::string('How deep the coverage of the topic goes.'),
                 'tools' => Schema::listOf(Schema::string()),
                 'source' => Schema::string('Knowledge file or typo3:// resource behind the topic.'),
-                'scope' => ['type' => 'string', 'enum' => ['core', 'project', 'extension', 'any'], 'description' => 'Which kind of work the answers are for. core: the contribution process and the scripts of that repository. any: a convention that holds wherever somebody writes TYPO3.'],
+                'scope' => ['type' => 'string', 'enum' => ['core', 'project', 'extension', 'any'], 'description' => 'Which kind of work the answers are for. core: the contribution process and the scripts of that repository. any: a convention that is true wherever somebody writes TYPO3.'],
             ], ['topic', 'depth', 'tools', 'source', 'scope'])),
             'doesNotCover' => Schema::listOf(Schema::object([
                 'topic' => Schema::string(),
@@ -187,7 +187,7 @@ final class ServerScope extends ReadOnlyTool
         $lines = [];
         if (ExcludedTools::all() !== []) {
             // Before the purpose rather than after it. The purpose describes
-            // the whole server. A client that reads what it holds first and
+            // the whole server. A client that reads what it contains first and
             // that a tool is absent second hears a claim and then a correction.
             $lines[] = self::exclusionLine();
             $lines[] = '';
@@ -203,7 +203,7 @@ final class ServerScope extends ReadOnlyTool
             $lines[] = '';
             $lines[] = 'Covered, and how deeply. Each topic says which kind of work its answers are for: core is the '
                 . 'contribution process and the scripts that belong to that repository, any is a convention that '
-                . 'holds wherever TYPO3 is written. Where the source names the installation, the answer is read '
+                . 'is true wherever TYPO3 is written. Where the source names the installation, the answer is read '
                 . 'from the one this server was started in rather than from any snapshot.';
             foreach ($coverage['covers'] as $entry) {
                 $lines[] = '## ' . $entry['topic'];
@@ -227,7 +227,7 @@ final class ServerScope extends ReadOnlyTool
             foreach (Versions::covered() as $version) {
                 $lines[] = '- TYPO3 v' . $version['major'] . ' (' . $version['branch'] . ', ' . $version['status'] . ')';
             }
-            $lines[] = 'A statement that does not hold on all of them carries the range it holds on. Pass targetVersion '
+            $lines[] = 'A statement that is not true on all of them carries the range it is true on. Pass targetVersion '
                 . 'to have the ones that do not apply left out; without it, the version of the installation being read '
                 . 'decides, and where there is none nothing is filtered.';
         }
@@ -362,7 +362,7 @@ final class ServerScope extends ReadOnlyTool
                 // unreadable" and "the client started the server somewhere
                 // else". The caller can check neither unaided.
                 $lines[] = 'Looked in: ' . implode(', ', Instance::searched())
-                    . ' — none of them declares a TYPO3 core checkout or holds Composer metadata with TYPO3 packages in it.';
+                    . ' — none of them declares a TYPO3 core checkout or contains Composer metadata with TYPO3 packages in it.';
             }
             $lines[] = sprintf(
                 'Naming it outright is the way out: set %s to the installation root, and %s to the command that '
@@ -372,7 +372,7 @@ final class ServerScope extends ReadOnlyTool
             );
         } else {
             $lines[] = sprintf(
-                'Found the TYPO3 installation at %s (%s, %s, from %s), which holds %d packages. '
+                'Found the TYPO3 installation at %s (%s, %s, from %s), which contains %d packages. '
                 . 'If that is not the installation you are working on, this server was started in the wrong '
                 . 'directory — or set %s to the one you mean.',
                 $instance['root'],
@@ -553,7 +553,7 @@ final class ServerScope extends ReadOnlyTool
             '%s %s missing from the tool list, and so is every entry below that routed to one of them, because %s '
             . 'asked for that. Unset it to be offered them again. Nothing else here is withheld: what an answer is '
             . 'worth outside the core is stated per topic below, and every prose document is readable as a '
-            . 'typo3://guides resource whatever the tool list holds.',
+            . 'typo3://guides resource whatever the tool list contains.',
             implode(', ', ExcludedTools::all()),
             count(ExcludedTools::all()) === 1 ? 'is' : 'are',
             ExcludedTools::VARIABLE,

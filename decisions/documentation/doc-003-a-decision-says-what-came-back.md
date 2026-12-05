@@ -25,16 +25,17 @@ than silent.
 - The twelve entries with `corrected`, read on 2026-08-02. On three it meant
   reversed and replaced — D-AUD-002, D-KNW-003, D-SCO-008. On three the **Wrong
   if** had fired with nothing in its place: D-FBK-003, D-KNW-001, D-CAT-002. On
-  three one named part was wrong and the rest held. D-FBK-005 says so outright:
-  "the order this entry is mostly about … is untouched … what was wrong is the
-  number beside it". On D-DIS-003 the **Wrong if** had explicitly *not* fired.
+  three one named part was wrong and the rest stayed true. D-FBK-005 says so
+  outright: "the order this entry is mostly about … is untouched … what was
+  wrong is the number beside it". On D-DIS-003 the **Wrong if** had explicitly
+  *not* fired.
 - A decision confirmed and later revoked had no way to say so. A run on the
   morning of 2026-08-02 confirmed D-KNW-003, and the evidence that arrived the
   same day revoked it. The check rejected an entry with both lines, so the run
   had to fold into the revocation prose and the two-stage history was lost.
 - Twelve entries name a test in prose and nothing read it. One of the names in
   `D-KNW-003` was already stale, a `KnowledgeTest` method renamed that morning.
-  The entry still read as though something held it. The check written here
+  The entry still read as though something checked it. The check written here
   caught it on its first run, and caught a second stale name in this entry's own
   first draft.
 - `R-FBK-007` rests on `D-FBK-005`, which stands revoked. The requirement is
@@ -59,11 +60,11 @@ than silent.
   `Covered by`. The prose makes the same claim and goes stale the same way.
 - `bin/cli unresolved:list` reads out a requirement that rests on a revoked
   decision, and it fails nothing. Whether it still stands is a judgement, and
-  AGENTS.md holds that no check may fail on a state that is legitimately
+  AGENTS.md states that no check may fail on a state that is legitimately
   unfinished. What does fail is a `restsOn` that names an id no decision has.
-- The generated listing is two lists, what still holds and then what fell, and a
-  revoked entry shows its successor from `revokedBy`. One list of 55 rows made a
-  revoked entry look exactly like something to build on.
+- The generated listing is two lists, what is still true and then what fell, and
+  a revoked entry shows its successor from `revokedBy`. One list of 55 rows made
+  a revoked entry look exactly like something to build on.
 - The body is `## Evidence`, `## Decided`, `## Assumed`, `## Wrong if`,
   `## Covered by` and a dated section per later visit, each with bullets. It was
   a flat list of bullets with a bold label each, and the label repeated.
@@ -86,13 +87,13 @@ than silent.
   to 79 columns and sentence-cased where the label had carried the capital. The
   re-wrap broke 30 code spans across lines before a second pass made a span
   unbreakable. `D-DOC-001` is the entry against that, and nothing would have
-  failed on it. `bin/cli decisions:check` holds the shape and `ProseTest` the
+  failed on it. `bin/cli decisions:check` checks the shape and `ProseTest` the
   sentences; neither reads for a sentence that lost its sense.
 
 ## Wrong if
 
 - An entry appears whose outcome is none of the three. Most likely one where the
-  decision still holds but the world it came from is gone, which is
+  decision is still true but the world it came from is gone, which is
   `D-SCO-001`'s shape. That one sat under `corrected` because there was nowhere
   else.
 - `restsOn` stays at eleven entries. A crossing nobody maintains reports

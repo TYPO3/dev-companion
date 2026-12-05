@@ -26,7 +26,7 @@ judgement and what the maintainer decided on it.
   of speech each. Its readers are people who read maintenance procedures in a
   language that is not their first. The specification is free after
   registration, and its licence does not permit redistribution. The dictionary
-  cannot ship here, and no check can hold it.
+  cannot ship here, and no check can enforce it.
 - **The corpus, measured on 2026-09-14** over the files `Prose::documents()`
   names: 32,468 sentences. The -ing and passive columns are a regex, so each is
   an upper bound.
@@ -69,8 +69,8 @@ judgement and what the maintainer decided on it.
   this repository uses in a sense of its own, and `hold` enters it with its two
   senses. Plain words stand in for the approved list.
 - **The active voice overturns `D-DOC-069`'s decline.** The maintainer chose the
-  active voice for the records too. A sentence that states what must hold names
-  what holds it — the test, the check, the session — as its actor.
+  active voice for the records too. A sentence that states what must be true
+  names what checks it — the test, the check, the session — as its actor.
 - **`D-DOC-002` is revoked.** Its measure of 30 gives way to STE's 25 and 20.
   `bin/cli prose:check` reports the body against the new measures from this
   entry on. It still fails the leads at 30, and the todo for the records sweep
@@ -93,7 +93,7 @@ judgement and what the maintainer decided on it.
   one meaning per sentence; the token rule gives the machine fewer tokens. Where
   the two pull apart, the sentence follows STE and stays short by the other
   rules in the list.
-- `coveredBy: []`. What a test can hold is the count, and the count is a report
+- `coveredBy: []`. What a test can check is the count, and the count is a report
   until the sweep ends.
 
 ## Assumed

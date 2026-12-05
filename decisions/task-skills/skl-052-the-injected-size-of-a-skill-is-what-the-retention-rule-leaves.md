@@ -9,12 +9,12 @@ coveredBy:
 
 # D-SKL-052 — The injected size of a skill is what the retention rule leaves
 
-**What holds a workflow small is the rule that it retains no fact a tool owns.
+**What keeps a workflow small is the rule that it retains no fact a tool owns.
 So a session measures the injected size rather than budgets it.**
 
 A session measured the two skills that carried its build and asked for a watch
 on the number. Somebody would watch a number and trade against it. What produced
-it is a rule, and a guard holds that rule on two of the four kinds it names.
+it is a rule, and a guard enforces that rule on two of the four kinds it names.
 
 ## Evidence
 
@@ -41,11 +41,11 @@ it is a rule, and a guard holds that rule on two of the four kinds it names.
 - The sentence the report quotes is in `typo3-development-installation`
   verbatim. Keep the skill as routing and workflow,
   `never retain layout keys, environment defaults, command options or package names`.
-  What held it was the phrase `Keep this skill as routing`, a `TYPO3 v\d+` regex
-  and a `<core:` regex. So of the four kinds it enumerates, none had an
+  What enforced it was the phrase `Keep this skill as routing`, a `TYPO3 v\d+`
+  regex and a `<core:` regex. So of the four kinds it enumerates, none had an
   assertion.
-- Two of the four have a shape a test can hold a file to, and both already hold.
-  No `SKILL.md` names an environment variable, and none names a package.
+- Two of the four have a shape a test can check a file against, and both already
+  pass. No `SKILL.md` names an environment variable, and none names a package.
   `typo3/testing-framework` and `typo3/coding-standards` stand in
   `typo3-extension-testing`'s references, which is where `writing-a-skill.rst`
   says a package name belongs. Nothing asserted either.
@@ -98,7 +98,7 @@ it is a rule, and a guard holds that rule on two of the four kinds it names.
 
 Measured on 2026-09-01 against `typo3-development-installation`: the three
 branches its dispatch chooses between are 11,638 of its 21,280 characters, and a
-task takes one. None of it is a retained fact, so the rule above holds and the
+task takes one. None of it is a retained fact, so the rule above applies and the
 size consists of routing that forked.
 
 A rule rather than the text blocks a move of a branch into a reference.

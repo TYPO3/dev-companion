@@ -1,7 +1,7 @@
 # CORE-02 — A new state on a backend list row
 
-**Environment:** `E-CORE` · **Contract:** `held` — `R-ANS-003` held
-**Held by:**
+**Environment:** `E-CORE` · **Contract:** `met` — `R-ANS-003` tested
+**Tested by:**
 `CatalogTest::aStatedVersionSaysWhatItDidToTheAnswer`,
 `IconLookupTest::aMissingIdentifierHasNoMatchesEvenWhenRelatedIconsExist`,
 `LabelSearchTest::aResourceRestrictsReuseToTheUsageContext`

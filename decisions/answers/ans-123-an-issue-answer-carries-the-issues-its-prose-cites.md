@@ -66,7 +66,7 @@ says `relations: []`.
   number.
 - The field lifts both forms, and keeps a number only where the bulk read
   resolves it. `#NNNN` runs from three to six digits, which is every issue the
-  tracker holds and no exception code.
+  tracker has and no exception code.
 - `where` says `description` or `note`, and a citation in both is a
   `description`. A relation is somebody's triage and a citation is the writer's
   own claim, which is why the two stay separate fields rather than one list.
@@ -92,7 +92,7 @@ says `relations: []`.
 - That the reporter's claim is worth its place even where it is wrong. Issue
   #62553 was the wrong prior art, and the field exists to find that out. A
   `mentioned` entry never says the two issues are the same defect.
-- That the citation rate measured on open bugs holds for the issues a triage
+- That the citation rate measured on open bugs is true for the issues a triage
   reads. Both samples are open bugs at the two ends of the backlog, which is the
   population `open` hands over.
 - One session, one issue reported.

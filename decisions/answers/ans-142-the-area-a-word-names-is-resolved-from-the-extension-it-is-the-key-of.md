@@ -10,7 +10,7 @@ coveredBy:
 # D-ANS-142 — The area a word names is resolved from the extension it is the key of
 
 **A `category` word that names no area of the tracker goes through a lookup as a
-system extension key. The key is what a caller in a checkout holds.**
+system extension key. The key is what a caller in a checkout has.**
 
 Half the keys reach no area by their own name, and the recovery costs the caller
 a call each time.
@@ -39,7 +39,7 @@ a call each time.
 ## Decided
 
 - Step 1a: the mapping from a system extension to the area the core files its
-  issues under is knowledge nothing here holds.
+  issues under is knowledge nothing here has.
 - `low`. One session reported it, the recovery worked, and it cost one call.
 - The title derivation is not the shape to build. One in six of the entries it
   adds resolves to the wrong area. An answer that reads a real area's issues

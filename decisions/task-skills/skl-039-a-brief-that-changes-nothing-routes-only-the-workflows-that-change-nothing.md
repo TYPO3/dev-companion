@@ -32,7 +32,7 @@ that authors a breaking change.
   arrives in none of them. The added shapes alone leave both skills named,
   `breaking` first. That is the state `D-SKL-013`'s **Since then** already ruled
   out for the `tests` intent. An assertion that the right name is among them
-  holds just as well. Meanwhile a client loads a whole workflow the task has
+  works just as well. Meanwhile a client loads a whole workflow the task has
   nothing to do with first.
 - **The checklist is the counter-example to a withhold of more than the route.**
   The `breaking` intent's first item is the answer to what that brief asked.

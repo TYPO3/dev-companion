@@ -27,7 +27,7 @@ use TYPO3\DevCompanion\Result\ToolResult;
  */
 interface Tool
 {
-    /** typo3_<subject>_<verb>, with the verb from the closed list ToolNamingTest holds. */
+    /** typo3_<subject>_<verb>, with the verb from the closed list ToolNamingTest checks. */
     public static function name(): string;
 
     /**

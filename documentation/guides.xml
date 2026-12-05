@@ -94,7 +94,7 @@
                 tool page has not seen — so what stands here is the whole claim
                 in two sentences: what it answers, and what it may touch.
             -->
-            <note>A local MCP server that answers a coding agent's TYPO3 questions, bound to the versions each answer holds for. The client starts it beside the project, where it reads the installation and writes nothing into it.</note>
+            <note>A local MCP server that answers a coding agent's TYPO3 questions, bound to the versions each answer applies to. The client starts it beside the project, where it reads the installation and writes nothing into it.</note>
         </footer>
     </extension>
 </guides>

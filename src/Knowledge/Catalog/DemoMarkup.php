@@ -83,7 +83,7 @@ final class DemoMarkup
      * A custom element goes by its tag and everything else by a class
      * attribute. So a demo that renders the component through a ViewHelper
      * carries none of it. That is what tells the digest apart from the markup
-     * it holds.
+     * it contains.
      */
     public static function carries(string $markup, string $rootClass): bool
     {

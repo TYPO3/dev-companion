@@ -1,8 +1,8 @@
 ---
 id: R-FBK-010
 title: 'Work somebody has in hand is offered to nobody else'
-status: held
-heldBy:
+status: tested
+testedBy:
   - TodoTest::aTodoThatNamesAQuestionIsParkedWhereNobodyIsOfferedIt
   - TodoTest::aWorktreeStandingOnAClaimIsHandedThatClaim
   - TodoTest::whatIsInHandIsTheTodoAWorktreeStandsOn
@@ -44,7 +44,7 @@ It is the second person on it.
 2026-08-01. Two sessions at work at once had no way to get different work, and
 the whole of `todo/` stood on one session at a time.
 
-## Held by
+## Tested by
 
 - `TodoTest::whatIsInHandIsTheTodoAWorktreeStandsOn` for what says somebody has
   a todo in hand.

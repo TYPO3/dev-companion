@@ -1,8 +1,8 @@
 ---
 id: R-SCO-005
 title: 'Every tool applies the same outside-the-core check'
-status: held
-heldBy:
+status: tested
+testedBy:
   - ScopeTest::aScriptAnswerSaysWhichRepositoryItsCommandsRunIn
   - ScopeTest::noCoreScriptIsHandedToARepositoryThatDoesNotHaveIt
 ---
@@ -20,6 +20,6 @@ same sentence. So a caller does not have to know which of them looked.
 `typo3_test_run_guide` answered with four unrunnable commands in the same
 session (2026-07-29).
 
-## Held by
+## Tested by
 
 - the two tests above, and

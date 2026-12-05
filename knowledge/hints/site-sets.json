@@ -37,7 +37,7 @@
         "since": 13
       },
       {
-        "text": "Next to config.yaml the set may hold setup.typoscript, settings.definitions.yaml, settings.yaml, labels.xlf and page.tsconfig. Only config.yaml is required.",
+        "text": "Next to config.yaml the set may contain setup.typoscript, settings.definitions.yaml, settings.yaml, labels.xlf and page.tsconfig. Only config.yaml is required.",
         "since": 13
       },
       {
@@ -69,7 +69,7 @@
         "since": 13
       },
       {
-        "text": "A site naming a set, or holding a setup.typoscript, constants.typoscript or page.tsconfig of its own, is a TypoScript root: its frontend renders without a sys_template record on the root page. A site with none of them and no such record errors out instead of rendering. Site::isTypoScriptRoot() is the core's own test for that: the dependencies list is not empty, or one of those files sits beside config.yaml. It is @internal, so core code and a core functional test call it and everything else reads it as the description of when that record can go.",
+        "text": "A site naming a set, or that has a setup.typoscript, constants.typoscript or page.tsconfig of its own, is a TypoScript root: its frontend renders without a sys_template record on the root page. A site with none of them and no such record errors out instead of rendering. Site::isTypoScriptRoot() is the core's own test for that: the dependencies list is not empty, or one of those files sits beside config.yaml. It is @internal, so core code and a core functional test call it and everything else reads it as the description of when that record can go.",
         "since": 13
       },
       "TypoScript files use the .typoscript extension.",

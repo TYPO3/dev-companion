@@ -59,7 +59,7 @@ On the requester's own change, two stop rules fall away:
   build the checkout declares. `typo3_rule_lookup` with
   `documentId="core/contribution/committed-build-output"` gives that build.
 
-The other stop rules still hold. The conflicts they name are decisions, also on
+The other stop rules still apply. The conflicts they name are decisions, also on
 the requester's own change. There the requester is the author and is present. So
 the stop report asks the requester which side wins, hunk by hunk.
 
@@ -97,7 +97,7 @@ and the diff between two patch sets does not show it.
 
 - The build and the suites that cover the touched paths say whether the
   resolution works. Until you run them, you do not know that the rebase worked.
-- Say that the checkout holds the patch on other code and is no longer the
+- Say that the checkout contains the patch on other code and is no longer the
   revision under review. Every result from it is about the commit you made and
   not about the patch set the reviewers see. To report one as the other is the
   failure this whole file guards against.

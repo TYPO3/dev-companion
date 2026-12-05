@@ -8,7 +8,7 @@ use TYPO3\DevCompanion\Knowledge\Versions;
 use TYPO3\DevCompanion\Paths;
 
 /**
- * Where one backend class sits, and the majors that holds on.
+ * Where one backend class sits, and the majors that is true on.
  *
  * `bin/cli components:derive` derives it from the `backend.css` each covered
  * branch commits, and this reads it rather than keeps it by hand. The lists in
@@ -37,7 +37,7 @@ final class ComponentClasses
             return null;
         }
         foreach (self::read()[$class]['positions'] ?? [] as $position) {
-            if (Versions::holds($position['since'] ?? null, $position['until'] ?? null, $target)) {
+            if (Versions::appliesTo($position['since'] ?? null, $position['until'] ?? null, $target)) {
                 return (string) $position['position'];
             }
         }
@@ -59,7 +59,7 @@ final class ComponentClasses
         }
         $within = [];
         foreach (self::read()[$class]['stylesWithin'] ?? [] as $name) {
-            if (Versions::holds($name['since'] ?? null, $name['until'] ?? null, $target)) {
+            if (Versions::appliesTo($name['since'] ?? null, $name['until'] ?? null, $target)) {
                 $within[] = (string) $name['name'];
             }
         }

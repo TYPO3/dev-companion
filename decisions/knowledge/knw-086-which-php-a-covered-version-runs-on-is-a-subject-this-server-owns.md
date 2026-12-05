@@ -93,6 +93,6 @@ what makes anybody ask for them before the session writes the container.
 `project-configuration-files` was the third option and the session refused it
 twice over. Its subject is what configures the installation rather than what the
 container runs. It was in another session's hands, so a statement written there
-would have collided in the file. `R-KNW-072` is what holds the answer.
+would have collided in the file. `R-KNW-072` is what keeps the answer.
 `D-KNW-091` is the guard the numbers needed loosened, since it refused every
 `<major>.<minor>` in a hint.

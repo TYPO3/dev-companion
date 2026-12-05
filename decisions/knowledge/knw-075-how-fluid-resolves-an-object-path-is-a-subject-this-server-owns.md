@@ -33,13 +33,13 @@ ViewHelper.
   "the record is a PSR-11 container, and Fluid asks `has()` and `get()` for a
   path segment before it tries any getter". That names the branch above the
   getters, for the one variable a preview template gets, and stops there.
-- The feedback's claim about Fluid holds, and it holds on every covered major.
-  `StandardVariableProvider::getByPath()` tries an array key or `ArrayAccess`,
-  then `getFoo()`, `isFoo()`, `hasFoo()`, and only then `property_exists()`.
-  This run read it in `.checkouts/12.4` at typo3fluid/fluid 2.15.0, `13.4` at
-  4.6.1, and `14.3` and `main` at 5.3.1. The `ContainerInterface` branch that
-  `preview-record-variable` states arrived between 2.15.0 and 4.6.1, and it is
-  the only difference across the four.
+- The feedback's claim about Fluid is true, and it is true on every covered
+  major. `StandardVariableProvider::getByPath()` tries an array key or
+  `ArrayAccess`, then `getFoo()`, `isFoo()`, `hasFoo()`, and only then
+  `property_exists()`. This run read it in `.checkouts/12.4` at typo3fluid/fluid
+  2.15.0, `13.4` at 4.6.1, and `14.3` and `main` at 5.3.1. The
+  `ContainerInterface` branch that `preview-record-variable` states arrived
+  between 2.15.0 and 4.6.1, and it is the only difference across the four.
 - The core writes the convention the feedback names.
   `Core\Pagination\SlidingWindowPagination` declares `getHasMorePages()` and
   `getHasLessPages()`, and `redirects/Resources/Private/Partials/Pagination`
@@ -51,7 +51,7 @@ ViewHelper.
   ViewHelper unchanged. So the quoted message is the v14 strict argument
   processor; `ForViewHelper` on 13.4 takes its `foreach` over whatever arrived.
   What that renders on the maintained lines is the reading this entry queues.
-- One report. `bin/cli feedback:list` on 2026-08-14 holds 12 open feedback, ten
+- One report. `bin/cli feedback:list` on 2026-08-14 lists 12 open feedback, ten
   of them from `/home/benji/projects/typo3-cms` and five of those written within
   seventy-five seconds of each other. This is the only one in the corpus about
   how a path resolves on an object.
@@ -111,7 +111,7 @@ ViewHelper.
 
 ## Confirmed on 2026-08-14
 
-The gap held and a hint fills it, and the query this feedback missed on now
+The gap was real and a hint fills it, and the query this feedback missed on now
 reaches the hint alone.
 
 The first **Wrong if** fired in part. The message is not the strict processor's

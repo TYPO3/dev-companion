@@ -1,8 +1,8 @@
 ---
 id: R-PRJ-002
 title: One unreadable site configuration costs that site and no other
-status: held
-heldBy:
+status: tested
+testedBy:
   - ProjectTest::aSiteConfigurationThatCannotBeParsedCostsThatSiteAndNoOther
 ---
 

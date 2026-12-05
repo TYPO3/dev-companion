@@ -82,7 +82,7 @@ final class InstallerAgentSupportTest extends TestCase
      *
      * The file write registers the server with nothing. What remains belongs to
      * the client rather than to this package. An approval the client has not
-     * asked for yet, or a session that was already open. So what this can hold
+     * asked for yet, or a session that was already open. So what this can contain
      * is that the install says something, per client, on both commands and
      * beside the entry it is about. Whether it is true of that client is what
      * `documentation/usage/installing.rst` sources, and no test reaches it.

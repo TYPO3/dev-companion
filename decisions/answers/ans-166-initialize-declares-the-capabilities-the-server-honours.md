@@ -50,6 +50,6 @@ capability takes it for what the server does, and three of them were not.
 ## Wrong if
 
 - A tool or a resource starts to send a log message or a resource update. Then
-  the capability comes back, and the test that holds this entry moves with it.
+  the capability comes back, and the test that checks this entry moves with it.
 - A client refuses a server whose capabilities carry no `logging`. Then the
   declaration returns and this entry says why.

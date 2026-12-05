@@ -1,9 +1,9 @@
 ---
 id: R-SKL-019
 title: 'Every published skill is named by an intent the brief can reach'
-status: held
+status: tested
 restsOn: [D-SKL-023]
-heldBy:
+testedBy:
   - SkillTest::aCoreTriageReachesTheSkillThatOwnsItWithoutNamingAPath
   - SkillTest::everyPublishedSkillIsNamedByAnIntent
 ---
@@ -39,7 +39,7 @@ its extension side. The work that ends before a patch names the core as a
 tracker and a checkout. `core issue`, `core bug`, `core checkout`,
 `core backlog` and `core tracker` are markers now.
 
-## Held by
+## Tested by
 
 The first has one exemption and it is in the code rather than in a list. A draft
 is not a published skill, and a draft that routes can reach is one nobody chose.

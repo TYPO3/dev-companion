@@ -52,12 +52,12 @@ three audiences of `R-AUD-001` outright is that value.
   enum. It is `scope !== core`, every tool that carried it already carried the
   scope, and `D-SCO-006` predicted the rename in 2026-07-29. This is a breaking
   change to those schemas.
-- `Knowledge\Scope` was the class that held the server-scope map, and that moved
+- `Knowledge\Scope` was the class that kept the server-scope map, and that moved
   to `Knowledge\Coverage`. The name goes to the vocabulary because the
   vocabulary is what the rest of the server says. One tool and one resource
   index read the map.
 - `any` and `uncertain` belong to one side each rather than to both. A statement
-  can hold wherever anybody writes TYPO3 and a path cannot, because a path is
+  can be true wherever anybody writes TYPO3 and a path cannot, because a path is
   one piece of work. A path can be one nothing placed, and a statement nobody
   could place is one nobody should have written. `Scope::ofPaths()` and
   `Scope::ofKnowledge()` are the two sets.

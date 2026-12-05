@@ -42,7 +42,7 @@ from, and a session read past them.
 - The count goes. A list of ids is countable, and a number in prose is what
   `AGENTS.md` says not to write beside the thing it counts.
 - Not taken: a second call that notices an id named earlier never got a fetch.
-  This server holds no session state, and building one to watch a caller is a
+  This server keeps no session state, and building one to watch a caller is a
   larger thing than the answer it would improve.
 - Not taken either: `system-extension-boundaries` pinned inline where the paths
   span more than one system extension. That is a rank claim, nothing here

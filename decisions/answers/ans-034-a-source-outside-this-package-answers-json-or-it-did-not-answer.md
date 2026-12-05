@@ -58,7 +58,7 @@ out is the declared schema, so nothing downstream parses anything.
 ## Wrong if
 
 - A source worth a lookup answers only HTML. Then this rule keeps the answer
-  out, and the choice is between a parser nobody can hold true and a recipe in
+  out, and the choice is between a parser nobody can keep true and a recipe in
   `knowledge/`. That is the trade this entry says to make, and the first real
   case is where it meets its test.
 - A caller reads the text of one of these answers to decide something the data
@@ -73,5 +73,5 @@ publishes no API, and it has parsed rendered pages since three days earlier. So
 "no HTML is scraped" describes the two sources this measured rather than the
 lookups that reach a host as a class.
 
-The other half holds everywhere, the manual included: the status vocabulary is
+The other half is true everywhere, the manual included: the status vocabulary is
 the same on all four sources that reach a host.

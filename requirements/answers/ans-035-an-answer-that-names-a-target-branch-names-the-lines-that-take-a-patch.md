@@ -1,9 +1,9 @@
 ---
 id: R-ANS-035
 title: 'An answer that names a target branch names the lines that take a patch'
-status: held
+status: tested
 restsOn: [D-ANS-104, D-ANS-073]
-heldBy:
+testedBy:
   - GerritTest::theBranchesThatTakeAPatchStandBesideTheOneAChangeTargets
   - GerritTest::theListIsAnsweredWhateverTheReviewServerDid
   - GerritTest::thePlacementNamesTheToolThatReadsATrailerAgainstThoseLines
@@ -18,7 +18,7 @@ a patch today. It leaves to the author which of them this change belongs on.**
 A checkout answers neither half. `git branch -r` reaches back to `TYPO3_3-6` and
 says nothing about which of those is still maintained. So a caller with one
 branch in hand and a need for the rest rebuilds the list from remote branches
-and changelog folders. That inference holds in a full clone and fails in a
+and changelog folders. That inference is true in a full clone and fails in a
 shallow or a stale one.
 
 ## From
@@ -31,7 +31,7 @@ with `git branch -r | grep -E "origin/1[3-5]"` and a listing of
 `typo3/sysext/core/Documentation/Changelog/` against a remote 59 commits behind
 (`feedback/2026-08-24-122348`, 2026-08-24).
 
-## Held by
+## Tested by
 
 `typo3_gerrit_lookup` is the carrier, because it is the one answer here that
 names a branch. The other half of the demand, that the answer stops at what the

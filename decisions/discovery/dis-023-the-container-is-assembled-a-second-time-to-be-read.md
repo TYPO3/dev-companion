@@ -58,7 +58,7 @@ behind an interface asks about exactly those.
 ## Assumed
 
 - That four lines with the same signature mean the next one will have it too.
-  What that costs when it no longer holds is one topic that answers
+  What that costs when it is no longer true is one topic that answers
   `unavailable`. The tool reports that as the reason rather than as an empty
   list.
 - That a second assembly is safe to run beside the first. It compiles into

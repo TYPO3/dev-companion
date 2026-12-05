@@ -26,8 +26,8 @@ core for a CSS length out of the rendered markup.
   under config/sites/". No statement of that hint says what else lands there.
 - The file the session paid for is nowhere below `knowledge/` or `skills/`.
   `setup.typoscript` occurs in `site-sets`, where it is one of the files a set
-  may hold, and in `content-rendering-templates`, where it is an extension's own
-  file. It never occurs as `config/sites/<identifier>/setup.typoscript`, and
+  may contain, and in `content-rendering-templates`, where it is an extension's
+  own file. It never occurs as `config/sites/<identifier>/setup.typoscript`, and
   never as a layer the core reads before the sets.
 - Re-run against the corpus as it is now, on 2026-08-24. `bin/cli hints:probe`
   on the install task reaches `installation-setup` first, which is the hint the
@@ -35,7 +35,7 @@ core for a CSS length out of the rendered markup.
   welcome content instead", it reaches `site-sets` and `site-label-language`.
   Neither mentions a site-level file. So the right hint was in hand and the
   statement is not in it.
-- The claim holds on `.checkouts/14.3`. `SetupService::createSite()` calls
+- The claim is true on `.checkouts/14.3`. `SetupService::createSite()` calls
   `writeSiteSetupTypoScript()` as its last step. That writes
   `config/sites/<identifier>/setup.typoscript` with `page = PAGE`,
   `page.10 = COA`, the TYPO3 logo as a `TEXT` and a `CONTENT` over `tt_content`
@@ -91,8 +91,8 @@ core for a CSS length out of the rendered markup.
   question about the same file, where a page object comes from for an extension
   that defines none. To take it over would answer it with the half this entry
   owns.
-- Nothing holds this yet. The test declares the id in the commit that writes the
-  statement.
+- No test checks this yet. The test declares the id in the commit that writes
+  the statement.
 
 ## Assumed
 

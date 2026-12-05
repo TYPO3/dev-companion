@@ -10,8 +10,8 @@ coveredBy:
 
 # D-DOC-001 — A table is written so it reads unrendered
 
-**A markdown table holds only cells that fit on one line, and its columns stand
-aligned.**
+**A markdown table contains only cells that fit on one line, and its columns
+stand aligned.**
 
 The compact `| --- |` form is not used, and neither is anything that would make
 a cell span lines.
@@ -54,8 +54,8 @@ belongs to.
 
 ## Wrong if
 
-- Alignment drifts because nothing holds it. Then it is a rule nobody can follow
-  reliably and it needs a check in `bin/cli` rather than a decision. Or
+- Alignment drifts because nothing checks it. Then it is a rule nobody can
+  follow reliably and it needs a check in `bin/cli` rather than a decision. Or
   something genuinely tabular turns up whose cells cannot shrink. Then a list
   will read worse than the table did, and the exception has to say so where the
   writer takes it.
@@ -78,7 +78,7 @@ row is a separator. So a fenced table, a headerless row and a drawn diagram come
 back as they stand. The pad over the corpus broke one reader, which the run did
 not expect. A vocabulary reader matched a table head by the text of its row, and
 reads cells now. The second half is a report, because no formatter can make the
-judgement: nine of the 19 tables held a cell no line fits.
+judgement: nine of the 19 tables had a cell no line fits.
 
 ## Confirmed on 2026-08-22
 

@@ -10,8 +10,8 @@ coveredBy:
 # D-KNW-056 — A file skeleton is shipped as a version-bound document section
 
 **The corpus ships a file a caller writes into its own repository as one
-document section. The section fences it whole and binds it to the majors it
-holds for.**
+document section. The section fences it whole and binds it to the majors it is
+true for.**
 
 The corpus answers as prose today what an extension needs to start its tests.
 Which two files to copy out of `typo3/testing-framework`, what to change in
@@ -63,7 +63,7 @@ description to reconstruct from at all.
   leave the caller to pick.
 - The version stays out of the prose and out of the heading, which is what
   `HintsTest` already enforces for a hint.
-- A check holds the copy the corpus ships, rather than a promise. It compares
+- A check covers the copy the corpus ships, rather than a promise. It compares
   each derived file against the release it came from below `.checkouts/`, over
   the pairs `Upkeep\TestingFramework` computes. Without it this is the file
   nobody updates, which is what `R-KNW-047` refused for the bootstrap.

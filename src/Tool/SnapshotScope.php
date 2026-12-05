@@ -81,14 +81,14 @@ final class SnapshotScope extends ReadOnlyTool
                         'For TYPO3 v%d, %d of the %d curated component entries were found in the installed backend '
                             . 'CSS or JavaScript. Their class and custom-property contracts were read from those packages.',
                         $target,
-                        count($split['holds']),
-                        count($split['holds']) + count($split['withheld']),
+                        count($split['applies']),
+                        count($split['applies']) + count($split['withheld']),
                     )
                     : sprintf(
                         'For TYPO3 v%d, %d of %d components were verified; entries that were not are withheld.',
                         $target,
-                        count($split['holds']),
-                        count($split['holds']) + count($split['withheld']),
+                        count($split['applies']),
+                        count($split['applies']) + count($split['withheld']),
                     )),
             $installed
                 ? 'The bundled catalog remains the curated search index and markup fallback; it does not override installed classes.'
@@ -138,7 +138,7 @@ final class SnapshotScope extends ReadOnlyTool
             'scope' => $meta['scope'],
             'counts' => $meta['counts'],
             'targetVersion' => $target,
-            'verifiedCount' => count($split['holds']),
+            'verifiedCount' => count($split['applies']),
             'componentSource' => $installed ? 'installation' : 'catalog',
             'withheld' => Provenance::withheldRecords($split['withheld']),
         ]);

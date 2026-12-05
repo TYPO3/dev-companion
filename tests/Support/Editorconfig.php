@@ -7,7 +7,7 @@ namespace TYPO3\DevCompanion\Tests\Support;
 use TYPO3\DevCompanion\Paths;
 
 /**
- * What `.editorconfig` states for a file, for the tests that hold something to
+ * What `.editorconfig` states for a file, for the tests that check something to
  * it.
  *
  * That file is what every editor that opens this checkout obeys, so it is where

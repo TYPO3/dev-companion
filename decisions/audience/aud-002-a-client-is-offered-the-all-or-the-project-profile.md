@@ -53,15 +53,15 @@ item written from it named three profiles — `core`, `project`, `all`.
 
 ## Revoked on 2026-08-02
 
-The rules do arrive and the **Assumed** about what a wrong profile costs does
-not hold. Driven over stdio from an `E-SITE`, the server derives `project` and
+The rules do arrive and the **Assumed** about what a wrong profile costs proves
+false. Driven over stdio from an `E-SITE`, the server derives `project` and
 offers 20 tools. A core-shaped task got a core answer all the same, so every
-route the **Assumed** named held. What costs more than one environment variable
-is the answer itself. It routes to `typo3_test_run_guide`, which that client
-cannot call, because `Coverage::offered()` filters those routes and `TaskGuide`
-filters by the audience of the task instead. That is `R-SCO-007` failing. Nobody
-has met it in the wild, and what no protocol-level run can show is what an agent
-does with a route it cannot follow.
+route the **Assumed** named came true. What costs more than one environment
+variable is the answer itself. It routes to `typo3_test_run_guide`, which that
+client cannot call, because `Coverage::offered()` filters those routes and
+`TaskGuide` filters by the audience of the task instead. That is `R-SCO-007`
+failing. Nobody has met it in the wild, and what no protocol-level run can show
+is what an agent does with a route it cannot follow.
 
 ## Since then
 

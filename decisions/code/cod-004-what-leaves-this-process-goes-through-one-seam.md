@@ -36,7 +36,7 @@ instead of an arrangement of the real thing.
   inherits.
 - `TodoTest` was the worse of the two offenders and the one no search for
   `proc_open` in a test file would have found. It went through
-  `Checkouts::run()`. To hold `Todo::linked()` it ran `git worktree add -b` in
+  `Checkouts::run()`. To test `Todo::linked()` it ran `git worktree add -b` in
   whatever checkout the suite was in, and asserted. Then it ran
   `worktree remove --force` and `branch -D` in a `finally`. A unit test that
   writes to the developer's repository.
@@ -69,7 +69,7 @@ instead of an arrangement of the real thing.
   first, with a table keyed by the command line and a `commands()` recorder.
   That is `willReturnCallback()` and `expects()->with()` written again by hand.
   It is gone.
-- `Todo::useDirectory()` is the same seam for the queue. The cases that hold
+- `Todo::useDirectory()` is the same seam for the queue. The cases that exercise
   claims and releases write into a `todo/` of their own below the system
   temporary directory. A todo's path is relative to the root that directory sits
   in, so the redirect carries the root with it.

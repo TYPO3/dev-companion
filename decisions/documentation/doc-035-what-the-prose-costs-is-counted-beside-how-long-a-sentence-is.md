@@ -24,8 +24,8 @@ sentences pass, and it read no file in `src/` at all.
   comment, 37%. By group it runs from `Tool/` at 22.5% to `Search/` at 58.6%,
   and `src/Search/Text.php` carries 76 comment lines to 40 of code.
 - 3384 comments below `src/`, of which 297 name a decision or a requirement. 172
-  of those run past ten lines and hold 3006 lines between them. Below `tests/`
-  the same count is 380 and 110.
+  of those run past ten lines and contain 3006 lines between them. Below
+  `tests/` the same count is 380 and 110.
 - AGENTS.md already forbids what those are: "The reason lives in one place.
   Where a decision or a requirement carries it, the comment names the id instead
   of retelling it."
@@ -33,9 +33,9 @@ sentences pass, and it read no file in `src/` at all.
   payload, and `grep` for `T_COMMENT` across `tests/` and `src/Upkeep/` found
   nothing. So no check and no test counted a comment.
 - The counter that existed rewards a split: two sentences of twenty words pass
-  where one of thirty-five does not. So the measure meant to hold "length is a
-  symptom" pushes the number of sentences up.
-- `decisions/` holds 44289 lines in 375 entries, a mean of 996 words each,
+  where one of thirty-five does not. So the measure meant to enforce "length is
+  a symptom" pushes the number of sentences up.
+- `decisions/` contains 44289 lines in 375 entries, a mean of 996 words each,
   against 41569 lines below `src/`. The record corpus is larger than the code it
   decides about.
 
@@ -60,8 +60,8 @@ sentences pass, and it read no file in `src/` at all.
 
 ## Assumed
 
-- What a retelling holds is in the entry it names, so a cut loses no evidence.
-  Nothing has read the 240 to check that.
+- What a retelling contains is in the entry it names, so a cut loses no
+  evidence. Nothing has read the 240 to check that.
 - A session writes in the register of what it read. Every one of them reads
   AGENTS.md, `judging.rst` and `skills/base.md` before its first change.
   AGENTS.md is second on this command's own list with 53 sentences past the
@@ -70,8 +70,8 @@ sentences pass, and it read no file in `src/` at all.
 
 ## Wrong if
 
-- The share falls while the entries grow to hold the cut text. That is the same
-  prose one directory over, and it would show the measure moved the volume
+- The share falls while the entries grow to contain the cut text. That is the
+  same prose one directory over, and it would show the measure moved the volume
   rather than removed it.
 - The list sits at roughly 240 for months. Then it reads as a fact about this
   repository rather than as work, and a report nobody acts on is noise this
@@ -93,4 +93,4 @@ The floor is gone rather than worked around: a higher line would have kept a
 list nobody could act on. The register did not move either; the files vary by
 more in a day than the cut removed. What a session writes was already what the
 cut reached for, and one wrote back a shape the cut had removed. So the second
-**Assumed** is not held: the cut cost nothing and kept everything.
+**Assumed** is not true: the cut cost nothing and kept everything.

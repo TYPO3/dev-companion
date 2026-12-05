@@ -54,12 +54,12 @@ here nineteen days before the session that went to `git branch -r` for it.
 
 ## Decided
 
-- Step 2, delivery. Not 1a, because `release-lines.json` holds the windows and
-  the guide prints them. Not 1b, because no verb is absent. The session had a
-  commit message in hand and the tool that owns the trailer would have answered
-  it. Not 3, because the routing entry exists and names that tool for this task
-  shape. It sits behind a tool the task did not go to, which is what step 2
-  describes.
+- Step 2, delivery. Not 1a, because `release-lines.json` contains the windows
+  and the guide prints them. Not 1b, because no verb is absent. The session had
+  a commit message in hand and the tool that owns the trailer would have
+  answered it. Not 3, because the routing entry exists and names that tool for
+  this task shape. It sits behind a tool the task did not go to, which is what
+  step 2 describes.
 - Queued rather than closed on the spot. Any carrier adds a field to an answer,
   which changes `src/` and a declared output schema.
   [judging.rst](../../documentation/records/judging.rst) puts both beyond a run

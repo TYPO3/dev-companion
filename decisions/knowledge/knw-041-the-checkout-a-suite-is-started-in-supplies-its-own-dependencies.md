@@ -23,8 +23,8 @@ worktree starts without dependencies.
   install.
 - `knowledge/test-suite-hints.json` offers 25 suites and `composerInstall` is
   not one of them. Its `invocation.notes` say where the script runs and how
-  arguments reach the tool, and say nothing about what the directory has to hold
-  first.
+  arguments reach the tool, and say nothing about what the directory has to
+  contain first.
 - `knowledge/documents/typo3-core-scripts.md` has an *Install Dependencies*
   section. It offers host `composer install` for "after cloning TYPO3 core or
   changing PHP dependencies", which a worktree is neither of. The host form also

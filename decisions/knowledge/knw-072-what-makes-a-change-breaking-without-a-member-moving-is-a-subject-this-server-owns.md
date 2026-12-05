@@ -58,7 +58,7 @@ answer.
   `typo3_commit_message_guide` reports `breaking-release-target` where a
   `Releases:` line names anything but `main`. All three predate the session.
 - One report, and the second in this family. `bin/cli feedback:list` on
-  2026-08-13 holds 18 open feedback, all from `/home/benji/projects/typo3-cms`.
+  2026-08-13 lists 18 open feedback, all from `/home/benji/projects/typo3-cms`.
   [`D-KNW-065`](knw-065-what-a-public-method-commits-its-author-to-is-a-subject-this-server-owns.md)
   took the same question on from the other side, a patch written rather than
   reviewed, and covered the third move of a signature.
@@ -81,7 +81,7 @@ answer.
   and its verb is `lookup`, which is what tells a caller the shape of its
   answer. `typo3_rule_lookup`, `typo3_hint_lookup` and the `breaking` intent own
   the classification. A description that promises "which type is this" would
-  promise an answer the tool does not hold.
+  promise an answer the tool is not true.
 - Where the statement goes is the todo's, as it was in `D-KNW-065`. The
   candidates are three. The `public-api-surface` hint, whose title is about a
   signature and would have to widen or split. The `breaking` intent's first
@@ -122,11 +122,11 @@ answer.
 The sweep found the rule rather than two picks, and found the boundary in a
 place nobody here had looked. The core files a change with no member moved as a
 break routinely, five entries on the development line beside the TypoScript
-removals. The first **Wrong if** does not hold. The definition is one word short
+removals. The first **Wrong if** is not true. The definition is one word short
 as this entry read it. The source writes "may break or **affect** third-party
 code" and gives changed frontend output as its own example.
 
-The second **Wrong if** holds and is where the boundary runs. No maintained
+The second **Wrong if** is true and is where the boundary runs. No maintained
 line's directory carries a Breaking entry, and the last that did is four majors
 back. What those lines take instead is the same change under the other type. So
 the target branch decides between the two where the effect is the same. That is

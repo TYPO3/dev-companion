@@ -5,7 +5,7 @@ date: 2026-08-27
 status: open
 coveredBy:
   - CliTest::aBranchIsTheTodosIdAndNothingElse
-  - CliTest::aTodoIsNamedByItsIdAndNotByTheWorktreeHoldingIt
+  - CliTest::aTodoIsNamedByItsIdAndNotByTheWorktreeOnItsBranch
 ---
 
 # D-DOC-061 — A todo's id is derived rather than counted
@@ -59,9 +59,9 @@ an id from a count of what exists collides between worktrees.
 The first **Wrong if** landed the other way up. It expected the hash to be what
 nobody cites. What happened is that the id is what every command takes while the
 slug is what none of them does. The maintainer read `git worktree list` during a
-three-todo run and could not tell which todo each held. So the slug goes rather
-than moves behind the id. Rejected: the slug kept, because the name would move
-when somebody retitles the todo. Two todos with one slug would derive one
+three-todo run and could not tell which todo each one had. So the slug goes
+rather than moves behind the id. Rejected: the slug kept, because the name would
+move when somebody retitles the todo. Two todos with one slug would derive one
 branch, which reads as work somebody has in hand. The rename waited for that
 run's worktrees to come home. A derivation that moves while one is up offers
 work already in flight a second time.

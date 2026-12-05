@@ -27,7 +27,7 @@ final class Components
 {
     /**
      * Share of the query a component has to cover to answer it, when the query
-     * did not name it outright. The same threshold the hints hold their prose
+     * did not name it outright. The same threshold the hints contain their prose
      * matches to, for the same reason. Below it the entry shares a word with
      * the question rather than answers it.
      */
@@ -115,23 +115,23 @@ final class Components
      * is for.
      *
      * @param array<int, array<string, mixed>> $components
-     * @return array{holds: array<int, array<string, mixed>>, withheld: array<int, array<string, mixed>>}
+     * @return array{applies: array<int, array<string, mixed>>, withheld: array<int, array<string, mixed>>}
      */
     public static function splitByTarget(array $components, ?int $target): array
     {
-        $split = ['holds' => [], 'withheld' => []];
+        $split = ['applies' => [], 'withheld' => []];
         foreach ($components as $component) {
-            $holds = ($component['_installed'] ?? false) === true
+            $applies = ($component['_installed'] ?? false) === true
                 ? ($component['_installedPresent'] ?? false) === true
-                : Versions::holds($component['since'] ?? null, $component['until'] ?? null, $target);
-            $split[$holds ? 'holds' : 'withheld'][] = $component;
+                : Versions::appliesTo($component['since'] ?? null, $component['until'] ?? null, $target);
+            $split[$applies ? 'applies' : 'withheld'][] = $component;
         }
 
         return $split;
     }
 
     /**
-     * The classes a held-back entry still covers on the target version.
+     * The classes a withheld entry still covers on the target version.
      *
      * A caller that names a class asks whether that class is there, not for the
      * component to paste, `D-CAT-006`. Only what the query named outright comes
@@ -140,7 +140,7 @@ final class Components
      * absent rather than unverified.
      *
      * The range is the class's own where `components:derive` wrote one, and the
-     * entry's whole list where it did not. 17 of 26 entries hold classes whose
+     * entry's whole list where it did not. 17 of 26 entries contain classes whose
      * ranges differ, `D-CAT-008`.
      *
      * @param array<int, array<string, mixed>> $withheld
@@ -173,7 +173,7 @@ final class Components
                 $range = ComponentClasses::knows($class)
                     ? ComponentClasses::range($class)
                     : ['since' => $component['classesSince'], 'until' => $component['classesUntil']];
-                if (!Versions::holds($range['since'], $range['until'], $target)) {
+                if (!Versions::appliesTo($range['since'], $range['until'], $target)) {
                     continue;
                 }
                 $covered[] = [

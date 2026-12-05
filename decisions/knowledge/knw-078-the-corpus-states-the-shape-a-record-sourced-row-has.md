@@ -45,7 +45,7 @@ returns and what the object built from one of them looks like.
   reason to stop its read of the array.
 - The `pages` exception is one bound statement rather than a hint of its own. It
   is the same subject seen from one table, and a caller reading the shape has to
-  be told where it does not hold.
+  be told where it is not true.
 - The domains are `php` alone. What a Fluid template gets when a controller
   assigns a record to it is
   [`D-KNW-075`](knw-075-how-fluid-resolves-an-object-path-is-a-subject-this-server-owns.md)'s
@@ -64,7 +64,7 @@ returns and what the object built from one of them looks like.
 
 - That a caller meets the shape through an array rather than through the object.
   The hint states both accessors, but the sentences stand in order for somebody
-  who holds `$row`, because that is the form the report came in.
+  who has `$row`, because that is the form the report came in.
 - That `_system` stays one level deep. `language` and `version` are objects
   inside an array that is otherwise scalars. A caller who serialises the row
   learns that they are objects rather than what to do about it.
@@ -77,7 +77,7 @@ returns and what the object built from one of them looks like.
 
 - A covered branch starts to leave the enable fields among the properties, or
   `Page`'s rebuilt row spreads to another table. The first statement would then
-  hold on fewer branches than it claims and the exception would be the rule.
+  be true on fewer branches than it claims and the exception would be the rule.
 - The `_system` keys gain or lose one. The hint states the list in full and
   unbound, so a key added on `main` makes it wrong there rather than incomplete.
 - A session reads the hint and still asks the record for the field by name. The

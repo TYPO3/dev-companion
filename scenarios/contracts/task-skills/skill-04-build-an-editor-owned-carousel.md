@@ -1,7 +1,7 @@
 # SKILL-04 — Build an editor-owned carousel
 
-**Environment:** `E-SITE`, in the project's site package · **Contract:** `held`
-**Held by:**
+**Environment:** `E-SITE`, in the project's site package · **Contract:** `met`
+**Tested by:**
 `SkillTest::everySkillRoutesThroughTheOwnersOfItsOwnFactsInOrder`,
 `HintsTest::aRepeatableContentElementIsRoutedThroughWhatItOwns`,
 `SkillTest::judgmentHeavySkillsKeepTheirChecklistBesideThem`

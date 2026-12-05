@@ -4,7 +4,7 @@ title: A changelog sweep is compared with the paths the caller gives
 date: 2026-10-28
 status: open
 coveredBy:
-  - ChangelogLookupTest::aSweepHeldAgainstPathsKeepsTheEntriesNamingAClassTheCodeUses
+  - ChangelogLookupTest::aSweepLimitedToPathsKeepsTheEntriesNamingAClassTheCodeUses
 ---
 
 # D-ANS-192 — A changelog sweep is compared with the paths the caller gives
@@ -22,10 +22,10 @@ and the files that use it.**
   Breaking-110702 was among the rest. `Classes/Service/ImageInfoService.php`
   imports the `AfterFileProcessingEvent` that entry names.
 - **Measured on 2026-10-28 against `/home/benji/projects/bootstrap_package` at
-  `244d65a9`**, with the v15 listing of docs.typo3.org. `Classes/` holds 86 PHP
-  files. The class match kept 24 of the 41: 17 name a class the code uses, and 7
-  name no class. Breaking-110702 came back with `ImageInfoService.php` as the
-  file.
+  `244d65a9`**, with the v15 listing of docs.typo3.org. `Classes/` contains 86
+  PHP files. The class match kept 24 of the 41: 17 name a class the code uses,
+  and 7 name no class. Breaking-110702 came back with `ImageInfoService.php` as
+  the file.
 - **A method name is the wrong key.** Every humped word of the code against
   every identifier of an entry matched 19 entries, and `makeInstance` alone
   carried several of them. The class names matched 17 and kept 110702.
@@ -42,7 +42,7 @@ and the files that use it.**
   an entry on both sides. So an entry from docs.typo3.org and one from disk
   match by one rule.
 - **Relative paths resolve against the directory the session started in**, which
-  `Instance::startedFrom()` holds. An absolute path is taken as it is.
+  `Instance::startedFrom()` returns. An absolute path is taken as it is.
 - **The text shows three files per class**, and the data carries every one.
   `GeneralUtility` is in 32 files of the measured package.
 

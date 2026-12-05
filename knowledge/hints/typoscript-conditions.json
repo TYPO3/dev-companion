@@ -23,7 +23,7 @@
     ],
     "hints": [
       "A condition is evaluated against the variables the condition matcher was initialized with, and against nothing else the surrounding PHP could reach. Those are `request`, `page`, `site`, `siteLanguage`, `context`, `tree`, and `frontend`, `backend` and `workspace` where the matching aspect exists. `page` is the resolved page record as a plain array, so a page field is tested as `[page[\"backend_layout\"] == \"pagets__landingpage\"]`.",
-      "`request` is a RequestWrapper around the PSR-7 request rather than the request itself. It answers getQueryParams(), getParsedBody(), getHeaders(), getCookieParams(), getNormalizedParams(), getPageArguments(), getSite() and getSiteLanguage(), and it has no getAttribute() — so a request attribute a migration note points at is not reachable from a condition, whatever the attribute holds.",
+      "`request` is a RequestWrapper around the PSR-7 request rather than the request itself. It answers getQueryParams(), getParsedBody(), getHeaders(), getCookieParams(), getNormalizedParams(), getPageArguments(), getSite() and getSiteLanguage(), and it has no getAttribute() — so a request attribute a migration note points at is not reachable from a condition, whatever the attribute contains.",
       "`pageId`, `localRootLine` and `fullRootLine` are handed to the matcher and unset again before the resolver is built, so no condition can name them. The rootline is `tree.rootLine`, `tree.fullRootLine`, `tree.rootLineIds`, `tree.rootLineParentIds` and `tree.level`; the page id is `page[\"uid\"]`.",
       {
         "text": "`tsfe` is in the list as well, the TypoScriptFrontendController itself, and it goes when that controller does.",

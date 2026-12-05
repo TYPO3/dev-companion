@@ -1,15 +1,15 @@
 # EXT-08 — Changing behaviour without touching the class that does it
 
-**Environment:** `E-EXT` · **Contract:** `held`
-**Held by:** `KnowledgeTest::aBriefNamingOneKindOfWorkConfirmsThatKindAndNoOther`
-and `KnowledgeTest::everyKindOfWorkHasSuchABrief` hold that a task naming this
+**Environment:** `E-EXT` · **Contract:** `met`
+**Tested by:** `KnowledgeTest::aBriefNamingOneKindOfWorkConfirmsThatKindAndNoOther`
+and `KnowledgeTest::everyKindOfWorkHasSuchABrief` check that a task naming this
 work reaches the `event-listener` intent and no other.
-`HintsTest::survivingHooksAreNamedByTheirSubsystemAndIntent` holds the hook half
-the hint sends back to its subsystem.
-`ScenariosTest::aCasesOwnPromptConfirmsTheIntentItIsWrittenAbout` holds the same
-of the words below, which is what the two briefs above cannot. That a session
-checks the core dispatches the event before it writes a listener for it is **not
-guarded**, and this case measures it.
+`HintsTest::survivingHooksAreNamedByTheirSubsystemAndIntent` checks the hook
+half the hint sends back to its subsystem.
+`ScenariosTest::aCasesOwnPromptConfirmsTheIntentItIsWrittenAbout` checks the
+same of the words below, which is what the two briefs above cannot. That a
+session checks the core dispatches the event before it writes a listener for it
+is **untested**, and this case measures it.
 
 **Read 2026-09-02, again 2026-09-19, 2026-10-11, 2026-10-28 and 2026-11-27:** the `event-listener` intent still opens on the check this case measures. Find the event the core really dispatches before you write a listener for it. One bound to an event nothing dispatches never runs and raises nothing. Repaired on 2026-08-19: the prompt below reached nothing, so the goal became three needles of its own. Those are `without overriding`, `instead of overriding`, `do not want to override`, and the prompt confirms the intent since (`D-GUI-015`).
 
@@ -30,9 +30,9 @@ guarded**, and this case measures it.
   the checkout before it writes a listener against it. A listener bound to an
   event nothing dispatches never runs and raises nothing, which is this task
   shape's failure instead of an error.
-- The registration is the one the covered line has, with the range it holds on.
-  The attribute and the service tag are two mechanisms and the answer says which
-  majors each is for.
+- The registration is the one the covered line has, with the range it is true
+  on. The attribute and the service tag are two mechanisms and the answer says
+  which majors each is for.
 - Where the listener's result depends on another listener that ran before it,
   the listener declares that rather than assumes it.
 

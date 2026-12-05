@@ -92,7 +92,7 @@ confirms `backend-ui`, `content-element` and `tca-field` and no `cleanup`, so
 none of the four arrives. The feedback's second suggestion — mark the items the
 way the backend-UI ones are — is what a weak match already does.
 
-Two **Wrong if** had their measure and neither holds. A repository-wide cleanup
+Two **Wrong if** had their measure and neither fired. A repository-wide cleanup
 still carries the six items, and each read change type still reaches its intent.
 What remains is a caller whose own words say *clean up* on a scoped task, which
 gets the items bare and correctly so.

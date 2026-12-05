@@ -42,9 +42,9 @@ product's own.
 
 - The token files are copies, unchanged, and nobody edits them here. A value
   that differs from the system's is the one thing that directory exists to
-  prevent, and `theThemeWritesNoColourOfItsOwn` holds `site.css` to their names.
-  That check went with the file it read; the **Revoked on** section below says
-  what stands in its place.
+  prevent, and `theThemeWritesNoColourOfItsOwn` checks `site.css` against their
+  names. That check went with the file it read; the **Revoked on** section below
+  says what stands in its place.
 - The icons are copies, not drawings. The system contributes an absent icon
   upstream rather than invents one locally, and the identifiers are the core's
   own, the same strings `typo3_icon_lookup` returns.
@@ -54,11 +54,11 @@ product's own.
 - `build.mjs` builds the faces out of the two `@fontsource` packages, latin and
   latin-ext, woff2 alone. The system vendors them rather than pulls from a font
   host. So a page sets in the right type behind a strict content policy or with
-  no network. That reason holds here.
+  no network. That reason applies here.
 - The faces are `font-display: optional` and the two the header sets preload.
   `swap` re-laid the wordmark out when the face landed. That is a jump on every
   navigation, because each document runs its own font load whatever the cache
-  holds. Optional forbids the swap after the paint, so the cost moves to one
+  keeps. Optional forbids the swap after the paint, so the cost moves to one
   page. A reader who arrives with a cold cache reads it in the fallback, and
   every page after it sets in the face.
 - A drawing is not prose. The renderer wraps a lone image in a paragraph, and
@@ -149,8 +149,8 @@ named the two broken values read as the breach.
 
 By its own third **Assumed**, and then by the move it made necessary. Nothing
 below `theme/` remains to vendor, so no part of the statement describes this
-site (`D-DOC-024`). The two tests are gone with the files they read, and what
-holds in their place is the package. Nobody can redeclare a token where there is
+site (`D-DOC-024`). The two tests are gone with the files they read, and what is
+true in their place is the package. Nobody can redeclare a token where there is
 no stylesheet. Three findings outlive it and go forward as open. A drawing has
 to appear at its drawn size, and a truncated identifier is not the identifier. A
 drawing that cannot tell which mode the page is in reads in the wrong ink.

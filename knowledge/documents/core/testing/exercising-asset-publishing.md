@@ -2,7 +2,7 @@
 description: >-
   Which file system publisher a functional test instance runs, why publishing does nothing for a package inside the public path, and what has to stand at the target for a real failure.
 whenToUse: >-
-  When a functional test has to drive the system resource publisher rather than stub it — to prove that a publishing failure reaches a caller, or that it does not. It holds from TYPO3 14, where the SystemResource namespace arrived. How a package registers its public resources is a hint instead.
+  When a functional test has to drive the system resource publisher rather than stub it — to prove that a publishing failure reaches a caller, or that it does not. It applies from TYPO3 14, where the SystemResource namespace arrived. How a package registers its public resources is a hint instead.
 hints:
   - core-tests
 ---
@@ -14,7 +14,7 @@ calls shows none of them. A session that reasoned from the class names alone
 wrote two tests it discarded and one wrong hypothesis. That is how this page
 came to be.
 
-Everything here holds from TYPO3 14, where
+Everything here applies from TYPO3 14, where
 `typo3/sysext/core/Classes/SystemResource/` arrived. The older lines have no
 publisher to exercise.
 
@@ -31,8 +31,8 @@ you reason from it, you conclude that `Testing` is not `Development` and so the
 mirror publisher runs. That is the wrong publisher. Then you provoke a failure
 path nothing can enter.
 
-The container holds three publishers. `SymlinkPublisher::canPublish()` answers
-true wherever link publishing is on and the host is not Windows.
+The container contains three publishers. `SymlinkPublisher::canPublish()`
+answers true wherever link publishing is on and the host is not Windows.
 `MirrorPublisher` and `JunctionPublisher` decline. So nothing reaches their
 failure paths while the setting says `link`.
 

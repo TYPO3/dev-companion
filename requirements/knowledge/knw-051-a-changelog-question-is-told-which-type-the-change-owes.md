@@ -1,9 +1,9 @@
 ---
 id: R-KNW-051
 title: 'A changelog question is told which type the change owes'
-status: held
+status: tested
 restsOn: [D-KNW-039]
-heldBy:
+testedBy:
   - KnowledgeTest::aChangelogQuestionIsToldWhichTypeTheChangeOwes
 ---
 

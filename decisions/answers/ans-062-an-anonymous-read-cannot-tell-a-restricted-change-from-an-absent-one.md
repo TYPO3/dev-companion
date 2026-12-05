@@ -46,15 +46,15 @@ acts on as "no patch exists".**
   absence, and the reader cannot tell which.
 - The answer says so rather than the tool description. A client reads the
   description at install time; a session reads the answer when it writes the
-  verdict. `R-ANS-024` already holds that a field answered empty is one nothing
+  verdict. `R-ANS-024` already states that a field answered empty is one nothing
   could fill.
-- The evidence the server already holds is worth its spend. Where
+- The evidence the server already has is worth its spend. Where
   `typo3_forge_lookup` would surface a review URL for the same issue, an empty
   Gerrit answer for that number is positive evidence. It says restricted change
   rather than absent one. That is the feedback's own observation and it needs no
   credentials.
 - This is not a case for a credential. Reading without credentials is what keeps
-  the tool free of a secret to hold, and `D-FBK-042` puts the read-only boundary
+  the tool free of a secret to keep, and `D-FBK-042` puts the read-only boundary
   at the installation. What changes is what the answer claims.
 
 ## Assumed

@@ -1,9 +1,9 @@
 ---
 id: R-KNW-061
 title: 'A translation file is told what a missing `target-language` costs it'
-status: held
+status: tested
 restsOn: [D-KNW-050]
-heldBy:
+testedBy:
   - HintsTest::aTranslationFileIsToldWhatAMissingTargetLanguageCostsIt
   - HintsTest::whatAMissingTargetLanguageCostsIsWithheldWhereItIsFree
 ---

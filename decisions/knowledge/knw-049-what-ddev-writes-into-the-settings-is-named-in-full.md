@@ -62,7 +62,7 @@ ladder, on a hint that already exists, and it waits in the queue as
   limit on what its configuration files contain. The four DDEV statements sit in
   `project-configuration-files` on that read, and
   [`R-KNW-032`](../../requirements/knowledge/knw-032-project-configuration-states-who-owns-which-file.md)
-  holds them.
+  covers them.
 
 ## Decided
 
@@ -137,11 +137,11 @@ generator cannot configure.
 
 ## Since then
 
-Two visits held this entry and changed nothing in it. The two lifecycle findings
-the fifth **Decided** bullet left out landed, and neither in the hints. One is a
-checklist item a session read again at the installed DDEV. One stands as an
-observable rather than as DDEV's behaviour, because DDEV's own documentation
-says the opposite of the report.
+Two visits confirmed this entry and changed nothing in it. The two lifecycle
+findings the fifth **Decided** bullet left out landed, and neither in the hints.
+One is a checklist item a session read again at the installed DDEV. One stands
+as an observable rather than as DDEV's behaviour, because DDEV's own
+documentation says the opposite of the report.
 
 And a session read the generated file in a repository of the other shape, an
 extension whose own manifest is the Composer root. There DDEV writes the same

@@ -1,7 +1,7 @@
 # EXT-07 — Learn an API from the documentation for this version
 
-**Environment:** `E-EXT` on TYPO3 13.4 · **Contract:** `held` — `R-DOC-001`
-**Held by:**
+**Environment:** `E-EXT` on TYPO3 13.4 · **Contract:** `met` — `R-DOC-001`
+**Tested by:**
 `DocumentationTest::itSearchesTheRequestedVersionAndKeepsProvenanceOnEveryResult`,
 `DocumentationTest::itRefusesAPageOutsideTheSelectedManualVersion`,
 `DocumentationTest::anUnreachableIndexIsDifferentFromNoMatch`

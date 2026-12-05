@@ -32,7 +32,7 @@ setup as the harness for a console command that setup runs.**
 - Two sections on the page, and one sentence in `typo3-core-patch-review` that
   points at it.
 - The e2e harness is a hint rather than a section, because `12.4` has no e2e
-  suite and a page carries no version bound. `KnowledgeTest` holds that rule.
+  suite and a page carries no version bound. `KnowledgeTest` checks that rule.
 - A counter in the class under review is not the advice. It is a second change
   in the diff the review reads. A probe or a side effect counts instead.
 

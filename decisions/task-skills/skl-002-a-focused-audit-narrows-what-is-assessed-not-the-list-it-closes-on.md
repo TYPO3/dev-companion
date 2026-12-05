@@ -70,7 +70,7 @@ a reason to reopen it.
 
 - `SKILL-11` is what measures the behaviour, and the test above is a sentence.
   `SkillTest::theBaseIsEstablishedBeforeTheCheckoutIsOpened` and
-  `SkillTest::anAssessmentAsksBeforeItJudgesAndSaysWhatItDidNotAsk` hold that
+  `SkillTest::anAssessmentAsksBeforeItJudgesAndSaysWhatItDidNotAsk` check that
   the list exists and has its answers. None of the three can see whether a
   session narrowed what it read.
 ## Assumed
@@ -117,7 +117,7 @@ criterion it missed. The skill activated and the session read step 3, and the
 only text before the first file read named the toolchain. The surfaces arrived
 as the closing table. That is step 4 of the ladder, the wording. "Write the
 surface list down" did not say where, and a list a session keeps to itself is
-one nobody can hold it to. Step 3 now says to write it into the reply.
+one nobody can check it against. Step 3 now says to write it into the reply.
 `SkillTest::theBaseIsEstablishedBeforeTheCheckoutIsOpened` reads the clause.
 
 ## Since then

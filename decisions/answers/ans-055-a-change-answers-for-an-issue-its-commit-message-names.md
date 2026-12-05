@@ -14,7 +14,7 @@ coveredBy:
 # D-ANS-055 — A change answers for an issue its commit message names
 
 **The tool hands a change back for an issue only where its commit message names
-that issue. It holds back what the review server matched some other way.**
+that issue. It withholds what the review server matched some other way.**
 
 `message:<number>` is the right question and not the whole answer. Gerrit
 indexes the change number under the same operator. So the search returns the
@@ -55,9 +55,9 @@ change that carries the number as its own whatever it is about.
   It is the false positive where its own number is the number the caller asked
   for.
 - A `change:` lookup filters nothing. A caller who names a change has named it.
-- The answer says what it held back, with the reason. The `query` field exists
-  so a caller can ask the question by hand, and a hand-run query answers with
-  more than this one.
+- The answer says what it withheld, with the reason. The `query` field exists so
+  a caller can ask the question by hand, and a hand-run query answers with more
+  than this one.
 
 ## Assumed
 

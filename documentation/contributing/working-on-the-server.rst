@@ -305,7 +305,7 @@ ships it.** The design system publishes itself as a theme for this renderer. The
 layout, the stylesheet, the script, the two font families, the icons and the
 search all ship inside that package. The layout, stylesheet, script and asset
 build this repository once had are gone. What remains here is ``guides.xml``,
-which holds everything the bar, the tab and the footer say, rather than a copied
+which contains everything the bar, the tab and the footer say, rather than a copied
 template. ``D-DOC-024`` is the move, and it revokes ``D-DOC-023``, which copied
 the same system in by hand.
 
@@ -375,13 +375,13 @@ the test suite. The suite covers the search and how it ranks, every tool against
 its declared schemas and annotations, and the stdio entrypoint as a real
 subprocess. CI runs the same command on every supported PHP version.
 
-A test that holds a decision or a requirement declares it where the test is. It
+A test that checks a decision or a requirement declares it where the test is. It
 has ``#[Decision('D-DOC-048')]`` and ``#[Requirement('R-COD-003')]`` over the
 method, or over the class where the class as a whole is the answer.
 ``bin/cli decisions:cover`` and ``bin/cli requirements:cover`` write the
-``coveredBy`` and ``heldBy`` of the entry from those attributes. The checks fail
+``coveredBy`` and ``testedBy`` of the entry from those attributes. The checks fail
 on a copy that says anything else, so an entry cannot name a test somebody
-renamed. A failed run ends with the entries the failed tests held, each with its
+renamed. A failed run ends with the entries the failed tests checked, each with its
 title and its path. So the session that made a test red goes to the entry rather
 than to the assertion.
 

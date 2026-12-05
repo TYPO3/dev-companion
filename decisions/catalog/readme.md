@@ -12,9 +12,9 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-CAT-007`][D-CAT-007] — A reference entry's range is derived from what it promises · 2026-08-23
 - [`D-CAT-006`][D-CAT-006] — A class-shaped query is answered by a second range · 2026-08-21
 - [`D-CAT-005`][D-CAT-005] — A reference entry names a form to imitate · 2026-08-18
-- [`D-CAT-004`][D-CAT-004] — The component index holds what the core files as a component · 2026-08-11
+- [`D-CAT-004`][D-CAT-004] — The component index lists what the core files as a component · 2026-08-11
 - [`D-CAT-003`][D-CAT-003] — The component index is curated; its contract comes from the installation · 2026-07-30
-- [`D-CAT-001`][D-CAT-001] — A catalog entry is bound whole, and the binding is derived · 2026-07-29 · confirmed
+- [`D-CAT-001`][D-CAT-001] — A catalog entry is bound whole, and the binding is derived · 2026-07-29
 
 [D-CAT-011]: cat-011-a-component-entry-binds-on-the-attributes-its-markup-names.md
 [D-CAT-010]: cat-010-the-catalog-scope-is-kept-and-the-miss-carries-its-own-re-check.md
@@ -23,7 +23,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-CAT-007]: cat-007-a-reference-entrys-range-is-derived-from-what-it-promises.md
 [D-CAT-006]: cat-006-a-class-shaped-query-is-answered-by-a-second-range.md
 [D-CAT-005]: cat-005-a-reference-entry-names-a-form-to-imitate.md
-[D-CAT-004]: cat-004-the-component-index-holds-what-the-core-files-as-a-component.md
+[D-CAT-004]: cat-004-the-component-index-lists-what-the-core-files-as-a-component.md
 [D-CAT-003]: cat-003-the-component-index-is-curated-its-contract-comes-from-the-installation.md
 [D-CAT-001]: cat-001-a-catalog-entry-is-bound-whole-and-the-binding-is-derived.md
 

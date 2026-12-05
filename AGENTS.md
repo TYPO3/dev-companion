@@ -20,7 +20,7 @@ short, precise and in plain words. [Prose](#prose) states the rule, and
 Two more rules follow, and each is worth its own statement:
 
 - **Data lives where data lives**, and the writer says it once. A title, a test
-  that holds an entry, the version that bounds an answer: each is data. Where a
+  that names an entry, the version that bounds an answer: each is data. Where a
   reader has to parse one out of prose, somebody writes a regex again and gets
   it right again.
 - **Where a person has to guess what something means, that is the defect**, even
@@ -60,7 +60,7 @@ src/Manual/        # the third source: the versioned TYPO3 manuals, and the core
 src/Contribution/  # the fourth source: the services the core's own process runs through
 src/Contribution/IssueTracker.php  # builds every issue answer from the first IssueProvider that answers: Forger, then Forge
 src/Contribution/ChangeTracker.php  # builds every change answer from the first ChangeProvider that answers: Forger, then Gerrit
-src/Publication/   # the fifth source: the registries a TYPO3 extension is published to, what they already hold, and what they find by subject
+src/Publication/   # the fifth source: the registries a TYPO3 extension is published to, what they already list, and what they find by subject
 src/Http/Fetch.php # the one way this server reads a host outside itself: the timeouts, the redirect limit and the agent
 src/Process/       # the one way this server leaves its own process: CommandRunner, the seam a test takes, and SystemRunner, the real one
 src/Search/        # the lexical matching every prose and label lookup goes through
@@ -88,7 +88,7 @@ scenarios/contracts/ # targeted cases per audience, task skill and situation: on
 scenarios/runs/    # one recorded forward run per review, with the judgment per criterion
 skills/            # canonical task skills installed into agent clients, and served as typo3://skill resources
 skills/base.md     # the order every task starts in, copied into each published skill as references/base.md
-requirements/      # what must hold, and what holds it there: one per file; open ones are not built yet
+requirements/      # what must be true, and the tests that check it: one per file; open ones are not built yet
 decisions/         # what a change assumed, and what would show it to be wrong: one per file
 todo/              # the order of the work: one todo per file, and where a file sits is the stage it is in
 todo/open/         # the queue, read by the priority in each head and then by the day in each id
@@ -133,7 +133,7 @@ file before the work rather than after it.
 
 A session **settles** a question the step turns on and never recalls it. What
 the session cannot establish here is a result, and the session records it as
-one. The todo shrinks to what is still open, the requirement says `not guarded`,
+one. The todo shrinks to what is still open, the requirement says `untested`,
 the decision says what evidence would settle it. None of those can absorb a
 guess written with the confidence of a fact, because nothing afterwards can tell
 the two apart.
@@ -174,7 +174,7 @@ says what that costs and what still collides.
 ## How a session reads
 
 A session pays one context per call, not one per token. The number of calls is
-the budget, and what one call returns is nearly free — `D-FBK-020` holds the
+the budget, and what one call returns is nearly free — `D-FBK-020` has the
 counts.
 
 - **Send the calls that do not depend on each other together.** At the start,
@@ -218,7 +218,7 @@ defect:
   meets it most.
 
 A directory below `src/` has a **singular** name, for what one thing in it is.
-`Tool/` holds one tool per class, `Command/` one command, `Manual/` one manual.
+`Tool/` has one tool per class, `Command/` one command, `Manual/` one manual.
 The plural splits every name in two: a class lands in `Commands/` and the code
 refers to it as a command all the way down. The directories outside `src/` keep
 the names their callers know them by.
@@ -263,7 +263,7 @@ them are machines.
 
 This repository writes in ASD-STE100, Simplified Technical English —
 `D-DOC-070`. The rules below are the STE rules this corpus keeps, with the ones
-this repository adds. They hold whatever the markup.
+this repository adds. They apply whatever the markup.
 
 **Before a commit that adds prose, run `bin/cli prose:check`.** Its first
 section lists every new sentence with a passive, an -ing form, or a word the
@@ -283,7 +283,7 @@ above the heading it names. A path that leaves the tree is an embedded link
 - A sentence has at most 25 words, and at most 20 in a procedure. `skills/` and
   `knowledge/documents/` are the procedures. A longer sentence is two points.
 - A sentence names who acts: the test, the check, the session, the caller, the
-  server. "The rule holds" says nothing about what holds it.
+  server. "The rule applies" says nothing about what checks it.
 - A verb stands in the present tense and in a finite form. The -ing form is for
   a name (`working-a-todo.rst`) and for nothing else. "A session settles the
   question", not "the settlement of the question is the session's". A common
@@ -334,7 +334,7 @@ adopted it whole, with the numbers in front of them.
 
 A comment earns its lines when it says what the code cannot. That is why this
 and not the obvious alternative, what somebody measured, what breaks if somebody
-changes it back. Delete everything else. The prose rules hold for a comment too.
+changes it back. Delete everything else. The prose rules apply to a comment too.
 
 - A comment that restates the line under it is noise. Where the code is unclear,
   fix the name, not a sentence that explains the name.
@@ -421,7 +421,7 @@ names it back. Which two those are comes from a read of the descriptions rather
 than from anything the declarations say. `D-ANS-072` measured what a check over
 `covers` would have proposed. So the pair is a step of the work that adds a
 tool, and a row in `ScopeTest::theToolsACallerCannotChooseBetweenNameEachOther`
-holds it.
+checks it.
 
 A new tool takes the verb whose answer shape it has, and two tools that share an
 output schema share their verb. When none of the six fits, the tool probably
@@ -473,7 +473,7 @@ bin/cli knowledge:format <path>   # only that part of it
   form is PHP's pretty print at the indentation `.editorconfig` states, slashes
   and unicode as the writer typed them, key order untouched. `JsonTest` fails on
   a file that is not in the form. `.editorconfig` is the one place that states
-  an indentation; `StructureTest` holds the PHP one to php-cs-fixer's.
+  an indentation; `StructureTest` checks the PHP one against php-cs-fixer's.
 - The guidelines are php-cs-fixer's own, and `.php-cs-fixer.dist.php` declares
   them: PER-CS 3.0 and the few rules on top of it this repository writes by. Add
   a rule there when the code already follows it and the fixer is what keeps it
@@ -493,12 +493,12 @@ bin/cli knowledge:format <path>   # only that part of it
   reads.
 - One file, one class. A second class in a file is not autoloadable under PSR-4.
   It works until somebody uses it from anywhere else, and then it fails as a
-  class PHP cannot find — `StructureTest::everyFileDeclaresOneClass` holds it.
-- **A unit test holds a small part and stubs what is outside it** — `R-COD-003`.
-  It starts nothing and arranges nothing on the machine: no console, no
-  container, no request, no wait on something to come up. It writes no
-  executable into a temporary directory to put on the `PATH`. The code reaches
-  outside through a seam a caller replaces.
+  class PHP cannot find — `StructureTest::everyFileDeclaresOneClass` checks it.
+- **A unit test checks a small part and stubs what is outside it** —
+  `R-COD-003`. It starts nothing and arranges nothing on the machine: no
+  console, no container, no request, no wait on something to come up. It writes
+  no executable into a temporary directory to put on the `PATH`. The code
+  reaches outside through a seam a caller replaces.
   `TYPO3\DevCompanion\Process\CommandRunner` is the seam for a command or an
   executable lookup, handed in with `Typo3Cli::useRunner()`,
   `Environments::useRunner()` or `Checkouts::useRunner()`.
@@ -511,27 +511,28 @@ bin/cli knowledge:format <path>   # only that part of it
   the subject, and what it starts is this repository's own CLI. `D-COD-004`
   gives the reasons, and says why no test polices this one.
 - The code reads every directory with `symfony/finder`, whatever the depth —
-  `StructureTest::everyDirectoryIsReadThroughTheFinder` holds it and `D-COD-003`
-  states it. Guard a directory that may be absent with `is_dir()`, because
-  Finder throws where `glob()` returned nothing.
+  `StructureTest::everyDirectoryIsReadThroughTheFinder` checks it and
+  `D-COD-003` states it. Guard a directory that may be absent with `is_dir()`,
+  because Finder throws where `glob()` returned nothing.
 - A test drives every entrypoint and goes through it. `tests/Unit/` reaches a
-  class at a time, and there a test can hold a command to its rules while nobody
-  can reach the command. The command resolves what it reads from where its own
-  file sits, and none of those tests notices a move of that file. Both binaries
-  have such a test, and a third would need one — `StdioServerTest`,
-  `EntrypointTest` and `UpkeepTest` hold them.
+  class at a time, and there a test can check a command against its rules while
+  nobody can reach the command. The command resolves what it reads from where
+  its own file sits, and none of those tests notices a move of that file. Both
+  binaries have such a test, and a third would need one — `StdioServerTest`,
+  `EntrypointTest` and `UpkeepTest` are those tests.
 - `tests/Unit/` covers the search, the ranking and the render logic.
-  `tests/Contract/` holds every tool to its declared schemas and annotations, on
-  a hit and on a miss, and to the naming schema. `tests/Smoke/` drives both
-  entrypoints as subprocesses: `bin/typo3-dev-companion` over JSON-RPC,
-  `bin/cli` by the commands that only read.
-- `UpkeepCommandTest` holds `src/Upkeep/Command/` and the console to each other.
-  The console registers every class in the directory and carries no command that
-  is not one of them. Each command has a `<subject>:<verb>` name and describes
-  itself. What a command declares on the parameters of its `__invoke` is what
-  the console binds. That last one fails quietly, because the console reads
-  those parameters at one moment only. A command it stops asking keeps every
-  argument in its signature while it refuses the caller who passes one.
+  `tests/Contract/` checks every tool against its declared schemas and
+  annotations, on a hit and on a miss, and to the naming schema. `tests/Smoke/`
+  drives both entrypoints as subprocesses: `bin/typo3-dev-companion` over
+  JSON-RPC, `bin/cli` by the commands that only read.
+- `UpkeepCommandTest` checks `src/Upkeep/Command/` and the console against each
+  other. The console registers every class in the directory and carries no
+  command that is not one of them. Each command has a `<subject>:<verb>` name
+  and describes itself. What a command declares on the parameters of its
+  `__invoke` is what the console binds. That last one fails quietly, because the
+  console reads those parameters at one moment only. A command it stops asking
+  keeps every argument in its signature while it refuses the caller who passes
+  one.
 - Every path this repository writes between its own files resolves.
   `bin/cli links:check` reads them, and `LinksTest` fails the suite on a rename
   that misses a reference, before the next reader does. The test skips the
@@ -539,11 +540,11 @@ bin/cli knowledge:format <path>   # only that part of it
   link has a repair this repository knows: a feedback somebody archived after
   somebody else linked to it. `bin/cli links:repair` writes that repair, on the
   branch and in `todo:home` after the rebase (`D-DOC-064`).
-- **A test that holds a decision or a requirement declares it**. It carries
+- **A test that checks a decision or a requirement declares it**. It carries
   `#[Decision('D-DOC-048')]` or `#[Requirement('R-COD-003')]` over the method
-  that holds it, or over the class where the whole class is the answer.
+  that checks it, or over the class where the whole class is the answer.
   `bin/cli decisions:cover` and `bin/cli requirements:cover` write that entry's
-  `coveredBy` or `heldBy` from them. The attribute is the source and the front
+  `coveredBy` or `testedBy` from them. The attribute is the source and the front
   matter is the copy. So a renamed test rewrites the entry instead of an
   orphaned name in it.
 - The cover checks fail on a copy that says anything else and on an attribute
@@ -553,7 +554,7 @@ bin/cli knowledge:format <path>   # only that part of it
   `D-DOC-052`.
 - **`bin/cli entries:lookup <path>` prints what the records say about the code
   you are about to change.** That is the entries that name the classes at that
-  path, and the tests that hold them. The attributes answer from the end that
+  path, and the tests that check them. The attributes answer from the end that
   fails; this is the call before the change rather than after it — `D-DOC-050`.
 - **A test asserts the demand, not its absence.** Where a requirement says what
   must be there, the assertion says it too.
@@ -588,7 +589,7 @@ That is also why `TYPO3_DEV_COMPANION_EXCLUDE_TOOLS` does not reach them:
 `R-SCO-009` names them beside `typo3_server_scope` as what a caller cannot take
 away.
 
-`scenarios/` holds the sessions those came out of, so a session can run them
+`scenarios/` contains the sessions those came out of, so a session can run them
 again. A prompt names a kind of project, never one installation on somebody's
 machine. That lives in `todo/reference/`, where it can go stale without a case
 that goes with it.
@@ -600,15 +601,15 @@ that goes with it.
   repair is a card somebody writes into `todo/open/` by hand.
 - A session works a feedback off in a commit that both implements the
   improvement **and** archives it with `bin/cli feedback:archive <feedback>`. So
-  `feedback/` only ever holds open items, and the commit that moved it is the
+  `feedback/` only ever contains open items, and the commit that moved it is the
   record of what came of it.
 - Never mark one done by an edit to its `status:` front matter. Never archive
   one you addressed only in part: trim it to the part that remains.
 - Nobody deletes anything from the archive. A feedback is a session's report
-  about this server, which is evidence nothing else here holds.
+  about this server, which is evidence nothing else here has.
 - What outlives it goes to three directories, and none of them is the feedback's
-  own. `requirements/` takes what must be true from now on and what holds it
-  there. `decisions/` takes what a change rested on and what would show it
+  own. `requirements/` takes what must be true from now on and the tests that
+  check it. `decisions/` takes what a change rested on and what would show it
   wrong. `todo/` takes the order of the work.
 - Where the session found a **structure** unclear rather than a statement, the
   answer is a document. A structure is which order the steps go in, or what a
@@ -617,15 +618,15 @@ that goes with it.
   structure written as a requirement is one sentence that says the shape should
   be clear.
 - Three states mean unfinished: a requirement marked **open**, one with
-  `not guarded`, a decision still `open` whose **Wrong if** nobody has been back
+  `untested`, a decision still `open` whose **Wrong if** nobody has been back
   to. All three are legitimate, so no check may fail on them.
   `bin/cli unresolved:list` reads them out instead.
 
 [documentation/records/readme.rst](documentation/records/readme.rst) says how a
-session judges a feedback, what each of the three files holds, and what
+session judges a feedback, what each of the three files contains, and what
 `bin/cli unresolved:list` reports.
 [documentation/records/asking-for-a-debrief.rst](documentation/records/asking-for-a-debrief.rst)
-holds the prompt that gets a feedback out of a session this repository cannot
+contains the prompt that gets a feedback out of a session this repository cannot
 read, and says why it asks what it asks.
 [documentation/records/requirements.rst](documentation/records/requirements.rst)
 says what a requirement is and what its three states mean.
@@ -661,8 +662,8 @@ documentation debt; it is a lie the server tells its callers.
 - Every tool `description` and `outputSchema` in `src/`, which is the only
   documentation a client reads.
 
-Tests guard some of it. `ScopeTest` holds the scope and the tool list to each
-other in both directions. `ToolNamingTest` holds every tool name in
+Tests guard some of it. `ScopeTest` checks the scope and the tool list against
+each other in both directions. `ToolNamingTest` checks every tool name in
 `knowledge/`, in a skill, or in a rendered answer to the registry. Those catch a
 name that goes stale, not a sentence that goes false. Prose is on you.
 
@@ -672,7 +673,7 @@ They say what names and routes it, what it may state, and what it leaves to the
 tool that answers it. They say what a session has to show before a domain
 becomes one at all.
 [documentation/contributing/writing-a-skill.rst](documentation/contributing/writing-a-skill.rst)
-states them, and every rule there names the test that holds it.
+states them, and every rule there names the test that checks it.
 
 Before you commit, reread the paragraphs your change touches rather than search
 for a keyword. The sentence that goes wrong is usually the general one somebody
@@ -703,9 +704,9 @@ carries the detail, so the message does not have to.
   `typo3_commit_message_guide` gives every caller — `D-GUI-029`.
 - Where a decision or a requirement carries the reason, the body names the id
   and repeats nothing from it.
-- The prose rule holds here too: one point per sentence. A subject nobody
+- The prose rule applies here too: one point per sentence. A subject nobody
   understands without the diff open is too short. Nothing measures a commit
-  message, so you hold all of it by a reread before `git commit`.
+  message, so you check all of it by a reread before `git commit`.
 - **Clear the first section of `bin/cli prose:check`** before a commit that adds
   prose. It names each new sentence the prose rules replace.
 - **No trailer names the tool or the session that wrote the commit.** Not
@@ -726,8 +727,8 @@ carries the detail, so the message does not have to.
 Three audiences read the knowledge here: core contributors, extension authors,
 and site developers. The same person is often two of them in one checkout,
 because people develop extensions inside site installations. The writer serves
-all three on purpose. Knowledge that holds only for core contribution says
-core-only rather than the rule, and knowledge that holds only from one TYPO3
+all three on purpose. Knowledge that is true only for core contribution says
+core-only rather than the rule, and knowledge that is true only from one TYPO3
 version says so. The audience requirements in `requirements/audience/` state it.
 
 In the code and in every payload the word is `scope`: the `Knowledge\Scope`
@@ -765,7 +766,7 @@ is the word anything machine-readable uses.
   then. `Server\Entrypoint` is the only thing that hands one in. An endpoint
   that serves requests has no such relationship to its callers, and its document
   root may itself sit inside an installation. `TYPO3_DEV_COMPANION_ROOT` names
-  the root as a decision rather than a derivation, and it holds everywhere.
+  the root as a decision rather than a derivation, and it applies everywhere.
 - Never load an installation into this process. `Typo3Cli` shells out, so its
   autoloader, its dependencies, and its PHP version stay on the other side of a
   process boundary. A failure is an exit code rather than a dead session.
@@ -783,7 +784,7 @@ is the word anything machine-readable uses.
   does a lookup that would report `unavailable` so often that the call buys
   nothing (`D-FBK-027`).
 - Verify facts against the core checkouts below `.checkouts/` before you write
-  them into `knowledge/`, and bind what does not hold on all of them. The
+  them into `knowledge/`, and bind what is not true on all of them. The
   checkouts are this repository's own: one worktree per covered version, which
   `bin/cli checkouts:update` creates and updates, gitignored and re-fetchable at
   any time. A fact somebody verified against whatever checkout happens to be on
@@ -791,9 +792,9 @@ is the word anything machine-readable uses.
   `typo3/testing-framework` has its checkout too, in
   `.checkouts/testing-framework/<line>`, which the same command keeps.
 
-### Which versions an answer holds for
+### Which versions an answer applies to
 
-The knowledge base covers more than one TYPO3. A statement that does not hold on
+The knowledge base covers more than one TYPO3. A statement that is not true on
 all of them says so **as data, not as prose**. It carries `since` and `until`,
 never a version number in the sentence, and `VersionsTest` enforces that. The
 writer verifies a bound statement on both sides of its boundary, and the commit

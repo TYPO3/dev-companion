@@ -14,7 +14,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
 /**
  * Reads what requirements/ and decisions/ say is open.
  *
- * The two checks hold those files to their shape. A file can be perfectly
+ * The two checks keep those files to their shape. A file can be perfectly
  * shaped while it says that nobody has built the requirement or been back to
  * the decision. That is a legitimate state, so no check may fail on it. That is
  * why nothing read it at all, and why an entry sat in requirements/ unbuilt
@@ -57,7 +57,7 @@ final class UnresolvedList
             ));
         }
         if ($requirements === []) {
-            Voice::ok($output, 'Every requirement is met and guarded.');
+            Voice::ok($output, 'Every requirement is met and tested.');
         }
 
         // The debt here is the judgement, not the work: a requirement some todo
@@ -72,7 +72,7 @@ final class UnresolvedList
         $sorting = in_array('decisions/', Todo::serves(), true);
 
         // Before the count of what nobody has been back to, because this one is
-        // not one of them: the ground under a held requirement is gone and its
+        // not one of them: the ground under a tested requirement is gone and its
         // test is still green, so nothing else in this report would say so.
         foreach (Unresolved::requirementsOnRevokedDecisions() as $resting) {
             Voice::problem($output, sprintf(
@@ -90,7 +90,7 @@ final class UnresolvedList
         // read when somebody changes the behaviour, because the failure prints
         // the entry — so what waits for a session is the entry nothing fires on
         // (`D-DOC-054`).
-        $waiting = array_values(array_filter($unread, static fn(array $d): bool => !$d['held']));
+        $waiting = array_values(array_filter($unread, static fn(array $d): bool => !$d['tested']));
         if ($unread === []) {
             Voice::ok($output, sprintf('All %d decisions have been back-checked.', $total));
 
@@ -98,7 +98,7 @@ final class UnresolvedList
         }
 
         Voice::note($output, sprintf(
-            '%d of %d decisions are open, %d of those nobody has been back to, and %d of those are held by no test.
+            '%d of %d decisions are open, %d of those nobody has been back to, and %d of those have no test.
 '
             . '%s bin/cli decisions:list has them all.',
             count($standing),

@@ -73,7 +73,7 @@ session outside the core no guide at all.
 - A session reads a guide named mid-task where it did not read the same list at
   orientation. Nothing here measures that, and the session that reported says it
   cannot tell whether either guide would have changed what it did.
-- The work a brief recognizes is the work the session is in. That holds for a
+- The work a brief recognizes is the work the session is in. That is true for a
   call at the moment the task changed shape and not for the one at the start.
   That is the half `feedback/2026-08-18-081159` reports.
 

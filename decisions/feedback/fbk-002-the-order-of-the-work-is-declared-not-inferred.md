@@ -12,7 +12,7 @@ coveredBy:
 **Every todo declares what it serves and how it recurs, and `bin/cli todo:next`
 reads that rather than guesses at the prose around it.**
 
-The file always held the order of the work, and only a person could see it.
+The file always contained the order of the work, and only a person could see it.
 Three kinds of section sit in it and nothing tells them apart from outside. The
 permanent ones nobody deletes, the queue, and the sections that are neither.
 Those are the environment table, and the list of what stays out of the queue on
@@ -85,6 +85,6 @@ directory belonged. The second was the one worth a measure. The shortest body in
 the queue is 79 words, the median 95, and not one is under 40. The correlation
 the entry feared runs the other way. The only two todos that name two ids have
 the longest bodies of all, 142 and 188 words. A step that answers for two things
-needs more words, not fewer. What holds the mechanical half was already there.
+needs more words, not fewer. What checks the mechanical half was already there.
 `TodoTest::everyTodoAnswersForSomethingThatCanStillBeRead` asserts a body on
 every todo, and over all four states rather than the queue alone.

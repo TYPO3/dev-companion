@@ -1,8 +1,8 @@
 ---
 id: R-KNW-015
 title: Building the test harness is covered as its own subject
-status: held
-heldBy:
+status: tested
+testedBy:
   - HintsTest::aProjectExtensionIsToldHowToGetASuiteAtAll
 ---
 

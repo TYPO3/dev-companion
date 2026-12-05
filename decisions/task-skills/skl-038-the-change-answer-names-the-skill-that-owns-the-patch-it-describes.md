@@ -72,8 +72,8 @@ begun.
   fetch it, and those two workflows own it.
 - The `issue` form takes none of it. "Has somebody already fixed this" precedes
   triage, patch development and review alike. `D-SKL-013` already declines to
-  route the `submission` intent because it spans two skills. The same holds for
-  `typo3_forge_lookup`, which is that question one host over.
+  route the `submission` intent because it spans two skills. The same is true
+  for `typo3_forge_lookup`, which is that question one host over.
 - Not `typo3_server_scope`. Two sessions finished a task without a call to it,
   for the same stated reason. A name of a tool nobody invokes is what
   `D-ANS-061` ruled out. What the tail names is a workflow and a call, and both

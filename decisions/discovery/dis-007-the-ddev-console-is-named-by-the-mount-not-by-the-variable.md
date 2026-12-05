@@ -15,7 +15,7 @@ in its web container, rather than the relative path or
 
 `D-DIS-002` measured the relative path as exit 127 in a project whose
 `working_dir.web` is the docroot. It left the repair to the queue with one
-question open: from which DDEV version `DDEV_APPROOT` holds in the container.
+question open: from which DDEV version `DDEV_APPROOT` is true in the container.
 
 ## Evidence
 
@@ -76,8 +76,8 @@ that run.
 
 ## Confirmed on 2026-08-02
 
-Both halves held in a project this repository did not make. A session on an
-audit of an extension elsewhere had filed the console path as broken, from a
+Both halves proved true in a project this repository did not make. A session on
+an audit of an extension elsewhere had filed the console path as broken, from a
 syntax error beside its labels. Re-run there on 2026-08-02,
 `Typo3Cli::resolve()` answers the mount path autodiscovered and with no caveat.
 The lookup comes back `answeredBy: "installation"` with the labels and the

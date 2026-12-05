@@ -7,7 +7,7 @@ coveredBy:
   - ToolNamingTest::everyToolIsNamedSubjectThenVerb
   - ToolNamingTest::everyToolNameAnAnswerNamesIsRegistered
   - ToolNamingTest::everyToolNameWrittenInTheKnowledgeBaseIsRegistered
-  - ToolSurfaceTest::theIndexReachesEveryToolAndTheDirectoryHoldsNoOther
+  - ToolSurfaceTest::theIndexReachesEveryToolAndTheDirectoryContainsNoOther
 ---
 
 # D-SCO-011 — A tool that describes one thing carries `describe`
@@ -74,7 +74,7 @@ of that enum were also the two with the wrong verb, so one rename settles both.
   survives only in a skill file somebody copied by hand.
 - That a caller reads the verb at all. Nothing measures it. What the verb buys
   is that two tools with one answer shape cannot have different verbs, which
-  `ToolNamingTest::toolsSharingAnOutputSchemaShareTheirVerb` does hold.
+  `ToolNamingTest::toolsSharingAnOutputSchemaShareTheirVerb` does pass.
 
 ## Wrong if
 

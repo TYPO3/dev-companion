@@ -9,7 +9,7 @@ coveredBy:
   - ToolAnswersTest::everyToolTheTableDrivesHasARecordedAnswer
   - ToolAnswersTest::everyToolTheTableLeavesOutSaysWhy
   - ToolSurfaceTest::everyToolCarriesItsAnswerOrSaysWhyItHasNone
-  - ToolSurfaceTest::theIndexReachesEveryToolAndTheDirectoryHoldsNoOther
+  - ToolSurfaceTest::theIndexReachesEveryToolAndTheDirectoryContainsNoOther
 ---
 
 # D-DOC-007 — One page per tool, and the answer on it whole

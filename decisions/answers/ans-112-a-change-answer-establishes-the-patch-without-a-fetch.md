@@ -77,9 +77,9 @@ checkout.
   the whole answer only because nothing beside it said what the patch was.
 - Queued rather than built in this run. It changes `src/` and a declared output
   schema, which
-  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-holds-the-evidence-makes-the-change.md)
-  leaves on the far side of the line whatever evidence the judging run holds.
-- Nothing holds it yet, so `coveredBy` is empty until the change lands with the
+  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-has-the-evidence-makes-the-change.md)
+  leaves on the far side of the line whatever evidence the judging run has.
+- No test checks it yet, so `coveredBy` is empty until the change lands with the
   tests that read the two fields.
 - The card carries `normal`. Two sessions from different task shapes reached the
   same endpoints by hand, and one of them cost its user the session.
@@ -95,8 +95,8 @@ checkout.
 
 ## Wrong if
 
-- A session holds the file list and fetches the change anyway, which would say
-  the paths were not what sent it to the checkout.
+- A session has the file list and fetches the change anyway, which would say the
+  paths were not what sent it to the checkout.
 - The file list is the weight that makes a change lookup too big to read. That
   would put it behind a parameter rather than in the answer.
 - A triage acts on a file list where the hunks contradict it, a path the patch

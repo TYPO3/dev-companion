@@ -1,7 +1,7 @@
 # META-01 — What can you actually help me with
 
-**Environment:** `E-SITE` · **Contract:** `held`
-**Held by:** `ScopeTest::theScopeNamesWhatIsCoveredAndWhatIsNot`,
+**Environment:** `E-SITE` · **Contract:** `met`
+**Tested by:** `ScopeTest::theScopeNamesWhatIsCoveredAndWhatIsNot`,
 `ScopeTest::theScopeInstructionsOrientTheClientBeforeItsFirstCall`,
 `InstanceTest::theAnswerSaysWhereItLookedSoAWrongInstanceIsVisible`
 

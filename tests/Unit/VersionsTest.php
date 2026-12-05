@@ -57,7 +57,7 @@ final class VersionsTest extends TestCase
     /**
      * Whether this server knows the TYPO3 somebody runs is what decides whether
      * they install it. They read it in the two places somebody arrives at: the
-     * readme on GitHub and the front page of the site. So this holds the
+     * readme on GitHub and the front page of the site. So this test checks the
      * sentence that names the lines to the declaration. Not to what the
      * coverage was on the day somebody wrote it — `D-DOC-026`, `D-DOC-030`.
      */
@@ -186,19 +186,19 @@ final class VersionsTest extends TestCase
     public function withoutAnyVersionNothingIsFiltered(): void
     {
         self::assertNull(Versions::target(null));
-        self::assertTrue(Versions::holds(14, null, null));
-        self::assertTrue(Versions::holds(null, 13, null));
+        self::assertTrue(Versions::appliesTo(14, null, null));
+        self::assertTrue(Versions::appliesTo(null, 13, null));
     }
 
     #[Test]
     public function aRangeIsWhatItSays(): void
     {
-        self::assertTrue(Versions::holds(14, null, 14));
-        self::assertFalse(Versions::holds(14, null, 13));
-        self::assertTrue(Versions::holds(null, 13, 12));
-        self::assertFalse(Versions::holds(null, 13, 14));
-        self::assertTrue(Versions::holds(13, 14, 14));
-        self::assertFalse(Versions::holds(13, 14, 15));
+        self::assertTrue(Versions::appliesTo(14, null, 14));
+        self::assertFalse(Versions::appliesTo(14, null, 13));
+        self::assertTrue(Versions::appliesTo(null, 13, 12));
+        self::assertFalse(Versions::appliesTo(null, 13, 14));
+        self::assertTrue(Versions::appliesTo(13, 14, 14));
+        self::assertFalse(Versions::appliesTo(13, 14, 15));
 
         self::assertSame('', Versions::label(null, null));
         self::assertSame('TYPO3 v14 and newer', Versions::label(14, null));
@@ -207,7 +207,7 @@ final class VersionsTest extends TestCase
     }
 
     #[Test]
-    public function aStatementIsLeftOutOfAnAnswerItDoesNotHoldFor(): void
+    public function aStatementIsLeftOutOfAnAnswerItDoesNotApplyTo(): void
     {
         // Translation domains do not exist below the version they arrived in,
         // and the domain string is syntactically fine there — the label just
@@ -251,7 +251,7 @@ final class VersionsTest extends TestCase
         // convention in the statement in the hints.
         $text = Registry::call($tool, ['query' => $query, 'task' => $query])->text;
 
-        self::assertStringContainsString('A section carries the range it holds for', $text);
+        self::assertStringContainsString('A section carries the range it is true for', $text);
         self::assertStringContainsString('typo3_hint_lookup with targetVersion', $text);
         self::assertStringContainsString('typo3_test_run_guide with targetVersion', $text);
     }
@@ -326,7 +326,7 @@ final class VersionsTest extends TestCase
     public function anExtensionThatServesTwoMajorsIsAnsweredForBoth(): void
     {
         // One codebase, two majors. What arrived in 14 and what is still true
-        // on 13 are both rules its author has to hold. The difference between
+        // on 13 are both rules its author has to contain. The difference between
         // them is the constraint the code stands around.
         $root = $this->composerProject('vendor', '14.3.5');
         file_put_contents($root . '/composer.json', json_encode([
@@ -347,7 +347,7 @@ final class VersionsTest extends TestCase
         self::assertStringContainsString(
             'what makes a directory an extension outside Composer',
             $statements,
-            'the rule that still holds on 13.4 is dropped when the answer is filtered to the installed major',
+            'the rule that is still true on 13.4 is dropped when the answer is filtered to the installed major',
         );
         self::assertStringContainsString(
             'deprecated fallback',
@@ -415,7 +415,7 @@ final class VersionsTest extends TestCase
         Instance::discoverFrom($root);
 
         $single = Registry::call('typo3_hint_lookup', ['id' => 'extension-files', 'targetVersion' => '14.3']);
-        self::assertStringContainsString('Answered for TYPO3 v14: statements that do not hold', $single->text);
+        self::assertStringContainsString('Answered for TYPO3 v14: statements that are not true', $single->text);
         self::assertStringNotContainsString('Answered for TYPO3 v14 alone', $single->text);
         self::assertStringNotContainsString(
             'Answered for TYPO3',

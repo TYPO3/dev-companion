@@ -50,17 +50,17 @@ directory removal copied between test classes.
 
 - Finder stops to walk a directory before what is in it. `Directory::remove()`
   and `Installer::removeDirectory()` take `reverseSorting()` to mean
-  deepest-first, which holds because the traversal is `SELF_FIRST` and nothing
+  deepest-first, which is true because the traversal is `SELF_FIRST` and nothing
   else. The failure is loud, `rmdir` on a directory that still has something in
   it. The fallback is the explicit sort by depth, which does not depend on the
   traversal order at all.
 
 ## Confirmed on 2026-08-22
 
-The idiom held. `glob()`, `scandir()` and `RecursiveDirectoryIterator` appear
-nowhere in `src/`, `bin/` or `tests/`, and the test has widened to `opendir`,
-`readdir` and `FilesystemIterator`. Two things moved. `Directory::remove()`,
-which the **Wrong if** names, is no class this repository declares any more. And
-the **Assumed** is narrower than it read. Four call sites turn
-`ignoreDotFiles(false)` on, because a published copy carries dot files a session
-writes.
+The idiom was true. `glob()`, `scandir()` and `RecursiveDirectoryIterator`
+appear nowhere in `src/`, `bin/` or `tests/`, and the test has widened to
+`opendir`, `readdir` and `FilesystemIterator`. Two things moved.
+`Directory::remove()`, which the **Wrong if** names, is no class this repository
+declares any more. And the **Assumed** is narrower than it read. Four call sites
+turn `ignoreDotFiles(false)` on, because a published copy carries dot files a
+session writes.

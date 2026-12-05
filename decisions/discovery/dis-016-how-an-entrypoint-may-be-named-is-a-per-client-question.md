@@ -80,7 +80,7 @@ it proposed.
 
 ## Confirmed on 2026-08-09
 
-The other seven had their read and the split held. None documents a work
+The other seven had their read and the split stayed true. None documents a work
 directory for a stdio server, and none a variable that reaches the project root
 in `command` or `args`. So two of the three shapes are in use and the second
 **Wrong if** did not fire. That is two clients of eleven, a narrow return for a

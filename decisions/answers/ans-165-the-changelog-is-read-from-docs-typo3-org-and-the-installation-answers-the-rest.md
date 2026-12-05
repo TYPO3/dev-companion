@@ -40,7 +40,7 @@ nobody pulled today.
   timestamp, and its body is the rendered one. The Forge issue is a link, the
   Migration its own `##` section, and code is fenced.
 - Every listing and every page carries an `ETag` and answers `If-None-Match`
-  with a 304 and no body. So a process holds what it read and asks
+  with a 304 and no body. So a process keeps what it read and asks
   docs.typo3.org per call whether it moved. A render after a merge is in the
   next answer.
 - What it costs against `.checkouts/13.4` with docs.typo3.org up: the four
@@ -76,7 +76,7 @@ nobody pulled today.
 - **Without an installation docs.typo3.org answers alone**, and the answer says
   that nothing comes from disk. The unsupported answer remains for the case
   where neither answers, and its reason names both.
-- **The hold is per process and revalidated per call.** `D-ANS-049` keeps a
+- **The kept copy is per process and revalidated per call.** `D-ANS-049` keeps a
   store off the disk, and a server process lives a session. What the caller pays
   for a listing that did not move is one round trip and no payload.
 - **A server that gives nothing at all is not asked again in this process.** A
@@ -86,7 +86,7 @@ nobody pulled today.
   from the inventory, and `Permalink` reads the objects that are not pages from
   the same file. A second read for the pages alone would add a fetch and take
   none away.
-- **Against a bound by the installed major**, which a first cut held for an
+- **Against a bound by the installed major**, which a first cut kept for an
   afternoon. It lost the patch level of the installed line and a change merged
   since the last pull. A caller on a current major asks for both.
 

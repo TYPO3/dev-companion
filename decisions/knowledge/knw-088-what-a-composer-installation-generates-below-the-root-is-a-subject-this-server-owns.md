@@ -37,7 +37,7 @@ ends on "the .gitignore is where the answer is read off" and names no path.
   in `.checkouts/main`, and no file in `.checkouts/13.4` carries the name.
 - The core half of the set is readable here.
   `typo3/sysext/install/Resources/Private/FolderStructureTemplateFiles/` in
-  `.checkouts/14.3` holds `root-htaccess`, `resources-root-htaccess`,
+  `.checkouts/14.3` contains `root-htaccess`, `resources-root-htaccess`,
   `typo3temp-var-htaccess` and the `fileadmin` ones, and
   `Install/Classes/FolderStructure/DefaultFactory` is what places them.
 - Packages the checkouts do not contain own the rest. What writes `index.php`
@@ -83,7 +83,7 @@ ends on "the .gitignore is where the answer is read off" and names no path.
 
 - The set turns out to depend on the installation, a `web-dir` other than
   `public/` or a package that publishes somewhere the default does not. Then no
-  enumeration holds without a read of the project. Then it is
+  enumeration is true without a read of the project. Then it is
   `typo3_project_describe`'s answer, and what it costs is the moment above.
 - The publisher writes `_assets_install/` only under a condition the enumeration
   does not name. The statement would then name a path that is sometimes absent,
@@ -103,7 +103,7 @@ rule after the set.
 The set moved more than the decision assumed. A create-project per major left
 two entry points on one and no such directory on the next, since the installer
 scripts are gone there. So the document root's contents carry a bound in both
-directions. The second **Wrong if** does not hold. The publisher writes the
+directions. The second **Wrong if** is not true. The publisher writes the
 published assets directory in every case, and its content is a subset, which is
 what the statement says instead. Only two majors would install. The session read
 the third from its checkout.

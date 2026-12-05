@@ -62,7 +62,7 @@ environment and nothing else falls on the wrong side of each.
 ## Decided
 
 - **Step 4 of the ladder, and queued rather than closed on the spot.** The
-  change is the structure of a published skill and the assertions that hold it,
+  change is the structure of a published skill and the assertions that check it,
   which gets a review rather than an improvisation.
 - **The fork asks which procedure the repository declares.** A session boots a
   repository that declares one from it. One that declares an environment and no

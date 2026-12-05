@@ -28,7 +28,7 @@ The resolved `SYS/trustedHostsPattern` was its open question, and it read
   set. I read the generated additional.php and curled the page instead.*
 - The same session's strength report,
   [`feedback/archive/2026-08-24-140340`](../../feedback/archive/2026-08-24-140340-the-hint-ids-carried-this-session-and-four-of.md),
-  says which hint it held. `project-configuration-files`, fetched by id,
+  says which hint it had. `project-configuration-files`, fetched by id,
   predicted the failure before it happened and *I knew what it was in one step
   instead of hunting*. So the corpus reached this session, and what it reached
   it with is the hint this entry changes.
@@ -62,9 +62,9 @@ The resolved `SYS/trustedHostsPattern` was its open question, and it read
   verified in `booting-a-clone`, nothing about TYPO3 needs a lookup, and no
   contract moves. Those are the three conditions
   [judging.rst](../../documentation/records/judging.rst) puts on a change in the
-  judging run, and
-  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-holds-the-evidence-makes-the-change.md)
-  is why holding the evidence is what decides it.
+  judging run.
+  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-has-the-evidence-makes-the-change.md)
+  is why the evidence the run has is what decides it.
 - **One placement, not three.** `installation-boot` and
   `installation-exception-output` state the same mechanism and keep their text.
   Two forms of one rule is what
@@ -91,7 +91,7 @@ The resolved `SYS/trustedHostsPattern` was its open question, and it read
   The one case where the value is most worth reading is not the case where the
   lookup is unavailable.
 - **`coveredBy: []`.** What would show this wrong is a session that opens the
-  files anyway, and no assertion over the corpus sees that. A test that holds
+  files anyway, and no assertion over the corpus sees that. A test that limits
   one hint's text to one tool name would pass on the day of its write and say
   nothing about the reader.
 

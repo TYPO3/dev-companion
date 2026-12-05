@@ -1,9 +1,9 @@
 ---
 id: R-KNW-069
 title: 'A new backend label is told what it costs before it resolves'
-status: held
+status: tested
 restsOn: [D-KNW-076]
-heldBy:
+testedBy:
   - HintsTest::aNewBackendLabelIsToldWhatItCostsBeforeItResolves
   - HintsTest::theLabelModuleIsWithheldFromTheMajorsThatHaveNone
 ---
@@ -28,7 +28,7 @@ completes it and the build passes. A caller who trusts the green build looks for
 the defect in the module.
 
 The reach is the fourth. The question arrives from a TypeScript task and from an
-XLF one, and the answer holds from 14, where the module exists at all.
+XLF one, and the answer is true from 14, where the module exists at all.
 
 ## From
 

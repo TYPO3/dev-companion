@@ -42,7 +42,7 @@ brief and finds out afterwards which sentences it cost.
 - `bin/cli hints:probe` on the feedback's own query reaches nothing, and would
   not. The gap is a sentence in a schema this repository owns rather than a
   statement about TYPO3. Rung 1a does not apply.
-- `R-FBK-015` holds, and holds for what `text()` handles.
+- `R-FBK-015` applies, and applies to what `text()` handles.
   `FeedbackTest::aFieldCutForLengthSaysSoInTheFileAndInTheAnswer` and
   `aFieldExactlyOnTheCapIsNotMarked` are on that path. The subject is outside
   both.
@@ -58,7 +58,7 @@ brief and finds out afterwards which sentences it cost.
   `...` and gains no marker; the reason in `Channel::record()` stands, that a
   listing is where a reader meets a title. But that reason is about the file and
   never reached the answer. That is the half `R-FBK-015` asks for and the one
-  that reaches the session which still holds the text.
+  that reaches the session which still has the text.
 - The cut stays at the tail. The bias the feedback names is real and the
   description makes it, since it asks that the task line come first. The repair
   that matches it is the budget in front of the caller. A report written to the
@@ -76,7 +76,7 @@ brief and finds out afterwards which sentences it cost.
 - Priority `normal`, set by the corpus rather than by the ask. One session
   reported the 4000 cap; 115 records hit the subject cap and nobody told them.
 - The keep-request has its answer and nothing shrinks. What it asks to keep is
-  `R-FBK-015`, which the two tests named above hold, so it rests on something
+  `R-FBK-015`, which the two tests named above check, so it rests on something
   other than a class nobody rewrites. Both halves it asks *for* are open, and
   the feedback stays whole behind one card.
 

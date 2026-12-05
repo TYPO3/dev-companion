@@ -5,12 +5,12 @@ date: 2026-08-23
 status: open
 restsOn: [D-DOC-004, D-DOC-044]
 coveredBy:
-  - DecisionsTest::everyEntryATestHoldsIsNamedFromTheFailingEnd
+  - DecisionsTest::everyEntryATestNamesIsListedFromTheFailingEnd
 ---
 
 # D-DOC-045 — What a listing reads is front matter
 
-**The title and the tests that hold an entry are front matter, and the heading
+**The title and the tests that check an entry are front matter, and the heading
 repeats the title for a reader of the file.**
 
 Both came out of prose: the title from the `#` heading, the tests from a
@@ -26,7 +26,7 @@ file already keeps data.
   a third time no longer looked like a coincidence.
 - The section is a bare list on 234 of the 243 entries that carry one. Of the
   nine that are not, five say that nothing runs over the entry and why. Three
-  name a test and add a clause about what it holds, and one is empty.
+  name a test and add a clause about what it checks, and one is empty.
 - The front matter already carries what a listing reads: `id`, `date`, `status`,
   `revokedBy`, `restsOn`, and `judged` since `D-DOC-038`. Every one of those
   went there for the same reason.
@@ -46,12 +46,12 @@ file already keeps data.
   a format somebody else already implements. The reader asks for a date as a
   date, so `2026-08-23` does not come back as the Unix timestamp the parser
   answers by default.
-- `coveredBy: []` where nothing holds the entry, with the reason as a bullet of
+- `coveredBy: []` where no test checks the entry, with the reason as a bullet of
   **Decided**. An empty list somebody wrote and a list nobody wrote look
   identical otherwise. The five entries that explained the absence are the ones
   worth a legible form.
 - A requirement's `## Held by` stays a section. 48 of its 222 entries carry a
-  clause per test that says what that test holds, which is what `D-DOC-004`
+  clause per test that says what that test checks, which is what `D-DOC-004`
   chose the shape for. A move of the names alone would leave the clause with
   nothing to point at. What that costs is the two corpora that say it in two
   places, which is the todo this leaves.

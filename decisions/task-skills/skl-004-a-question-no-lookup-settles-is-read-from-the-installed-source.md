@@ -31,7 +31,7 @@ order. Nothing here states that boundary.
   wrote the statement and
   [`D-KNW-024`](../knowledge/knw-024-the-fluid-namespace-prefix-is-what-a-template-question-is-written-in.md)
   is what makes a query written in Fluid tags reach it. `003448` is archived. So
-  nobody would need the source read this feedback holds up as the example today.
+  nobody would need the source read this feedback offers as the example today.
 - What remains reaches nothing that answers it. This feedback's own query —
   *reading viewhelper source (IfViewHelper) when unable to determine expected
   behavior* — reaches `fluid-viewhelpers` at `appliesTo(10) + text(68)`, alone.
@@ -95,7 +95,7 @@ order. Nothing here states that boundary.
   rather than adds is the card's first step, not this run's.
 - That a sentence there would have reached this session. It would not have:
   `003356` records that no skill activated in that run at all. The activation
-  half is that sibling's, held in `todo/waiting/` behind its own question, and
+  half is that sibling's, kept in `todo/waiting/` behind its own question, and
   the `D-AUD-003` description rewrite of 2026-08-02 is what stands against it.
   This entry is right about the order and says nothing about the reach.
 
@@ -118,9 +118,9 @@ The step landed as a section of its own after "**Then** read the checkout". It
 says what answers the question, what the read replaces and what a session may
 not carry it into. Step 5 was the other candidate and is where nobody would have
 found the read. Its paragraph asks what still works in a version, and the
-session held a question about what an unaltered ViewHelper does. What step 5
-gave up instead is the review-only sentence and the limit that stood beside it.
-Both moved to the section that orders the read.
+session had a question about what an unaltered ViewHelper does. What step 5 gave
+up instead is the review-only sentence and the limit that stood beside it. Both
+moved to the section that orders the read.
 
 A measure of the **Assumed** found its arithmetic two commits stale. What the
 wording says about the installed source comes from a read rather than from
@@ -131,18 +131,18 @@ would have named something an installation does not have.
 
 A second session reached the same shape from the review side and settled three
 questions with a grep of its checkout. The section reaches two of them, both
-about what a named class does. Whether an idiom holds in the core is neither. It
-is a sweep for call sites with no class to start at, and a reviewer asks it of
-every alternative it proposes. The scope states that boundary and only one tool
-returns it, which this session never called. So what remains is step 2 rather
-than 1a. The sentence exists and does not pass where the task does. The review
-skill already carries it one subject over, which makes the placement a choice
-between two files rather than a wording nobody has.
+about what a named class does. Whether an idiom is true in the core is neither.
+It is a sweep for call sites with no class to start at, and a reviewer asks it
+of every alternative it proposes. The scope states that boundary and only one
+tool returns it, which this session never called. So what remains is step 2
+rather than 1a. The sentence exists and does not pass where the task does. The
+review skill already carries it one subject over, which makes the placement a
+choice between two files rather than a wording nobody has.
 
 ## Since then
 
 The placement is the review skill rather than the base, and who asks decides. A
-reviewer asks whether an idiom holds in the core of every alternative it
+reviewer asks whether an idiom is true in the core of every alternative it
 proposes. A session that builds asks how the core wires a subsystem, which has a
 home at step 4. The bar is the reviewer's too. So the base does not grow, and
 the bullet says what the base's own step cannot reach. That step starts at a

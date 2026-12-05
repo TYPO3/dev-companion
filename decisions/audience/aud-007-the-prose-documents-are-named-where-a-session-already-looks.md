@@ -23,7 +23,7 @@ tool list. It finished and never learned whether there was anything to read.
   words: if the answer is "several", the discovery path is currently a guess.
 - The sentence exists and sits behind a call that session did not make.
   `src/Tool/ServerScope.php:337` states that every prose document is readable as
-  a `typo3://guides` resource whatever the tool list holds. The same feedback
+  a `typo3://guides` resource whatever the tool list contains. The same feedback
   reports it never called `typo3_server_scope`, because `typo3_project_describe`
   had already answered what it went in for.
 - The `instructions` in `knowledge/server-scope.json` — the one thing every
@@ -69,13 +69,13 @@ tool list. It finished and never learned whether there was anything to read.
 ## Since then
 
 The first **Wrong if** happened five hours after the line shipped. A core
-session ran two skills end to end and never learned what `typo3://guides` holds.
-Its client rendered no resource list, and the clause that names the index sat in
-a sentence about `typo3_server_scope`. The session skipped that on purpose
-because the skills gave it an order of calls. That is the case this entry could
-not see. A session that arrives through a skill reads the skill, and the
-instructions reach it as background. The lever is not a document list. It is a
-skill that names the resource at the step that needs it. And a lookup answer
+session ran two skills end to end and never learned what `typo3://guides`
+contains. Its client rendered no resource list, and the clause that names the
+index sat in a sentence about `typo3_server_scope`. The session skipped that on
+purpose because the skills gave it an order of calls. That is the case this
+entry could not see. A session that arrives through a skill reads the skill, and
+the instructions reach it as background. The lever is not a document list. It is
+a skill that names the resource at the step that needs it. And a lookup answer
 that says which procedure its section came from.
 
 ## Since then
@@ -96,10 +96,10 @@ On 2026-08-14 a session had the names in hand and opened a page whole, in a
 client that rendered no resource list. It reports the guide ids in
 `typo3_project_describe` as the only place that named the corpus to it. It read
 the page its skill named at the fetch step, a paragraph its own words would not
-have matched in a search. The assumption it flags as unchecked holds, since that
-listing enumerates the whole corpus. So the first **Wrong if** has an instance
-the other way, and what produced the read is the skill's step rather than the
-listing.
+have matched in a search. The assumption it flags as unchecked is true, since
+that listing enumerates the whole corpus. So the first **Wrong if** has an
+instance the other way, and what produced the read is the skill's step rather
+than the listing.
 
 ## Since then
 
@@ -120,5 +120,5 @@ clause rather than a paragraph, because the `instructions` carry a budget a
 first draft went over by 75 characters. And both contracts the first read named
 exist. Every answer `Result\Prose` renders closes with the pages its excerpts
 came from. The two core patch skills name the workflow document at their push
-and fetch steps. `SkillTest::everyResourceASkillNamesIsOneTheServerServes` holds
-every uri in a published skill to a document this server serves.
+and fetch steps. `SkillTest::everyResourceASkillNamesIsOneTheServerServes`
+requires every uri in a published skill to name a document this server serves.

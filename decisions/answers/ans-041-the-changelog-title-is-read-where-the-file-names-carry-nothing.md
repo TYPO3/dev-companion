@@ -39,7 +39,7 @@ the read goes. The read is per file and the scan is per name.
 - Punctuation around the identifier does not block it. The match is containment,
   so the bare method name reaches the title
   `Deprecate LocalImageProcessor::getTemporaryImageWithText`. The third **Wrong
-  if** of `D-ANS-030` does not hold for the title.
+  if** of `D-ANS-030` is not true for the title.
 
 ## Decided
 
@@ -66,7 +66,7 @@ the read goes. The read is per file and the scan is per name.
 
 - That a caller whose query reaches something stops there rather than suspects a
   better entry behind the one it got. This is what the fallback rests on and
-  nothing measured here says how often it holds.
+  nothing measured here says how often it is true.
 - That the stated title carries the identifier a caller types. It does for
   `Deprecation-46770`, which is one entry; an identifier a title abbreviates is
   the same miss one field further in.

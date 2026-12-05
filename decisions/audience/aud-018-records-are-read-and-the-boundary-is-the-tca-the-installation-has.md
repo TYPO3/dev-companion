@@ -67,7 +67,7 @@ have refused every one of them.
 
 - **The boundary is TCA and the whole of it.** A row a `ctrl` describes is a
   record. A table nothing describes is the caches, the queues and the session
-  store, and none of those holds one. `pages`, `tt_content`, the user tables and
+  store, and none of those has one. `pages`, `tt_content`, the user tables and
   what a dependency brings are all in. The extension a listing reports for each
   is attribution rather than admission.
 - **What a row carries beside its fixed shape is the caller's to name.**
@@ -79,7 +79,7 @@ have refused every one of them.
 - **A grouped answer carries `groupDefault` and `departing`.** The TCA default
   of the grouped column, and the uid and pid of the rows that do not carry it.
   The list stops at one page of the record list. A distribution says what a
-  table holds and not which of it is the exception, and the exception is what a
+  table has and not which of it is the exception, and the exception is what a
   cleanup breaks.
 - **A column with no TCA default says that** rather than answers with an empty
   list. Nothing departs from a default that does not exist, and an empty list
@@ -98,11 +98,10 @@ have refused every one of them.
 ## Assumed
 
 - That the shell user's database access is the trust model, stated rather than
-  narrowed. The agent that holds this server already has it, and every answer
-  says so. What moved is what this server answers for rather than what it can
-  reach. `be_users.password` is a column like any other under that account,
-  which the maintainer settled on 2026-09-04 against a boundary around the user
-  tables.
+  narrowed. The agent that has this server already has it, and every answer says
+  so. What moved is what this server answers for rather than what it can reach.
+  `be_users.password` is a column like any other under that account, which the
+  maintainer settled on 2026-09-04 against a boundary around the user tables.
 - That the rows which depart are few. The cap is one page of the record list. A
   column where half the table departs is a distribution the caller reads off the
   groups instead.

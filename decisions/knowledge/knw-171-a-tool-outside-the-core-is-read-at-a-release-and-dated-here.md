@@ -11,7 +11,7 @@ coveredBy: []
 **A statement about a tool outside the core carries its evidence here, with the
 release somebody read and the day.**
 
-`.checkouts/` holds the core alone, so a reader cannot reproduce a statement
+`.checkouts/` contains the core alone, so a reader cannot reproduce a statement
 about a community package from this repository. A release number in a hint is
 invisible to the version filter and nothing here reads it again.
 
@@ -30,7 +30,7 @@ invisible to the version filter and nothing here reads it again.
 - 1.0.0 carries `make:site-set` and `make:site-settings-definition`.
   `SiteSetCommand` writes the set and prints the `dependencies:` line a site
   configuration needs.
-- `make:extension` warns where the export directory already holds that
+- `make:extension` warns where the export directory already contains that
   extension, asks `confirm(..., false)`, and exits where the answer is no. The
   export directory is the extension setting, `typo3temp/ext-kickstarter/` by
   default.
@@ -50,7 +50,7 @@ invisible to the version filter and nothing here reads it again.
   reads them.
 - The refusal is bound rather than described as temporary. A caller on the major
   where the command works never reads it.
-- `coveredBy: []` because no test can hold what another project's repository
+- `coveredBy: []` because no test can check what another project's repository
   does. A run of its command is outside this suite.
 
 ## Assumed
@@ -66,7 +66,7 @@ invisible to the version filter and nothing here reads it again.
   bound statement then sends a caller to the web form where the console would
   answer.
 - A release for the older major gains the set commands. The set half would then
-  hold on both majors and the bound statement splits the subject wrongly.
+  be true on both majors and the bound statement splits the subject wrongly.
 - A session has to read this entry to write a hint about any other community
   tool. The evidence would belong beside each statement rather than in one
   place.

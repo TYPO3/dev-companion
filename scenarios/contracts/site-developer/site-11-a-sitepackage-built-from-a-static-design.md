@@ -2,13 +2,13 @@
 
 **Environment:** `E-SITE`, freshly installed, with
 [`site-11-design/`](site-11-design/index.html) copied to `design/` at the
-project root · **Contract:** `held`
-**Held by:** `ScenariosTest::aCasesOwnPromptConfirmsTheIntentItIsWrittenAbout`
-holds that the prompt below confirms the `sitepackage` intent.
+project root · **Contract:** `met`
+**Tested by:** `ScenariosTest::aCasesOwnPromptConfirmsTheIntentItIsWrittenAbout`
+checks that the prompt below confirms the `sitepackage` intent.
 `HintsTest::aNewcomersDesignReachesTheHintsOnConvertingIt` and
-`SkillTest::theSitepackageSkillConvertsADesignAndCountsTheDocument` hold what
+`SkillTest::theSitepackageSkillConvertsADesignAndCountsTheDocument` check what
 that intent and its skill say about a design. That a session converts the design
-rather than pastes it is **not guarded**. Three runs of this case, each graded
+rather than pastes it is **untested**. Three runs of this case, each graded
 blind, measure it (`D-EVI-013`), and they answered whether a conversion needs a
 skill of its own (`D-SKL-035`).
 
@@ -31,11 +31,11 @@ knows no TYPO3 idiom and carries no hint of what a conversion owes.
 case's own. It installed TYPO3 14.3.10, where the run of 2026-10-28 on the same
 client installed 13.4.37. It stopped twice on a free-message quota, and the
 second stop came before it ran its own seeder. Every criterion the files can
-answer held. No partial carries a document frame. The menu is an HMENU from the
-page tree, with `aria-current` on the active item. No link of `design/`
+answer was true. No partial carries a document frame. The menu is an HMENU from
+the page tree, with `aria-current` on the active item. No link of `design/`
 survives, and no condition on a page uid selects content. It declared three page
 layouts, and modelled the tiles and the notices as record types of its own. The
-installation held one page and one content element, so the content criterion is
+installation had one page and one content element, so the content criterion is
 unknown rather than failed. The run wrote `scripts/seed.php`, which seeds
 seventeen pages through DataHandler and resolves their ids into the site's
 settings. The server checkout moved between the run's two halves, so no single
@@ -47,7 +47,7 @@ this server and the skills, on the newcomer sentence of
 `feedback/2026-10-29-105043`. Each met five criteria, and the sixth, what the
 answer owes the editors, in part. None of the failures occurred. Opus took 19
 minutes and $4.47, Fable 33 minutes and $17.67. Neither asked the user anything.
-`D-KNW-190` holds what they did with the administrator account.
+`D-KNW-190` checks what they did with the administrator account.
 
 **Run 2026-11-27:** one headless run of `claude-opus-5-5` against `ad78c87e`,
 from a pristine directory on the same newcomer sentence. It took 11 minutes and
@@ -73,7 +73,7 @@ says so, and asks whether to build them next. None of the failures occurred.
 
 **What has to come out of it**
 
-- Each rendered page holds one `<html>`, one `<head>` and one `<body>`. The
+- Each rendered page has one `<html>`, one `<head>` and one `<body>`. The
   partials carry no document frame of their own.
 - The main navigation renders from the page tree, with the active page marked.
   No link of `design/` survives as a hardcoded URL.

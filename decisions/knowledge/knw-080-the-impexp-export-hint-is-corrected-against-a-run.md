@@ -77,7 +77,7 @@ read either off `ExportCommand`.
   them itself, and nothing else waits on the hint.
 - Neither archived nor trimmed. Nothing below `knowledge/` or `skills/` answers
   any part of either observation today.
-- The `EXT:` sentence gets a correction rather than a drop. It holds for
+- The `EXT:` sentence gets a correction rather than a drop. It is true for
   `impexp:import`, which is the direction a session reads a distribution back
   in. To say which direction it applies to is what the second feedback asks for.
 - The todo words the discriminator the corrected hint carries, and does not
@@ -125,7 +125,7 @@ wrote the rows and the bytes beside them, and both runs answered `[OK]`.
 
 The table named instead produced the first result byte for byte. That settles
 the **Wrong if** that would have made this a correction about which of two
-routes to take. A page tree holds no such rows, so there is one route, and
+routes to take. A page tree contains no such rows, so there is one route, and
 either option names the reference table.
 
 The build of the installation found one defect of this repository's own. The

@@ -1,8 +1,8 @@
 ---
 id: R-SCO-004
 title: "The backend CSS conventions are named as the backend's"
-status: held
-heldBy:
+status: tested
+testedBy:
   - HintsTest::aFrontendThemeIsNotAnsweredWithTheBackendsOwnCssConventions
   - HintsTest::aPhpClassNameThatCarriesTheWordScssIsStillPhp
   - HintsTest::stylingABackendModuleStillReachesTheBackendCssHints

@@ -72,7 +72,7 @@ It spent five of six container rounds on its own harness.
 - The feedback's own recipe is not copied down. Its author guessed about TYPO3
   exactly as much as this judgement would, and the tokenizer already contradicts
   one of its four claims. A session establishes every step against `.checkouts/`
-  and binds it where it does not hold on all covered lines. That is the todo's
+  and binds it where it is not true on all covered lines. That is the todo's
   first step.
 - The priority is `normal`. One session reported it. The cost it counted is a
   class of patch where a read of the diff is not evidence at all. TypoScript
@@ -106,10 +106,10 @@ The feedback's second trap does not exist as reported, and the research replaced
 it with the one that does. One operator assigns the markup and the other, a
 space away, makes the line a reference, a failure with no error in it. The
 sentinel assertion is the worse way to read rendered output, since the test body
-may simply print. So the first **Wrong if** did not hold. The third did not
+may simply print. So the first **Wrong if** was not true. The third did not
 either, and one section pair carries what differs between the majors.
 
-The second **Wrong if** held. A review had the document installed, read the
+The second **Wrong if** was true. A review had the document installed, read the
 paragraph that names it, and skipped it because the diff was PHP. It spent six
 container rounds on the harness. So the gap was the route, which `D-KNW-122`
 reads.

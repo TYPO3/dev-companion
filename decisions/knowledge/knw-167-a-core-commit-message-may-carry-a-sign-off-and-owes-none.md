@@ -48,7 +48,7 @@ rule.
   for the line, and the read-back that dropped it went with it.
 - The page keeps what a sign-off claims and how `git commit -s` writes it. A
   contributor who sets the line still makes the attestation.
-- The agent trailers stay refused. `D-KNW-161` holds them and this entry does
+- The agent trailers stay refused. `D-KNW-161` covers them and this entry does
   not touch them.
 
 ## Assumed

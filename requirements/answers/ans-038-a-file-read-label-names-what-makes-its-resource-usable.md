@@ -1,8 +1,8 @@
 ---
 id: R-ANS-038
 title: A file-read label names what makes its resource usable
-status: held
-heldBy:
+status: tested
+testedBy:
   - LabelSearchTest::aNonStandardLabelFileIsWarned
   - LabelSearchTest::aProjectSiteLabelFileIsReadBesideAnEmptyConsoleAnswer
   - LabelSearchTest::aSiteSetLabelsFileCarriesItsImplicitReference

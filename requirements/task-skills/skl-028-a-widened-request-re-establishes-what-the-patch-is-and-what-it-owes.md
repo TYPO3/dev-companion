@@ -1,9 +1,9 @@
 ---
 id: R-SKL-028
 title: A widened request re-establishes what the patch is and what it owes
-status: held
+status: tested
 restsOn: [D-SKL-079]
-heldBy:
+testedBy:
   - SkillTest::aWidenedRequestReEstablishesWhatThePatchIsAndWhatItOwes
 ---
 
@@ -22,9 +22,8 @@ repetition. A widened request that moves none of them is an answer too, and it
 is the one that lets the work continue.
 
 This is [R-SKL-027](skl-027-a-core-patch-covers-every-point-its-issue-lists.md)
-in the other direction. That one holds the patch to the list the issue already
-carries. This one is for the list the request grows after the assessment is
-over.
+in the other direction. That one limits the patch to the list the issue already
+has. This one is for the list the request grows after the assessment is over.
 
 ## From
 

@@ -104,11 +104,12 @@ went to its vendor tree for the answer.
 - **This entry writes no new requirement.** `R-ANS-006` already says a miss
   names what there would have been to find and `R-ANS-018` that an absence names
   the tool that has it. What this lookup lacks is a miss to hang either on. The
-  commit that sets the floor writes what must hold about it, beside `R-DOC-002`.
+  commit that sets the floor writes what must be true about it, beside
+  `R-DOC-002`.
 
 ## Assumed
 
-- That a floor exists that drops these and keeps what the tests already hold.
+- That a floor exists that drops these and keeps what the tests already check.
   Measured against the live 14.3 index above. The fixtures in
   `DocumentationTest` are corpora of a few pages. There a term's weight and a
   page's dilution do not behave as they do over 1419.

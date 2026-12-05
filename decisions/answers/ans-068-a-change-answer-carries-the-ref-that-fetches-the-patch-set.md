@@ -74,7 +74,7 @@ states.
 - The shard rule is Gerrit's own rather than this instance's configuration. Two
   changes nine years apart resolve under the last two digits, which is
   consistent with it and is not a read of Gerrit's documentation.
-- The zero pad holds below ten. Both measured change numbers are five digits,
+- The zero pad is true below ten. Both measured change numbers are five digits,
   and what a change numbered under 10 shards to was not measured.
 - One field is enough. `D-ANS-061` assumed the same thing about a named
   document. Nothing yet shows a session that acts on a name this server put in

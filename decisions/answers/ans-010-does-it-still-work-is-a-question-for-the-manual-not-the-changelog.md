@@ -66,7 +66,7 @@ correct answer is "still supported".
 - Recorded here rather than against `typo3_changelog_lookup`, because the
   property belongs to every lookup over a record of events. A caller asks the
   changelog what happened; a caller asks the reference for the version whether
-  something holds today.
+  something is true today.
 
 ## Assumed
 

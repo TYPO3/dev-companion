@@ -21,12 +21,12 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  * status, a sentence to open with. Fields from the fixed set in the order they
  * belong in, and something under **Wrong if**. `composer test` runs the same
  * check through `DecisionsTest`, the listing apart. That one is a property of
- * the whole checkout rather than of one branch, so it holds here alone,
+ * the whole checkout rather than of one branch, so it runs here alone,
  * `D-FBK-011`.
  */
 #[AsCommand(
     name: 'decisions:check',
-    description: 'hold the files to the shape the readme describes',
+    description: 'check the files against the shape the readme describes',
 )]
 final class DecisionCheck
 {
@@ -124,10 +124,10 @@ final class DecisionCheck
             }
 
             // A revoked entry names no test: its statement no longer describes
-            // this server, so a test that declares it claims to hold something
+            // this server, so a test that declares it claims to test something
             // the repository says it no longer does — `D-DOC-052`.
             if (DecisionStatus::tryFrom($decision['status']) === DecisionStatus::Revoked && $decision['tests'] !== []) {
-                $problems[] = $id . ' is revoked and ' . count($decision['tests']) . ' tests declare they hold it'
+                $problems[] = $id . ' is revoked and ' . count($decision['tests']) . ' tests declare they test it'
                     . ($decision['revokedBy'] === '' ? '' : ' — the attribute belongs on ' . $decision['revokedBy']);
             }
 
@@ -171,7 +171,7 @@ final class DecisionCheck
         }
 
         $requirements = Requirements::all();
-        $held = Sources::held('Decision');
+        $testNames = Sources::testNames('Decision');
         foreach (Decisions::files() as $path) {
             $contents = (string) file_get_contents($path);
             preg_match_all('/`(R-[A-Z]{3}-\d+[a-z]?)`/', $contents, $matches);
@@ -182,18 +182,18 @@ final class DecisionCheck
             }
 
             // `coveredBy` comes from the `#[Decision]` attributes the tests
-            // carry, so what holds here is that the copy still says what the
+            // carry, so what matters here is that the copy still says what the
             // source does. A test renamed, moved or given another entry leaves
             // the front matter behind otherwise, which is the drift `D-DOC-043`
             // measured.
-            if (Entry::withNames($contents, 'coveredBy', $held[Decisions::read($path)['id']] ?? []) !== $contents) {
+            if (Entry::withNames($contents, 'coveredBy', $testNames[Decisions::read($path)['id']] ?? []) !== $contents) {
                 $problems[] = basename($path) . ' carries a coveredBy the tests do not write — run bin/cli decisions:cover';
             }
         }
 
-        foreach (array_keys($held) as $id) {
+        foreach (array_keys($testNames) as $id) {
             if (!isset($seen[$id])) {
-                $problems[] = 'a test declares it holds ' . $id . ', which no decision has';
+                $problems[] = 'a test declares it tests ' . $id . ', which no decision has';
             }
         }
 

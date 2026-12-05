@@ -12,7 +12,7 @@ coveredBy:
 
 # D-KNW-032 — The corpus is filed by question, and two splits were taken back
 
-**Every hint that held more than one question splits along `D-KNW-030`'s axis. A
+**Every hint that had more than one question splits along `D-KNW-030`'s axis. A
 split that dropped a rule a task has to reach merges back.**
 
 The corpus went from 66 hints to 120 with no statement gone. The mean body falls

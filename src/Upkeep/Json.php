@@ -25,7 +25,7 @@ final class Json
     /**
      * The indentation, which `.editorconfig` states. That file is what every
      * editor that opens one of these already obeys. A formatter that disagreed
-     * with it would undo whoever typed the last line by hand. `JsonTest` holds
+     * with it would undo whoever typed the last line by hand. `JsonTest` checks
      * this to it.
      */
     public const INDENT = 2;
@@ -42,7 +42,7 @@ final class Json
     private const PRETTY_PRINT_INDENT = 4;
 
     /**
-     * The files this holds, which are the ones a person edits.
+     * The files this test checks, which are the ones a person edits.
      *
      * `scenarios/runs/` is JSON too and `scenario:record` writes it. A formatter
      * over those would be a second author of a file that already has one, and

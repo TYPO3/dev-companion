@@ -68,7 +68,7 @@
         "since": 14
       },
       {
-        "text": "_assets_install/ is the sibling directory that publishing writes, and a reader who has just learned about _assets/ has no reason to suspect it. It is the same publishing done from the failsafe container the install tool boots, so it holds that container's packages and not the rest, and the same asset:publish run produces both.",
+        "text": "_assets_install/ is the sibling directory that publishing writes, and a reader who has just learned about _assets/ has no reason to suspect it. It is the same publishing done from the failsafe container the install tool boots, so it contains that container's packages and not the rest, and the same asset:publish run produces both.",
         "since": 14
       },
       "The hash is md5 of the package directory's path relative to the project root, with the slash on both ends: /vendor/<vendor>/<name>/ for a package Composer installed. The same layout on another machine yields the same hash, and a package that moves between vendor/ and packages/ gets a new one.",

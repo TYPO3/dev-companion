@@ -84,10 +84,11 @@ a task sentence is not one.
   2026-08-02 as what the tool answered a core-checkout query. It read it as an
   answer rather than as a claim about scope.
 - The miss also drops the orientation the other path gives. `noMatch()` lists
-  every document with its topics, which is what `R-ANS-006` holds this tool to
-  and what a caller can ask for outright. The hint-matched miss lists neither
-  those nor a sub-query that would have hit, which is what `D-ANS-016` built for
-  the changelog. No test in `tests/` reaches either miss path of this tool.
+  every document with its topics, which is what `R-ANS-006` requires of this
+  tool and what a caller can ask for outright. The hint-matched miss lists
+  neither those nor a sub-query that would have hit, which is what `D-ANS-016`
+  built for the changelog. No test in `tests/` reaches either miss path of this
+  tool.
 - The curated callers stay as they are. `TaskIntents` puts short `rulesQuery`
   strings through the same search. The `breaking` intent's is
   `breaking change changelog`, which returns four sections today. So what moves

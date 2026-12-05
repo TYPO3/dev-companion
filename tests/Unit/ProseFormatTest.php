@@ -15,11 +15,11 @@ use TYPO3\DevCompanion\Upkeep\Command\ProseFormat;
 use TYPO3\DevCompanion\Upkeep\Prose;
 
 /**
- * `D-DOC-063`. What a sweep may reach is what nobody holds.
+ * `D-DOC-063`. What a sweep may reach is what nobody has in hand.
  *
  * Every case here leaves the sweep with nothing to rewrap, on purpose. A run
  * that had targets would rewrite the corpus of the checkout the suite runs in
- * (`R-COD-003`). What that holds is the half the decision is about, which files
+ * (`R-COD-003`). What that checks is the half the decision is about, which files
  * a run considers. The rewrap itself is `ProseTest`'s.
  */
 #[Decision('D-DOC-063')]
@@ -65,10 +65,10 @@ final class ProseFormatTest extends TestCase
     /**
      * The same collision from the checkout's side, which is the half a rule
      * about worktrees alone would leave open. `main` rewraps a card, the claim
-     * that holds it deletes it, and the rebase is a modify/delete conflict.
+     * that has it deletes it, and the rebase is a modify/delete conflict.
      */
     #[Test]
-    public function whatAClaimIsHoldingIsLeftToTheClaim(): void
+    public function whatAClaimHasInHandIsLeftToTheClaim(): void
     {
         $this->gitThatAnswers(false, ['diff --name-only' => implode("\n", Prose::documents()) . "\n"]);
         $output = new BufferedOutput();
@@ -77,7 +77,7 @@ final class ProseFormatTest extends TestCase
         $said = $output->fetch();
 
         self::assertSame(0, $exitCode);
-        self::assertStringContainsString('left to the claims holding them', $said);
+        self::assertStringContainsString('left to the claims on them', $said);
         self::assertStringContainsString('0 of 0 files rewrapped.', $said);
         self::assertNotSame([], $this->matching('.worktrees/' . self::NAME), 'the standing claim was never read');
     }

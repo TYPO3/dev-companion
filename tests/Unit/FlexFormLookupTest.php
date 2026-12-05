@@ -20,7 +20,7 @@ use TYPO3\DevCompanion\Upkeep\Fixture;
  *
  * There is no real TYPO3 here, so what the installations below carry is a
  * `FlexFormTools` that answers rather than one that resolves. The probe is the
- * real one, and this holds what it does with the answer. The record it got
+ * real one, and this test checks what it does with the answer. The record it got
  * reaches the resolution. The exception is the answer where nothing resolved.
  * The schema TYPO3 v14 wants goes to the signature that wants it, and the probe
  * never looks for it on the one that does not.

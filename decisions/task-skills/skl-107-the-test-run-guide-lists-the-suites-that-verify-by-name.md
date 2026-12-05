@@ -45,6 +45,6 @@ coveredBy:
 - A review leaves a suite of `verifying` off both its `Ran:` and `Not run:`
   lines. Then the list did not arrive.
 - A headless review still skips a suite of `verifying` with a reason off the
-  closed list. Then neither the skill nor the guide holds the lever. The next
-  read is the transcript. It shows what the client did with the session's time,
-  and whether the session chose its scope before it read the list.
+  closed list. Then neither the skill nor the guide has the lever. The next read
+  is the transcript. It shows what the client did with the session's time, and
+  whether the session chose its scope before it read the list.

@@ -96,7 +96,7 @@ had already read. The brief that knew what the task was saw nothing at all.
 
 ## Since then
 
-**The assumption does not hold: a session that only looks says so in words these
+**The assumption is not true: a session that only looks says so in words these
 five needles do not reach.** Measured on 2026-08-24. The reported call
 reproduces, and the needle that missed is this entry's own title. A needle is
 one word-bounded phrase and an adjective inside it breaks the match. Four more

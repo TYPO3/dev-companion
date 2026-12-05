@@ -13,8 +13,8 @@ use TYPO3\DevCompanion\Knowledge\Versions;
  *
  * The component lookup and the catalog scope answer the same question from two
  * sides. One hands over entries, the other reports what the catalog is worth.
- * So the provenance, the version range per entry and what a target version held
- * back stand once for both.
+ * So the provenance, the version range per entry and what a target version left
+ * out stand once for both.
  */
 final class Provenance
 {

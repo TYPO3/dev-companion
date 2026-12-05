@@ -52,18 +52,18 @@ in five parts and guessed in one, and nothing below `knowledge/` said any of it.
 - **The one guess.** The report says the Composer installer writes
   `TYPO3_PATH_APP` as a literal. `vendor/typo3/autoload-include.php` in every
   environment below `.environments/` writes `dirname(dirname(__DIR__))`. The
-  consequence it drew still holds, because the absolute source path is in the
+  consequence it drew is still true, because the absolute source path is in the
   key either way. The hint states the key and the consequence, and nothing about
   the installer.
 - **The change under review had not landed.** No commit on `main` at
   `bb8a770990` names change 95814, 95817 or 95818.
   `ContentObjectRenderer::getImgResource()` still resolves through
   `ResourceFactory::retrieveFileOrFolderObject()`. So the `fal-processing`
-  sentence the report wants bound holds on every branch today.
+  sentence the report wants bound is true on every branch today.
 
 ## Decided
 
-- **Closed on the spot under `D-FBK-052`.** The run held the evidence from all
+- **Closed on the spot under `D-FBK-052`.** The run had the evidence from all
   four checkouts, and the change touches `knowledge/` and a test alone.
 - **One hint, beside `fal-processing`, rather than a paragraph inside it.**
   `fal-processing` says how a task reaches a processor. What keys the result,

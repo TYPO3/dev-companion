@@ -54,12 +54,12 @@ Takes
     # more than one. The answer carries each of them whole, in the order given,
     # together with id where both are passed.
     ids: [string]  # optional
-    # The TYPO3 version the answer has to hold for, for example "13.4" or "14". The
-    # answer leaves out statements that do not hold there, those the repository
+    # The TYPO3 version the answer has to be true for, for example "13.4" or "14".
+    # The answer leaves out statements that are not true there, those the repository
     # needs for another major it declares included. Defaults to every major this
     # repository declares typo3/cms-core for, or to the installation this server
     # started in where there is no declaration. Where there is neither, nothing
-    # filters and every statement carries the versions it holds for.
+    # filters and every statement carries the versions it is true for.
     targetVersion: string  # optional
     # Maximum number of hints.
     limit: integer  # optional
@@ -90,13 +90,13 @@ Answers with
     # The TYPO3 major this repository runs — stated by the caller, or read from
     # the installation. Null means no version filtered anything and every statement
     # carries its own range. Where the repository serves several majors,
-    # targetVersions is what the answer holds for.
+    # targetVersions is what the answer is true for.
     targetVersion: integer or null  # optional
-    # Every TYPO3 major the answer holds for. One entry is the ordinary case.
+    # Every TYPO3 major the answer is true for. One entry is the ordinary case.
     # Several mean this repository declares typo3/cms-core for more than one of
-    # them, so the answer keeps a statement that holds on any. Where two statements
-    # about the same subject differ, the difference is the constraint the code lives
-    # under rather than drift. Empty when no version filtered anything.
+    # them, so the answer keeps a statement that is true on any. Where two
+    # statements about the same subject differ, the difference is the constraint the
+    # code lives under rather than drift. Empty when no version filtered anything.
     targetVersions: [integer]  # optional
     # A hint outside these domains comes back only where the task spells out a
     # phrase in its index and no hint inside them claims it. That is how a symptom
@@ -118,17 +118,17 @@ Answers with
         # artifact and the paths of the mono repository are that case. "project" and
         # "extension" are the mirror. They say what the repository around an
         # installation, or a package on its own, has to do, and what is context
-        # inside the core. Null, the ordinary case, means it holds wherever somebody
-        # writes TYPO3: an API that throws throws in a sitepackage too.
+        # inside the core. Null, the ordinary case, means it is true wherever
+        # somebody writes TYPO3: an API that throws throws in a sitepackage too.
         scope: string or null
         hints:
-          - # The statement itself. It reads the same on every version it holds for;
-            # the range is beside it, never inside it.
+          - # The statement itself. It reads the same on every version it is true
+            # for; the range is beside it, never inside it.
             text: string
-            # First TYPO3 major this holds on. Null means as far back as this
+            # First TYPO3 major this is true on. Null means as far back as this
             # knowledge base reaches.
             since: integer or null
-            # Last TYPO3 major this holds on. Null means it still holds.
+            # Last TYPO3 major this is true on. Null means it is still true.
             until: integer or null
             # The same range as a sentence, empty when the statement binds to no
             # version.
@@ -139,7 +139,7 @@ Answers with
             # changelog artifact and the paths of the mono repository are that case.
             # "project" and "extension" are the mirror. They say what the repository
             # around an installation, or a package on its own, has to do, and what
-            # is context inside the core. Null, the ordinary case, means it holds
+            # is context inside the core. Null, the ordinary case, means it is true
             # wherever somebody writes TYPO3: an API that throws throws in a
             # sitepackage too.
             scope: string or null
@@ -153,9 +153,9 @@ Answers with
     bestCoverage: number or null
     # The hints that exist in the searched domains, minus the ones above, closest
     # first. What the limit cut stands before what matched too little to return.
-    # That order is the matcher's, so it holds where a query matched, which is every
-    # call except one that names an id. An id that matched nothing lists every id
-    # there is, in corpus order. An id that matched carries this empty unless the
+    # That order is the matcher's, so it contains where a query matched, which is
+    # every call except one that names an id. An id that matched nothing lists every
+    # id there is, in corpus order. An id that matched carries this empty unless the
     # call asked for it, and availableHintsWithheld says how many stay out.
     availableHints:
       - # Pass this as id to ask for the hint outright.
@@ -183,7 +183,7 @@ Answers with
 Answered
 --------
 
-Derived by ``bin/cli tools:index``, and ``bin/cli tools:check`` holds it, the
+Derived by ``bin/cli tools:index``, and ``bin/cli tools:check`` checks it, the
 same as everything above this heading. This tool reads nothing an installation
 contains. What reaches its answer is the bundled knowledge and which TYPO3
 major the caller is on. So what comes back stands in a file rather than in a
@@ -211,7 +211,7 @@ Called with:
 
             Paths:
             - typo3/sysext/core/Classes/DataHandling/DataHandler.php
-            Answered for TYPO3 v14: statements that do not hold there are left out.
+            Answered for TYPO3 v14: statements that are not true there are left out.
             Domains: php (a hint outside these domains is shown only where the task names its own vocabulary)
 
             Hints:
@@ -229,7 +229,7 @@ Called with:
             Hints:
             - Every record change the backend makes goes through DataHandler. It evaluates the TCA of each field, checks the editor's permissions, keeps workspaces and localizations consistent and updates the reference index. A direct INSERT writes the row and none of that, so the record exists and nothing else about it is true.
             - DataHandler acts as a backend user: pass one to start() or have one in $GLOBALS['BE_USER']. Permission checks, workspaces and the reference index all hang off it, which is what makes DataHandler the right way to seed and a direct INSERT the wrong one.
-            - The rest of the subject is its own hint, because each is asked as its own question: datahandler-writing for the datamap, datahandler-relations for a relation field, datahandler-placement for which page may hold a record and where it lands on it, datahandler-seeding for building content that exists nowhere yet, datahandler-testing for covering any of it. Reading records back is persistence-reading and works nothing like this.
+            - The rest of the subject is its own hint, because each is asked as its own question: datahandler-writing for the datamap, datahandler-relations for a relation field, datahandler-placement for which page may contain a record and where it lands on it, datahandler-seeding for building content that exists nowhere yet, datahandler-testing for covering any of it. Reading records back is persistence-reading and works nothing like this.
 
             ## Testing DataHandler Behaviour
             Hints:
@@ -345,7 +345,7 @@ Called with:
             - tca-inline-children — What an Inline Child Table Needs (PHP)
             - site-search — What indexed_search Indexes Without a Crawler (PHP)
             - project-configuration-files — What the Installation Is Configured By (PHP)
-            - tca-sub-schema — What the Schema of One Record Type Holds (PHP)
+            - tca-sub-schema — What the Schema of One Record Type Contains (PHP)
             - installation-setup — What typo3 setup Takes and What It Refuses (PHP)
             - development-installation-page-object — Where a Development Installation Gets Its Page Object (TypoScript)
             - impexp-import-placement — Where an impexp Import Puts the Records It Writes (PHP)
@@ -354,7 +354,7 @@ Called with:
             - extension-test-extensions — Which Extensions a Functional Test Loads (PHP)
             - backport-syntax-floor — Which PHP a Backported Patch Has to Parse Under (PHP)
             - php-versions — Which PHP a TYPO3 Version Requires and Is Tested On (PHP)
-            - datahandler-placement — Which Page May Hold a New Record, and Where It Lands on It (PHP)
+            - datahandler-placement — Which Page May Contain a New Record, and Where It Lands on It (PHP)
             - fal-processing — Which Processor Claims a File, and What Runs Below It (PHP)
             - backend-client-server-boundary — Which Side of a Backend Module Resolves a Resource (PHP)
             - site-base-collision — Which Site Answers When Two Bases Collide (PHP)
@@ -441,7 +441,7 @@ Called with:
                                 "scope": null
                             },
                             {
-                                "text": "The rest of the subject is its own hint, because each is asked as its own question: datahandler-writing for the datamap, datahandler-relations for a relation field, datahandler-placement for which page may hold a record and where it lands on it, datahandler-seeding for building content that exists nowhere yet, datahandler-testing for covering any of it. Reading records back is persistence-reading and works nothing like this.",
+                                "text": "The rest of the subject is its own hint, because each is asked as its own question: datahandler-writing for the datamap, datahandler-relations for a relation field, datahandler-placement for which page may contain a record and where it lands on it, datahandler-seeding for building content that exists nowhere yet, datahandler-testing for covering any of it. Reading records back is persistence-reading and works nothing like this.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
@@ -1026,7 +1026,7 @@ Called with:
                     },
                     {
                         "id": "tca-sub-schema",
-                        "title": "What the Schema of One Record Type Holds",
+                        "title": "What the Schema of One Record Type Contains",
                         "category": "PHP"
                     },
                     {
@@ -1071,7 +1071,7 @@ Called with:
                     },
                     {
                         "id": "datahandler-placement",
-                        "title": "Which Page May Hold a New Record, and Where It Lands on It",
+                        "title": "Which Page May Contain a New Record, and Where It Lands on It",
                         "category": "PHP"
                     },
                     {
@@ -1155,7 +1155,7 @@ Called with:
         .. code-block:: text
 
             Task: sass build
-            Answered for TYPO3 v14: statements that do not hold there are left out.
+            Answered for TYPO3 v14: statements that are not true there are left out.
             Domains: css (a hint outside these domains is shown only where the task names its own vocabulary)
 
             Hints:
@@ -1185,7 +1185,7 @@ Called with:
             - The backend stylesheet is a set of bundles. Each top-level entry file under Build/Sources/Sass/ without a leading underscore — backend.scss, dashboard.scss, adminpanel.scss, form.scss, workspace.scss and a few more — compiles to one generated public CSS file. Everything else is a partial named _name.scss and reaches a bundle only through an @import.
             - A partial is compiled only once something imports it. There is no glob and no index file. That is the step a new partial is forgotten at — the file exists, the Sass build passes, and none of it is in the output. Wire a foundational, reusable component into _minimal.scss and an app-specific one into backend.scss or whichever bundle owns the feature.
             - The backend bundle has two layers. _minimal.scss is the base — the Bootstrap foundation plus TYPO3's own foundational partials, component/buttons, badges, panel, table, nav, modal and the scaffold/* layout. backend.scss is the application layer: it imports _minimal, then the backend-specific partials, the element/* custom-element styles and the typo3/* glue.
-            - The folders under Build/Sources/Sass/ each own a concern: component/ holds one partial per component, component/forms/ the form controls, component/scaffold/ the topbar, toolbar, module menu and sidebar, element/ the custom elements named after their host element, dashboard/ and module/ the area styles, variables/ and mixins/ the tokens and helpers. libs/ and typo3/ are third-party and legacy glue — no new component styles go there.
+            - The folders under Build/Sources/Sass/ each own a concern: component/ contains one partial per component, component/forms/ the form controls, component/scaffold/ the topbar, toolbar, module menu and sidebar, element/ the custom elements named after their host element, dashboard/ and module/ the area styles, variables/ and mixins/ the tokens and helpers. libs/ and typo3/ are third-party and legacy glue — no new component styles go there.
             - Prefer focused component partials in the existing Sass structure.
             - Name a partial after the class root it owns, _badges.scss for .badge. One partial owns one component; a component spread across partials is one nobody can find.
             - Keep selectors close to the owning UI component.
@@ -1374,7 +1374,7 @@ Called with:
                                 "scope": null
                             },
                             {
-                                "text": "The folders under Build/Sources/Sass/ each own a concern: component/ holds one partial per component, component/forms/ the form controls, component/scaffold/ the topbar, toolbar, module menu and sidebar, element/ the custom elements named after their host element, dashboard/ and module/ the area styles, variables/ and mixins/ the tokens and helpers. libs/ and typo3/ are third-party and legacy glue — no new component styles go there.",
+                                "text": "The folders under Build/Sources/Sass/ each own a concern: component/ contains one partial per component, component/forms/ the form controls, component/scaffold/ the topbar, toolbar, module menu and sidebar, element/ the custom elements named after their host element, dashboard/ and module/ the area styles, variables/ and mixins/ the tokens and helpers. libs/ and typo3/ are third-party and legacy glue — no new component styles go there.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
@@ -1690,7 +1690,7 @@ Called with:
         .. code-block:: text
 
             Task: quantumflux
-            Answered for TYPO3 v14: statements that do not hold there are left out.
+            Answered for TYPO3 v14: statements that are not true there are left out.
             Domains: php (a hint outside these domains is shown only where the task names its own vocabulary)
 
             Hints:
@@ -1802,7 +1802,7 @@ Called with:
             - tca-inline-children — What an Inline Child Table Needs (PHP)
             - site-search — What indexed_search Indexes Without a Crawler (PHP)
             - project-configuration-files — What the Installation Is Configured By (PHP)
-            - tca-sub-schema — What the Schema of One Record Type Holds (PHP)
+            - tca-sub-schema — What the Schema of One Record Type Contains (PHP)
             - installation-setup — What typo3 setup Takes and What It Refuses (PHP)
             - system-extension-boundaries — Where One System Extension Ends and the Next Begins (PHP)
             - development-installation-page-object — Where a Development Installation Gets Its Page Object (TypoScript)
@@ -1812,7 +1812,7 @@ Called with:
             - extension-test-extensions — Which Extensions a Functional Test Loads (PHP)
             - backport-syntax-floor — Which PHP a Backported Patch Has to Parse Under (PHP)
             - php-versions — Which PHP a TYPO3 Version Requires and Is Tested On (PHP)
-            - datahandler-placement — Which Page May Hold a New Record, and Where It Lands on It (PHP)
+            - datahandler-placement — Which Page May Contain a New Record, and Where It Lands on It (PHP)
             - fal-processing — Which Processor Claims a File, and What Runs Below It (PHP)
             - backend-client-server-boundary — Which Side of a Backend Module Resolves a Resource (PHP)
             - site-base-collision — Which Site Answers When Two Bases Collide (PHP)
@@ -2371,7 +2371,7 @@ Called with:
                     },
                     {
                         "id": "tca-sub-schema",
-                        "title": "What the Schema of One Record Type Holds",
+                        "title": "What the Schema of One Record Type Contains",
                         "category": "PHP"
                     },
                     {
@@ -2421,7 +2421,7 @@ Called with:
                     },
                     {
                         "id": "datahandler-placement",
-                        "title": "Which Page May Hold a New Record, and Where It Lands on It",
+                        "title": "Which Page May Contain a New Record, and Where It Lands on It",
                         "category": "PHP"
                     },
                     {

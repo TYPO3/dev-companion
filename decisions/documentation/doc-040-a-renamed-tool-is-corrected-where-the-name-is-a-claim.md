@@ -13,8 +13,8 @@ coveredBy:
 **A renamed tool stands under its current name wherever a reader would go and
 call it. It keeps the old one where the sentence is about that name.**
 
-`ToolNamingTest` held the knowledge base and the skills to the registry and
-nothing else, so every other corpus went stale unwatched.
+`ToolNamingTest` checked the knowledge base and the skills against the registry
+and nothing else, so every other corpus went stale unwatched.
 
 ## Evidence
 
@@ -47,7 +47,7 @@ nothing else, so every other corpus went stale unwatched.
   claim is what a commit put into the `instructions`.
 - `ToolNamingTest` widens to `documentation/`, `requirements/`, `todo/` and
   `scenarios/` outside `runs/` — the corpora where a name is a claim about
-  today. All four were clean, so the guard holds a boundary rather than reports
+  today. All four were clean, so the guard keeps a boundary rather than reports
   a breach.
 - `feedback/` and `scenarios/runs/` stay out. Both are a session's own account
   of a date, and a rewrite of one edits the evidence. The run's last line is the
@@ -85,11 +85,11 @@ nothing else, so every other corpus went stale unwatched.
 ## Since then
 
 The maintainer settled three things the same day and each took something away. A
-tool that does not exist cannot be legitimate. What the corpus holds is a
+tool that does not exist cannot be legitimate. What the corpus contains is a
 declined proposal, so the reason to leave it unguarded was never true of
 anything in it. A declined proposal does not stay declined, and the name is what
 a later session searches for when the demand comes back. So the five as prose
-threw away the handle, and that change went back. And the guard may not hold a
+threw away the handle, and that change went back. And the guard may not keep a
 list of former names, which carries the corpus's history in the code.
 
 What replaces it is the distinction a reader wants anyway. **A tool name in

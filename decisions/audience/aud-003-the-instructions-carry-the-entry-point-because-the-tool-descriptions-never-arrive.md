@@ -74,7 +74,7 @@ client and a much smaller model. So it is not the **Wrong if**. What the
 instance adds is a cause this entry did not name. A skill description that names
 one side of a domain it owns both sides of reads as somebody else's work. A read
 of all seven for that shape found two, and both changed, with `R-SKL-010` to
-hold the pair. Its own author later withdrew half the instance, because the
+check the pair. Its own author later withdrew half the instance, because the
 session may have activated a skill after all. The finding does not rest on it,
 because the descriptions came off the files here.
 

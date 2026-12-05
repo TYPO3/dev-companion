@@ -47,9 +47,9 @@ hints and never loaded it. That reads as a block that stood in for the route.
   `feedback/2026-08-01-003356` built a content element with a custom backend
   preview and guessed at facts that skill's own description covers.
 - **The general form is already decided.**
-  [`D-SKL-034`](../task-skills/skl-034-a-step-is-skippable-on-what-the-session-holds.md)
+  [`D-SKL-034`](../task-skills/skl-034-a-step-is-skippable-on-what-the-session-already-has.md)
   took the condition off step 3 because a step is skippable on what the session
-  holds and never on how it arrived. Hints withheld on a routed name is that
+  has and never on how it arrived. Hints withheld on a routed name is that
   condition again, moved from the skill into the answer. There the session
   cannot even see it in force.
 - **`D-SKL-018`'s argument does not reach the hint block.** It names one guide
@@ -69,10 +69,10 @@ hints and never loaded it. That reads as a block that stood in for the route.
   rejects on the evidence above. That is a server that withholds hints where it
   names a skill. A run of it means that answer goes to a driven session first.
 - **A recorded run was the wrong place for it either way.** `scenarios/runs/`
-  holds one run per open forward review, judged against that review's criteria,
-  and `bin/cli scenarios:record` takes a review id. A prompt run twice through
-  two builds of this server is neither a forward review nor a contract case. So
-  nothing there could have carried it.
+  contains one run per open forward review, judged against that review's
+  criteria, and `bin/cli scenarios:record` takes a review id. A prompt run twice
+  through two builds of this server is neither a forward review nor a contract
+  case. So nothing there could have carried it.
 - **Rejected: hints withheld where the brief names a skill.** It costs the
   routed session a call it does not have to make today and costs the unrouted
   session the answer entirely. It buys an activation that eighty-two runs say

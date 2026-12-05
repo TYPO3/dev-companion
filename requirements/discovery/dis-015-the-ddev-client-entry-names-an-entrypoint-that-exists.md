@@ -1,8 +1,8 @@
 ---
 id: R-DIS-015
 title: 'The DDEV client entry names an entrypoint that exists'
-status: held
-heldBy:
+status: tested
+testedBy:
   - InstallerTest::aProjectThatNeverRequiredTheServerKeepsTheAbsolutePath
   - InstallerTest::ddevProjectNamesTheEntrypointAtTheBinDirectoryItDeclares
   - InstallerTest::theCheckoutThatIsTheDdevProjectStartsItsOwnEntrypointInTheContainer

@@ -40,12 +40,12 @@ that put it there.
 
 ## Assumed
 
-- That one or two sentences hold the decision of a single-purpose change.
+- That one or two sentences state the decision of a single-purpose change.
 
 ## Wrong if
 
 - A core reviewer asks for a longer body on a patch that kept to the rule. Then
   the length is wrong for the core workflow, and the two workflows part.
 - The warning fires on core commits that merge without a body and nobody missed
-  one. Then the body is the core's choice to leave out, and the check holds for
-  `workflow="project"` alone.
+  one. Then the body is the core's choice to leave out, and the check is true
+  for `workflow="project"` alone.

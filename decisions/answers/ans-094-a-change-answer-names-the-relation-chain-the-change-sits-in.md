@@ -68,7 +68,7 @@ alone. Nothing in the answer says there is more to read.
   matched nothing. `knowledge/documents/core/contribution/gerrit-workflow.md`
   names the parent relationship once, by the way, under what `%private` does not
   hide.
-- One session reported it. `bin/cli feedback:list` on 2026-08-21 holds ten open
+- One session reported it. `bin/cli feedback:list` on 2026-08-21 lists ten open
   feedback and no other names a stack, and nothing in `feedback/archive/` does.
 
 ## Decided

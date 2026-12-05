@@ -72,7 +72,7 @@ final class LinksTest extends TestCase
     /**
      * The one move this repository makes to a file other files name, and the
      * one repair it has. A link to a report with an answer since moves to where
-     * the answer put it. A link to a name the archive never held stays dead,
+     * the answer put it. A link to a name the archive never had stays dead,
      * because nothing here knows where it meant to go.
      */
     #[Decision('D-DOC-064')]

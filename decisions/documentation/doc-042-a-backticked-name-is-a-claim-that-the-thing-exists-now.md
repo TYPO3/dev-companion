@@ -11,7 +11,7 @@ coveredBy:
 # D-DOC-042 — A backticked name is a claim that the thing exists now
 
 **A name in backticks is one a reader can reach, and a name the sentence is
-about stands plain. A check holds a member of our own classes to that.**
+about stands plain. A check enforces that for a member of our own classes.**
 
 Four guards said it of four kinds and none of the fifth. So 24 entries claimed
 in the present tense that a member exists which does not.
@@ -50,7 +50,7 @@ in the present tense that a member exists which does not.
 ## Decided
 
 - `RecordsTest::everyMemberTheRecordsNameInBackticksExists` over the six corpora
-  where a name is a claim about today. Five were clean, so it holds a boundary
+  where a name is a claim about today. Five were clean, so it keeps a boundary
   for them and the corrections for `decisions/`.
 - Magic methods and a backed enum's `from`, `tryFrom` and `cases` are language
   members and the check skips them. They are the two the corpus proved
@@ -71,7 +71,7 @@ in the present tense that a member exists which does not.
   named with an ordinary member would fail here and be right.
 - That the corpus spells a member reference one way. The match is a fully
   backticked `Class::member`, so a member named in prose without backticks gets
-  neither a read nor a hold. That is the escape and also the hole.
+  neither a read nor a check. That is the escape and also the hole.
 
 ## Wrong if
 

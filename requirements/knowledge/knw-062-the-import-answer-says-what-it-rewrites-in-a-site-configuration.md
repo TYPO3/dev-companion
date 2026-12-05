@@ -1,9 +1,9 @@
 ---
 id: R-KNW-062
 title: 'The import answer says what it rewrites in a site configuration'
-status: held
+status: tested
 restsOn: [D-KNW-048]
-heldBy:
+testedBy:
   - HintsTest::theImportAnswerSaysWhatItRewritesInASiteConfiguration
 ---
 
@@ -12,8 +12,8 @@ heldBy:
 **The answer about a site configuration inside an export file names the base the
 import overwrites it with, and when that import does not run.**
 
-A statement that only the root page id gets a new value names the route it holds
-for. The two routes differ in exactly that.
+A statement that only the root page id gets a new value names the route it
+applies to. The two routes differ in exactly that.
 
 ## From
 

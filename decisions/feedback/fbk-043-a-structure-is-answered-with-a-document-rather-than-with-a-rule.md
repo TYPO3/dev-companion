@@ -21,7 +21,7 @@ requirement it becomes one sentence that says the shape should be clear.
   written, while "Where the answer goes" named three directories. None of them
   is where prose lands.
 - The corpus grew documents in a week the workflow never mentioned them.
-  `knowledge/documents/` holds `core/contribution`, `core/testing`,
+  `knowledge/documents/` contains `core/contribution`, `core/testing`,
   `extension/testing` and `project/testing`, and six commits of 2026-08-03 and
   2026-08-04 added, moved or rewrapped one.
 - What a document is came to a settlement in the same days and in another group.
@@ -43,7 +43,7 @@ requirement it becomes one sentence that says the shape should be clear.
 - A `documentation/` page may arrive in the judgement run, under the test
   *closed on the spot* already sets. No contract moves and no lookup about TYPO3
   runs. It describes this repository, which that run has just read.
-- A `knowledge/documents/` page is *taken on* instead. It states what holds
+- A `knowledge/documents/` page is *taken on* instead. It states what is true
   about TYPO3, so the research is the todo's first step. The judgement decides
   only that the document exists and what it covers.
 - The seven answers stay seven. This says where the established result lands,
@@ -68,7 +68,7 @@ requirement it becomes one sentence that says the shape should be clear.
   that wrote it recorded nothing.
 - Nothing reaches the three directories any more, because prose is the easier
   thing to write. A rule that belonged in `requirements/`, where a test could
-  hold it, ends up as a paragraph nothing checks.
+  check it, ends up as a paragraph nothing checks.
 
 ## Since then
 

@@ -60,9 +60,9 @@ executed, which is a claim nothing tests and every check passes.
 - **On the tool rather than in a skill.** `D-KNW-055`'s Wrong if reads the
   failure as a workflow that does not say where to look. A workflow step can say
   "reconcile the three", but the reconciliation is the work. The one place that
-  holds all three values is the answer that already prints them. A caller
-  charged one context per call (`D-FBK-020`) should not pay a round trip to
-  compare numbers it just got.
+  has all three values is the answer that already prints them. A caller charged
+  one context per call (`D-FBK-020`) should not pay a round trip to compare
+  numbers it just got.
 - **Priority `normal`, set here.** One session reported it, so not `high`. The
   cost already has a count, a supported range narrowed by two minors with every
   check green, so not the `low` a card arrives at.
@@ -95,7 +95,7 @@ executed, which is a claim nothing tests and every check passes.
 
 ## Since then
 
-Built on 2026-08-18, and the first **Assumed** holds, measured rather than
+Built on 2026-08-18, and the first **Assumed** is true, measured rather than
 carried over. 556 constraints in 36 distinct spellings, each asked of this side
 and of composer/semver, and all 36 agree. The spelling that broke the entry one
 level up is among them, which is why one function collapses the spaces rather

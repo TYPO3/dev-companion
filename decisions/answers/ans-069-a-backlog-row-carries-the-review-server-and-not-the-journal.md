@@ -5,7 +5,7 @@ date: 2026-08-08
 status: open
 coveredBy:
   - ForgeTest::aRowCarriesWhatTheOneCallAlreadyAnsweredAboutIt
-  - ForgeTest::aRowSaysWhetherTheReviewServerHoldsAChangeThatNamesIt
+  - ForgeTest::aRowSaysWhetherTheReviewServerHasAChangeThatNamesIt
   - ForgeTest::aRowSaysWhichStateEachOfItsChangesIsIn
   - ForgeTest::theFirstReadingNamesWhatTheRowLeavesToACall
   - GerritTest::aPageOfIssuesIsOneQueryAndEachHitLandsOnTheIssueItNames
@@ -13,7 +13,7 @@ coveredBy:
 
 # D-ANS-069 — A backlog row carries the review server and not the journal
 
-**A backlog row says whether the review server holds a change, and the comment
+**A backlog row says whether the review server has a change, and the comment
 count stays behind one read per issue.**
 
 The session that reported it narrowed thirty rows to one with a read of nine
@@ -45,7 +45,7 @@ enumeration answer has no journal in it.
 - The review server answers a whole page in a handful of calls. The same 36
   numbers, batched twelve to a query as `message:<issue> OR …` with
   `o=CURRENT_COMMIT`. Compared with the commit message the way `Gerrit::names()`
-  already holds a single-issue hit. That is 3 calls, 36 changes returned, 7 rows
+  already has a single-issue hit. That is 3 calls, 36 changes returned, 7 rows
   with a change that really names them. One of the 7 is `#82228 → change 53819`,
   the abandoned change the session spent a `git fetch` of the review server to
   rule out.
@@ -55,8 +55,8 @@ enumeration answer has no journal in it.
 ## Decided
 
 - The enumeration answer carries `relations`, `attachments` and whether the
-  review server holds a change. The first two cost nothing beyond the call
-  already made. The third is one further call per page. That is the same trade
+  review server has a change. The first two cost nothing beyond the call already
+  made. The third is one further call per page. That is the same trade
   `D-ANS-064` made for a relation's subject and paid once rather than per row.
 - The comment count is not carried. It is one read per row on a host behind bot
   protection, which is the cost the enumeration exists to take off a caller.

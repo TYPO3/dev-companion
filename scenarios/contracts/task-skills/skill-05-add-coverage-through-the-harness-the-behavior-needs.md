@@ -1,8 +1,8 @@
 # SKILL-05 — Add coverage through the harness the behavior needs
 
 **Environment:** `E-EXT`, in an extension that has unit tests but no working
-functional suite · **Contract:** `held`
-**Held by:**
+functional suite · **Contract:** `met`
+**Tested by:**
 `SkillTest::extensionTestingVerifiesItsHarnessBeforeAddingCoverage`,
 `SkillTest::extensionTestingLoadsOnlyTheSelectedLayerGuide`
 

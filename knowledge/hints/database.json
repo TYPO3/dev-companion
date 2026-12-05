@@ -67,7 +67,7 @@
     ],
     "hints": [
       {
-        "text": "Classes/Database/Platform/ holds PlatformInformation and nothing else. The core has no platform class of its own, and the ALTER statements are the Doctrine platform's.",
+        "text": "Classes/Database/Platform/ contains PlatformInformation and nothing else. The core has no platform class of its own, and the ALTER statements are the Doctrine platform's.",
         "until": 12
       },
       {
@@ -86,7 +86,7 @@
         "text": "The core's SQLitePlatform declares JSON and UUID as column types of its own, so no type comment marks them. A column comment breaks ALTER TABLE ADD COLUMN on SQLite.",
         "since": 13
       },
-      "PlatformInformation holds static limits per DBMS: the charset, the longest identifier and the number of bind parameters one statement takes. A patch that builds a long identifier or a large IN() list reads the limit from there.",
+      "PlatformInformation contains static limits per DBMS: the charset, the longest identifier and the number of bind parameters one statement takes. A patch that builds a long identifier or a large IN() list reads the limit from there.",
       "A change to a platform class changes the SQL of every installation on that DBMS. Its functional test therefore runs on that DBMS: Build/Scripts/runTests.sh -s functional -d <mariadb|mysql|postgres|sqlite> -i <version>."
     ]
   }

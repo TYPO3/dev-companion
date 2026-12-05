@@ -1,9 +1,9 @@
 ---
 id: R-SKL-013
 title: 'A surface reported as assessed names what was read'
-status: held
+status: tested
 restsOn: [D-SKL-007]
-heldBy:
+testedBy:
   - SkillTest::aSurfaceReportedAsAssessedNamesWhatWasRead
 ---
 

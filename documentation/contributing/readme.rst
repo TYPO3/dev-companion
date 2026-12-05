@@ -23,21 +23,20 @@ does the work.
     .. card:: :doc:`writing-a-skill`
 
         What a new task skill must show before it exists, the rules it follows,
-        and the test that holds each rule.
+        and the test that checks each rule.
 
     .. card:: :doc:`glossary`
 
         The name of everything here, one line each.
 
 
-A skill follows rules of its own, and each rule names the test that holds it. A
+A skill follows rules of its own, and each rule names the test that checks it. A
 skill is the one text from here that leaves the repository and stays. It goes as
 a copy into somebody's project, and the next release of this server does not
 correct it there.
 
 :doc:`The records <../records/index>` say where the work comes from and what
-stays for the next session. `AGENTS.md <../../AGENTS.md>`_ holds the conventions
-every session works under, because a session reads it before anything else.
+stays for the next session. `AGENTS.md <../../AGENTS.md>`_ contains the conventions every session works under, because a session reads it before anything else.
 
 .. toctree::
     :hidden:

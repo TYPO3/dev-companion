@@ -32,8 +32,8 @@ the five relational TCA types. A session that declares the variable with
   preview to draw "a link field as its label beside the URI f:uri.typolink
   resolves for it". It does not say that the value that reaches the ViewHelper
   is an object rather than the stored string.
-- Both claims hold on `.checkouts/14.3`. `Core/Domain/RecordInterface.php` and
-  `Core/LinkHandling/TypolinkParameter.php` are there, and
+- Both claims are true on `.checkouts/14.3`. `Core/Domain/RecordInterface.php`
+  and `Core/LinkHandling/TypolinkParameter.php` are there, and
   `RecordFieldTransformer` line 184 builds the second for a link column with
   `TypolinkParameter::createFromTypolinkParts()`.
 - The `f:argument` half is not readable from a core checkout. 14.3 pins
@@ -90,10 +90,10 @@ the five relational TCA types. A session that declares the variable with
 
 ## Confirmed on 2026-08-18
 
-Both assumptions held and a read settled each rather than a reason. The record a
-preview template gets and the one a frontend partial gets are the same object,
-built through the same factory on both majors. So one statement answers both
-contexts, and that settles the undecided half of the session that reported.
+Both assumptions were true and a read settled each rather than a reason. The
+record a preview template gets and the one a frontend partial gets are the same
+object, built through the same factory on both majors. So one statement answers
+both contexts, and that settles the undecided half of the session that reported.
 
 The strict argument declaration is what raised the exception. The validation
 runs on render and not before, and it accepts an interface name. It rejects an

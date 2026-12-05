@@ -67,7 +67,7 @@ where they part.
 - The gate is the gap, and it goes to the queue as a measurement before a
   change. An exact `appliesTo` phrase is what a curator wrote for the query that
   should reach the hint. So one let past the gate is the smallest candidate. The
-  sweep that holds `R-KNW-021` says whether it widens into an answer to
+  sweep that checks `R-KNW-021` says whether it widens into an answer to
   everything.
 - The `task` parameter says a symptom is a query it takes, in the words the
   measurement supports, and lands with it rather than before it. Promising a
@@ -82,7 +82,7 @@ where they part.
   descriptions, where the words of the query and the layer of the work are the
   same thing. This entry claims only that a debug session separates them.
 - That the four cases the session reports are one shape. This entry checked
-  three and the gate held two of them; the fourth is a subject the corpus does
+  three and the gate caught two of them; the fourth is a subject the corpus does
   not carry.
 
 ## Wrong if
@@ -101,14 +101,14 @@ where they part.
 The measurement this entry queued ran over 199 queries. Those are the twelve of
 the sweep and the recorded misses beside them, every hint title, and every
 forward and contract prompt. It compared what each returned before and after.
-The first **Wrong if** did not hold: the sweep keeps its recall and its two
+The first **Wrong if** was not true: the sweep keeps its recall and its two
 negative controls, and no answer lost an entry. The second one did for both of
 the wider rules on trial, which is why what shipped is neither of them.
 
-The third one holds for the query it covers. "f:asset.css does not appear in the
-rendered page" still misses `fluid-layouts-sections`. The gate selects Fluid,
-the hint is inside it, and the query carries none of its words. That half of the
-feedback is a curation task, and it is what remains of the feedback.
+The third one is true for the query it covers. "f:asset.css does not appear in
+the rendered page" still misses `fluid-layouts-sections`. The gate selects
+Fluid, the hint is inside it, and the query carries none of its words. That half
+of the feedback is a curation task, and it is what remains of the feedback.
 
 ## Revoked on 2026-08-18
 
@@ -116,4 +116,4 @@ By the change this entry asked for. The statement is what the matcher did until
 that afternoon, and the gate no longer keeps out the hint that explains the
 symptom. So a reader who stops after the bold sentence would take it for a
 description of today. The evidence stays, because the shape of the change came
-off it, and `D-ANS-084` holds from here.
+off it, and `D-ANS-084` applies from here.

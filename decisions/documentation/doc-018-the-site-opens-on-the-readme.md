@@ -35,7 +35,7 @@ they saw was the map of how this repository works on itself.
   because `documentation/` sits at the root.
 - Which TYPO3 lines the server answers for was in no sentence of the readme, and
   it is the first thing a user checks. `knowledge/versions.json` declares it, so
-  a test can hold the sentence to it.
+  a test can check the sentence against it.
 
 ## Decided
 
@@ -45,12 +45,12 @@ they saw was the map of how this repository works on itself.
 - A link resolves against the repository and gets its name again from the
   published path, rather than a swap of the last segment in place. The front
   page sits a directory above the tree the rest of the site is. So the old rule,
-  only the last segment moves, held for no link it writes.
+  only the last segment moves, was true for no link it writes.
 - The three links the readme named by path now carry the name of what they are.
   That is the better sentence in the checkout too, which is why it is a rewrite
   and not a rule about the copy.
 - The quickstart names the covered lines, and
-  `VersionsTest::whatSomebodyArrivesAtNamesEveryCoveredLine` holds them to
+  `VersionsTest::whatSomebodyArrivesAtNamesEveryCoveredLine` checks them against
   `knowledge/versions.json`.
 - The sidebar runs front page, then the pages that belong to no subject, then
   each subject. Sorted by path alone a loose page lands between two directories
@@ -72,8 +72,8 @@ they saw was the map of how this repository works on itself.
   as a GitHub front page. One file that serves two places is what makes that
   possible and what would make it a compromise.
 - A new covered line arrives and the readme names it while the server does not
-  answer for it. The test holds the sentence to the declaration in one direction
-  only.
+  answer for it. The test checks the sentence against the declaration in one
+  direction only.
 
 ## Revoked on 2026-08-12
 

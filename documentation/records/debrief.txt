@@ -33,17 +33,17 @@ your window is not the same as what did not happen.
 - What you never put to it. A question you took elsewhere because you did not
   expect an answer, or a tool you read and passed over, is a finding the server
   has no other way of learning — it sees the calls that were made and nothing
-  else. Name what you assumed, and whether it held.
+  else. Name what you assumed, and whether it was true.
 - Where a name did not mean what it said: a tool whose name or description
   promised another answer, one you would not have found from its name, a word
-  you searched with that the server spells another way. That holds for what it
-  answered as much as for what it is called — knowledge you took to be missing
+  you searched with that the server spells another way. That applies to what it
+  answered as much as to what it is called — knowledge you took to be missing
   may have been there under a term you did not try. Say how you found the tools
   you did reach — from the list, from what the server told you at the start, or
   from a guess that landed. A name is what a client installed months ago still
   calls it by.
 - Where something went wrong: an error, an answer that was incorrect, an answer
-  that did not hold on the TYPO3 version you were working against, an argument
+  that was not true on the TYPO3 version you were working against, an argument
   or a schema you had to guess at, a call you could not complete.
 - What the server saved you from — a wrong path you did not take, a file you did
   not have to read, an assumption it corrected before you acted on it. Be as

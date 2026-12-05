@@ -38,7 +38,7 @@ different tests, and one file shape hid it.
 - Two consecutive review runs produce findings too diffuse to tie back to a
   requirement or a feedback. Then the broad prompt measures the model's taste
   rather than this server. Or nobody reads the contract cases any more because
-  nothing schedules them, and the routing they hold rots while the three reviews
+  nothing schedules them, and the routing they have rots while the three reviews
   stay green.
 
 ## Confirmed on 2026-08-02
@@ -53,10 +53,10 @@ per run rather than per finding.
 ## Confirmed on 2026-08-02
 
 The strongest thing available schedules the contract cases. All 36 name live
-tests in their **Held by** line, and `composer ci` runs those tests on every
-commit. `ScenariosTest::everyContractCaseNamesWhatHoldsIt` fails when a rename
+tests in their **Tested by** line, and `composer ci` runs those tests on every
+commit. `ScenariosTest::everyContractCaseNamesItsTests` fails when a rename
 takes a named test away. What nothing schedules is the read by hand that seven
-of them fall back on where **Held by** says `not guarded`. Those are `CORE-04`,
+of them fall back on where **Tested by** says `untested`. Those are `CORE-04`,
 `CORE-06`, `EXT-01`, `SITE-01`, `SITE-08`, `SKILL-07` and `SKILL-09`. Two of
 those carry weight already. `D-EVI-002` rests on `SKILL-07` read by hand, and
 `SKILL-09` says in as many words that it is what measures the rest. That residue
@@ -65,10 +65,10 @@ is the todo behind this read, not a correction to this entry.
 ## Since then
 
 A cadence reads the residue rather than a count:
-`todo/recurring/read-the-contract-cases-no-test-can-hold.md`, every 14 days. Two
+`todo/recurring/read-the-contract-cases-no-test-can-check.md`, every 14 days. Two
 of the seven wait on knowledge and on a decision, which the session-recurring
 backlog already brings round. The other five wait on what a session does, which
 no test here reaches. On the first read four stood and `SITE-01` did not. The
 boundary it asks for stands in neither `covers` nor `doesNotCover`, which a
-session queued. Rejected: each proxy held to a digest of the file it stands in.
+session queued. Rejected: each proxy tied to a digest of the file it stands in.
 That fires on the better trigger and is a build rather than a cadence.

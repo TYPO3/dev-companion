@@ -19,7 +19,7 @@ the gap.**
   which carry `disable=1`.
 - Read in `.checkouts/` on 2026-10-05. `QueryBuilder` takes the
   `DefaultRestrictionContainer` when nobody passes one, on `main`, `13.4` and
-  `12.4`. That container holds the deleted, hidden, start time and end time
+  `12.4`. That container contains the deleted, hidden, start time and end time
   restrictions. `be_users` declares `disable` as its `disabled` enable column.
   `FunctionalTestCase::getAllRecords()`, which `assertCSVDataSet` reads through,
   calls `removeAll()` on testing-framework 8, 9 and `main`.

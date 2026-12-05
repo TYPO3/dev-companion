@@ -1,7 +1,7 @@
 ---
 id: R-FBK-012
 title: 'A debrief reports the window the session could see'
-status: held
+status: tested
 judged: 2026-08-22
 restsOn: [D-FBK-023]
 ---
@@ -22,9 +22,9 @@ made, it answers for the session from the part it can see.
 claim of three earlier notes of the same session. Its ground was that its window
 began at an anchored summary — `D-FBK-023`.
 
-## Held by
+## Tested by
 
-- The prompt and what comes back are both not guarded. It is prose in
+- The prompt and what comes back are both untested. It is prose in
   [documentation/records/asking-for-a-debrief.rst](../../documentation/records/asking-for-a-debrief.rst),
   which somebody pastes by hand into a session this repository cannot read, and
   nothing here runs over either half.

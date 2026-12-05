@@ -15,7 +15,7 @@ with a YAML parser.**
 
 It was a top-level `status: draft`, which is not a field the standard defines.
 So the one file that must stay out was the one file a conformant reader refuses.
-The line that held it back was the reason.
+The line that kept it back was the reason.
 
 ## Evidence
 
@@ -51,7 +51,7 @@ The line that held it back was the reason.
 - Front matter no parser can read is not a declaration. `draft()` returns false
   rather than throws, because the publication decision is not the place to raise
   a parse error, and `everyFrontMatterFieldIsOneTheStandardDefines` is.
-- The same move holds the field set closed. `draft` was the only key ever
+- The same move keeps the field set closed. `draft` was the only key ever
   outside it. It got in beside an assertion that read one field out of the block
   and let every other one through.
 
@@ -80,4 +80,4 @@ The line that held it back was the reason.
 No file ever declared the key after the two drafts of 2026-08-05 went out a
 fortnight later. The installer, the entrypoint, the record and the digest read
 the declaration for the whole of that time. `D-SKL-087` publishes the directory
-and holds the closed field set this decided in the same move.
+and keeps the closed field set this decided in the same move.

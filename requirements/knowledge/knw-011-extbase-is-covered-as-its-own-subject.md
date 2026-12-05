@@ -1,8 +1,8 @@
 ---
 id: R-KNW-011
 title: 'Extbase is covered as its own subject'
-status: held
-heldBy:
+status: tested
+testedBy:
   - HintsTest::anExtbasePluginHasAHintOfItsOwn
 ---
 

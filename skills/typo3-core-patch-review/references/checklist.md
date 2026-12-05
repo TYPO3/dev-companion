@@ -75,9 +75,9 @@ can check it. Where you did not read a surface, mark it unassessed.
   Read the issue for that; do not infer it from the message that names it.
 - **The review this patch is already in.** What the issue asks for, whether the
   change is on the review server and at which patch set. Whether the checkout
-  holds the commit of that patch set. Also whether a comment from an earlier one
-  went unanswered. An unanswered comment is why a change sits unmerged, and none
-  of this is visible from the checkout.
+  contains the commit of that patch set. Also whether a comment from an earlier
+  one went unanswered. An unanswered comment is why a change sits unmerged, and
+  none of this is visible from the checkout.
 - **The chain this change sits in.** You rate the patch on its own, and the
   chain says whether a shape in it is preparation. `typo3_gerrit_lookup` answers
   the chain with the change itself. An entry stacked above is a follow-up. Its
@@ -145,14 +145,14 @@ Two dismissals go wrong reliably:
   or a caller that cannot exist, at a line.
 
 Before you report a finding, argue against it as the author would. Look for the
-caller they know holds the guard, the subsystem's invariant, and the choice the
+caller they know has the guard, the subsystem's invariant, and the choice the
 commit message already states. Look also for a change stacked on this one that
 the code here may prepare.
 
 You still rate the patch on its own. Report what the follow-up explains as a
-question rather than as an oversight. Where a finding still holds after those
-arguments, report it with the arguments it held against. Where it does not hold,
-list it as a dropped candidate, with the same evidence written down.
+question rather than as an oversight. Where a finding survives those arguments,
+report it with the arguments it withstood. Where it does not survive, list it as
+a dropped candidate, with the same evidence written down.
 
 ## Severity
 

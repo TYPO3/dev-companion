@@ -1,9 +1,9 @@
 ---
 id: R-ANS-028
 title: 'An answer that names a document says how to read it whole'
-status: held
+status: tested
 restsOn: [D-ANS-061]
-heldBy:
+testedBy:
   - CommitMessageGuideTest::theCoreAnswerNamesThePageItsRulesAreWrittenIn
   - KnowledgeTest::aCutScriptSectionSaysHowToReadThePageWhole
   - KnowledgeTest::aDocumentIdReadsTheWholePageWithoutAResourceList
@@ -20,13 +20,13 @@ whole. That way does not depend on a client that renders MCP resources.**
 
 A `uri` is delivery to a client that lists resources. A client that lists none
 leaves the caller a string it has no prior reason to read as an action. The rest
-of the document, which regularly holds the section the query looked for, never
-reaches the caller.
+of the document, which regularly contains the section the query looked for,
+never reaches the caller.
 
 ## From
 
 Three sessions in one core checkout on 2026-08-07. `feedback/2026-08-07-132535`
-held `typo3://guides/core/contribution/commit-messages` from two
+had `typo3://guides/core/contribution/commit-messages` from two
 `typo3_rule_lookup` calls and never fetched it. It then finished a full patch
 review with no document read end to end. The page it says it wanted is a section
 of that document. `feedback/2026-08-07-130058` found `typo3_script_lookup`

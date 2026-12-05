@@ -1008,7 +1008,7 @@ final class Documentation
         }
 
         $blocks = [];
-        // A `dd` this loop has already printed beside its term. Held by the
+        // A `dd` this loop has already printed beside its term. Kept by the
         // node itself rather than by a position, because the loop reaches the
         // same element twice. Once from the `dt` it belongs to and once in
         // document order.
@@ -1102,7 +1102,7 @@ final class Documentation
      * The elements a query matches, and nothing else.
      *
      * `DOMXPath::query()` answers `false` on a query it cannot compile, and a
-     * list that may hold a namespace node. Neither carries an element's text or
+     * list that may contain a namespace node. Neither carries an element's text or
      * its tag name. So what leaves here is elements or nothing, and a caller
      * reads one case instead of three.
      *

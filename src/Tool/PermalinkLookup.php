@@ -41,7 +41,7 @@ final class PermalinkLookup extends ReadOnlyTool
             . 'that replace them. Pass identifiers such as t3coreapi:extension-scanner, or a system extension by '
             . 'its Composer package name in either form the core writes, typo3/cms-felogin:start. Pass '
             . 'urls such as https://docs.typo3.org/m/typo3/reference-tca/11.5/en-us/Columns/Properties/OnChange.html. '
-            . 'Pass as many at a time as you hold. One manual inventory answers every identifier of that manual. So a '
+            . 'Pass as many at a time as you have. One manual inventory answers every identifier of that manual. So a '
             . 'sweep over a whole checkout costs a call per manual rather than a request per link. Each identifier '
             . 'comes back with the page and anchor it reaches. It comes with the other forms that reach the same '
             . 'target, and which of them the manual declares. Each URL comes back with the identifiers that point '

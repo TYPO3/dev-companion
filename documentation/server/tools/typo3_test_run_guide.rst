@@ -92,9 +92,9 @@ Answers with
     # What the narrowed answer left out. Both empty where nothing narrowed it.
     withheld:
       # Domains no given path reached. A path that lands in one of them means a
-      # second call, because this answer holds for the path set the call gave it.
+      # second call, because this answer is true for the path set the call gave it.
       domains: [string]
-      # How many suites those domains hold on the target version. A count rather
+      # How many suites those domains are true on the target version. A count rather
       # than a list: the list is what the narrowed answer exists to avoid.
       suites: integer
     # Every suite of the domains above, the base ones first. Where query scores on
@@ -147,8 +147,8 @@ Answers with
     invocation:
       # What has to be true before any suite runs: the container the script starts,
       # and the vendor/ and bin/ the checkout may not have. This is the question a
-      # caller holds at the moment it starts to check for vendor/bin/phpunit by
-      # hand. The shell's PHP is not the interpreter the answer is about.
+      # caller has at the moment it starts to check for vendor/bin/phpunit by hand.
+      # The shell's PHP is not the interpreter the answer is about.
       preconditions: [string]
       # The one note about lost work rather than about a suite. It says what a run
       # can take with it, and what to do before you start one. Carried by
@@ -171,7 +171,7 @@ Answers with
 Answered
 --------
 
-Derived by ``bin/cli tools:index``, and ``bin/cli tools:check`` holds it, the
+Derived by ``bin/cli tools:index``, and ``bin/cli tools:check`` checks it, the
 same as everything above this heading. This tool reads nothing an installation
 contains. What reaches its answer is the bundled knowledge and which TYPO3
 major the caller is on. So what comes back stands in a file rather than in a
@@ -438,7 +438,7 @@ Called with:
             Running it: git — it runs git over the working tree, so the index and uncommitted edits are at stake.
 
             Rebuilds the committed JavaScript and reports whether it still matches its TypeScript sources.
-            Use for a change below Build/Sources/TypeScript, where the committed JavaScript has to stay in sync with its source. Its body deletes every generated .js below typo3/sysext and runs the frontend build. Then it runs `git add *` over the whole working tree and asks git status whether anything is left, so it stages every file the checkout holds, untracked ones included. Run it in a checkout whose index you can throw away, and not in one holding work of your own. A git worktree is not the way out: its gitdir sits outside the mounted directory, so the build succeeds, every git call fails with `fatal: not a git repository: <the worktree's gitdir>` and the suite reports FAILURE over a tree that is clean. The same question is answered without staging anything by rebuilding in a throwaway worktree and reading git status yourself: typo3_rule_lookup with documentId="core/contribution/committed-build-output" has that procedure, how a minified file is diffed at all, and what a backport does to one.
+            Use for a change below Build/Sources/TypeScript, where the committed JavaScript has to stay in sync with its source. Its body deletes every generated .js below typo3/sysext and runs the frontend build. Then it runs `git add *` over the whole working tree and asks git status whether anything is left, so it stages every file the checkout contains, untracked ones included. Run it in a checkout whose index you can throw away, and not in one that contains work of your own. A git worktree is not the way out: its gitdir sits outside the mounted directory, so the build succeeds, every git call fails with `fatal: not a git repository: <the worktree's gitdir>` and the suite reports FAILURE over a tree that is clean. The same question is answered without staging anything by rebuilding in a throwaway worktree and reading git status yourself: typo3_rule_lookup with documentId="core/contribution/committed-build-output" has that procedure, how a minified file is diffed at all, and what a backport does to one.
 
             ## e2e
             Command from the TYPO3 core root:
@@ -501,7 +501,7 @@ Called with:
             ## Seeing what it rendered rather than whether it passed
             A functional suite answers pass or fail, and a finding that turns on what a rendering contains needs the output itself. The procedure is one call away — typo3_rule_lookup with documentId "core/testing/proving-a-rendering", which needs no resource list.
             - How the output is got out of a run that would otherwise print nothing, and why what a content object echoes may never arrive.
-            - One marker per region of the response, so a rendering says which part of it changed rather than that it changed, and how what a service holds mid-request is printed.
+            - One marker per region of the response, so a rendering says which part of it changed rather than that it changed, and how what a service contains mid-request is printed.
 
             ## Invoking runTests.sh
             - Copy untracked work aside before starting a suite, and a new test file with its fixtures under a `Tests/` directory is exactly that. `runs: unknown` is what most suites carry, and it means nothing here reads what the core's own test code writes into the checkout the container mounts. One session lost four such files during a run and got them back only from a copy it had made on a hunch. Committing is the other way out and is not available to a session working the core's own rules, which is why the copy leads. The script itself removes files only in `-s clean`, `-s cleanBuild`, `-s cleanCache`, `-s cleanRenderedDocumentation` and `-s cleanTests`, so a file missing after any other suite did not go by `runTests.sh`.
@@ -940,7 +940,7 @@ Called with:
                         "runs": "git",
                         "targeted": null,
                         "description": "Rebuilds the committed JavaScript and reports whether it still matches its TypeScript sources.",
-                        "whenToUse": "Use for a change below Build/Sources/TypeScript, where the committed JavaScript has to stay in sync with its source. Its body deletes every generated .js below typo3/sysext and runs the frontend build. Then it runs `git add *` over the whole working tree and asks git status whether anything is left, so it stages every file the checkout holds, untracked ones included. Run it in a checkout whose index you can throw away, and not in one holding work of your own. A git worktree is not the way out: its gitdir sits outside the mounted directory, so the build succeeds, every git call fails with `fatal: not a git repository: <the worktree's gitdir>` and the suite reports FAILURE over a tree that is clean. The same question is answered without staging anything by rebuilding in a throwaway worktree and reading git status yourself: typo3_rule_lookup with documentId=\"core/contribution/committed-build-output\" has that procedure, how a minified file is diffed at all, and what a backport does to one.",
+                        "whenToUse": "Use for a change below Build/Sources/TypeScript, where the committed JavaScript has to stay in sync with its source. Its body deletes every generated .js below typo3/sysext and runs the frontend build. Then it runs `git add *` over the whole working tree and asks git status whether anything is left, so it stages every file the checkout contains, untracked ones included. Run it in a checkout whose index you can throw away, and not in one that contains work of your own. A git worktree is not the way out: its gitdir sits outside the mounted directory, so the build succeeds, every git call fails with `fatal: not a git repository: <the worktree's gitdir>` and the suite reports FAILURE over a tree that is clean. The same question is answered without staging anything by rebuilding in a throwaway worktree and reading git status yourself: typo3_rule_lookup with documentId=\"core/contribution/committed-build-output\" has that procedure, how a minified file is diffed at all, and what a backport does to one.",
                         "domains": [
                             "typescript"
                         ],
@@ -1167,7 +1167,7 @@ Called with:
                 },
                 "owed": [
                     "The suites above start a browser and stop there. The rest is one call away — typo3_rule_lookup with documentId \"any/testing/browser-check\", which needs no resource list.\n- The instance `-s e2e-prepare` installs is a styleguide and carries no content beyond the components it demonstrates. Where the defect needs content, the installation that has it is the one to look at, and a browser in a container reaches a running DDEV site over `ddev_default` rather than over `host.docker.internal`.\n- Where the harness and its screenshots go: `Build/typo3temp/` is not ignored, so one written there lands in the next commit.",
-                    "A functional suite answers pass or fail, and a finding that turns on what a rendering contains needs the output itself. The procedure is one call away — typo3_rule_lookup with documentId \"core/testing/proving-a-rendering\", which needs no resource list.\n- How the output is got out of a run that would otherwise print nothing, and why what a content object echoes may never arrive.\n- One marker per region of the response, so a rendering says which part of it changed rather than that it changed, and how what a service holds mid-request is printed.",
+                    "A functional suite answers pass or fail, and a finding that turns on what a rendering contains needs the output itself. The procedure is one call away — typo3_rule_lookup with documentId \"core/testing/proving-a-rendering\", which needs no resource list.\n- How the output is got out of a run that would otherwise print nothing, and why what a content object echoes may never arrive.\n- One marker per region of the response, so a rendering says which part of it changed rather than that it changed, and how what a service contains mid-request is printed.",
                     "This is the suites and how to invoke them. The rest is one call away — typo3_rule_lookup with documentId \"core/testing/scripts\", which needs no resource list.\n- Why a suite runs against the `vendor/` and `bin/` of the directory it was started from, and what `exec: line 9: bin/phpunit: not found` means — it names phpunit rather than the directory.\n- Why `-s cglGit` reports SUCCESS having read no file from a git worktree, and that `-s cgl` is the one that works from either."
                 ]
             }

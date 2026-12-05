@@ -215,8 +215,8 @@ the preview, the icon or the badges on the record.
   accessibility is part of the feature. Two guides answer this step:
 
   - `typo3_rule_lookup` with `documentId="any/testing/browser-check"` says how
-    you look at the element in an installation that already holds the content.
-    You do that before anything asserts a backend preview.
+    you look at the element in an installation that already contains the
+    content. You do that before anything asserts a backend preview.
   - `documentId="project/testing/playwright"` is for a repository that has no
     browser suite yet. It gives the configuration, the backend login and a spec
     per project, whole. `typo3-extension-testing` establishes that suite.

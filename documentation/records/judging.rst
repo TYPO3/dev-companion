@@ -78,7 +78,7 @@ Some feedback reports what worked. The ladder has no step for it: every step
 names something absent, misplaced or misworded. So ask from the other side: what
 is the strength evidence of?
 
-It is not evidence that a decision holds. A recorded run confirms a decision,
+It is not evidence that a decision is still true. A recorded run confirms a decision,
 and an account of one does not. A strength shows where a boundary runs. The
 costs reported around it are the other side of the same boundary, usually from
 the same debrief. That read goes into ``decisions/``, and the commit that writes
@@ -111,8 +111,7 @@ asks for.
 
 **1a — the knowledge is absent.**
 ``bin/cli hints:probe "<the feedback's own query>"`` reaches nothing, and a
-search of ``knowledge/`` and ``skills/`` confirms it. The work is then to
-establish what holds, against ``.checkouts/`` and then the manual, and to write
+search of ``knowledge/`` and ``skills/`` confirms it. The work is then to establish what is true, against ``.checkouts/`` and then the manual, and to write
 that. Never copy the suggestion of the feedback into ``knowledge/``. Its author
 guessed about TYPO3 exactly as much as the judge would.
 
@@ -226,8 +225,7 @@ Source  What is asked                   Cost                            Answers
 ======  ==============================  ==============================  ==================================================
 0       ``bin/cli hints:probe``         milliseconds                    is the answer here at all
 1       ``knowledge/``, ``skills/``     cheap                           where exactly, and in the right skill
-2       ``.checkouts/``                 local                           whether what the feedback claims about TYPO3 holds
-3       ``typo3_documentation_lookup``  network                         what the official manual says
+2       ``.checkouts/``                 local                           whether what the feedback claims about TYPO3 is true 3       ``typo3_documentation_lookup``  network                         what the official manual says
 4       the open web                    most expensive, least reliable  only where 0–3 give nothing
 ======  ==============================  ==============================  ==================================================
 
@@ -315,9 +313,9 @@ Either of two things puts a feedback on the other side of that line:
   small, because the run that judged it has read nothing but this repository.
 
   A lookup that the judgement run already made does not count. Where the run
-  read the checkout and holds the evidence, a card sends the next session to
+  read the checkout and has the evidence, a card sends the next session to
   read the same files again.
-  `D-FBK-052 <../../decisions/feedback/fbk-052-a-judgement-that-holds-the-evidence-makes-the-change.md>`_
+  `D-FBK-052 <../../decisions/feedback/fbk-052-a-judgement-that-has-the-evidence-makes-the-change.md>`_
   measured that.
 
 Already answered
@@ -338,8 +336,7 @@ Queued
 Something that already exists has to change, and the change is too large for the
 spot. It touches code, a schema or a contract, or it needs a decision. Where the
 change is a capability this server does not have yet, the answer is *Taken on*
-instead. *Queued* is repair, and *Taken on* is a build. A requirement records
-what must hold, and a todo records the next concrete step. The feedback stays
+instead. *Queued* is repair, and *Taken on* is a build. A requirement records what must be true, and a todo records the next concrete step. The feedback stays
 open until the commit that implements the change archives it.
 
 **The judgement sets the priority and says what set it.** A card arrives at
@@ -348,8 +345,7 @@ outcome that records nothing. A queue where every card says ``low`` has no order
 at all. What more than one session reported does not stay at ``low``.
 
 Several cards can turn out to be the same gap. Then one of them takes the work
-and names the others in its ``serves:``. Otherwise each would hold a quarter of
-it. **The same commit deletes the cards it took over.** A feedback gets one card
+and names the others in its ``serves:``. Otherwise each would have a quarter of it. **The same commit deletes the cards it took over.** A feedback gets one card
 and never a second. A card left in place asks the next session for the judgement
 this one has just made. ``bin/cli todo:check`` reports the pair, and
 ``R-FBK-014`` is why.
@@ -422,10 +418,10 @@ The line this page already draws decides which of the two the judgement run may
 write. A ``documentation/`` page describes this repository, which the run has
 just read. So it goes into the same commit, under the test that *closed on the
 spot* sets: no contract moves, and nothing needs a lookup about TYPO3. A
-``knowledge/documents/`` page states what holds about TYPO3. So it is *taken
+``knowledge/documents/`` page states what is true about TYPO3. So it is *taken
 on*, and the read is the first step of the todo.
 
-The invariant still holds. A document written on the spot archives the feedback.
+The invariant is still true. A document written on the spot archives the feedback.
 A document taken on leaves a todo that serves the feedback —
 `D-FBK-043 <../../decisions/feedback/fbk-043-a-structure-is-answered-with-a-document-rather-than-with-a-rule.md>`_.
 
@@ -441,7 +437,7 @@ number.
 
 The cost is the run that saw several at once. A feedback that corrects three
 earlier ones is a relationship that no single judgement can state. So is the
-same gap from four sessions. ``decisions/`` holds that relationship. A judgement
+same gap from four sessions. ``decisions/`` contains that relationship. A judgement
 made against an entry goes into that entry. Where it establishes something that
 no entry says yet, a new entry comes.
 
@@ -461,7 +457,7 @@ A judgement does not close a feedback. It turns the feedback into work, and the
 work closes it.
 
 =======================  ==========================  =================================================
-Where it is              What that means             What holds it
+Where it is              What that means             What checks it
 =======================  ==========================  =================================================
 open, no todo serves it  nobody has judged it        ``bin/cli todo:check``, which names it
 open, a todo serves it   judged, the work is queued  ``Todo::serves()``, which ``feedback:list`` marks
@@ -482,11 +478,11 @@ The next session to read it then starts from the feedback again, and the
 judgement is lost. So "nothing to do" is no special case. It is an answer that
 closes the feedback: archive it in the same commit.
 
-No check can hold whether the judgement reached ``decisions/``. A state check
+No check can verify whether the judgement reached ``decisions/``. A state check
 cannot see it, and a judgement may confirm an entry without a change to any
 file. It stays the second **Wrong if** of
 `D-FBK-012 <../../decisions/feedback/fbk-012-the-queue-comes-first-and-the-sighting-hands-over-one.md>`_,
-watched and not held.
+watched and not checked.
 
 A feedback that nobody **can** judge does not close either. Its card moves to
 ``todo/waiting/`` with the question in its ``waitingOn:``, where the card still
@@ -504,5 +500,4 @@ Otherwise the same account is in ``feedback/``, in ``todo/`` and, once a
 requirement exists, a third time in ``requirements/``. That is three places to
 maintain. An update to one of them can leave the other two with something else
 to say. ``bin/cli todo:next`` names the feedback a todo serves along with the
-todo. The feedback is what happened once, the requirement is what must hold from
-now on, and the todo is what to do next.
+todo. The feedback is what happened once, the requirement is what must be true from now on, and the todo is what to do next.

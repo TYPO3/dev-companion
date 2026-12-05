@@ -9,7 +9,7 @@ coveredBy:
 
 # D-KNW-051 — The public-asset answer names the internal static beside the supported route
 
-**Where a class holds a supported entry point beside a deprecated and an
+**Where a class has a supported entry point beside a deprecated and an
 `@internal` one, the corpus names all three and says which is which.**
 
 `public-assets` named the supported route and the deprecated predecessor, and
@@ -81,7 +81,7 @@ current API. One line above the signature the docblock reads
   beside the two. It is `@internal`, reserved for the core's own call sites, a
   finding rather than a shorthand.
 - Both carry no version number, no changelog id and no count, which is what
-  `HintsTest::noHintStatesSomethingThatOnlyHoldsOnOneBranch` holds a hint to.
+  `HintsTest::noHintStatesSomethingThatOnlyAppliesOnOneBranch` limits a hint to.
   The band carries the branch and the sentence has to read the same on all of
   them. "The next major has removed it" and "before this major reaches LTS" are
   what that leaves. They are the reason a writer could not simply put the
@@ -144,7 +144,7 @@ current API. One line above the signature the docblock reads
   What remains to suspect is step 2, that an audit's question does not pass
   through this hint at all.
 - A session finds another hint that names one entry point of a class that also
-  holds an internal or deprecated lookalike. One correction is then a fix rather
+  has an internal or deprecated lookalike. One correction is then a fix rather
   than a rule, and the need is a sweep of the corpus instead of a sentence here.
 - The 107537 namespaces turn out to be right at some patch level, or the classes
   move. The clause about the migration example then describes a docs bug

@@ -20,7 +20,7 @@ the tool stays and the miss gains the one string it lacked.**
   says what the snapshot is, that a miss on it means "not in this snapshot" and
   that the checkout is what settles it.
 - A note sat in that same text block. It said "Call `typo3_snapshot_scope` for
-  what this snapshot covers." Of what that call returns, the miss held
+  what this snapshot covers." Of what that call returns, the miss contained
   everything but `verifyCommand`, `scope` and `counts`.
 - `Meta::read()` has two catalogs: `components` and `systemExtensions`. No
   component answer reports on the second one, and
@@ -59,7 +59,7 @@ the tool stays and the miss gains the one string it lacked.**
 ## Assumed
 
 - That `scope` and `counts` are worth a call. They are what the two catalogs
-  hold and how many entries each has, and nothing else answers either. No
+  contain and how many entries each has, and nothing else answers either. No
   session has asked for them, and no session has reported a wish for them.
 - That one debrief with a tool among the never-called says nothing about the
   tool. It named six it regretted and eleven it did not, and this was in the
@@ -68,8 +68,8 @@ the tool stays and the miss gains the one string it lacked.**
 ## Wrong if
 
 - A session reports that it reached for `typo3_snapshot_scope` and found only
-  what its last answer already held. The move above would then have been the
-  half measure. `scope` and `counts` folded into the two lookups is the change.
+  what its last answer already had. The move above would then have been the half
+  measure. `scope` and `counts` folded into the two lookups is the change.
 - The system extension catalog grows a provenance block of its own. The second
   reason to keep the tool goes with it, and what remains is one call for two
   fields.

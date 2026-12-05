@@ -1,9 +1,9 @@
 ---
 id: R-KNW-050
 title: 'A preview answer names what the preview draws from'
-status: held
+status: tested
 restsOn: [D-KNW-037]
-heldBy:
+testedBy:
   - HintsTest::aPreviewAnswerNamesTheFieldsThePreviewDrawsFrom
 ---
 

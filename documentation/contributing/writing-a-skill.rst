@@ -3,7 +3,7 @@
 Writing a task skill
 ====================
 
-This page covers how to write a task skill, and the test that holds each rule.
+This page covers how to write a task skill, and the test that checks each rule.
 `AGENTS.md <../../AGENTS.md>`_ says what the published skills are.
 `skills/base.md <../../skills/base.md>`_ gives the order every skill starts in,
 in one file rather than a paragraph in each skill.
@@ -72,7 +72,7 @@ Before the first line:
   concluded. The gap the skill takes shape around is in the calls.
 
 None of that research goes into the skill, and
-:ref:`the rules <writing-a-skill-the-rules>` still hold. The research decides
+:ref:`the rules <writing-a-skill-the-rules>` still apply. The research decides
 what the skill **asks**. It shows which surfaces exist at all, and which of them
 a tool already answers. It also shows where the practice moves so fast that only
 an instruction to check survives in a file. A skill from recall invents surfaces
@@ -81,7 +81,7 @@ that do not exist and misses the one that decides the case.
 Review before publishing
 ------------------------
 
-A skill needs a review after its tests pass. The tests hold its shape: the name,
+A skill needs a review after its tests pass. The tests check its shape: the name,
 the base, the references, and that it keeps no second copy of what a tool
 answers. No assertion can say whether the workflow it describes is the one a
 maintainer runs. None can say whether its order matches how the work goes, or
@@ -100,11 +100,11 @@ not a summary. **Ask for feedback by name**:
 the commit, because the next release of this server does not correct the copy in
 somebody else's project.
 
-Nothing holds the file back during the review. The installer publishes every
+Nothing delays the file during the review. The installer publishes every
 directory below ``skills/`` with a ``SKILL.md``. So the commit waits for the
 review, and the commit publishes.
 `D-SKL-087 <../../decisions/task-skills/skl-087-every-skill-in-the-directory-is-published.md>`_
-took out the declaration that once held a skill back, and it says what would
+took out the declaration that once kept a skill back, and it says what would
 bring one back.
 
 .. _writing-a-skill-the-rules:
@@ -147,14 +147,12 @@ The rules
 * What it sends the session to read out of an answer is a key that answer has —
   ``SkillTest::everyCallTheBaseFixesAnswersWithWhatItSendsTheSessionToRead``
 
-Most of the rules run over the skills directory rather than over a list. So they
-hold a skill added later, with no registration anywhere. That matters, because a
+Most of the rules run over the skills directory rather than over a list. So they apply to a skill added later, with no registration anywhere. That matters, because a
 new skill never sees the list. Three do not: the routing rule and the checklist
 rule read their list from ``ROUTING_SKILLS``, and the last one makes the calls
 the base fixes.
 
-``SkillTest::theAuthoringContractIsWrittenDownAndNamesWhatHoldsIt`` holds this
-list and that set to each other in both directions. It fails on a rule here with
+``SkillTest::theAuthoringContractIsWrittenDownAndNamesWhatChecksIt`` checks this list against that set in both directions. It fails on a rule here with
 no test behind it, and on a directory-wide assertion nobody wrote down.
 
 The name and the description
@@ -186,16 +184,14 @@ it looks like. A client reads a boundary before the choice, and only a boundary
 can send the task elsewhere.
 
 `D-SKL-024 <../../decisions/task-skills/skl-024-a-description-names-the-task-and-leaves-the-steps-to-the-body.md>`_
-is the sweep that cut six of them, and nothing holds this rule over the
-directory. Whether a clause is a summary depends on a read of the body, not on a
+is the sweep that cut six of them, and no test checks this rule over the directory. Whether a clause is a summary depends on a read of the body, not on a
 property of the file.
 
 A step clause also **narrows** what the description names, which is the stronger
 half. The patch checkout description listed steps that each move the branch the
 session stands on. So a request that named a git worktree read as the case of
 another skill altogether.
-``SkillTest::aWorktreeTaskMatchesTheSkillThatOwnsTheCheckout`` holds the trigger
-and the body it promises, on the one measured description.
+``SkillTest::aWorktreeTaskMatchesTheSkillThatOwnsTheCheckout`` checks the trigger and the body it promises, on the one measured description.
 
 The clause a description **opens on** narrows the hardest, because everything
 after it reads as a case of it. ``typo3-extension-upgrade`` opened on the move
@@ -205,8 +201,7 @@ read as a premise the task did not meet. The skill stayed shut for a whole
 session
 (`D-SKL-061 <../../decisions/task-skills/skl-061-the-upgrade-description-is-reachable-from-a-defect.md>`_).
 Rewrite a premise together with the body it governs.
-``SkillTest::aDefectInsideTheDeclaredRangeMatchesTheRemovalSkill`` holds that
-pair.
+``SkillTest::aDefectInsideTheDeclaredRangeMatchesTheRemovalSkill`` checks that pair.
 
 A description names **every side of the domain the skill covers**. A skill that
 covers two sides of one thing says so in the first line, not in the ninth item
@@ -218,9 +213,8 @@ of it, and the body that covers it never loads.
 This is the second failure of a description that
 `D-AUD-003 <../../decisions/audience/aud-003-the-instructions-carry-the-entry-point-because-the-tool-descriptions-never-arrive.md>`_
 records, on a task that builds rather than reviews.
-``SkillTest::aBackendPreviewTaskMatchesTheSkillThatOwnsTheElement`` holds the
-measured pair. Nobody can read off the file which sides a skill covers, so
-nothing holds this over the directory. The author answers it against
+``SkillTest::aBackendPreviewTaskMatchesTheSkillThatOwnsTheElement`` checks the measured pair. Nobody can read off the file which sides a skill covers, so
+no test checks this over the directory. The author answers it against
 ``This skill covers …`` and the crossings in the body. A crossing that names one
 side, while the description names both, sets the file against itself in somebody
 else's project.
@@ -232,13 +226,11 @@ then stops. A user asks for it in words of its own.
 ``typo3-core-issue-triage`` opens on a backlog and gives its candidates before
 anybody chooses an issue. Its description named only the issue. So a session
 that searched that backlog six times opened nothing
-(`D-SKL-076 <../../decisions/task-skills/skl-076-a-description-names-both-jobs-a-skills-body-owns.md>`_,
-held by ``SkillTest::aBacklogSearchMatchesTheSkillThatOwnsTheCandidates``).
+(`D-SKL-076 <../../decisions/task-skills/skl-076-a-description-names-both-jobs-a-skills-body-owns.md>`_, checked by ``SkillTest::aBacklogSearchMatchesTheSkillThatOwnsTheCandidates``).
 Three trims took the clause out in stages, and each read it as a summary of the
 body. A summary is what this rule removes, and a job is the exception to it.
 
-Which jobs a body has is a read of the body, so nothing holds this over the
-directory either. ``typo3-extension-health`` is the other case. Its description
+Which jobs a body has is a read of the body, so no test checks this over the directory either. ``typo3-extension-health`` is the other case. Its description
 already names the report it gives before it changes a file
 (`D-SKL-064 <../../decisions/task-skills/skl-064-the-audit-and-the-work-that-answers-it-are-one-skill.md>`_).
 
@@ -259,10 +251,9 @@ new skill costs the others.
 says where in the client that arithmetic came from, and what the twelve cost
 after it. It also says what the bundled skills of the client leave over.
 
-No test holds the total.
-``SkillTest::everyDescriptionIsWrittenToALengthOfItsOwn`` holds each description
-to 360 characters instead
-(`D-SKL-070 <../../decisions/task-skills/skl-070-a-description-is-held-to-a-length-of-its-own.md>`_).
+No test checks the total.
+``SkillTest::everyDescriptionIsWrittenToALengthOfItsOwn`` limits each description to 360 characters instead
+(`D-SKL-070 <../../decisions/task-skills/skl-070-a-description-is-limited-to-a-length-of-its-own.md>`_).
 A fixed total blocks each new skill for the length of the ones before it.
 Nobody has measured since 2026-08-08 where a client starts to drop descriptions.
 
@@ -289,7 +280,7 @@ below it to look for an option that is not there
 The guard reads a version out of ``TYPO3 <n>``. So the author decides which of
 the two a bare number is, as with a layout key.
 
-The same holds for a package name. It is one word in a published file that no
+The same is true of a package name. It is one word in a published file that no
 release of this server can correct. So it goes where a task reads it once, in a
 reference, rather than where every task meets it. A package name and an
 environment variable are the two kinds a test can find in a body.
@@ -357,7 +348,7 @@ behind it.
 References and checklists
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**References.** A file below ``references/`` holds anything a task reads once: a
+**References.** A file below ``references/`` contains anything a task reads once: a
 checklist, a rubric, the implementation guide of one layer. ``SKILL.md`` names
 the file together with when to read it. A reference is one hop away. A reference
 that loads another reference makes a body whose size the skill no longer
@@ -398,8 +389,7 @@ as with the sides a description names.
 too.** A crossing that waits for a sentence of the reader works only where the
 session recognises that sentence. A core review quoted this crossing and then
 edited the files it had just reviewed, without the crossing
-(`D-SKL-077 <../../decisions/task-skills/skl-077-the-crossing-out-of-a-review-is-recognised-on-the-first-edit-meant-to-survive.md>`_,
-held by ``SkillTest::theCrossingOutOfAReviewNamesTheEditThatBeginsTheRework``).
+(`D-SKL-077 <../../decisions/task-skills/skl-077-the-crossing-out-of-a-review-is-recognised-on-the-first-edit-meant-to-survive.md>`_, checked by ``SkillTest::theCrossingOutOfAReviewNamesTheEditThatBeginsTheRework``).
 Beside that act the step names what the skill permits that is not the act: a
 scratch probe, put back, with no diff left. The step points at the section that
 draws that boundary rather than copies it.
@@ -409,9 +399,7 @@ The successor opens on the base, and a session that has just walked the base
 reads that step as answered. A core review crossed into the patch workflow as
 instructed. It then wrote the patch without the deprecation sweep and without
 hints on the paths it edited
-(`D-SKL-072 <../../decisions/task-skills/skl-072-a-workflow-handover-names-the-calls-the-next-order-restarts-with.md>`_,
-held by
-``SkillTest::theCrossingOutOfAReviewNamesTheCallsTheOrderRestartsWith``). The
+(`D-SKL-072 <../../decisions/task-skills/skl-072-a-workflow-handover-names-the-calls-the-next-order-restarts-with.md>`_, checked by ``SkillTest::theCrossingOutOfAReviewNamesTheCallsTheOrderRestartsWith``). The
 paragraph names the calls whose answer the crossing changes. It names them as
 calls rather than as the order to restart, and three of them rather than a
 checklist. The author decides which crossings restart an order, as with the
@@ -425,8 +413,7 @@ last step can publish: a tracker entry, a pushed change, a release. Before that
 step, the skill asks whether what it found is a security defect, and stops there
 when it is. The finding stays, and the session does not take the publication
 step. A lookup, not a line in the file, says where the report goes instead
-(`R-SKL-020 <../../requirements/task-skills/skl-020-a-workflow-that-ends-in-public-stops-when-the-finding-is-a-vulnerability.md>`_,
-held by ``SkillTest::aWorkflowThatEndsInPublicationStopsAtAVulnerability``). The
+(`R-SKL-020 <../../requirements/task-skills/skl-020-a-workflow-that-ends-in-public-stops-when-the-finding-is-a-vulnerability.md>`_, checked by ``SkillTest::aWorkflowThatEndsInPublicationStopsAtAVulnerability``). The
 question goes to every finding, not only to the ones that read as alarms.
 
 Nobody can read off a file which skills end in public. So the author decides
@@ -437,8 +424,7 @@ that fixes the severity bands, what each finding must state and the surfaces it
 closes on specifies a document, not a chat reply. That section is what makes the
 document long. So the skill says that the report is markdown the reader can
 copy. It also says that the answer is where the report goes
-(`R-SKL-023 <../../requirements/task-skills/skl-023-a-skill-whose-product-is-a-report-says-the-report-is-copyable-markdown.md>`_,
-held by ``SkillTest::aReportIsCopyableMarkdownAndTheAnswerIsWhereItGoes``). The
+(`R-SKL-023 <../../requirements/task-skills/skl-023-a-skill-whose-product-is-a-report-says-the-report-is-copyable-markdown.md>`_, checked by ``SkillTest::aReportIsCopyableMarkdownAndTheAnswerIsWhereItGoes``). The
 report sits in one fenced block, because a client that renders the answer copies
 the rendered text.
 
@@ -464,8 +450,7 @@ That commit turns on three things:
 
 Nothing this server answers with may name a skill before that. A route into a
 skill nobody has installed is worse than none, because the caller cannot tell
-the two apart. ``SkillTest::everySkillNamedInKnowledgeIsPublished`` holds every
-name there to what the installer publishes. The intent that routes to the skill
+the two apart. ``SkillTest::everySkillNamedInKnowledgeIsPublished`` checks every name there against what the installer publishes. The intent that routes to the skill
 comes in the same commit, never before it
 (`D-SKL-013 <../../decisions/task-skills/skl-013-the-guide-names-the-skill-that-owns-the-task.md>`_).
 
@@ -486,8 +471,8 @@ nothing reports that they are older than the server.
 `todo/reference/ <../../todo/reference/>`_ says which checkout plays which
 environment on this machine, and how to reach the installer there.
 
-What nothing holds
-------------------
+What no test checks
+-------------------
 
 Three steps of this page are the author's, and nothing reads them off a file:
 
@@ -500,13 +485,13 @@ shape of one from the documentation. It is wrong in places no assertion knows to
 look. This page states them because that is all anybody can do for them. The
 author who skips them is usually the one who has not read this page.
 
-Nothing holds either that a session **does** what a skill says. Most of the list
+No test checks either that a session **does** what a skill says. Most of the list
 reads the file, which makes it a proxy. The words can stay present through a
 reorganisation while the behaviour goes. One gap narrower than behaviour is
 checkable and has its check. A skill names a tool and also says what to read out
 of the answer. For the four calls the base fixes, a test asserts those keys on
 the answer the tool really returns
-(`D-SKL-025 <../../decisions/task-skills/skl-025-a-routed-tool-is-called-and-held-to-what-it-reads.md>`_).
+(`D-SKL-025 <../../decisions/task-skills/skl-025-a-routed-tool-is-called-and-limited-to-what-it-reads.md>`_).
 
 What remains is prose that goes stale against a tool that kept every key.
 `D-EVI-002 <../../decisions/evidence/evi-002-a-skill-crossing-is-read-rather-than-run.md>`_

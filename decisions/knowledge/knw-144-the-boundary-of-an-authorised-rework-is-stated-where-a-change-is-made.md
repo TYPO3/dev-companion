@@ -51,8 +51,8 @@ the one workflow in which the failure cannot arise.
 - Against a sentence in `skills/base.md`. Every task would carry it for a case
   that arises only where a change has authorisation on work somebody else
   decided.
-- Nothing holds this entry, because what it decided is that nothing changes.
-  Tests hold the three surfaces that do carry the boundary where they stand.
+- No test checks this entry, because what it decided is that nothing changes.
+  Tests check the three surfaces that do carry the boundary where they stand.
   `KnowledgeTest::theRulesSayWhatShapeAPatchIsLeftIn` for the contribution
   rules, and the review skill's own tests for the boundary line.
 
@@ -68,7 +68,7 @@ the one workflow in which the failure cannot arise.
 ## Wrong if
 
 - A session reports an unrequested change under an authorised rework and names
-  the brief or the skill it held. That would put the statement in the wrong
+  the brief or the skill it ran under. That would put the statement in the wrong
   place rather than say it is absent.
 - A session reports the same boundary line in a project or an extension
   repository. There the server withholds `core/contribution/rules` and both

@@ -26,9 +26,9 @@ final class Manuals
     public const HOST = 'https://docs.typo3.org';
 
     /**
-     * The collection that holds the manual of a package the core ships.
+     * The collection that contains the manual of a package the core ships.
      *
-     * `p` is the one beside it and holds everybody else's, which this does not
+     * `p` is the one beside it and contains everybody else's, which this does not
      * reach. Those manuals have versions per the extension's own releases
      * rather than TYPO3's, so a TYPO3 version would select the wrong branch of
      * one — `D-ANS-120`.

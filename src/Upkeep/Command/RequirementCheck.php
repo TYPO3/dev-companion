@@ -21,14 +21,14 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  * files.
  *
  * An id that agrees with its file name, its heading and its group, a statement
- * to open with, a status. And tests that exist behind what claims `held`.
+ * to open with, a status. And no test behind what claims `tested`.
  * `composer test` runs the same check through `RequirementsTest`, the listing
  * apart. That one can only be true on a checkout that has every file in the
- * group, so it holds here alone, `D-FBK-011`.
+ * group, so it runs here alone, `D-FBK-011`.
  */
 #[AsCommand(
     name: 'requirements:check',
-    description: 'hold the files to the shape the readme describes',
+    description: 'check the files against the shape the readme describes',
 )]
 final class RequirementCheck
 {
@@ -36,7 +36,7 @@ final class RequirementCheck
     {
         $problems = [];
         $decisions = Decisions::all();
-        $held = Sources::held('Requirement');
+        $testNames = Sources::testNames('Requirement');
         $seen = [];
 
         foreach (Requirements::files() as $path) {
@@ -77,22 +77,22 @@ final class RequirementCheck
             }
             $seen[$id] = $file;
 
-            // `heldBy` comes from the `#[Requirement]` attributes the tests
-            // carry, so what holds here is that the copy still says what the
+            // `testedBy` comes from the `#[Requirement]` attributes the tests
+            // carry, so what matters here is that the copy still says what the
             // source does — `D-DOC-049`.
             $contents = (string) file_get_contents($path);
-            if (Entry::withNames($contents, 'heldBy', $held[$id] ?? []) !== $contents) {
-                $problems[] = $file . ' carries a heldBy the tests do not write — run bin/cli requirements:cover';
+            if (Entry::withNames($contents, 'testedBy', $testNames[$id] ?? []) !== $contents) {
+                $problems[] = $file . ' carries a testedBy the tests do not write — run bin/cli requirements:cover';
             }
             // A bullet that is only a test name is the front matter written a
             // second time. What the section is for is what is not a test — a
-            // `bin/cli` command, a half nothing guards, or the clause on the
-            // next line that says what one of the tests holds, which is a
+            // `bin/cli` command, a half no test checks, or the clause on the
+            // next line that says what one of the tests checks, which is a
             // bullet this leaves alone.
-            if (preg_match('/^## Held by$\R(.*?)(?=^## |\z)/ms', $contents, $section) === 1) {
+            if (preg_match('/^## Tested by$\R(.*?)(?=^## |\z)/ms', $contents, $section) === 1) {
                 preg_match_all('/^- `(\w+Test(?:::\w+)?)`$(?:\R(?!  \S)|\z)/m', $section[1], $bare);
                 foreach ($bare[1] as $test) {
-                    $problems[] = $id . ' names ' . $test . ' under Held by, and the tests are the front matter';
+                    $problems[] = $id . ' names ' . $test . ' under Tested by, and the tests are the front matter';
                 }
             }
 
@@ -114,7 +114,7 @@ final class RequirementCheck
                 $problems[] = $id . ' is judged ' . $requirement['judged'] . ', and a judgement is the date it was made on';
             }
             foreach ($requirement['restsOn'] as $decision) {
-                // Whether the decision still holds is a read rather than a
+                // Whether the decision is still true is a read rather than a
                 // failure, and bin/cli unresolved:list is where that comes out.
                 // What fails here is a pointer at nothing.
                 if (!isset($decisions[$decision])) {
@@ -122,20 +122,20 @@ final class RequirementCheck
                 }
             }
             if ($requirement['title'] === '' || $requirement['statement'] === '') {
-                $problems[] = $id . ' does not open with the sentence that has to hold';
+                $problems[] = $id . ' does not open with the sentence that has to stay true';
             }
 
             if (RequirementState::tryFrom($requirement['status']) === RequirementState::Open) {
                 continue;
             }
-            if ($requirement['tests'] === [] && !str_contains($requirement['heldBy'], 'not guarded')) {
-                $problems[] = $id . ' names neither a test nor that it is not guarded';
+            if ($requirement['tests'] === [] && !str_contains($requirement['testedBy'], 'untested')) {
+                $problems[] = $id . ' names neither a test nor that it is untested';
             }
         }
 
-        foreach (array_keys($held) as $id) {
+        foreach (array_keys($testNames) as $id) {
             if (!isset($seen[$id])) {
-                $problems[] = 'a test declares it holds ' . $id . ', which no requirement has';
+                $problems[] = 'a test declares it tests ' . $id . ', which no requirement has';
             }
         }
 
@@ -164,7 +164,7 @@ final class RequirementCheck
 
     /**
      * The requirement ids the scenario suite names, with the file that names them.
-     * A scenario that holds itself to a withdrawn requirement is a claim about
+     * A scenario that keeps itself to a withdrawn requirement is a claim about
      * something nobody can read any more.
      *
      * @return array<string, string>

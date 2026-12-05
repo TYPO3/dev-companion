@@ -27,7 +27,7 @@ into the column is the structure behind it, and nothing here opens one.
 - The bound reference is where today's answer stops. `typo3_extension_describe`
   carries the data structure per content element "as the call declares it — a
   FILE:EXT: reference, or `inline`". No second tool goes past it. `src/Tool/`
-  holds none about flex,
+  has none about flex,
   `bin/cli hints:probe "flex field data structure identifier"` matched nothing
   on 2026-08-21, and no skill names flex at all.
 - The file the bound reference names, opened, is not what the backend sees. On

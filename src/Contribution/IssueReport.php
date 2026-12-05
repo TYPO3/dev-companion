@@ -46,7 +46,7 @@ final class IssueReport
      * The longest login link that still reaches the form. An anonymous reader
      * goes through `/login?back_url=<the link, encoded again>`, and the tracker
      * answered a login link of 7934 characters and refused one of 8486 on
-     * 2026-10-05. A signed-in reader's limit is higher, so this one holds for
+     * 2026-10-05. A signed-in reader's limit is higher, so this one is true for
      * both.
      */
     private const LONGEST_LINK = 7900;

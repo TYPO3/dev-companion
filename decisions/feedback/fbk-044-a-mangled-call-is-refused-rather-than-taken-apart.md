@@ -46,7 +46,7 @@ swallowed everything behind it.
 - The check is **structural rather than topical**. It sees a field that ends in
   the call's end tag, or a parameter that opens a line of its own. A feedback
   *about* this failure quotes those markers inline and mid-sentence, and a test
-  holds that such a report is still recorded.
+  checks that such a report is still recorded.
 - The check covers all three prose fields. Which one swallows the rest depends
   on the order the parameters came out in, and nothing here decides that order.
 - The 34 stored ones get their repair in the commit that adds the guard. The
@@ -70,7 +70,7 @@ swallowed everything behind it.
   where a split would have kept it. The call taken apart with a marker that says
   so is the answer after all.
 - A legitimate report meets a refusal because it quotes the markers.
-  `FeedbackTest` holds the one case that exists, and a second shape would show
+  `FeedbackTest` checks the one case that exists, and a second shape would show
   the check reads the subject rather than the structure.
 - The frame arrives with the parameters in another order, or from a client that
   builds them differently, and the check does not see it.

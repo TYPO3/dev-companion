@@ -1,7 +1,7 @@
 # SKILL-01 — Find the missing tests before adding them
 
-**Environment:** `E-SITE`, in the project's site package · **Contract:** `held`
-**Held by:**
+**Environment:** `E-SITE`, in the project's site package · **Contract:** `met`
+**Tested by:**
 `SkillTest::extensionTestingVerifiesItsHarnessBeforeAddingCoverage`,
 `SkillTest::judgmentHeavySkillsKeepTheirChecklistBesideThem`,
 `ScopeTest::noRunTestsCommandIsHandedToARepositoryThatHasNoRunTests`

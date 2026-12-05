@@ -19,7 +19,7 @@ declared before the layout gets the wrong document root. An install run before
 the container has no database.
 
 Keep this skill as routing and order: it says which lookup to ask, and when. It
-holds no layout keys, environment defaults, command options or package names.
+contains no layout keys, environment defaults, command options or package names.
 Those come from the lookups, which release on their own cycle. A copy here would
 go out of date in somebody else's project.
 
@@ -52,7 +52,8 @@ that is already up goes straight to step 6. When the task needs a test, follow
 
 3. Skip the call for the server's scope. The base's `typo3_project_describe`
    discharges `typo3_server_scope`, whatever it answered. It already says
-   whether the repository holds an installation, or why it could describe none.
+   whether the repository contains an installation, or why it could describe
+   none.
 
 4. Ask the base's lookups that read the installation again once it exists.
    Before that they cannot answer. After it they say whether the work succeeded.
@@ -119,7 +120,7 @@ before any of it exists. Then choose the case:
    requires often speaks against one.
 
 6. **Read the repository's own instructions.** A project with a boot procedure
-   usually says which data the installation must hold. The code does not show
+   usually says which data the installation must contain. The code does not show
    that.
 
 7. **Run the declared steps in the declared order.** Change nothing that already
@@ -188,9 +189,9 @@ environment does not provide, read
    - The value a connection option accepts is not necessarily the value written
      into the settings afterwards.
 
-   - The command refuses a database that already holds tables. So a script that
-     runs the install twice needs a guard against what the previous run left.
-     Forced settings do not remove a schema.
+   - The command refuses a database that already contains tables. So a script
+     that runs the install twice needs a guard against what the previous run
+     left. Forced settings do not remove a schema.
 
    Before you write the command line, call `typo3_hint_lookup` with
    `id=installation-setup`. It says what the command accepts and what it
@@ -287,7 +288,7 @@ configuration, the writable state. Then a clone has nothing to run, and a commit
 has nothing to describe. Skip both steps below. In the report, name the two
 steps and say why you skipped them.
 
-Where the repository now holds new files, do both:
+Where the repository now has new files, do both:
 
 1. **Run the setup as a colleague's clone would.** Start with no installed
    dependencies, no installation and no container. Let the declared sequence run
@@ -318,7 +319,7 @@ read what the installation answered, then what it logged about it.
      names them.
 
 2. **Fetch the page.** With an empty log, the rendered page is the only evidence
-   the installation holds. So fetch the page here, although step 5 says to read
+   the installation has. So fetch the page here, although step 5 says to read
    the log instead. The page names the stage the answer came from. That shows
    whether the request matched a site and failed inside it, or matched no site
    at all.
@@ -332,7 +333,7 @@ read what the installation answered, then what it logged about it.
    - how far a hidden or deleted root page reaches down the tree;
    - where that message stops being readable.
 
-   Read it before you touch the site configuration. A page this site holds and
+   Read it before you touch the site configuration. A page this site has and
    refuses is not a wrong base.
 
 4. **Where the request reached the wrong site or none, look at the site
@@ -400,11 +401,11 @@ suite.
   is a test fixture. A repository can have both, and the task decides which one
   it needs first. That choice decides the layout.
 
-- **Tests and static checks** are `typo3-extension-testing`. The boundary holds
-  in both directions. On the way out, this skill stops before you edit the files
-  that skill covers. On the way in, a suite that needs a served site and has
-  none is this workflow first. It runs up to the verified point of step 5, and
-  then back.
+- **Tests and static checks** are `typo3-extension-testing`. The boundary
+  applies in both directions. On the way out, this skill stops before you edit
+  the files that skill covers. On the way in, a suite that needs a served site
+  and has none is this workflow first. It runs up to the verified point of step
+  5, and then back.
 
 - **A major upgrade** is a project of its own. `typo3_hint_lookup` with
   `id=installation-upgrade` gives its order.

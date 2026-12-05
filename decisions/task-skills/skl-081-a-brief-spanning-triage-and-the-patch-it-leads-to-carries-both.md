@@ -38,7 +38,7 @@ items, the commit message among them.
   `task="please find 1 old forge issue and fix it"` matches `reporting` and
   `triage` weakly and answers `skills: []`. "find an old forge issue and fix it"
   and "search forge issues in the asset renderer area" answer the same. What
-  `triage` holds for those words is `forge` and `old issue` in its `matchWeak`,
+  `triage` has for those words is `forge` and `old issue` in its `matchWeak`,
   and a weak intent names no skill (`D-SKL-023`).
 - **The needle alone is the wrong lever, measured on a brief that already
   matches.** `fetch another old issue from Forge, create a branch, work it off`

@@ -17,7 +17,7 @@ record what such a tree happens to answer.**
 
 The first root is a checkout because that is the one installation this
 repository can recreate, which is what makes the recording repeatable
-(`D-DOC-006`). Nothing held the tree to what the command makes, so a
+(`D-DOC-006`). Nothing checked the tree against what the command makes, so a
 `composer install` in it changed the recorded answers and no reader could tell.
 
 ## Evidence

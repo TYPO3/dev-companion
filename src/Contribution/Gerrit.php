@@ -376,7 +376,7 @@ final class Gerrit implements ChangeProvider
     private const BATCHED = 12;
 
     /**
-     * Which of these issues the review server holds a change for.
+     * Which of these issues the review server contains a change for.
      *
      * The question a backlog row asks is the one `changesForIssue()` answers
      * for a single issue, and per row it is a call per row. `message:` takes an
@@ -840,7 +840,7 @@ final class Gerrit implements ChangeProvider
      * already here (`D-ANS-111`). Nothing here decides whether a question has
      * its answer. The state, the reply it is under and the patch set it sits on
      * go over and the reviewer reads them. A thread somebody resolved can still
-     * hold an open question (`D-ANS-079`).
+     * contain an open question (`D-ANS-079`).
      *
      * @param int $count what the change says it carries, so the call is made
      *                   only where there is something to fetch
@@ -1098,7 +1098,7 @@ final class Gerrit implements ChangeProvider
      * The option that adds the commit message to the current revision.
      *
      * Both forms ask for it and read it for different things. The issue search
-     * holds what the server matched against what the message says. A change
+     * contains what the server matched against what the message says. A change
      * lookup lifts the issues its trailers name out of it (`D-ANS-098`). No
      * second round trip, and 1.4 KB on the 13.1 KB change 95015 answers with.
      * Measured against `review.typo3.org` on 2026-08-24, over the same
@@ -1414,7 +1414,7 @@ final class Gerrit implements ChangeProvider
      *
      * The worst of them is what the label stands at, because that is what a
      * caller acts on. `REJECT` is a vote that blocks the change and `NEED` is a
-     * vote nobody has cast. A read of the second where the first holds is a
+     * vote nobody has cast. A read of the second where the first is true is a
      * candidate out of a backlog that cannot submit at all. `IMPOSSIBLE` sits
      * between them: no vote available can satisfy the rule.
      */

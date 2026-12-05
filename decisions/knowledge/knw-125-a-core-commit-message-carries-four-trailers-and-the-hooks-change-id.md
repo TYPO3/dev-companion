@@ -93,8 +93,8 @@ correction has two places to be wrong.
   sign-off. This repository's own commits carry `Co-Authored-By:` and a session
   link, and nothing about them belongs to the core's rules.
 - A change to the rule is the maintainer's to make. A session that believes it
-  owes a trailer asks rather than derives an answer from whichever file it
-  holds. That is `R-KNW-075`, and this entry is its first exercise.
+  owes a trailer asks rather than derives an answer from whichever file it has.
+  That is `R-KNW-075`, and this entry is its first exercise.
 
 ## Assumed
 
@@ -124,7 +124,7 @@ correction has two places to be wrong.
   states a reviewer's habit where a gate has taken over.
 - Somebody drafts a core commit under `workflow="project"` and the checks never
   run. Then the rule sits behind an argument the caller chooses, which is the
-  half no test can hold.
+  half no test can check.
 
 ## Since then
 

@@ -50,9 +50,10 @@ part of the orientation it lacks.
   measured what that costs.
 - **Naming none is the whole answer.**
   [`D-ANS-087`](ans-087-the-project-answer-stays-whole-because-a-call-is-what-costs.md)
-  holds for the caller this tool serves. One that does not know what the server
-  covers cannot name the part it wants, and would choose in its least informed
-  moment. A caller that can name one is the caller `D-ANS-083` measured.
+  is true for the caller this tool serves. One that does not know what the
+  server covers cannot name the part it wants, and would choose in its least
+  informed moment. A caller that can name one is the caller `D-ANS-083`
+  measured.
 - **No selection reaches what
   [`R-SCO-009`](../../requirements/scope/sco-009-individual-tools-can-be-excluded.md)
   protects.** The purpose, the initialize instructions and the exclusion report
@@ -63,8 +64,8 @@ part of the orientation it lacks.
 - **A withheld section is absent rather than empty, and `withheld` names it.**
   An empty `covers` reads as a server that covers nothing, which is the failure
   the installation diagnostic moved into the payload for. `withheld` carries
-  what each absent part would have held, so nobody can read a narrowed answer as
-  the whole one.
+  what each absent part would have contained, so nobody can read a narrowed
+  answer as the whole one.
 - **The console is not resolved where `installation` was not asked for.** It is
   the one part of this answer that costs seconds rather than bytes: two
   `ddev describe` calls, 0.869s against a stopped project on 2026-08-04.
@@ -81,7 +82,7 @@ part of the orientation it lacks.
 - **Nothing changes in `typo3-development-installation`.**
   `typo3_project_describe` discharges its `typo3_server_scope` step, and
   `D-ANS-083` records why that survives a cheap form. The answer arrives in the
-  first call's own payload, so the second one fetches what the caller holds.
+  first call's own payload, so the second one fetches what the caller has.
 
 ## Assumed
 

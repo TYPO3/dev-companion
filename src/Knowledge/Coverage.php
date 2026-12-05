@@ -42,7 +42,7 @@ final class Coverage
      * client told "read only" must not then get a tool that creates a file. The
      * statement takes the form this caller gets it in, so the index names no
      * tool the caller excluded. Everything assembled here has to fit what a
-     * client keeps, and `R-ANS-013` holds the whole of it, prefix and suffix
+     * client keeps, and `R-ANS-013` covers the whole of it, prefix and suffix
      * included, to that budget.
      */
     /**
@@ -77,7 +77,7 @@ final class Coverage
      * The names are the useful form and the one that does not fit every time.
      * The list is the caller's and can be most of the server, while the budget
      * does not move. Past that the count stands instead and typo3_server_scope
-     * holds the names, which is the one tool no caller can exclude.
+     * lists the names, which is the one tool no caller can exclude.
      */
     private static function exclusionPrefix(string $rest): string
     {
@@ -246,7 +246,7 @@ final class Coverage
     }
 
     /**
-     * The file, held to the two lists nothing here assembles without.
+     * The file, limited to the two lists nothing here assembles without.
      *
      * @return array<string, mixed>
      */

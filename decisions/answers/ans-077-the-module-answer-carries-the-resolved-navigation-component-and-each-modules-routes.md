@@ -60,7 +60,7 @@ wrong.
   answers `Pkg` and the translated labels the module registry cannot; the core
   says so at `DebugBackendModulesCommand.php:100`. The container answers the
   rest, and answers on 12.4 and 13.4 as well.
-- Whatever the source, the answer says which lines it holds on. A tool that
+- Whatever the source, the answer says which lines it is true on. A tool that
   cannot answer on two covered majors names them, rather than hands on the
   console's "command is not defined".
 

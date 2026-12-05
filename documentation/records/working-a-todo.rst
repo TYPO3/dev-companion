@@ -39,8 +39,7 @@ Read four things before the first change:
 
   A todo that serves a decision is usually that entry's **Wrong if** in one
   sentence. The entry itself says what evidence would settle it. A todo that
-  serves a requirement says what must hold, and often names the test that would
-  hold it.
+  serves a requirement says what must be true, and often names the test that would check it.
 
 * **What the code does now**, not what the todo says it does. Read the class,
   the check or the corpus the step names, and the test that covers it today. In
@@ -50,7 +49,7 @@ Read four things before the first change:
 * **What the records say about the code the todo touches.**
   ``bin/cli entries:lookup <path>`` answers that in one call. It lists the
   decisions and requirements that name the classes at that path. It also lists
-  the test classes that name them, with the entries they hold.
+  the test classes that name them, with the entries they check.
 
   The command finds only what somebody wrote in backticks. An entry that
   describes the behaviour without the class name is not in the answer. So an
@@ -121,7 +120,7 @@ result. Examples are a question that needs an installation, a run in another
 environment, or a version nothing has checked out.
 
 Then the todo shrinks to the part that is still open. The requirement says
-``not guarded``, and the decision says what the evidence would have to be. All
+``untested``, and the decision says what the evidence would have to be. All
 three are legitimate states this repository already has.
 
 Ask what has no source
@@ -132,7 +131,7 @@ practice has a source. A session that finds the source can
 :ref:`settle it <working-a-todo-settled>`. A question about what somebody
 **wants** has no source. Examples:
 
-* which of two shapes the change takes where both hold
+* which of two shapes the change takes where both work
 * whether a step is worth what it costs
 * what the todo meant where its paragraph reads two ways
 * whether a finding is the one the ask was for
@@ -175,7 +174,7 @@ fix is a word somebody wrote and can dispute. A place a command moved it to is
 no such word.
 
 Where nothing can happen until somebody answers, move the todo to
-``todo/waiting/`` instead. Its ``waitingOn:`` key holds the question. That
+``todo/waiting/`` instead. Its ``waitingOn:`` key contains the question. That
 difference is why the state exists. Among the workable todos, such a todo reads
 as ordinary work while it waits on a person. Every session that reaches it
 derives the same question again.
@@ -185,7 +184,7 @@ back: every seven days, ``bin/cli todo:waiting`` prints what waits. The answer
 moves a todo back into the queue.
 
 Either way, the todo keeps its file. The session leaves it ready for a cold
-start. Its paragraph holds the open question in the words of the ask, and what
+start. Its paragraph contains the open question in the words of the ask, and what
 the read already established. A question asked once and answered nowhere costs
 one session. A question derived again each time the todo comes up costs every
 session.
@@ -237,10 +236,10 @@ cases, and ``bin/cli todo:next`` prints those that apply to its todo:
 
 From then on, only the commit remembers why the session took that step.
 
-What no check holds
--------------------
+What no check verifies
+----------------------
 
-No check can hold anything on this page. A todo worked from the checkouts and
+No check can verify anything on this page. A todo worked from the checkouts and
 the manuals looks exactly like one worked from memory: same diff, same message.
 In both, the sentence that turns out false is the confident one. A choice made
 silently looks exactly like one with nothing to choose.

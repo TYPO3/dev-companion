@@ -46,7 +46,7 @@ the matcher. The corpus does state the matcher. It states it under
   `checkExtensionScannerRst`. A caller who reaches `typo3_task_guide` with a
   task text that names a removal gets that much; a caller who asks
   `typo3_rule_lookup` gets none of it.
-- The feedback's claim about TYPO3 holds, read in `.checkouts/main`.
+- The feedback's claim about TYPO3 is true, read in `.checkouts/main`.
   `typo3/sysext/core/Documentation/Changelog/13.0/Breaking-101955-RemovedPublicMethodsRelatedToImageGeneration.rst`
   is there, and
   `typo3/sysext/install/Configuration/ExtensionScanner/Php/MethodCallMatcher.php:5969`

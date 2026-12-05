@@ -56,8 +56,8 @@ the hits landed where nobody could see them.
   handler takes it only where no other modifier is down.
 - That `<dialog>` and `showModal()` are there. Both are baseline, and the button
   is the only way in, so a browser without them has no search at all.
-- That nothing here runs a browser. The suite holds the index and the ranking;
-  what the dialog does ran once in Chromium and nothing holds it after that.
+- That nothing here runs a browser. The suite covers the index and the ranking;
+  what the dialog does ran once in Chromium and nothing checks it after that.
 
 ## Wrong if
 

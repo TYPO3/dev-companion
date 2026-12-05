@@ -44,11 +44,11 @@ final class EntriesTest extends TestCase
      * The generated list replaces whatever the key came with, in every shape an
      * entry has ever carried it.
      *
-     * `not guarded` is the one the writer missed. The writer matched the empty
+     * `untested` is the one the writer missed. The writer matched the empty
      * and the `[]` forms alone. So an entry that says in words that nothing
-     * holds it fell through to the branch that adds a key. It came out with two
+     * names it fell through to the branch that adds a key. It came out with two
      * `coveredBy:`, which is one document with two answers to one question. It
-     * reached `main` on 2026-08-27 in `D-DOC-060`, written `not guarded` and
+     * reached `main` on 2026-08-27 in `D-DOC-060`, written `untested` and
      * covered in the same run.
      */
     #[Decision('D-DOC-048')]
@@ -58,10 +58,10 @@ final class EntriesTest extends TestCase
     {
         $entry = "---\nid: D-XXX-001\n" . $already . "---\n\n# D-XXX-001 — A title\n";
 
-        $written = Entry::withNames($entry, 'coveredBy', ['SomeTest::aCaseThatHoldsIt']);
+        $written = Entry::withNames($entry, 'coveredBy', ['SomeTest::aCaseThatChecksIt']);
 
         self::assertSame(1, substr_count($written, 'coveredBy:'), 'the entry answers the question twice');
-        self::assertStringContainsString("coveredBy:\n  - SomeTest::aCaseThatHoldsIt\n", $written);
+        self::assertStringContainsString("coveredBy:\n  - SomeTest::aCaseThatChecksIt\n", $written);
         self::assertStringContainsString('# D-XXX-001 — A title', $written, 'the entry itself was rewritten');
     }
 
@@ -71,25 +71,25 @@ final class EntriesTest extends TestCase
     public static function keysAnEntryCarries(): array
     {
         return [
-            'nothing holds it, said in words' => ["coveredBy: not guarded\n"],
-            'nothing holds it, said as a list' => ["coveredBy: []\n"],
-            'one test holds it' => ["coveredBy:\n  - OldTest::whatUsedToHoldIt\n"],
+            'no test names it, said in words' => ["coveredBy: untested\n"],
+            'no test names it, said as a list' => ["coveredBy: []\n"],
+            'one test names it' => ["coveredBy:\n  - OldTest::whatUsedToNameIt\n"],
             'nobody has been asked' => [''],
         ];
     }
 
     /**
-     * What a person wrote to say nothing holds an entry stays in their words.
+     * What a person wrote to say no test names an entry stays in their words.
      *
-     * `not guarded` and `[]` say the same thing to every reader here, and only
+     * `untested` and `[]` say the same thing to every reader here, and only
      * one of them says somebody got the question and answered. So the generated
      * half may not replace it with the other without a word.
      */
     #[Decision('D-DOC-048')]
     #[Test]
-    public function anEntryNothingHoldsKeepsTheWordsItSaidSoIn(): void
+    public function anEntryNoTestNamesKeepsTheWordsItSaidSoIn(): void
     {
-        $entry = "---\nid: D-XXX-001\ncoveredBy: not guarded\n---\n\n# D-XXX-001 — A title\n";
+        $entry = "---\nid: D-XXX-001\ncoveredBy: untested\n---\n\n# D-XXX-001 — A title\n";
 
         self::assertSame($entry, Entry::withNames($entry, 'coveredBy', []));
     }
@@ -128,10 +128,10 @@ final class EntriesTest extends TestCase
         self::assertSame([], Entries::naming([]));
     }
 
-    /** A test class appears where it names the class and holds an entry. */
+    /** A test class appears where it names the class and an entry. */
     #[Decision('D-DOC-050')]
     #[Test]
-    public function aTestIsListedWhereItNamesTheClassAndHoldsAnEntry(): void
+    public function aTestIsListedWhereItNamesTheClassAndAnEntry(): void
     {
         $tests = Entries::testsNaming(['Wrap']);
 

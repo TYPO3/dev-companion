@@ -50,8 +50,8 @@ warm.
   empty `CREATE TABLE` for every name in `$this->tcaSchemaFactory->all()`. So a
   table declared only in TCA exists for the migrator exactly as far as
   `TcaSchemaFactory` knows it.
-- What `TcaSchemaFactory` knows is what the cache held. `Bootstrap` loads it
-  from `$GLOBALS['TCA']`, which is `TcaFactory::get()`, which returns the
+- What `TcaSchemaFactory` knows is what the cache contained. `Bootstrap` loads
+  it from `$GLOBALS['TCA']`, which is `TcaFactory::get()`, which returns the
   `cache.core` entry where there is one and reads `Configuration/TCA/` only
   where there is not.
 - The cache entry does not turn over on a new file. Its identifier is

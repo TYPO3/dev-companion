@@ -13,8 +13,8 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-GUI-032`][D-GUI-032] — A test path the checkout does not have is named before the run · 2026-10-21
 - [`D-GUI-029`][D-GUI-029] — A commit body is the decision in one or two sentences · 2026-10-15
 - [`D-GUI-030`][D-GUI-030] — A request for a new issue reaches the issue report guide in loose words · 2026-10-15
-- [`D-GUI-028`][D-GUI-028] — A word match is held to the paths its work touches · 2026-10-05
-- [`D-GUI-027`][D-GUI-027] — An intent's condition decides whether its checklist arrives · 2026-09-04 · confirmed
+- [`D-GUI-028`][D-GUI-028] — A word match is limited to the paths its work touches · 2026-10-05
+- [`D-GUI-027`][D-GUI-027] — An intent's condition decides whether its checklist arrives · 2026-09-04
 - [`D-GUI-026`][D-GUI-026] — The commit body is prose, and the check says so · 2026-09-02
 - [`D-GUI-025`][D-GUI-025] — A checklist item says that it does not decide everything · 2026-09-01
 - [`D-GUI-024`][D-GUI-024] — The intent that states an obligation names the page discharging it · 2026-08-28
@@ -37,7 +37,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-GUI-004`][D-GUI-004] — A review brief states the removal surface rather than matching it · 2026-08-03
 - [`D-GUI-005`][D-GUI-005] — The product premise is one statement on every brief · 2026-08-03
 - [`D-GUI-006`][D-GUI-006] — A task that changes nothing is a change type of its own · 2026-08-03
-- [`D-GUI-007`][D-GUI-007] — The brief carries a selection of the hints and says whose they are · 2026-08-03 · confirmed
+- [`D-GUI-007`][D-GUI-007] — The brief carries a selection of the hints and says whose they are · 2026-08-03
 - [`D-GUI-008`][D-GUI-008] — Operating an installation is a change type of its own · 2026-08-03
 - [`D-GUI-001`][D-GUI-001] — A missing release target becomes a placeholder, not `main` · 2026-07-29
 
@@ -50,7 +50,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-GUI-032]: gui-032-a-test-path-the-checkout-does-not-have-is-named-before-the-run.md
 [D-GUI-029]: gui-029-a-commit-body-is-the-decision-in-one-or-two-sentences.md
 [D-GUI-030]: gui-030-a-request-for-a-new-issue-reaches-the-issue-report-guide-in-loose-words.md
-[D-GUI-028]: gui-028-a-word-match-is-held-to-the-paths-its-work-touches.md
+[D-GUI-028]: gui-028-a-word-match-is-limited-to-the-paths-its-work-touches.md
 [D-GUI-027]: gui-027-an-intents-condition-decides-whether-its-checklist-arrives.md
 [D-GUI-026]: gui-026-the-commit-body-is-prose-and-the-check-says-so.md
 [D-GUI-025]: gui-025-a-checklist-item-says-that-it-does-not-decide-everything.md

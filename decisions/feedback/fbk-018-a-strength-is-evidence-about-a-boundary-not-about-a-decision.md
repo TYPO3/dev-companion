@@ -67,7 +67,7 @@ side: what is the strength evidence of?
   joined it here.
 - What the strength is evidence for is where the corpus stops. It and the two
   costs are one boundary from both sides. The changelog answers what **changed**
-  at a version, and both costs asked what still **holds** at one. A change
+  at a version, and both costs asked what is still **true** at one. A change
   carries an issue number and a state does not. That is why the same tool is
   precise in one direction and silent in the other.
 - The entry names the gap and not the fix. What fills the state half belongs to
@@ -124,7 +124,7 @@ side: what is the strength evidence of?
 ## Confirmed on 2026-08-28
 
 Twenty visits, compact here since the day the form got its bound (`D-DOC-066`).
-Each held the rule and each is a date above. What none of them found is a
+Each followed the rule and each is a date above. What none of them found is a
 strength that confirmed a decision rather than described a boundary. Three
 findings outlived their accounts. A strength regularly misplaces the credit.
 Five corpora on record, and not one was wrong about what it received, only about

@@ -318,7 +318,7 @@ final class RenumberTest extends TestCase
         $root = $this->corpus();
 
         $refusals = [
-            'gui-999-a-file-no-group-holds.md' => ['file' => $root . '/decisions/guides/gui-999-a-file-no-group-holds.md', 'to' => self::TO, 'because' => 'is no decision in'],
+            'gui-999-a-file-no-group-exists.md' => ['file' => $root . '/decisions/guides/gui-999-a-file-no-group-exists.md', 'to' => self::TO, 'because' => 'is no decision in'],
             'D-GUI-902' => ['file' => $this->entry($root), 'to' => 'D-GUI-902', 'because' => 'is already'],
         ];
         foreach ($refusals as $case => $refusal) {
@@ -546,7 +546,7 @@ final class RenumberTest extends TestCase
             'requirements/task-skills/skl-901-a-fixture-requirement-that-rests-on-one.md' => <<<'MARKDOWN'
                 ---
                 id: R-SKL-901
-                status: held
+                status: tested
                 restsOn: [D-GUI-901, D-SKL-901]
                 ---
 

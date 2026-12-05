@@ -22,8 +22,8 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  * home read `working-todos-in-parallel.md` whole and then `TodoClaim.php`
  * whole, 46 KB, to find out what four git commands were. It did that before it
  * ran the first of them. What a caller needs from a procedure is that it
- * happens in the right order. An order is the one thing prose cannot hold
- * somebody to.
+ * happens in the right order. An order is the one thing prose cannot enforce
+ * on somebody.
  *
  * The order is the whole content. The rebase is what makes the merge a
  * fast-forward, because `main` moved while the session ran. What the branch
@@ -284,13 +284,13 @@ final class TodoHome
             return 0;
         }
 
-        $held = Todo::held($root);
+        $byBranch = Todo::branchesInHand($root);
         $branches = Todo::worktrees($root);
         foreach ($standing as $name) {
-            $todo = $held[$branches[$name] ?? ''] ?? null;
+            $todo = $byBranch[$branches[$name] ?? ''] ?? null;
             [, $dirty] = Checkouts::run(['git', '-C', $root . '/.worktrees/' . $name, 'status', '--porcelain']);
             $output->writeln($todo === null
-                ? Voice::key('—', 16) . ' ' . $name . ' holds no todo'
+                ? Voice::key('—', 16) . ' ' . $name . ' contains no todo'
                 : sprintf('%s %s', Voice::key(Todo::identifier($todo), 16), $todo['title']));
             Voice::row($output, Voice::dim(trim($dirty) === '' ? 'nothing uncommitted' : 'changes nobody committed'));
         }

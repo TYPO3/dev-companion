@@ -46,9 +46,9 @@ at two task shapes. The client lists the tools by name and defers their schemas.
 - The room is what is scarce. Measured on 2026-08-18, the worst assembled case
   stood at 2038 characters of the 2048
   [`R-ANS-013`](../../requirements/answers/ans-013-the-instructions-fit-what-a-client-keeps.md)
-  holds. That case is the stale-publication notice, a caller that excluded every
-  tool it can, and the write sentence. So five to eight added lines are about
-  six times the headroom there was.
+  stays met. That case is the stale-publication notice, a caller that excluded
+  every tool it can, and the write sentence. So five to eight added lines are
+  about six times the headroom there was.
 - One line the feedback asks for is not written. Its example sends a core TCA
   palette across two majors to `typo3_schema_lookup`, which answers for the
   table as the installation's own container assembles it. The cross-major half

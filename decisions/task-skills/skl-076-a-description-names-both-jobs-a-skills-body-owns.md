@@ -33,7 +33,7 @@ budget this repository has since given up.
   2026-08-09.
 - **The description names none of it.** 192 characters of the 360
   `SkillTest::everyDescriptionIsWrittenToALengthOfItsOwn` allows, measured on
-  2026-08-25. Its subject is one issue somebody already holds: whether it still
+  2026-08-25. Its subject is one issue somebody already has: whether it still
   happens, somebody fixed it, or it was never a defect.
 - **Three commits took it out, and none of them decided to.** `a1b09af9` cut
   "find the candidates in the backlog" as a step clause and left the request
@@ -44,7 +44,7 @@ budget this repository has since given up.
   characters shared with `typo3-core-patch-development`.
 - **What the last cut bought no longer exists.** It freed listing room under a
   total of 3600, and `D-SKL-064` gave that ratchet up. No fixed sum absorbs the
-  next skill, so the test caps each description on its own and holds no sum.
+  next skill, so the test caps each description on its own and sets no sum.
 
 ## Decided
 
@@ -53,7 +53,7 @@ budget this repository has since given up.
 - The work goes to the queue rather than into the judgement run. A description
   is the skill's contract in somebody else's project, where no release of this
   server corrects it.
-- A test over the pair holds it, in the shape
+- A test over the pair checks it, in the shape
   `SkillTest::aWorktreeTaskMatchesTheSkillThatOwnsTheCheckout` and
   `SkillTest::aDefectInsideTheDeclaredRangeMatchesTheRemovalSkill` already have.
   That is the words a user types, and the section that has to answer once they
@@ -62,7 +62,7 @@ budget this repository has since given up.
   [documentation/contributing/writing-a-skill.rst](../../documentation/contributing/writing-a-skill.rst)
   beside `D-SKL-024`'s, and not into a requirement. Which jobs a body owns is no
   more readable off a file than which clause is a summary. So a requirement
-  would be `not guarded` and would repeat the page.
+  would be `untested` and would repeat the page.
 - Against the same session's other suggestion, a trigger on
   `typo3-core-patch-development` for a session about to change a file in the
   core checkout. That is a request shape added to a description that already

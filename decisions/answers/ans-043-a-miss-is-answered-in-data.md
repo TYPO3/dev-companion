@@ -12,7 +12,7 @@ coveredBy:
 
 **The narrower query a miss computes is a field of the answer as well as a line
 of its text. Where the re-query it offers comes back empty too, the miss names
-the corpus that answers what still holds.**
+the corpus that answers what is still true.**
 
 A session read `matchCount: 0` and nothing beside it, and reported that the
 changelog says nothing about the backend entry point. The re-query the same miss
@@ -100,8 +100,8 @@ had already computed returns the one entry its review turned on.
   delivery was not the gap, and what a miss says is worth less than `D-ANS-016`
   and this entry both assume.
 - A session follows the corpus sentence and the manual does not say whether a
-  mechanism still holds. That is `D-ANS-010`'s first **Wrong if**, and it fires
-  here on the same words.
+  mechanism is still true. That is `D-ANS-010`'s first **Wrong if**, and it
+  fires here on the same words.
 - A client reports the miss as too long to act on. It already carries up to five
   sentences, and one more is the cost of an offer anybody reads at all.
 - A subset the data half now promises returns entries a caller cannot use,
@@ -111,7 +111,7 @@ had already computed returns the one entry its review turned on.
 
 ## Since then
 
-Built on 2026-08-03. The miss branch held every value already and declared none
+Built on 2026-08-03. The miss branch had every value already and declared none
 of them, so this cost three fields and three lines beside the count. Each is
 present where the miss computed it and absent where the text withholds it.
 Re-run, the answer returns the per-word counts and the subset as data, and that
@@ -126,9 +126,9 @@ per-word counts and what the installation ships, and names no tool anywhere.
 
 The branch is larger than the paragraph that reserves it reads. The subsets skip
 a carried set of one and one of the full size. So a query of exactly two words
-can produce no subset at all whatever the corpus holds. The shortest queries are
-the ones that end with no route out. They are not an edge of this branch but the
-whole of it.
+can produce no subset at all whatever the corpus contains. The shortest queries
+are the ones that end with no route out. They are not an edge of this branch but
+the whole of it.
 
 ## Since then
 
@@ -139,7 +139,7 @@ cannot tell them apart. The manual returns the Backend entry point page at 44%
 of the reported query's weight, and the rules return which change types owe an
 entry.
 
-The single route this entry chose stays where it was. Its objection holds
+The single route this entry chose stays where it was. Its objection is true
 wherever a re-query is in hand, because there the corpus sentence is about the
 call after next. So no miss with an offer grew by a word, and the sentence with
 both stands only where the answer offers nothing.

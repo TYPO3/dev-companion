@@ -1,7 +1,7 @@
 Asking for a debrief
 ====================
 
-This page holds the prompt that gets a feedback out of a session this repository
+This page contains the prompt that gets a feedback out of a session this repository
 cannot read. It says when to ask, how to send the prompt, and why the prompt
 asks what it asks.
 

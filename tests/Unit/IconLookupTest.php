@@ -65,7 +65,7 @@ final class IconLookupTest extends TestCase
     #[Test]
     public function theRoutingEntrySendsCallersThereForBackendWorkOnly(): void
     {
-        // "About to reference an icon identifier" read as if it held for any
+        // "About to reference an icon identifier" read as if it applied to any
         // icon in any context, which is where the wrong use came from.
         $entries = array_values(array_filter(
             Coverage::read()['routing'],

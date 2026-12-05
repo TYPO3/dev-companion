@@ -1,9 +1,9 @@
 ---
 id: R-PRJ-008
 title: 'The project answer says what runs it, not only what it declares'
-status: held
+status: tested
 restsOn: [D-ANS-013]
-heldBy:
+testedBy:
   - ProjectTest::aVersionTheEnvironmentDoesNotStateIsNotAVersionItDoesNotHave
   - ProjectTest::anEnvironmentThatIsNotDdevIsSaidToBeUnread
   - ProjectTest::theAnswerSaysWhatRunsTheProject
@@ -17,8 +17,8 @@ run inside it.**
 
 The answer reads that from the environment's own files. A DDEV project states
 `php_version` in `.ddev/config.yaml`, and in every `.ddev/config.*.yaml` beside
-it, and the last of them holds. So `R-PRJ-001` holds: no console, no database,
-nothing started to find out, and an answer on a fresh clone.
+it, and the last of them wins. So `R-PRJ-001` still applies: no console, no
+database, nothing started to find out, and an answer on a fresh clone.
 
 An environment this server cannot read a version from is still an environment.
 Where nothing in the files configures one and `TYPO3_DEV_COMPANION_CONSOLE`
@@ -41,7 +41,7 @@ the container the suite runs in has 8.4 and nothing ever blocked the tests.
 Re-run on 2026-08-02: `typo3_project_describe` still answers "PHP ^8.4" and
 lists `composer test:unit`, and names DDEV nowhere.
 
-## Held by
+## Tested by
 
 A session measured what DDEV does with these files rather than recalled it,
 against v1.25.1 on 2026-08-02 and its documentation. DDEV reads

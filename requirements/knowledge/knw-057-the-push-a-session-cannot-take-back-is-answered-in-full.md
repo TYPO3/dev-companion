@@ -1,9 +1,9 @@
 ---
 id: R-KNW-057
 title: 'The push a session cannot take back is answered in full'
-status: held
+status: tested
 restsOn: [D-SKL-005]
-heldBy:
+testedBy:
   - KnowledgeTest::theUnlistedPushIsAnsweredBesideTheOneThatPublishes
   - KnowledgeTest::theWriteDirectionIsAnsweredAroundThePushItself
 ---
@@ -27,9 +27,10 @@ because the caller heard the other one is in it.
 
 The other three are the same step read from the other side. Where a push lands
 is a property of the checkout rather than of the project's name, and a session
-can only read it. Whether the refspec still holds from a worktree is the doubt a
-user raised outright at the moment of the push. A change that hangs off a closed
-report asks reviewers to reverse a decision nothing in the change mentions.
+can only read it. Whether the refspec is still true from a worktree is the doubt
+a user raised outright at the moment of the push. A change that hangs off a
+closed report asks reviewers to reverse a decision nothing in the change
+mentions.
 
 ## From
 

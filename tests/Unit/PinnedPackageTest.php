@@ -16,7 +16,7 @@ use TYPO3\DevCompanion\Upkeep\PinnedPackage;
  *
  * Each of them releases on its own cycle, so a session verifies the statements
  * against a tag rather than against a core branch. Which tag that is derives
- * from the core's own pin — `D-KNW-106`. This holds the one step of that
+ * from the core's own pin — `D-KNW-106`. This test checks the one step of that
  * derivation which needs no repository to try. Everything else is a git call,
  * and `bin/cli versions:check` runs it.
  */

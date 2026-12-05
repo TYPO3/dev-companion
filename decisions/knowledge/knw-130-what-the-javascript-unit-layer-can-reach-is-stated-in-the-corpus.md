@@ -17,9 +17,9 @@ test can construct, are hints in `knowledge/`. They are no filesystem read in
 Two tools told a review of a core patch to
 `Build/Sources/TypeScript/form/backend/form-editor/view-model.ts` that
 `unitJavascript` was its suite. It had to establish in four checkout reads that
-the layer cannot hold that module at all. The hint it received said where a test
-goes and what discovers a group. Neither half of what decides the finding was
-anywhere in the corpus.
+the layer cannot reach that module at all. The hint it received said where a
+test goes and what discovers a group. Neither half of what decides the finding
+was anywhere in the corpus.
 
 ## Evidence
 
@@ -79,7 +79,7 @@ anywhere in the corpus.
 - A caller with a path under `Build/Sources/TypeScript/<package>/` reads the
   hint far enough to reach the package list. It is the third bullet of nine.
 - The three-package set changes rarely enough that a stale list is caught by the
-  `ls` beside it. It has held from 12.4 to main.
+  `ls` beside it. It has been true from 12.4 to main.
 
 ## Wrong if
 

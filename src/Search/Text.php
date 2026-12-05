@@ -51,7 +51,7 @@ final class Text
      * reads "testimonials" as "testim" and "deprecated" as "deprec". A rule
      * that closed those on the right would search the corpus for a word nobody
      * writes. Which of the two a caller wants is a property of the needle it
-     * holds, and only the caller knows it.
+     * contains, and only the caller knows it.
      */
     public static function startsWord(string $haystack, string $needle): bool
     {

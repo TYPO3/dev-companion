@@ -41,10 +41,10 @@ recall.
   from a source or stands recorded as open. It covers that what has no source
   here is a question before the change, and what the file has to say afterwards.
   Plus one last block on `bin/cli todo:next` that names it. `Todo::PROCEDURE`
-  holds the path so the pointer and the page cannot drift apart, and `R-FBK-009`
-  carries the demand. The handover half stayed in the command rather than moved
-  to the page with everything else. Which of the three cases applies comes off
-  the todo, and the page cannot know which one its reader has.
+  contains the path so the pointer and the page cannot drift apart, and
+  `R-FBK-009` carries the demand. The handover half stayed in the command rather
+  than moved to the page with everything else. Which of the three cases applies
+  comes off the todo, and the page cannot know which one its reader has.
 - That the offer to put the todo back comes with the question rather than stays
   as a fallback. And that a todo put back goes to the end of the queue. The
   person asked can be out of answers too, and a session that has only "decide
@@ -53,7 +53,7 @@ recall.
   and moves last. Last rather than down, because `next` hands over the first
   queued todo and has no notion of blocked. One left in place goes to every
   session after this one, which is a queue that does not move at all. Nothing
-  new holds either half. It is the rule that already exists, a change of order
+  new checks either half. It is the rule that already exists, a change of order
   stands written before the work, applied to a todo that never started.
 
 ## Assumed
@@ -67,9 +67,9 @@ recall.
   that decision cut.
 - That the research a todo needs is worth a name by source at all. Most sessions
   here run without an installation and with the checkouts already present, so
-  the sources are few and stable. If that no longer holds the list becomes a
+  the sources are few and stable. If that is no longer true the list becomes a
   menu nobody reads to the end.
-- That a question is cheap where it is right, which holds while the person who
+- That a question is cheap where it is right. That is true while the person who
   queues the todos is the one the session talks to. A session that runs
   unattended, a scheduled run, a forward review in somebody else's agent, has
   nobody to ask. For it the instruction degrades to a record of the open

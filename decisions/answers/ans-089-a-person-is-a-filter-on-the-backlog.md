@@ -27,10 +27,10 @@ question with the same shape.
 
 - `feedback/2026-08-19-131336` is the session that asked for one contributor's
   issues. `query="Frank Nägler"` answered 9 issues with `total=9`. It mixed the
-  ones he holds with the ones a third party mentioned him in. The tracker
-  answers 621 for `author_id=52` and 588 for `assigned_to_id=52`, both measured
-  again here on 2026-08-19. The tool was wrong by two orders of magnitude and
-  nothing in the answer said so.
+  ones he has with the ones a third party mentioned him in. The tracker answers
+  621 for `author_id=52` and 588 for `assigned_to_id=52`, both measured again
+  here on 2026-08-19. The tool was wrong by two orders of magnitude and nothing
+  in the answer said so.
 - The session did the resolution by hand. It read an issue that person had
   touched, lifted the id out of its `author`, then paged
   `/issues.json?author_id=52` seven times. That is 1b on the judgement ladder:
@@ -38,7 +38,7 @@ question with the same shape.
 - `/users.json` answers 401 without an administrator's credential, measured on
   2026-08-19. `/projects/typo3cms-core/memberships.json` answers names and ids
   without one, 185 members over two pages of a hundred.
-- Somebody the project holds no membership for reported 24 of the 100 newest
+- Somebody the project has no membership for reported 24 of the 100 newest
   issues, measured on 2026-08-19. A map of the members alone would answer "no
   such person" about a quarter of the reporters.
 - A full-text search for a name resolves some of those and not others. On the
@@ -49,8 +49,8 @@ question with the same shape.
 
 - **The person filters narrow the enumeration rather than form a fourth way
   in.** `oneOf` makes `issue`, `query` and `open` exclusive, and
-  `ToolContractTest::anArgumentInAnAlternativeNamesTheOnesItExcludes` holds each
-  branch to name the others. So a person as a branch would have to declare
+  `ToolContractTest::anArgumentInAnAlternativeNamesTheOnesItExcludes` checks
+  each branch to name the others. So a person as a branch would have to declare
   itself exclusive of the assignee filter it should combine with. What the
   feedback asked for, a person's issues whatever their status, is `open` with
   `status`.
@@ -90,7 +90,7 @@ question with the same shape.
 ## Assumed
 
 - That a resolved name is worth two lists this server did not read before. The
-  store holds the members for a day, and the search costs two calls only where
+  store keeps the members for a day, and the search costs two calls only where
   the members did not carry the name.
 - That the members are enough of a candidate list. Where the name resolves to
   nobody, what comes back is the boundary and the way past it rather than 185

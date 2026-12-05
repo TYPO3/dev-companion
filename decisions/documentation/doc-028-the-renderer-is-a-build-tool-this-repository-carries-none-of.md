@@ -80,7 +80,7 @@ directory and four steps of a command.
 ## Confirmed on 2026-09-05
 
 The theme carries tags now, `v0.3.1` the newest, so the fetch names it with no
-constraint and takes its newest release. That holds in `documentation:preview`
+constraint and takes its newest release. That is true in `documentation:preview`
 and in the workflow alike. Somebody would have to raise a constraint by hand
 each release, and the day one came up the maintainer said to name none. What
 this changes: the third **Wrong if** has its answer, because a release is a

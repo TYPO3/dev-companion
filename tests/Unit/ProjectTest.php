@@ -137,7 +137,7 @@ final class ProjectTest extends TestCase
     #[DataProvider('installsAgainstTheirLock')]
     #[Decision('D-ANS-102')]
     #[Test]
-    public function theInstallIsHeldAgainstTheLockPackageByPackage(
+    public function theInstallIsCheckedAgainstTheLockPackageByPackage(
         ?array $locked,
         array $installed,
         bool $tookDevPackages,
@@ -358,7 +358,7 @@ final class ProjectTest extends TestCase
         ]);
         $this->declare($root . '/.ddev/config.yaml', "name: site-new\ntype: typo3\nphp_version: \"8.1\"\n");
         // DDEV merges config.yaml first and every config.*.yaml after it in
-        // filename order, so the last statement holds — measured against DDEV
+        // filename order, so the last statement wins — measured against DDEV
         // v1.25.1 on 2026-08-02. Reading the base file alone would report 8.1
         // in every project that keeps its local settings where DDEV's own
         // gitignore puts them. Unquoted, because quoting is optional there and
@@ -570,7 +570,7 @@ final class ProjectTest extends TestCase
         // core that requires ^8.2, a container at 8.4. Above the floor it could
         // have declared, below the interpreter every command ran on. So no line
         // of the package ever ran on the version it claims to support. The
-        // answer that held all three numbers said nothing about how they relate
+        // answer that had all three numbers said nothing about how they relate
         // (D-ANS-082).
         $root = $this->composerProject('vendor', '14.3.6');
         $this->declare($root . '/vendor/typo3/cms-core/composer.json', json_encode([
@@ -1563,7 +1563,7 @@ final class ProjectTest extends TestCase
         // runTests.sh is not in this repository. Read of the half that is about
         // this repository. The guides below it are the same corpus in every
         // answer. `core/testing/scripts` names that tool in the sentence that
-        // says it holds inside a core checkout.
+        // says it applies inside a core checkout.
         self::assertStringNotContainsString('typo3_test_run_guide', self::aboutThisRepository($text));
     }
 
@@ -2187,7 +2187,7 @@ final class ProjectTest extends TestCase
                 PHP
         );
         // The plugin arrives at its configuration by reference, which is a line
-        // no store of assignments alone would hold.
+        // no store of assignments alone would show.
         $this->declare(
             $extension . '/Configuration/TypoScript/setup.typoscript',
             "plugin.tx_mysitepackage_catalogue < lib.acmePlugin\n",
@@ -2255,7 +2255,7 @@ final class ProjectTest extends TestCase
                 );
                 PHP
         );
-        // Reassigned, so what it holds at the call depends on the order the file
+        // Reassigned, so what it contains at the call depends on the order the file
         // runs in — which is the one thing reading cannot establish.
         $this->declare(
             $extension . '/Configuration/TCA/Overrides/tt_content_reused.php',
@@ -2729,7 +2729,7 @@ final class ProjectTest extends TestCase
     public function anAbsentArtifactNamesTheWorkflowThatOwnsIt(): void
     {
         // A session read manual: null, readme: null and tests: [] twice, wrote
-        // three READMEs by hand and shipped no test at all. It held the last
+        // three READMEs by hand and shipped no test at all. It had the last
         // sentence of the skill it followed, which names both of these
         // workflows. The name arrives on the object it was already looking at
         // instead — D-SKL-053.
@@ -2774,7 +2774,7 @@ final class ProjectTest extends TestCase
     /**
      * The orientation answer carries the same verdict, unasked.
      *
-     * `feedback/2026-08-24-140421` held `ExtensionDescribe::description()`
+     * `feedback/2026-08-24-140421` had `ExtensionDescribe::description()`
      * complete and in context under a client that defers schemas, and made no
      * call. That is the deprecated-files verdict named in full, the four files
      * and the predicate each turns on. A second name for the call was the
@@ -2817,7 +2817,7 @@ final class ProjectTest extends TestCase
         Instance::discoverFrom($clean);
 
         $quiet = Registry::call('typo3_project_describe', [])->text;
-        self::assertStringContainsString('None: not one of the four predicates holds in any of them.', $quiet);
+        self::assertStringContainsString('None: not one of the four predicates is true in any of them.', $quiet);
         self::assertStringContainsString('It is not an upgrade check', $quiet);
     }
 
@@ -2948,7 +2948,7 @@ tt_content.shortcut {
      * The half of the answer that is about the caller's own repository.
      *
      * Everything from the guides block down is the same corpus in every
-     * answer, and each entry there says which kind of checkout it holds for.
+     * answer, and each entry there says which kind of checkout it is true for.
      */
     private static function aboutThisRepository(string $text): string
     {

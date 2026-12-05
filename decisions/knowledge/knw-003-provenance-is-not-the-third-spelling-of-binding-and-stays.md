@@ -45,7 +45,7 @@ hint-level and statement-level alike. `provenance` is the recorded three, on the
 `installation`, eight `transferable`. The move this entry decided has happened:
 the intents carry `binding` and no `coreOnly` boolean remains in either corpus.
 Two places that do not know about each other catch the arrival of a fourth
-value, and neither holds the pair. That is what this entry turns on. A session
+value, and neither has the pair. That is what this entry turns on. A session
 that widens one vocabulary edits one pin and never faces the question whether
 the new value reads on the other axis.
 
@@ -55,7 +55,7 @@ Hours later the fourth value arrived, and it was the one this entry asked for.
 The three audiences of `R-AUD-001` named outright, `project` and `extension` in
 place of the single negation `outside-core`, read on both axes at once. So
 `binding` and `provenance` were one axis after all and the merge this entry
-declined is the entry that was right. What held them apart was `installation`,
+declined is the entry that was right. What kept them apart was `installation`,
 and it was never an obligation. It says where an answer comes from, which
 `source` on the same topic already said. It is gone as a value, the four topics
 that carried it are `any`. All four vocabularies, `binding`, `provenance`,

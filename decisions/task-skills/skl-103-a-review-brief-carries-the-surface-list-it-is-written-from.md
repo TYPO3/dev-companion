@@ -43,7 +43,8 @@ its text and as `surfacesOwed` beside the list. Step 3 of
 - **The answer carries the list, and the skill keeps its account.** The surface
   names are the ones `references/checklist.md` writes under *Audit surfaces*, in
   its order. `HintsTest::anExtensionReviewBriefCarriesTheSurfacesOfTheChecklist`
-  holds the two to each other, and holds every id to a hint that answers.
+  checks the two against each other, and checks every id against a hint that
+  answers.
 - **Weighed against `D-SKL-074`.** That entry moved an obligation to where the
   session is when it acts, and its first **Wrong if** fired twice. A sentence at
   the end of the order did not reach the report. Here the place a session is at
@@ -141,7 +142,7 @@ and findings judged all three. It made no task list either: in Claude Code
 `TaskCreate` is a deferred tool the session never loaded.
 
 So `SURFACES_OWED` and step 3 ask for the list in the reply in every case. The
-report now holds the lookup: an **assessed** row in **Surfaces** cites the call
-its entry carries, and a surface without it is **unassessed**. A judge reads
-that off the trace and the table. This entry is wrong on that change too if the
-next run marks a surface assessed without its call.
+report now contains the lookup: an **assessed** row in **Surfaces** cites the
+call its entry carries, and a surface without it is **unassessed**. A judge
+reads that off the trace and the table. This entry is wrong on that change too
+if the next run marks a surface assessed without its call.

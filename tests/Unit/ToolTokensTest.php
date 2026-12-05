@@ -12,7 +12,7 @@ use TYPO3\DevCompanion\Tests\Support\Decision;
 use TYPO3\DevCompanion\Upkeep\Command\ToolTokens;
 
 /**
- * How `tools:tokens` reads a trace, held on one written by hand in the shape
+ * How `tools:tokens` reads a trace, run on one written by hand in the shape
  * `claude -p --output-format stream-json` writes. The run itself costs money
  * and needs the client, so nothing here starts one — `R-COD-003`.
  */

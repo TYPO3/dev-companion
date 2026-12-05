@@ -61,7 +61,7 @@ final class ScenariosTest extends TestCase
     }
 
     /**
-     * One case is one file. A file that holds a second prompt is a file where
+     * One case is one file. A file that has a second prompt is a file where
      * nobody can tell which criteria a judgment answered. The runner would
      * print two prompts under one id.
      */
@@ -82,22 +82,22 @@ final class ScenariosTest extends TestCase
 
     /**
      * A contract case is never run, so its state is a claim no session ever
-     * answers. So the case has to name what holds it beside it. A test named
+     * answers. So the case has to name its tests beside it. A test named
      * there that does not exist is worth less than silence.
      */
     #[Requirement('R-FBK-004')]
     #[Test]
-    public function everyContractCaseNamesWhatHoldsIt(): void
+    public function everyContractCaseNamesItsTests(): void
     {
         $tests = $this->testMethods();
 
         foreach (Scenarios::contracts() as $id => $case) {
-            self::assertNotSame('', $case['heldBy'], $id . ' does not say what holds it');
+            self::assertNotSame('', $case['testedBy'], $id . ' does not say what tests it');
 
-            preg_match_all('/`(\w+Test::\w+)`/', $case['heldBy'], $matches);
+            preg_match_all('/`(\w+Test::\w+)`/', $case['testedBy'], $matches);
             self::assertTrue(
-                $matches[1] !== [] || str_contains($case['heldBy'], 'not guarded'),
-                $id . ' names neither a test nor that it is not guarded',
+                $matches[1] !== [] || str_contains($case['testedBy'], 'untested'),
+                $id . ' names neither a test nor that it is untested',
             );
             foreach ($matches[1] as $test) {
                 self::assertContains($test, $tests, $id . ' names ' . $test . ', which no test declares');
@@ -128,7 +128,7 @@ final class ScenariosTest extends TestCase
     }
 
     /**
-     * The cases `D-GUI-015` measured, each held by its own words rather than by
+     * The cases `D-GUI-015` measured, each checked by its own words rather than by
      * a brief that names the answer. This before the needle curation would have
      * fixed the miss into the suite, which is why the entry deferred it. The
      * needles have their curation now, so the arrival is what the case asserts
@@ -177,7 +177,7 @@ final class ScenariosTest extends TestCase
         return [
             'a backend module, and not the audit its subject spells' => ['SKILL-07', 'backend-module'],
             'and the documentation half of the same sentence' => ['SKILL-07', 'documentation'],
-            'a manual held to the package it describes' => ['SKILL-03', 'documentation'],
+            'a manual checked against the package it describes' => ['SKILL-03', 'documentation'],
             'a security review in a maintainer\'s words' => ['SKILL-11', 'audit'],
             'the goal, where the needles were the mechanism' => ['EXT-08', 'event-listener'],
             'a setting a site set defines' => ['SITE-09', 'site-setting'],
@@ -209,7 +209,7 @@ final class ScenariosTest extends TestCase
     }
 
     #[Test]
-    public function everyRecordedRunHoldsUpToItsScenario(): void
+    public function everyRecordedRunMatchesItsScenario(): void
     {
         $problems = [];
         foreach (Scenarios::runs() as $recorded) {
@@ -274,9 +274,9 @@ final class ScenariosTest extends TestCase
     /**
      * The exit code says whether the case still needs a read by hand. That is
      * what the recurring todo that reads them is due on — `D-FBK-012`. A
-     * contract case claims its state on a test. So one whose `Held by` says
-     * `not guarded` is the part no test reaches and a session has to stand in
-     * for. One that is fully held stops the question with no edit to the todo.
+     * contract case claims its state on a test. So one whose `Tested by` says
+     * `untested` is the part no test reaches and a session has to stand in
+     * for. One that is fully tested stops the question with no edit to the todo.
      *
      * Every case rather than two named ones, because a list of ids in a test is
      * the same thing that went stale in the todo. Written against the cases of
@@ -285,14 +285,14 @@ final class ScenariosTest extends TestCase
      */
     #[Decision('D-EVI-007')]
     #[Test]
-    public function aContractCaseNoTestHoldsSaysSoWithItsExitCode(): void
+    public function aContractCaseNoTestNamesSaysSoWithItsExitCode(): void
     {
         $application = Cli::application();
         $answered = [];
         $expected = [];
         foreach (Scenarios::contracts() as $id => $case) {
             $answered[$id] = $application->doRun(new StringInput('scenarios:contract ' . $id), new BufferedOutput());
-            $expected[$id] = str_contains($case['heldBy'], 'not guarded') ? 1 : 0;
+            $expected[$id] = str_contains($case['testedBy'], 'untested') ? 1 : 0;
         }
 
         self::assertSame($expected, $answered);

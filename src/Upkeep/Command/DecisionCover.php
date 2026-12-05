@@ -29,11 +29,11 @@ final class DecisionCover
 {
     public function __invoke(OutputInterface $output): int
     {
-        $held = Sources::held('Decision');
+        $testNames = Sources::testNames('Decision');
         $written = 0;
         foreach (Decisions::files() as $path) {
             $contents = (string) file_get_contents($path);
-            $covered = Entry::withNames($contents, 'coveredBy', $held[Decisions::read($path)['id']] ?? []);
+            $covered = Entry::withNames($contents, 'coveredBy', $testNames[Decisions::read($path)['id']] ?? []);
             if ($covered === $contents) {
                 continue;
             }
@@ -43,10 +43,10 @@ final class DecisionCover
         }
 
         Voice::ok($output, sprintf(
-            '%d entries rewritten, %d held by %d tests in all',
+            '%d entries rewritten, %d with %d tests in all',
             $written,
-            count($held),
-            array_sum(array_map(count(...), $held)),
+            count($testNames),
+            array_sum(array_map(count(...), $testNames)),
         ));
 
         return 0;

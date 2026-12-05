@@ -13,7 +13,7 @@ coveredBy:
   - SiteTest::everyDirectoryOfTheDocumentationHasItsOwnPage
   - SiteTest::everyReferenceIntoAnotherPageIsAnsweredByALabel
   - ToolAnswersTest::everyCallOnAPageCarriesItsArgumentsAndItsAnswers
-  - ToolSurfaceTest::theIndexReachesEveryToolAndTheDirectoryHoldsNoOther
+  - ToolSurfaceTest::theIndexReachesEveryToolAndTheDirectoryContainsNoOther
 ---
 
 # D-DOC-029 — The documentation is reStructuredText, and the rest of the corpus is not
@@ -37,10 +37,10 @@ and landed the reader at the top of a page instead.
   reference whole because CommonMark's own resolution discarded text and link
   together. 33 links into `answer-sources.md` landed a segment away from what
   they named.
-- 81% of the corpus comes from a generator. 26 tool pages hold 16,988 of 20,854
-  lines and `ToolSurface` and `ToolAnswers` write them. So the conversion was a
-  change to two classes rather than to 26 files. The 25 hand-written pages were
-  3,866 lines.
+- 81% of the corpus comes from a generator. 26 tool pages contain 16,988 of
+  20,854 lines and `ToolSurface` and `ToolAnswers` write them. So the conversion
+  was a change to two classes rather than to 26 files. The 25 hand-written pages
+  were 3,866 lines.
 - The recorded halves could not be re-recorded. `tools:record` refuses without
   `.checkouts/`, and this repository is the only place that evidence exists. So
   the 8,481 recorded lines changed in place and the 8,533 derived ones came from
@@ -75,7 +75,7 @@ and landed the reader at the top of a page instead.
   two markups break on different things, and what may rewrap in reStructuredText
   is the smaller set. A heading is a line and the rule under it, a directive
   owns its indent, a table stands drawn to a column.
-- `Rst` holds the emission: the underline per level, the directive, the literal,
+- `Rst` has the emission: the underline per level, the directive, the literal,
   the two roles. Two generators write pages, and an underline character is
   exactly the convention that drifts under an agreement rather than a
   declaration.

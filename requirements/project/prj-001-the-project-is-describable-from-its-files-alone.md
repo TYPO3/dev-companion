@@ -1,8 +1,8 @@
 ---
 id: R-PRJ-001
 title: 'The project is describable from its files alone'
-status: held
-heldBy:
+status: tested
+testedBy:
   - ProjectTest::theProjectIsDescribedFromItsFilesAlone
   - ProjectTest::theRepositoryIsDescribedBeforeAnythingIsInstalledInIt
   - ProjectTest::withoutAnInstallationThereIsNoProjectToDescribe

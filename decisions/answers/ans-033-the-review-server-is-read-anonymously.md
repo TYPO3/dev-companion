@@ -80,8 +80,8 @@ shape of the answer and the boundary it stops at.
 
 ## Confirmed on 2026-08-03
 
-The boundary held and what an anonymous read answers moved out by one field. A
-core patch review credited the lookup with the fact that it held the patch set
+The boundary stayed and what an anonymous read answers moved out by one field. A
+core patch review credited the lookup with the fact that it had the patch set
 that exists on the server. Neither half of the answer said which one that is. A
 review of a superseded revision is wrong in every finding after it, and nothing
 let the session notice.

@@ -96,7 +96,7 @@ final class Node
      * The root always, because an `.nvmrc` is what a version manager here
      * selects whether or not a manifest sits beside it. Then the directory of
      * every npm manifest after it. The first statement of each of the two files
-     * is the one that holds. So a root manifest answers for a repository that
+     * is the one that applies. So a root manifest answers for a repository that
      * has one and `Build/` answers for the core's layout.
      *
      * @param array<int, string> $manifests

@@ -100,10 +100,10 @@ final class TodoNext
         // What somebody has in hand stays in the queue and goes to nobody else.
         // The worktree on its branch is what says so, and it is the whole of
         // what `todo/progress/` used to say (`D-DOC-060`, `R-FBK-010`).
-        $held = Todo::held();
+        $byBranch = Todo::branchesInHand();
         $free = array_values(array_filter(
             Todo::items(),
-            static fn(array $todo): bool => !isset($held[Todo::branch($todo)]),
+            static fn(array $todo): bool => !isset($byBranch[Todo::branch($todo)]),
         ));
         if ($free !== []) {
             return self::present($output, $free[0], self::perform($application, $free[0]['run'])[0], count($free) - 1);
@@ -121,7 +121,7 @@ final class TodoNext
         // An empty queue with todos in hand is not an empty repository, and the
         // difference matters here more than anywhere: this is the one branch
         // that invites a session to go find work of its own.
-        $inHand = count($held);
+        $inHand = count($byBranch);
         if ($inHand > 0) {
             Voice::note($output, sprintf(
                 '%d todos are in hand elsewhere and are nobody else\'s to start — `bin/cli todo:list`.',
@@ -227,7 +227,7 @@ final class TodoNext
         // reads that as "nothing else happens". Its own claim is not one of
         // them: a session that counts itself among the others would read one
         // claim as two sessions at work.
-        $inHand = count(Todo::held()) - ($branch === '' ? 0 : 1);
+        $inHand = count(Todo::branchesInHand()) - ($branch === '' ? 0 : 1);
         if ($inHand > 0) {
             $meta[] = $inHand . ' in hand elsewhere — `bin/cli todo:list`';
         }

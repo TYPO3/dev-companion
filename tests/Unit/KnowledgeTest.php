@@ -108,7 +108,7 @@ final class KnowledgeTest extends TestCase
 
     #[Decision('D-VER-005')]
     #[Test]
-    public function aBoundSectionIsKeptOnTheMajorItHoldsFor(): void
+    public function aBoundSectionIsKeptOnTheMajorItAppliesTo(): void
     {
         $this->useCorpus(['extension/testing/bound' => <<<'MD'
             # Bound
@@ -189,7 +189,7 @@ final class KnowledgeTest extends TestCase
     public function aDeclarationBelowTheFirstLineOfContentBindsNothing(): void
     {
         // The declaration has one place, so a reader never has to search a
-        // section for the range it holds on. A sentence that happens to start
+        // section for the range it is true on. A sentence that happens to start
         // that way stays prose — `D-VER-005`.
         $this->useCorpus(['extension/testing/loose' => <<<'MD'
             # Loose
@@ -521,9 +521,9 @@ final class KnowledgeTest extends TestCase
     #[Test]
     public function noProseDocumentDatesAStatementInItsSentence(): void
     {
-        // The same rule VersionsTest holds the hints to. A section can declare
+        // The same rule VersionsTest checks the hints to. A section can declare
         // since/until since `D-VER-005`, and that is the whole of how it says
-        // what it holds for. A version inside the sentence is still invisible
+        // what it is true for. A version inside the sentence is still invisible
         // to the filter, so it reaches a caller on any branch. That is how
         // "Since TYPO3 v14.1 a label marked that way raises an
         // E_USER_DEPRECATED" answered a 13.4 question, a sentence the bound
@@ -578,7 +578,7 @@ final class KnowledgeTest extends TestCase
         // a confident three quarters of the query terms. "content", "structure"
         // and "element" are everywhere, and every term counted the same. The
         // subject now lives in the hint corpus rather than in prose, and the
-        // weights are the same weights. So the case asks the corpus that holds
+        // weights are the same weights. So the case asks the corpus that has
         // the answer.
         $result = Hints::find([], 'site set settings definitions', 6);
 
@@ -655,7 +655,7 @@ final class KnowledgeTest extends TestCase
         // D-KNW-111. Two sessions read the guides list, saw no name for the
         // changelog and assembled the conventions from the core checkout. The
         // rules sat in the page named for commit messages. The split pays only
-        // if the changelog query still lands, so this holds both ends. The page
+        // if the changelog query still lands, so this test checks both ends. The page
         // carries its own id, and a backport question reaches it.
         self::assertContains(
             'core/contribution/changelog',
@@ -681,7 +681,7 @@ final class KnowledgeTest extends TestCase
         // D-KNW-132. The rule was reachable from a question about the directory
         // and from nothing a session that writes the file asks. So it arrived
         // after the file had gone into the release under development. This
-        // holds both queries and both surfaces, because the words of its own
+        // covers both queries and both surfaces, because the words of its own
         // body are what reach the section.
         foreach (['write a changelog entry for a bugfix', 'add a changelog file'] as $query) {
             self::assertContains(
@@ -746,7 +746,7 @@ final class KnowledgeTest extends TestCase
         // form and wrapped every code block in raw <pre>. Nothing here said
         // which markup the field renders. That is a hedge for one line it could
         // have heard. The markup is what that session could not derive at all,
-        // so it is the end the query holds at.
+        // so it is the end the query ends at.
         $matches = Documents::search('does a forge issue description render textile or markdown');
 
         self::assertContains('core/contribution/reporting-an-issue', array_column($matches, 'id'));
@@ -1031,7 +1031,7 @@ final class KnowledgeTest extends TestCase
 
     /**
      * R-KNW-057. The three reads around the same push. Where this checkout
-     * sends it, whether the refspec holds from a worktree, and what the state
+     * sends it, whether the refspec applies from a worktree, and what the state
      * of the issue behind it means. One test rather than three, because they
      * are three aspects of the step the skill calls irreversible.
      */
@@ -1062,7 +1062,7 @@ final class KnowledgeTest extends TestCase
 
     /**
      * The same asymmetry from the read side, which no requirement names and
-     * which nothing here held. A core clone fetches the mirror and pushes the
+     * which nothing here checked. A core clone fetches the mirror and pushes the
      * review server. So `git fetch origin refs/changes/…` reports a ref that
      * does not exist in the one checkout whose push would reach it. `D-SKL-021`
      * measured the two fetches, and `feedback/2026-08-13-214838` is the session
@@ -1082,7 +1082,7 @@ final class KnowledgeTest extends TestCase
         // The date is the half `feedback/2026-08-24-183447` names as what made
         // it trust the page over its own habit with no test of the claim. A
         // rule it could have been wrong about, with the day somebody was not.
-        self::assertStringContainsString('Measured on 2026-08-05', $fetch, 'the claim no longer says when it held');
+        self::assertStringContainsString('Measured on 2026-08-05', $fetch, 'the claim no longer says when it was true');
         self::assertStringContainsString('refs/changes/02/95102/2', $fetch, 'nothing says which ref was measured');
     }
 
@@ -1093,7 +1093,7 @@ final class KnowledgeTest extends TestCase
      * contribution guide's own cherry-pick page. That runs after `git reset
      * --hard origin/main` and writes somebody else's patch onto the branch that
      * tracks the core. `feedback/2026-08-24-183447` used the branch form, the
-     * https URL and the undo, and nothing here held any of the three.
+     * https URL and the undo, and nothing here checked any of the three.
      */
     #[Decision('D-SKL-041')]
     #[Test]
@@ -1149,7 +1149,7 @@ final class KnowledgeTest extends TestCase
         self::assertStringContainsString('comment on the change', $foreign);
         // The same rule as the fetch direction above. A claim measured on a day
         // says which day, so the next session can be wrong about it on purpose.
-        self::assertStringContainsString('Measured on 2026-08-27', $foreign, 'the claim does not say when it held');
+        self::assertStringContainsString('Measured on 2026-08-27', $foreign, 'the claim does not say when it was true');
     }
 
     #[Decision('D-ANS-037')]
@@ -1259,7 +1259,7 @@ final class KnowledgeTest extends TestCase
         self::assertSame(0, $result->data['matchCount']);
         self::assertSame(Scope::Core->value, $result->data['scope']);
         self::assertSame([], $result->data['withheldDocuments'], 'nothing was withheld, so nothing was left out for the boundary');
-        self::assertStringNotContainsString('holds outside the core', $result->text);
+        self::assertStringNotContainsString('is true outside the core', $result->text);
         self::assertStringContainsString('No knowledge section matched', $result->text);
         self::assertStringContainsString('This knowledge base covers:', $result->text);
         self::assertStringContainsString('ask again with the one that narrows best', $result->text);
@@ -1295,7 +1295,7 @@ final class KnowledgeTest extends TestCase
         // A section is a cut of the page whether or not it is the right cut.
         // The rank half of this report is
         // aQueryForTheChangelogObligationReachesTheSectionThatStatesIt. This
-        // holds that the rest of the page is reachable either way, because the
+        // checks that the rest of the page is reachable either way, because the
         // next question is regularly in it.
         self::assertNotSame([], $search->data['matches']);
 
@@ -1579,7 +1579,7 @@ final class KnowledgeTest extends TestCase
     }
 
     /**
-     * The words a patch author holds reach the changelog obligation.
+     * The words a patch author has reach the changelog obligation.
      *
      * `feedback/2026-08-07-132446` asked twice and got `Release Targets` both
      * times, from a section that never uses the word in that sense. The section
@@ -1660,14 +1660,14 @@ final class KnowledgeTest extends TestCase
     }
 
     /**
-     * The two wrong moves this document exists to stop, held as sentences.
+     * The two wrong moves this document exists to stop, checked as sentences.
      *
      * A session asked for one query, got both sections back, and reports that
      * each of them stopped an action already in flight. An `Important-*.rst`
      * written "to be safe", and the release targets about to come off `git
      * branch -r` (`D-ANS-058`).
      *
-     * The obligation itself has two holds, the rank test above and the section
+     * The obligation itself has two checks, the rank test above and the section
      * lead it asserts. What rested on nobody's rewrite is the half that says
      * what a reviewer may not demand. And the half that says the checkout does
      * not answer the branch question — `D-KNW-111`.
@@ -1824,7 +1824,7 @@ final class KnowledgeTest extends TestCase
         // Neither the query the report made nor the one that replaced it. The
         // first came back cut and reaches `The Pre-Commit Hook` whole, and the
         // second reaches the section the install symptoms moved into
-        // (`D-ANS-102`). This holds the rule rather than any of those calls. A
+        // (`D-ANS-102`). This test checks the rule rather than any of those calls. A
         // section this tool had to cut carries the way to the rest of the page.
         // `Common Commands` is the one that is still longer than the budget.
         $result = Registry::call('typo3_script_lookup', [
@@ -1850,7 +1850,7 @@ final class KnowledgeTest extends TestCase
      * one heading do not make ambiguous.
      *
      * The query is that report's with a word more, because its own reaches one
-     * document and gets the page instead (`D-ANS-076`). This holds the answer
+     * document and gets the page instead (`D-ANS-076`). This test checks the answer
      * that really is a cut: two pages, part of each.
      */
     #[Decision('D-ANS-070')]
@@ -1893,7 +1893,7 @@ final class KnowledgeTest extends TestCase
      * Which of the two moves with every change to the corpus, because a term's
      * weight comes from the sections in front of the query. `D-KNW-095`,
      * `D-KNW-111`, `D-KNW-129`, `D-KNW-132` and `D-DOC-070` each moved it. So
-     * the test holds the half it always held: the cut spans more than one page
+     * the test checks the half it always checked: the cut spans more than one page
      * and the changelog page is in it.
      */
     #[Decision('D-ANS-076')]
@@ -2004,7 +2004,7 @@ final class KnowledgeTest extends TestCase
         ]);
 
         // The two rank close, and which comes first moves with a sentence in
-        // either. What the case holds is that both match.
+        // either. What the case checks is that both match.
         self::assertEqualsCanonicalizing(
             ['The Trailers A Core Commit Carries', 'What The Commit Hook Writes'],
             $reported->data['matchedHeadings'],
@@ -2072,11 +2072,11 @@ final class KnowledgeTest extends TestCase
      * section this corpus returns, and it carries no heading.
      *
      * It gets its name for what it is rather than a drop, which the second call
-     * holds. The first matched the first section alone, and a page has one such
+     * checks. The first matched the first section alone, and a page has one such
      * section, so `D-ANS-101`'s floor makes that answer the cut.
      *
      * Both queries differ from the ones that session sent, because the page
-     * grew three sections in `D-KNW-122`. This holds the shape they went out
+     * grew three sections in `D-KNW-122`. This test checks the shape they went out
      * for, a first section matched alone and one matched beside one heading.
      */
     #[Decision('D-ANS-101')]
@@ -2186,7 +2186,7 @@ final class KnowledgeTest extends TestCase
 
         self::assertSame(0, $result->data['matchCount']);
         self::assertSame(['core/contribution/gerrit-workflow'], array_column($result->data['withheldDocuments'], 'id'));
-        self::assertStringContainsString('No section that holds outside the core matched', $result->text);
+        self::assertStringContainsString('No section that is true outside the core matched', $result->text);
     }
 
     /**
@@ -2240,7 +2240,7 @@ final class KnowledgeTest extends TestCase
      * The four vocabularies are one now, the `Scope` enum. `D-KNW-003` is where
      * the last of them stood apart and `D-KNW-005` where it went.
      *
-     * This is what holds it to one. Every scope written anywhere in the corpus
+     * This is what limits it to one. Every scope written anywhere in the corpus
      * has to be a case of it, and a statement may not claim `uncertain`. That
      * belongs to a path nothing placed rather than to a sentence somebody
      * wrote.
@@ -2273,7 +2273,7 @@ final class KnowledgeTest extends TestCase
     }
 
     /**
-     * A suite that takes its file list from git carries the condition it holds
+     * A suite that takes its file list from git carries the condition it applies
      * under, wherever an answer recommends it.
      *
      * `cglGit` reports SUCCESS with no file read when it runs from a git
@@ -2281,14 +2281,14 @@ final class KnowledgeTest extends TestCase
      * and `runTests.sh` mounts the checkout alone. A worktree keeps its gitdir
      * outside that mount, and an empty list is "all is well" to the script. A
      * false green is the one failure a session that reads cannot see. So the
-     * entry that offers the command says where it does not hold. In the same
+     * entry that offers the command says where it is not true. In the same
      * entry, because nothing carries a caller from one to the next —
      * `D-KNW-036`.
      */
     #[Requirement('R-KNW-049')]
     #[Decision('D-KNW-036')]
     #[Test]
-    public function aSuiteThatAsksGitForItsFilesNamesWhereItDoesNotHold(): void
+    public function aSuiteThatAsksGitForItsFilesNamesWhereItDoesNotApply(): void
     {
         $unqualified = [];
         foreach (Finder::create()->files()->in(Paths::knowledge())->name('*.json') as $file) {
@@ -2312,18 +2312,18 @@ final class KnowledgeTest extends TestCase
             }
         }
 
-        self::assertSame([], $unqualified, 'a git-driven suite is recommended without the condition it holds under');
+        self::assertSame([], $unqualified, 'a git-driven suite is recommended without the condition it applies under');
     }
 
     /**
-     * The invocation notes say what a checkout has to hold before any suite
+     * The invocation notes say what a checkout has to contain before any suite
      * runs, and name the command that puts it there.
      *
      * `runTests.sh` mounts the started-from directory alone, so a suite finds
      * the `vendor/` of that directory or none at all. A git worktree has none,
      * and the run stops at `bin/phpunit: not found`, which names phpunit rather
      * than the directory. The note carries the symptom for that reason. It sits
-     * under `preconditions` rather than in one suite entry, because it holds
+     * under `preconditions` rather than in one suite entry, because it applies
      * for every suite the script offers. A caller reads it before the choice of
      * one, which is where `typo3_test_run_guide` prints it (`D-AUD-009`).
      */
@@ -2405,7 +2405,7 @@ final class KnowledgeTest extends TestCase
         self::assertStringContainsString('whole suite', $e2e, 'the e2e entry does not say what a narrow change costs');
         // The script forwards a spec path on the majors that carry
         // 4d2b838490, so the entry names what to read rather than a claim
-        // that holds on one branch — D-KNW-162.
+        // that is true on one branch — D-KNW-162.
         self::assertStringContainsString('PLAYWRIGHT_TEST_ARGS', $e2e, 'the e2e entry names nothing to read in the script');
         $targeted = static fn(int $major): bool => str_contains(
             Registry::call('typo3_hint_lookup', ['id' => 'browser-tests', 'targetVersion' => $major . '.0'])->text,
@@ -2436,7 +2436,7 @@ final class KnowledgeTest extends TestCase
      * set, which the note beside it read as covering exactly this.
      *
      * The note names the cleanup rather than its outcome, because the outcome
-     * holds for the run that reaches it and for no other. A run killed earlier
+     * is true for the run that reaches it and for no other. A run killed earlier
      * leaves both containers up and in service. A session read the unqualified
      * sentence as "the instance is gone" while it still answered
      * (`feedback/2026-08-24-225044`). So the notes carry how to read what runs

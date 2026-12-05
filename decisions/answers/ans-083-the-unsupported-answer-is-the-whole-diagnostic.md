@@ -39,7 +39,7 @@ was after.
   of reach because there is no installation to run it in.
 - `Result\Unsupported` already records why the data moved. `searched` and
   `misconfiguration` are in the payload because "a caller just told that nothing
-  could be asked is the one least able to guess that a second tool holds the way
+  could be asked is the one least able to guess that a second tool has the way
   out". The fields moved and the sentence that names the second tool stayed.
 - `D-ANS-005` put the distinction the skill step exists for into that same
   answer. `cause` is `no-installation`, `misconfigured` or
@@ -48,14 +48,14 @@ was after.
   its way to that.
 - `D-ANS-061` decided from the other side that `typo3_server_scope` named in an
   answer is not the lever, on three sessions that never called it.
-  `GerritTest::aNamedChangeIsHandedTheWorkflowsThatOwnIt` holds the name out of
+  `GerritTest::aNamedChangeIsHandedTheWorkflowsThatOwnIt` keeps the name out of
   that answer. This is the first session on record that did call it, and the
   cost is what it reports.
 - `D-SKL-034` took a duplicate call on the second **Assumed** that it is cheap.
   That is "measured as a count and not against what a session gives up for it".
   This is that measurement, for a different step.
 - What the repository budgets today is the initialize instructions, at 2,048
-  characters — `R-ANS-013`. Nothing holds a tool answer to anything.
+  characters — `R-ANS-013`. Nothing limits a tool answer to anything.
 - The corpus: 20 open feedback, all from one build in
   `/home/benji/projects/site-demo`, and three of them measure payload rather
   than calls. `feedback/2026-08-17-212300` reports `availableHints` at 78% of
@@ -75,7 +75,7 @@ was after.
   a skip condition widened by appetite: the answer the step asks for arrived
   somewhere else and the skill was never read again.
 - **Rejected: a smaller `typo3_server_scope` with the sentence kept.** A pointer
-  to something the caller already holds costs a round trip whatever the answer
+  to something the caller already has costs a round trip whatever the answer
   weighs. The round trip is what `D-FBK-027` measures a tool by.
 - **Not decided here: what an always-attached block costs across the server.**
   That is the series' question rather than this feedback's. `D-FBK-021` is why
@@ -85,8 +85,8 @@ was after.
 ## Assumed
 
 - The three causes are the whole of the unanswerable cases.
-  `ToolContractTest::onlyOneClassBuildsTheUnsupportedAnswer` holds that from the
-  other side.
+  `ToolContractTest::onlyOneClassBuildsTheUnsupportedAnswer` checks that from
+  the other side.
 - A caller reads the fields under `unsupported` rather than the sentence beside
   them. `D-ANS-005` assumes it and a client met the shape on 2026-08-04.
 - What the call cost is the size of the answer rather than the call. It comes

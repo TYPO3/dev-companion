@@ -102,8 +102,8 @@ question.
 
 The step exists and a measure of the method preceded it, against a fixture
 repository with six branch shapes and this repository's own. The run's report
-holds. `git cherry` calls a squash-merged branch's commits outstanding, and what
-the branch is behind on dominates an unrestricted two-dot diff. The diff
+stands. `git cherry` calls a squash-merged branch's commits outstanding, and
+what the branch is behind on dominates an unrestricted two-dot diff. The diff
 restricted to the files the branch touches answers both correctly.
 
 **What the run did not report is that only its empty answer settles anything.**

@@ -63,12 +63,12 @@ final class EntryLookup
         $tests = Entries::testsNaming($classes);
         if ($tests !== []) {
             Voice::heading($output, sprintf(
-                '%d test classes name it, holding %d entries between them',
+                '%d test classes name it, containing %d entries between them',
                 count($tests),
                 count(array_unique(array_merge(...array_values($tests)))),
             ));
             foreach ($tests as $test => $ids) {
-                // The ids where a reader can hold them, the count where a
+                // The ids where a reader can take them in, the count where a
                 // hundred of them would be the whole answer's length. What a
                 // long one says is how much rides on the class, and the entries
                 // themselves are what the failure prints.

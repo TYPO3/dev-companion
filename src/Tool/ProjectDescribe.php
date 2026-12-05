@@ -50,7 +50,7 @@ final class ProjectDescribe extends ReadOnlyTool
      *
      * A const because it is also where the answer stops to be about this
      * repository. The corpus is the same in every answer and each entry says
-     * for itself which kind of checkout it holds for. So a test that reads the
+     * for itself which kind of checkout it is true for. So a test that reads the
      * part about the caller's own project splits the text here.
      */
     public const GUIDES_INTRO = 'Whole procedures this server carries, each one typo3_rule_lookup with that '
@@ -113,7 +113,7 @@ final class ProjectDescribe extends ReadOnlyTool
                 'properties' => [
                     'floor' => Schema::string('The lowest PHP phpConstraint admits, as major.minor. What the project promises to run on, and the number to compare its own commands with.'),
                     'coreFloor' => Schema::nullableString('The same, read off corePhpConstraint. Null where the tool found no core package to read one from.'),
-                    'againstCore' => Schema::nullable(['type' => 'string', 'enum' => [Project::BELOW, Project::SAME, Project::ABOVE], 'description' => 'Where floor sits against coreFloor. below: the project declares support for a PHP its own installed core refuses, so the promise cannot hold. same: it declares what the core requires. above: it declares more than the core needs, which is a range the project narrowed itself and can widen without a change to a dependency. Null where coreFloor is.']),
+                    'againstCore' => Schema::nullable(['type' => 'string', 'enum' => [Project::BELOW, Project::SAME, Project::ABOVE], 'description' => 'Where floor sits against coreFloor. below: the project declares support for a PHP its own installed core refuses, so the promise cannot contain. same: it declares what the core requires. above: it declares more than the core needs, which is a range the project narrowed itself and can widen without a change to a dependency. Null where coreFloor is.']),
                     'inEnvironment' => Schema::nullable(['type' => 'string', 'enum' => [Project::BELOW, Project::SAME, Project::ABOVE], 'description' => 'Where the PHP environment.php states sits against floor. same: the declared floor is the version the commands run on. above: the environment runs higher, so the floor is a version nothing configured here ever executes — a claim no check tests. below: the environment runs a PHP the project says it does not support. Null where there is no environment or it states no version. The comparison takes the floors alone, so a version over what the constraint\'s own upper bound allows reads here like one inside it.']),
                     'bound' => Schema::nullableString('installedPhpBound as major.minor, which is the depth the environment states its own version at. Null where the install bounds nothing.'),
                     'environmentAgainstBound' => Schema::nullable(['type' => 'string', 'enum' => [Project::BELOW, Project::SAME, Project::ABOVE], 'description' => 'Where the PHP environment.php states sits against bound. It is the only one of these three that says whether a command runs at all rather than what it runs on. below: every command in the list below aborts in Composer\'s platform check before its own tool starts, whatever runs says about it. The check then has to run somewhere else. same or above: nothing in that file stops them. Null where there is no bound to clear, or no environment that states the version that would clear it. Where this repository configures no environment, the shell you run them in is the interpreter and nothing here reads it.']),
@@ -180,7 +180,7 @@ final class ProjectDescribe extends ReadOnlyTool
                 'key' => Schema::string(),
                 'path' => Schema::string('Relative to the project root.'),
                 'origin' => ['type' => 'string', 'enum' => ['project', 'third-party', 'fixture'], 'description' => 'project: inside the repository, so what it works on. third-party: installed as a dependency. fixture: shipped by the repository\'s test setup, below a Tests/ directory, so it exists for a suite to load rather than for development.'],
-                'deprecatedFiles' => Schema::listOf(Schema::deprecatedFile(), 'The files this extension ships that the core no longer reads, or stops to read, each with what the shipped file costs. Read for an extension of origin project alone and empty for the others, whose files are their own maintainer\'s. The check reads four predicates, each off the extension\'s own tree: ext_tables.php, ext_emconf.php, ext_icon.svg/.png/.gif and the two ext_typoscript_*.txt. An empty list says none of the four holds, not that the extension is ready for the next major. It reads nothing else it ships for a deprecation, and typo3_changelog_lookup answers that. typo3_extension_describe is the same verdict beside everything else that extension registers.'),
+                'deprecatedFiles' => Schema::listOf(Schema::deprecatedFile(), 'The files this extension ships that the core no longer reads, or stops to read, each with what the shipped file costs. Read for an extension of origin project alone and empty for the others, whose files are their own maintainer\'s. The check reads four predicates, each off the extension\'s own tree: ext_tables.php, ext_emconf.php, ext_icon.svg/.png/.gif and the two ext_typoscript_*.txt. An empty list says none of the four contains, not that the extension is ready for the next major. It reads nothing else it ships for a deprecation, and typo3_changelog_lookup answers that. typo3_extension_describe is the same verdict beside everything else that extension registers.'),
             ], ['key', 'path', 'origin', 'deprecatedFiles']), 'Extensions that are not TYPO3 system extensions. Read from Composer\'s installed metadata, so where installed is false this is empty because nothing sits installed rather than because the repository has none.'),
             'sites' => Schema::listOf(Schema::object([
                 'identifier' => Schema::string(),
@@ -203,7 +203,7 @@ final class ProjectDescribe extends ReadOnlyTool
                 'runs' => ['type' => 'string', 'enum' => ['check', 'change', 'unknown'], 'description' => 'What a run does to the sources, read off the body rather than measured by a run. check: it reports and hands the code back as it was, so a task told not to change files can run it. It may still write a cache of its own. change: it rewrites something. unknown: the body does not say, which is what a test suite is, because it runs the project\'s own code.'],
                 'runThrough' => Schema::nullableString('The command this repository\'s own contract runs this one through instead, where it has one — the reason it is here rather than the declaration. A core checkout answers it on every npm script, because the core drives them through Build/Scripts/runTests.sh. That script supplies the PHP version and the database service a direct npm call does not, and the core\'s own AGENTS.md forbids the direct route. Null everywhere else, which means the declared command is the supported route.'),
             ], ['command', 'source', 'invocation', 'declares', 'runs', 'runThrough']), 'What this repository declares. A check that is not here does not exist here.'),
-            'uncheckedKinds' => Schema::listOf(Schema::string(), 'Kinds of file this project\'s own packages ship that no declared command names a checker for — "CSS", "PHP", "Sass", "TypeScript", "XLIFF". It says what is not covered and never what to add: which standards a repository holds itself to are its own. Read off the checkers named in the declared bodies. So a tool this server does not know contributes no coverage, and the list may name a kind that something unrecognised does check. JavaScript is never listed, because a .js a package ships is as often build output or a vendored library as source.'),
+            'uncheckedKinds' => Schema::listOf(Schema::string(), 'Kinds of file this project\'s own packages ship that no declared command names a checker for — "CSS", "PHP", "Sass", "TypeScript", "XLIFF". It says what is not covered and never what to add: which standards a repository contains itself to are its own. Read off the checkers named in the declared bodies. So a tool this server does not know contributes no coverage, and the list may name a kind that something unrecognised does check. JavaScript is never listed, because a .js a package ships is as often build output or a vendored library as source.'),
             'patches' => Schema::listOf(Schema::object([
                 'package' => Schema::string('The dependency being patched.'),
                 'description' => Schema::string('What the patch is for, where composer.json says.'),
@@ -515,7 +515,7 @@ final class ProjectDescribe extends ReadOnlyTool
             }
         }
         if (!$found) {
-            $lines[] = '- None: not one of the four predicates holds in any of them.';
+            $lines[] = '- None: not one of the four predicates is true in any of them.';
         }
         $lines[] = 'Four predicates are checked, each off the extension\'s own tree: ext_tables.php, '
             . 'ext_emconf.php, ext_icon.svg/.png/.gif, and ext_typoscript_setup.txt beside '
@@ -566,7 +566,7 @@ final class ProjectDescribe extends ReadOnlyTool
      * What the opening line says about the second PHP, beside the declared one.
      *
      * Beside rather than instead. The constraint is what the project accepts
-     * and the environment is what it gets. A review that holds the first
+     * and the environment is what it gets. A review that uses the first
      * against the interpreter its own shell happens to have has compared two
      * machines. Empty where there is one machine, so the line an ordinary
      * project answers with does not change.
@@ -783,7 +783,7 @@ final class ProjectDescribe extends ReadOnlyTool
     /**
      * Where the commands just listed run, which the list itself never said.
      *
-     * `skills/base.md` sends every task to run the checks this list holds. A
+     * `skills/base.md` sends every task to run the checks this list contains. A
      * declared `composer test:unit` on the caller's own shell in a
      * containerised project is a different interpreter from the one the project
      * builds for. That is the finding `feedback/2026-07-31-193611` reported as

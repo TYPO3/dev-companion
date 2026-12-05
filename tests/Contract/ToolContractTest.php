@@ -27,7 +27,7 @@ use TYPO3\DevCompanion\Upkeep\ToolCalls;
  *
  * That is where the unanswerable paths stand, and it is all `D-DIS-012` has.
  * Which driver left a schema question unanswerable needs a MySQL installation
- * with its server stopped, which no environment here holds.
+ * with its server stopped, which no environment here contains.
  */
 #[Requirement('R-ANS-003')]
 #[Requirement('R-GUI-002')]
@@ -153,7 +153,7 @@ final class ToolContractTest extends TestCase
      * composes the call sees two plain optional arguments (`D-ANS-012`). The
      * answer was to keep the keyword and state the rule where the caller writes
      * the call. The descriptions are on the wire in `tools/list`, which is why
-     * this holds them rather than the reference alone — `D-ANS-054`.
+     * this test checks them rather than the reference alone — `D-ANS-054`.
      */
     #[Decision('D-ANS-012')]
     #[Decision('D-ANS-054')]
@@ -194,7 +194,7 @@ final class ToolContractTest extends TestCase
                 'typo3_ter_lookup',
             ],
             $declaring,
-            'the input-side alternatives this holds are not the ones that exist',
+            'the input-side alternatives this test checks are not the ones that exist',
         );
     }
 
@@ -206,7 +206,7 @@ final class ToolContractTest extends TestCase
      * declared in a second tool is also that entry's third **Wrong if**. So a
      * session that means to try one deletes this case and says so.
      *
-     * Output schemas are not held here, because every union in them is a
+     * Output schemas are not checked here, because every union in them is a
      * nullable field rather than an alternative a caller has to produce.
      */
     #[Decision('D-ANS-017')]
@@ -279,7 +279,7 @@ final class ToolContractTest extends TestCase
         self::assertSame(
             ['typo3_issue_report_guide', 'typo3_commit_message_guide'],
             $declaring,
-            'the input-side anyOf this holds are not the ones that exist',
+            'the input-side anyOf this test checks are not the ones that exist',
         );
     }
 
@@ -610,7 +610,7 @@ final class ToolContractTest extends TestCase
     }
 
     /**
-     * Every tool, on a hit and on a miss. The shape has to hold for both, since
+     * Every tool, on a hit and on a miss. The shape has to be true for both, since
      * a miss is where a client is most likely to look at the data.
      *
      * The table is `Upkeep\ToolCalls`, because `bin/cli tools:record` drives

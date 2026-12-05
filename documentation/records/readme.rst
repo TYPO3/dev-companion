@@ -66,7 +66,7 @@ The command prints one todo. It does not print the queue, or everything that
 nothing has answered for. Context is not free: a session that gets all of it
 reads for ten minutes and then starts from a summary of what it read.
 
-A todo is due when both of these hold:
+A todo is due when both of these are true:
 
 * **The clock has come round.** The ``every:`` of the todo says when, as
   ``session`` or as a number of days. So five sessions in one afternoon do not
@@ -81,7 +81,7 @@ todo to say so.
 
 Each unresolved entry gets a judgement from the sighting. That judgement is a
 todo that takes it on, or a ``judged:`` date that says it stays as it is. The
-sighting does not do the work itself. The queue holds the work.
+sighting does not do the work itself. The queue contains the work.
 
 The queue comes first
 ---------------------
@@ -148,7 +148,7 @@ group boundary did it before.
 
 Until 2026-08-02 the sighting gave out five feedback at a time. ``D-FBK-012``
 cut that number: it served a reader who could find the judgements only in the
-commit that made them. ``decisions/`` now holds those judgements instead.
+commit that made them. ``decisions/`` now contains those judgements instead.
 
 A ``bin/cli todo:sync`` wrote cards until 2026-08-14. A pre-commit hook ran it
 on any commit that touched ``feedback/``. Both went with the write that made
@@ -226,7 +226,7 @@ each one:
 2. The task finds one gap: an answer that is missing, wrong or unhelpful, with
    proof.
 3. The session records the gap as one feedback, in ``feedback/``.
-4. A later session settles it: the change, and the check that holds it, in
+4. A later session settles it: the change, and the test that checks it, in
    ``requirements/`` or ``decisions/``.
 5. The next task verifies what changed, and the loop starts again.
 
@@ -250,7 +250,7 @@ Name them in the commit body.
 The archive
 -----------
 
-Nobody deletes a feedback anywhere. A feedback holds a session's report about
+Nobody deletes a feedback anywhere. A feedback contains a session's report about
 this server. It says which skill activated and which calls the task needed. It
 says what the session had to establish instead, from the checkout or from its
 own knowledge. Nothing else in the repository has that evidence about this
@@ -285,12 +285,12 @@ produced an entry. :doc:`writing-a-requirement` and :doc:`writing-a-decision`
 say how to write each one.
 
 * ``requirements/`` — what must be true from now on. A feedback is a question.
-  The requirement it established has to hold while everything around it changes.
-  So the requirement names what holds it to that: a test, or ``not guarded``.
+  The requirement it established has to stay true while everything around it changes.
+  So the requirement names what keeps it true: a test, or ``untested``.
 
   An accepted requirement that nobody has implemented yet is in the same
   directory, marked **open**: decided and not done. Add the entry in the commit
-  that works the feedback off. The test declares the entry it holds with
+  that works the feedback off. The test declares the entry it checks with
   ``#[Requirement]``, and ``bin/cli requirements:cover`` writes that into the
   entry. So the two get their names in one commit and in one place. An entry
   goes only when somebody withdraws the requirement.
@@ -327,8 +327,7 @@ say how to write each one.
 Unresolved entries
 ------------------
 
-The three states that mean unfinished are legitimate. A principle no test can
-hold is not a defect. Neither is a decision that nothing has come back about. So
+The three states that mean unfinished are legitimate. A principle no test can check is not a defect. Neither is a decision that nothing has come back about. So
 no check may fail on them, and for that reason nothing read them for as long as
 they existed.
 
@@ -341,7 +340,7 @@ declares it serves.
 
 ``unresolved:list`` names the oldest open decision too, as the one the
 repository has moved furthest away from. It names the oldest that nobody has
-been back to and that no test holds.
+been back to and that no test checks.
 
 An entry on that list is no problem. An entry with no todo and no ``judged:``
 date is a decision nobody has taken. A session makes that decision. It writes a

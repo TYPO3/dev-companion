@@ -269,13 +269,13 @@ final class LabelSearchTest extends TestCase
      * The guessed path of `feedback/2026-08-24-225129`: there is no Wizard.xlf,
      * and the file the session was after is Wizards/general.xlf. Every word
      * came back at 0, which is what a misspelt word comes back as. So the
-     * session read "this resource holds no such label" and wrote one —
+     * session read "this resource contains no such label" and wrote one —
      * `D-ANS-016`.
      */
     #[Requirement('R-ANS-006')]
     #[Decision('D-ANS-016')]
     #[Test]
-    public function aResourceHoldingNothingNamesTheResourcesThatDo(): void
+    public function aResourceContainingNothingNamesTheResourcesThatDo(): void
     {
         $this->consoleThatPrints($this->wizardLabels());
 
@@ -299,24 +299,24 @@ final class LabelSearchTest extends TestCase
             $result->text,
         );
         self::assertStringContainsString(
-            "The resources that do hold one:\n- EXT:backend/Resources/Private/Language/Wizards/general.xlf",
+            "The resources that do contain one:\n- EXT:backend/Resources/Private/Language/Wizards/general.xlf",
             $result->text,
         );
         self::assertStringContainsString('A path that exists nowhere answers exactly like', $result->text);
         // The sentence the session acted on. Every word at 0 inside a resource
-        // that holds nothing is not a fact about the words.
+        // that contains nothing is not a fact about the words.
         self::assertStringNotContainsString('ask again with the one that narrows best', $result->text);
     }
 
     /**
-     * A resource that holds part of the query is a resource that exists, so the
+     * A resource that contains part of the query is a resource that exists, so the
      * listing that replaces a guessed path would be noise. The word it does not
      * reach is still the filter's work, which is the sentence that stays —
      * `D-ANS-016`.
      */
     #[Decision('D-ANS-016')]
     #[Test]
-    public function aResourceHoldingPartOfTheQueryIsNotReplacedByAListing(): void
+    public function aResourceContainingPartOfTheQueryIsNotReplacedByAListing(): void
     {
         $this->consoleThatPrints($this->wizardLabels());
 
@@ -331,7 +331,7 @@ final class LabelSearchTest extends TestCase
             $result->data['termCountsWithoutTheNarrowing'],
         );
         self::assertStringContainsString('Narrowed to that resource', $result->text);
-        self::assertStringNotContainsString('The resources that do hold one', $result->text);
+        self::assertStringNotContainsString('The resources that do contain one', $result->text);
         self::assertStringContainsString(
             'Inside extension "backend" and resource "EXT:backend/Resources/Private/Language/Wizards/localization.xlf"'
             . ', on its own, "error" reaches 1 label.',
@@ -344,7 +344,7 @@ final class LabelSearchTest extends TestCase
      * miss that says it is sends the caller to drop a filter that costs it
      * nothing.
      * `PackageSourcesTest::aFilterThatChangedNothingIsNotBlamedForTheMiss`
-     * holds the changelog miss to the same rule.
+     * binds the changelog miss to the same rule.
      */
     #[Decision('D-ANS-016')]
     #[Test]
@@ -363,7 +363,7 @@ final class LabelSearchTest extends TestCase
     }
 
     /**
-     * Where no resource holds one, the empty list is the answer rather than a
+     * Where no resource contains one, the empty list is the answer rather than a
      * withheld field. The caller that reads it stops its search for a path and
      * writes the label. That is the move the reported miss made on a query that
      * did have one.
@@ -371,7 +371,7 @@ final class LabelSearchTest extends TestCase
     #[Requirement('R-ANS-006')]
     #[Decision('D-ANS-016')]
     #[Test]
-    public function aQueryNoResourceHoldsWholeIsToldSo(): void
+    public function aQueryNoResourceContainsWholeIsToldSo(): void
     {
         $this->consoleThatPrints((string) json_encode(['items' => [[
             'resource' => 'EXT:backend/Resources/Private/Language/Wizards/localization.xlf',
@@ -387,7 +387,7 @@ final class LabelSearchTest extends TestCase
         ]);
 
         self::assertSame([], $result->data['resources']);
-        self::assertStringContainsString('No other resource holds one either.', $result->text);
+        self::assertStringContainsString('No other resource contains one either.', $result->text);
     }
 
     /**
@@ -482,7 +482,7 @@ final class LabelSearchTest extends TestCase
             ),
         );
         // The text is what a client that renders it instead of the data shows,
-        // and `resource` is no required key of the record. So this holds both
+        // and `resource` is no required key of the record. So this test checks both
         // halves rather than the schema one of them.
         self::assertStringContainsString(
             "\n  EXT:backend/Resources/Private/Language/locallang_pages_new.xlf",

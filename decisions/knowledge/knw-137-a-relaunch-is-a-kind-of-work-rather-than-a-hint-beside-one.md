@@ -29,7 +29,7 @@ a second place, found by a query nobody made.
 - The session called `typo3_task_guide` twice, both in its first hour, and made
   no hint lookup about the model in five more. The brief is the surface it was
   actually on.
-- The one statement in the checklist that is a claim about TYPO3 holds on both
+- The one statement in the checklist that is a claim about TYPO3 is true on both
   `.checkouts/main` and `.checkouts/13.4`. The `html` element's template is
   `<f:format.raw>{data.bodytext}</f:format.raw>`, so what an import stored is
   what a visitor gets.
@@ -57,6 +57,6 @@ a second place, found by a query nobody made.
   the statements where a symptom finds them after all.
 - The needles reach a task that upgrades code inside an installation rather than
   carries content into one.
-  `KnowledgeTest::aBriefNamingOneKindOfWorkConfirmsThatKindAndNoOther` holds one
-  brief per kind, and the weak needles — legacy, migrate, drupal — are the ones
-  to watch.
+  `KnowledgeTest::aBriefNamingOneKindOfWorkConfirmsThatKindAndNoOther` checks
+  one brief per kind, and the weak needles — legacy, migrate, drupal — are the
+  ones to watch.

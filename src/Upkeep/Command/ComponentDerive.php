@@ -15,7 +15,7 @@ use TYPO3\DevCompanion\Upkeep\Json;
 use TYPO3\DevCompanion\Upkeep\Voice;
 
 /**
- * Where each of a component's classes sits, and which majors it holds on.
+ * Where each of a component's classes sits, and which majors it is true on.
  *
  * Both come out of the compiled `backend.css`, which the core commits on every
  * branch. So one pass reads the four covered majors, and the read is the
@@ -25,7 +25,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  */
 #[AsCommand(
     name: 'components:derive',
-    description: 'write where each component class sits and the majors it holds on, from .checkouts/',
+    description: 'write where each component class sits and the majors it is true on, from .checkouts/',
 )]
 final class ComponentDerive
 {

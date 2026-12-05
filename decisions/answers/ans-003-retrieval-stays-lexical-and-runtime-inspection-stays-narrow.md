@@ -82,13 +82,13 @@ reader.
 
 ## Confirmed on 2026-08-22
 
-Eight readings held the decision and changed nothing in it. Six are the runtime
-half read and answered the other way. The caller's own checkout completed the
-diagnosis, and what it lacked was a sentence rather than a source. The session
-declined a detector because it would key on the wrong signal. Nothing deprecated
-the API; an entry is dead because the path it names is gone. The session
-narrowed what claimed too much instead, and `R-ANS-012` holds the files that
-register when they run.
+Eight readings confirmed the decision and changed nothing in it. Six are the
+runtime half read and answered the other way. The caller's own checkout
+completed the diagnosis, and what it lacked was a sentence rather than a source.
+The session declined a detector because it would key on the wrong signal.
+Nothing deprecated the API; an entry is dead because the path it names is gone.
+The session narrowed what claimed too much instead, and `R-ANS-012` covers the
+files that register when they run.
 
 A session measured the retrieval half on the prose corpus, and the rank was
 right. The page was reachable, and a word with nothing to do with the subject

@@ -28,8 +28,8 @@ than part of its use.
   came out of the wrong one.
 - [`D-AUD-005`](../audience/aud-005-an-exclusion-naming-no-tool-is-reported-and-the-server-starts.md)
   rests on the same word. Its **Wrong if** says an exclusion must never guard "a
-  tool that writes". Under the installation meaning that holds today, under the
-  checkout meaning it does not, and the entry cannot say which it meant.
+  tool that writes". Under the installation meaning that is true today, under
+  the checkout meaning it does not, and the entry cannot say which it meant.
 - [AGENTS.md](../../AGENTS.md) defines the sixth tool verb as "the tool writes
   something" and the `VERBS` list in `ToolNamingTest` repeats it. Neither says
   where, and where is the whole of the distinction.

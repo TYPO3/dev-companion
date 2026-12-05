@@ -145,8 +145,8 @@ final class Channel
      * the path it now has, relative to the project root.
      *
      * Where a feedback stands is what says whether it has an answer, so this is
-     * the whole of its close. The open directory holds the questions, the
-     * archive holds the ones that have an answer. The feedback itself changes
+     * the whole of its close. The open directory contains the questions, the
+     * archive contains the ones that have an answer. The feedback itself changes
      * no further than that. It is a session's report about this server, and the
      * report is what makes the answer readable later.
      */
@@ -641,7 +641,7 @@ final class Channel
      * said a word had gone.
      *
      * The marker stands past the cap rather than inside it, which is where
-     * title() puts its own. The cap is what a session's prose holds to. The
+     * title() puts its own. The cap is what a session's prose is limited to. The
      * marker's characters out of that prose would cut the field twice over in
      * order to say once that it had a cut.
      *
@@ -695,7 +695,7 @@ final class Channel
 
         throw new \InvalidArgumentException(sprintf(
             'The %s carries the frame of the call it arrived in. A parameter closed with a tag named after itself '
-            . 'swallows everything after it, arguments included, so what reached this server is one field holding '
+            . 'swallows everything after it, arguments included, so what reached this server is one field containing '
             . 'the rest of the call. Close every parameter with the closing tag its opening declared and send the '
             . 'call again.',
             $field,

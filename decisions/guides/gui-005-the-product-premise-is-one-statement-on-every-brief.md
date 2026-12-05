@@ -103,7 +103,7 @@ assessment wrong.
   has formed.
 - `typo3_task_guide` gains the shape
   [`R-GUI-006`](../../requirements/guides/gui-006-a-review-is-not-answered-with-a-checklist-for-changing-something.md)
-  demands and the premise falls out with the change checklist. It holds for a
+  demands and the premise falls out with the change checklist. It is true for a
   review more than for a patch, so it would need a place that survives that
   split.
 - A session agrees with the premise and ships a stale asset anyway. Then the

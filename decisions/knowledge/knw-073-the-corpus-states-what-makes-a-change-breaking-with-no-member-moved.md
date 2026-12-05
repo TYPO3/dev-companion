@@ -56,7 +56,7 @@ two questions are a member that moved and a member that did not.
   which is `Howto.rst`'s own wording. The flat sentence beside it is about a
   signature change, where no exemption is on record at all.
 - No count of the sweep reaches the corpus. A hint may state no version, no
-  changelog file and no count taken from a checkout, and `HintsTest` holds it.
+  changelog file and no count taken from a checkout, and `HintsTest` checks it.
   The evidence belongs in a decision, where it carries its date.
 
 ## Assumed

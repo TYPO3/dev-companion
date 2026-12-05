@@ -1,9 +1,9 @@
 ---
 id: R-FBK-007
 title: 'The work already judged comes before judging more'
-status: held
+status: tested
 restsOn: [D-FBK-012, D-FBK-016]
-heldBy:
+testedBy:
   - TodoTest::everyOpenFeedbackIsOnTheBoard
   - TodoTest::everyTodoInAStageSaysWhereItStands
   - TodoTest::theQueueIsReadByPriorityAndThenByAge

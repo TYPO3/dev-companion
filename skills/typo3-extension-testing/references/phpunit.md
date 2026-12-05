@@ -31,8 +31,8 @@ package versions, bootstrap APIs, configuration contents, and commands.
 ## Choose the folders
 
 Keep an established repository layout. Where none exists, `typo3_rule_lookup`
-with `documentId="extension/testing/phpunit"` holds the files, whole. Those are
-`Build/UnitTests.xml`, `Build/FunctionalTests.xml` and the bootstrap beside
+with `documentId="extension/testing/phpunit"` returns the files, whole. Those
+are `Build/UnitTests.xml`, `Build/FunctionalTests.xml` and the bootstrap beside
 each. It says where they sit in a project, and what each needs after you write
 it out.
 

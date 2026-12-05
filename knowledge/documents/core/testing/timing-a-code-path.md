@@ -59,9 +59,9 @@ parent, measured by the same probe in the same instance.
 
 Run the probe on the patch. Then move the checkout to the parent and run it
 again. For a change fetched from the review server the parent is `FETCH_HEAD~1`.
-`git stash` holds the probe while `git switch` moves the tree under it. Run each
-side more than once, because a single run carries the noise of the machine. A
-difference smaller than the spread between two runs of one side is no
+`git stash` contains the probe while `git switch` moves the tree under it. Run
+each side more than once, because a single run carries the noise of the machine.
+A difference smaller than the spread between two runs of one side is no
 difference.
 
 ```bash

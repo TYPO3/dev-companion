@@ -78,7 +78,7 @@ final class InstanceTest extends TestCase
     {
         // It has to be available exactly when the console is not. An
         // installation whose database has no schema still has a version, and
-        // the version is what decides whether an answer holds for it.
+        // the version is what decides whether an answer is true for it.
         Instance::discoverFrom($this->composerProject('vendor', '13.4.33'));
 
         self::assertSame('13.4.33', Instance::typo3Version());
@@ -194,9 +194,9 @@ final class InstanceTest extends TestCase
 
     #[Decision('D-DIS-001')]
     #[Test]
-    public function aMonorepoRootIsCountedBesideThePackagesItHolds(): void
+    public function aMonorepoRootIsCountedBesideThePackagesItContains(): void
     {
-        // A repository that holds extensions rather than is one, and still
+        // A repository that contains extensions rather than is one, and still
         // declares a TYPO3 package type at its root. Nothing in the metadata
         // says the root is a container, so it counts like any other root. But
         // under its own key, and the extension under edit keeps the directory
@@ -227,7 +227,7 @@ final class InstanceTest extends TestCase
         Instance::discoverFrom($root);
 
         // An extension checkout without its dependencies has nothing to answer
-        // from. To say so beats a report of an installation that holds a single
+        // from. To say so beats a report of an installation that contains a single
         // package and no console — `D-DIS-019`.
         self::assertFalse(Instance::isAvailable());
         self::assertSame([], Instance::packages());

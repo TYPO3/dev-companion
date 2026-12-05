@@ -44,7 +44,7 @@ and the measurement it records is that the cost is the ordinary answer there.
   task intents and the core branch of `typo3_task_guide` name `workflow="core"`.
   A core checkout is where a caller is most likely to read one of them.
 - `[SECURITY]` follows the workflow it already followed: refused where the
-  caller says `core`, accepted otherwise, because outside the core nobody holds
+  caller says `core`, accepted otherwise, because outside the core nobody has
   the Security Team's reservation. What changes is that the reservation is now
   opt-in.
 - The inference `D-GUI-002` refused stays refused. The workflow is still an

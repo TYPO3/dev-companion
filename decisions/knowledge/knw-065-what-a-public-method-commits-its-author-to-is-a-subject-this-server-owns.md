@@ -49,8 +49,8 @@ wrote the diff, the tests and the changelog entry.
   narrowed PHP API gets an extension scanner matcher entry". A widened member is
   in neither, and the feedback reports that it read "narrowed" as a word that
   does not cover it.
-- That the core calls a signature change a break because of the subclasses
-  holds, read in `.checkouts/main` at `c71b2bdb2f`.
+- That the core calls a signature change a break because of the subclasses is
+  true, read in `.checkouts/main` at `c71b2bdb2f`.
   `Changelog/14.0/Breaking-106869-RemoveStaticFunctionParameterInAuthenticationService.rst`
   is a parameter change whose affected installations are the services "extending
   or overriding" the method.
@@ -62,7 +62,7 @@ wrote the diff, the tests and the changelog entry.
   final step of the development skill's order and of the core-patch `routing`
   entry in `knowledge/server-scope.json`. So the only statement of the rule
   reaches a session after it has characterised the change.
-- One report from one session. `bin/cli feedback:list` on 2026-08-09 holds 12
+- One report from one session. `bin/cli feedback:list` on 2026-08-09 lists 12
   open feedback, all from `/home/benji/projects/typo3-cms` and all stamped
   within three minutes of each other. Nothing in the archive reports the public
   API surface of the class under edit.
@@ -132,12 +132,12 @@ signature change on a public or protected member as a break on the possibility
 of an override. It needs no demonstrated one. So this is a rule and not a
 consideration. One entry files it against "custom extensions extending the
 method", another calls the affected installations very unlikely and files it
-anyway. The first **Wrong if** does not hold. The one exception is a member
-taken out of the public API. That is an `Important` rather than nothing and is
-the only way such a change reaches a release line.
+anyway. The first **Wrong if** is not true. The one exception is a member taken
+out of the public API. That is an `Important` rather than nothing and is the
+only way such a change reaches a release line.
 
 That the parameter is optional changes nothing is PHP's rule. Nobody owes a
 matcher either way.
 
-The second **Wrong if** held and decided the placement. Keyed on paths, the hint
-displaced a better one out of a brief, so the patterns came off.
+The second **Wrong if** was true and decided the placement. Keyed on paths, the
+hint displaced a better one out of a brief, so the patterns came off.

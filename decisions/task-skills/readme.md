@@ -19,7 +19,7 @@ one is added.
 - [`D-SKL-099`][D-SKL-099] — A document of a review is the report in its own order · 2026-10-26
 - [`D-SKL-100`][D-SKL-100] — The review skills report in one skeleton · 2026-10-26
 - [`D-SKL-101`][D-SKL-101] — A sitepackage has a task skill of its own · 2026-10-26
-- [`D-SKL-098`][D-SKL-098] — An own change the checkout holds is branched without the checkout skill · 2026-10-22
+- [`D-SKL-098`][D-SKL-098] — An own change in the checkout is branched without the checkout skill · 2026-10-22
 - [`D-SKL-097`][D-SKL-097] — A requester's own chain owes the build and the proof, not the ask · 2026-10-21
 - [`D-SKL-095`][D-SKL-095] — The checkout skill knows no worktree tool but git · 2026-10-05
 - [`D-SKL-096`][D-SKL-096] — The precedent passage stays where the finding arises · 2026-10-05
@@ -43,7 +43,7 @@ one is added.
 - [`D-SKL-076`][D-SKL-076] — A description names both jobs a skill's body owns · 2026-08-25
 - [`D-SKL-077`][D-SKL-077] — The crossing out of a review is recognised on the first edit meant to survive · 2026-08-25
 - [`D-SKL-078`][D-SKL-078] — The triage intent matches taking an issue off the tracker · 2026-08-25
-- [`D-SKL-070`][D-SKL-070] — A description is held to a length of its own · 2026-08-24
+- [`D-SKL-070`][D-SKL-070] — A description is limited to a length of its own · 2026-08-24
 - [`D-SKL-071`][D-SKL-071] — A probe is put back to the state it found · 2026-08-24
 - [`D-SKL-072`][D-SKL-072] — A workflow handover names the calls the next order restarts with · 2026-08-24
 - [`D-SKL-073`][D-SKL-073] — A verdict that ends an issue carries the comment that closes it · 2026-08-24
@@ -60,7 +60,7 @@ one is added.
 - [`D-SKL-047`][D-SKL-047] — The Composer root step fetches the installer keys · 2026-08-18
 - [`D-SKL-048`][D-SKL-048] — A build workflow says a symptom is a lookup trigger · 2026-08-18
 - [`D-SKL-049`][D-SKL-049] — The gate at the end of a workflow waits for its corrections · 2026-08-18
-- [`D-SKL-050`][D-SKL-050] — Producing a distribution's content earns a task skill · 2026-08-18 · confirmed
+- [`D-SKL-050`][D-SKL-050] — Producing a distribution's content earns a task skill · 2026-08-18
 - [`D-SKL-051`][D-SKL-051] — A site built from scratch reaches the installation intent · 2026-08-18
 - [`D-SKL-052`][D-SKL-052] — The injected size of a skill is what the retention rule leaves · 2026-08-18
 - [`D-SKL-053`][D-SKL-053] — An absence in the extension answer names the skill that owns it · 2026-08-18
@@ -83,17 +83,17 @@ one is added.
 - [`D-SKL-035`][D-SKL-035] — A new skill is measured against a run without it · 2026-08-12
 - [`D-SKL-036`][D-SKL-036] — A skill runs where the installer put it · 2026-08-12
 - [`D-SKL-033`][D-SKL-033] — Whether a skill is activated is the client's and the model's · 2026-08-11
-- [`D-SKL-034`][D-SKL-034] — A step is skippable on what the session holds · 2026-08-11
+- [`D-SKL-034`][D-SKL-034] — A step is skippable on what the session already has · 2026-08-11
 - [`D-SKL-032`][D-SKL-032] — A probe is worth what the session can run · 2026-08-10
 - [`D-SKL-028`][D-SKL-028] — A triage reaching for a previous attempt is routed to it · 2026-08-09
 - [`D-SKL-029`][D-SKL-029] — Precedent is listed by the changelog's own axes · 2026-08-09
 - [`D-SKL-030`][D-SKL-030] — A review surface names the lookup that can answer it · 2026-08-09
 - [`D-SKL-031`][D-SKL-031] — A triage picks a candidate on where the symptom shows · 2026-08-09
 - [`D-SKL-023`][D-SKL-023] — A skill no intent names is one the brief cannot route to · 2026-08-08
-- [`D-SKL-024`][D-SKL-024] — A description names the task and leaves the steps to the body · 2026-08-08 · confirmed
-- [`D-SKL-025`][D-SKL-025] — A routed tool is called and held to what it reads · 2026-08-08
+- [`D-SKL-024`][D-SKL-024] — A description names the task and leaves the steps to the body · 2026-08-08
+- [`D-SKL-025`][D-SKL-025] — A routed tool is called and limited to what it reads · 2026-08-08
 - [`D-SKL-026`][D-SKL-026] — The descriptions are written to the listing budget they share · 2026-08-08
-- [`D-SKL-022`][D-SKL-022] — A handoff between skills is an instruction rather than a closing sentence · 2026-08-07 · confirmed
+- [`D-SKL-022`][D-SKL-022] — A handoff between skills is an instruction rather than a closing sentence · 2026-08-07
 - [`D-SKL-021`][D-SKL-021] — Triage and fetching a patch are two workflows · 2026-08-05
 - [`D-SKL-014`][D-SKL-014] — The commit step is named where a workflow ends in a change · 2026-08-04
 - [`D-SKL-017`][D-SKL-017] — A named check is established against the package it lands on · 2026-08-04
@@ -104,14 +104,14 @@ one is added.
 - [`D-SKL-006`][D-SKL-006] — The site-new cluster earns the route into the skill that owns the task · 2026-08-03
 - [`D-SKL-007`][D-SKL-007] — Every disposition a review makes carries its evidence · 2026-08-03
 - [`D-SKL-008`][D-SKL-008] — A review reads the review the patch is already in · 2026-08-03
-- [`D-SKL-009`][D-SKL-009] — A rule that keeps not landing is written as an act · 2026-08-03 · confirmed
+- [`D-SKL-009`][D-SKL-009] — A rule that keeps not landing is written as an act · 2026-08-03
 - [`D-SKL-010`][D-SKL-010] — The assessment before a core patch reads the issue · 2026-08-03
 - [`D-SKL-012`][D-SKL-012] — Bringing a package's development installation into existence earns a task skill · 2026-08-03
 - [`D-SKL-013`][D-SKL-013] — The guide names the skill that owns the task · 2026-08-03
 - [`D-SKL-002`][D-SKL-002] — A focused audit narrows what is assessed, not the list it closes on · 2026-08-02
 - [`D-SKL-003`][D-SKL-003] — A sweep is bounded by the changelog's own axes · 2026-08-02
 - [`D-SKL-004`][D-SKL-004] — A question no lookup settles is read from the installed source · 2026-08-02
-- [`D-SKL-001`][D-SKL-001] — The order a task starts in is one file · 2026-08-01 · confirmed
+- [`D-SKL-001`][D-SKL-001] — The order a task starts in is one file · 2026-08-01
 
 [D-SKL-112]: skl-112-a-skill-opens-on-its-scope-and-a-list-of-its-steps.md
 [D-SKL-110]: skl-110-a-core-patch-review-reads-the-prose-of-the-patch-as-a-surface.md
@@ -125,7 +125,7 @@ one is added.
 [D-SKL-099]: skl-099-a-document-of-a-review-is-the-report-in-its-own-order.md
 [D-SKL-100]: skl-100-the-review-skills-report-in-one-skeleton.md
 [D-SKL-101]: skl-101-a-sitepackage-has-a-task-skill-of-its-own.md
-[D-SKL-098]: skl-098-an-own-change-the-checkout-holds-is-branched-without-the-checkout-skill.md
+[D-SKL-098]: skl-098-an-own-change-in-the-checkout-is-branched-without-the-checkout-skill.md
 [D-SKL-097]: skl-097-a-requesters-own-chain-owes-the-build-and-the-proof-not-the-ask.md
 [D-SKL-095]: skl-095-the-checkout-skill-knows-no-worktree-tool-but-git.md
 [D-SKL-096]: skl-096-the-precedent-passage-stays-where-the-finding-arises.md
@@ -149,7 +149,7 @@ one is added.
 [D-SKL-076]: skl-076-a-description-names-both-jobs-a-skills-body-owns.md
 [D-SKL-077]: skl-077-the-crossing-out-of-a-review-is-recognised-on-the-first-edit-meant-to-survive.md
 [D-SKL-078]: skl-078-the-triage-intent-matches-taking-an-issue-off-the-tracker.md
-[D-SKL-070]: skl-070-a-description-is-held-to-a-length-of-its-own.md
+[D-SKL-070]: skl-070-a-description-is-limited-to-a-length-of-its-own.md
 [D-SKL-071]: skl-071-a-probe-is-put-back-to-the-state-it-found.md
 [D-SKL-072]: skl-072-a-workflow-handover-names-the-calls-the-next-order-restarts-with.md
 [D-SKL-073]: skl-073-a-verdict-that-ends-an-issue-carries-the-comment-that-closes-it.md
@@ -189,7 +189,7 @@ one is added.
 [D-SKL-035]: skl-035-a-new-skill-is-measured-against-a-run-without-it.md
 [D-SKL-036]: skl-036-a-skill-runs-where-the-installer-put-it.md
 [D-SKL-033]: skl-033-whether-a-skill-is-activated-is-the-clients-and-the-models.md
-[D-SKL-034]: skl-034-a-step-is-skippable-on-what-the-session-holds.md
+[D-SKL-034]: skl-034-a-step-is-skippable-on-what-the-session-already-has.md
 [D-SKL-032]: skl-032-a-probe-is-worth-what-the-session-can-run.md
 [D-SKL-028]: skl-028-a-triage-reaching-for-a-previous-attempt-is-routed-to-it.md
 [D-SKL-029]: skl-029-precedent-is-listed-by-the-changelogs-own-axes.md
@@ -197,7 +197,7 @@ one is added.
 [D-SKL-031]: skl-031-a-triage-picks-a-candidate-on-where-the-symptom-shows.md
 [D-SKL-023]: skl-023-a-skill-no-intent-names-is-one-the-brief-cannot-route-to.md
 [D-SKL-024]: skl-024-a-description-names-the-task-and-leaves-the-steps-to-the-body.md
-[D-SKL-025]: skl-025-a-routed-tool-is-called-and-held-to-what-it-reads.md
+[D-SKL-025]: skl-025-a-routed-tool-is-called-and-limited-to-what-it-reads.md
 [D-SKL-026]: skl-026-the-descriptions-are-written-to-the-listing-budget-they-share.md
 [D-SKL-022]: skl-022-a-handoff-between-skills-is-an-instruction-rather-than-a-closing-sentence.md
 [D-SKL-021]: skl-021-triage-and-fetching-a-patch-are-two-workflows.md

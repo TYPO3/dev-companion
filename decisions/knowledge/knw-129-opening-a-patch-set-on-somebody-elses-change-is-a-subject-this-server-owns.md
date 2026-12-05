@@ -60,7 +60,7 @@ case out, and worked the mechanics and the etiquette out on its own.
 - **Step 1a, taken on.** The answer is not here in any form, and the sentence
   nearest to it forbids the task. What the section says is a read of TYPO3's own
   process rather than of this repository, so the read is the card's first step.
-  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-holds-the-evidence-makes-the-change.md)
+  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-has-the-evidence-makes-the-change.md)
   does not reach it, because this run made no such lookup.
 - The mechanics land in
   `knowledge/documents/core/contribution/gerrit-workflow.md`, beside **Update an
@@ -78,7 +78,7 @@ case out, and worked the mechanics and the etiquette out on its own.
 - `normal`, not `low`. One session reported it, which is not what raises a card.
   What raises this one is that two published files contradict each other about
   it, and that a session followed the one that was wrong.
-- `coveredBy: []`, because what would hold this is an assertion over the
+- `coveredBy: []`, because what would check this is an assertion over the
   document and the skills, and the commit that writes them writes it.
 
 ## Assumed
@@ -107,7 +107,7 @@ case out, and worked the mechanics and the etiquette out on its own.
 
 ## Since then
 
-A session read the assumption and it holds. The contribution guide answers a
+A session read the assumption and it is true. The contribution guide answers a
 foreign change with a patch set and asks a reviewer to push a fix rather than
 vote against it. The review server grants that push to registered users by
 default. A scratch clone settled the rest — the amend keeps the author, the

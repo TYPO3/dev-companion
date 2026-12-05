@@ -24,7 +24,7 @@ rendering resolves into.
   frames *a* content element, and its task was the frame every element on the
   site shares. That is a `lib.contentElement` definition, a layout, a header
   partial, a `Generic` template and one core element's rendering definition.
-- The read holds against the body. Its rendering items are *put one element's
+- The read matches the body. Its rendering items are *put one element's
   rendering in a dedicated TypoScript file* and *keep the Fluid template under
   the project's content-element template root*. Its closing line is *this skill
   owns content-element architecture and implementation*. The frame is in none of

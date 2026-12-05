@@ -42,7 +42,7 @@ trait TemporaryInstallation
     }
 
     /**
-     * A core monorepo checkout that holds the core and backend system
+     * A core monorepo checkout that contains the core and backend system
      * extensions.
      */
     private function coreCheckout(string $version = ''): string

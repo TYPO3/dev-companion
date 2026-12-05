@@ -48,15 +48,15 @@ developer found it broken in Firefox.
 - The hint carries the sharpened policy and the three engines, with Gecko named
   as the one that usually decides. It says that core usage is not evidence, and
   that a Chrome-only verification is not evidence either. That is what would
-  have stopped this session, and it holds for every feature rather than for the
-  six the feedback listed.
+  have stopped this session, and it is true for every feature rather than for
+  the six the feedback listed.
 - No per-feature table. Which of anchor positioning, `@starting-style`,
   `popover`, `:has`, container queries and `light-dark()` is inside a given
   release day is a fact. This repository cannot verify it from `.checkouts/`. It
   would be a copy of support tables nobody here reads again, and it turns while
   nothing fails. The prose rule against a snapshot that reads as a fact long
   after it stopped to be one is
-  `HintsTest::noHintStatesSomethingThatOnlyHoldsOnOneBranch`. A table of six is
+  `HintsTest::noHintStatesSomethingThatOnlyAppliesOnOneBranch`. A table of six is
   that rule's worst case.
 - No tool either. A `lookup` that answers "is feature X inside the v14 baseline"
   needs a support corpus this server does not have. It needs a release-date axis

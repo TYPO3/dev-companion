@@ -25,8 +25,8 @@ actually turned on gets no mention.
 - The 29 open feedback on 2026-08-18: 17 `idea`, 6 `missing-knowledge`, 5
   `tool-gap`, 1 `bug`. The 404 in the archive: 140 `missing-knowledge`, 122
   `idea`, 64 `tool-gap`, 43 `bug`, 35 `wrong-answer`.
-- No bullet asked whether a statement held on the TYPO3 version the session
-  worked against, though `since` and `until` are what the corpus binds with.
+- No bullet asked whether a statement was true on the TYPO3 version the session
+  worked against. `since` and `until` are what the corpus binds with.
 - What a session costs has its measure in `D-FBK-020` from this repository's own
   worktree sessions. For a session that uses the server as a caller, the ones
   this prompt goes to, there is no figure at all.
@@ -39,7 +39,7 @@ actually turned on gets no mention.
 - Three widened. The round-trip bullet asks which single call would have settled
   a question several went into. The name bullet extends from a tool's name to
   what it answered. Knowledge under a term nobody tried reads as knowledge that
-  is not there. The error bullet names a statement that did not hold on the
+  is not there. The error bullet names a statement that was not true on the
   version in front of the session.
 - The scope clause is gone from "what you had to establish elsewhere": all of
   it, sorted here rather than there.
@@ -48,7 +48,7 @@ actually turned on gets no mention.
 - Rejected: a cost field on `typo3_feedback_record`. One figure establishes
   nothing, the series is what would, and the series is the maintainer's job
   rather than a schema's.
-- Rejected: a merge of the two skill bullets to hold the list at ten. The
+- Rejected: a merge of the two skill bullets to keep the list at ten. The
   counterfactual half is what the page defends, and no reader asked for a
   shorter list.
 - The prompt moved out of `documentation/records/readme.rst` into a page of its

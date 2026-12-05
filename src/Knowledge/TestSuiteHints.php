@@ -41,7 +41,7 @@ final class TestSuiteHints
                 // What has to be true before any suite runs, apart from what
                 // one of them takes. The container the script starts, and the
                 // `vendor/` the checkout may not have. A session that probed
-                // `runTests.sh` with `ls` and `command -v` held exactly these
+                // `runTests.sh` with `ls` and `command -v` asked exactly these
                 // two questions (`D-AUD-009`).
                 'preconditions' => array_map('strval', $invocation['preconditions'] ?? []),
                 // The one note that is about lost work rather than about a
@@ -85,7 +85,7 @@ final class TestSuiteHints
 
         return array_values(array_filter(
             $suites,
-            static fn(array $suite): bool => Versions::holds($suite['since'], $suite['until'], $target),
+            static fn(array $suite): bool => Versions::appliesTo($suite['since'], $suite['until'], $target),
         ));
     }
 
@@ -161,10 +161,10 @@ final class TestSuiteHints
 
     /**
      * The other half of a filter: the domains no given path reached, and how
-     * many suites they hold on the target version.
+     * many suites they are true on the target version.
      *
      * Counted rather than listed, because the list is what the filter exists to
-     * avoid, `D-ANS-074`. No filter means nothing held back.
+     * avoid, `D-ANS-074`. No filter means nothing left out.
      *
      * @param array<int, string> $domains The domains the answer was narrowed to.
      * @return array{domains: array<int, string>, suites: int}

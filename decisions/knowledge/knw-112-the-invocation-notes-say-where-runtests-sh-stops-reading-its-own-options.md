@@ -71,10 +71,10 @@ not read. It had nothing to search on once phpunit had refused.
   above is that lookup and the card carries it, so what remains is the wording.
 - The statement is unbound. The parser is the same on all four covered branches,
   so no `since` and no `until`.
-- A test that names this entry holds the note, as with the two notes beside it.
-  Nothing sweeps the wording of a note, so what a test can hold is that this one
-  is still there. That is the parse rule, `shift $((OPTIND - 1))`, and the line
-  the failed run prints. Whether the wording lands is what the **Wrong if**
+- A test that names this entry checks the note, as with the two notes beside it.
+  Nothing sweeps the wording of a note, so what a test can check is that this
+  one is still there. That is the parse rule, `shift $((OPTIND - 1))`, and the
+  line the failed run prints. Whether the wording lands is what the **Wrong if**
   below is about, and no test reaches that.
 
 ## Assumed

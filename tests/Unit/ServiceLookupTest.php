@@ -20,7 +20,7 @@ use TYPO3\DevCompanion\Tool\Registry;
  *
  * The probe assembles the installation's own container, which the fixture root
  * cannot stand in for — `D-DIS-023`. So the seam here is the runner. The read
- * arrives whole. This holds the half that goes wrong without an installation to
+ * arrives whole. This test checks the half that goes wrong without an installation to
  * notice, which is how the tool builds the answer out of it.
  */
 final class ServiceLookupTest extends TestCase
@@ -69,7 +69,7 @@ final class ServiceLookupTest extends TestCase
      * "interface" in `.environments/e-site-14.3` are aliases, and every one of
      * them answered "nothing matches".
      *
-     * What this holds is the half on this side — that an alias entry keeps the
+     * What this test checks is the half on this side — that an alias entry keeps the
      * class behind it all the way into the answer. Collecting them is the
      * probe's, and no test loads that file.
      */

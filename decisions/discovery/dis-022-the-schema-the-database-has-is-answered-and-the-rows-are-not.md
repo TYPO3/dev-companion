@@ -25,8 +25,8 @@ kept the live schema out is a sentence no live entry makes.
   rather than which side the tool answers.
 - The reason for the bound is in the same sentence. The live schema needs a
   schema to exist, and the caller asks the tool while it writes the file that
-  creates it. That holds for the derived side and says nothing against an answer
-  for both where the schema is there.
+  creates it. That is true for the derived side and says nothing against an
+  answer for both where the schema is there.
 - The audit checklist of `typo3-extension-health` names persistence as a
   surface: TCA, schema, relations, upgrade paths. Nothing this server answers
   says whether the installation's tables match what the package declares. A

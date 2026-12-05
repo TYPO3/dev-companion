@@ -1,8 +1,8 @@
 ---
 id: R-ANS-003
 title: 'A component answer carries its source and its version'
-status: held
-heldBy:
+status: tested
+testedBy:
   - CatalogTest::aStatedVersionSaysWhatItDidToTheAnswer
   - CatalogTest::anInstalledContractDoesNotAnswerForAnotherTargetMajor
   - CatalogTest::theCatalogSaysHowItRelatesToTheInstallationBeingRead
@@ -28,7 +28,7 @@ on. The answer withholds one nobody verified there.
 15.0 markup handed to a caller that supports 13.4 and 14.3 (2026-07-29). An
 answer for 14.3 whose loudest version number was the 15.0 snapshot (2026-07-30).
 
-## Held by
+## Tested by
 
 - `CatalogTest::anInstalledContractDoesNotAnswerForAnotherTargetMajor`, and the
 - `describesVersion` field the component schema requires (`ToolContractTest`).

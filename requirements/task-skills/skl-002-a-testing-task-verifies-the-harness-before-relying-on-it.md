@@ -1,8 +1,8 @@
 ---
 id: R-SKL-002
 title: 'A testing task verifies the harness before relying on it'
-status: held
-heldBy:
+status: tested
+testedBy:
   - InstallerTest
   - SkillTest
 ---

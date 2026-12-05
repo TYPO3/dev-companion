@@ -61,7 +61,7 @@ spends comes off the skill that the listing names alone.
   whose bundled listing is nearer 4000. Which sides each description names stays
   as it was. `R-SKL-010` is what the trim stood against, not what it traded
   away.
-- A test holds the total rather than a sentence, because a number in a sentence
+- A test checks the total rather than a sentence, because a number in a sentence
   is true on the day of its write. That is `R-SKL-021` and
   `SkillTest::everyDescriptionIsWrittenToALengthOfItsOwn`.
 - Trimming further was rejected. What remains is the sides and the triggers. The
@@ -103,7 +103,7 @@ spends comes off the skill that the listing names alone.
 
 The third **Wrong if** happened on one skill. The trim took out the requests a
 user's own words reach and put back the step clause cut the same day. A session
-then read the result as a branch-switch workflow. The ratchet holds a total and
+then read the result as a branch-switch workflow. The ratchet checks a total and
 not a wording, so whoever writes a trim reads what it leaves behind against
 `R-SKL-010` and `D-SKL-024`.
 

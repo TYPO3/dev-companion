@@ -1,9 +1,9 @@
 ---
 id: R-DIS-020
 title: 'The project records which clients are installed in it'
-status: held
+status: tested
 restsOn: [D-DIS-014]
-heldBy:
+testedBy:
   - InstallerRecordTest
 ---
 
@@ -19,7 +19,7 @@ silence. Clients that share a skills directory get one publication.
 
 To name no client is a setup of its own, recorded as `generic`. That is the
 `.mcp.json` entry and the skills at `.agents/skills`, the two locations a client
-finds without configuration for it. The record holds and refreshes it like any
+finds without configuration for it. The record stores and refreshes it like any
 named client, and it needs no case of its own. `--agent=` does not take it,
 because it is nobody's name. An update in a project where nothing sits installed
 says so rather than reports work it did not do, and it succeeds. It is the

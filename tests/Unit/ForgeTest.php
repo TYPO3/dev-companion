@@ -19,7 +19,7 @@ use TYPO3\DevCompanion\Tool\ForgeLookup;
 use TYPO3\DevCompanion\Tool\Registry;
 
 /**
- * The tracker is somebody else's host, so this holds what this side does with
+ * The tracker is somebody else's host, so this test checks what this side does with
  * what comes back. The fields of the answer, the journal the decision sits in,
  * the relation that names two issues and means one. The title a search hit
  * carries its triage state in, and the page a bot protection answers 200 with.
@@ -260,7 +260,7 @@ final class ForgeTest extends TestCase
     /**
      * The relation is where this answer names an issue by its number alone, and
      * a person handed one has nothing to open — `D-ANS-103`. The record has
-     * held the URL since the relation first had a fill, and the line printed
+     * had the URL since the relation first had a fill, and the line printed
      * less than it printed from.
      */
     #[Decision('D-ANS-103')]
@@ -473,7 +473,7 @@ final class ForgeTest extends TestCase
     }
 
     /**
-     * The changes the review server holds for 15984, one of which the journal
+     * The changes the review server is true for 15984, one of which the journal
      * above already names and one of which it never mentions.
      */
     private const CHANGES_FOR_15984 = ")]}'\n"
@@ -492,7 +492,7 @@ final class ForgeTest extends TestCase
      */
     #[Decision('D-ANS-125')]
     #[Test]
-    public function aSingleIssueJoinsTheProseHandlesWithWhatTheReviewServerHolds(): void
+    public function aSingleIssueJoinsTheProseHandlesWithWhatTheReviewServerHas(): void
     {
         $forge = self::over(static fn(string $url): string => str_contains($url, 'review.typo3.org')
             ? self::CHANGES_FOR_15984
@@ -775,7 +775,7 @@ final class ForgeTest extends TestCase
      * wording. A new form of words is the loop the caller is already in. The
      * session behind `D-ANS-038` went round eight times, and the enumeration
      * settled it on its ninth call. So the answer names the call it could have
-     * composed from what it already held.
+     * composed from what it already had.
      */
     #[Requirement('R-ANS-006')]
     #[Decision('D-ANS-038')]
@@ -806,7 +806,7 @@ final class ForgeTest extends TestCase
 
     /**
      * Which of the caller's words emptied the answer is a fact only the tracker
-     * holds, so the miss reads it rather than advising around it.
+     * contains, so the miss reads it rather than advising around it.
      *
      * The query is the one `feedback/2026-08-24-163235` reported.
      * `RendererRegistry` and `FileRendererInterface` are both class names and
@@ -1140,7 +1140,7 @@ final class ForgeTest extends TestCase
     #[Requirement('R-ANS-029')]
     #[Decision('D-ANS-069')]
     #[Test]
-    public function aRowSaysWhetherTheReviewServerHoldsAChangeThatNamesIt(): void
+    public function aRowSaysWhetherTheReviewServerHasAChangeThatNamesIt(): void
     {
         $asked = [];
         $forge = self::over(self::tracker($asked));
@@ -1207,7 +1207,7 @@ final class ForgeTest extends TestCase
 
     /**
      * A page is not the set, and only the tracker's own count says which of the
-     * two the caller is holding — `D-ANS-054`.
+     * two the caller has — `D-ANS-054`.
      */
     #[Decision('D-ANS-054')]
     #[Test]
@@ -1368,7 +1368,7 @@ final class ForgeTest extends TestCase
     }
 
     /**
-     * `D-SKL-038`. A caller holding a page of the backlog is in one workflow,
+     * `D-SKL-038`. A caller with a page of the backlog is in one workflow,
      * and the readings that decide a row are `D-SKL-031`'s five.
      *
      * `feedback/2026-08-24-173116` is the session that shows what the answer
@@ -1531,7 +1531,7 @@ final class ForgeTest extends TestCase
     }
 
     /**
-     * The word a caller standing in a checkout holds.
+     * The word a caller standing in a checkout has.
      *
      * Half the system extension keys name no area, and `impexp` is one. The
      * catalog says where that extension's issues go, so the call reads them
@@ -1655,7 +1655,7 @@ final class ForgeTest extends TestCase
             ['id' => 210, 'user' => ['id' => 52, 'name' => 'Frank Nägler'], 'roles' => [['id' => 4, 'name' => 'Member']]],
             ['id' => 244, 'user' => ['id' => 61, 'name' => 'Daniel Goerz'], 'roles' => [['id' => 4, 'name' => 'Member']]],
             ['id' => 245, 'user' => ['id' => 77, 'name' => 'Daniel Siepmann'], 'roles' => [['id' => 4, 'name' => 'Member']]],
-            // A group holds no issues, and reading its name as a person's is a
+            // A group contains no issues, and reading its name as a person's is a
             // filter that answers nothing.
             ['id' => 300, 'group' => ['id' => 9, 'name' => 'Security Team'], 'roles' => [['id' => 4, 'name' => 'Member']]],
         ],
@@ -1664,7 +1664,7 @@ final class ForgeTest extends TestCase
 
     /**
      * The tracker takes a numeric user id and answers no public user list. So
-     * the name a caller holds resolves here or the question cannot go out at
+     * the name a caller has resolves here or the question cannot go out at
      * all — `D-ANS-089`.
      */
     #[Decision('D-ANS-089')]
@@ -1708,7 +1708,7 @@ final class ForgeTest extends TestCase
     }
 
     /**
-     * A quarter of the reporters hold no membership, 24 of the 100 newest
+     * A quarter of the reporters have no membership, 24 of the 100 newest
      * issues on 2026-08-19. So the members alone would answer "no such person"
      * about people who have filed dozens — `D-ANS-089`.
      */
@@ -1823,7 +1823,7 @@ final class ForgeTest extends TestCase
     }
 
     /**
-     * A page holds a hundred and the project has more, so a member on the
+     * A page contains a hundred and the project has more, so a member on the
      * second page would otherwise be a person nobody can name.
      */
     #[Test]
@@ -1889,7 +1889,7 @@ final class ForgeTest extends TestCase
                 return (string) json_encode(['issues' => [], 'total_count' => 3]);
             }
 
-            return (string) json_encode(str_contains($url, 'author_id=') ? self::FILED : self::HELD);
+            return (string) json_encode(str_contains($url, 'author_id=') ? self::FILED : self::ASSIGNED);
         });
 
         $answer = $forge->backlog(involving: 'Frank Nägler', limit: 5);
@@ -1919,7 +1919,7 @@ final class ForgeTest extends TestCase
                 return (string) json_encode(['issues' => [], 'total_count' => 0]);
             }
 
-            return (string) json_encode(str_contains($url, 'author_id=') ? self::FILED : self::HELD);
+            return (string) json_encode(str_contains($url, 'author_id=') ? self::FILED : self::ASSIGNED);
         });
 
         $newest = $forge->backlog('newest', involving: 'Frank Nägler', limit: 2);
@@ -1939,7 +1939,7 @@ final class ForgeTest extends TestCase
     ];
 
     /** What the assignee read answers. */
-    private const HELD = [
+    private const ASSIGNED = [
         'issues' => [
             ['id' => 23633, 'subject' => 'Two', 'created_on' => '2010-09-28T11:00:00Z', 'updated_on' => '2023-07-04T09:00:00Z'],
             ['id' => 89326, 'subject' => 'Three', 'created_on' => '2019-10-01T07:00:00Z', 'updated_on' => '2023-11-09T10:00:00Z'],
@@ -1972,12 +1972,12 @@ final class ForgeTest extends TestCase
         $answer = $forge->backlog(status: 'all', reportedBy: 'Frank Nägler', breakdown: true);
 
         $reads = array_values(array_filter($asked, static fn(string $url): bool => str_contains($url, '/projects/typo3cms-core/issues.json')));
-        // A thousand rows are read for four fields, and the few a page holds
+        // A thousand rows are read for four fields, and the few a page contains
         // are read again with what decides which one to open.
         self::assertStringNotContainsString('include=', $reads[0]);
         $again = array_values(array_filter($asked, static fn(string $url): bool => str_contains($url, 'issue_id=1%2C2%2C3')));
         self::assertStringContainsString('include=relations%2Cattachments', $again[0] ?? '');
-        // A set a page holds comes back with its rows beside the counts. A
+        // A set a page contains comes back with its rows beside the counts. A
         // session asked for those 18 rows a second time (`D-ANS-090`).
         self::assertSame([1, 2, 3], array_column($answer['results'], 'issue'));
         self::assertSame(3, $answer['breakdown']['read']);
@@ -2119,7 +2119,7 @@ final class ForgeTest extends TestCase
      * claims while every change under it was given up (`D-ANS-181`).
      *
      * Four issues one person touched within minutes and without a word came
-     * back as fresh. The journal here holds a person's comment, a bot's ping
+     * back as fresh. The journal here contains a person's comment, a bot's ping
      * after it, and a field edit after both.
      */
     #[Decision('D-ANS-181')]
@@ -2198,7 +2198,7 @@ final class ForgeTest extends TestCase
     }
 
     /**
-     * The tail of an area count is subsystems holding one issue each, and what
+     * The tail of an area count is subsystems containing one issue each, and what
      * it says is already said by the head. What it is not is silently dropped —
      * `D-ANS-090`.
      */

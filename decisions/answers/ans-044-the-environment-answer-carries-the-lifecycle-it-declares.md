@@ -27,16 +27,16 @@ it came from. The rest of that file is how the project boots.
   "composer-project, TYPO3 14.3.5, PHP ^8.3 declared and 8.3 in DDEV". Its
   `environment` is
   `{"via":"ddev","php":"8.3","source":".ddev/config.yaml","entered":false}`, and
-  its `commands` hold one entry, `composer frontend-builds`. The four fields and
+  its `commands` have one entry, `composer frontend-builds`. The four fields and
   the one command are what the feedback quotes.
-- What the same file holds and the answer does not. `.ddev/config.yaml` states
-  `hooks` at four stages. `post-start` runs `composer install`. `post-import-db`
-  runs `bin/typo3 database:updateschema`, then `extension:setup` and
-  `cache:flush`, then `backend:user:create` with three `TYPO3_BE_USER_*`
-  variables in front of it. `pre-pull` fetches and unzips the demo data.
-  `post-pull` removes it and restarts, one of the two `exec-host` rather than
-  `exec`. Those are the steps the task needed, and the session read every one of
-  them by hand.
+- What the same file contains and the answer does not. `.ddev/config.yaml`
+  states `hooks` at four stages. `post-start` runs `composer install`.
+  `post-import-db` runs `bin/typo3 database:updateschema`, then
+  `extension:setup` and `cache:flush`, then `backend:user:create` with three
+  `TYPO3_BE_USER_*` variables in front of it. `pre-pull` fetches and unzips the
+  demo data. `post-pull` removes it and restarts, one of the two `exec-host`
+  rather than `exec`. Those are the steps the task needed, and the session read
+  every one of them by hand.
 - The pull provider is the other half of the import. Ten files sit under
   `.ddev/providers/`, nine of them marked `#ddev-generated`, and the tenth,
   `dump.yaml`, is the project's own. Its `db_pull_command` copies the unzipped

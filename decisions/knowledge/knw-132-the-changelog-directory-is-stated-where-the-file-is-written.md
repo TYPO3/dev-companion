@@ -35,7 +35,7 @@ directory. That is a question a session asks after it has picked one.
 - `typo3-core-patch-development` said the directory "follows the branches the
   patch reaches rather than the branch it is written on". That says which
   directory is wrong and never which is right.
-- The statement itself holds. `.checkouts/main`'s
+- The statement itself is true. `.checkouts/main`'s
   `typo3/sysext/core/Documentation/Changelog/Howto.rst`, read the same day, puts
   a backport into the `<lts>.x` directory of the oldest branch it reaches. It
   puts a copy into both where two lines take it.
@@ -63,7 +63,7 @@ directory. That is a question a session asks after it has picked one.
 - That a session reads the checklist item and the skill step it stands on. The
   report says the directory was wrong, not that the session read past the
   sentence that names it.
-- That the wording holds the two queries. Nothing here scores a rewrite, so a
+- That the wording covers the two queries. Nothing here scores a rewrite, so a
   later edit of the section can drop the words that reach it.
   `KnowledgeTest::theChangelogDirectoryArrivesWhereTheFileIsWritten` is what
   fails on that.

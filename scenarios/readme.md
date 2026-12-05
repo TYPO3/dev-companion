@@ -12,14 +12,14 @@ difference:
   defect, skill, tool, or implementation. What the agent chooses to inspect and
   prioritize is the evidence, and only these receive recorded runs.
 - [Targeted contract cases](contracts/readme.md) name one task shape or failure
-  mode so a test can hold its routing and workflow still. They are intentionally
+  mode so a test can check its routing and workflow. They are intentionally
   specific and do not claim that an agent discovered their subject.
 
 Both use a prompt a user could type and criteria a person can judge. Neither
 prompt names a tool or this server.
 
 One case is one file, and it carries its own prompt and its own criteria. That
-is the unit a session reads, runs, and edits both kinds in. A file that holds
+is the unit a session reads, runs, and edits both kinds in. A file that has
 several prompts is a file where nobody can tell which criteria the judgment
 covered.
 
@@ -103,7 +103,7 @@ exists to prevent. A recorded forward review still runs in a real project.
 
 - A forward review: [forward/readme.md](forward/readme.md). `bin/cli
   scenarios:show
-  <id>` prints what to paste, `record` writes the empty run, `check` holds every
+  <id>` prints what to paste, `record` writes the empty run, `check` checks every
   recorded run to its review.
 - A contract case: [contracts/readme.md](contracts/readme.md).
   `bin/cli scenarios contract <id>` prints it for a look. Nobody can record it

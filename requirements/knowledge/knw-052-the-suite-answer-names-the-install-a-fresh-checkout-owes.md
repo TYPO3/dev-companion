@@ -1,9 +1,9 @@
 ---
 id: R-KNW-052
 title: 'The suite answer names the install a fresh checkout owes'
-status: held
+status: tested
 restsOn: [D-KNW-041]
-heldBy:
+testedBy:
   - KnowledgeTest::theInvocationNotesNameTheInstallAFreshCheckoutOwes
 ---
 
@@ -23,7 +23,7 @@ The obvious repair fails in the same way. A `vendor/` symlinked from the
 original checkout points outside the one bind mount, and nothing inside the
 container can follow it.
 
-The note belongs with the invocation rather than with one suite. It holds for
+The note belongs with the invocation rather than with one suite. It is true for
 every suite the script offers, and the caller reads it before the choice of one.
 
 This is the neighbour of

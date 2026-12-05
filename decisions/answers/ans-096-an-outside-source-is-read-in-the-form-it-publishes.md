@@ -43,7 +43,7 @@ date.
   wants it. Where the answer would have to come out of a page nobody maintains
   as a document, the recipe belongs in `knowledge/`. The read stays with the
   caller. That is what `D-ANS-034` decided and this keeps.
-- `coveredBy: []`. What a test can hold is each reader, and `DocumentationTest`
+- `coveredBy: []`. What a test can check is each reader, and `DocumentationTest`
   and `ForgeTest` do. Which reader a source gets is a judgement made once per
   source, and no failure can catch a wrong one.
 

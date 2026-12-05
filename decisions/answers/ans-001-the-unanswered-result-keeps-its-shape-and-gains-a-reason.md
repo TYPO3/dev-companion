@@ -47,18 +47,18 @@ appeared.
 
 The server still answers as this entry decided, driven over stdio from an empty
 directory. A contract case that names the two environments would settle the
-**Wrong if**. Four unit tests hold it, and they read what the server emits
+**Wrong if**. Four unit tests check it, and they read what the server emits
 rather than what a client reads off it. So the evidence needs a session in one
 of them.
 
 ## Revoked on 2026-08-02
 
-The shape was not worth its keep, and the hold on it forced the nulls. A tool
-that cannot ask has to emit every field its schema requires, and those fields
-are the answer: a count, a flag, a list. To withhold what they said turned the
-counts and the flags nullable, which is a result shape kept with the numbers
-faked out of it. The successor replaces the result instead, and what this entry
-got right is in it unchanged.
+The shape was not worth its keep, and the constraint on it forced the nulls. A
+tool that cannot ask has to emit every field its schema requires, and those
+fields are the answer: a count, a flag, a list. To withhold what they said
+turned the counts and the flags nullable, which is a result shape kept with the
+numbers faked out of it. The successor replaces the result instead, and what
+this entry got right is in it unchanged.
 
 ## Since then
 

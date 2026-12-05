@@ -27,7 +27,7 @@ one. This is the asking.
   two days.
 - The pages carry three different days already, because `tools:record` takes a
   list of tools and narrows to it.
-- The drift `ToolAnswersTest` can already see is the shape: it holds every
+- The drift `ToolAnswersTest` can already see is the shape: it checks every
   recorded answer to the schema its tool declares (`D-DOC-012`). What no check
   reads is the content: a hint rewritten or a sentence rephrased moves an answer
   and leaves every assertion green.
@@ -78,7 +78,7 @@ one. This is the asking.
   changed one sentence. That is the commit `D-DOC-034` refuses for a different
   reason, and the todo behind this entry said it belongs to whoever merges.
 - A recorded answer goes stale from something neither `knowledge/` nor `src/`
-  holds, the manuals, the tracker, a package a checkout carries. The report
+  contains, the manuals, the tracker, a package a checkout carries. The report
   calls those pages current.
 
 ## Since then

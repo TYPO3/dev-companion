@@ -22,7 +22,7 @@ that file rather than wrote the manual page it lacked.
 ## Evidence
 
 - `D-DOC-018` rejected the page below `documentation/` on one ground: it would
-  put the promise paragraphs in the checkout twice. That holds for a copy and
+  put the promise paragraphs in the checkout twice. That is true for a copy and
   not for a move, and this is a move. What the readme said about the three
   sources, the trust boundary and the conventions is now on the manual's front
   page and nowhere else.
@@ -56,11 +56,11 @@ that file rather than wrote the manual page it lacked.
   the file on GitHub, like any other link out of it. Nothing about
   `Site::page()` changes for it.
 - Both places name the covered lines, because both are somewhere somebody
-  arrives. `VersionsTest::whatSomebodyArrivesAtNamesEveryCoveredLine` holds both
-  to `knowledge/versions.json`.
+  arrives. `VersionsTest::whatSomebodyArrivesAtNamesEveryCoveredLine` checks
+  both to `knowledge/versions.json`.
 - The grouped tool list is not moved. `answer-sources.md` is the same statement
   generated from the `Source` enum. So the test that watched the hand-written
-  one is gone rather than retargeted, and `ToolSurfaceTest` is what holds the
+  one is gone rather than retargeted, and `ToolSurfaceTest` is what checks the
   surface to the registry now.
 
 ## Assumed

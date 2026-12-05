@@ -31,7 +31,7 @@ moment a subject is what the session has. Debugging is where it does not.
   [`D-ANS-084`](../answers/ans-084-a-curated-phrase-crosses-the-domain-gate.md)
   is the rule, and
   [`R-ANS-031`](../../requirements/answers/ans-031-a-symptom-reaches-the-hint-that-explains-it.md)
-  is what must hold from now on.
+  is what must be true from now on.
 - The two probes that entry named, re-run on 2026-08-18. "the content elements
   render in reverse order" now returns `datahandler-placement`. "f:asset.css
   does not appear in the rendered page" still misses `fluid-layouts-sections`.
@@ -94,7 +94,7 @@ moment a subject is what the session has. Debugging is where it does not.
 An installation session tested the second **Wrong if** and it did not fire. The
 symptom it ends on reaches nothing when probed as that session would phrase it.
 It reaches two hints on its subject, neither of which states the thing. So the
-decision to leave that workflow holds for its own reason. The changelog at the
+decision to leave that workflow stands for its own reason. The changelog at the
 major in play answers what an installation session stops on. A line that sent
 the symptom to the hint index would have sent this one to a miss. What the
 session reports instead is that nothing invited the question once the workflow

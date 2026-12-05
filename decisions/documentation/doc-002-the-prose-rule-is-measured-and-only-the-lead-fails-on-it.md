@@ -13,11 +13,11 @@ The only place it fails is the bold lead of a requirement or a decision.**
 
 Everything else `bin/cli prose:check` prints is a count.
 
-Something holds every other rule in AGENTS.md: `ToolNamingTest` the names,
+Something checks every other rule in AGENTS.md: `ToolNamingTest` the names,
 `bin/cli requirements:check` the file shapes, `ScopeTest` the scope. Whoever
-happened to reread the paragraph held "One point per sentence". Prose is the one
-thing this repository produces that nothing downstream can tell apart from prose
-somebody thought through.
+happened to reread the paragraph contained "One point per sentence". Prose is
+the one thing this repository produces that nothing downstream can tell apart
+from prose somebody thought through.
 
 ## Evidence
 
@@ -30,7 +30,7 @@ somebody thought through.
 
 - 30 words, because that is where the leads ceased to be one point. It is not a
   style ceiling read off a manual, and it is the same number in the check and in
-  the rule it holds.
+  the rule it checks.
 - The body gets a report and never fails. A long sentence can be the right one,
   and a rewrite made to satisfy a counter produces two short sentences that say
   what one said. What the count is for is the file with twenty of them, which is
@@ -45,8 +45,9 @@ somebody thought through.
 
 - ~~That the counts move down. The report is a number nobody has to act on. That
   is the same shape as the three states `bin/cli unresolved:list` names. Those
-  sat unread until something printed them.~~ Read on 2026-08-22: the share held
-  while the corpus grew sevenfold. So what the report moved is nothing.
+  sat unread until something printed them.~~ Read on 2026-08-22: the share
+  stayed level while the corpus grew sevenfold. So what the report moved is
+  nothing.
 
 ## Wrong if
 

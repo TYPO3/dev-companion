@@ -33,8 +33,8 @@ Every correction it could not reach was about how the result reads.**
   screenshots as a partial substitute for that person, and says so.
 - It reports one of the fourteen as knowledge-shaped after all. A count rendered
   as plain text where the backend has a class for exactly that. The class was in
-  a `typo3_component_lookup` answer the session already held, fetched earlier
-  for another reason.
+  a `typo3_component_lookup` answer the session already had, fetched earlier for
+  another reason.
 
 ## Decided
 
@@ -59,8 +59,8 @@ Every correction it could not reach was about how the result reads.**
 ## Assumed
 
 - That one session says where the line is. It is a long one against a real site
-  with a real reader, which is the widest evidence of this shape the corpus
-  holds. It is still one.
+  with a real reader, which is the widest evidence of this shape the corpus has.
+  It is still one.
 - That the fourteen corrections are representative of what a person catches.
   They are what one person wrote in one project, and a different reader would
   have written a different fourteen.

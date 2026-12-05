@@ -1,9 +1,9 @@
 ---
 id: R-SCO-009
 title: 'Individual tools can be excluded'
-status: held
+status: tested
 restsOn: [D-AUD-004, D-FBK-042, D-AUD-006]
-heldBy:
+testedBy:
   - ExcludedToolsTest::neitherSurfaceCallsAToolExcludedThatIsInTheList
   - ExcludedToolsTest::onlyTheCallerShortensTheList
   - ExcludedToolsTest::theFeedbackToolsFollowTheChannelAndNoExclusionReachesThem
@@ -48,6 +48,6 @@ all of them (2026-07-30). `D-AUD-004` removed the profiles on 2026-08-02
 and this is what remains of them: the subtraction the caller declares.
 
 The exceptions arrived on 2026-08-04, after `453e439` read the feedback one as a
-defect. What holds the status at `held` is that the code and this entry now say
-the same thing. `Registry::offered()` filters `TOOLS` and appends the feedback
-tools past the filter, which is exactly the list above.
+defect. What keeps the status at `tested` is that the code and this entry now
+say the same thing. `Registry::offered()` filters `TOOLS` and appends the
+feedback tools past the filter, which is exactly the list above.

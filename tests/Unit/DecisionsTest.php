@@ -23,7 +23,7 @@ use TYPO3\DevCompanion\Upkeep\Sources;
  * fields, is here. A session on one todo can satisfy all of it. What only the
  * whole checkout can be right about is not. The listing at the foot of a group
  * readme derives from every file in that group. A branch that adds one may not
- * touch it (D-FBK-011). `bin/cli decisions:check` holds that half, and the
+ * touch it (D-FBK-011). `bin/cli decisions:check` checks that half, and the
  * merge is what runs it.
  */
 final class DecisionsTest extends TestCase
@@ -64,7 +64,7 @@ final class DecisionsTest extends TestCase
     /**
      * The collision is the one failure parallel work predicts, and the message
      * is all its reader gets. A size mismatch between two counts was what it
-     * used to be. Held here rather than by a read of it, because the checkout
+     * used to be. Checked here rather than by a read of it, because the checkout
      * it fails on is the one checkout where nothing collides.
      */
     #[Decision('D-FBK-046')]
@@ -226,7 +226,7 @@ final class DecisionsTest extends TestCase
      * What an entry that points at this code owes comes out as a report, never
      * as a failure.
      *
-     * A test named in `coveredBy` is the one tie that holds. It fails when the
+     * A test named in `coveredBy` is the one tie that works. It fails when the
      * behaviour moves, and `everyTestADecisionNamesExists` fails when the test
      * goes with the code. The three entries found stale on 2026-08-22 named no
      * such test, and the two whose code had moved under them named one and were
@@ -275,7 +275,7 @@ final class DecisionsTest extends TestCase
     }
 
     /**
-     * The names read from the failure end: which entries a test held.
+     * The names read from the failure end: which entries a test named.
      *
      * This is what a session that made a test red goes to, so it has to answer
      * for every entry that names one. A test nothing names answers with
@@ -286,7 +286,7 @@ final class DecisionsTest extends TestCase
     #[Decision('D-DOC-044')]
     #[Decision('D-DOC-045')]
     #[Test]
-    public function everyEntryATestHoldsIsNamedFromTheFailingEnd(): void
+    public function everyEntryATestNamesIsListedFromTheFailingEnd(): void
     {
         // Read once and asked 866 times. `Decisions::restingOn()` reads all of
         // `decisions/` per call, which per named test is the corpus read
@@ -296,19 +296,19 @@ final class DecisionsTest extends TestCase
         $missed = [];
         foreach ($all as $decision) {
             foreach ($decision['tests'] as $test) {
-                // A name without a method is a class that holds the entry
+                // A name without a method is a class that names the entry
                 // throughout. The attribute allows that and the front matter
                 // writes it as the bare class.
                 [$class, $method] = array_pad(explode('::', $test), 2, '');
-                $held = Entry::restingOn($all, 'decisions', $class, $method);
-                if (!in_array($decision['id'], array_column($held, 'id'), true)) {
-                    $missed[] = $decision['id'] . ' names ' . $test . ' and is not held from it';
+                $testNames = Entry::restingOn($all, 'decisions', $class, $method);
+                if (!in_array($decision['id'], array_column($testNames, 'id'), true)) {
+                    $missed[] = $decision['id'] . ' names ' . $test . ' and is not named from it';
                 }
             }
         }
 
         self::assertSame([], $missed);
-        self::assertSame([], Decisions::restingOn('NoSuchTest', 'noSuchMethod'), 'a test nothing names holds nothing');
+        self::assertSame([], Decisions::restingOn('NoSuchTest', 'noSuchMethod'), 'a test nothing names has no entry');
     }
 
     /**
@@ -328,7 +328,7 @@ final class DecisionsTest extends TestCase
             }
         }
 
-        self::assertSame([], $claimed, 'a revoked statement is held by a test that would have to prove it');
+        self::assertSame([], $claimed, 'a revoked statement has a test that would have to prove it');
     }
 
     /**
@@ -342,13 +342,13 @@ final class DecisionsTest extends TestCase
      */
     #[Decision('D-DOC-048')]
     #[Test]
-    public function everyEntrySaysWhatTheTestsHoldingItDeclare(): void
+    public function everyEntrySaysWhatItsTestsDeclare(): void
     {
-        $held = Sources::held('Decision');
+        $testNames = Sources::testNames('Decision');
         $stale = [];
         foreach (Decisions::files() as $path) {
             $contents = (string) file_get_contents($path);
-            if (Entry::withNames($contents, 'coveredBy', $held[Decisions::read($path)['id']] ?? []) !== $contents) {
+            if (Entry::withNames($contents, 'coveredBy', $testNames[Decisions::read($path)['id']] ?? []) !== $contents) {
                 $stale[] = basename($path);
             }
         }
@@ -356,8 +356,8 @@ final class DecisionsTest extends TestCase
         self::assertSame([], $stale, 'a coveredBy the tests do not write — run bin/cli decisions:cover');
         self::assertSame(
             [],
-            array_values(array_diff(array_keys($held), array_keys(Decisions::all()))),
-            'a test declares it holds a decision no entry has',
+            array_values(array_diff(array_keys($testNames), array_keys(Decisions::all()))),
+            'a test declares it names a decision no entry has',
         );
     }
 
@@ -419,7 +419,7 @@ final class DecisionsTest extends TestCase
     /**
      * A test named in a decision is a claim that something would catch the
      * **Wrong if** when it comes. A test under a new name turns it into a claim
-     * nobody answers for, which reads exactly like one that still holds.
+     * nobody answers for, which reads exactly like one that is still true.
      * `coveredBy` derives from the tests and cannot say a name they do not.
      * What this reaches is every test named by the way, whose claim goes stale
      * the same way — `D-DOC-003`.
@@ -453,7 +453,7 @@ final class DecisionsTest extends TestCase
      * Below it an entry is an account of the decision and the rejected options,
      * and the entry that removes a command names it there of necessity. And
      * only where no dated section stands: a head left under one is a question
-     * about how to keep a record rather than a name nothing holds.
+     * about how to keep a record rather than a name no test checks.
      */
     #[Decision('D-DOC-037')]
     #[Test]

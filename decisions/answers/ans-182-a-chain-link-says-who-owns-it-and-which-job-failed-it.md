@@ -51,8 +51,8 @@ the link names the core-ci jobs that failed it, read from git.typo3.org.**
 
 - A session reads the log address and still cannot find the failing test in it.
   Then the answer owes the test names, read out of the log.
-- A chain long enough to hold many red links makes the read slow enough that a
-  session reports the wait.
+- A chain long enough to contain many red links makes the read slow enough that
+  a session reports the wait.
 
 ## Since then
 

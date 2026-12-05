@@ -34,10 +34,10 @@ carries. The handler puts the stale and behind notices at its head.**
 - **The text keeps the sentence.** A client that hands over the text half,
   opencode among them, reads it where it stood before.
 - **A sentence whose substance a field already carries stays out.** A retry
-  where the data holds the counts that narrow it is that case.
-- **The test holds the tool names.** `everyToolTheTextNamesStandsInTheData`
+  where the data has the counts that narrow it is that case.
+- **The test checks the tool names.** `everyToolTheTextNamesStandsInTheData`
   fails where a text names a `typo3_*` tool that the data does not. A command or
-  a skill name that the text alone gives is not held. No check can tell an
+  a skill name that the text alone gives is not checked. No check can tell an
   instruction from a description in prose.
 
 ## Wrong if

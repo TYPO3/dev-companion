@@ -59,7 +59,7 @@ activated by hand.
   composer script, a seeding script, the PHP floor and the container PHP
   version. The two lists share nothing, so at most one of them is seven of ten.
   Nothing here can check either, because the ten findings are the user's and sit
-  in no file this repository holds.
+  in no file this repository keeps.
 - **Another session reached the producer side on its own three weeks earlier.**
   `feedback/archive/2026-07-29-180809`, from `/home/benji/projects/site-new`: "I
   regenerated Initialisation/data.xml three times in one session and never once

@@ -156,7 +156,7 @@ does not prove.
    with the fixer's own dry run before the first write and with the tree's
    status afterwards.
 4. Point analysis at the extension's own paths, at the level the project can
-   hold today. A level chosen for the target state produces more findings than
+   meet today. A level chosen for the target state produces more findings than
    anybody fixes.
 5. Run each command locally until it passes. Then make CI call that same
    command. A CI step assembled apart proves something the developer cannot

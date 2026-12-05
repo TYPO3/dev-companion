@@ -70,7 +70,7 @@ final class Checkouts
      * What leaves this process, and the seam a unit test takes instead.
      *
      * `R-COD-003`: a unit test stubs what is outside it. `Todo::standing()` and
-     * `Todo::linked()` ask git through here. The test that held them used to
+     * `Todo::linked()` ask git through here. The test that covered them used to
      * make a real worktree and a real branch in whatever checkout the suite ran
      * in. That was a process, and one that wrote.
      */

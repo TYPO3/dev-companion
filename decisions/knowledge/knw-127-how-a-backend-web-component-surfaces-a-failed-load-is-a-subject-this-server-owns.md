@@ -25,7 +25,7 @@ write an error path had nothing to read.
   renders a `Task` and declares an error render branch. That hint is about how
   to cover a module rather than how to write one. No file below `knowledge/` or
   `skills/` named `@lit/task` before this change.
-- The TYPO3 claim holds, read in `.checkouts/main`. All five steps of the
+- The TYPO3 claim is true, read in `.checkouts/main`. All five steps of the
   localization wizard declare an `error:` branch that calls
   `this.context.wizard.renderError()` with a label of its own. All five task
   functions close on `catch (error) { console.warn(...); return []; }`. The

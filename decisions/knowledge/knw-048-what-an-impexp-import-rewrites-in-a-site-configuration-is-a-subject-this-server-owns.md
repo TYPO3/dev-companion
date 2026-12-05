@@ -12,10 +12,10 @@ this server's boundary and absent from it. The feedback goes to the queue at
 `normal`.**
 
 Two statements in the corpus say that the import remaps only the root page id.
-Both hold for a configuration in `Initialisation/Site/`, and neither holds for
-one inside the export file. That is the route a distribution that ships nothing
-but `data.xml` takes. So the corpus does not merely stay silent here. Read on
-the route the session that reported was on, it points the other way.
+Both are true for a configuration in `Initialisation/Site/`, and neither is true
+for one inside the export file. That is the route a distribution that ships
+nothing but `data.xml` takes. So the corpus does not merely stay silent here.
+Read on the route the session that reported was on, it points the other way.
 
 ## Evidence
 
@@ -30,7 +30,7 @@ the route the session that reported was on, it points the other way.
   `"distribution package import site configuration base URL rewritten impexp"`
   reaches `impexp-artifact`. That hint is about how to write the export rather
   than how to read it back.
-- What the feedback claims about TYPO3 holds, read in `.checkouts/14.3` at
+- What the feedback claims about TYPO3 is true, read in `.checkouts/14.3` at
   `faf60eea22`. `Import::processSiteConfigurations()` starts at line 454, and
   lines 491 to 493 are the three the feedback quotes, `@TODO` comment included.
   The guard above it, at line 438, is
@@ -96,8 +96,8 @@ the route the session that reported was on, it points the other way.
 ## Assumed
 
 - That `typo3/theme-camino` ships no `Initialisation/Site/`. Nothing on this
-  machine holds the package. The feedback says so, and the behaviour it reports
-  is what that condition produces.
+  machine has the package. The feedback says so, and the behaviour it reports is
+  what that condition produces.
 - That the base rewrite is deliberate and stays. The `@TODO` beside it concerns
   page ids in routes and error handlers, not the base. The reason the feedback
   gives for it, that the importer cannot know the target domain, is sound.
@@ -126,13 +126,13 @@ the route the session that reported was on, it points the other way.
 ## Since then
 
 Three of the four **Wrong if** were read and none fired. The rewrite gained no
-event or option, and the two corpus statements now name their route. The
-sibling closed the same day as a second statement in a second hint. The second
-**Wrong if** still waits, and no research produces it.
+event or option, and the two corpus statements now name their route. The sibling
+closed the same day as a second statement in a second hint. The second **Wrong
+if** still waits, and no research produces it.
 
 On 2026-11-24 a T3CA feedback found page uids in a shipped `settings.yaml`
 pointing at the wrong pages. `Initialisation/Site/` copies the whole site
-directory and rewrites `rootPageId` alone: 12.4 in `InstallUtility`, 13.4,
-14.3 and main in `ImportSiteConfigurationsOnPackageInitialization`. The hint
-now names `settings.yaml`, `csp.yaml` and a set default of type page. The
-feedback's remedy, a listener after the import, had no read and stays out.
+directory and rewrites `rootPageId` alone: 12.4 in `InstallUtility`, 13.4, 14.3
+and main in `ImportSiteConfigurationsOnPackageInitialization`. The hint now
+names `settings.yaml`, `csp.yaml` and a set default of type page. The feedback's
+remedy, a listener after the import, had no read and stays out.

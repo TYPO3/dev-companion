@@ -82,7 +82,7 @@ final class BackendCssTest extends TestCase
 
     /** Only what the caller already knows, so an implementation detail beneath a wrapper stays out. */
     #[Test]
-    public function whatIsStyledWithinHoldsOnlyNamesTheCallerNamed(): void
+    public function whatIsStyledWithinListsOnlyNamesTheCallerNamed(): void
     {
         $css = new BackendCss('.table-fit>.some-internal-shim{display:block}');
 
@@ -90,7 +90,7 @@ final class BackendCssTest extends TestCase
     }
 
     /**
-     * A media query holds selectors and an at-rule head is not one. Reading the
+     * A media query contains selectors and an at-rule head is not one. Reading the
      * head as a selector put `@media (min-width:768px)` in the list, where it
      * matched nothing and cost every lookup a pass over it.
      */

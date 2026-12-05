@@ -107,9 +107,9 @@ renderer skips a chapter directory that no `toctree` names.
 
 ## The two conventional files
 
-Every page includes `Includes.rst.txt`, and it holds what has to appear on all
-of them. It is optional for an extension. The official manuals all carry one,
-which is why the include line stands at the top of `Index.rst` above.
+Every page includes `Includes.rst.txt`, and it contains what has to appear on
+all of them. It is optional for an extension. The official manuals all carry
+one, which is why the include line stands at the top of `Index.rst` above.
 
 `Sitemap.rst` is a nearly empty file the renderer fills while it runs. A hidden
 `toctree` at the foot of `Index.rst` lists it.
@@ -121,8 +121,8 @@ docker run --rm --pull always -v $(pwd):/project -it \
   ghcr.io/typo3-documentation/render-guides:latest --config=Documentation
 ```
 
-`--config` names the directory that holds `guides.xml`. The rendered HTML lands
-below `Documentation-GENERATED-temp/`, which belongs in `.gitignore`.
+`--config` names the directory that contains `guides.xml`. The rendered HTML
+lands below `Documentation-GENERATED-temp/`, which belongs in `.gitignore`.
 
 A run without a flag logs a problem and exits 0. `Index.rst` can include a file
 that is not there. Then the run logs the failed directive, and its last line

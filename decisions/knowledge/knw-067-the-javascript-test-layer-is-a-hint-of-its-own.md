@@ -91,7 +91,7 @@ layer out of the checkout itself.
 ## Since then
 
 On 2026-08-25 the two lists turned out to be identical only where the domains
-hold no more suites than a brief carries. Measured with the arguments of
+contain no more suites than a brief carries. Measured with the arguments of
 `feedback/2026-08-24-183319`, which names two PHP classes.
 `typo3_test_run_guide` returns eighteen suites for the `php` domain. The
 `testSuites` beside them are `checkIntegrityPhp`, `cglGit`, `composerInstall`

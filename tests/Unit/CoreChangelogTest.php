@@ -22,7 +22,7 @@ use TYPO3\DevCompanion\Tool\Registry;
  * the entries an upgrade is *to* are exactly the absent ones. 469 of them over
  * six directories for a 13.4 installation, measured 2026-08-08. They come from
  * the one changelog manual docs.typo3.org publishes, and since `D-ANS-165` so
- * does everything else it renders. This holds the join: which side each entry
+ * does everything else it renders. This test checks the join: which side each entry
  * came from, that neither shadows the other, and that the answer names an
  * unreachable docs.typo3.org rather than reads it as silence.
  *

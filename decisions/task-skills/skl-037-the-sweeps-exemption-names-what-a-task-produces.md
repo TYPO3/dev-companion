@@ -93,18 +93,18 @@ three and fell through it again.
 ## Wrong if
 
 - A session whose task does produce a change skips the sweep and cites the
-  property. Then the enumeration held the boundary and the examples were the
+  property. Then the enumeration kept the boundary and the examples were the
   safer half.
 - A review asked to finish the patch carries on under the review skill rather
   than hands over. A deprecation the sweep would have returned lands in the
-  amend. Then the exemption rests on a handover that does not hold, and
+  amend. Then the exemption rests on a handover that is not true, and
   `typo3-core-patch-review` already records one session that made that crossing.
 - A review names the step it did not reach and a reader still cannot tell it
   from one that walked past it. Then the naming is not what the report owed.
 
 ## Since then
 
-**2026-08-24.** The property held on a third shape and the naming did not.
+**2026-08-24.** The property was true on a third shape and the naming did not.
 `feedback/2026-08-24-110949` is a core patch review of a local commit in
 EXT:impexp. It read the exemption as the property it states, applied it to a
 review and took it correctly. Then it wrote a report that does not name the

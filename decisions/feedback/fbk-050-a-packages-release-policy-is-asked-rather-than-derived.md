@@ -34,9 +34,9 @@ sent a fix to an unsupported line.
 - Git state is already declared outside the boundary. It is the first
   `doesNotCover` entry in `knowledge/server-scope.json`, "Your git state:
   changed files, branch, working tree, commit message, history". `D-FBK-037`
-  declined a tool that reads git for a reason that holds here too: git is local,
-  documented, and answers the first time. `D-FBK-038` carries that half forward
-  unchanged.
+  declined a tool that reads git for a reason that is true here too: git is
+  local, documented, and answers the first time. `D-FBK-038` carries that half
+  forward unchanged.
 - The rule the session needed exists nowhere.
   `bin/cli hints:probe "release branch and backport policy for a project package"`
   returns three PHP hints. They are about breaking changes, public API surface

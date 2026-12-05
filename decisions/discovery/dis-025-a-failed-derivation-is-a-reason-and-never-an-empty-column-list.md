@@ -15,15 +15,15 @@ table. The probe builds `DefaultTcaSchema` from what its constructor declares,
 out of the container, and hands 12.4 the list it reads.**
 
 `typo3_record_lookup` answered zero rows for `pages`, `tt_content` and
-`be_users` on an installation that held 78, 470 and 2. Nothing in the answer
-said that the read had failed.
+`be_users` on an installation that had 78, 470 and 2. Nothing in the answer said
+that the read had failed.
 
 ## Evidence
 
 - **The report.**
   [`feedback/2026-09-20-085751`](../../feedback/archive/2026-09-20-085751-record-lookup-answers-zero-rows-for-every-table.md),
   `bootstrap_package`, TYPO3 15.0.0-dev in DDEV on `mysqli`. The report
-  suspected a connection held from before the database was filled. There is
+  suspected a connection kept open from before the database was filled. There is
   none: `Typo3Runtime` boots a subprocess per tool call and `Registry::call`
   forgets the read when the call ends.
 - **Run again on 2026-09-20** against the same installation, before the change.
@@ -70,7 +70,7 @@ said that the read had failed.
 - **12.4 gets a list**, decided by `Typo3Version::getMajorVersion()`, and the
   name comes off each definition on every branch.
 - `SchemaLookup` already answered `unsupported` on the same topic, so the rule
-  holds for both readers of it. `RecordLookupTest` holds the new one on both
+  is true for both readers of it. `RecordLookupTest` checks the new one on both
   shapes of a topic nothing can be checked against.
 - The fixture's `Typo3Version` answers `getMajorVersion()`, since the real probe
   runs against it.

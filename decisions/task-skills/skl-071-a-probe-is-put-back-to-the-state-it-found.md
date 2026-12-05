@@ -42,8 +42,8 @@ clean is what the loss looks like.
   correct there. The skill's last section hands the rework to
   `typo3-core-patch-development`, which carries no probe paragraph of its own.
   The session took this one across.
-- The corpus holds 39 open feedback and this is the only one about the restore.
-  The other entry on the paragraph is
+- The corpus contains 39 open feedback and this is the only one about the
+  restore. The other entry on the paragraph is
   [`D-SKL-032`](skl-032-a-probe-is-worth-what-the-session-can-run.md), where the
   probe is what carried the review.
 
@@ -58,9 +58,9 @@ clean is what the loss looks like.
   skill's contract, its `description`, what it routes to, the ownership boundary
   it closes on, stands as it was.
 - The rewrite says where the restore lands rather than only what to type. The
-  command reads the index, and in a review the index holds the patch set. That
-  is what makes the two routes under it one rule instead of a preference between
-  two commands.
+  command reads the index, and in a review the index contains the patch set.
+  That is what makes the two routes under it one rule instead of a preference
+  between two commands.
 - Both routes stand in the skill, because they suit different moments. Copy the
   file aside before the probe, or `git add <path>` first so the restore lands on
   the work. The measure above covers both.
@@ -72,7 +72,7 @@ clean is what the loss looks like.
 - **`typo3-core-patch-development` gains nothing.** A probe paragraph there
   would be a second copy of what this skill owns, written from one session that
   had both loaded.
-- `SkillTest::aProbeIsPutBackToTheStateItFound` holds the paragraph, so a
+- `SkillTest::aProbeIsPutBackToTheStateItFound` checks the paragraph, so a
   reorganisation cannot take it out silently.
 
 ## Assumed

@@ -48,9 +48,9 @@ than about the path.
   suite already does. The rule stands in the method that builds the path,
   because that is where somebody would shorten it back. The measurement is here.
 - Rejected: a check that reads the other test files for a fixed temporary path.
-  `R-COD-003` is not guarded on purpose, for the reason `D-COD-004` gives. A
-  suite that greps itself reports on its own shape instead of on this server's,
-  and this rule would be the same shape.
+  `R-COD-003` is untested on purpose, for the reason `D-COD-004` gives. A suite
+  that greps itself reports on its own shape instead of on this server's, and
+  this rule would be the same shape.
 - `coveredBy` is empty because the failure needs two processes and the suite is
   one. What the fix rests on is the reproduction above, which nothing here runs
   again.
@@ -67,7 +67,7 @@ than about the path.
 
 ## Wrong if
 
-- A run fails on a temporary path a test in another worktree held, which is this
+- A run fails on a temporary path a test in another worktree used, which is this
   one again under a different name.
 - Two `composer ci` runs on a tree that did not change report different
   assertion counts. That is what this read says cannot happen. It would mean
@@ -79,7 +79,7 @@ than about the path.
 ## Since then
 
 The third **Wrong if** fired, and it had fired since the entry existed.
-`sys_get_temp_dir()` held 510 `typo3-dev-companion-runtime-*` roots on
+`sys_get_temp_dir()` contained 510 `typo3-dev-companion-runtime-*` roots on
 2026-09-01. `Typo3RuntimeTest` names each installation after its own process,
 and its `#[After]` forgot the instance without a removal of the directory. The
 second leak was `SkillTest`'s stale project. The last line of the test removes

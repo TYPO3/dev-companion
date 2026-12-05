@@ -20,7 +20,7 @@ next one.
 **An upgrade changes only what the work list justifies.** It is not a
 modernization, a cleanup or a rewrite.
 
-Keep this skill as routing and order. It never holds version-specific APIs,
+Keep this skill as routing and order. It never contains version-specific APIs,
 constraints, replacements or changelog contents. Those come from the
 installation you read and from the target version.
 

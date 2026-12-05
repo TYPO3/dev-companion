@@ -23,7 +23,7 @@ worktree tool that one checkout prescribes is that checkout's business.**
 ## Decided
 
 - No case in the skill for a tool outside git. The session that met one solved
-  it from the skill's own branch convention, and the undo held.
+  it from the skill's own branch convention, and the undo worked.
 
 ## Wrong if
 

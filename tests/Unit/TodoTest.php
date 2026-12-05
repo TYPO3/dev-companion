@@ -64,7 +64,7 @@ final class TodoTest extends TestCase
      * session will get. Nothing prints the pile any more. Such a feedback is
      * invisible rather than merely far down a list.
      *
-     * It holds the state of the board rather than what writes it. A feedback
+     * It contains the state of the board rather than what writes it. A feedback
      * arrives with its card, so what this catches is one that came in some
      * other way. The answer is a card written into `todo/open/` by hand. One
      * assertion over the set rather than one per feedback. An empty `feedback/`
@@ -307,16 +307,16 @@ final class TodoTest extends TestCase
         $branch = Todo::branch($queued);
         Checkouts::useRunner($this->gitSaying($this->worktreeOn($branch)));
 
-        $held = Todo::held($this->ownQueue());
+        $byBranch = Todo::branchesInHand($this->ownQueue());
 
-        self::assertSame([$branch], array_keys($held), 'the worktree standing on it is what says a todo is in hand');
-        self::assertSame($queued['path'], $held[$branch]['path']);
+        self::assertSame([$branch], array_keys($byBranch), 'the worktree standing on it is what says a todo is in hand');
+        self::assertSame($queued['path'], $byBranch[$branch]['path']);
         self::assertSame([$queued], $this->ownTodos(Todo::items()), 'a todo in hand is still the file it was');
         self::assertContains('todo/', Todo::serves(), 'a todo in hand answers for nothing it took on');
     }
 
     /**
-     * A worktree on no branch of a todo holds none.
+     * A worktree on no branch of a todo contains none.
      *
      * The two cases that tell it are the ones that reach the same line. A
      * detached worktree, which stands on no branch at all. And one on a branch
@@ -325,7 +325,7 @@ final class TodoTest extends TestCase
      */
     #[Decision('D-DOC-060')]
     #[Test]
-    public function aWorktreeOnNoTodosBranchHoldsNothing(): void
+    public function aWorktreeOnNoTodosBranchHasNothing(): void
     {
         $this->queueATodo();
         Checkouts::useRunner($this->gitSaying(
@@ -334,7 +334,7 @@ final class TodoTest extends TestCase
         ));
 
         self::assertSame(['gone' => 'todo/nothing-derives-this'], Todo::inHand($this->ownQueue()));
-        self::assertSame([], Todo::held($this->ownQueue()), 'a branch no todo derives holds no todo');
+        self::assertSame([], Todo::branchesInHand($this->ownQueue()), 'a branch no todo derives has no todo');
     }
 
     /**
@@ -379,7 +379,7 @@ final class TodoTest extends TestCase
      * claim. A checkout on no claim gets the queue, which is every session this
      * repository had before there were two.
      *
-     * The failure this holds off is a quiet one. A session that gets the front
+     * The failure this test checks off is a quiet one. A session that gets the front
      * of the queue instead of its own claim reads a real todo and starts real
      * work. It is the second person on it.
      *
@@ -412,7 +412,7 @@ final class TodoTest extends TestCase
      * can say so is that it is a worktree at all.
      *
      * What `linked()` does with git's two answers is the part that can be wrong
-     * and the part this holds. The comparison reads the directories with the
+     * and the part this test checks. The comparison reads the directories with the
      * trailing slashes off, and either call's failure reads as "not a worktree"
      * rather than as one. It used to answer with a real worktree and a real
      * branch in whichever checkout the suite ran in — `R-COD-003`. What a stub
@@ -554,7 +554,7 @@ final class TodoTest extends TestCase
      * what it serves against what the code does now, and a question settled
      * from a source instead of from recall. Neither leaves a trace, since the
      * diff of a todo worked from the checkouts is the diff of one worked from
-     * memory. So what a test can hold is that the procedure exists. And that
+     * memory. So what a test can contain is that the procedure exists. And that
      * the command hands it over with the work rather than leaves it for a
      * lookup. `R-FBK-009` says why; `D-FBK-007` says what it bets on —
      * `D-DOC-025`.

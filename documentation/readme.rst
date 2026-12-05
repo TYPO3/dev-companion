@@ -10,11 +10,11 @@ TYPO3 Dev Companion
     and verify TYPO3 work for three audiences: the core contributor, the
     extension author and the site developer. It finds the project and the
     installation the agent works in. It supplies current TYPO3 knowledge with
-    the versions each statement holds for. The workflow for a kind of task is a
+    the versions each statement applies to. The workflow for a kind of task is a
     task skill, and ``typo3_task_guide`` names the skill that covers it.
 
     It answers for TYPO3 **12.4**, **13.4**, **14.3** and **main**. Where a
-    statement does not hold on all of them, it names the lines it holds for. So
+    statement is not true on all of them, it names the lines it applies to. So
     an LTS never gets a convention that only the development line has.
 
     .. button-bar::

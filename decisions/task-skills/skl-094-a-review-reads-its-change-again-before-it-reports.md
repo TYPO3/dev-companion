@@ -36,8 +36,8 @@ session reports the boundaries hint as three sentences it would not fetch again.
   extension's constraints against the root and reads no call. Nothing below
   `Build/Scripts/phpIntegrityChecks/` reads one either.
 - **The two answers the report doubted were right.** `type=feature` on `14.3`
-  answers nothing because the branch holds no feature entry, and the session's
-  own read of the checkout agrees. Step 5 with nothing to change.
+  answers nothing because the branch has no feature entry, and the session's own
+  read of the checkout agrees. Step 5 with nothing to change.
 
 ## Decided
 
@@ -52,7 +52,7 @@ session reports the boundaries hint as three sentences it would not fetch again.
   a reviewer knows the finding is theirs to make.
 - **Against a sentence on `review readiness` answering six sections.** One
   applied, the session says. What decides that is the query rather than the
-  page, and `D-ANS-101` holds where the floor sits.
+  page, and `D-ANS-101` states where the floor sits.
 
 ## Assumed
 

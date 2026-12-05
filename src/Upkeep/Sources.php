@@ -10,7 +10,7 @@ use TYPO3\DevCompanion\Paths;
 /**
  * The PHP this repository declares, as the records name it.
  *
- * Three readers want it and none wants another's copy. `RecordsTest` holds a
+ * Three readers want it and none wants another's copy. `RecordsTest` keeps a
  * backticked `Class::member` to a class that has it. `Decisions::uncovered()`
  * asks which entries point at this code and name no test that would catch a
  * move. `decisions:cover` writes each entry's `coveredBy` from the
@@ -49,10 +49,10 @@ final class Sources
     }
 
     /**
-     * Which tests declare they hold an entry, keyed by id.
+     * Which tests declare they cover an entry, keyed by id.
      *
      * The `#[Decision]` and `#[Requirement]` attributes over a test are where
-     * the tie stands, and the entry's `coveredBy` or `heldBy` comes from them.
+     * the tie stands, and the entry's `coveredBy` or `testedBy` comes from them.
      * One source, so the test and the entry cannot name each other differently.
      *
      * An attribute over the class names the class. That is a claim about every
@@ -65,9 +65,9 @@ final class Sources
      *
      * @return array<string, list<string>>
      */
-    public static function held(string $attribute): array
+    public static function testNames(string $attribute): array
     {
-        $held = [];
+        $byId = [];
         foreach (Finder::create()->files()->in(Paths::root() . '/tests')->name('*Test.php')->sortByName() as $file) {
             $class = basename($file->getFilename(), '.php');
             $pending = [];
@@ -88,19 +88,19 @@ final class Sources
                     continue;
                 }
                 foreach ($names as $id => $name) {
-                    $held[$id][] = $name;
+                    $byId[$id][] = $name;
                 }
                 $pending = [];
             }
         }
 
-        foreach ($held as $id => $tests) {
+        foreach ($byId as $id => $tests) {
             sort($tests);
-            $held[$id] = array_values(array_unique($tests));
+            $byId[$id] = array_values(array_unique($tests));
         }
-        ksort($held);
+        ksort($byId);
 
-        return $held;
+        return $byId;
     }
 
     /**

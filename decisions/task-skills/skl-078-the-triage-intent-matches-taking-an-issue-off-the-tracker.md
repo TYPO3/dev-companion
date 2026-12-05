@@ -49,7 +49,7 @@ branch, work it off", got `skills: []`.
 
 ## Assumed
 
-- The preposition holds outside this list. It comes off twenty-one briefs
+- The preposition applies outside this list. It comes off twenty-one briefs
   written for the measurement and off the one the feedback carried. It does not
   come off a corpus of real requests, which this repository does not have.
 - A brief that files, routed to the triage skill, is a cost rather than a bonus.

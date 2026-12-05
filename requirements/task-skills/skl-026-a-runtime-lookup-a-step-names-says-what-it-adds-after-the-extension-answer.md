@@ -1,9 +1,9 @@
 ---
 id: R-SKL-026
 title: 'A runtime lookup a step names says what it adds after the extension answer'
-status: held
+status: tested
 restsOn: [D-SKL-069]
-heldBy:
+testedBy:
   - SkillTest::everyRuntimeLookupSaysWhatItAddsAfterTheExtensionAnswer
 ---
 

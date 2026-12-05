@@ -124,7 +124,7 @@ overwrite.
 Carried out rather than recalled, in an `E-SITE` on 14.3. The other major
 resolved in a Composer root of its own with the package symlinked in. Both
 suites ran there, and the installation was byte-identical afterwards. The first
-assumption holds with one correction. A root of its own rather than a second
+assumption is true with one correction. A root of its own rather than a second
 installation. That is enough to run a suite and is why a claim about a render
 still costs more. The second is wrong. The database is the cheap half, and what
 the run turned up instead is that the two roots resolve differently. The second

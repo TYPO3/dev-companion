@@ -1,9 +1,9 @@
 ---
 id: R-KNW-054
 title: 'Where FAL stops in the image pipeline is answered'
-status: held
+status: tested
 restsOn: [D-KNW-042]
-heldBy:
+testedBy:
   - HintsTest::whereFalStopsInTheImagePipelineIsAnswered
 ---
 

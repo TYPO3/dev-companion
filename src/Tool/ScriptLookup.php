@@ -54,7 +54,7 @@ final class ScriptLookup extends ReadOnlyTool
             'type' => 'object',
             'properties' => [
                 'task' => ['type' => 'string', 'minLength' => 1, 'description' => 'The TYPO3 core task, in English, for example unit tests, functional tests, CGL, npm, or dependency install.'],
-                'targetVersion' => ['type' => 'string', 'description' => 'The TYPO3 version the answer has to hold on, for example "13.4" or "14". The answer leaves out a section bound to another major. Defaults to every major this repository declares typo3/cms-core for, or to the installation this server started in. Where there is neither, every section comes back with the range it holds for.'],
+                'targetVersion' => ['type' => 'string', 'description' => 'The TYPO3 version the answer has to be true on, for example "13.4" or "14". The answer leaves out a section bound to another major. Defaults to every major this repository declares typo3/cms-core for, or to the installation this server started in. Where there is neither, every section comes back with the range it is true for.'],
             ],
             'required' => ['task'],
         ];

@@ -15,8 +15,8 @@ coveredBy:
 
 # D-ANS-049 — An answer from outside is cached where the caller cannot change it
 
-**The process caches what the tracker and the review server answered for a while,
-and fetches again every time what they did not answer.**
+**The process caches what the tracker and the review server answered for a
+while, and fetches again every time what they did not answer.**
 
 Every lookup went over somebody else's network to somebody else's machine. A
 session that walked a list of issues asked forge.typo3.org the same thing once
@@ -42,9 +42,9 @@ per call.
 - Forge caches an answered read for 300 seconds, Gerrit a found change for 30.
   The short one is not about volatility but about authorship: an amend changes
   which patch set is current, and the caller is who amends.
-- A miss is never cached, on either. Forge caches only what parsed as the API, so
-  a 404 and a challenge page both fetch again. Gerrit caches only `answered`, so
-  "no change for this issue" never comes from a store.
+- A miss is never cached, on either. Forge caches only what parsed as the API,
+  so a 404 and a challenge page both fetch again. Gerrit caches only `answered`,
+  so "no change for this issue" never comes from a store.
 - The request URL keys the cache, and the cache stores the parsed answer rather
   than the body. So the retry with the plain agent is inside what it stores
   rather than in front of it.
@@ -71,6 +71,7 @@ per call.
 A measurement of 2026-10-27 read 140 Forge and 202 Gerrit calls in the
 maintainer's sessions. It found no call that repeated an earlier one inside
 either cache duration. So the cache has spared no measured round trip yet, and a
-cached answer has not been what a caller acted on. Both tools now answer `readAt`, the
-moment of the earliest read the answer stands on. A caller can tell a cached read
-from a fresh one, and the first **Wrong if** has a field to show on.
+cached answer has not been what a caller acted on. Both tools now answer
+`readAt`, the moment of the earliest read the answer stands on. A caller can
+tell a cached read from a fresh one, and the first **Wrong if** has a field to
+show on.

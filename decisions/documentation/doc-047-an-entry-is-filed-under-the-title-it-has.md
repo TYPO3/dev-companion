@@ -13,7 +13,7 @@ coveredBy:
 **A file's name is the id and the title of the entry in it, and
 `bin/cli decisions:rename` is what moves one after a title correction.**
 
-The corpus had never held the two together. 104 of 669 files carried an older
+The corpus had never kept the two together. 104 of 669 files carried an older
 wording, and 60 of those predate any change of today.
 
 ## Evidence
@@ -26,7 +26,7 @@ wording, and 60 of those predate any change of today.
 - The older slugs are often the better text. The file names had done for months
   what `D-DOC-046` did to the titles, which is the same conclusion reached twice
   and written down neither time.
-- The cost to hold them together had a price and went up: 104 moves and 333
+- The cost to keep them together had a price and went up: 104 moves and 333
   references. The objection against it was that a check would make every future
   title correction expensive. The answer to that was that a wrong title is
   wrong. The move is a consequence of the correction rather than a reason not to
@@ -36,7 +36,7 @@ wording, and 60 of those predate any change of today.
 
 - The file name is `<group>-<number>-<slug of the title>.md`, and
   `bin/cli decisions:check` fails where it is not. `Entry::fileName()` is the
-  one implementation, because a check that holds a name and the command that
+  one implementation, because a check that reads a name and the command that
   writes one have to agree on every character. An apostrophe and a backtick drop
   rather than turn into a separator. Every other run of what is neither a letter
   nor a figure is one dash.

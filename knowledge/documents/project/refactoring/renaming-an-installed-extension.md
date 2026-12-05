@@ -1,6 +1,6 @@
 ---
 description: >-
-  What a rename of an extension key, its tables or its CTypes touches in an installation that already holds content, in the order you do it, and the query that proves it rather than a green suite.
+  What a rename of an extension key, its tables or its CTypes touches in an installation that already contains content, in the order you do it, and the query that proves it rather than a green suite.
 whenToUse: >-
   When an extension key, a table name, a CType or a vendor prefix changes in a project whose installation already has records — the mirror of booting a clone, where the code moved out from under a database that stayed.
 hints:
@@ -8,7 +8,7 @@ hints:
   - content-elements
 ---
 
-# Renaming an Extension That Already Holds Content
+# Renaming an Extension That Already Contains Content
 
 A rename looks like a search and replace, but it is a data migration. A search
 and replace finishes the directories, the namespaces, the extension keys and the
@@ -51,9 +51,10 @@ does not update them leaves records that point at something nothing declares:
   the same relations. You rebuild it rather than rewrite it:
   `referenceindex:update`, and `--check` first says what it would change.
 - `sys_registry`, where an initialisation import records that it has run.
-  `extensionDataImport` holds `<extension key>:Initialisation/dataImported`. The
-  new key has no such entry. So a package that ships `Initialisation/data.t3d`
-  or `data.xml` imports it a second time on the next setup.
+  `extensionDataImport` contains `<extension key>:Initialisation/dataImported`.
+  The new key has no such entry. So a package that ships
+  `Initialisation/data.t3d` or `data.xml` imports it a second time on the next
+  setup.
 - The FlexForm a record stores in `pi_flexform`. The record's own type selects
   its data structure. A structure keyed by a CType that no longer exists
   resolves to nothing. The stored XML stays as it is.

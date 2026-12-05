@@ -39,7 +39,7 @@ a part. That caller lands on `content-elements` instead.
   render, and none about which layer establishes that either works. It names
   `sitepackage-layout` for the template names and no cell of the test row.
 - The answer was already written, in the cell nobody arrives at. `browser-tests`
-  holds it: "A functional test with executeFrontendSubRequest() runs no
+  states it: "A functional test with executeFrontendSubRequest() runs no
   JavaScript, applies no stylesheet and speaks no HTTP. It is a rendering test,
   and calling it a frontend test is how a suite ends up with no browser in it at
   all."

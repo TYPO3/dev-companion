@@ -34,7 +34,7 @@ at all. Each of the three worked the answer out from the tool's own source.
   Biome reported 10, one of them a `boundingBox()` read with no null guard
   between two tests that guarded. The eslint stack was ~78 of the 208 installed
   npm packages. On the same package stylelint reported 58 and Biome 0, so the
-  page's other name held.
+  page's other name stayed true.
 - The page already applies this standard once, to a version matrix. "a matrix
   whose every cell runs only version-independent steps proves that the files
   parse and nothing more — say so". A linter reporting nothing on the only file
@@ -64,8 +64,8 @@ at all. Each of the three worked the answer out from the tool's own source.
 
 ## Assumed
 
-- That the three measurements hold. Nothing here reproduced them, since this run
-  read this repository and no installation. So a reproduction is the todo's
+- That the three measurements are true. Nothing here reproduced them, since this
+  run read this repository and no installation. So a reproduction is the todo's
   first step rather than a formality.
 - That a session which is told to measure does. The page's matrix sentence is
   the same instruction and the same three sessions followed it.

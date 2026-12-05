@@ -1,9 +1,9 @@
 ---
 id: R-SKL-010
 title: "A skill's description names every side of what it owns"
-status: held
+status: tested
 restsOn: [D-AUD-003]
-heldBy:
+testedBy:
   - SkillTest::aBackendPreviewTaskMatchesTheSkillThatOwnsTheElement
 ---
 

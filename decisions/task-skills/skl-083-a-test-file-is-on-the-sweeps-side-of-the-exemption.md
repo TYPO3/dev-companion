@@ -44,7 +44,7 @@ a session drew the line itself and drew it the other way.
   line off the files a change touches. Two sentences, because the report asks
   about fixtures as well and a fixture divides. Data the suite reads is exempt
   and a fixture class is not.
-- `SkillTest::theBaseFixesTheOrderEveryTaskStartsIn` holds it, which is where
+- `SkillTest::theBaseFixesTheOrderEveryTaskStartsIn` checks it, which is where
   each sentence of the base that carries weight has its assertion.
 - Against a second lever for the silent skip, and against a restatement of the
   sweep in the testing skill. The installer copies `base.md` into every

@@ -12,14 +12,14 @@ coveredBy:
 # D-DOC-016 — An answer that reads no installation is derived and checked
 
 **A tool whose answers read nothing an installation contains has its
-`## Answered` half derived by `bin/cli tools:index` and held by
+`## Answered` half derived by `bin/cli tools:index` and checked by
 `bin/cli tools:check`. The rest stay recorded.** The derivation runs against a
-core checkout this repository writes, which declares its identity and holds no
-content.
+core checkout this repository writes, which declares its identity and contains
+no content.
 
 `D-DOC-006` made the whole of that half evidence because a filled answer needs
-an installation. For part of the surface it does not, and what the recording
-held there was a derivation nobody checked.
+an installation. For part of the surface it does not, and what the recording had
+there was a derivation nobody checked.
 
 ## Evidence
 
@@ -28,10 +28,10 @@ held there was a derivation nobody checked.
   that declares `"type": "typo3-cms-core"` and one `Typo3Version` class. Eight
   tools came back byte-identical over their 20 calls and every other tool moved.
 - The first pass compared against no installation at all, and only
-  `typo3_commit_message_guide` held. Every difference was one of two values:
-  `scope`, from `Instance::startedIn()`, and `targetVersion`, from the version
-  read off the installation. Both are the root's identity rather than its
-  content. That is what makes a root that declares only those two the right
+  `typo3_commit_message_guide` stayed identical. Every difference was one of two
+  values: `scope`, from `Instance::startedIn()`, and `targetVersion`, from the
+  version read off the installation. Both are the root's identity rather than
+  its content. That is what makes a root that declares only those two the right
   comparison and not a weaker one.
 - `typo3_translation_domain_lookup` is the near miss. It is identical from a
   root that declares `14.3.6-dev` and different from one that declares `14.3.0`.
@@ -56,13 +56,13 @@ held there was a derivation nobody checked.
   a checked part and an unchecked one is the shape both entries exist to
   prevent.
 - **The set comes from a measure, not a declaration.** `ToolCalls::derived()`
-  names it and `CoreFixtureTest` holds it from both ends. A tool in it whose
+  names it and `CoreFixtureTest` checks it from both ends. A tool in it whose
   answers move is a checked page that asserts one root's content. A tool outside
   it whose answers do not move is a recording nobody needs.
-- **`CoreFixture` holds nothing but the identity** — three files, no packages,
-  no console, no changelog. Content in it would reach a derived answer. A page
-  that claims a check behind it would then show this repository's fixture where
-  a reader expects TYPO3.
+- **`CoreFixture` contains nothing but the identity** — three files, no
+  packages, no console, no changelog. Content in it would reach a derived
+  answer. A page that claims a check behind it would then show this repository's
+  fixture where a reader expects TYPO3.
 - Rejected: the fixture as `tools:record`'s primary root, which is the answer
   this card went back with on 2026-08-04. It buys the same check for the whole
   surface and pays with every real answer on it. The two calls above are what

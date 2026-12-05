@@ -16,11 +16,11 @@ use TYPO3\DevCompanion\Tool\ChangelogLookup;
 use TYPO3\DevCompanion\Tool\Registry;
 
 /**
- * The way to a changelog entry by what a caller holds rather than by its title.
+ * The way to a changelog entry by what a caller has rather than by its title.
  * The identifier its body names, and the issue number in its name.
  *
  * The identifier corpus is three entries in the two markups the core's own
- * changelog uses for one. What that holds is a rule about markup — `D-ANS-042`.
+ * changelog uses for one. What that contains is a rule about markup — `D-ANS-042`.
  * The number comes off the file name, and `D-VER-009` is what a sweep asks it
  * for.
  */
@@ -139,7 +139,7 @@ final class ChangelogLookupTest extends TestCase
     }
 
     /**
-     * A reviewer holds the identifier the diff removes, in whichever form the
+     * A reviewer has the identifier the diff removes, in whichever form the
      * code wrote it. The entry's own body is where it stands — `D-ANS-042`.
      */
     #[Decision('D-ANS-042')]
@@ -209,7 +209,7 @@ final class ChangelogLookupTest extends TestCase
      */
     #[Decision('D-ANS-192')]
     #[Test]
-    public function aSweepHeldAgainstPathsKeepsTheEntriesNamingAClassTheCodeUses(): void
+    public function aSweepLimitedToPathsKeepsTheEntriesNamingAClassTheCodeUses(): void
     {
         $root = $this->composerProject();
         $changelog = $root . '/vendor/typo3/cms-core/Documentation/Changelog/15.0';
@@ -231,9 +231,9 @@ final class ChangelogLookupTest extends TestCase
         );
         Instance::discoverFrom($root);
 
-        $held = Registry::call('typo3_changelog_lookup', ['type' => 'breaking', 'version' => '15', 'paths' => ['Classes']]);
+        $filtered = Registry::call('typo3_changelog_lookup', ['type' => 'breaking', 'version' => '15', 'paths' => ['Classes']]);
 
-        self::assertSame(1, $held->data['filesRead']);
+        self::assertSame(1, $filtered->data['filesRead']);
         self::assertSame(
             [
                 'Breaking-109998-RemovedJQuery' => [],
@@ -241,10 +241,10 @@ final class ChangelogLookupTest extends TestCase
                     ['class' => 'AfterFileProcessingEvent', 'files' => ['Classes/Service/ImageInfoService.php']],
                 ],
             ],
-            array_column($held->data['entries'], 'touches', 'name'),
+            array_column($filtered->data['entries'], 'touches', 'name'),
             'the entry naming a class the code does not use goes, and the one naming no class stays',
         );
-        self::assertStringContainsString('names AfterFileProcessingEvent: Classes/Service/ImageInfoService.php', $held->text);
+        self::assertStringContainsString('names AfterFileProcessingEvent: Classes/Service/ImageInfoService.php', $filtered->text);
 
         // Without paths the sweep is what it was.
         $sweep = Registry::call('typo3_changelog_lookup', ['type' => 'breaking', 'version' => '15']);
@@ -353,7 +353,7 @@ final class ChangelogLookupTest extends TestCase
      *
      * The five come off `.checkouts/14.3` on 2026-08-21, as excerpts. The three
      * of #108557 in 14.2 and the two of #108524 in 14.1. That is what keeps the
-     * count above a corpus that only holds one number.
+     * count above a corpus that only contains one number.
      */
     private function installationWithTheEntriesOfTwoIssues(): string
     {

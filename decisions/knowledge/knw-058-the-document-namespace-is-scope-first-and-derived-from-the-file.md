@@ -35,11 +35,11 @@ to every client under a prefix that says the opposite.
   skills and in `server-scope.json`, and `bin/cli links:check` and
   `ToolNamingTest` are what find the ones a sweep misses.
 - A resource **name** may not carry the path. `Mcp\Schema\ResourceDefinition`
-  holds one to alphanumerics, underscores and hyphens and rejects the definition
-  outright, so the server does not start. Only the URI is free-form, which is
-  what the protocol addresses a resource by.
+  limits one to alphanumerics, underscores and hyphens and rejects the
+  definition outright, so the server does not start. Only the URI is free-form,
+  which is what the protocol addresses a resource by.
 - The move found a document with the wrong scope. `commit-messages` declared
-  that it holds everywhere and is the core's process throughout: `Resolves:`,
+  that it is true everywhere and is the core's process throughout: `Resolves:`,
   `Change-Id:`, the changelog files, the Security Team. So the move corrected
   the label rather than carried it into a directory.
 
@@ -48,9 +48,9 @@ to every client under a prefix that says the opposite.
 - The first segment is the scope, spelled as `Knowledge\Scope` spells it, and it
   is the scope. A move of a document between those directories is how a session
   rescopes it, so no field repeats it and the two cannot drift apart.
-- Three segments, every time: the scope, one topic, one name. A shape that holds
-  for the extension pages and not for the core's is two conventions. The core's
-  are the four a reader meets first.
+- Three segments, every time: the scope, one topic, one name. A shape that is
+  true for the extension pages and not for the core's is two conventions. The
+  core's are the four a reader meets first.
 - The topic segment is free text rather than a closed list. Six documents are
   too few to know what the list would be. A vocabulary guessed before its
   members exist is the abstraction `AGENTS.md` calls speculation until the
@@ -65,7 +65,7 @@ to every client under a prefix that says the opposite.
   from a directory named for a scope. So a readme anywhere else in the tree is
   not a resource, which is the property the depth limit stood in for.
 - The five documents there are move and their URIs change with them. A URI a
-  client holds in a note goes stale. The alternative is a prefix that lies about
+  client keeps in a note goes stale. The alternative is a prefix that lies about
   every document that is not the core's.
 - The resource name is the id with its separators flattened, because the
   protocol will not take the path there. The URI keeps its segments, and that is
@@ -82,7 +82,7 @@ to every client under a prefix that says the opposite.
   note rather than a broken integration. Nothing here measures what a client
   keeps.
 - The scopes make a usable first segment. `any` reads oddly as a directory and
-  is the honest name for a document that holds everywhere.
+  is the honest name for a document that is true everywhere.
 
 ## Wrong if
 

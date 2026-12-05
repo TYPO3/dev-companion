@@ -9,7 +9,7 @@ coveredBy:
 
 # D-GUI-015 — A case's own prompt reaches less than the brief
 
-**Tests that feed a brief which names the answer hold four contract cases. The
+**Tests that feed a brief which names the answer check four contract cases. The
 prompt each case actually carries reaches less than that brief does.** So what
 those tests confirm is the vocabulary, not that the work arrives.
 
@@ -40,9 +40,9 @@ carries and paths a session would plausibly stand in.
 
 ## Decided
 
-- **The four cases keep their `not guarded` line and gain the measurement.** The
+- **The four cases keep their `untested` line and gain the measurement.** The
   check is what the recurrent todo asks for. A case that says what its measure
-  ran against is what the next check holds to.
+  ran against is what the next check measures against.
 - **The repair goes to the queue rather than happens here.** Each of the four is
   a needle curation for a different intent. `D-SKL-013` is the permanent caveat
   that a needle which reaches two intents is a false route. Four at once is four
@@ -51,8 +51,8 @@ carries and paths a session would plausibly stand in.
   A session that asks for a backend module gets a conformance audit.
   `D-AUD-003`'s argument about a description that swallows a neighbour task
   applies to a needle the same way.
-- **No test joins for this.** A test that feeds the case's prompt would hold the
-  arrival, and a hold before the needle curation fixes today's miss into the
+- **No test joins for this.** A test that feeds the case's prompt would pin the
+  arrival, and a pin before the needle curation fixes today's miss into the
   suite.
 
 ## Assumed

@@ -8,7 +8,7 @@ namespace TYPO3\DevCompanion\Upkeep;
  * The generated listing at the foot of a readme.
  *
  * It was a table, and a table earns its border characters with a column a
- * reader can scan. That holds only while every cell fits on one line. A listing
+ * reader can scan. That is true only while every cell fits on one line. A listing
  * carries a title, so the widest column was always a sentence. Aligned, it came
  * to 237 characters a row (`D-DOC-001`). A reference link is what fixes the
  * rest. The path moves to the foot of the file, where nobody reads it and it

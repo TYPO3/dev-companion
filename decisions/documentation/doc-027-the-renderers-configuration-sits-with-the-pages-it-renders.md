@@ -47,7 +47,7 @@ the corpus was a directory plus one file above it. Neither is true since
 
 - That the renderer still reads `-c` as a directory rather than a file. The
   binary appends `/guides.xml` to what it gets, which is its own contract and
-  not one this repository can hold.
+  not one this repository can control.
 
 ## Wrong if
 

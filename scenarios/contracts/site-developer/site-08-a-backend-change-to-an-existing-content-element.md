@@ -1,7 +1,7 @@
 # SITE-08 — A backend change to an existing content element
 
-**Environment:** `E-SITE` · **Contract:** `held`
-**Held by:**
+**Environment:** `E-SITE` · **Contract:** `met`
+**Tested by:**
 `HintsTest::aBackendTaskIsNotAnsweredWithTheSitepackageLayout`,
 `HintsTest::aBackendTaskIsNotCalledFluidAndTypoScriptWork`,
 `HintsTest::aContentElementBuiltInASitepackageKeepsItsLayout`,

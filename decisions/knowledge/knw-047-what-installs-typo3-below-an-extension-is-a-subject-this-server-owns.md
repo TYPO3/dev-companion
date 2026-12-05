@@ -37,7 +37,7 @@ installer ignores.
   and
   [`D-KNW-026`](knw-026-the-one-off-script-rule-is-owed-the-place-it-does-not-name.md)
   stand on.
-- The second claim holds, read in `.checkouts/14.3`.
+- The second claim is true, read in `.checkouts/14.3`.
   `typo3/sysext/core/composer.json` line 92 and the root `composer.json` line
   118 both require `typo3/cms-cli` at `^3.1.3`. So a root constraint of `^5.0`
   cannot resolve against a 14.3 core. The package's version line has nothing to
@@ -127,8 +127,8 @@ installer ignores.
 A session worked the card the same day and disproved the last **Assumed**. The
 network is in reach from here, so the session built the layout rather than
 reasoned about it and read all three claims off it. The first **Wrong if** did
-not hold. The installer raises the message from the presence of the key alone,
-and every covered major requires the same installer. So what landed is one
-statement per claim and unbound. It went into the hint about the repository that
-is only the extension, rather than the one about a repository that holds an
-installation.
+not come true. The installer raises the message from the presence of the key
+alone, and every covered major requires the same installer. So what landed is
+one statement per claim and unbound. It went into the hint about the repository
+that is only the extension, rather than the one about a repository that contains
+an installation.

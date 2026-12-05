@@ -74,7 +74,7 @@ call in five turns.
 ## Decided
 
 - Step 2, delivery. Not 1a, because the core commit workflow lacks nothing:
-  `typo3_task_guide` answers it and `core/contribution/commit-messages` holds
+  `typo3_task_guide` answers it and `core/contribution/commit-messages` contains
   the conventions. Not 1b, because the tool exists and `guide` is its verb. Not
   3, because the routing entry exists and the session quotes it. Not 4, because
   the wording already stands in the imperative and this session read that
@@ -90,7 +90,7 @@ call in five turns.
 - Queued rather than closed on the spot. It changes
   `src/Tool/CommitMessageGuide.php` and the output schema it declares, which is
   the bullet
-  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-holds-the-evidence-makes-the-change.md)
+  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-has-the-evidence-makes-the-change.md)
   left in place.
 - Bounded to the workflow the call already carries. `workflow` is a parameter of
   the call, so the answer knows which workflow the commit belongs to and guesses

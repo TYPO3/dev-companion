@@ -53,7 +53,7 @@ a rule stops the work, follow "When a rule stops the work".
      fetch one, you work on a revision nobody reviews.
    - **The status.** MERGED and ABANDONED both end the work.
    - **The commit.** Later you compare it with the checkout. It shows whether
-     you hold the revision under review.
+     you have the revision under review.
 
 3. Read the Gerrit workflow page whole, not through a search. A search returns
    only the section your words matched. Call `typo3_rule_lookup` with
@@ -223,7 +223,7 @@ one possible.
 4. **Check that nothing of the patch remains.** An aborted rebase can leave the
    files the change added as untracked files. They belong to no commit. The next
    suite run picks them up and fails for an unrelated reason. Check both what
-   the working tree holds and what git does not track.
+   the working tree contains and what git does not track.
 
 5. **Update the branch from the remote it fetches from, not from the review
    server.** On a core clone, these are two different URLs. The Gerrit workflow

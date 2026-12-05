@@ -587,7 +587,7 @@ final class Typo3Cli
         // nested DDEV binary in the web container, on purpose. The direct PHP
         // process is already the project's declared runtime and reaches its
         // services. The absent host-side binary read as a stopped project adds
-        // a false database caveat to an otherwise ready console. That holds in
+        // a false database caveat to an otherwise ready console. That is true in
         // this project's container alone, `D-DIS-028`.
         $enclosing = self::enclosingDdevProject();
         if ($enclosing !== null) {

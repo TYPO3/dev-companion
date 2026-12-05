@@ -45,7 +45,7 @@ declaration.
   indexed and
   [`R-DOC-003`](../../requirements/documentation/doc-003-a-viewhelper-question-is-answered-from-the-manual-that-documents-viewhelpers.md)
   keeps.
-- The claim about TYPO3 holds, read on the three engines the covered branches
+- The claim about TYPO3 is true, read on the three engines the covered branches
   pin, 2.15.0, 4.6.1 and 5.3.1. The read used the throwaway-directory procedure
   of
   [`D-VER-003`](../versions/ver-003-the-fluid-engine-gets-no-version-axis-of-its-own.md),
@@ -73,7 +73,7 @@ declaration.
 
 - **Step 1a, closed on the spot.** The read happened in this run against all
   three engines, and a card would send the next session to the same files,
-  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-holds-the-evidence-makes-the-change.md).
+  [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-has-the-evidence-makes-the-change.md).
   Nothing in `src/`, no declared schema and no skill contract moves.
 - Three statements on `fluid-viewhelpers`, beside the argument rules they
   qualify. What reaches `$this->additionalArguments` and what a registration
@@ -96,7 +96,7 @@ declaration.
 - Not a rename of `typo3_fluid_namespace_list`. It lists namespaces and says so,
   and callers outside this checkout know the name. The gap was a route to the
   manual rather than a second reading of that name.
-- `coveredBy: []` because nothing runs over a hint's wording. `HintsTest` holds
+- `coveredBy: []` because nothing runs over a hint's wording. `HintsTest` checks
   the corpus's shape and the version bound, not that this subject is in it.
 
 ## Assumed

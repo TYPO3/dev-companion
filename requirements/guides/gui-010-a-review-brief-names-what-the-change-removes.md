@@ -1,9 +1,9 @@
 ---
 id: R-GUI-010
 title: 'A review brief names what the change removes'
-status: held
+status: tested
 restsOn: [D-GUI-004]
-heldBy:
+testedBy:
   - HintsTest::aReviewBriefNamesWhatTheChangeRemoves
 ---
 
@@ -21,9 +21,9 @@ review reaches that intent. A brief that waits for the question is silent about
 the surface exactly where it matters. A statement with no condition is the only
 shape that reaches the caller who does not yet know what they look at.
 
-The enumeration holds wherever somebody reviews a change. The matcher entry, the
-changelog file and the two `.rst` checks are the core's own. The brief leaves
-them out where the work is not in it, like every other core-only item.
+The enumeration is true wherever somebody reviews a change. The matcher entry,
+the changelog file and the two `.rst` checks are the core's own. The brief
+leaves them out where the work is not in it, like every other core-only item.
 
 ## From
 
@@ -32,4 +32,5 @@ thumbnails with static SVG placeholder"). The checklist that came back directed
 nothing at what the diff removed. It under-stated the breaking aspect of the
 removal of `GifBuilder::getTemporaryImageWithText()` until the user pushed back
 (`feedback/2026-08-01-115711`, 2026-08-01). Re-run on 2026-08-03 after
-`R-GUI-006` became held: the review shape came back and still named no removal.
+`R-GUI-006` became tested: the review shape came back and still named no
+removal.

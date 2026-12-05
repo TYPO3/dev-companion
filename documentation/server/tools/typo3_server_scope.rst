@@ -29,7 +29,7 @@ Takes
     # for all of them, which is the answer for a caller that does not yet know what
     # it can ask this server. Whatever you name, the answer keeps the purpose, the
     # instructions clients receive at initialize time, and the tools your list
-    # lacks. The withheld field says what each part left out would have held.
+    # lacks. The withheld field says what each part left out would have contained.
     sections: [string]  # optional
 
 Answers with
@@ -50,7 +50,7 @@ Answers with
         source: string
         # One of: core, project, extension, any. Which kind of work the answers are
         # for. core: the contribution process and the scripts of that repository.
-        # any: a convention that holds wherever somebody writes TYPO3.
+        # any: a convention that is true wherever somebody writes TYPO3.
         scope: string
     doesNotCover:  # optional
       - topic: string
@@ -180,13 +180,13 @@ Answers with
 Answered
 --------
 
-Recorded on 2026-11-27 by ``bin/cli tools:record``. Answered against
-core-checkout, TYPO3 15.0.0-dev, the main core checkout below .checkouts/. Its
+Recorded on 2026-12-05 by ``bin/cli tools:record``. Answered against
+core-checkout, TYPO3 14.3.11-dev, the 14.3 core checkout below .checkouts/. Its
 console is out of reach: <installation> has no TYPO3 console — none of
 bin/typo3, vendor/bin/typo3 exists. Its dependencies are not installed —
 vendor/autoload.php is not there either, and composer install writes both.
 Nothing checks what is below this heading; everything above it is derived from
-the class that answers the call, and ``bin/cli tools:check`` holds it.
+the class that answers the call, and ``bin/cli tools:check`` checks it.
 
 scope
 ~~~~~
@@ -203,9 +203,9 @@ Called with:
 
         .. code-block:: text
 
-            A development companion for coding agents working with TYPO3, for three audiences: the core contributor, the extension author and the site developer. It establishes the project and installation the agent works in, supplies current, version-bound TYPO3 knowledge, and hands task workflows to the skills that own them. A scope answer describes what is present and does not treat it as correct. The server also answers what is registered in the installation it was started in. Where that installation does not boot or does not exist, the bundled knowledge and the installed packages answer, and the answer says which. Every answer says which TYPO3 versions it holds for and which kind of work it belongs to.
+            A development companion for coding agents working with TYPO3, for three audiences: the core contributor, the extension author and the site developer. It establishes the project and installation the agent works in, supplies current, version-bound TYPO3 knowledge, and hands task workflows to the skills that own them. A scope answer describes what is present and does not treat it as correct. The server also answers what is registered in the installation it was started in. Where that installation does not boot or does not exist, the bundled knowledge and the installed packages answer, and the answer says which. Every answer says which TYPO3 versions it applies to and which kind of work it belongs to.
 
-            Covered, and how deeply. Each topic says which kind of work its answers are for: core is the contribution process and the scripts that belong to that repository, any is a convention that holds wherever TYPO3 is written. Where the source names the installation, the answer is read from the one this server was started in rather than from any snapshot.
+            Covered, and how deeply. Each topic says which kind of work its answers are for: core is the contribution process and the scripts that belong to that repository, any is a convention that is true wherever TYPO3 is written. Where the source names the installation, the answer is read from the one this server was started in rather than from any snapshot.
             ## Contribution rules and review readiness
             Curated prose. The rules a patch is judged by, not a full style guide.
             Tools: typo3_rule_lookup, typo3_task_guide
@@ -294,7 +294,7 @@ Called with:
             The steps from a clone to a site that answers: what the clone lacks, why the environment starts twice, where the data comes from, and what a login costs. It runs nothing.
             Tools: typo3_rule_lookup, typo3_hint_lookup
             Source: typo3://guides/project/installation/booting-a-clone (project)
-            ## Renaming an extension key, its tables or its CTypes in an installation that holds records
+            ## Renaming an extension key, its tables or its CTypes in an installation that contains records
             What a rename touches on the data side, in order: new tables and nothing dropped, the positional INSERT ... SELECT trap, and every column that stores a name as a value. It runs nothing, and the proof is a query.
             Tools: typo3_rule_lookup, typo3_hint_lookup
             Source: typo3://guides/project/refactoring/renaming-an-installed-extension (project)
@@ -394,7 +394,7 @@ Called with:
             - TYPO3 v13 (13.4, lts)
             - TYPO3 v14 (14.3, lts)
             - TYPO3 v15 (main, development)
-            A statement that does not hold on all of them carries the range it holds on. Pass targetVersion to have the ones that do not apply left out; without it, the version of the installation being read decides, and where there is none nothing is filtered.
+            A statement that is not true on all of them carries the range it is true on. Pass targetVersion to have the ones that do not apply left out; without it, the version of the installation being read decides, and where there is none nothing is filtered.
 
             Deliberately not covered — and this list is the boundary: a subject that is not on it is in scope, so a thin answer to it is a gap in the knowledge base rather than a limit of it. Record one with typo3_feedback_record instead of going elsewhere.
             ## Your git state: changed files, branch, working tree, commit message, history
@@ -431,7 +431,7 @@ Called with:
             Which tool to call when:
             - Asked to review, audit or assess a project, a site package or an extension, before the first file → typo3_project_describe, then typo3_task_guide for the workflow and typo3_extension_describe for each extension in scope
             - Going through the core's open issues — the oldest, the ones nobody has touched for years, or what stands open in one area such as the RTE or the backend UI → typo3_forge_lookup with backlog="oldest" or "stale", narrowed with category in the user's own words and with tracker, then typo3_forge_lookup with the number of the one being taken further
-            - What one person has filed on the tracker, or what they still hold — one contributor's backlog, or what a core team member has open → typo3_forge_lookup with backlog="oldest" and involving, or reportedBy or assignedTo for one side, and status="all" for the years. Never query by the name, which matches the text of an issue.
+            - What one person has filed on the tracker, or what they still have open — one contributor's backlog, or what a core team member has open → typo3_forge_lookup with backlog="oldest" and involving, or reportedBy or assignedTo for one side, and status="all" for the years. Never query by the name, which matches the text of an issue.
             - Writing a core bug report or filling in the new-issue form on forge.typo3.org, including the issue a patch's Resolves: trailer names → typo3_issue_report_guide, which drafts, checks for duplicates and fills in the form; typo3_rule_lookup with documentId="core/contribution/reporting-an-issue" for the reasons
             - Taking a Forge issue on, before believing what it describes → typo3_forge_lookup for the issue and its comments, again with query in its own words for duplicates, then typo3_gerrit_lookup with the number for an existing patch
             - Before writing a patch for a file, or asking whether a fix was attempted before → typo3_gerrit_lookup with path, and open for the changes under review, then with query in the words of a commit message
@@ -465,7 +465,7 @@ Called with:
             - Asking whether a pattern still works in a version; the silence of the changelog is no answer → typo3_documentation_lookup with targetVersion and short English queries, then with page
             - Writing against a core API in a package that declares a TYPO3 major the installation does not have → typo3_project_describe, then typo3_rule_lookup with documentId="extension/compatibility/a-declared-major-that-is-not-installed"
             - Sweeping deprecations in a package that declares more than one TYPO3 major → typo3_changelog_lookup with the issue number of the deprecation, for the sibling entries and their versions
-            - About to claim that a change holds on a declared major the installation does not have → typo3_rule_lookup with documentId="extension/compatibility/running-on-a-declared-major-that-is-not-installed"
+            - About to claim that a change works on a declared major the installation does not have → typo3_rule_lookup with documentId="extension/compatibility/running-on-a-declared-major-that-is-not-installed"
             - Upgrading or maintaining an installation, and needing the order of operations → typo3_task_guide, then typo3_project_describe and typo3_changelog_lookup for what this one is and what the target version changed
             - Auditing or preparing an extension release, before calling a version unreleased → typo3_ter_lookup with the extension key and version, then typo3_hint_lookup with id="extension-ter-release"
             - About to build a feature, before the first file: a published extension may already do it → typo3_ter_lookup with query for the subject, then typo3_hint_lookup with id="extension-reuse" to weigh the best match against your own build
@@ -477,7 +477,7 @@ Called with:
             - Asking whether the database matches what the extensions and the TCA declare → typo3_schema_lookup with the table
             - Asking what is actually stored in one of this project's own tables, or how much of it there is → typo3_record_lookup with the table, and columns, groupBy, count or where as the question needs
 
-            Found the TYPO3 installation at <installation> (core-checkout, found by walking up, from <installation>), which holds 36 packages. If that is not the installation you are working on, this server was started in the wrong directory — or set TYPO3_DEV_COMPANION_ROOT to the one you mean.
+            Found the TYPO3 installation at <installation> (core-checkout, found by walking up, from <installation>), which contains 36 packages. If that is not the installation you are working on, this server was started in the wrong directory — or set TYPO3_DEV_COMPANION_ROOT to the one you mean.
             Its console cannot be run right now, so questions that only the installation can answer — which labels exist, which backend modules are registered — have no answer here: <installation> has no TYPO3 console — none of bin/typo3, vendor/bin/typo3 exists. Its dependencies are not installed — vendor/autoload.php is not there either, and composer install writes both. Where the command that would work is known, TYPO3_DEV_COMPANION_CONSOLE states it, for example "ddev exec .build/bin/typo3".
 
             Every lookup and guide is read-only. The tools that answer from the network read the hosts their descriptions name, and the start asks GitHub whether this checkout is behind; apart from those and the installation named above, nothing is fetched, executed, or looked up online.
@@ -507,8 +507,8 @@ Called with:
         .. code-block:: json
 
             {
-                "purpose": "A development companion for coding agents working with TYPO3, for three audiences: the core contributor, the extension author and the site developer. It establishes the project and installation the agent works in, supplies current, version-bound TYPO3 knowledge, and hands task workflows to the skills that own them. A scope answer describes what is present and does not treat it as correct. The server also answers what is registered in the installation it was started in. Where that installation does not boot or does not exist, the bundled knowledge and the installed packages answer, and the answer says which. Every answer says which TYPO3 versions it holds for and which kind of work it belongs to.",
-                "instructions": "Start every task with typo3_project_describe. It answers the TYPO3 version, the project's own extensions, its sites, and the commands the repository declares. A check you recommend that the repository does not declare is a wrong answer however sensible it sounds. Then call typo3_task_guide for the workflow the task belongs to. Call it again at the first test, check, commit or shipped file the task did not name. Not every task ends in a patch. It also answers a triage of the backlog, whether a report still reproduces, and what a fix costs. What changed, which branch you are on, whether a path still exists, and how the core implements something are yours to read in the checkout.\n\nWhat to call for what:\n- backend markup or a CSS class: typo3_component_lookup with the targetVersion\n- a backend icon identifier: typo3_icon_lookup\n- a label, added or reworded: typo3_label_lookup with the XLF resource the code at hand uses; a match elsewhere is not reusable\n- what a version broke, deprecated or added, on a major you have not built on lately: typo3_changelog_lookup\n- the commit message, yours as much as the core's, and its branches: typo3_commit_message_guide\n- the whole procedure, not one fact out of it: typo3_rule_lookup with a documentId typo3_project_describe lists\n\nActivate the typo3-* skill that covers the task: it makes these calls.\n\ntargetVersion or the version the server read filters the answers, and a statement that does not hold on every covered line carries its range.\n\nQuery this server in English whatever language you speak with the user. Its match is lexical, so a query in another language reaches only the loanwords. Translate the subject before you call, and the answer back.\n\ntypo3_server_scope says what it covers, by which tool, and which installation it reads.",
+                "purpose": "A development companion for coding agents working with TYPO3, for three audiences: the core contributor, the extension author and the site developer. It establishes the project and installation the agent works in, supplies current, version-bound TYPO3 knowledge, and hands task workflows to the skills that own them. A scope answer describes what is present and does not treat it as correct. The server also answers what is registered in the installation it was started in. Where that installation does not boot or does not exist, the bundled knowledge and the installed packages answer, and the answer says which. Every answer says which TYPO3 versions it applies to and which kind of work it belongs to.",
+                "instructions": "Start every task with typo3_project_describe. It answers the TYPO3 version, the project's own extensions, its sites, and the commands the repository declares. A check you recommend that the repository does not declare is a wrong answer however sensible it sounds. Then call typo3_task_guide for the workflow the task belongs to. Call it again at the first test, check, commit or shipped file the task did not name. Not every task ends in a patch. It also answers a triage of the backlog, whether a report still reproduces, and what a fix costs. What changed, which branch you are on, whether a path still exists, and how the core implements something are yours to read in the checkout.\n\nWhat to call for what:\n- backend markup or a CSS class: typo3_component_lookup with the targetVersion\n- a backend icon identifier: typo3_icon_lookup\n- a label, added or reworded: typo3_label_lookup with the XLF resource the code at hand uses; a match elsewhere is not reusable\n- what a version broke, deprecated or added, on a major you have not built on lately: typo3_changelog_lookup\n- the commit message, yours as much as the core's, and its branches: typo3_commit_message_guide\n- the whole procedure, not one fact out of it: typo3_rule_lookup with a documentId typo3_project_describe lists\n\nActivate the typo3-* skill that covers the task: it makes these calls.\n\ntargetVersion or the version the server read filters the answers, and a statement that is not true on every covered line carries its range.\n\nQuery this server in English whatever language you speak with the user. Its match is lexical, so a query in another language reaches only the loanwords. Translate the subject before you call, and the answer back.\n\ntypo3_server_scope says what it covers, by which tool, and which installation it reads.",
                 "covers": [
                     {
                         "topic": "Contribution rules and review readiness",
@@ -728,7 +728,7 @@ Called with:
                         "scope": "project"
                     },
                     {
-                        "topic": "Renaming an extension key, its tables or its CTypes in an installation that holds records",
+                        "topic": "Renaming an extension key, its tables or its CTypes in an installation that contains records",
                         "depth": "What a rename touches on the data side, in order: new tables and nothing dropped, the positional INSERT ... SELECT trap, and every column that stores a name as a value. It runs nothing, and the proof is a query.",
                         "tools": [
                             "typo3_rule_lookup",
@@ -1039,7 +1039,7 @@ Called with:
                         "call": "typo3_forge_lookup with backlog=\"oldest\" or \"stale\", narrowed with category in the user's own words and with tracker, then typo3_forge_lookup with the number of the one being taken further"
                     },
                     {
-                        "when": "What one person has filed on the tracker, or what they still hold — one contributor's backlog, or what a core team member has open",
+                        "when": "What one person has filed on the tracker, or what they still have open — one contributor's backlog, or what a core team member has open",
                         "call": "typo3_forge_lookup with backlog=\"oldest\" and involving, or reportedBy or assignedTo for one side, and status=\"all\" for the years. Never query by the name, which matches the text of an issue."
                     },
                     {
@@ -1175,7 +1175,7 @@ Called with:
                         "call": "typo3_changelog_lookup with the issue number of the deprecation, for the sibling entries and their versions"
                     },
                     {
-                        "when": "About to claim that a change holds on a declared major the installation does not have",
+                        "when": "About to claim that a change works on a declared major the installation does not have",
                         "call": "typo3_rule_lookup with documentId=\"extension/compatibility/running-on-a-declared-major-that-is-not-installed\""
                     },
                     {
@@ -1380,11 +1380,11 @@ Called with:
 
         .. code-block:: text
 
-            A development companion for coding agents working with TYPO3, for three audiences: the core contributor, the extension author and the site developer. It establishes the project and installation the agent works in, supplies current, version-bound TYPO3 knowledge, and hands task workflows to the skills that own them. A scope answer describes what is present and does not treat it as correct. The server also answers what is registered in the installation it was started in. Where that installation does not boot or does not exist, the bundled knowledge and the installed packages answer, and the answer says which. Every answer says which TYPO3 versions it holds for and which kind of work it belongs to.
+            A development companion for coding agents working with TYPO3, for three audiences: the core contributor, the extension author and the site developer. It establishes the project and installation the agent works in, supplies current, version-bound TYPO3 knowledge, and hands task workflows to the skills that own them. A scope answer describes what is present and does not treat it as correct. The server also answers what is registered in the installation it was started in. Where that installation does not boot or does not exist, the bundled knowledge and the installed packages answer, and the answer says which. Every answer says which TYPO3 versions it applies to and which kind of work it belongs to.
 
             Query this server in English, whatever language you are speaking with the user. Its knowledge is written in English and its matching is lexical, so a query in another language reaches only the words the two happen to share and otherwise comes back empty.
 
-            Found the TYPO3 installation at <installation> (core-checkout, found by walking up, from <installation>), which holds 36 packages. If that is not the installation you are working on, this server was started in the wrong directory — or set TYPO3_DEV_COMPANION_ROOT to the one you mean.
+            Found the TYPO3 installation at <installation> (core-checkout, found by walking up, from <installation>), which contains 36 packages. If that is not the installation you are working on, this server was started in the wrong directory — or set TYPO3_DEV_COMPANION_ROOT to the one you mean.
             Its console cannot be run right now, so questions that only the installation can answer — which labels exist, which backend modules are registered — have no answer here: <installation> has no TYPO3 console — none of bin/typo3, vendor/bin/typo3 exists. Its dependencies are not installed — vendor/autoload.php is not there either, and composer install writes both. Where the command that would work is known, TYPO3_DEV_COMPANION_CONSOLE states it, for example "ddev exec .build/bin/typo3".
 
             Every lookup and guide is read-only. The tools that answer from the network read the hosts their descriptions name, and the start asks GitHub whether this checkout is behind; apart from those and the installation named above, nothing is fetched, executed, or looked up online.
@@ -1397,8 +1397,8 @@ Called with:
         .. code-block:: json
 
             {
-                "purpose": "A development companion for coding agents working with TYPO3, for three audiences: the core contributor, the extension author and the site developer. It establishes the project and installation the agent works in, supplies current, version-bound TYPO3 knowledge, and hands task workflows to the skills that own them. A scope answer describes what is present and does not treat it as correct. The server also answers what is registered in the installation it was started in. Where that installation does not boot or does not exist, the bundled knowledge and the installed packages answer, and the answer says which. Every answer says which TYPO3 versions it holds for and which kind of work it belongs to.",
-                "instructions": "Start every task with typo3_project_describe. It answers the TYPO3 version, the project's own extensions, its sites, and the commands the repository declares. A check you recommend that the repository does not declare is a wrong answer however sensible it sounds. Then call typo3_task_guide for the workflow the task belongs to. Call it again at the first test, check, commit or shipped file the task did not name. Not every task ends in a patch. It also answers a triage of the backlog, whether a report still reproduces, and what a fix costs. What changed, which branch you are on, whether a path still exists, and how the core implements something are yours to read in the checkout.\n\nWhat to call for what:\n- backend markup or a CSS class: typo3_component_lookup with the targetVersion\n- a backend icon identifier: typo3_icon_lookup\n- a label, added or reworded: typo3_label_lookup with the XLF resource the code at hand uses; a match elsewhere is not reusable\n- what a version broke, deprecated or added, on a major you have not built on lately: typo3_changelog_lookup\n- the commit message, yours as much as the core's, and its branches: typo3_commit_message_guide\n- the whole procedure, not one fact out of it: typo3_rule_lookup with a documentId typo3_project_describe lists\n\nActivate the typo3-* skill that covers the task: it makes these calls.\n\ntargetVersion or the version the server read filters the answers, and a statement that does not hold on every covered line carries its range.\n\nQuery this server in English whatever language you speak with the user. Its match is lexical, so a query in another language reaches only the loanwords. Translate the subject before you call, and the answer back.\n\ntypo3_server_scope says what it covers, by which tool, and which installation it reads.",
+                "purpose": "A development companion for coding agents working with TYPO3, for three audiences: the core contributor, the extension author and the site developer. It establishes the project and installation the agent works in, supplies current, version-bound TYPO3 knowledge, and hands task workflows to the skills that own them. A scope answer describes what is present and does not treat it as correct. The server also answers what is registered in the installation it was started in. Where that installation does not boot or does not exist, the bundled knowledge and the installed packages answer, and the answer says which. Every answer says which TYPO3 versions it applies to and which kind of work it belongs to.",
+                "instructions": "Start every task with typo3_project_describe. It answers the TYPO3 version, the project's own extensions, its sites, and the commands the repository declares. A check you recommend that the repository does not declare is a wrong answer however sensible it sounds. Then call typo3_task_guide for the workflow the task belongs to. Call it again at the first test, check, commit or shipped file the task did not name. Not every task ends in a patch. It also answers a triage of the backlog, whether a report still reproduces, and what a fix costs. What changed, which branch you are on, whether a path still exists, and how the core implements something are yours to read in the checkout.\n\nWhat to call for what:\n- backend markup or a CSS class: typo3_component_lookup with the targetVersion\n- a backend icon identifier: typo3_icon_lookup\n- a label, added or reworded: typo3_label_lookup with the XLF resource the code at hand uses; a match elsewhere is not reusable\n- what a version broke, deprecated or added, on a major you have not built on lately: typo3_changelog_lookup\n- the commit message, yours as much as the core's, and its branches: typo3_commit_message_guide\n- the whole procedure, not one fact out of it: typo3_rule_lookup with a documentId typo3_project_describe lists\n\nActivate the typo3-* skill that covers the task: it makes these calls.\n\ntargetVersion or the version the server read filters the answers, and a statement that is not true on every covered line carries its range.\n\nQuery this server in English whatever language you speak with the user. Its match is lexical, so a query in another language reaches only the loanwords. Translate the subject before you call, and the answer back.\n\ntypo3_server_scope says what it covers, by which tool, and which installation it reads.",
                 "excludedTools": {
                     "names": [],
                     "ignored": [],

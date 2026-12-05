@@ -38,14 +38,14 @@ line the core's own `require` pins.**
 - `bin/cli checkouts:update` keeps it the way it keeps
   `typo3/testing-framework`: one treeless mirror, one worktree per pinned
   release line, each at that line's newest tag.
-- `Upkeep\PinnedPackage` holds both. The two differ in the package name, the
+- `Upkeep\PinnedPackage` covers both. The two differ in the package name, the
   repository, the manifest section the core pins them in and the directory below
   `.checkouts/`. They differ in nothing else. So the harness class became one of
   two instances rather than a copy.
 - The read it exists for happened in it. `BooleanNode` and `BooleanParser` say a
-  quoted operand is a literal. That holds in `.checkouts/fluid/2` at 2.15.0, `4`
-  at 4.6.1 and `5` at 5.3.2, which is every covered major. The statement stands
-  unbound on `fluid-conditions-and-arrays`.
+  quoted operand is a literal. That is true in `.checkouts/fluid/2` at 2.15.0,
+  `4` at 4.6.1 and `5` at 5.3.2, which is every covered major. The statement
+  stands unbound on `fluid-conditions-and-arrays`.
 
 ## Assumed
 

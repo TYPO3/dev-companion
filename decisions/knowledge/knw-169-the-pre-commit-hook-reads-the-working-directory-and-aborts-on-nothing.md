@@ -29,8 +29,8 @@ aborts on nothing. "The Pre-Commit Hook" in `core/testing/scripts` says both.**
 ## Decided
 
 - The section gains the third script, its message and what it reads, and the
-  abort sentence is corrected. Both hold on every covered line, so neither has a
-  bound.
+  abort sentence is corrected. Both are true on every covered line, so neither
+  has a bound.
 - What CI sees is said from the script rather than from the pipeline. A fresh
   clone carries no ignored folder, which is all the sentence claims.
 

@@ -35,7 +35,7 @@ final class Forger implements IssueProvider, ChangeProvider
     /** Seconds an answered read stays in the cache, the tracker's own measure. */
     public const CACHE_DURATION = Forge::CACHE_DURATION;
 
-    /** The most items one page holds, which is the API's own cap. */
+    /** The most items one page contains, which is the API's own cap. */
     private const PAGE = 100;
 
     /** The most pages a whole-set read runs over, the bound the tracker keeps too. */

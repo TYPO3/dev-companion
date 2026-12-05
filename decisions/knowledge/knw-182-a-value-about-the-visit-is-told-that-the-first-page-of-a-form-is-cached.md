@@ -15,9 +15,9 @@ page renders once per page-cache entry, and what that does to the honeypot.**
 ## Evidence
 
 - [`feedback/2026-10-28-115456`](../../feedback/archive/2026-10-28-115456-a-value-an-event-writes-into-a-form-at-render.md)
-  stamped a timestamp from an `AfterCurrentPageIsResolvedEvent` listener, as
-  the hint recommends. On 14.3 every visitor got the same stamp until the
-  session listed `render` as non-cacheable.
+  stamped a timestamp from an `AfterCurrentPageIsResolvedEvent` listener, as the
+  hint recommends. On 14.3 every visitor got the same stamp until the session
+  listed `render` as non-cacheable.
 - `bin/cli hints:probe` with the feedback's terms ranked `form-framework` first.
   Its last statement already said that the first page renders in a cached
   action, but only about a changed `.form.yaml`. The prefill statement said
@@ -39,8 +39,8 @@ page renders once per page-cache entry, and what that does to the honeypot.**
 
 ## Decided
 
-- Closed on the spot under `D-FBK-052`. The checkouts hold the evidence, and no
-  contract moves.
+- Closed on the spot under `D-FBK-052`. The checkouts contain the evidence, and
+  no contract moves.
 - The prefill statement carries the cache, the fix and the missing symptom. The
   fact sits where the reader decides on the listener, and not only in the
   statement about a changed definition.

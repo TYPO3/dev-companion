@@ -36,7 +36,7 @@ sweep again.
   writes.
 - Several families read as repetition and are not. `D-GUI-006`, `D-GUI-008` and
   `D-GUI-011` each add one `changeType`. `D-DOC-041`, `D-DOC-043`, `D-DOC-052`
-  and `D-DOC-053` each hold a different half of what a test declares.
+  and `D-DOC-053` each cover a different half of what a test declares.
   `D-ANS-031` answers a core checkout and `D-ANS-092` a repository outside it.
 - Where an entry does restate a sibling, the sibling stands revoked and the
   restatement is what a reader gets. `D-FBK-012` carries `D-FBK-005`'s argument

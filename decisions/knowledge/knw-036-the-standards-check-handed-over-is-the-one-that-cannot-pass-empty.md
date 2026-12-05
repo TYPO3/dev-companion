@@ -4,7 +4,7 @@ title: The standards check handed over is the one that cannot pass empty
 date: 2026-08-03
 status: confirmed
 coveredBy:
-  - KnowledgeTest::aSuiteThatAsksGitForItsFilesNamesWhereItDoesNotHold
+  - KnowledgeTest::aSuiteThatAsksGitForItsFilesNamesWhereItDoesNotApply
 ---
 
 # D-KNW-036 — The standards check handed over is the one that cannot pass empty
@@ -48,7 +48,7 @@ that trusted it reported a standards check as passed after it ran none.
 
 - The `checks` of the patch-submission intent hand over `cgl -n`. A `checks`
   entry is a bare command string with nowhere to put a condition. So what goes
-  there is the command that holds from either kind of checkout.
+  there is the command that applies from either kind of checkout.
 - `cglGit` stays in `knowledge/test-suite-hints.json` and in
   `typo3-core-scripts.md`, where the entry has prose around it, and both now
   name the worktree condition beside the command. It is the faster variant and a

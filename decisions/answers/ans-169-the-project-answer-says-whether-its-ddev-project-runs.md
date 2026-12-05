@@ -27,7 +27,7 @@ This entry moves that boundary for the one fact the next call depends on.
   project. The answer named `events-site`, its containers and its hostnames, and
   no field or sentence said that it was paused.
 - `Typo3Cli::viaDdev()` already reads `ddev describe -j` before every console
-  call. The read starts nothing, so `R-DIS-006` holds.
+  call. The read starts nothing, so `R-DIS-006` is met.
 - The maintainer decided on 2026-10-05 to read the state, with `D-ANS-071`
   revised for it.
 

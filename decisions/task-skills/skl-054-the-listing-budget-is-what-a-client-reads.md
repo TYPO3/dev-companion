@@ -30,7 +30,7 @@ room in a listing it does not appear in.
   `ScopeTest` announces it, `SkillTest::everyPublishedSkillIsNamedByAnIntent`
   routes to it. `everyDescriptionIsWrittenToALengthOfItsOwn` was the one
   assertion that read the directory instead.
-- A draft goes out to nobody, which a smoke test over the installer holds.
+- A draft goes out to nobody, which a smoke test over the installer checks.
   `install` writes no draft, `install --drafts` writes it into that one project,
   and the next `update` takes it out again.
 - The ceiling is a ratchet rather than a measurement. Its own comment says it is
@@ -43,7 +43,7 @@ room in a listing it does not appear in.
 - The budget counts `Installer::skills()`. What it guards is what a client reads
   in one listing, and a draft is in no client's listing.
 - The ceiling stays 3600. A raise now would spend room for a workflow nobody has
-  reviewed, and the number is the one thing that holds the twelve short.
+  reviewed, and the number is the one thing that keeps the twelve short.
 - Publication of a thirteenth skill owes the room. That is the commit where a
   description shrinks, or where two workflows turn out to be one. That is a read
   of all thirteen descriptions, which the session that writes the first draft of
@@ -74,7 +74,7 @@ room in a listing it does not appear in.
 - The publication commit for `typo3-distribution-content` finds no description
   it can shorten and raises the ceiling anyway. This entry would have deferred
   the decision rather than placed it.
-- More than one draft accumulates in `skills/`. The directory would then hold
+- More than one draft accumulates in `skills/`. The directory would then contain
   workflows nobody reviews, and a guard that no longer counts them is what let
   it happen quietly.
 

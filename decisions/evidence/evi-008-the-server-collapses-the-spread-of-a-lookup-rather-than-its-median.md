@@ -18,7 +18,7 @@ the shape of the saving. So somebody who weighs an install guesses at one.
 
 - A comparison outside this repository, on one TYPO3 13.4 installation with one
   fixture extension, one model, five runs per cell, across four task families.
-  This checkout cannot run it again and holds none of its data. Everything below
+  This checkout cannot run it again and has none of its data. Everything below
   comes off that report, and a session that wants to check a number has to go to
   where somebody measured it.
 - Lookup tasks: the turn count fell by about two fifths and the wall time by
@@ -82,5 +82,5 @@ leaves it for a reader to find.
 
 None of the three can settle here. Each needs a second comparison on another
 project, a lower median, or a spread that collapses without the server.
-`scenarios/runs/` still holds three recorded forward runs, none of them that
+`scenarios/runs/` still contains three recorded forward runs, none of them that
 measurement.

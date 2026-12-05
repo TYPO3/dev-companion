@@ -54,5 +54,5 @@ in its markup too, read against the core's TypeScript.**
 - An entry's markup comes to rest on an attribute that a template or a
   ViewHelper reads rather than the TypeScript. The read misses it as before.
 - An attribute name appears in an unrelated v14 TypeScript file and binds an
-  entry whose markup holds on v13. That is the `btn-secondary` case over again,
-  and the entry needs a narrower corpus.
+  entry whose markup is true on v13. That is the `btn-secondary` case over
+  again, and the entry needs a narrower corpus.

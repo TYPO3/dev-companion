@@ -14,8 +14,8 @@ it.
 ## Evidence
 
 - `feedback/2026-08-07-065228`. The verification of Forge 109572 turned on one
-  fact. A TCA `type=datetime` column that is not nullable never holds SQL NULL,
-  and the factory maps its empty value back to `null` on read. So a mapped
+  fact. A TCA `type=datetime` column that is not nullable never contains SQL
+  NULL, and the factory maps its empty value back to `null` on read. So a mapped
   object reports `null` while the row does not. The session established it in
   core source across many turns, and names four places: `DateTimeFactory`,
   `DateTimeFieldType`, `QueryHelper` and `Backend::insertObject()`.
@@ -28,7 +28,7 @@ it.
   `typo3_documentation_lookup` at 13.4, three queries, six results, none used.
   Coverage 0.274 to 0.731, with the top match on the word "datetime" in a page
   title. The undocumented surface it names is whether `equals($property, null)`
-  is API the core supports and what it does against a column that cannot hold
+  is API the core supports and what it does against a column that cannot contain
   NULL. That is what decides whether a report is a defect or a misuse.
 - `feedback/2026-08-07-065329` is the same question a third time, as a tool gap.
   The live question was DDL: what column does `type=datetime` produce with and
@@ -80,7 +80,8 @@ it.
 ## Since then
 
 A session did the research against all four checkouts. All four places the
-feedback named hold, and two things it did not know are part of the statement.
+feedback named are right, and two things it did not know are part of the
+statement.
 
 The first is a version boundary. The two classes arrived in one major and the
 nullability default a major later still. So what the session reported flat on

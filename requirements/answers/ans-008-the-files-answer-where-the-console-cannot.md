@@ -1,8 +1,8 @@
 ---
 id: R-ANS-008
 title: 'The files answer where the console cannot'
-status: held
-heldBy:
+status: tested
+testedBy:
   - LabelSearchTest::aConsoleThatCannotBootIsAnsweredFromTheFilesItWouldHaveRead
   - LabelSearchTest::aConsoleThatExitsWellAndSaysNothingIsUnanswered
   - LabelSearchTest::aConsoleThatExitsWellAndSaysNothingUsableEstablishesNothing
@@ -14,7 +14,7 @@ heldBy:
 # R-ANS-008 — The files answer where the console cannot
 
 **A console that settles nothing does not cost an installation-backed answer
-where the files hold it anyway.**
+where the files contain it anyway.**
 
 `typo3_label_lookup` falls back to the XLF files of the same packages, and
 `typo3_fluid_namespace_list` to their `Configuration/Fluid/Namespaces.php` on

@@ -43,7 +43,7 @@ final class LabelLookup extends ReadOnlyTool
      * still is when it decides — `R-ANS-015`.
      *
      * Both sessions that wrote German into a source XLF had called this tool.
-     * Neither called `typo3_task_guide`, whose `labels` intent holds the same
+     * Neither called `typo3_task_guide`, whose `labels` intent contains the same
      * rule, and neither asked for a hint. Every other route opens on the word
      * label, which a session that describes its work as a content element has
      * no reason to type.
@@ -89,7 +89,7 @@ final class LabelLookup extends ReadOnlyTool
             'properties' => [
                 'query' => ['type' => 'string', 'minLength' => 1, 'description' => 'Words from the label text or its trans-unit id, for example "save document" or "labels.title". Several words match on their own, whatever their case and order. A label has to carry every one of them, in its text or in its id. When none carries all of them, the answer says how far each word reaches on its own.'],
                 'extension' => ['type' => 'string', 'description' => 'Restrict the search to the extension that contains the code at hand.'],
-                'resource' => ['type' => 'string', 'description' => 'Restrict the search to the exact XLF resource the code at hand already uses, for example "EXT:my_sitepackage/Resources/Private/Language/Backend/Import.xlf". A match from another resource is not a reuse candidate. Where no label in it reaches the query, the answer names the resources that do hold one. So you replace a guessed path with one that exists.'],
+                'resource' => ['type' => 'string', 'description' => 'Restrict the search to the exact XLF resource the code at hand already uses, for example "EXT:my_sitepackage/Resources/Private/Language/Backend/Import.xlf". A match from another resource is not a reuse candidate. Where no label in it reaches the query, the answer names the resources that do contain one. So you replace a guessed path with one that exists.'],
                 'limit' => ['type' => 'integer', 'minimum' => 1, 'maximum' => 200, 'default' => 25, 'description' => 'Maximum number of labels to return.'],
             ],
             'required' => ['query'],
@@ -105,7 +105,7 @@ final class LabelLookup extends ReadOnlyTool
             'terms' => Schema::termCounts('How many labels each word of the query reaches on its own, inside the extension and the resource the call named. That says where to narrow when the query as a whole reaches none. A label answers the query only where it carries every word.'),
             'termCountsWithoutTheNarrowing' => Schema::termCounts('The same words counted outside the resource, inside the extension the call named or the resource implies. Returned only where a word reaches there and nothing inside the resource, which makes the resource what emptied this answer rather than the words.'),
             'resourceOwed' => Schema::string('Where the call named no resource, what makes a match reusable and the call to make once the consuming code\'s resource is known. Empty where the call named one.'),
-            'resources' => Schema::listOf(Schema::string(), 'The resources that hold a label with every word of the query. Returned where the call named a resource and no label at all in it reaches the query. So you replace a guessed path with one that exists. Empty means no resource holds such a label.'),
+            'resources' => Schema::listOf(Schema::string(), 'The resources that contain a label with every word of the query. Returned where the call named a resource and no label at all in it reaches the query. So you replace a guessed path with one that exists. Empty means no resource contains such a label.'),
             'resourceDiagnostics' => Schema::listOf(Schema::object([
                 'resource' => Schema::string('The XLF resource this diagnosis describes.'),
                 'location' => Schema::string('Where the file sits: package, site-set, or project-site.'),
@@ -272,9 +272,9 @@ final class LabelLookup extends ReadOnlyTool
             // Every count above ran after the resource narrowed the labels. So
             // a path that names nothing at all reports every word at 0, which
             // is what `perTermCounts()` reserves for a word with a wrong
-            // spelling. A session read that as "this resource holds no such
+            // spelling. A session read that as "this resource contains no such
             // label" and concluded the label needed a write. The file whose
-            // name it had guessed held it. So where a word reaches outside the
+            // name it had guessed contained it. So where a word reaches outside the
             // resource and nothing inside it, the resource is what emptied this
             // and that is the first sentence. `D-ANS-016`, one corpus over from
             // the version filter of typo3_changelog_lookup.
@@ -309,19 +309,19 @@ final class LabelLookup extends ReadOnlyTool
                     ),
                 );
             }
-            // The resources that do hold the answer, where the named one holds
+            // The resources that do contain the answer, where the named one contains
             // nothing at all. A guessed path is a segment or a plural away from
             // a file that is there. So what replaces it is a list of the ones
             // that are, `D-ANS-016`.
             if ($resource !== '' && $candidates === []) {
                 $lines[] = '';
                 $lines[] = $elsewhere === []
-                    ? 'No other resource holds one either.'
-                    : 'The resources that do hold one:';
-                foreach ($elsewhere as $held) {
-                    $lines[] = '- ' . $held;
+                    ? 'No other resource contains one either.'
+                    : 'The resources that do contain one:';
+                foreach ($elsewhere as $other) {
+                    $lines[] = '- ' . $other;
                 }
-                $lines[] = 'A path that exists nowhere answers exactly like a resource holding no match, so check the '
+                $lines[] = 'A path that exists nowhere answers exactly like a resource containing no match, so check the '
                     . 'one you named before adding a label to it.';
             }
 

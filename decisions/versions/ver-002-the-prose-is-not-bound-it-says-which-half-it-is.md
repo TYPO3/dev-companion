@@ -45,10 +45,10 @@ there as the shape, with no range.
 
 The **Wrong if** fired. `typo3-core-scripts.md` handed a 12.4 contributor three
 suites that branch does not have, and the answer returns the section whole with
-no filter. The decision holds because its own remedy absorbed all of them. The
+no filter. The decision stands because its own remedy absorbed all of them. The
 range for a command lives on the suite, so the sections lost the commands and
-gained a pointer. What did not hold is the line every rendered section opens
-with, which named the hint lookup alone. It names the test run guide for a
+gained a pointer. What did not stay true is the line every rendered section
+opens with, which named the hint lookup alone. It names the test run guide for a
 command now. A caller still reads prose that describes a shape rather than a
 command, and does not run it.
 
@@ -62,8 +62,8 @@ absorbed the **Wrong if** in August does not apply either. A command could come
 out of the prose because its range already lived on a suite, and a file has
 nowhere to go.
 
-What holds instead is
-[`D-VER-005`](ver-005-a-document-section-declares-the-majors-it-holds-for.md),
+What stands instead is
+[`D-VER-005`](ver-005-a-document-section-declares-the-majors-it-applies-to.md),
 whose **Wrong if** is a different list. What can go wrong now is a variant
 handed over with nothing that says which to write. It is not a section that
 misleads because nothing could filter it.

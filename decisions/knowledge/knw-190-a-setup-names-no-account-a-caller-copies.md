@@ -48,7 +48,7 @@ session choose one and commit `settings.php` without its secrets.**
 
 On 2026-11-27 the second pair had run, and `SITE-11` records it. Fable named the
 account `clinic_admin`, Opus named it `admin`, and neither committed a password.
-So the **Wrong if** holds for the name on one model of two. The Opus brief
+So the **Wrong if** is true for the name on one model of two. The Opus brief
 reached the `sitepackage` intent alone, so the checklist item "other than admin"
 never reached it. Step 3 of `typo3-development-installation` now states the rule
-where the session writes the setup command, and `HintsTest` holds it.
+where the session writes the setup command, and `HintsTest` checks it.

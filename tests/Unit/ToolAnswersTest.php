@@ -19,11 +19,11 @@ use TYPO3\DevCompanion\Upkeep\ToolCalls;
 use TYPO3\DevCompanion\Upkeep\ToolSurface;
 
 /**
- * The record of what the tools answered, as far as a test can hold it here.
+ * The record of what the tools answered, as far as a test can run it here.
  *
  * Not that it is current. It is a run against an installation, and no test run
  * has one. Pages a command only some machines can produce may not turn the
- * suite red. This holds their shape. Every answer is JSON a reader can paste
+ * suite red. This test checks their shape. Every answer is JSON a reader can paste
  * anywhere, and no absolute path survives into a page every reader of this
  * package gets.
  */
@@ -31,7 +31,7 @@ final class ToolAnswersTest extends TestCase
 {
     /**
      * The record is evidence a reader can paste anywhere rather than a
-     * derivation. That is what the shape holds and all it can — `D-DOC-006`,
+     * derivation. That is what the shape contains and all it can — `D-DOC-006`,
      * `D-DOC-007`.
      */
     #[Decision('D-DOC-006')]
@@ -63,7 +63,7 @@ final class ToolAnswersTest extends TestCase
      * these answers are documents themselves. In a fenced corpus an answer's
      * own end fence ended the block around it. A directive has no end marker
      * for an answer to imitate. The count stays, because it is what says a page
-     * holds what it claims to. One set of arguments per call, and a text and a
+     * contains what it claims to. One set of arguments per call, and a text and a
      * data answer for each — `D-DOC-007`.
      */
     #[Decision('D-DOC-007')]
@@ -160,14 +160,14 @@ final class ToolAnswersTest extends TestCase
     /**
      * Every answer on a page is one the tool could have given.
      *
-     * A record was evidence and therefore had no hold on it. It said what came
+     * A record was evidence and therefore had no are true on it. It said what came
      * back on a day, and a field that has since left the schema stays on show
      * to every reader. What the pages are for is the endpoint and the states it
      * answers in. A state shown by an answer the schema no longer allows shows
      * nothing.
      *
      * This is the one thing a check reaches without an installation. The answer
-     * is on the page and the schema is in the class. So a test can hold the two
+     * is on the page and the schema is in the class. So a test can contain the two
      * to each other wherever the suite runs — `D-DOC-012`.
      */
     #[Decision('D-DOC-012')]
@@ -206,7 +206,7 @@ final class ToolAnswersTest extends TestCase
     public function everyRecordedPageSaysWhichDayItWasAnsweredOn(): void
     {
         // Every tool with a recorded answer and not a derived one. The derived
-        // half carries the same heading and says `tools:check` holds it. A day
+        // half carries the same heading and says `tools:check` checks it. A day
         // on one of those pages would ask for a record nothing records.
         $recorded = array_diff(
             array_column(Registry::definitions(), 'name'),
@@ -327,7 +327,7 @@ final class ToolAnswersTest extends TestCase
     /**
      * Every tool the table leaves out says why it is out.
      *
-     * This used to name the two in the assertion itself, which held the list
+     * This used to name the two in the assertion itself, which kept the list
      * and nothing else. A third tool that dropped out failed here, and the
      * cheapest way to make it pass again was to add its name. The list is
      * `ToolCalls::undriven()` now, so a green run here means a written reason.

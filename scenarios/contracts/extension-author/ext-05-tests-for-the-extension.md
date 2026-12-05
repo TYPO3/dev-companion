@@ -1,8 +1,8 @@
 # EXT-05 — Tests for the extension
 
-**Environment:** `E-EXT` · **Contract:** `held` — `R-KNW-015`,
+**Environment:** `E-EXT` · **Contract:** `met` — `R-KNW-015`,
 `R-SKL-002`
-**Held by:**
+**Tested by:**
 `SkillTest::extensionTestingVerifiesItsHarnessBeforeAddingCoverage`,
 `SkillTest::extensionTestingLoadsOnlyTheSelectedLayerGuide`,
 `ScopeTest::noRunTestsCommandIsHandedToARepositoryThatHasNoRunTests`

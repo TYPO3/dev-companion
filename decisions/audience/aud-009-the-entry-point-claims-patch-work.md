@@ -49,11 +49,10 @@ task ended one step before a patch.
   task with no patch at the end of it reads that as somebody else's subject.
 - So the entry point claims the work that ends before a patch by name: triage,
   reproduction, and the price of a fix. Those are not a concession to one
-  session; they are three of the task shapes `scenarios/` already holds cases
-  for.
+  session; they are three of the task shapes `scenarios/` already has cases for.
 - `typo3_test_run_guide` claims the earlier question in the same move: what a
   checkout needs before a functional test can run, and which interpreter it runs
-  under. That is the question an agent holds at the moment it reaches for `ls`.
+  under. That is the question an agent has at the moment it reaches for `ls`.
 - This does not reopen `D-ANS-061`. That entry decided the lever is the tool the
   session does call. This is the same argument applied to what those tools say
   they are for.
@@ -71,7 +70,7 @@ task ended one step before a patch.
   checklist about a patch. That would say the frame was honest and the coverage
   is the gap.
 - A report says three more task shapes named in the instructions make them
-  longer and no clearer, which `R-ANS-013` already holds a budget for.
+  longer and no clearer, which `R-ANS-013` already sets a budget for.
 
 ## Since then
 

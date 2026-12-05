@@ -40,7 +40,7 @@ final class Domains
     /**
      * The one a hint may carry and no path ever detects as.
      *
-     * `any` is a hint that holds wherever somebody writes TYPO3, and so every
+     * `any` is a hint that is true wherever somebody writes TYPO3, and so every
      * query selects it. That was the bucket every cross-domain hint used to
      * fall into for want of a second tag. Nothing carries it since `D-KNW-033`,
      * and `HintsTest` fails on the first one that does.
@@ -393,7 +393,7 @@ final class Domains
      * Whether the task is about what the website renders rather than about the
      * TYPO3 backend.
      *
-     * The CSS and TypeScript conventions this server holds are the backend's.
+     * The CSS and TypeScript conventions this server contains are the backend's.
      * Its Sass sources, its `--typo3-*` custom properties, its light and dark
      * color schemes, its Bootstrap removal. For a theme extension they are not
      * merely irrelevant, they are the opposite of correct. So the frontend has

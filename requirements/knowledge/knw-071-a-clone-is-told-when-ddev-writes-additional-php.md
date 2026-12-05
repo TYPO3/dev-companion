@@ -1,9 +1,9 @@
 ---
 id: R-KNW-071
 title: 'A clone is told when DDEV writes additional.php'
-status: held
+status: tested
 restsOn: [D-KNW-085]
-heldBy:
+testedBy:
   - HintsTest::theDdevSettingsAnswerSaysWhenThatFileIsWritten
 ---
 

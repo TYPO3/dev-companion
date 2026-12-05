@@ -54,7 +54,7 @@ that own those absences, and it says it read that sentence.
 - **The answer side has decided prior art.** `D-SKL-038` puts the workflow a
   caller has begun into the answer of the tool it does call, at a moment a
   description cannot have. `D-ANS-061` is why that channel rather than the one
-  nobody invokes. `SkillTest::everySkillNamedByAToolIsPublished` already holds
+  nobody invokes. `SkillTest::everySkillNamedByAToolIsPublished` already checks
   every name below `src/Tool/` to what the installer publishes.
 - **The corpus is one build.** `bin/cli feedback:list` on 2026-08-18 reports 8
   open, all from `/home/benji/projects/site-demo` and all from that session.
@@ -124,7 +124,7 @@ that own those absences, and it says it read that sentence.
   be narrower than an absent artifact, which is `D-SKL-038`'s second **Wrong
   if** by way of this entry.
 - The extension crossings are rewritten at their moments and a session crosses
-  none of them anyway. Then prose does not hold a crossing at all, and
+  none of them anyway. Then prose does not secure a crossing at all, and
   `D-SKL-022`'s third **Wrong if**, the lever is in the tools, is what remains.
 - A session activates one of the three owners off the closing paragraph as it
   stands. Then this run read one session's momentum as a property of the

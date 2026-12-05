@@ -16,10 +16,10 @@ the workflow's own tools enforce.
 
 `typo3_commit_message_guide` promises a draft that is ready to commit, "with
 fenced code, indented blocks, list structure, and long URLs left intact". Under
-the core workflow the two halves of that sentence cannot both hold: the commit
-hook refuses every line over 72 characters, whatever it contains. Today the
-guide picks one half or the other by whether the caller happened to indent, and
-says nothing either way.
+the core workflow the two halves of that sentence cannot both be true. The
+commit hook refuses every line over 72 characters, whatever it contains. Today
+the guide picks one half or the other by whether the caller happened to indent,
+and says nothing either way.
 
 ## Evidence
 
@@ -44,7 +44,7 @@ says nothing either way.
   `feedback/2026-08-02-145230` both state that the hook from
   `composer gerrit:setup` "enforces the 72-character body limit and rejected my
   first attempt".
-- The report's secondary claim did not hold as written. The 73-character line
+- The report's secondary claim was not true as written. The 73-character line
   the hook refused was in the session's hand-restored text, not in the draft the
   guide returned. R-GUI-001 is what makes a report on the draft alone correct.
   The conflict behind the claim is real from the other end: a draft that keeps

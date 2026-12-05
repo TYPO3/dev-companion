@@ -29,7 +29,7 @@ final class TranslationDomainLookup extends ReadOnlyTool
      * 14 ships the mapper. A domain in a label below this renders nothing,
      * silently and at runtime. That is why this is the one version fact the
      * code carries rather than the knowledge base. Public because it is one
-     * number in one place (`D-DIS-004`), held to what it claims by
+     * number in one place (`D-DIS-004`), limited to what it claims by
      * `VersionsTest` and by `bin/cli versions:check`.
      */
     public const SINCE = 14;
@@ -143,7 +143,7 @@ final class TranslationDomainLookup extends ReadOnlyTool
                 'A backend JavaScript module writes the same value as an import: import labels from '
                     . '"~labels/' . $domain . '", then labels.get("<trans-unit id>").',
                 self::composedFor($stated, $target),
-                'Which trans-units the file actually holds is a property of your checkout: read the file, and remember '
+                'Which trans-units the file actually contains is a property of your checkout: read the file, and remember '
                     . 'that an installation can override it through LANG/resourceOverrides.',
             ]),
             [

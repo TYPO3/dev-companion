@@ -16,7 +16,7 @@ In force in code, a caveat in a docblock and advice in prose are three different
 claims, and two neighbour APIs regularly make different ones. The session that
 reported accepted a maintainer's "you *must not* use `f:image` for anything but
 FAL resources". Then it found the checkout in contradiction of it. The corpus
-was not the innocent party. The one sentence it held on the subject flattened
+was not the innocent party. The one sentence it had on the subject flattened
 `f:image` and `f:uri.image` into a single documented rule, and only
 `f:uri.image` carries it.
 
@@ -104,7 +104,7 @@ was not the innocent party. The one sentence it held on the subject flattened
   merely silent. Nothing measured a session that reads the corrected sentence.
   What stands known is that the wrong clause and the reported mistake say the
   same thing.
-- That the statement holds on 12.4 as written. The docblock example and the
+- That the statement is true on 12.4 as written. The docblock example and the
   fallback route are there, the functional test is not. So "the core covers that
   form" comes off 13.4 and later. The statement names the test rather than a
   version, which is what keeps it honest if the file moves again.
@@ -134,7 +134,7 @@ was not the innocent party. The one sentence it held on the subject flattened
 The half deferred above landed on 2026-08-03. "Verify in the checkout every rule
 the issue quotes" is the fourth step of `typo3-core-patch-development`'s
 assessment, before the reproduction. It names the three strengths this entry
-separates. `R-SKL-015` holds it, and `feedback/2026-08-02-144814` sits in the
+separates. `R-SKL-015` covers it, and `feedback/2026-08-02-144814` sits in the
 archive on both halves. What remains here is the first **Wrong if**. A session
 that reads the corrected statement and still reports "must not" says the hint
 was not the gap.

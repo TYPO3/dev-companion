@@ -231,7 +231,7 @@ final class Wrap
         $widths = [];
         foreach (range(0, $columns - 1) as $column) {
             // Three at the least, so the separator row is still a rule where a
-            // column holds one letter.
+            // column contains one letter.
             $widths[$column] = max(3, ...array_map(
                 static fn(array $row): int => mb_strlen($row[$column] ?? ''),
                 $written,
@@ -253,7 +253,7 @@ final class Wrap
     }
 
     /**
-     * What one row holds, by the pipes that are not part of a cell.
+     * What one row contains, by the pipes that are not part of a cell.
      *
      * @return non-empty-list<string>
      */
@@ -479,7 +479,7 @@ final class Wrap
 
         return $trimmed === ''
             // One code span or one link and nothing else is an entry rather
-            // than a sentence — what a contract case lists under **Held by:**,
+            // than a sentence — what a contract case lists under **Tested by:**,
             // one test per line. Packed two to a line they stop as a list.
             || preg_match('/^(?:`[^`]+`|\[[^\]]+\]\([^)]+\))[.,;:]?$/', $trimmed) === 1
             || str_starts_with($trimmed, '#')
@@ -526,7 +526,7 @@ final class Wrap
         $continuation = str_repeat(' ', mb_strlen($first));
 
         // A hanging indent is the block's own, not an accident of the wrap: it
-        // is what makes a scenario's `**Held by:**` one field over several
+        // is what makes a scenario's `**Tested by:**` one field over several
         // lines rather than a field and a paragraph. Where the second line sits
         // further in than the first, that is where the rest of them go.
         if (isset($paragraph[1]) && self::indent($paragraph[1]) > mb_strlen($continuation)) {
@@ -545,7 +545,7 @@ final class Wrap
      * One run of text, wrapped, for whatever writes markdown without a document
      * to hand, which is every generator here.
      *
-     * It is the same wrap the corpus holds to, and that is the point of its
+     * It is the same wrap the corpus keeps to, and that is the point of its
      * reach. A generator with a column of its own writes a file `prose:format`
      * then disagrees with, and the two rewrite each other.
      */

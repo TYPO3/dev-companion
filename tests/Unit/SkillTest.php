@@ -1915,6 +1915,7 @@ final class SkillTest extends TestCase
         ));
         self::assertStringContainsString('**A green core-ci vote on the current patch set is a run of the suites.**', $skill);
         self::assertStringContainsString('Check that the vote is on the current patch set before you rely on it.', $skill);
+        self::assertStringContainsString('The vote names no patch set. Call the tool with `messages: "all"`', $skill);
         self::assertStringContainsString('A red-before proof: the new tests run against the code before the patch.', $skill);
 
         $report = (string) file_get_contents(

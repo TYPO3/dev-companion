@@ -237,9 +237,11 @@ unrun there has the fourth reason.
 
 **A green core-ci vote on the current patch set is a run of the suites.** The
 core pipeline runs them on every patch set. `typo3_gerrit_lookup` returns the
-vote, its voter and its patch set. Check that the vote is on the current patch
-set before you rely on it. Do not run those suites again. A local run repeats
-the work on the same commit and gives no new evidence.
+vote with its voter and its time, and the current `patchSet`. The vote names no
+patch set. Call the tool with `messages: "all"`, and read the `patchSet` of the
+core-ci report in the log. Check that the vote is on the current patch set
+before you rely on it. Do not run those suites again. A local run repeats the
+work on the same commit and gives no new evidence.
 
 A green vote does not cover two runs. Do them locally:
 

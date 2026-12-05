@@ -37,6 +37,9 @@ the vote.**
 - The closed list of `D-SKL-109` takes a fifth reason: core-ci voted Verified +1
   on the current patch set. The review checks that the vote is on the current
   patch set before it relies on the vote.
+- A vote in the answer of `typo3_gerrit_lookup` has a voter, a value and a time,
+  and no patch set. Gerrit can copy a vote onto a new patch set. So the review
+  reads the patch set from the core-ci report in the log.
 - Two runs stay local, because the pipeline does neither. One is a red-before
   proof, the new tests against the code before the patch. The other is a scratch
   probe of the review's own.

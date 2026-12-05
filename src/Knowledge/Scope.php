@@ -12,7 +12,7 @@ use TYPO3\DevCompanion\Search\Text;
  *
  * One vocabulary for the whole server, where `binding`, `provenance`,
  * `audience` and an `outsideCore` boolean were four that nobody could line up.
- * `Any` and `Uncertain` belong to one side each. A statement can are true wherever
+ * `Any` and `Uncertain` belong to one side each. A statement can be true wherever
  * somebody writes TYPO3 and a path cannot, because a path is one piece of work.
  * A path can be one nothing placed, which `R-AUD-002` asks the answer to say
  * rather than decide silently. A statement nobody could place is one nobody

@@ -29,7 +29,7 @@ use TYPO3\DevCompanion\Upkeep\Wrap;
 final class ProseTest extends TestCase
 {
     /**
-     * `R-COD-002`. The read reaches the half a caller pays for at all.
+     * `R-COD-002`. The read reaches the half a caller reads at all.
      *
      * This test checks that the read happens and reaches every tool, not that nothing
      * runs long. `Prose::documents()` reads the markdown corpus and no file in
@@ -251,7 +251,7 @@ final class ProseTest extends TestCase
         self::assertNotEmpty($counted, 'the measure found nothing at all, which means it read nothing');
         foreach ($counted as $sentence) {
             self::assertStringStartsNotWith('|', $sentence);
-            // A heading opens with its marks and a space; "#110533 carries no
+            // A heading opens with its marks and a space; "#110533 has no
             // Category" is a Forge issue in a sentence.
             self::assertDoesNotMatchRegularExpression('/^#+\s/', $sentence);
             self::assertStringStartsNotWith('>', $sentence);
@@ -288,7 +288,7 @@ final class ProseTest extends TestCase
 
     /**
      * Run twice, it changes nothing the second time. Otherwise every commit
-     * that touches a file carries the formatter in an argument with itself.
+     * that touches a file has the formatter in an argument with itself.
      */
     #[Test]
     public function rewrappingASecondTimeChangesNothing(): void
@@ -314,7 +314,7 @@ final class ProseTest extends TestCase
     }
 
     /**
-     * What carries its meaning in a line break or a column, in the other
+     * What has its meaning in a line break or a column, in the other
      * markup. A heading and the rule under it, a directive and its indent, a
      * drawn table, a label — `D-DOC-029`.
      */
@@ -325,7 +325,7 @@ final class ProseTest extends TestCase
         $document = ".. _a-label:\n\nA heading that is long enough to be wrapped if anything wrapped a heading at all\n"
             . "===============================================================================\n\n"
             . ".. code-block:: php\n\n    \$a = 'one very long line of code that no formatter here is allowed to touch';\n\n"
-            . ".. diagram::\n    :caption: A sentence standing under the directive that owns it, long enough to pass the column.\n\n    units\n    title \"A drawing whose text no formatter may rewrap, however long a line of it runs\"\n\n"
+            . ".. diagram::\n    :caption: A sentence standing under the directive that covers it, long enough to pass the column.\n\n    units\n    title \"A drawing whose text no formatter may rewrap, however long a line of it runs\"\n\n"
             . "=========  ==============================================================\n"
             . "Source     What it means\n"
             . "=========  ==============================================================\n"
@@ -336,7 +336,7 @@ final class ProseTest extends TestCase
     }
 
     /**
-     * A literal and a role are spans a line break would break. Both carry the
+     * A literal and a role are spans a line break would break. Both have the
      * backticks the markdown reader treats as one span — `D-DOC-029`.
      */
     #[Decision('D-DOC-029')]
@@ -391,7 +391,7 @@ final class ProseTest extends TestCase
      * reader can scan a column in the file as it stands — `D-DOC-001`.
      *
      * The compact form and the padded one render the same, which is what made
-     * the compact one look like the cheaper choice. It is cheaper for whoever
+     * the compact one look like the less costly choice. It is less costly for whoever
      * writes it once. That stands against every read of it in a diff, in a
      * terminal and by a model that receives it as text.
      */
@@ -605,7 +605,7 @@ final class ProseTest extends TestCase
      */
     #[Decision('D-DOC-051')]
     #[Test]
-    public function theNamesThatCarryTwoClaimsAreReadOut(): void
+    public function theNamesThatStateTwoClaimsAreReadOut(): void
     {
         $names = Prose::names();
 
@@ -644,6 +644,7 @@ final class ProseTest extends TestCase
             'an -ing form' => ['The server answers, reading the version from the checkout.', ['-ing']],
             'a vague verb' => ['The answer carries the version, and the skill owns the order.', ['carries', 'owns']],
             'a picture of the reason' => ['Assessed is the cheapest sentence, and the surface went quiet.', ['cheapest', 'went quiet']],
+            'the -ing form of a vague verb' => ['A row carrying the id is the one standing in.', ['-ing', 'carrying', 'standing in']],
             'hold in any sense' => ['The test holds the rule, and the table held the value.', ['holds', 'held']],
             'own as an adjective' => ['Each project keeps its own copy of the skills.', []],
             'a quoted word' => ['The rules replace "carries" with a plain verb.', []],

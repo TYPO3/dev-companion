@@ -69,16 +69,17 @@ final class Prose
      * A word the prose rules replace with a plain verb — `D-DOC-073` — or a
      * picture only a reader of the decision behind it decodes — `D-DOC-074`.
      * "own" as an adjective stays, so only the verb form "owns" is here.
-     * "hold" is here in every sense — `D-DOC-075`.
+     * "hold" is here in every sense — `D-DOC-075`. The -ing form of each word
+ * is here too, because the -ing flag alone does not name the word.
      */
-    private const VAGUE = '/\b(?:hold(?:s|ing)?|held|carr(?:y|ies|ied)|ow(?:e|es|ed)|owns|hands? over|stands? in|cheap(?:er|est)?|dispos(?:e|es|ed) of|let go|(?:go|goes|went) quiet|pays?|buys?|earns?)\b/i';
+    private const VAGUE = '/\b(?:hold(?:s|ing)?|held|carr(?:y|ies|ied|ying)|ow(?:e|es|ed|ing)|own(?:s|ing)|hand(?:s|ing)? over|stand(?:s|ing)? in|cheap(?:er|est)?|dispos(?:e|es|ed) of|let go|(?:go|goes|went) quiet|pay(?:s|ing)?|buy(?:s|ing)?|earn(?:s|ing)?)\b/i';
 
     /**
      * Where a comment has stopped to name its reason and started to retell it.
      *
      * AGENTS.md asks a comment that rests on a decision to name its id instead
      * of a repeat of what it settled. Ten lines of prose is more than a note on
-     * which claim this line carries. Ten lines of a comment is not, which is
+     * which claim this line makes. Ten lines of a comment is not, which is
      * what this used to count — `D-DOC-035`.
      */
     public const RETOLD = 10;
@@ -94,7 +95,7 @@ final class Prose
     public const TITLE_WORDS = 12;
 
     /**
-     * How many words a name carries before a reader has to take it apart. The
+     * How many words a name has before a reader has to take it apart. The
      * corpus reads at ten, and the report is what runs past that by two.
      */
     public const NAME_WORDS = 12;
@@ -156,7 +157,7 @@ final class Prose
 
     /**
      * What one file measures: its sentences, the ones over its measure, and
-     * how many carry a passive or an -ing form.
+     * how many have a passive or an -ing form.
      *
      * @return array{file: string, measure: int, sentences: int, over: list<array{words: int, text: string}>, passive: int, ing: int}
      */
@@ -182,7 +183,7 @@ final class Prose
     }
 
     /**
-     * The words a sentence of this repository carries. A quotation counts as
+     * The words a sentence of this repository contains. A quotation counts as
      * one word, because its source wrote it and the sweep leaves it as it
      * stands — `D-DOC-070`.
      */
@@ -230,7 +231,7 @@ final class Prose
     }
 
     /**
-     * A title that carries more than one thing, worst first.
+     * A title that states more than one thing, worst first.
      *
      * A title is the name a reader knows an entry by in a listing of hundreds,
      * and it is not the statement. The statement has a measure of its own and a
@@ -320,7 +321,7 @@ final class Prose
      * the table takes once `bin/cli prose:format` has padded it. Reported and
      * never failed on, because whether a cell can shrink is a judgement.
      *
-     * Markdown alone. A table in reStructuredText stands in drawn lines rather
+     * Markdown alone. A table in reStructuredText is in drawn lines rather
      * than pipes. The two lines in `documentation/` that open with a pipe are a
      * shell continuation and a line block.
      *
@@ -405,8 +406,8 @@ final class Prose
     /**
      * The prose a client receives before it has asked anything.
      *
-     * `documents()` reaches no file in `src/`, so this is the half a caller pays
-     * for and nobody counted — `R-COD-002`, `D-DOC-002`. It is not a budget,
+     * `documents()` reaches no file in `src/`, so this is the half a caller spends tokens
+     * on and nobody counted — `R-COD-002`, `D-DOC-002`. It is not a budget,
      * which `R-ANS-013` is, and what it counts is the prose alone rather than
      * the schemas around it.
      *
@@ -429,7 +430,7 @@ final class Prose
     }
 
     /**
-     * Every `description` in a JSON Schema, by the path that carries it.
+     * Every `description` in a JSON Schema, by the path that leads to it.
      *
      * A schema nests, properties inside items inside properties. The same
      * client reads a field three levels down and the one at the top. So the
@@ -495,7 +496,7 @@ final class Prose
      * The PHP this repository writes, which is where the comment rule applies.
      *
      * Both binaries stay out. They locate an autoloader and hand their
-     * arguments to a class, and neither carries the reasons this counts.
+     * arguments to a class, and neither states the reasons this counts.
      *
      * @return list<string>
      */
@@ -582,7 +583,7 @@ final class Prose
     }
 
     /**
-     * What the comments cost, against the lines of code they stand in.
+     * What the comments cost, against the lines of code around them.
      *
      * A share rather than a count, because the corpus grows and a count of
      * something that grows is true on the day somebody writes it. What it is
@@ -640,7 +641,7 @@ final class Prose
     {
         // A quotation is its source's words, as in `words()`. A literal, a
         // link and a role name a thing rather than say something, so a path
-        // with "carry" in it is no sentence that carries. "Working tree" is a
+        // with "carry" in it is no sentence that uses the verb. "Working tree" is a
         // name too.
         $sentence = (string) preg_replace(
             ['/(?::[a-z]+:)?`[^`]*`_*/', '/"[^"]*"/', self::ITALIC, '/\bworking (?=tree|directory|copy)/i'],

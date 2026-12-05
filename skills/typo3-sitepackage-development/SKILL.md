@@ -16,8 +16,8 @@ and before the installation itself.
 not end the work with a list of questions. Where the request leaves a choice
 open, take the default this skill names and go on. In the report, name each
 default, the alternative and what the alternative costs. Ask only for what
-neither the request nor the project answers. The design is the one exception, in
-step 2.
+neither the request nor the project answers. The one question of step 2 is the
+exception. It puts the design and the decisions of a new site to the user.
 
 Keep this skill as routing and order: it says which tool to ask and when. The
 tree, the TypoScript and the rules for page layouts come from the lookups. A
@@ -26,7 +26,7 @@ copy of them here would go out of date, and nobody could correct it.
 ## Steps at a glance
 
 1. Establish the site and the package.
-2. Ask for the design once, or convert the design the user gave you.
+2. Ask once about the design and the site's decisions, then convert the design.
 3. Choose where a new package comes from.
 4. Lay out the package.
 5. Install the package in the site.
@@ -62,24 +62,39 @@ copy of them here would go out of date, and nobody could correct it.
 7. Name the first page layout `Default`. A page with no layout selected then
    renders through it too.
 
-## 2. Settle the design
+## 2. Settle the design and the site's decisions
 
-### No design in the request: ask once
+**Ask one question before the first file.** Put into it each point of the two
+lists below that the request leaves open. Give each point the default you take.
 
-**Where the request names no design, ask one question before the first
-template.** Put these four points into it, each with the default you take:
+Say that one reply such as "use the defaults" is enough. Ask once. Where the
+reply leaves a point out, take its default and do not ask again.
+
+### The design, where the request names none
 
 - Colours and fonts. The default is a neutral palette and the system font stack.
 - A logo and a favicon. The default is the site title as text and no favicon.
 - A website, a mockup or a styleguide to follow. The default is none.
 - A CSS framework. The default is plain CSS without a build step.
 
-Say that one reply such as "use the defaults" is enough. Ask once. Where the
-reply leaves a point out, take its default and do not ask again.
-
 Put colours and fonts into CSS custom properties. Where an editor changes a
 value per site, make it a setting of the set. A framework with a build step goes
 to `typo3-extension-asset-build`, at the moment you write the templates.
+
+### The decisions a new site makes
+
+Call `typo3_hint_lookup` with `ids` set to `site-language-fallback`,
+`page-group-container`, `form-mail-layout`, `form-data-retention` and
+`site-search`. Each hint gives the options and what each one costs. Add a point
+for each decision the request or the design touches:
+
+- More than one language: what a page shows where a translation is missing.
+- A group of pages that is not a page itself: the page type that contains it.
+- A form: the layout of its mails, and how long the site keeps what it stores.
+- A search: what indexes the pages, and what serves the results.
+
+Name the options of each point and the default you take. Do not leave a form or
+a search out of the build in place of the question.
 
 ### A design in the request: convert it
 

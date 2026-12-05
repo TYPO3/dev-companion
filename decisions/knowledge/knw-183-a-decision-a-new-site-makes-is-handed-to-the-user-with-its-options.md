@@ -7,6 +7,7 @@ coveredBy:
   - HintsTest::aNewSitesOpenDecisionsAreHandedToTheUser
   - HintsTest::aNewSitesOpenQuestionReachesItsHint
   - SkillTest::theBaseSendsAContradictionToThePersonBeforeTheWork
+  - SkillTest::theSitepackageSkillAsksTheDecisionsOfANewSiteBeforeTheFirstFile
 ---
 
 # D-KNW-183 — A decision a new site makes is handed to the user with its options
@@ -67,8 +68,9 @@ have no room left for a sentence that is true for every task.
 
 The **Wrong if** fired on 2026-11-06. Two `SITE-11` runs against `39fd0169`
 asked the user nothing. The Fable run read this item, looked up none of the five
-hints, and left out forms and search unasked. `T-261106-a7c1` asks which lever
-applies it.
+hints, and left out forms and search unasked.
 
-The maintainer chose on 2026-12-05 the question before the first file. The skill
-requires the session to ask these decisions before it writes anything.
+The maintainer chose on 2026-12-05 the question before the first file. Since
+2026-12-06 step 2 of `typo3-sitepackage-development` puts the five hints into
+its one question, beside the design. A forward run of `SITE-11` shows whether
+the session now asks.

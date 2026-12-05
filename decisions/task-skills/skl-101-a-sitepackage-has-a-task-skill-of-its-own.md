@@ -5,7 +5,7 @@ date: 2026-10-26
 status: open
 coveredBy:
   - SkillTest::theSitepackageLayoutStepNamesTheLabelHint
-  - SkillTest::theSitepackageSkillAsksForTheDesignOnceBeforeTheFirstTemplate
+  - SkillTest::theSitepackageSkillAsksForTheDesignOnceBeforeTheFirstFile
   - SkillTest::theSitepackageSkillEndsOnEveryLayoutRendered
 ---
 

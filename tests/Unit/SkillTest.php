@@ -1250,17 +1250,32 @@ final class SkillTest extends TestCase
 
     #[Decision('D-SKL-101')]
     #[Test]
-    public function theSitepackageSkillAsksForTheDesignOnceBeforeTheFirstTemplate(): void
+    public function theSitepackageSkillAsksForTheDesignOnceBeforeTheFirstFile(): void
     {
         $skill = self::flat((string) file_get_contents(Paths::root() . '/skills/typo3-sitepackage-development/SKILL.md'));
         $design = (string) strstr((string) strstr($skill, '## 2. Settle the design'), '## 3.', true);
 
-        self::assertStringContainsString('ask one question before the first template', $design);
+        self::assertStringContainsString('Ask one question before the first file.', $design);
         foreach (['Colours and fonts', 'A logo and a favicon', 'A website, a mockup or a styleguide', 'A CSS framework'] as $point) {
             self::assertStringContainsString($point, $design);
         }
         self::assertStringContainsString('one reply such as "use the defaults" is enough', $design);
         self::assertStringContainsString('`typo3-extension-asset-build`', $design);
+    }
+
+    #[Decision('D-KNW-183')]
+    #[Test]
+    public function theSitepackageSkillAsksTheDecisionsOfANewSiteBeforeTheFirstFile(): void
+    {
+        $skill = self::flat((string) file_get_contents(Paths::root() . '/skills/typo3-sitepackage-development/SKILL.md'));
+        $question = (string) strstr((string) strstr($skill, '## 2. Settle the design'), '### A design in the request', true);
+
+        self::assertStringContainsString('Ask one question before the first file.', $question);
+        foreach (['site-language-fallback', 'page-group-container', 'form-mail-layout', 'form-data-retention', 'site-search'] as $id) {
+            self::assertNotNull(Hints::byId($id), $id . ' is not a hint');
+            self::assertStringContainsString('`' . $id . '`', $question);
+        }
+        self::assertStringContainsString('Do not leave a form or a search out of the build in place of the question.', $question);
     }
 
     #[Requirement('R-SKL-005')]

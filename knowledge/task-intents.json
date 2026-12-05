@@ -692,7 +692,8 @@
           "extension-schema-sql",
           "core-tca-derived-schema",
           "datahandler-basics",
-          "upgrade-wizards"
+          "upgrade-wizards",
+          "persistence-query-class"
         ]
       },
       {

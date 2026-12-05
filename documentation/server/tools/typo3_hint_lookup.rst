@@ -351,6 +351,7 @@ Called with:
             - impexp-import-placement — Where an impexp Import Puts the Records It Writes (PHP)
             - breaking-without-a-moved-member — Whether a Change Is Breaking When No Member Moved (PHP)
             - page-cache-flushing — Which Caches a Change Invalidates, and What Clears the Rest (Fluid)
+            - persistence-query-class — Which Class Contains a Database Query (PHP)
             - extension-test-extensions — Which Extensions a Functional Test Loads (PHP)
             - backport-syntax-floor — Which PHP a Backported Patch Has to Parse Under (PHP)
             - php-versions — Which PHP a TYPO3 Version Requires and Is Tested On (PHP)
@@ -1053,6 +1054,11 @@ Called with:
                         "id": "page-cache-flushing",
                         "title": "Which Caches a Change Invalidates, and What Clears the Rest",
                         "category": "Fluid"
+                    },
+                    {
+                        "id": "persistence-query-class",
+                        "title": "Which Class Contains a Database Query",
+                        "category": "PHP"
                     },
                     {
                         "id": "extension-test-extensions",
@@ -1809,6 +1815,7 @@ Called with:
             - impexp-import-placement — Where an impexp Import Puts the Records It Writes (PHP)
             - breaking-without-a-moved-member — Whether a Change Is Breaking When No Member Moved (PHP)
             - page-cache-flushing — Which Caches a Change Invalidates, and What Clears the Rest (Fluid)
+            - persistence-query-class — Which Class Contains a Database Query (PHP)
             - extension-test-extensions — Which Extensions a Functional Test Loads (PHP)
             - backport-syntax-floor — Which PHP a Backported Patch Has to Parse Under (PHP)
             - php-versions — Which PHP a TYPO3 Version Requires and Is Tested On (PHP)
@@ -2403,6 +2410,11 @@ Called with:
                         "id": "page-cache-flushing",
                         "title": "Which Caches a Change Invalidates, and What Clears the Rest",
                         "category": "Fluid"
+                    },
+                    {
+                        "id": "persistence-query-class",
+                        "title": "Which Class Contains a Database Query",
+                        "category": "PHP"
                     },
                     {
                         "id": "extension-test-extensions",

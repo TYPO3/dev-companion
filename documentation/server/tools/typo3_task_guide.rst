@@ -369,6 +369,9 @@ Called with:
 
         .. code-block:: text
 
+            Still due after this brief, and not quoted below: persistence-query-class. Each is the one typo3_hint_lookup call by id its entry names as lookup, and an id left out of a batch is still due. A subject named here and not below is one this brief did not reach.
+            - typo3_hint_lookup with id "persistence-query-class" — Which Class Contains a Database Query
+
             Task: Deprecate a public method
             Change type: cleanup
             Domains: php
@@ -381,7 +384,7 @@ Called with:
 
             Hints:
             The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide.
-            These are everything typo3_hint_lookup matches for these paths, so calling it again by path adds nothing; a subject it contains under another path or id is still a call away.
+            A brief names the 4 strongest per group of paths, which is not everything the lookup returns for them — call it for the rest, by path, with a larger limit, or by id.
 
             ### PHP
 
@@ -851,9 +854,16 @@ Called with:
                         ]
                     }
                 ],
-                "hintsOwed": "The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide. These are everything typo3_hint_lookup matches for these paths, so calling it again by path adds nothing; a subject it contains under another path or id is still a call away.",
-                "omittedHints": [],
-                "omittedHintsOwed": "",
+                "hintsOwed": "The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide. A brief names the 4 strongest per group of paths, which is not everything the lookup returns for them — call it for the rest, by path, with a larger limit, or by id.",
+                "omittedHints": [
+                    {
+                        "id": "persistence-query-class",
+                        "title": "Which Class Contains a Database Query",
+                        "category": "PHP",
+                        "lookup": "typo3_hint_lookup with id \"persistence-query-class\""
+                    }
+                ],
+                "omittedHintsOwed": "Still due after this brief, and not quoted below: persistence-query-class. Each is the one typo3_hint_lookup call by id its entry names as lookup, and an id left out of a batch is still due. A subject named here and not below is one this brief did not reach.",
                 "rules": [
                     {
                         "documentId": "core/contribution/commit-messages",
@@ -1427,9 +1437,26 @@ Called with:
             - @internal on a class or a method marks what another extension may not use, whatever the visibility says. A change to it takes no deprecation, and an Important changelog entry rather than a Breaking one where installations used it. So a caller in another extension is a finding in that caller. Nothing checks either boundary: checkComposer compares each extension's constraints against the root composer.json, and no integrity check reads a cross-extension call.
             - A patch that begins in one extension and adds a class or a method in another has crossed. The addition is the second extension's: its tests cover it, and the hints for its subsystem judge it, whatever the patch is named after. A boundary that really moves is a contract change and says so in its commit message.
 
+            ## Which Class Contains a Database Query
+            Binding for work outside the TYPO3 core — a project repository or a distributed extension. In the core it is context for what such a repository has to do, and no condition of a patch.
+            Hints:
+            - The core reads the database from repositories, controllers, services and many other classes. No core rule says which class of an extension contains a query.
+            - A repository for each table is a convention of your own extension, and a recommendation rather than a rule. It gives one place for the queries of a table, the restrictions set once, and a class a unit test replaces with a stub.
+            - A repository for a table without an Extbase model extends no class. It gets the ConnectionPool through its constructor and returns rows. Most of the core's own repositories are built that way.
+            - A query method is public. A private findBy method in a service is a query the next caller writes again, and a test cannot call it directly.
+            - Where the extension already keeps its queries in services or controllers, follow its layout and tell the user the choice. A review reports a private query method, not the layout.
+
             # For packages/acme_events/Classes/Domain/Repository/EventRepository.php — extension
 
             ### PHP
+
+            ## Which Class Contains a Database Query
+            Hints:
+            - The core reads the database from repositories, controllers, services and many other classes. No core rule says which class of an extension contains a query.
+            - A repository for each table is a convention of your own extension, and a recommendation rather than a rule. It gives one place for the queries of a table, the restrictions set once, and a class a unit test replaces with a stub.
+            - A repository for a table without an Extbase model extends no class. It gets the ConnectionPool through its constructor and returns rows. Most of the core's own repositories are built that way.
+            - A query method is public. A private findBy method in a service is a query the next caller writes again, and a test cannot call it directly.
+            - Where the extension already keeps its queries in services or controllers, follow its layout and tell the user the choice. A review reports a private query method, not the layout.
 
             ## Models, Repositories and the Table Behind Them
             Hints:
@@ -1637,6 +1664,49 @@ Called with:
                             },
                             {
                                 "text": "A patch that begins in one extension and adds a class or a method in another has crossed. The addition is the second extension's: its tests cover it, and the hints for its subsystem judge it, whatever the patch is named after. A boundary that really moves is a contract change and says so in its commit message.",
+                                "since": null,
+                                "until": null,
+                                "versions": "",
+                                "scope": null
+                            }
+                        ]
+                    },
+                    {
+                        "id": "persistence-query-class",
+                        "title": "Which Class Contains a Database Query",
+                        "category": "PHP",
+                        "scope": "extension",
+                        "hints": [
+                            {
+                                "text": "The core reads the database from repositories, controllers, services and many other classes. No core rule says which class of an extension contains a query.",
+                                "since": null,
+                                "until": null,
+                                "versions": "",
+                                "scope": null
+                            },
+                            {
+                                "text": "A repository for each table is a convention of your own extension, and a recommendation rather than a rule. It gives one place for the queries of a table, the restrictions set once, and a class a unit test replaces with a stub.",
+                                "since": null,
+                                "until": null,
+                                "versions": "",
+                                "scope": null
+                            },
+                            {
+                                "text": "A repository for a table without an Extbase model extends no class. It gets the ConnectionPool through its constructor and returns rows. Most of the core's own repositories are built that way.",
+                                "since": null,
+                                "until": null,
+                                "versions": "",
+                                "scope": null
+                            },
+                            {
+                                "text": "A query method is public. A private findBy method in a service is a query the next caller writes again, and a test cannot call it directly.",
+                                "since": null,
+                                "until": null,
+                                "versions": "",
+                                "scope": null
+                            },
+                            {
+                                "text": "Where the extension already keeps its queries in services or controllers, follow its layout and tell the user the choice. A review reports a private query method, not the layout.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",

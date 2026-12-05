@@ -1,7 +1,8 @@
 ---
 date: 2026-10-30T07:43:32+00:00
 category: missing-knowledge
-status: open
+status: closed
+closed: 2026-12-05
 ---
 
 # nothing says which class holds a database query

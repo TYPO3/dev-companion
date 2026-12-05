@@ -8232,6 +8232,51 @@ final class HintsTest extends TestCase
         ));
     }
 
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function tasksThatWriteAQuery(): array
+    {
+        return [
+            'a service on an existing project' => [
+                'Add a method to the report service that reads the open reports from the database',
+                'packages/site_package/Classes/Service/ReportService.php',
+            ],
+            'a console command of a new site' => [
+                'Write a console command with a database query for the waste reports',
+                'packages/site_package/Classes/Command/WasteDigestCommand.php',
+            ],
+            'a repository' => [
+                'Add a findBy query for reports',
+                'packages/site_package/Classes/Domain/Repository/ReportRepository.php',
+            ],
+        ];
+    }
+
+    #[Decision('D-KNW-191')]
+    #[DataProvider('tasksThatWriteAQuery')]
+    #[Test]
+    public function aTaskThatWritesAQueryIsToldWhichClassContainsIt(string $task, string $path): void
+    {
+        $result = Registry::call('typo3_task_guide', ['task' => $task, 'paths' => [$path]]);
+
+        self::assertContains('persistence-query-class', array_column($result->data['hints'], 'id'));
+    }
+
+    #[Decision('D-KNW-191')]
+    #[Test]
+    public function theQueryClassIsARecommendationTheAuditReviews(): void
+    {
+        $text = self::statementsOf('persistence-query-class');
+        self::assertStringContainsString('a recommendation rather than a rule', $text);
+        self::assertStringContainsString('A query method is public.', $text);
+
+        $intents = json_decode((string) file_get_contents(Paths::root() . '/knowledge/task-intents.json'), true, flags: JSON_THROW_ON_ERROR);
+        $audit = array_values(array_filter($intents, static fn(array $intent): bool => $intent['id'] === 'audit'))[0];
+        $persistence = array_values(array_filter($audit['surfaces'], static fn(array $surface): bool => $surface['surface'] === 'Persistence'))[0];
+        self::assertContains('persistence-query-class', $persistence['hints']);
+    }
+
     #[Decision('D-KNW-183')]
     #[DataProvider('aNewSitesOpenQuestions')]
     #[Test]

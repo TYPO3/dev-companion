@@ -29,9 +29,9 @@ what the queue answers for would go back onto `bin/cli unresolved:list` while
 somebody works on it. The next session would queue it a second time, the same
 trap `waiting/` already stayed out of.
 
-The claim carries what tells it from one nobody came back to. That is the branch
-the work is on, so somebody can find a half-finished diff. It is the day the
-session took it, so a state that locks everybody else out reads as stale.
+The claim has what tells it from one nobody came back to. That is the branch the
+work is on, so somebody can find a half-finished diff. It is the day the session
+took it, so a state that locks everybody else out reads as stale.
 
 `bin/cli todo:next` stays where every session starts, worktree or not. A session
 that gets its file name from whoever set it up would be the one session here

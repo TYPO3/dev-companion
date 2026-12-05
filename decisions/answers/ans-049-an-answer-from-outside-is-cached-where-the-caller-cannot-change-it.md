@@ -24,8 +24,8 @@ per call.
 
 ## Evidence
 
-- A tool call costs the caller no tokens while it runs. So the wait is cheap to
-  the agent, and the request is not cheap to the host. What a cached answer is
+- A tool call costs the caller no tokens while it runs. So the wait costs the
+  agent little, and the request costs the host more. What a cached answer is
   against is the rate limit, which arrives as an unanswered question rather than
   as a slow one.
 - The two sources differ in who can change the answer. Nothing a caller does

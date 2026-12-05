@@ -31,11 +31,10 @@ to 126.
   `dependency-injection-services`.
 - Eight of the new hints were out of their own title's reach, which
   `hints:coverage` reports and `HintsTest` fails on. It was the domain gate
-  every time and never the score. "Conditions, Escaping and Array Literals"
-  carries no Fluid signal, so the query fell back to PHP and the hint's own
-  domain was never a candidate. Each title gained the word that detects its
-  domain.
-- The `any` share did not move. `D-KNW-029` carries that reading.
+  every time and never the score. "Conditions, Escaping and Array Literals" has
+  no Fluid signal, so the query fell back to PHP and the hint's own domain was
+  never a candidate. Each title gained the word that detects its domain.
+- The `any` share did not move. `D-KNW-029` has that reading.
 
 ## Decided
 
@@ -67,8 +66,8 @@ to 126.
 ## Wrong if
 
 - A caller gets the entry hint and never the specific one, because the entry now
-  carries both the general vocabulary and a pointer. That is one hint with two
-  jobs again, and it would show as an entry that outranks its own family.
+  has both the general vocabulary and a pointer. That is one hint with two jobs
+  again, and it would show as an entry that outranks its own family.
 - A split family answers the same question three times over. The family crowds a
   limit of four or six, which is what the vocabulary rule above exists to
   prevent.

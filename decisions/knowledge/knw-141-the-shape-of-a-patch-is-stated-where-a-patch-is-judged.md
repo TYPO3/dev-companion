@@ -13,7 +13,7 @@ coveredBy:
 neither of the two skills that route to it does.**
 
 The card that serves this proposed the patch development skill and the review
-skill, one half each. Both keep no copy of what a lookup owns, and one already
+skill, one half each. Both keep no copy of what a lookup covers, and one already
 says so in its second paragraph.
 
 ## Evidence
@@ -28,11 +28,11 @@ says so in its second paragraph.
   comma per form, `Build/php-cs-fixer/config.php`,
   `trailing_comma_in_multiline`. It takes no position on whether a given array
   stands on one line or many, read in `.checkouts/main`.
-- `SkillTest::noSkillKeepsASecondCopyOfWhatAToolOwns` is the rule the proposed
+- `SkillTest::noSkillKeepsASecondCopyOfWhatAToolCovers` is the rule the proposed
   home would have broken. The review skill states the same thing in its own
   words. The contribution rules are lookups, and a copy of them there is one
   nobody can correct.
-- The review half is already carried, twice. The review skill has a section on
+- The review half is already covered, twice. The review skill has a section on
   where the review ends and the rework begins. The case the report actually hit
   is a change to something deliberate under an authorised rework.
   `feedback/2026-09-01-210110` reports that and its own card takes it on.

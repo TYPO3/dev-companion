@@ -9,7 +9,7 @@ coveredBy:
 
 # D-KNW-084 — The corpus states which placeholder spelling a relation value survives
 
-**A NEW placeholder in a relation field may carry no underscore, and
+**A NEW placeholder in a relation field may have no underscore, and
 `datahandler-relations` says so beside the sentence that placeholders resolve in
 the same run.**
 
@@ -20,7 +20,7 @@ the symptom as well as the rule, because the rule is invisible at the call site.
 ## Evidence
 
 - The reading is
-  [`D-KNW-081`](knw-081-what-a-new-placeholder-may-contain-is-a-subject-this-server-owns.md)'s
+  [`D-KNW-081`](knw-081-what-a-new-placeholder-may-contain-is-a-subject-this-server-covers.md)'s
   **Confirmed on**, taken on `.checkouts/12.4`, `13.4`, `14.3` and `main`.
 - The statement is unbound. The split block is identical on all four branches,
   and each of them has the same four remap entries that consume the value.
@@ -36,7 +36,7 @@ the symptom as well as the rule, because the rule is invisible at the call site.
   otherwise rename every placeholder in the script.
 - The statement names `StringUtility::getUniqueId('NEW')` as the id that always
   conforms, rather than a rule about which characters the value permits. One
-  call is cheaper to follow than a character rule, and it is what the core uses
+  call is simpler to follow than a character rule, and it is what the core uses
   itself.
 - The `appliesTo` gains the words a caller asks the symptom in: `uid_foreign`,
   `relation not saved`, `children not linked`, `counter stays 0`. The session

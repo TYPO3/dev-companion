@@ -64,7 +64,7 @@ Answers with
         notnull: boolean
         # The default the core gives it, null where it declares none.
         default: string or number or boolean or null  # optional
-        # Length where the type carries one.
+        # Length where the type has one.
         length: integer or null  # optional
     # Every table TYPO3 derives columns for. Returned on a call that named none, and
     # on one whose name is not among them.
@@ -86,9 +86,9 @@ Answers with
           # The Doctrine type the column has, read from the connection.
           type: string
           notnull: boolean
-          # The default the column carries, null where it has none.
+          # The default of the column, null where it has none.
           default: string or number or boolean or null  # optional
-          # Length where the type carries one.
+          # Length where the type has one.
           length: integer or null  # optional
       indexes:
         - name: string
@@ -120,7 +120,7 @@ Answers with
       # What stopped it, in the words the attempt produced.
       reason: string
       # One of: installed, not-installed, undeclared. The state of the repository
-      # the caller stands in, which the cause does not say. installed: packages sit
+      # the caller works in, which the cause does not say. installed: packages sit
       # below the root the discovery found, so the caller lacks no install.
       # not-installed: the repository declares TYPO3 and has no packages below it
       # yet, so this call answers once composer install has run. undeclared: nothing
@@ -147,10 +147,10 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
-The answer carries exactly one of these sets of fields:
+The answer has exactly one of these sets of fields:
 
 - ``table``, ``matchCount``, ``answeredBy``, ``columns``, ``tables``,
   ``actual``, ``updates``
@@ -160,14 +160,14 @@ Answered
 --------
 
 Recorded on 2026-12-05 by ``bin/cli tools:record``. Of two working directories,
-because what this server answers depends on the one a client stands in. Neither
+because what this server answers depends on the one a client is in. Neither
 fills the whole surface. Answered against core-checkout, TYPO3 14.3.11-dev, the
 14.3 core checkout below .checkouts/. Its console is out of reach:
 <installation> has no TYPO3 console — none of bin/typo3, vendor/bin/typo3
 exists. Its dependencies are not installed — vendor/autoload.php is not there
 either, and composer install writes both. Answered against composer-project,
 TYPO3 14.3.0, the installation this repository writes below .fixtures/. Its
-console answers. The tools that declare ``answeredBy`` carry an answer from
+console answers. The tools that declare ``answeredBy`` give an answer from
 each, under a heading that names which. Every other answer comes from the first
 alone, because nothing in it would differ. Nothing checks what is below this
 heading; everything above it is derived from the class that answers the call,

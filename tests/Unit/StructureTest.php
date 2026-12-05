@@ -145,7 +145,7 @@ final class StructureTest extends TestCase
      *
      * It is here rather than in a `:check` command because this is the suite a
      * branch runs in its own worktree after the rebase. That is the one moment
-     * a bad resolution exists and the only one where a name for it is cheap.
+     * a bad resolution exists and the only one where a name for it is easy.
      * That is the same reason the group listings are on purpose *not* here. A
      * listing is stale in every branch that adds an entry and correct once on
      * `main`, while a marker is wrong wherever it stands.
@@ -156,7 +156,7 @@ final class StructureTest extends TestCase
      * both arrows and leaves the middle.
      */
     #[Test]
-    public function noFileCarriesAConflictMarker(): void
+    public function noFileHasAConflictMarker(): void
     {
         // Built rather than written, so that this file is not the first thing
         // the check reports.
@@ -169,7 +169,7 @@ final class StructureTest extends TestCase
                 foreach ($markers as $marker) {
                     if (str_starts_with($line, $marker)) {
                         $found[] = sprintf(
-                            '%s:%d carries %s',
+                            '%s:%d has %s',
                             substr($file, strlen(dirname(__DIR__, 2)) + 1),
                             $number + 1,
                             $marker,
@@ -224,7 +224,7 @@ final class StructureTest extends TestCase
      * the walk is by directory rather than by extension. The exclusions are the
      * three trees nobody here authors. `vendor/` and `.worktrees/` belong to
      * other checkouts, and `.checkouts/` is 861 MB of TYPO3 whose own history
-     * carries conflict markers in test fixtures.
+     * has conflict markers in test fixtures.
      *
      * @return array<int, string>
      */

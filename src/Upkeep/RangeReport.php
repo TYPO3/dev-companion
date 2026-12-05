@@ -8,7 +8,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use TYPO3\DevCompanion\Knowledge\Versions;
 
 /**
- * The drift between a range an entry records and the one the checkouts carry.
+ * The drift between a range an entry records and the one the checkouts contain.
  *
  * Shared by the two checks that verify a recorded range, the system extensions
  * and the worked examples. One wording for a drift is what makes two reports

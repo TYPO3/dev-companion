@@ -34,10 +34,10 @@ named FAL hints returned for Extbase persistence paths.
   `storage`, and the score is zero — nothing in the hint's own words answers the
   query. `persistence-reading` and `extbase-domain-mapping` do not come back.
 - `Hints::scoreKeywords()` is where it happens. The matcher asks a bare-word
-  pattern of the task with `carriesWord()` and of the paths with `carries()`.
+  pattern of the task with `containsWord()` and of the paths with `contains()`.
   The second is a prefix match with no word boundary; `D-ANS-050` set that split
   so a query could reach `ThumbnailViewHelper.php`. `fal-storages-drivers` is
-  the only hint in the corpus whose `appliesTo` carries the bare `storage`.
+  the only hint in the corpus whose `appliesTo` has the bare `storage`.
 - The sort in `Hints::find()` reads `keywords` before `score`. A hint that
   matches one seven-character pattern and answers nothing therefore outranks one
   whose own words answer the query and whose vocabulary nobody anticipated.
@@ -74,7 +74,7 @@ named FAL hints returned for Extbase persistence paths.
 ## Wrong if
 
 - ~~A sweep shows FAL queries that lose their answer when the bare pattern goes.
-  That would say the pattern earns its keep and the fix is entirely in the
+  That would say the pattern is worth its place and the fix is entirely in the
   rank.~~ Fired on 2026-08-08. The bare `record` and `records` dropped cost
   `EXT-02` its only hint, so the prune is not the fix and the rank is.
 - Paths weighed above free text cost a hint a query reaches today only because a
@@ -82,7 +82,7 @@ named FAL hints returned for Extbase persistence paths.
 - ~~The same shape turns up for a hint with no bare-word pattern at all. That
   would say the tier order is the whole of it and `appliesTo` is innocent.~~
   Fired on 2026-08-07. The worse offender was a pattern that claims
-  `typo3/sysext/`, which every core path carries.
+  `typo3/sysext/`, which every core path has.
 
 ## Since then
 
@@ -101,7 +101,7 @@ and its restrictions, the other the model and its mapping.
 The matcher half landed and it is not what that paragraph proposed. Subsystem
 detection never landed, because a measurement first showed the failure has a
 simpler shape and a worse offender than either reported hint. One hint claims a
-path fragment every core path carries. It matched on all five measured calls and
+path fragment every core path has. It matched on all five measured calls and
 scored zero on all five, above the two hints that answer the question.
 
 So what was wrong is the tier order rather than the patterns, which is the
@@ -116,8 +116,9 @@ name and a directory.
 
 The corpus prune had its trial and the sweep disproved it, which is the first
 **Wrong if** fired. The bare words dropped cost two contract cases their only
-hint, and both earn their keep on the task text. What they should not claim is a
-path, and no rule separates one bare word inside a class name from another.
+hint, and both are worth their place on the task text. What they should not
+claim is a path, and no rule separates one bare word inside a class name from
+another.
 
 ## Since then
 
@@ -131,4 +132,4 @@ above them. In a brief for two core paths, `extension-asset-build` and
 
 So "filling slots nothing better competes for" is true where the answer lists
 everything it matched, and not where it contains the strongest few. `D-ANS-097`
-is what carries the question from here.
+is what has the question from here.

@@ -12,7 +12,7 @@ patch. Three ways in, one per call. issue reads one issue whole: the report, the
 comments that decided it, and the issues and review changes it names. It says
 whether an installed package still ships the code the report cites. query finds
 the other issues that describe the same thing, which the relations of one issue
-carry only where somebody linked them. backlog enumerates the core project's
+name only where somebody linked them. backlog enumerates the core project's
 unresolved issues without a number or a wording: oldest filed, longest untouched
 or newest. Narrow it by tracker, area, date and person, and widen it with
 status. breakdown answers how a large set spreads instead of a page of it. A
@@ -23,7 +23,7 @@ description is empty is reachable by its subject alone, and a wording the code
 never uses reaches it from nowhere. That is why "has anybody attempted this
 before" goes to typo3_gerrit_lookup by repository path. The change comes back
 whatever its name, and the issue with it, off the trailers its commit message
-carries. The patch for an issue on review.typo3.org is typo3_gerrit_lookup. This
+has. The patch for an issue on review.typo3.org is typo3_gerrit_lookup. This
 tool reads only, with no credential: you comment, assign and close yourself. A
 new issue is typo3_issue_report_guide, which drafts it and fills in the form.
 Answers from: network, packages.
@@ -78,7 +78,7 @@ Takes
     # one of them, which is what a read of a single issue wants. The comments are
     # where the decision is, and the one that settles it is regularly the last of
     # sixteen. "people" drops the patch-set pings a review bot wrote, which on some
-    # issues is half the volume. reviews carries the change numbers in them either
+    # issues is half the volume. reviews keeps the change numbers in them either
     # way, so nothing is lost. Ask for it when you read candidates one issue at a
     # time. There the cost of ten such reads decides whether you read the comments
     # at all. The answer says how many it dropped whichever you ask for. Narrows
@@ -98,8 +98,8 @@ Takes
     # the area and read the subjects. Where a system extension key names no area
     # itself, it resolves to the area that contains that extension's issues.
     # "impexp" reads "Import/Export (T3D)". A word that names none or several gets
-    # every area the project has as its answer. categoriesUsed carries the tracker's
-    # own spelling of the areas reached, which a report filed by hand has to carry.
+    # every area the project has as its answer. categoriesUsed gives the tracker's
+    # own spelling of the areas reached, which a report filed by hand has to use.
     # Pass "*" for the list of areas on its own, which reads no issues.
     category: string  # optional
     # Only issues filed before this day, as YYYY-MM-DD. With createdSince it is the
@@ -121,7 +121,7 @@ Takes
     # query cannot. query matches text, and a name in the text is as often somebody
     # else who wrote it. The tool resolves the name against the core project's
     # members. Where they contain no membership, it resolves it against the
-    # reporters and assignees of the issues that carry the name. A name that reaches
+    # reporters and assignees of the issues that name it. A name that reaches
     # several people resolves to none of them, and the answer says which they were.
     # Pair it with status "all" for everything somebody has ever filed, and with
     # breakdown for the shape of it rather than the first page. involving is the
@@ -139,7 +139,7 @@ Takes
     # nobody wants. Pass it instead of those two, not beside them. Each row's
     # reportedBy and assignedTo say which side it came in on.
     involving: string  # optional
-    # Only issues whose subject or description carries one of these words at the
+    # Only issues whose subject or description contains one of these words at the
     # start of a word, for example "translat l10n overlay fallback" — "translat"
     # reaches translation and translated. Any of the words is enough, because the
     # words of a topic are its synonyms. This is the topic inside an area, where
@@ -175,7 +175,7 @@ Takes
     # answers how a larger set spreads.
     limit: integer  # optional
 
-The call carries exactly one of these sets of arguments:
+The call has exactly one of these sets of arguments:
 
 - ``issue``
 - ``query``
@@ -203,7 +203,7 @@ Answers with
     # no installation, and then every cited name is unplaced: a statement about this
     # machine and not about the code.
     placedAgainst: string
-    # How many issues matched in total, of which results carries at most limit.
+    # How many issues matched in total, of which results contains at most limit.
     # Where the two differ the answer is a page and not the set. A narrower filter
     # reaches more of it, and a bigger limit does not. Zero on a read by number.
     total: integer
@@ -229,10 +229,10 @@ Answers with
     # backlog.
     categoriesUsed: [string]
     # What reportedBy, assignedTo and involving resolved to, one entry per name the
-    # call carried, in that order. The tool resolves a name against the core
+    # call passed, in that order. The tool resolves a name against the core
     # project's members. Where they contain no membership, it resolves it against
-    # the reporters and assignees of the issues that carry the name. Empty where the
-    # call passed no name.
+    # the reporters and assignees of the issues that name it. Empty where the call
+    # passed no name.
     people:
       - # One of: reportedBy, assignedTo, involving. Which argument the entry
         # answers for.
@@ -250,11 +250,12 @@ Answers with
         # name that reaches two resolves to neither and the tool reads nothing. Two
         # people merged into one backlog is a wrong answer nothing says is wrong.
         # Ask again with one of these. Empty where the name resolved, and where
-        # nothing here carries it. That is a name this server cannot place rather
-        # than a person who has filed nothing.
+        # nothing here has it. That is a name this server cannot place rather than a
+        # person who has filed nothing.
         candidates: [string]
     # How the matched set spreads, where breakdown is true. Null otherwise. results
-    # carries the rows beside it where the set is complete and contains 50 or fewer.
+    # contains the rows beside it where the set is complete and contains 50 or
+    # fewer.
     breakdown:
       # How many issues the counts are over. Equal to total where the read covered
       # the whole set.
@@ -272,7 +273,7 @@ Answers with
           dimension: string
           # The largest buckets first, and by name where two are the same size.
           buckets:
-            - # The value, or "none" for the issues that carry none. An issue filed
+            - # The value, or "none" for the issues that have none. An issue filed
               # under no area is a bucket rather than a row left out, so the buckets
               # add up to read.
               name: string
@@ -320,9 +321,8 @@ Answers with
       # what the triage decided.
       description: string
       # Issues the tracker relates this one to, which is where it names a duplicate,
-      # a blocker, and the issue of a revert. Each carries its subject, so you
-      # decide from here which of them is worth a read, rather than from one call
-      # each.
+      # a blocker, and the issue of a revert. Each gives its subject, so you decide
+      # from here which of them is worth a read, rather than from one call each.
       relations:
         - # The other issue.
           issue: integer
@@ -337,10 +337,10 @@ Answers with
           url: string
           # duplicates, relates, blocked, precedes.
           relation: string
-      # The issues the description and the comments cite and no relation carries,
+      # The issues the description and the comments cite and no relation names,
       # written as #NNNN or as a URL. A relation is somebody's triage; this is the
       # writer's own claim about prior art. On an old report that claim regularly
-      # carries the case and is regularly wrong. Read it before you frame a patch
+      # makes the case and is regularly wrong. Read it before you frame a patch
       # against it, and never pass this issue over as a duplicate on its strength.
       # Only a number the tracker answered for is here, which keeps a version out of
       # it. Empty where the texts cite nothing and where every citation is already a
@@ -359,17 +359,17 @@ Answers with
           # Where a person reads it.
           url: string
           # One of: description, note. Which text cites it. A number both of them
-          # carry is a description, which is where the reporter framed the report.
+          # cite is a description, which is where the reporter framed the report.
           where: string
       # Every change on review.typo3.org the tool knows this issue to have, joined
       # from two sources. One is the handles the description and the journal name,
       # lifted out of the prose. The other is the changes whose commit message names
       # the issue number, asked of the review server. Neither half contains the
       # other, so an empty list means neither source has one. A change the prose
-      # named carries the patch set and the date of that prose, while the state
-      # beside it is the review server's. What a reviewer objected to is the
-      # argument on the change, which is a typo3_gerrit_lookup call. An ABANDONED is
-      # grounds to read that argument rather than to pass the issue over.
+      # named has the patch set and the date of that prose, while the state beside
+      # it is the review server's. What a reviewer objected to is the argument on
+      # the change, which is a typo3_gerrit_lookup call. An ABANDONED is grounds to
+      # read that argument rather than to pass the issue over.
       reviews:
         - # The change number on review.typo3.org, which is what typo3_gerrit_lookup
           # takes as change.
@@ -381,7 +381,7 @@ Answers with
           status: string
           # Where a person reads the change.
           url: string
-          # The Change-Id the commit message carries, empty where no note named one.
+          # The Change-Id the commit message has, empty where no note named one.
           # typo3_gerrit_lookup takes this too, and it is what survives a rebase
           # onto another branch.
           changeId: string
@@ -393,8 +393,8 @@ Answers with
           on: string
       # The files on the issue. On a report about a render these are usually
       # screenshots and regularly where the evidence is. A comment made of
-      # !image.jpg! references reads as empty otherwise. Empty where the issue
-      # carries none.
+      # !image.jpg! references reads as empty otherwise. Empty where the issue has
+      # none.
       attachments:
         - # The file name of the upload, which is also how a comment refers to it:
           # Redmine writes an inline image as !name.png! and says nothing else about
@@ -409,9 +409,9 @@ Answers with
           # Where the file itself is. It answers without a credential, and the read
           # is the caller's: nothing here fetches or transcribes one.
           url: string
-      # The classes, methods and core files this report names, each with where it
-      # stands in the packages this installation ships. A stale issue's status has
-      # not moved by definition, so this is what says a 2015 report is about code
+      # The classes, methods and core files this report names, each with where it is
+      # in the packages this installation ships. A stale issue's status has not
+      # moved by definition, so this is what says a 2015 report is about code
       # rewritten since. Read it before you open the checkout, as where a symbol is
       # rather than whether the defect reproduces. Read from the subject, the
       # description and every comment, which is where a reproduction regularly names
@@ -432,12 +432,12 @@ Answers with
           # in the core tree, as a pasted stack trace writes it.
           kind: string
           # The method the report names on that class, empty where it names none. A
-          # ::class and a ::CONSTANT are not one, and the answer carries the class
+          # ::class and a ::CONSTANT are not one, and the answer gives the class
           # alone.
           method: string
           # One of: shipped, notShipped, unplaced. "shipped" is a name an installed
-          # package carries, the method included where the report named one.
-          # "notShipped" is a name nothing installed carries. A name the core
+          # package contains, the method included where the report named one.
+          # "notShipped" is a name nothing installed contains. A name the core
           # removed and one from an extension you never installed look the same, and
           # the report does not tell the two apart. Where in has entries, the class
           # stands and the method named on it does not. "unplaced" is a name the
@@ -445,17 +445,17 @@ Answers with
           # namespace, or there is no installation to read here. Never read unplaced
           # as gone.
           state: string
-          # Where the tool found it, one entry per package that carries it. Several
+          # Where the tool found it, one entry per package that contains it. Several
           # where a bare name matches more than one, and the choice between those is
           # the caller's. Empty where the tool found nothing and where nothing could
           # place it.
           in:
-            - # The extension key of the package that carries it.
+            - # The extension key of the package that contains it.
               extension: string
               # Where the file sits, from the installation root, so you open it
               # without a search.
               path: string
-      # How many comments the issue carries in total.
+      # How many comments the issue has in total.
       noteCount: integer
       # How many of those a review bot wrote, which notes: "people" is what drops.
       # Answered whichever value notes has. A journal full of patch-set pings that
@@ -469,10 +469,10 @@ Answers with
           on: string
           note: string
     # The issues the query matched or the enumeration selected, in the tracker's own
-    # order — nothing here ranks them. An enumerated row also carries its
-    # relations, its attachments and its reviews. Those three say whether somebody
-    # answered it elsewhere or already attempted it, without a read of the whole
-    # row. Empty on a read by number.
+    # order — nothing here ranks them. An enumerated row also has its relations,
+    # its attachments and its reviews. Those three say whether somebody answered it
+    # elsewhere or already attempted it, without a read of the whole row. Empty on a
+    # read by number.
     results:
       - # The issue number, which is what this tool reads whole.
         issue: integer
@@ -482,7 +482,7 @@ Answers with
         # Where it stands: New, Accepted, Under Review, Resolved, Closed, Rejected.
         status: string
         # The area the core files it under, empty where it names none. A search hit
-        # is a title and carries none of the five fields below, so one further call
+        # is a title and has none of the five fields below, so one further call
         # reads them for the whole page. Empty here can mean that call did not reach
         # the tracker rather than that the issue has no area.
         category: string
@@ -538,11 +538,11 @@ Answers with
             # read is the caller's: nothing here fetches or transcribes one.
             url: string
         # The classes, methods and core files this report names, each with where it
-        # stands in the packages this installation ships. A stale issue's status has
-        # not moved by definition, so this is what says a 2015 report is about code
+        # is in the packages this installation ships. A stale issue's status has not
+        # moved by definition, so this is what says a 2015 report is about code
         # rewritten since. Read it before you open the checkout, as where a symbol
         # is rather than whether the defect reproduces. Read from the subject and
-        # the description, which is what the page carries. An enumerated row
+        # the description, which is what the page contains. An enumerated row
         # contains no comment, so a report that names its code only in one cites
         # nothing here. Empty on a search hit, where nothing asks for it. Empty
         # where the text names none, which is the ordinary case for a report about a
@@ -562,25 +562,25 @@ Answers with
             # is a path in the core tree, as a pasted stack trace writes it.
             kind: string
             # The method the report names on that class, empty where it names none.
-            # A ::class and a ::CONSTANT are not one, and the answer carries the
-            # class alone.
+            # A ::class and a ::CONSTANT are not one, and the answer gives the class
+            # alone.
             method: string
             # One of: shipped, notShipped, unplaced. "shipped" is a name an
-            # installed package carries, the method included where the report named
-            # one. "notShipped" is a name nothing installed carries. A name the core
-            # removed and one from an extension you never installed look the same,
-            # and the report does not tell the two apart. Where in has entries, the
-            # class stands and the method named on it does not. "unplaced" is a name
-            # the tool could not place at all: no installed package declares the
-            # namespace, or there is no installation to read here. Never read
-            # unplaced as gone.
+            # installed package contains, the method included where the report named
+            # one. "notShipped" is a name nothing installed contains. A name the
+            # core removed and one from an extension you never installed look the
+            # same, and the report does not tell the two apart. Where in has
+            # entries, the class stands and the method named on it does not.
+            # "unplaced" is a name the tool could not place at all: no installed
+            # package declares the namespace, or there is no installation to read
+            # here. Never read unplaced as gone.
             state: string
-            # Where the tool found it, one entry per package that carries it.
+            # Where the tool found it, one entry per package that contains it.
             # Several where a bare name matches more than one, and the choice
             # between those is the caller's. Empty where the tool found nothing and
             # where nothing could place it.
             in:
-              - # The extension key of the package that carries it.
+              - # The extension key of the package that contains it.
                 extension: string
                 # Where the file sits, from the installation root, so you open it
                 # without a search.
@@ -633,7 +633,7 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
 Answered
@@ -668,14 +668,35 @@ Called with:
             A full-text match over subject, description and comments, on any of the words with their stems, ranked by Forger's relevance. Another wording finds another set, so this is which issues mention it rather than which one it duplicates. Read one whole by passing its number as issue.
             Where those words are a person's name, this is the issues that mention them and not the issues that are theirs: pass the name as reportedBy or assignedTo with backlog for that, which is a different set and regularly two orders of magnitude larger.
 
+            ## #107184 Soft Reference Parser handle links of type external wrong
+            Bug · Resolved · filed by Daniel Siepmann · filed 2025-07-31 · last touched 2026-12-05 · https://forge.typo3.org/issues/107184
+
+            ## #111730 Provide soft references as value objects
+            Feature · Under Review · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111730
+
+            ## #111744 Speed up accessibility module scans
+            Task · Under Review · filed by Wouter Wolters · assigned to Wouter Wolters · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111744
+
+            ## #111742 Introduce a spam protection provider API
+            Feature · Under Review · Form Framework · filed by Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111742
+
+            ## #111743 Raise phpunit/phpunit to ^13.5.1
+            Task · Under Review · filed by Wouter Wolters · assigned to Wouter Wolters · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111743
+
+            ## #111599 Compare enums against enum members in TypeScript
+            Task · Under Review · Backend JavaScript · filed by Benjamin Kott · filed 2026-11-25 · last touched 2026-12-05 · https://forge.typo3.org/issues/111599
+
+            ## #111741 Clean up stored form submissions and their uploaded files
+            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111741
+
             ## #111735 Backend module "Form submissions"
             Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111735
 
             ## #111734 Add StoreSubmission finisher
             Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111734
 
-            ## #107184 Soft Reference Parser handle links of type external wrong
-            Bug · Under Review · filed by Daniel Siepmann · filed 2025-07-31 · last touched 2026-12-05 · https://forge.typo3.org/issues/107184
+            ## #111733 Store form submissions and list them in the backend
+            Epic · New · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111733
 
             ## #111740 Token IDs of the URL soft reference parser do not depend on the record
             Bug · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111740
@@ -692,27 +713,6 @@ Called with:
             ## #111736 Provide soft references as objects in AppendLinkHandlerElementsEvent
             Feature · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111736
 
-            ## #111730 Provide soft references as value objects
-            Feature · Under Review · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111730
-
-            ## #85099 Attempt to delete without permission - error message shows up, but action works
-            Bug · Under Review · Pagetree · filed by Ralf Merz · filed 2018-05-28 · last touched 2026-12-05 · https://forge.typo3.org/issues/85099
-
-            ## #111733 Store form submissions and list them in the backend
-            Epic · New · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111733
-
-            ## #111659 Prevent restoring form definitions via DataHandler undelete
-            Bug · Under Review · Form Framework · filed by Torben Hansen · filed 2026-11-29 · last touched 2026-12-05 · https://forge.typo3.org/issues/111659
-
-            ## #85772 EXT:form SaveToDatabaseFinisher cannot handle multi value fields
-            Bug · Under Review · Form Framework · filed by Vasyl Mosiychuk · filed 2018-08-07 · last touched 2026-12-05 · https://forge.typo3.org/issues/85772
-
-            ## #111731 Allow disabling and enabling steps in the form editor
-            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111731
-
-            ## #110142 Workspace: l18n_parent change cannot be published
-            Bug · Under Review · Workspaces · filed by Philipp Kitzberger · filed 2026-07-02 · last touched 2026-12-05 · https://forge.typo3.org/issues/110142
-
     .. tab:: Data
 
         .. code-block:: json
@@ -723,7 +723,7 @@ Called with:
                 "url": "https://forger.typo3.com/api/v1/issues?q=&status=all&limit=15",
                 "query": "",
                 "placedAgainst": "",
-                "total": 61398,
+                "total": 61402,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [],
@@ -733,6 +733,132 @@ Called with:
                 "issue": null,
                 "results": [
                     {
+                        "issue": 107184,
+                        "subject": "Soft Reference Parser handle links of type external wrong",
+                        "tracker": "Bug",
+                        "status": "Resolved",
+                        "category": "",
+                        "reportedBy": "Daniel Siepmann",
+                        "assignedTo": "",
+                        "createdOn": "2025-07-31T08:57:05Z",
+                        "updatedOn": "2026-12-05T20:00:13Z",
+                        "url": "https://forge.typo3.org/issues/107184",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111730,
+                        "subject": "Provide soft references as value objects",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "DataHandler aka TCEmain",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T10:20:14Z",
+                        "updatedOn": "2026-12-05T19:50:09Z",
+                        "url": "https://forge.typo3.org/issues/111730",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111744,
+                        "subject": "Speed up accessibility module scans",
+                        "tracker": "Task",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "Wouter Wolters",
+                        "assignedTo": "Wouter Wolters",
+                        "createdOn": "2026-12-05T18:55:35Z",
+                        "updatedOn": "2026-12-05T18:56:03Z",
+                        "url": "https://forge.typo3.org/issues/111744",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111742,
+                        "subject": "Introduce a spam protection provider API",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T15:53:23Z",
+                        "updatedOn": "2026-12-05T16:37:45Z",
+                        "url": "https://forge.typo3.org/issues/111742",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111743,
+                        "subject": "Raise phpunit/phpunit to ^13.5.1",
+                        "tracker": "Task",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "Wouter Wolters",
+                        "assignedTo": "Wouter Wolters",
+                        "createdOn": "2026-12-05T16:31:43Z",
+                        "updatedOn": "2026-12-05T16:37:34Z",
+                        "url": "https://forge.typo3.org/issues/111743",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111599,
+                        "subject": "Compare enums against enum members in TypeScript",
+                        "tracker": "Task",
+                        "status": "Under Review",
+                        "category": "Backend JavaScript",
+                        "reportedBy": "Benjamin Kott",
+                        "assignedTo": "",
+                        "createdOn": "2026-11-25T14:26:28Z",
+                        "updatedOn": "2026-12-05T15:52:37Z",
+                        "url": "https://forge.typo3.org/issues/111599",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111741,
+                        "subject": "Clean up stored form submissions and their uploaded files",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T14:45:40Z",
+                        "updatedOn": "2026-12-05T15:06:02Z",
+                        "url": "https://forge.typo3.org/issues/111741",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
                         "issue": 111735,
                         "subject": "Backend module \"Form submissions\"",
                         "tracker": "Feature",
@@ -741,7 +867,7 @@ Called with:
                         "reportedBy": "Josua Vogel",
                         "assignedTo": "Josua Vogel",
                         "createdOn": "2026-12-05T12:42:05Z",
-                        "updatedOn": "2026-12-05T14:42:57Z",
+                        "updatedOn": "2026-12-05T15:06:01Z",
                         "url": "https://forge.typo3.org/issues/111735",
                         "relations": [],
                         "attachments": [],
@@ -759,7 +885,7 @@ Called with:
                         "reportedBy": "Josua Vogel",
                         "assignedTo": "Josua Vogel",
                         "createdOn": "2026-12-05T12:32:13Z",
-                        "updatedOn": "2026-12-05T14:25:53Z",
+                        "updatedOn": "2026-12-05T15:06:01Z",
                         "url": "https://forge.typo3.org/issues/111734",
                         "relations": [],
                         "attachments": [],
@@ -769,16 +895,16 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 107184,
-                        "subject": "Soft Reference Parser handle links of type external wrong",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "category": "",
-                        "reportedBy": "Daniel Siepmann",
-                        "assignedTo": "",
-                        "createdOn": "2025-07-31T08:57:05Z",
-                        "updatedOn": "2026-12-05T13:11:22Z",
-                        "url": "https://forge.typo3.org/issues/107184",
+                        "issue": 111733,
+                        "subject": "Store form submissions and list them in the backend",
+                        "tracker": "Epic",
+                        "status": "New",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T12:23:53Z",
+                        "updatedOn": "2026-12-05T14:45:41Z",
+                        "url": "https://forge.typo3.org/issues/111733",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -875,135 +1001,9 @@ Called with:
                         "cites": [],
                         "lastNoteOn": "",
                         "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111730,
-                        "subject": "Provide soft references as value objects",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "DataHandler aka TCEmain",
-                        "reportedBy": "Benni Mack",
-                        "assignedTo": "",
-                        "createdOn": "2026-12-05T10:20:14Z",
-                        "updatedOn": "2026-12-05T12:51:55Z",
-                        "url": "https://forge.typo3.org/issues/111730",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 85099,
-                        "subject": "Attempt to delete without permission - error message shows up, but action works",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "category": "Pagetree",
-                        "reportedBy": "Ralf Merz",
-                        "assignedTo": "",
-                        "createdOn": "2018-05-28T16:39:35Z",
-                        "updatedOn": "2026-12-05T12:51:46Z",
-                        "url": "https://forge.typo3.org/issues/85099",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111733,
-                        "subject": "Store form submissions and list them in the backend",
-                        "tracker": "Epic",
-                        "status": "New",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T12:23:53Z",
-                        "updatedOn": "2026-12-05T12:42:05Z",
-                        "url": "https://forge.typo3.org/issues/111733",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111659,
-                        "subject": "Prevent restoring form definitions via DataHandler undelete",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Torben Hansen",
-                        "assignedTo": "",
-                        "createdOn": "2026-11-29T16:21:06Z",
-                        "updatedOn": "2026-12-05T12:01:00Z",
-                        "url": "https://forge.typo3.org/issues/111659",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 85772,
-                        "subject": "EXT:form SaveToDatabaseFinisher cannot handle multi value fields",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Vasyl Mosiychuk",
-                        "assignedTo": "",
-                        "createdOn": "2018-08-07T13:42:20Z",
-                        "updatedOn": "2026-12-05T11:52:26Z",
-                        "url": "https://forge.typo3.org/issues/85772",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111731,
-                        "subject": "Allow disabling and enabling steps in the form editor",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T10:21:43Z",
-                        "updatedOn": "2026-12-05T11:26:11Z",
-                        "url": "https://forge.typo3.org/issues/111731",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 110142,
-                        "subject": "Workspace: l18n_parent change cannot be published",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "category": "Workspaces",
-                        "reportedBy": "Philipp Kitzberger",
-                        "assignedTo": "",
-                        "createdOn": "2026-07-02T09:03:50Z",
-                        "updatedOn": "2026-12-05T10:57:31Z",
-                        "url": "https://forge.typo3.org/issues/110142",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-12-05T14:45:22Z",
+                "readAt": "2026-12-05T20:26:36Z",
                 "unavailable": null,
                 "owed": [
                     "Read one whole by passing its number as issue.",
@@ -1032,14 +1032,35 @@ Called with:
             A full-text match over subject, description and comments, on any of the words with their stems, ranked by Forger's relevance. Another wording finds another set, so this is which issues mention it rather than which one it duplicates. Read one whole by passing its number as issue.
             Where those words are a person's name, this is the issues that mention them and not the issues that are theirs: pass the name as reportedBy or assignedTo with backlog for that, which is a different set and regularly two orders of magnitude larger.
 
+            ## #107184 Soft Reference Parser handle links of type external wrong
+            Bug · Resolved · filed by Daniel Siepmann · filed 2025-07-31 · last touched 2026-12-05 · https://forge.typo3.org/issues/107184
+
+            ## #111730 Provide soft references as value objects
+            Feature · Under Review · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111730
+
+            ## #111744 Speed up accessibility module scans
+            Task · Under Review · filed by Wouter Wolters · assigned to Wouter Wolters · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111744
+
+            ## #111742 Introduce a spam protection provider API
+            Feature · Under Review · Form Framework · filed by Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111742
+
+            ## #111743 Raise phpunit/phpunit to ^13.5.1
+            Task · Under Review · filed by Wouter Wolters · assigned to Wouter Wolters · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111743
+
+            ## #111599 Compare enums against enum members in TypeScript
+            Task · Under Review · Backend JavaScript · filed by Benjamin Kott · filed 2026-11-25 · last touched 2026-12-05 · https://forge.typo3.org/issues/111599
+
+            ## #111741 Clean up stored form submissions and their uploaded files
+            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111741
+
             ## #111735 Backend module "Form submissions"
             Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111735
 
             ## #111734 Add StoreSubmission finisher
             Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111734
 
-            ## #107184 Soft Reference Parser handle links of type external wrong
-            Bug · Under Review · filed by Daniel Siepmann · filed 2025-07-31 · last touched 2026-12-05 · https://forge.typo3.org/issues/107184
+            ## #111733 Store form submissions and list them in the backend
+            Epic · New · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111733
 
             ## #111740 Token IDs of the URL soft reference parser do not depend on the record
             Bug · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111740
@@ -1056,27 +1077,6 @@ Called with:
             ## #111736 Provide soft references as objects in AppendLinkHandlerElementsEvent
             Feature · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111736
 
-            ## #111730 Provide soft references as value objects
-            Feature · Under Review · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111730
-
-            ## #85099 Attempt to delete without permission - error message shows up, but action works
-            Bug · Under Review · Pagetree · filed by Ralf Merz · filed 2018-05-28 · last touched 2026-12-05 · https://forge.typo3.org/issues/85099
-
-            ## #111733 Store form submissions and list them in the backend
-            Epic · New · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111733
-
-            ## #111659 Prevent restoring form definitions via DataHandler undelete
-            Bug · Under Review · Form Framework · filed by Torben Hansen · filed 2026-11-29 · last touched 2026-12-05 · https://forge.typo3.org/issues/111659
-
-            ## #85772 EXT:form SaveToDatabaseFinisher cannot handle multi value fields
-            Bug · Under Review · Form Framework · filed by Vasyl Mosiychuk · filed 2018-08-07 · last touched 2026-12-05 · https://forge.typo3.org/issues/85772
-
-            ## #111731 Allow disabling and enabling steps in the form editor
-            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111731
-
-            ## #110142 Workspace: l18n_parent change cannot be published
-            Bug · Under Review · Workspaces · filed by Philipp Kitzberger · filed 2026-07-02 · last touched 2026-12-05 · https://forge.typo3.org/issues/110142
-
     .. tab:: Data
 
         .. code-block:: json
@@ -1087,7 +1087,7 @@ Called with:
                 "url": "https://forger.typo3.com/api/v1/issues?q=&status=all&limit=15",
                 "query": "",
                 "placedAgainst": "",
-                "total": 61398,
+                "total": 61402,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [],
@@ -1097,6 +1097,132 @@ Called with:
                 "issue": null,
                 "results": [
                     {
+                        "issue": 107184,
+                        "subject": "Soft Reference Parser handle links of type external wrong",
+                        "tracker": "Bug",
+                        "status": "Resolved",
+                        "category": "",
+                        "reportedBy": "Daniel Siepmann",
+                        "assignedTo": "",
+                        "createdOn": "2025-07-31T08:57:05Z",
+                        "updatedOn": "2026-12-05T20:00:13Z",
+                        "url": "https://forge.typo3.org/issues/107184",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111730,
+                        "subject": "Provide soft references as value objects",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "DataHandler aka TCEmain",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T10:20:14Z",
+                        "updatedOn": "2026-12-05T19:50:09Z",
+                        "url": "https://forge.typo3.org/issues/111730",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111744,
+                        "subject": "Speed up accessibility module scans",
+                        "tracker": "Task",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "Wouter Wolters",
+                        "assignedTo": "Wouter Wolters",
+                        "createdOn": "2026-12-05T18:55:35Z",
+                        "updatedOn": "2026-12-05T18:56:03Z",
+                        "url": "https://forge.typo3.org/issues/111744",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111742,
+                        "subject": "Introduce a spam protection provider API",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T15:53:23Z",
+                        "updatedOn": "2026-12-05T16:37:45Z",
+                        "url": "https://forge.typo3.org/issues/111742",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111743,
+                        "subject": "Raise phpunit/phpunit to ^13.5.1",
+                        "tracker": "Task",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "Wouter Wolters",
+                        "assignedTo": "Wouter Wolters",
+                        "createdOn": "2026-12-05T16:31:43Z",
+                        "updatedOn": "2026-12-05T16:37:34Z",
+                        "url": "https://forge.typo3.org/issues/111743",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111599,
+                        "subject": "Compare enums against enum members in TypeScript",
+                        "tracker": "Task",
+                        "status": "Under Review",
+                        "category": "Backend JavaScript",
+                        "reportedBy": "Benjamin Kott",
+                        "assignedTo": "",
+                        "createdOn": "2026-11-25T14:26:28Z",
+                        "updatedOn": "2026-12-05T15:52:37Z",
+                        "url": "https://forge.typo3.org/issues/111599",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111741,
+                        "subject": "Clean up stored form submissions and their uploaded files",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T14:45:40Z",
+                        "updatedOn": "2026-12-05T15:06:02Z",
+                        "url": "https://forge.typo3.org/issues/111741",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
                         "issue": 111735,
                         "subject": "Backend module \"Form submissions\"",
                         "tracker": "Feature",
@@ -1105,7 +1231,7 @@ Called with:
                         "reportedBy": "Josua Vogel",
                         "assignedTo": "Josua Vogel",
                         "createdOn": "2026-12-05T12:42:05Z",
-                        "updatedOn": "2026-12-05T14:42:57Z",
+                        "updatedOn": "2026-12-05T15:06:01Z",
                         "url": "https://forge.typo3.org/issues/111735",
                         "relations": [],
                         "attachments": [],
@@ -1123,7 +1249,7 @@ Called with:
                         "reportedBy": "Josua Vogel",
                         "assignedTo": "Josua Vogel",
                         "createdOn": "2026-12-05T12:32:13Z",
-                        "updatedOn": "2026-12-05T14:25:53Z",
+                        "updatedOn": "2026-12-05T15:06:01Z",
                         "url": "https://forge.typo3.org/issues/111734",
                         "relations": [],
                         "attachments": [],
@@ -1133,16 +1259,16 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 107184,
-                        "subject": "Soft Reference Parser handle links of type external wrong",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "category": "",
-                        "reportedBy": "Daniel Siepmann",
-                        "assignedTo": "",
-                        "createdOn": "2025-07-31T08:57:05Z",
-                        "updatedOn": "2026-12-05T13:11:22Z",
-                        "url": "https://forge.typo3.org/issues/107184",
+                        "issue": 111733,
+                        "subject": "Store form submissions and list them in the backend",
+                        "tracker": "Epic",
+                        "status": "New",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T12:23:53Z",
+                        "updatedOn": "2026-12-05T14:45:41Z",
+                        "url": "https://forge.typo3.org/issues/111733",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -1239,135 +1365,9 @@ Called with:
                         "cites": [],
                         "lastNoteOn": "",
                         "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111730,
-                        "subject": "Provide soft references as value objects",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "DataHandler aka TCEmain",
-                        "reportedBy": "Benni Mack",
-                        "assignedTo": "",
-                        "createdOn": "2026-12-05T10:20:14Z",
-                        "updatedOn": "2026-12-05T12:51:55Z",
-                        "url": "https://forge.typo3.org/issues/111730",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 85099,
-                        "subject": "Attempt to delete without permission - error message shows up, but action works",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "category": "Pagetree",
-                        "reportedBy": "Ralf Merz",
-                        "assignedTo": "",
-                        "createdOn": "2018-05-28T16:39:35Z",
-                        "updatedOn": "2026-12-05T12:51:46Z",
-                        "url": "https://forge.typo3.org/issues/85099",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111733,
-                        "subject": "Store form submissions and list them in the backend",
-                        "tracker": "Epic",
-                        "status": "New",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T12:23:53Z",
-                        "updatedOn": "2026-12-05T12:42:05Z",
-                        "url": "https://forge.typo3.org/issues/111733",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111659,
-                        "subject": "Prevent restoring form definitions via DataHandler undelete",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Torben Hansen",
-                        "assignedTo": "",
-                        "createdOn": "2026-11-29T16:21:06Z",
-                        "updatedOn": "2026-12-05T12:01:00Z",
-                        "url": "https://forge.typo3.org/issues/111659",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 85772,
-                        "subject": "EXT:form SaveToDatabaseFinisher cannot handle multi value fields",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Vasyl Mosiychuk",
-                        "assignedTo": "",
-                        "createdOn": "2018-08-07T13:42:20Z",
-                        "updatedOn": "2026-12-05T11:52:26Z",
-                        "url": "https://forge.typo3.org/issues/85772",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111731,
-                        "subject": "Allow disabling and enabling steps in the form editor",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T10:21:43Z",
-                        "updatedOn": "2026-12-05T11:26:11Z",
-                        "url": "https://forge.typo3.org/issues/111731",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 110142,
-                        "subject": "Workspace: l18n_parent change cannot be published",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "category": "Workspaces",
-                        "reportedBy": "Philipp Kitzberger",
-                        "assignedTo": "",
-                        "createdOn": "2026-07-02T09:03:50Z",
-                        "updatedOn": "2026-12-05T10:57:31Z",
-                        "url": "https://forge.typo3.org/issues/110142",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-12-05T14:45:22Z",
+                "readAt": "2026-12-05T20:26:36Z",
                 "unavailable": null,
                 "owed": [
                     "Read one whole by passing its number as issue.",
@@ -1397,14 +1397,35 @@ Called with:
             A full-text match over subject, description and comments, on any of the words with their stems, ranked by Forger's relevance. Another wording finds another set, so this is which issues mention it rather than which one it duplicates. Read one whole by passing its number as issue.
             Where those words are a person's name, this is the issues that mention them and not the issues that are theirs: pass the name as reportedBy or assignedTo with backlog for that, which is a different set and regularly two orders of magnitude larger.
 
+            ## #107184 Soft Reference Parser handle links of type external wrong
+            Bug · Resolved · filed by Daniel Siepmann · filed 2025-07-31 · last touched 2026-12-05 · https://forge.typo3.org/issues/107184
+
+            ## #111730 Provide soft references as value objects
+            Feature · Under Review · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111730
+
+            ## #111744 Speed up accessibility module scans
+            Task · Under Review · filed by Wouter Wolters · assigned to Wouter Wolters · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111744
+
+            ## #111742 Introduce a spam protection provider API
+            Feature · Under Review · Form Framework · filed by Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111742
+
+            ## #111743 Raise phpunit/phpunit to ^13.5.1
+            Task · Under Review · filed by Wouter Wolters · assigned to Wouter Wolters · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111743
+
+            ## #111599 Compare enums against enum members in TypeScript
+            Task · Under Review · Backend JavaScript · filed by Benjamin Kott · filed 2026-11-25 · last touched 2026-12-05 · https://forge.typo3.org/issues/111599
+
+            ## #111741 Clean up stored form submissions and their uploaded files
+            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111741
+
             ## #111735 Backend module "Form submissions"
             Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111735
 
             ## #111734 Add StoreSubmission finisher
             Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111734
 
-            ## #107184 Soft Reference Parser handle links of type external wrong
-            Bug · Under Review · filed by Daniel Siepmann · filed 2025-07-31 · last touched 2026-12-05 · https://forge.typo3.org/issues/107184
+            ## #111733 Store form submissions and list them in the backend
+            Epic · New · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111733
 
             ## #111740 Token IDs of the URL soft reference parser do not depend on the record
             Bug · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111740
@@ -1421,27 +1442,6 @@ Called with:
             ## #111736 Provide soft references as objects in AppendLinkHandlerElementsEvent
             Feature · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111736
 
-            ## #111730 Provide soft references as value objects
-            Feature · Under Review · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111730
-
-            ## #85099 Attempt to delete without permission - error message shows up, but action works
-            Bug · Under Review · Pagetree · filed by Ralf Merz · filed 2018-05-28 · last touched 2026-12-05 · https://forge.typo3.org/issues/85099
-
-            ## #111733 Store form submissions and list them in the backend
-            Epic · New · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111733
-
-            ## #111659 Prevent restoring form definitions via DataHandler undelete
-            Bug · Under Review · Form Framework · filed by Torben Hansen · filed 2026-11-29 · last touched 2026-12-05 · https://forge.typo3.org/issues/111659
-
-            ## #85772 EXT:form SaveToDatabaseFinisher cannot handle multi value fields
-            Bug · Under Review · Form Framework · filed by Vasyl Mosiychuk · filed 2018-08-07 · last touched 2026-12-05 · https://forge.typo3.org/issues/85772
-
-            ## #111731 Allow disabling and enabling steps in the form editor
-            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111731
-
-            ## #110142 Workspace: l18n_parent change cannot be published
-            Bug · Under Review · Workspaces · filed by Philipp Kitzberger · filed 2026-07-02 · last touched 2026-12-05 · https://forge.typo3.org/issues/110142
-
     .. tab:: Data
 
         .. code-block:: json
@@ -1452,7 +1452,7 @@ Called with:
                 "url": "https://forger.typo3.com/api/v1/issues?q=&status=all&limit=15",
                 "query": "",
                 "placedAgainst": "",
-                "total": 61398,
+                "total": 61402,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [],
@@ -1462,6 +1462,132 @@ Called with:
                 "issue": null,
                 "results": [
                     {
+                        "issue": 107184,
+                        "subject": "Soft Reference Parser handle links of type external wrong",
+                        "tracker": "Bug",
+                        "status": "Resolved",
+                        "category": "",
+                        "reportedBy": "Daniel Siepmann",
+                        "assignedTo": "",
+                        "createdOn": "2025-07-31T08:57:05Z",
+                        "updatedOn": "2026-12-05T20:00:13Z",
+                        "url": "https://forge.typo3.org/issues/107184",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111730,
+                        "subject": "Provide soft references as value objects",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "DataHandler aka TCEmain",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T10:20:14Z",
+                        "updatedOn": "2026-12-05T19:50:09Z",
+                        "url": "https://forge.typo3.org/issues/111730",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111744,
+                        "subject": "Speed up accessibility module scans",
+                        "tracker": "Task",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "Wouter Wolters",
+                        "assignedTo": "Wouter Wolters",
+                        "createdOn": "2026-12-05T18:55:35Z",
+                        "updatedOn": "2026-12-05T18:56:03Z",
+                        "url": "https://forge.typo3.org/issues/111744",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111742,
+                        "subject": "Introduce a spam protection provider API",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T15:53:23Z",
+                        "updatedOn": "2026-12-05T16:37:45Z",
+                        "url": "https://forge.typo3.org/issues/111742",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111743,
+                        "subject": "Raise phpunit/phpunit to ^13.5.1",
+                        "tracker": "Task",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "Wouter Wolters",
+                        "assignedTo": "Wouter Wolters",
+                        "createdOn": "2026-12-05T16:31:43Z",
+                        "updatedOn": "2026-12-05T16:37:34Z",
+                        "url": "https://forge.typo3.org/issues/111743",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111599,
+                        "subject": "Compare enums against enum members in TypeScript",
+                        "tracker": "Task",
+                        "status": "Under Review",
+                        "category": "Backend JavaScript",
+                        "reportedBy": "Benjamin Kott",
+                        "assignedTo": "",
+                        "createdOn": "2026-11-25T14:26:28Z",
+                        "updatedOn": "2026-12-05T15:52:37Z",
+                        "url": "https://forge.typo3.org/issues/111599",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111741,
+                        "subject": "Clean up stored form submissions and their uploaded files",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T14:45:40Z",
+                        "updatedOn": "2026-12-05T15:06:02Z",
+                        "url": "https://forge.typo3.org/issues/111741",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
                         "issue": 111735,
                         "subject": "Backend module \"Form submissions\"",
                         "tracker": "Feature",
@@ -1470,7 +1596,7 @@ Called with:
                         "reportedBy": "Josua Vogel",
                         "assignedTo": "Josua Vogel",
                         "createdOn": "2026-12-05T12:42:05Z",
-                        "updatedOn": "2026-12-05T14:42:57Z",
+                        "updatedOn": "2026-12-05T15:06:01Z",
                         "url": "https://forge.typo3.org/issues/111735",
                         "relations": [],
                         "attachments": [],
@@ -1488,7 +1614,7 @@ Called with:
                         "reportedBy": "Josua Vogel",
                         "assignedTo": "Josua Vogel",
                         "createdOn": "2026-12-05T12:32:13Z",
-                        "updatedOn": "2026-12-05T14:25:53Z",
+                        "updatedOn": "2026-12-05T15:06:01Z",
                         "url": "https://forge.typo3.org/issues/111734",
                         "relations": [],
                         "attachments": [],
@@ -1498,16 +1624,16 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 107184,
-                        "subject": "Soft Reference Parser handle links of type external wrong",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "category": "",
-                        "reportedBy": "Daniel Siepmann",
-                        "assignedTo": "",
-                        "createdOn": "2025-07-31T08:57:05Z",
-                        "updatedOn": "2026-12-05T13:11:22Z",
-                        "url": "https://forge.typo3.org/issues/107184",
+                        "issue": 111733,
+                        "subject": "Store form submissions and list them in the backend",
+                        "tracker": "Epic",
+                        "status": "New",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T12:23:53Z",
+                        "updatedOn": "2026-12-05T14:45:41Z",
+                        "url": "https://forge.typo3.org/issues/111733",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -1604,135 +1730,9 @@ Called with:
                         "cites": [],
                         "lastNoteOn": "",
                         "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111730,
-                        "subject": "Provide soft references as value objects",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "DataHandler aka TCEmain",
-                        "reportedBy": "Benni Mack",
-                        "assignedTo": "",
-                        "createdOn": "2026-12-05T10:20:14Z",
-                        "updatedOn": "2026-12-05T12:51:55Z",
-                        "url": "https://forge.typo3.org/issues/111730",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 85099,
-                        "subject": "Attempt to delete without permission - error message shows up, but action works",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "category": "Pagetree",
-                        "reportedBy": "Ralf Merz",
-                        "assignedTo": "",
-                        "createdOn": "2018-05-28T16:39:35Z",
-                        "updatedOn": "2026-12-05T12:51:46Z",
-                        "url": "https://forge.typo3.org/issues/85099",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111733,
-                        "subject": "Store form submissions and list them in the backend",
-                        "tracker": "Epic",
-                        "status": "New",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T12:23:53Z",
-                        "updatedOn": "2026-12-05T12:42:05Z",
-                        "url": "https://forge.typo3.org/issues/111733",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111659,
-                        "subject": "Prevent restoring form definitions via DataHandler undelete",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Torben Hansen",
-                        "assignedTo": "",
-                        "createdOn": "2026-11-29T16:21:06Z",
-                        "updatedOn": "2026-12-05T12:01:00Z",
-                        "url": "https://forge.typo3.org/issues/111659",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 85772,
-                        "subject": "EXT:form SaveToDatabaseFinisher cannot handle multi value fields",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Vasyl Mosiychuk",
-                        "assignedTo": "",
-                        "createdOn": "2018-08-07T13:42:20Z",
-                        "updatedOn": "2026-12-05T11:52:26Z",
-                        "url": "https://forge.typo3.org/issues/85772",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111731,
-                        "subject": "Allow disabling and enabling steps in the form editor",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T10:21:43Z",
-                        "updatedOn": "2026-12-05T11:26:11Z",
-                        "url": "https://forge.typo3.org/issues/111731",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 110142,
-                        "subject": "Workspace: l18n_parent change cannot be published",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "category": "Workspaces",
-                        "reportedBy": "Philipp Kitzberger",
-                        "assignedTo": "",
-                        "createdOn": "2026-07-02T09:03:50Z",
-                        "updatedOn": "2026-12-05T10:57:31Z",
-                        "url": "https://forge.typo3.org/issues/110142",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-12-05T14:45:22Z",
+                "readAt": "2026-12-05T20:26:36Z",
                 "unavailable": null,
                 "owed": [
                     "Read one whole by passing its number as issue.",
@@ -1761,14 +1761,35 @@ Called with:
             A full-text match over subject, description and comments, on any of the words with their stems, ranked by Forger's relevance. Another wording finds another set, so this is which issues mention it rather than which one it duplicates. Read one whole by passing its number as issue.
             Where those words are a person's name, this is the issues that mention them and not the issues that are theirs: pass the name as reportedBy or assignedTo with backlog for that, which is a different set and regularly two orders of magnitude larger.
 
+            ## #107184 Soft Reference Parser handle links of type external wrong
+            Bug · Resolved · filed by Daniel Siepmann · filed 2025-07-31 · last touched 2026-12-05 · https://forge.typo3.org/issues/107184
+
+            ## #111730 Provide soft references as value objects
+            Feature · Under Review · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111730
+
+            ## #111744 Speed up accessibility module scans
+            Task · Under Review · filed by Wouter Wolters · assigned to Wouter Wolters · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111744
+
+            ## #111742 Introduce a spam protection provider API
+            Feature · Under Review · Form Framework · filed by Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111742
+
+            ## #111743 Raise phpunit/phpunit to ^13.5.1
+            Task · Under Review · filed by Wouter Wolters · assigned to Wouter Wolters · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111743
+
+            ## #111599 Compare enums against enum members in TypeScript
+            Task · Under Review · Backend JavaScript · filed by Benjamin Kott · filed 2026-11-25 · last touched 2026-12-05 · https://forge.typo3.org/issues/111599
+
+            ## #111741 Clean up stored form submissions and their uploaded files
+            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111741
+
             ## #111735 Backend module "Form submissions"
             Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111735
 
             ## #111734 Add StoreSubmission finisher
             Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111734
 
-            ## #107184 Soft Reference Parser handle links of type external wrong
-            Bug · Under Review · filed by Daniel Siepmann · filed 2025-07-31 · last touched 2026-12-05 · https://forge.typo3.org/issues/107184
+            ## #111733 Store form submissions and list them in the backend
+            Epic · New · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111733
 
             ## #111740 Token IDs of the URL soft reference parser do not depend on the record
             Bug · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111740
@@ -1785,27 +1806,6 @@ Called with:
             ## #111736 Provide soft references as objects in AppendLinkHandlerElementsEvent
             Feature · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111736
 
-            ## #111730 Provide soft references as value objects
-            Feature · Under Review · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111730
-
-            ## #85099 Attempt to delete without permission - error message shows up, but action works
-            Bug · Under Review · Pagetree · filed by Ralf Merz · filed 2018-05-28 · last touched 2026-12-05 · https://forge.typo3.org/issues/85099
-
-            ## #111733 Store form submissions and list them in the backend
-            Epic · New · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111733
-
-            ## #111659 Prevent restoring form definitions via DataHandler undelete
-            Bug · Under Review · Form Framework · filed by Torben Hansen · filed 2026-11-29 · last touched 2026-12-05 · https://forge.typo3.org/issues/111659
-
-            ## #85772 EXT:form SaveToDatabaseFinisher cannot handle multi value fields
-            Bug · Under Review · Form Framework · filed by Vasyl Mosiychuk · filed 2018-08-07 · last touched 2026-12-05 · https://forge.typo3.org/issues/85772
-
-            ## #111731 Allow disabling and enabling steps in the form editor
-            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111731
-
-            ## #110142 Workspace: l18n_parent change cannot be published
-            Bug · Under Review · Workspaces · filed by Philipp Kitzberger · filed 2026-07-02 · last touched 2026-12-05 · https://forge.typo3.org/issues/110142
-
     .. tab:: Data
 
         .. code-block:: json
@@ -1816,7 +1816,7 @@ Called with:
                 "url": "https://forger.typo3.com/api/v1/issues?q=&status=all&limit=15",
                 "query": "",
                 "placedAgainst": "",
-                "total": 61398,
+                "total": 61402,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [],
@@ -1826,6 +1826,132 @@ Called with:
                 "issue": null,
                 "results": [
                     {
+                        "issue": 107184,
+                        "subject": "Soft Reference Parser handle links of type external wrong",
+                        "tracker": "Bug",
+                        "status": "Resolved",
+                        "category": "",
+                        "reportedBy": "Daniel Siepmann",
+                        "assignedTo": "",
+                        "createdOn": "2025-07-31T08:57:05Z",
+                        "updatedOn": "2026-12-05T20:00:13Z",
+                        "url": "https://forge.typo3.org/issues/107184",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111730,
+                        "subject": "Provide soft references as value objects",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "DataHandler aka TCEmain",
+                        "reportedBy": "Benni Mack",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T10:20:14Z",
+                        "updatedOn": "2026-12-05T19:50:09Z",
+                        "url": "https://forge.typo3.org/issues/111730",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111744,
+                        "subject": "Speed up accessibility module scans",
+                        "tracker": "Task",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "Wouter Wolters",
+                        "assignedTo": "Wouter Wolters",
+                        "createdOn": "2026-12-05T18:55:35Z",
+                        "updatedOn": "2026-12-05T18:56:03Z",
+                        "url": "https://forge.typo3.org/issues/111744",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111742,
+                        "subject": "Introduce a spam protection provider API",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-05T15:53:23Z",
+                        "updatedOn": "2026-12-05T16:37:45Z",
+                        "url": "https://forge.typo3.org/issues/111742",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111743,
+                        "subject": "Raise phpunit/phpunit to ^13.5.1",
+                        "tracker": "Task",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "Wouter Wolters",
+                        "assignedTo": "Wouter Wolters",
+                        "createdOn": "2026-12-05T16:31:43Z",
+                        "updatedOn": "2026-12-05T16:37:34Z",
+                        "url": "https://forge.typo3.org/issues/111743",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111599,
+                        "subject": "Compare enums against enum members in TypeScript",
+                        "tracker": "Task",
+                        "status": "Under Review",
+                        "category": "Backend JavaScript",
+                        "reportedBy": "Benjamin Kott",
+                        "assignedTo": "",
+                        "createdOn": "2026-11-25T14:26:28Z",
+                        "updatedOn": "2026-12-05T15:52:37Z",
+                        "url": "https://forge.typo3.org/issues/111599",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111741,
+                        "subject": "Clean up stored form submissions and their uploaded files",
+                        "tracker": "Feature",
+                        "status": "Under Review",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T14:45:40Z",
+                        "updatedOn": "2026-12-05T15:06:02Z",
+                        "url": "https://forge.typo3.org/issues/111741",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
                         "issue": 111735,
                         "subject": "Backend module \"Form submissions\"",
                         "tracker": "Feature",
@@ -1834,7 +1960,7 @@ Called with:
                         "reportedBy": "Josua Vogel",
                         "assignedTo": "Josua Vogel",
                         "createdOn": "2026-12-05T12:42:05Z",
-                        "updatedOn": "2026-12-05T14:42:57Z",
+                        "updatedOn": "2026-12-05T15:06:01Z",
                         "url": "https://forge.typo3.org/issues/111735",
                         "relations": [],
                         "attachments": [],
@@ -1852,7 +1978,7 @@ Called with:
                         "reportedBy": "Josua Vogel",
                         "assignedTo": "Josua Vogel",
                         "createdOn": "2026-12-05T12:32:13Z",
-                        "updatedOn": "2026-12-05T14:25:53Z",
+                        "updatedOn": "2026-12-05T15:06:01Z",
                         "url": "https://forge.typo3.org/issues/111734",
                         "relations": [],
                         "attachments": [],
@@ -1862,16 +1988,16 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 107184,
-                        "subject": "Soft Reference Parser handle links of type external wrong",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "category": "",
-                        "reportedBy": "Daniel Siepmann",
-                        "assignedTo": "",
-                        "createdOn": "2025-07-31T08:57:05Z",
-                        "updatedOn": "2026-12-05T13:11:22Z",
-                        "url": "https://forge.typo3.org/issues/107184",
+                        "issue": 111733,
+                        "subject": "Store form submissions and list them in the backend",
+                        "tracker": "Epic",
+                        "status": "New",
+                        "category": "Form Framework",
+                        "reportedBy": "Josua Vogel",
+                        "assignedTo": "Josua Vogel",
+                        "createdOn": "2026-12-05T12:23:53Z",
+                        "updatedOn": "2026-12-05T14:45:41Z",
+                        "url": "https://forge.typo3.org/issues/111733",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -1968,135 +2094,9 @@ Called with:
                         "cites": [],
                         "lastNoteOn": "",
                         "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111730,
-                        "subject": "Provide soft references as value objects",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "DataHandler aka TCEmain",
-                        "reportedBy": "Benni Mack",
-                        "assignedTo": "",
-                        "createdOn": "2026-12-05T10:20:14Z",
-                        "updatedOn": "2026-12-05T12:51:55Z",
-                        "url": "https://forge.typo3.org/issues/111730",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 85099,
-                        "subject": "Attempt to delete without permission - error message shows up, but action works",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "category": "Pagetree",
-                        "reportedBy": "Ralf Merz",
-                        "assignedTo": "",
-                        "createdOn": "2018-05-28T16:39:35Z",
-                        "updatedOn": "2026-12-05T12:51:46Z",
-                        "url": "https://forge.typo3.org/issues/85099",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111733,
-                        "subject": "Store form submissions and list them in the backend",
-                        "tracker": "Epic",
-                        "status": "New",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T12:23:53Z",
-                        "updatedOn": "2026-12-05T12:42:05Z",
-                        "url": "https://forge.typo3.org/issues/111733",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111659,
-                        "subject": "Prevent restoring form definitions via DataHandler undelete",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Torben Hansen",
-                        "assignedTo": "",
-                        "createdOn": "2026-11-29T16:21:06Z",
-                        "updatedOn": "2026-12-05T12:01:00Z",
-                        "url": "https://forge.typo3.org/issues/111659",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 85772,
-                        "subject": "EXT:form SaveToDatabaseFinisher cannot handle multi value fields",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Vasyl Mosiychuk",
-                        "assignedTo": "",
-                        "createdOn": "2018-08-07T13:42:20Z",
-                        "updatedOn": "2026-12-05T11:52:26Z",
-                        "url": "https://forge.typo3.org/issues/85772",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111731,
-                        "subject": "Allow disabling and enabling steps in the form editor",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T10:21:43Z",
-                        "updatedOn": "2026-12-05T11:26:11Z",
-                        "url": "https://forge.typo3.org/issues/111731",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 110142,
-                        "subject": "Workspace: l18n_parent change cannot be published",
-                        "tracker": "Bug",
-                        "status": "Under Review",
-                        "category": "Workspaces",
-                        "reportedBy": "Philipp Kitzberger",
-                        "assignedTo": "",
-                        "createdOn": "2026-07-02T09:03:50Z",
-                        "updatedOn": "2026-12-05T10:57:31Z",
-                        "url": "https://forge.typo3.org/issues/110142",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-12-05T14:45:22Z",
+                "readAt": "2026-12-05T20:26:36Z",
                 "unavailable": null,
                 "owed": [
                     "Read one whole by passing its number as issue.",
@@ -2209,7 +2209,7 @@ Called with:
                         "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-12-05T14:45:22Z",
+                "readAt": "2026-12-05T20:26:36Z",
                 "unavailable": null,
                 "owed": [
                     "Read one whole by passing its number as issue.",
@@ -2238,8 +2238,8 @@ Called with:
             These words matched nothing, which is not that nobody reported it: an issue worded differently is invisible to a full-text search.
             Forger finds any of the words with their stems, so no word of the query is in any issue it contains.
             Asked one word at a time: "quantumflux" reaches 0 · "transponder" reaches 0.
-            No issue on the tracker carries "quantumflux" or "transponder". A query one of them is in is empty whatever else is in it, so drop them.
-            What no wording of the report reaches is enumerated instead: backlog "newest" with createdSince from the day the defect could first have been reported, and limit 50. Add category in your own words — "import export", "rte" — only where the area is certain: thousands of the open bugs carry no Category at all, and an area filter reaches none of them.
+            No issue on the tracker contains "quantumflux" or "transponder". A query one of them is in is empty whatever else is in it, so drop them.
+            What no wording of the report reaches is enumerated instead: backlog "newest" with createdSince from the day the defect could first have been reported, and limit 50. Add category in your own words — "import export", "rte" — only where the area is certain: thousands of the open bugs have no Category at all, and an area filter reaches none of them.
             Those subjects settle whether somebody already reported this where total and the rows agree, and are the recent end of a larger set where they do not — narrow the window until they do.
             Where the words are a person, pass them as reportedBy or assignedTo with backlog.
 
@@ -2271,10 +2271,10 @@ Called with:
                 "wordsScan": null,
                 "issue": null,
                 "results": [],
-                "readAt": "2026-12-05T14:45:23Z",
+                "readAt": "2026-12-05T20:26:36Z",
                 "unavailable": null,
                 "owed": [
-                    "What no wording of the report reaches is enumerated instead: backlog \"newest\" with createdSince from the day the defect could first have been reported, and limit 50. Add category in your own words — \"import export\", \"rte\" — only where the area is certain: thousands of the open bugs carry no Category at all, and an area filter reaches none of them.",
+                    "What no wording of the report reaches is enumerated instead: backlog \"newest\" with createdSince from the day the defect could first have been reported, and limit 50. Add category in your own words — \"import export\", \"rte\" — only where the area is certain: thousands of the open bugs have no Category at all, and an area filter reaches none of them.",
                     "Those subjects settle whether somebody already reported this where total and the rows agree, and are the recent end of a larger set where they do not — narrow the window until they do.",
                     "Where the words are a person, pass them as reportedBy or assignedTo with backlog."
                 ]
@@ -2356,7 +2356,7 @@ Called with:
                 "url": "https://forger.typo3.com/api/v1/issues?q=file+renderer+RendererRegistry+FileRendererInterface&status=all&limit=15",
                 "query": "file renderer RendererRegistry FileRendererInterface",
                 "placedAgainst": "",
-                "total": 13833,
+                "total": 13835,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [],
@@ -2636,7 +2636,7 @@ Called with:
                         "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-12-05T14:45:23Z",
+                "readAt": "2026-12-05T20:26:36Z",
                 "unavailable": null,
                 "owed": [
                     "Read one whole by passing its number as issue.",
@@ -2662,10 +2662,10 @@ Called with:
 
         .. code-block:: text
 
-            TYPO3 issue tracker: 3 of 1455 open issues of the TYPO3 Core project, oldest filed first
+            TYPO3 issue tracker: 3 of 1458 open issues of the TYPO3 Core project, oldest filed first
             This is a page and not the set. offset=3 reads the next page. words narrows it to a topic, and a narrower filter — an earlier date, one tracker — to a part of it. breakdown answers how the whole of it is distributed.
             Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.
-            A row carries what the page came back with: the issues it is filed against, the files hanging off it, and the changes on review.typo3.org whose commit message names it, each with the state it is in. That state is where a change stands and not a verdict on the issue: an ABANDONED one is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect. A row with no such line is one nothing there names — or one the review server did not answer for, which this list does not separate.
+            A row shows what the page came back with: the issues it is filed against, the files hanging off it, and the changes on review.typo3.org whose commit message names it, each with the state it is in. That state is where a change is and not a verdict on the issue: an ABANDONED one is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect. A row with no such line is one nothing there names — or one the review server did not answer for, which this list does not separate.
 
             ## #14277 Start/Stop time for pages is ignored in standard menu objects
             Feature · Under Review · Frontend · filed by Michael Stucki · unassigned · filed 2004-08-20 · last touched 2026-11-28 · https://forge.typo3.org/issues/14277
@@ -2693,9 +2693,9 @@ Called with:
             Review: change 1186 · MERGED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/1186/
 
             ## What a page of the backlog opens
-            `typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:
-            - What has already happened to it. The row carries the change and the state it stands in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.
-            - Whether the code it names is still there. The row carries every class, method and core file its text cites with where each stands in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.
+            `typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Pass the page on rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:
+            - What has already happened to it. The row names the change and the state it is in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.
+            - Whether the code it names is still there. The row lists every class, method and core file its text cites with where each is in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.
             - The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.
             - Where the symptom appears. A rendered fragment, a stored row or a resolved value needs no installation; one that shows only after a backend interaction needs one standing up.
             - How far the mechanism reaches. One class and the behaviour in it is the settleable shape, and several with the order between them is an interaction.
@@ -2712,7 +2712,7 @@ Called with:
                 "url": "https://forger.typo3.com/api/v1/issues?status=open&sort=oldest",
                 "query": "",
                 "placedAgainst": "14.3.11-dev",
-                "total": 1455,
+                "total": 1458,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [],
@@ -2889,12 +2889,12 @@ Called with:
                         "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-12-05T14:45:23Z",
+                "readAt": "2026-12-05T20:26:36Z",
                 "unavailable": null,
                 "owed": [
                     "Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.",
                     "An ABANDONED change on a row is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect.",
-                    "`typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:\n- What has already happened to it. The row carries the change and the state it stands in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.\n- Whether the code it names is still there. The row carries every class, method and core file its text cites with where each stands in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.\n- The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.\n- Where the symptom appears. A rendered fragment, a stored row or a resolved value needs no installation; one that shows only after a backend interaction needs one standing up.\n- How far the mechanism reaches. One class and the behaviour in it is the settleable shape, and several with the order between them is an interaction.\n- What the suite already models. A case added to a test file that exists is a reproduction with no fixture to build.\n`typo3_changelog_lookup` is what says whether the area was reworked since, which is what turns a valid report into one about code that is gone. Say which reading decided, and say of the rows you passed over that you passed over them."
+                    "`typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Pass the page on rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:\n- What has already happened to it. The row names the change and the state it is in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.\n- Whether the code it names is still there. The row lists every class, method and core file its text cites with where each is in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.\n- The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.\n- Where the symptom appears. A rendered fragment, a stored row or a resolved value needs no installation; one that shows only after a backend interaction needs one standing up.\n- How far the mechanism reaches. One class and the behaviour in it is the settleable shape, and several with the order between them is an interaction.\n- What the suite already models. A case added to a test file that exists is a reproduction with no fixture to build.\n`typo3_changelog_lookup` is what says whether the area was reworked since, which is what turns a valid report into one about code that is gone. Say which reading decided, and say of the rows you passed over that you passed over them."
                 ]
             }
 
@@ -2921,9 +2921,10 @@ Called with:
             TYPO3 issue tracker: 3 of 11 open issues of the TYPO3 Core project, tracker Bug, in RTE (rtehtmlarea + ckeditor), longest untouched first
             This is a page and not the set. offset=3 reads the next page. words narrows it to a topic, and a narrower filter — an earlier date, one tracker — to a part of it. breakdown answers how the whole of it is distributed.
             Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.
-            A row carries what the page came back with: the issues it is filed against, the files hanging off it, and the changes on review.typo3.org whose commit message names it, each with the state it is in. That state is where a change stands and not a verdict on the issue: an ABANDONED one is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect. A row with no such line is one nothing there names — or one the review server did not answer for, which this list does not separate.
-            A row that names code carries it: the classes, methods and core files its own text cites, each with whether the packages installed here still carry it, at TYPO3 14.3.11-dev. A report whose names are all gone is a candidate to drop without opening the checkout, and one whose names all stand is a candidate to read. It is read from the subject and the description, because the page carries no comment, and a name it could not place is unplaced rather than gone.
-            An area is where an issue was filed and not everything it is about. A report about this one regularly sits under another area, so what came back is a floor rather than the set — query the words as well where the question is about a subject. An issue carrying no Category at all is in no area, and thousands of the open bugs carry none, so no wording of this reaches one: ask again without category, narrowed by createdSince instead, where the question is whether it was reported.
+            A row shows what the page came back with: the issues it is filed against, the files hanging off it, and the changes on review.typo3.org whose commit message names it, each with the state it is in. That state is where a change is and not a verdict on the issue: an ABANDONED one is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect. A row with no such line is one nothing there names — or one the review server did not answer for, which this list does not separate.
+            A row that names code lists it: the classes, methods and core files its own text cites, each with whether the packages installed here still contain it, at TYPO3 14.3.11-dev. A report whose names are all gone is a candidate to drop without opening the checkout, and one whose names all stand is a candidate to read. It is read from the subject and the description, because the page contains no comment, and a name it could not place is unplaced rather than gone.
+            An area is where an issue was filed and not everything it is about. A report about this one regularly sits under another area, so what came back is a floor rather than the set — query the words as well where the question is about a subject. An issue with no Category at all is in no area, and thousands of the open bugs have none, so no wording
+             of this reaches one: ask again without category, narrowed by createdSince instead, where the question is whether it was reported.
             On this end a row also says when a person last commented. last touched moves on any edit, a field somebody changed on many issues at once included, so the comment is the measure of attention.
 
             ## #88690 Translated content elements are not available in linkbrowser of the ckeditor in free mode
@@ -2951,9 +2952,9 @@ Called with:
             Review: change 85498 · MERGED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/85498/
 
             ## What a page of the backlog opens
-            `typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:
-            - What has already happened to it. The row carries the change and the state it stands in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.
-            - Whether the code it names is still there. The row carries every class, method and core file its text cites with where each stands in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.
+            `typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Pass the page on rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:
+            - What has already happened to it. The row names the change and the state it is in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.
+            - Whether the code it names is still there. The row lists every class, method and core file its text cites with where each is in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.
             - The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.
             - Where the symptom appears. A rendered fragment, a stored row or a resolved value needs no installation; one that shows only after a backend interaction needs one standing up.
             - How far the mechanism reaches. One class and the behaviour in it is the settleable shape, and several with the order between them is an interaction.
@@ -3172,13 +3173,13 @@ Called with:
                         "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-12-05T14:45:24Z",
+                "readAt": "2026-12-05T20:26:37Z",
                 "unavailable": null,
                 "owed": [
                     "Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.",
                     "An ABANDONED change on a row is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect.",
-                    "An area is where an issue was filed and not everything it is about. A report about this one regularly sits under another area, so what came back is a floor rather than the set — query the words as well where the question is about a subject. An issue carrying no Category at all is in no area, and thousands of the open bugs carry none, so no wording of this reaches one: ask again without category, narrowed by createdSince instead, where the question is whether it was reported.",
-                    "`typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:\n- What has already happened to it. The row carries the change and the state it stands in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.\n- Whether the code it names is still there. The row carries every class, method and core file its text cites with where each stands in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.\n- The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.\n- Where the symptom appears. A rendered fragment, a stored row or a resolved value needs no installation; one that shows only after a backend interaction needs one standing up.\n- How far the mechanism reaches. One class and the behaviour in it is the settleable shape, and several with the order between them is an interaction.\n- What the suite already models. A case added to a test file that exists is a reproduction with no fixture to build.\n`typo3_changelog_lookup` is what says whether the area was reworked since, which is what turns a valid report into one about code that is gone. Say which reading decided, and say of the rows you passed over that you passed over them."
+                    "An area is where an issue was filed and not everything it is about. A report about this one regularly sits under another area, so what came back is a floor rather than the set — query the words as well where the question is about a subject. An issue with no Category at all is in no area, and thousands of the open bugs have none, so no wording\n of this reaches one: ask again without category, narrowed by createdSince instead, where the question is whether it was reported.",
+                    "`typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Pass the page on rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:\n- What has already happened to it. The row names the change and the state it is in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.\n- Whether the code it names is still there. The row lists every class, method and core file its text cites with where each is in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.\n- The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.\n- Where the symptom appears. A rendered fragment, a stored row or a resolved value needs no installation; one that shows only after a backend interaction needs one standing up.\n- How far the mechanism reaches. One class and the behaviour in it is the settleable shape, and several with the order between them is an interaction.\n- What the suite already models. A case added to a test file that exists is a reproduction with no fixture to build.\n`typo3_changelog_lookup` is what says whether the area was reworked since, which is what turns a valid report into one about code that is gone. Say which reading decided, and say of the rows you passed over that you passed over them."
                 ]
             }
 
@@ -3279,7 +3280,7 @@ Called with:
                 "wordsScan": null,
                 "issue": null,
                 "results": [],
-                "readAt": "2026-12-05T14:45:25Z",
+                "readAt": "2026-12-05T20:26:38Z",
                 "unavailable": null,
                 "owed": []
             }
@@ -3307,8 +3308,8 @@ Called with:
             TYPO3 issue tracker: 3 of 621 issues of the TYPO3 Core project whatever their status, filed by Frank Nägler, oldest filed first
             This is a page and not the set. offset=3 reads the next page, and breakdown answers how the whole set is distributed — a tracker or a date answers a smaller question than the one asked.
             Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.
-            A row carries what the page came back with: the issues it is filed against, the files hanging off it, and the changes on review.typo3.org whose commit message names it, each with the state it is in. That state is where a change stands and not a verdict on the issue: an ABANDONED one is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect. A row with no such line is one nothing there names — or one the review server did not answer for, which this list does not separate.
-            A row that names code carries it: the classes, methods and core files its own text cites, each with whether the packages installed here still carry it, at TYPO3 14.3.11-dev. A report whose names are all gone is a candidate to drop without opening the checkout, and one whose names all stand is a candidate to read. It is read from the subject and the description, because the page carries no comment, and a name it could not place is unplaced rather than gone.
+            A row shows what the page came back with: the issues it is filed against, the files hanging off it, and the changes on review.typo3.org whose commit message names it, each with the state it is in. That state is where a change is and not a verdict on the issue: an ABANDONED one is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect. A row with no such line is one nothing there names — or one the review server did not answer for, which this list does not separate.
+            A row that names code lists it: the classes, methods and core files its own text cites, each with whether the packages installed here still contain it, at TYPO3 14.3.11-dev. A report whose names are all gone is a candidate to drop without opening the checkout, and one whose names all stand is a candidate to read. It is read from the subject and the description, because the page contains no comment, and a name it could not place is unplaced rather than gone.
 
             ## #15488 miscellaneous extensions dont work
             Bug · Closed · filed by Frank Nägler · unassigned · filed 2006-01-23 · last touched 2006-01-24 · https://forge.typo3.org/issues/15488
@@ -3324,9 +3325,9 @@ Called with:
             Files (2): 0007759_41.patch, 0007759_42.patch
 
             ## What a page of the backlog opens
-            `typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:
-            - What has already happened to it. The row carries the change and the state it stands in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.
-            - Whether the code it names is still there. The row carries every class, method and core file its text cites with where each stands in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.
+            `typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Pass the page on rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:
+            - What has already happened to it. The row names the change and the state it is in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.
+            - Whether the code it names is still there. The row lists every class, method and core file its text cites with where each is in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.
             - The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.
             - Where the symptom appears. A rendered fragment, a stored row or a resolved value needs no installation; one that shows only after a backend interaction needs one standing up.
             - How far the mechanism reaches. One class and the behaviour in it is the settleable shape, and several with the order between them is an interaction.
@@ -3455,12 +3456,12 @@ Called with:
                         "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-12-05T14:45:25Z",
+                "readAt": "2026-12-05T20:26:38Z",
                 "unavailable": null,
                 "owed": [
                     "Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.",
                     "An ABANDONED change on a row is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect.",
-                    "`typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:\n- What has already happened to it. The row carries the change and the state it stands in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.\n- Whether the code it names is still there. The row carries every class, method and core file its text cites with where each stands in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.\n- The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.\n- Where the symptom appears. A rendered fragment, a stored row or a resolved value needs no installation; one that shows only after a backend interaction needs one standing up.\n- How far the mechanism reaches. One class and the behaviour in it is the settleable shape, and several with the order between them is an interaction.\n- What the suite already models. A case added to a test file that exists is a reproduction with no fixture to build.\n`typo3_changelog_lookup` is what says whether the area was reworked since, which is what turns a valid report into one about code that is gone. Say which reading decided, and say of the rows you passed over that you passed over them."
+                    "`typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Pass the page on rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:\n- What has already happened to it. The row names the change and the state it is in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.\n- Whether the code it names is still there. The row lists every class, method and core file its text cites with where each is in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.\n- The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.\n- Where the symptom appears. A rendered fragment, a stored row or a resolved value needs no installation; one that shows only after a backend interaction needs one standing up.\n- How far the mechanism reaches. One class and the behaviour in it is the settleable shape, and several with the order between them is an interaction.\n- What the suite already models. A case added to a test file that exists is a reproduction with no fixture to build.\n`typo3_changelog_lookup` is what says whether the area was reworked since, which is what turns a valid report into one about code that is gone. Say which reading decided, and say of the rows you passed over that you passed over them."
                 ]
             }
 
@@ -3531,7 +3532,7 @@ Called with:
                 "wordsScan": null,
                 "issue": null,
                 "results": [],
-                "readAt": "2026-12-05T14:45:25Z",
+                "readAt": "2026-12-05T20:26:38Z",
                 "unavailable": null,
                 "owed": []
             }
@@ -3558,7 +3559,7 @@ Called with:
             TYPO3 issue tracker: 1 of 1 open issues of the TYPO3 Core project, filed by or assigned to Frank Nägler, longest untouched first
             That is the whole set on these filters.
             Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.
-            A row carries what the page came back with: the issues it is filed against, the files hanging off it, and the changes on review.typo3.org whose commit message names it, each with the state it is in. That state is where a change stands and not a verdict on the issue: an ABANDONED one is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect. A row with no such line is one nothing there names — or one the review server did not answer for, which this list does not separate.
+            A row shows what the page came back with: the issues it is filed against, the files hanging off it, and the changes on review.typo3.org whose commit message names it, each with the state it is in. That state is where a change is and not a verdict on the issue: an ABANDONED one is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect. A row with no such line is one nothing there names — or one the review server did not answer for, which this list does not separate.
             On this end a row also says when a person last commented. last touched moves on any edit, a field somebody changed on many issues at once included, so the comment is the measure of attention.
 
             ## #89326 Prevent duplicate redirects in auto redirects
@@ -3570,9 +3571,9 @@ Called with:
             Review: change 96706 · MERGED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/96706/
 
             ## What a page of the backlog opens
-            `typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:
-            - What has already happened to it. The row carries the change and the state it stands in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.
-            - Whether the code it names is still there. The row carries every class, method and core file its text cites with where each stands in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.
+            `typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Pass the page on rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:
+            - What has already happened to it. The row names the change and the state it is in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.
+            - Whether the code it names is still there. The row lists every class, method and core file its text cites with where each is in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.
             - The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.
             - Where the symptom appears. A rendered fragment, a stored row or a resolved value needs no installation; one that shows only after a backend interaction needs one standing up.
             - How far the mechanism reaches. One class and the behaviour in it is the settleable shape, and several with the order between them is an interaction.
@@ -3661,12 +3662,12 @@ Called with:
                         "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-12-05T14:45:25Z",
+                "readAt": "2026-12-05T20:26:38Z",
                 "unavailable": null,
                 "owed": [
                     "Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.",
                     "An ABANDONED change on a row is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect.",
-                    "`typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Hand the page over rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:\n- What has already happened to it. The row carries the change and the state it stands in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.\n- Whether the code it names is still there. The row carries every class, method and core file its text cites with where each stands in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.\n- The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.\n- Where the symptom appears. A rendered fragment, a stored row or a resolved value needs no installation; one that shows only after a backend interaction needs one standing up.\n- How far the mechanism reaches. One class and the behaviour in it is the settleable shape, and several with the order between them is an interaction.\n- What the suite already models. A case added to a test file that exists is a reproduction with no fixture to build.\n`typo3_changelog_lookup` is what says whether the area was reworked since, which is what turns a valid report into one about code that is gone. Say which reading decided, and say of the rows you passed over that you passed over them."
+                    "`typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Pass the page on rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:\n- What has already happened to it. The row names the change and the state it is in; the reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.\n- Whether the code it names is still there. The row lists every class, method and core file its text cites with where each is in the packages installed here, so a report whose names are all gone is settled without opening the checkout. A name it could not place decides nothing.\n- The category, against the branch you are standing on. One naming a subsystem the branch no longer ships settles the issue unread.\n- Where the symptom appears. A rendered fragment, a stored row or a resolved value needs no installation; one that shows only after a backend interaction needs one standing up.\n- How far the mechanism reaches. One class and the behaviour in it is the settleable shape, and several with the order between them is an interaction.\n- What the suite already models. A case added to a test file that exists is a reproduction with no fixture to build.\n`typo3_changelog_lookup` is what says whether the area was reworked since, which is what turns a valid report into one about code that is gone. Say which reading decided, and say of the rows you passed over that you passed over them."
                 ]
             }
 
@@ -3946,7 +3947,7 @@ Called with:
                 "wordsScan": null,
                 "issue": null,
                 "results": [],
-                "readAt": "2026-12-05T14:45:26Z",
+                "readAt": "2026-12-05T20:26:39Z",
                 "unavailable": null,
                 "owed": []
             }

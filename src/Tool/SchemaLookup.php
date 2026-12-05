@@ -18,7 +18,7 @@ use TYPO3\DevCompanion\Result\Unsupported;
  * repeats them is the thing a review cannot check without a question to the
  * installation. Beside them stands what the database has, where the caller
  * names a table and a schema is there to read. The difference between the two
- * is the finding, and neither side alone carries it (`D-DIS-022`). The derived
+ * is the finding, and neither side alone shows it (`D-DIS-022`). The derived
  * side answers with no schema at all. That is the state a caller asks this tool
  * in while it writes the file that creates one.
  */
@@ -66,7 +66,7 @@ final class SchemaLookup extends ReadOnlyTool
                 'type' => Schema::string('The Doctrine type the core declares it as: integer, string, text, datetime, json, blob.'),
                 'notnull' => ['type' => 'boolean'],
                 'default' => Schema::scalar('The default the core gives it, null where it declares none.'),
-                'length' => Schema::nullable(['type' => 'integer', 'description' => 'Length where the type carries one.']),
+                'length' => Schema::nullable(['type' => 'integer', 'description' => 'Length where the type has one.']),
             ], ['name', 'type', 'notnull']), 'Empty where the call named no table.'),
             'tables' => Schema::listOf(Schema::object([
                 'table' => Schema::string(),
@@ -79,8 +79,8 @@ final class SchemaLookup extends ReadOnlyTool
                     'name' => Schema::string(),
                     'type' => Schema::string('The Doctrine type the column has, read from the connection.'),
                     'notnull' => ['type' => 'boolean'],
-                    'default' => Schema::scalar('The default the column carries, null where it has none.'),
-                    'length' => Schema::nullable(['type' => 'integer', 'description' => 'Length where the type carries one.']),
+                    'default' => Schema::scalar('The default of the column, null where it has none.'),
+                    'length' => Schema::nullable(['type' => 'integer', 'description' => 'Length where the type has one.']),
                 ], ['name', 'type', 'notnull'])),
                 'indexes' => Schema::listOf(Schema::object([
                     'name' => Schema::string(),

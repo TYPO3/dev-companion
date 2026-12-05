@@ -22,8 +22,8 @@ the priority does what the group boundary did.
 - 67 open feedback against an empty queue on 2026-08-02, every one of them
   unjudged. The sighting was therefore due in every session, and the pile was
   visible only through a command written for it.
-  [`D-FBK-012`](fbk-012-the-queue-comes-first-and-the-sighting-hands-over-one.md)
-  carries the 56-against-38 measurement.
+  [`D-FBK-012`](fbk-012-the-queue-comes-first-and-the-sighting-gives-one.md)
+  has the 56-against-38 measurement.
 - The relation was already there. `Todo::serves()` reads the queue, what is in
   hand and what waits, and `OpenFeedback` marks a feedback judged when any of
   the three names it. So a card in `todo/open/` that marks a feedback as taken
@@ -49,10 +49,10 @@ the priority does what the group boundary did.
 - More than one card for one feedback is legitimate. A single report can need
   more than one change, and the relation was always many-to-one.
 - `bin/cli feedback:next` and the sighting that ran it are gone.
-  `bin/cli todo:next` now hands over the oldest feedback without a judgement, by
-  the priority rather than by a group. A second command for it is a second
-  answer to one question. `bin/cli feedback:list` stays: a read of the pile is a
-  different question from work on it.
+  `bin/cli todo:next` now gives the oldest feedback without a judgement, by the
+  priority rather than by a group. A second command for it is a second answer to
+  one question. `bin/cli feedback:list` stays: a read of the pile is a different
+  question from work on it.
 
 ## Assumed
 

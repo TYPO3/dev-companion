@@ -25,14 +25,14 @@
     ],
     "hints": [
       {
-        "text": "Template files carry the .fluid.html extension. The bare .html form still resolves, so a directory of .html templates is the predecessor rather than a mistake to fix on sight.",
+        "text": "Template files have the .fluid.html extension. The bare .html form still resolves, so a directory of .html templates is the predecessor rather than a mistake to fix on sight.",
         "since": 14
       },
       {
-        "text": "Template files carry the bare .html extension. The .fluid.html form is not resolved here.",
+        "text": "Template files have the bare .html extension. The .fluid.html form is not resolved here.",
         "until": 13
       },
-      "Which of two files that both exist is the one rendered is decided per root path: TemplatePaths::resolveFileInPaths() walks the root paths backwards and tries the whole chain of candidate file names inside each one before moving to the next. So the later root path overloads the earlier one whatever file name extension either side carries, and the file name never decides between two root paths.",
+      "Which of two files that both exist is the one rendered is decided per root path: TemplatePaths::resolveFileInPaths() walks the root paths backwards and tries the whole chain of candidate file names inside each one before moving to the next. So the later root path overloads the earlier one whatever file name extension either side has, and the file name never decides between two root paths.",
       "Later is the array and not the call. TYPO3\\CMS\\Fluid\\View\\TemplatePaths sorts every root path list by its integer key on the way in, through ArrayUtility::sortArrayWithIntegerKeys(), so the highest key wins: a path appended without a key of its own — from an event listener, say — takes max+1 and does win, while one given an explicitly lower key loses however late it was set. The sort is skipped for the whole list as soon as one key in it is a string, and then the array's own order decides after all.",
       "A template, unlike a layout or a partial, is looked for under the controller directory across every root path first, and only then directly under the root paths. A root path that has List/Default.html therefore answers before a later one that has Default.html.",
       {
@@ -44,7 +44,7 @@
         "since": 14
       },
       {
-        "text": "A name that carries its own file extension leaves the chain. <f:render partial=\"Foo.html\" /> from a template in format json is looked for as Foo.html.fluid.json, Foo.html.json and then bare Foo.html, so it finds a Foo.html file and never a Foo.fluid.html one — that reference is written out in full.",
+        "text": "A name that includes its own file extension leaves the chain. <f:render partial=\"Foo.html\" /> from a template in format json is looked for as Foo.html.fluid.json, Foo.html.json and then bare Foo.html, so it finds a Foo.html file and never a Foo.fluid.html one — that reference is written out in full.",
         "since": 14
       },
       {
@@ -63,7 +63,7 @@
       "Every other namespace is declared per template, including the backend one: xmlns:be=\"http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers\" on the root element, together with data-namespace-typo3-fluid=\"true\" so the declaration is stripped from the rendered output.",
       "Use typo3_component_lookup for the markup of a backend component and typo3_icon_lookup for an icon identifier, instead of writing either from memory.",
       "A core ViewHelper's argument list is in the manual rather than in this corpus. typo3_documentation_lookup answers a query like f:for each ViewHelper with that ViewHelper's page in the Fluid ViewHelper Reference, and passing that page back reads out its Arguments section: every argument with its type, its default, and whether it is required.",
-      "A ViewHelper outside the core is in no reference and is read from the class its identifier names. The prefix stands for a PHP namespace — typo3_fluid_namespace_list for a globally registered one, the xmlns declaration for one declared in the template — and the rest of the identifier is the class below it, every dot-separated segment uppercased and ViewHelper appended: my:foo.bar is My\\Package\\ViewHelpers\\Foo\\BarViewHelper. Where a prefix carries several namespaces the last one registered is tried first. That class's registerArgument() calls are the argument list.",
+      "A ViewHelper outside the core is in no reference and is read from the class its identifier names. The prefix stands for a PHP namespace — typo3_fluid_namespace_list for a globally registered one, the xmlns declaration for one declared in the template — and the rest of the identifier is the class below it, every dot-separated segment uppercased and ViewHelper appended: my:foo.bar is My\\Package\\ViewHelpers\\Foo\\BarViewHelper. Where a prefix maps to several namespaces the last one registered is tried first. That class's registerArgument() calls are the argument list.",
       "What a template may and may not do is fluid-layouts-sections, where an expression goes wrong is fluid-conditions-and-arrays, and what {obj.foo} asks the object is fluid-object-access."
     ]
   },
@@ -164,7 +164,7 @@
       },
       "Partials/Searchresult writes a span with the class tx-indexedsearch-percent beside every title, and no setting turns it off. settings.defaultOptions.sortOrder decides what the span shows, a percentage under the default rank_flag.",
       "settings.displayAdvancedSearchLink = 0 drops the advanced search link without a template; plugin-template-override says why a setting comes before a copy.",
-      "A stylesheet reaches what carries a class: display: none on .tx-indexedsearch-percent hides the span, and the markup stays in the response. A stylesheet cannot read the number of pages, so the page browser for a single page needs the copied partial."
+      "A stylesheet reaches what has a class: display: none on .tx-indexedsearch-percent hides the span, and the markup stays in the response. A stylesheet cannot read the number of pages, so the page browser for a single page needs the copied partial."
     ]
   },
   {
@@ -215,10 +215,10 @@
     "hints": [
       "Fluid escapes output by default. Do not work around it in the template; if a ViewHelper has to return markup, that decision belongs in the ViewHelper via escapeOutput.",
       "An inline f:if escapes the variables in its then and else strings once, as a bare {variable} would, and passes the literal text around them through as written. So title=\"{f:if(condition: active, then: '{title} more')}\" turns an & in the title into &amp;, which is the correct attribute value and no double escape. A tag-based ViewHelper and f:link.typolink escape such an attribute once too, and a block <f:if> in the attribute renders the same string. A literal in then is the part that stays raw: a double quote in it ends a plain HTML attribute.",
-      "A comparison inside a condition attribute is written with single quotes: condition=\"{cell} != ''\". With double quotes, condition=\"{cell}!=\"\", the attribute value ends at the second double quote, what follows matches no ViewHelper tag, and the template stops at the closing tag with \"You closed a templating tag which you never opened!\", exception 1224485838. It is reported at the line of the </f:if> rather than at the condition's, so the line number in the message points away from the defect. The same is true for any attribute value carrying a string literal.",
+      "A comparison inside a condition attribute is written with single quotes: condition=\"{cell} != ''\". With double quotes, condition=\"{cell}!=\"\", the attribute value ends at the second double quote, what follows matches no ViewHelper tag, and the template stops at the closing tag with \"You closed a templating tag which you never opened!\", exception 1224485838. It is reported at the line of the </f:if> rather than at the condition's, so the line number in the message points away from the defect. The same is true for any attribute value with a string literal in it.",
       "A variable compared in a condition is written unquoted — condition=\"{demand.orderField} === {field}\" — and quoting it makes it a literal that never matches. BooleanNode rewrites every non-text part of the expression as a {node<n>} placeholder and hands the values over beside it. BooleanParser resolves such a term only where it begins with a brace, so a quoted one is compared as the placeholder text itself. Quotes around a fixed string are right: condition=\"{demand.orderField} === 'title'\" compares against title.",
       "A bare condition=\"{value}\" is false for every spelling of zero, not only for empty and null: BooleanNode::convertToBoolean() sends anything is_numeric() accepts through (bool)(float), so 0, \"0\", a string of two zeros and a zero written with a decimal point all take the else branch. PHP's own casting does not — it reads the last two as true — so a value an editor legitimately typed disappears into whatever the else branch is, usually a placeholder. condition=\"{cell} != ''\" is what tells an empty value from a zero.",
-      "Once an <f:if> carries an <f:else>, its then-branch has to be an explicit <f:then>. Without one the markup between <f:if> and <f:else> is no branch at all: with the condition true it renders nothing, a ViewHelper standing there is never called, no error is raised and nothing is logged — the else content is what appears. An <f:else if=\"...\"> child does the same. Only an <f:if> that has neither renders its inline body as the then-branch. The working shape is <f:if condition=\"{testimonial.data.link}\"><f:then><f:link.typolink parameter=\"{testimonial.data.link}\">{testimonial.data.company}</f:link.typolink></f:then><f:else>{testimonial.data.company}</f:else></f:if>.",
+      "Once an <f:if> contains an <f:else>, its then-branch has to be an explicit <f:then>. Without one the markup between <f:if> and <f:else> is no branch at all: with the condition true it renders nothing, a ViewHelper standing there is never called, no error is raised and nothing is logged — the else content is what appears. An <f:else if=\"...\"> child does the same. Only an <f:if> that has neither renders its inline body as the then-branch. The working shape is <f:if condition=\"{testimonial.data.link}\"><f:then><f:link.typolink parameter=\"{testimonial.data.link}\">{testimonial.data.company}</f:link.typolink></f:then><f:else>{testimonial.data.company}</f:else></f:if>.",
       "An array literal needs at least one key-value pair: there is no {} and it is not an empty array. It evaluates to null wherever it stands — an attribute value, an inline argument, the body of an f:variable — and a null argument is not one that was given, so the ViewHelper gets the default declared for it. additionalParams=\"{}\" therefore passes no array rather than an empty one, which is usually what was meant anyway.",
       {
         "text": "An array-typed argument that has to be absent under a condition is therefore one call and not two: additionalParams=\"{f:if(condition: c, then: params)}\" evaluates to null when the condition is false, which is the same as leaving the argument out. The array in then may be a variable or a literal; both arrive as an array.",
@@ -295,7 +295,7 @@
     "hints": [
       "The current shape is a final class extending AbstractViewHelper with initializeArguments(): void declaring every argument through registerArgument(), and a typed render(): string. Dependencies are constructor-injected.",
       {
-        "text": "renderStatic() and the CompileWithRenderStatic trait are the predecessor of that shape and are on their way out: no core ViewHelper carries them any more. Do not write a new one with them; whether your branch already marks them deprecated is in its own changelog and extension scanner matchers.",
+        "text": "renderStatic() and the CompileWithRenderStatic trait are the predecessor of that shape and are on their way out: no core ViewHelper uses them any more. Do not write a new one with them; whether your branch already marks them deprecated is in its own changelog and extension scanner matchers.",
         "since": 13
       },
       {
@@ -364,11 +364,11 @@
         "since": 13
       },
       {
-        "text": "The suite is typo3/sysext/fluid/Tests/Functional/ViewHelpers/ImageViewHelperTest.php, whose EXT: cases carry width, height and crop; no SVG suite exists here.",
+        "text": "The suite is typo3/sysext/fluid/Tests/Functional/ViewHelpers/ImageViewHelperTest.php, whose EXT: cases set width, height and crop; no SVG suite exists here.",
         "until": 12
       },
       {
-        "text": "Cache busting belongs to the publisher rather than to the ViewHelper: SystemResourcePublisherInterface::generateUri() adds it while building the URI, from the file modification time for a package resource and from the sha1 for a FAL file. Every resource URI therefore carries one, a query string already written into the identifier no longer suppresses it, and useCacheBusting=\"false\" on f:uri.resource is what switches it off.",
+        "text": "Cache busting belongs to the publisher rather than to the ViewHelper: SystemResourcePublisherInterface::generateUri() adds it while building the URI, from the file modification time for a package resource and from the sha1 for a FAL file. Every resource URI therefore contains one, a query string already written into the identifier no longer suppresses it, and useCacheBusting=\"false\" on f:uri.resource is what switches it off.",
         "since": 14
       },
       {
@@ -380,7 +380,7 @@
         "since": 14
       },
       {
-        "text": "There is no resource object here: f:uri.resource takes a path and computes the URL itself through PathUtility, there is no f:resource ViewHelper to hand it one, and a URI carries cache busting only where the calling code put it there.",
+        "text": "There is no resource object here: f:uri.resource takes a path and computes the URL itself through PathUtility, there is no f:resource ViewHelper to hand it one, and a URI has cache busting only where the calling code put it there.",
         "until": 13
       }
     ]

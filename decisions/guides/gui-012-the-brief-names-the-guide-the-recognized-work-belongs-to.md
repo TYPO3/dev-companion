@@ -34,7 +34,7 @@ session outside the core no guide at all.
   `core/contribution/gerrit-workflow`, so every document under `any/`,
   `extension/` and `project/` is unreachable from the tool that recognized the
   task.
-- The delivery already stands in the same answer. `Prose::sections()` names each
+- The delivery already is in the same answer. `Prose::sections()` names each
   page the excerpts came from and the `typo3_rule_lookup` call with `documentId`
   that reads it whole, which is `D-ANS-070`. A named document arrives as a call
   rather than as an address, which is `D-ANS-061`.
@@ -49,7 +49,7 @@ session outside the core no guide at all.
   resource list. The only answer that names a guide is the call a session makes
   before it knows what the work is. The gap is placement rather than a document.
 - **The placement is `typo3_task_guide`.** It is the one answer that has already
-  recognized what the work is, and it names the skill that owns it. The guide
+  recognized what the work is, and it names the skill that covers it. The guide
   belongs on the same line.
 - **Queued rather than made on the spot.** It moves
   `TaskIntents::RULE_DOCUMENTS` and the brief's `rules`, which is a declared
@@ -57,15 +57,14 @@ session outside the core no guide at all.
   spot.
 - **The guide arrives as the call that reads it**, the way the matched sections
   in the same answer already do. Not as a `typo3://guides` address, and not as a
-  page inline in a brief that already carries hints, rules, checks and a
-  checklist.
+  page inline in a brief that already has hints, rules, checks and a checklist.
 - **The name is the guide of the recognized work**, not every document whose
   words match the task text. A brief that searches the whole corpus is
   `typo3_rule_lookup` run a second time, and the intent is what tells the two
   apart.
-- **Which of two shapes carries it is the todo's first step.** Wider searched
+- **Which of two shapes has it is the todo's first step.** Wider searched
   documents per scope, or a guide named on the intent beside `skill` and
-  `skillCore`. Both stand against what each intent owns today rather than as a
+  `skillCore`. Both stand against what each intent has today rather than as a
   choice here.
 
 ## Assumed
@@ -85,7 +84,7 @@ session outside the core no guide at all.
 - A session reports that the guide arrived in the brief and it still did not
   read it. That would say the placement is not the lever and the page has to
   arrive whole.
-- A named guide repeats what the skill on the same line carries, which would say
+- A named guide repeats what the skill on the same line names, which would say
   the two are one pointer rather than two.
 
 ## Since then
@@ -97,8 +96,8 @@ until then. A brief that changes nothing withholds a guide by change type.
 `guideCore` stays empty for a reason one core page outlived: a core intent names
 its page in `tools` instead.
 
-What the reports bound is what a name can buy. Three sessions report a page
-named to them and unread. A fourth reports a rule that arrived whole in the
-answer, got an approved quote, and still no action. So the reference gained what
-a name cannot carry. The line that says when to read it, which is the page's own
+What the reports bound is what a name can do. Three sessions report a page named
+to them and unread. A fourth reports a rule that arrived whole in the answer,
+got an approved quote, and still no action. So the reference gained what a name
+cannot say. The line that says when to read it, which is the page's own
 declaration, and the tool that takes its id.

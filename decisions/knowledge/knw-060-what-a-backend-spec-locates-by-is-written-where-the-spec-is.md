@@ -25,11 +25,10 @@ A backend module renders inside an iframe and nothing in this corpus says so.
   custom element `<typo3-backend-module-menu>`, does not exist in 14.3.
 - `knowledge/documents/project/testing/playwright.md` already ships a backend
   spec, and it asserts the URL alone. "whether the backend answered the module
-  or the login form is a question the URL answers". So the corpus carries a
-  backend spec that never enters the module, and the first spec that does is on
-  its own.
-- The `browser-tests` hint carries the layout — `e2e/` per module, `fixtures/`
-  for page objects, `helper/` for the login setup — and no selector.
+  or the login form is a question the URL answers". So the corpus has a backend
+  spec that never enters the module, and the first spec that does is on its own.
+- The `browser-tests` hint has the layout — `e2e/` per module, `fixtures/` for
+  page objects, `helper/` for the login setup — and no selector.
 - `knowledge/catalog/component/entries.json` comes off the core's Sass and
   answers what an author builds: a root class, its variants, its custom
   properties and markup to write. The session read that description and passed
@@ -37,7 +36,7 @@ A backend module renders inside an iframe and nothing in this corpus says so.
   The assumption was true.
 - [writing-a-skill.md](../../documentation/contributing/writing-a-skill.rst)
   keeps backend markup out of a published skill, so
-  `skills/typo3-extension-testing/references/playwright.md` cannot carry it
+  `skills/typo3-extension-testing/references/playwright.md` cannot have it
   either.
 
 ## Decided
@@ -66,15 +65,15 @@ A backend module renders inside an iframe and nothing in this corpus says so.
 - A session that has the iframe sentence still writes locators that find
   nothing. Then the gap is a page object the suite composes from, not a fact.
 - The tile markup turns out to differ between the covered majors and the
-  statement carries no bound. Then this belonged in a catalog a check compares
-  with `.checkouts/` after all.
+  statement has no bound. Then this belonged in a catalog a check compares with
+  `.checkouts/` after all.
 
 ## Since then
 
 A session read the selectors off the core rather than off the report, and the
 assumption was not true as written. The two the report named are in the shipped
-element on every covered major, so the statement needs no bound. The tile
-carries its own class, id and data attributes.
+element on every covered major, so the statement needs no bound. The tile has
+its own class, id and data attributes.
 
 The module menu is where the report is worth a correction rather than a copy.
 Its accessible name is a translated label, so an assertion on it asserts the

@@ -8,8 +8,8 @@ status: confirmed
 # D-FBK-024 — A feedback about the caller's conduct toward its user names no surface
 
 **A feedback about when the caller stops and hands control back to its user is
-not walked down the ladder. Every rung names a surface this server owns, and the
-turns between a session and the person it works for are none of them.**
+not walked down the ladder. Every rung names a surface this server covers, and
+the turns between a session and the person it works for are none of them.**
 
 That is a result and not a dismissal. Whether this server should acquire such a
 surface is the question `feedback/2026-08-01-003931` now waits on. It is not one
@@ -26,7 +26,7 @@ a judgement run may answer for text that lands in somebody else's project.
   the wrong moment instead of continuing to verify". The second is verification:
   the **Suggestion** asks it to "finish verification (e.g. actually rendering
   the preview) rather than stopping or shipping unverified work".
-- The second half is a subject a sibling owns.
+- The second half is a subject a sibling covers.
   `bin/cli hints:probe "verify the rendered backend preview before reporting the work done"`
   reaches `content-elements` at `appliesTo(15) + text(195)` and nothing else.
   That is the same landing
@@ -47,8 +47,8 @@ a judgement run may answer for text that lands in somebody else's project.
   editorial use of the backend*. Its `why` sends it away as a different subject
   with different sources. Nothing on either list is about how the session
   conducts itself.
-- The skills do not carry it either, and not by oversight. Grepping `skills/`
-  for the caller's user returns seven lines; five are about an end user or a
+- The skills do not have it either, and not by oversight. Grepping `skills/` for
+  the caller's user returns seven lines; five are about an end user or a
   user-controlled value. The two that mean the person the caller works for are
   `skills/base.md` and `skills/typo3-extension-upgrade/SKILL.md`. The first says
   "whatever language you are speaking with the user", which is a rule about how
@@ -71,8 +71,8 @@ a judgement run may answer for text that lands in somebody else's project.
   `bin/cli todo:claim` was taught to warn about. This is
   [`D-FBK-021`](fbk-021-a-summary-feedback-is-judged-against-its-series-not-on-its-own.md)'s
   map applied to a half rather than to a whole feedback. `003931` is not a
-  summary, but one of its halves is a subject a sibling already owns. The reason
-  not to judge it twice is the same reason.
+  summary, but one of its halves is a subject a sibling already covers. The
+  reason not to judge it twice is the same reason.
 - The conduct half is **proposed** rather than queued or closed. It reached no
   rung. There is no absent statement, because the subject is not TYPO3. No
   absent tool or skill, because a skill orders a task and this orders a
@@ -83,10 +83,10 @@ a judgement run may answer for text that lands in somebody else's project.
   initialize, which is 2048 characters on one client's evidence
   ([`D-ANS-004`](../answers/ans-004-the-instruction-budget-is-2048-characters-on-one-clients-evidence.md)),
   and `skills/base.md`, read at the start of a task. Every caller in every
-  project pays for a turn rule on either. It competes for the budget with "Start
-  every task with typo3_project_describe". That is the entry point
-  [`D-AUD-003`](../audience/aud-003-the-instructions-carry-the-entry-point-because-the-tool-descriptions-never-arrive.md)
-  says the instructions exist to carry, because the tool descriptions never
+  project spends tokens on a turn rule on either. It competes for the budget
+  with "Start every task with typo3_project_describe". That is the entry point
+  [`D-AUD-003`](../audience/aud-003-the-instructions-state-the-entry-point-because-the-tool-descriptions-never-arrive.md)
+  says the instructions exist to state, because the tool descriptions never
   arrive.
 - The question goes up rather than gets an answer here, and the card stays in
   hand with it. That keeps
@@ -111,7 +111,7 @@ a judgement run may answer for text that lands in somebody else's project.
   against something rather than against a gap in a transcript.
 - The half turns out to be sayable as a TYPO3 subject after all. *A preview is
   verified by rendering it, not by reading the template* is a statement
-  `content-elements` could carry. It is most of what this feedback wants. Then
+  `content-elements` could contain. It is most of what this feedback wants. Then
   the conduct half is smaller than it reads and `D-KNW-017`'s bond covers it.
 - A conduct rule arrives in `instructions` or `skills/base.md` by some other
   route, unpriced. This entry is then the record that somebody named the cost

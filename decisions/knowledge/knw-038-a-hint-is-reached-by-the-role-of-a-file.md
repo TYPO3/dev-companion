@@ -57,7 +57,7 @@ for a file that resolves files and builds URLs.
 - `impexp` and `styleguide` keep their bare key. There the extension is the
   subject of the hint and the key is the only name that subject has. So a file
   below it is about it. That is exactly what `extbase`, a framework whose files
-  carry a dozen roles, is not.
+  have a dozen roles, is not.
 - The entry hint keeps its id, per `D-KNW-032`, and is now reached by its own
   title through its body alone: `appliesTo(0) text(241)`.
 

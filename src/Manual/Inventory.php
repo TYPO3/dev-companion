@@ -31,8 +31,8 @@ final class Inventory
     /**
      * Each inventory as it was last read, under the URL it came from.
      *
-     * Every artefact on this host carries an `ETag` and answers `If-None-Match`
-     * with a 304 and a zero-byte body. So the second read of a session pays one
+     * Every artefact on this host has an `ETag` and answers `If-None-Match`
+     * with a 304 and a zero-byte body. So the second read of a session costs one
      * round trip and no payload for an inventory that is still current. That is
      * what makes it affordable: `D-ANS-065` has the sizes.
      *

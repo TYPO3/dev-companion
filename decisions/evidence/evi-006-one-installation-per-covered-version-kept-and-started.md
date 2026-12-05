@@ -30,7 +30,7 @@ client on another covered line would get.
 
 - Twenty contract cases name `E-SITE`, and one of them names a version.
   `SITE-02` is `E-SITE` on the previous major. No case names 12.4 or the
-  development line, so the demand the scenarios carry today is two installations
+  development line, so the demand the scenarios state today is two installations
   rather than four.
 - What one costs, measured on 2026-08-03 with the 14.3 and the 13.4 built. 258
   MB of files for the two, and a 133 MB database volume each. The per-project
@@ -61,7 +61,7 @@ client on another covered line would get.
 
 - The version is the second argument of `environment:create`, not a command of
   its own. `create` already takes the environment id, and the build is the same
-  six commands with one constraint changed. A second command would carry the
+  six commands with one constraint changed. A second command would have the
   whole of it a second time.
 - With no version named it is the newest released one, which is what a case that
   says nothing about a version runs on. That keeps
@@ -89,7 +89,7 @@ client on another covered line would get.
 
 - That two installations are what the scenarios need, and the other released
   lines come on the day a case asks for one. Nothing checks that. It is what the
-  case files say today. 260 MB per line is cheap enough that a session can be
+  case files say today. 260 MB per line is small enough that a session can be
   wrong about it for the price of a `create`.
 - That the newest released line stays the version a case with no version runs
   on. `branch()` reads that off `knowledge/versions.json`, so a new stable major

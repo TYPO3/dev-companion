@@ -13,7 +13,7 @@ coveredBy: []
 **A document that yields a judgement gets its name where the work ends. A
 session fetches only the documents that yield an artifact at a step's start.**
 
-This server offers every document it hands over the same way. That is an
+This server offers every document it gives the same way. That is an
 `availableHints` index and a `documents` array, both read at the start of a
 step.
 
@@ -28,17 +28,17 @@ step.
   content-element skill fired 12 seconds after the user wrote "bitte lies nach".
   The first backend screenshot came 78 seconds after the user asked how the
   session had verified the work, three and a half hours in. The session reported
-  a rename complete on 107 green tests while 118 records carried a CType nothing
+  a rename complete on 107 green tests while 118 records had a CType nothing
   declared.
 - What it did fetch, it fetched well. The `documents` array is the only reason
   the session found the phpunit guide, and that call is the one the session
   names as its best. So the channel works and the moment is wrong.
 - The corpus already states the practice for one subject.
-  `any/testing/proving-a-condition` carries the negative control that makes one
+  `any/testing/proving-a-condition` has the negative control that makes one
   result evidence, for a TypoScript condition. Nothing states it for a browser
   suite, where two of that session's tests passed because their assertion could
   not fail.
-- Read on 2026-09-01: no skill body carries a `documentId`. So the sentence a
+- Read on 2026-09-01: no skill body has a `documentId`. So the sentence a
   workflow states at the moment it applies is a sentence, and nobody can fetch
   the page behind it from there.
 
@@ -53,7 +53,7 @@ step.
 - The cards this judgement left name the places one at a time; this entry says
   they are one finding.
 - Rejected: a mark "yields a judgement" on a document in the `documents` array
-  alone. It is cheap and it is still delivered at the start, which is the half
+  alone. It is simple and it is still delivered at the start, which is the half
   that failed.
 
 ## Assumed

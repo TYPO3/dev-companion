@@ -10,7 +10,7 @@ coveredBy:
   - GerritTest::aSearchAnswersWhatALabelStandsAtWithoutTheVotersBehindIt
   - GerritTest::anEmptyBacklogSaysWhatItCannotSeparate
   - GerritTest::everyBacklogFilterIsAnOperatorComposedHere
-  - GerritTest::everyRowCarriesTheSizeTheMergeAndTheAgeOfItsChange
+  - GerritTest::everyRowHasTheSizeTheMergeAndTheAgeOfItsChange
   - GerritTest::theChangesTheirAuthorsMarkedUnfinishedAreOutOfEveryEnumeration
   - GerritTest::theEnumerationIsAWayInOfItsOwnAndTheFiltersNarrowIt
   - GerritTest::theLineAPageIsScannedBySaysSizeMergeAndAge
@@ -21,8 +21,8 @@ coveredBy:
 # D-ANS-107 — The review backlog is enumerated the way the tracker is
 
 **`typo3_gerrit_lookup` enumerates the open review backlog under the filters a
-triage names. Every row it answers carries a change's size, vote state and
-whether it still merges.**
+triage names. Every row it answers has a change's size, vote state and whether
+it still merges.**
 
 Two sessions asked it for the backlog on one day, from different tasks, and both
 left the server for hand-built curl against the review API. `typo3_forge_lookup`
@@ -50,7 +50,7 @@ rather than a domain nobody has built.
   seconds.
 - `owner:` resolves a name as well as an address: `benjamin.kott@outlook.com`
   and `Benjamin Kott` answer the same 45 changes.
-- The three fields both reports ask for cost nothing. A bare row already carries
+- The three fields both reports ask for cost nothing. A bare row already has
   `insertions`, `deletions`, `mergeable`, `created`, `unresolved_comment_count`
   and `submit_records`, and `Gerrit::change_()` drops all six.
 - The per-voter tallies are the one thing that is not free. A page of 500 rows
@@ -78,8 +78,8 @@ rather than a domain nobody has built.
   decided for the words and the path.
 - The row widens for every direction rather than for the enumeration alone. That
   is size, whether it still merges, its creation date, how many comments are
-  unresolved, and the label states `submit_records` carries. That moves the
-  per-hit boundary `D-ANS-100` set, and it moves it onto fields the server sends
+  unresolved, and the label states `submit_records` has. That moves the per-hit
+  boundary `D-ANS-100` set, and it moves it onto fields the server sends
   unasked.
 - The per-voter tallies stay out of a search. They are what a read of one change
   answers, and they cost 0.9 KB a row.
@@ -99,21 +99,21 @@ rather than a domain nobody has built.
 - That size, vote state and mergeable are what a reviewer picks a change by.
   Both reports scored on those three and nobody asked either what else it would
   have used.
-- That sessions ask for a triage of the review backlog often enough to earn the
-  maintenance that moves here, which is the trade `D-FBK-027` names.
+- That sessions ask for a triage of the review backlog often enough to justify
+  the maintenance that moves here, which is the trade `D-FBK-027` names.
 
 ## Wrong if
 
 - Callers reach the enumeration and go to the API by hand anyway, which would
-  say the filters do not carry the question. That is `D-ANS-054`'s first **Wrong
+  say the filters do not have the question. That is `D-ANS-054`'s first **Wrong
   if** asked on this server.
 - The ways into this tool are no longer one question. That is `D-ANS-100`'s
   first **Wrong if**, and an enumeration that grows its own answer shape is what
   would revoke that entry rather than extend it.
 - A caller reads the widened row as the review. `mergeable` is the server's own
   last computation, and a vote a patch set dropped is absent rather than zero.
-  So a row that looks like a review and carries none is worse than one that
-  carries nothing.
+  So a row that looks like a review and has none is worse than one that has
+  nothing.
 - The order of the matched set here turns out to mean a read of the whole
   backlog for most questions. That is 1.1 MB and two calls each.
 - The oldest open changes turn out not to be the ones worth a review. Of the

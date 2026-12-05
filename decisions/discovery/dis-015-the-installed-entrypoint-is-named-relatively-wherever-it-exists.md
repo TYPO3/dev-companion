@@ -31,7 +31,7 @@ document as shared and committed.
   `/home/benji/projects/typo3-cms-mcp/bin/typo3-dev-companion` into `.mcp.json`.
   So the shareable case the feedback assumed already worked does not.
 - The three checkouts this repository installs into got their repair the same
-  day and all three carry the absolute path. That agrees with the account: in
+  day and all three have the absolute path. That agrees with the account: in
   those the server genuinely is not a dependency.
 - This entry did not verify the report's account of the client again, and this
   half does not need it. Whether those files belong in a commit decides what the

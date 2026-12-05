@@ -52,16 +52,16 @@ it that nothing re-pulled. That is the defect that had already caught
 
 ## Decided
 
-- The manifest requires the theme as `dev-main`, because the repository carries
-  no tag. What pins it is `build/guides/composer.lock`, which names the commit
-  and sits in git. That half is no longer true — see **Since then**.
-- Everything the bar, the tab and the footer say stands in `guides.xml`, under
-  the extension element that registers the theme. Nothing here copies a template
-  to change a name.
+- The manifest requires the theme as `dev-main`, because the repository has no
+  tag. What pins it is `build/guides/composer.lock`, which names the commit and
+  sits in git. That half is no longer true — see **Since then**.
+- Everything the bar, the tab and the footer say is in `guides.xml`, under the
+  extension element that registers the theme. Nothing here copies a template to
+  change a name.
 - The mark is this repository's own drawing and lives with the pages, in
   `documentation/images/`, at the three optical sizes the system draws a signet
   at. It follows the artwork form the theme asks for, one `var()` with a hex
-  fallback per shape. So a referenced mark carries the page's ink and the file
+  fallback per shape. So a referenced mark takes the page's ink and the file
   still renders on its own.
 - The search index is the theme's. What goes with it is `D-DOC-019`'s one
   hand-written piece: the index covers fenced blocks now, and this corpus's are
@@ -84,9 +84,9 @@ it that nothing re-pulled. That is the defect that had already caught
 
 ## Assumed
 
-- That `dev-main` and a lock file are a pin. The package carries no tag to ask
-  for instead, so what names the commit this checkout renders with is the lock
-  file and nothing else.
+- That `dev-main` and a lock file are a pin. The package has no tag to ask for
+  instead, so what names the commit this checkout renders with is the lock file
+  and nothing else.
 - That the package stays reachable where `build/guides/composer.json` names it.
 - That the recorded answers do not bury a reader who searches this site. This is
   what `D-DOC-019` decided the other way with 582 fenced blocks counted.

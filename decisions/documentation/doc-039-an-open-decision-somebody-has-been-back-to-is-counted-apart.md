@@ -18,9 +18,9 @@ showed as untouched.
 
 ## Evidence
 
-- Measured on 2026-08-22 over 439 decisions: 339 are open, and 168 of those
-  carry a **Since then**. The report called all 339 "nobody has been back to
-  their Wrong if".
+- Measured on 2026-08-22 over 439 decisions: 339 are open, and 168 of those have
+  a **Since then**. The report called all 339 "nobody has been back to their
+  Wrong if".
 - The entry it named as the oldest was `D-CAT-001`, which had been gone back to
   twice and said so in two sections. The oldest nobody has opened is `D-COD-001`
   of 2026-08-01, three days younger and never named.
@@ -28,17 +28,17 @@ showed as untouched.
   settle. One needs a placeholder seen in a pushed commit, the other state that
   exists only at runtime. Both are correct to stay open, and both would have
   gone back into the same undifferentiated count.
-- The corpus spells the section two ways. 146 open entries carry
-  `## Since then`; 28 more carry it as a bold paragraph, the form used before
-  `D-DOC-003` moved the labels into sections. Reading only the heading reports
-  those 28 as never read.
+- The corpus spells the section two ways. 146 open entries have `## Since then`;
+  28 more have it as a bold paragraph, the form used before `D-DOC-003` moved
+  the labels into sections. Reading only the heading reports those 28 as never
+  read.
 
 ## Decided
 
-- `Decisions::read()` carries `revisited`, true where the file has a **Since
-  then** in either form. It comes from the body rather than from the front
-  matter. The section is already the record of the visit, and a second place to
-  say so is a second place to forget.
+- `Decisions::read()` has `revisited`, true where the file has a **Since then**
+  in either form. It comes from the body rather than from the front matter. The
+  section is already the record of the visit, and a second place to say so is a
+  second place to forget.
 - The report says both numbers and names the oldest unread. That is the entry a
   session can still do something about; the oldest open one may be the most
   thoroughly read file in the directory.
@@ -54,7 +54,7 @@ showed as untouched.
 ## Assumed
 
 - That a **Since then** means somebody read the **Wrong if**. It is what the
-  format carries for what followed, and a session that adds one has been in the
+  format has for what followed, and a session that adds one has been in the
   entry. But nothing says the visit covered the **Wrong if** rather than
   something else the entry touched.
 - That the two spellings are all of them. Both had a count on 2026-08-22 and
@@ -63,7 +63,7 @@ showed as untouched.
 ## Wrong if
 
 - A **Since then** arrives for something other than a back-check, and the entry
-  drops out of the count while its **Wrong if** stays unread. That is the cheap
+  drops out of the count while its **Wrong if** stays unread. That is the easy
   answer this makes available, the way a `judged:` date is for a requirement —
   `D-DOC-038`.
 - The unread count no longer falls because the read half absorbs the attention.

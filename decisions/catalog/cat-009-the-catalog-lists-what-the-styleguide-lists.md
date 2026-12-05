@@ -40,7 +40,7 @@ Read on 2026-08-24 against `.checkouts/14.3` and the derived files.
 - The maintainer settles `alert` instead. It appears in no candidate page,
   because the flash messages page writes only its own container and the markup
   comes from a renderer. The class belongs to that.
-- `callout` and `infobox` are two entries on one `rootClass`. The first carries
+- `callout` and `infobox` are two entries on one `rootClass`. The first has
   eleven classes and no page, the second a page and no classes.
 - Thirteen of the 137 custom elements stand literally in a styleguide template.
   A tag survives that read where a class name does not. A demo builds class
@@ -51,9 +51,9 @@ Read on 2026-08-24 against `.checkouts/14.3` and the derived files.
 - An entry names the styleguide actions that demonstrate it, as a list. A
   component demonstrated on two pages is one entry that names both, which
   `form-check` is. A split would divide one `rootClass` between two entries.
-- The five entries no page demonstrates come out. What they carried gets no
-  answer rather than an answer with a warning. A mark that says "not public" and
-  hands the class over anyway reads as the class.
+- The five entries no page demonstrates come out. What they had gets no answer
+  rather than an answer with a warning. A mark that says "not public" and hands
+  the class over anyway reads as the class.
 - `callout` and `infobox` become one entry, under the name the styleguide uses,
   with the classes `callout` had.
 - The fifteen listed components without an entry get one. Their titles,

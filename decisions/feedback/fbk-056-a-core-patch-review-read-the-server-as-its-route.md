@@ -21,7 +21,7 @@ plain call rather than a flag.**
   `git rev-parse` after the fetch.
 - `typo3_test_run_guide` warned that `cglGit` reports success in a worktree
   after it read nothing, and that a worktree may lack `vendor/`.
-- `typo3_rule_lookup` said a `[TASK]` owes no changelog entry, and that it goes
+- `typo3_rule_lookup` said a `[TASK]` needs no changelog entry, and that it goes
   to `main` and one line back. That made `Releases: 13.4` a finding.
 - `typo3_project_describe` listed `core/testing/timing-a-code-path`, which the
   session found nowhere else. That is a code session that read the `guides`
@@ -58,8 +58,8 @@ A third core session, a fix of Forge #79571 pushed as change 96975 on
 2026-10-21, names eight answers that worked
 ([`feedback/2026-10-21-153139-what-worked`](../../feedback/archive/2026-10-21-153139-what-worked-triage-order-watch-it-fail-rule.md)).
 Three are the boundaries above: the `cglGit` warning, the changelog rule and the
-release rule. Five are new here. The backlog rows carried cites. The triage
-skill sent the session to the existing test and made it watch a red check fail.
+release rule. Five are new here. The backlog rows had cites. The triage skill
+sent the session to the existing test and made it watch a red check fail.
 `typo3_gerrit_lookup` by path found two abandoned attempts. The commit message
 guide caught a long subject, and the review checklist found the precedent. The
 handovers between three skills fired as `D-SKL-022` says. Nothing changes.
@@ -76,4 +76,4 @@ the tool's output schema, and the warning has its test. So nothing changes.
 
 The same session says it reported those answers wrongly while the tools gave
 correct data. That is the other side of the boundary: the report, which the
-skill owns. `D-SKL-072` and `D-SKL-099` answer it from the same debrief.
+skill covers. `D-SKL-072` and `D-SKL-099` answer it from the same debrief.

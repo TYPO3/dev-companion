@@ -29,7 +29,7 @@ message guide published no parameter names.
 - The two guides are the only tools with a root `anyOf`, and the commit message
   guide is the one the session reported.
 - Gemini validates a function declaration against its own schema. That
-  validation refuses an `anyOf` branch that carries `required` without
+  validation refuses an `anyOf` branch that has `required` without
   `type: object`. It also refuses a branch whose `required` names a property the
   branch does not define. The
   [home-generative-agent v3.26.1 release note](https://newreleases.io/project/github/goruck/home-generative-agent/release/v3.26.1)
@@ -40,8 +40,8 @@ message guide published no parameter names.
 - The maintainer chose the typed branches on 2026-10-06. One other option was to
   drop the root `anyOf` and leave the rule to each tool's own refusal. The other
   was to wait for a second report from Gemini or Antigravity.
-- A branch property carries its type alone. The full schema, its description
-  included, stands once in the root `properties`, so the listing does not carry
+- A branch property has its type alone. The full schema, its description
+  included, stands once in the root `properties`, so the listing does not have
   each description twice.
 - The `oneOf` of the four lookups stays as `D-ANS-012` left it. Their names
   reached the session.

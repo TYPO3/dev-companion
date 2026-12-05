@@ -112,7 +112,7 @@ final class Unsupported
                     'repositoryState' => $repositoryState,
                     'diagnosis' => $diagnosis,
                     // Where it looked and which setting was wrong belong here
-                    // too. typo3_server_scope carried both, and this answer is
+                    // too. typo3_server_scope gave both, and this answer is
                     // the whole diagnostic rather than a pointer at it. The
                     // pointer cost a round trip for what the caller already
                     // had, which `D-ANS-083` measured.
@@ -128,7 +128,7 @@ final class Unsupported
     }
 
     /**
-     * Which state the repository the caller stands in is in, or null where
+     * Which state the repository the caller works in is in, or null where
      * nothing had a look.
      *
      * `cause` says what stopped this call and never whether that state ends. So

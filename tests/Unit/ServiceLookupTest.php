@@ -19,7 +19,7 @@ use TYPO3\DevCompanion\Tool\Registry;
  * container.
  *
  * The probe assembles the installation's own container, which the fixture root
- * cannot stand in for — `D-DIS-023`. So the seam here is the runner. The read
+ * cannot replace — `D-DIS-023`. So the seam here is the runner. The read
  * arrives whole. This test checks the half that goes wrong without an installation to
  * notice, which is how the tool builds the answer out of it.
  */
@@ -40,7 +40,7 @@ final class ServiceLookupTest extends TestCase
     }
 
     #[Test]
-    public function aDefinitionCarriesItsClassItsTagsAndWhatItIsHanded(): void
+    public function aDefinitionHasItsClassItsTagsAndWhatItIsHanded(): void
     {
         $this->reading([[
             'id' => 'Acme\\Site\\Formatter',
@@ -65,7 +65,7 @@ final class ServiceLookupTest extends TestCase
 
     /**
      * An interface reaches its implementation through an alias, and the lookup
-     * read definitions alone. Fifteen of the thirty-nine ids that carry
+     * read definitions alone. Fifteen of the thirty-nine ids that have
      * "interface" in `.environments/e-site-14.3` are aliases, and every one of
      * them answered "nothing matches".
      *
@@ -75,7 +75,7 @@ final class ServiceLookupTest extends TestCase
      */
     #[Decision('D-DIS-023')]
     #[Test]
-    public function anAliasCarriesTheClassBehindIt(): void
+    public function anAliasNamesTheClassBehindIt(): void
     {
         $this->reading([[
             'id' => 'Acme\\Site\\FormatterInterface',

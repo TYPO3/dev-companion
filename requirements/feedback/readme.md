@@ -16,12 +16,12 @@ See [the requirements readme](../readme.md) for how a session writes an entry an
 - [`R-FBK-008`][R-FBK-008] — A feedback's name says what only that feedback says
 - [`R-FBK-009`][R-FBK-009] — A todo is worked from what was read
 - [`R-FBK-010`][R-FBK-010] — Work somebody has in hand is offered to nobody else
-- [`R-FBK-011`][R-FBK-011] — A recorded feedback carries no secret out of the installation
+- [`R-FBK-011`][R-FBK-011] — A recorded feedback takes no secret out of the installation
 - [`R-FBK-012`][R-FBK-012] — A debrief reports the window the session could see
 - [`R-FBK-013`][R-FBK-013] — A recorded name keeps the spelling it was given in
 - [`R-FBK-014`][R-FBK-014] — A judgement takes the card it replaced with it
 - [`R-FBK-015`][R-FBK-015] — A feedback field that was cut says so
-- [`R-FBK-016`][R-FBK-016] — A field that arrived carrying its call is refused
+- [`R-FBK-016`][R-FBK-016] — A field that contains its own call is refused
 
 [R-FBK-001]: fbk-001-a-feedback-is-about-as-many-tools-as-it-is-about.md
 [R-FBK-002]: fbk-002-a-feedback-that-was-worked-off-stays-answerable-for.md
@@ -33,9 +33,9 @@ See [the requirements readme](../readme.md) for how a session writes an entry an
 [R-FBK-008]: fbk-008-a-feedbacks-name-says-what-only-that-feedback-says.md
 [R-FBK-009]: fbk-009-a-todo-is-worked-from-what-was-read.md
 [R-FBK-010]: fbk-010-work-somebody-has-in-hand-is-offered-to-nobody-else.md
-[R-FBK-011]: fbk-011-a-recorded-feedback-carries-no-secret-out-of-the-installation.md
+[R-FBK-011]: fbk-011-a-recorded-feedback-takes-no-secret-out-of-the-installation.md
 [R-FBK-012]: fbk-012-a-debrief-reports-the-window-the-session-could-see.md
 [R-FBK-013]: fbk-013-a-recorded-name-keeps-the-spelling-it-was-given-in.md
 [R-FBK-014]: fbk-014-a-judgement-takes-the-card-it-replaced-with-it.md
 [R-FBK-015]: fbk-015-a-feedback-field-that-was-cut-says-so.md
-[R-FBK-016]: fbk-016-a-field-that-arrived-carrying-its-call-is-refused.md
+[R-FBK-016]: fbk-016-a-field-that-contains-its-own-call-is-refused.md

@@ -19,7 +19,7 @@ make that mistake. A session that reviews or writes a removal asks about the
 removal.
 
 A session settled what the rule says against `.checkouts/main`, and that is
-[`D-ANS-035`](../../decisions/answers/ans-035-the-matcher-entry-is-owed-to-what-the-changelog-tag-claims.md).
+[`D-ANS-035`](../../decisions/answers/ans-035-the-matcher-entry-follows-what-the-changelog-tag-claims.md).
 The entry is due to what the changelog entry's scanned tag claims. That is why
 the `breaking` intent states it rather than recommends it.
 

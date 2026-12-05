@@ -78,11 +78,11 @@ final class RequirementCheck
             $seen[$id] = $file;
 
             // `testedBy` comes from the `#[Requirement]` attributes the tests
-            // carry, so what matters here is that the copy still says what the
+            // declare, so what matters here is that the copy still says what the
             // source does — `D-DOC-049`.
             $contents = (string) file_get_contents($path);
             if (Entry::withNames($contents, 'testedBy', $testNames[$id] ?? []) !== $contents) {
-                $problems[] = $file . ' carries a testedBy the tests do not write — run bin/cli requirements:cover';
+                $problems[] = $file . ' has a testedBy the tests do not write — run bin/cli requirements:cover';
             }
             // A bullet that is only a test name is the front matter written a
             // second time. What the section is for is what is not a test — a

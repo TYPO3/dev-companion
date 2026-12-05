@@ -141,7 +141,7 @@ final class ComponentCheck
         }
 
         return ($component['sassPaths'] ?? []) !== []
-            || self::carries($sources[$version['major']]['ts'], (string) $component['rootClass']);
+            || self::hasToken($sources[$version['major']]['ts'], (string) $component['rootClass']);
     }
 
     /**
@@ -160,7 +160,7 @@ final class ComponentCheck
     private static function writesEvery(array $named, array $sources, string $corpus, int $major, int $newest): bool
     {
         foreach ($named as $token) {
-            if (self::carries($sources[$newest][$corpus], $token) && !self::carries($sources[$major][$corpus], $token)) {
+            if (self::hasToken($sources[$newest][$corpus], $token) && !self::hasToken($sources[$major][$corpus], $token)) {
                 return false;
             }
         }
@@ -198,7 +198,7 @@ final class ComponentCheck
     }
 
     /**
-     * The class names an entry hands over, root class included — a class-shaped
+     * The class names an entry gives, root class included — a class-shaped
      * query can name that one too.
      *
      * @param array<string, mixed> $component
@@ -214,7 +214,7 @@ final class ComponentCheck
         );
     }
 
-    private static function carries(string $haystack, string $token): bool
+    private static function hasToken(string $haystack, string $token): bool
     {
         return preg_match('/(^|[^a-z0-9-])' . preg_quote($token, '/') . '([^a-z0-9-]|$)/', $haystack) === 1;
     }
@@ -232,7 +232,7 @@ final class ComponentCheck
 
     /**
      * Reads the markup each entry came off again, and reports every checkout
-     * that no longer carries what the entry recorded.
+     * that no longer contains what the entry recorded.
      *
      * The range above derives from names, so a demo rewritten around the same
      * classes reads as unchanged. `D-CAT-001` named that as what would show it
@@ -284,7 +284,7 @@ final class ComponentCheck
                     ? $template
                     : self::demoMarkup($template, (string) $component['rootClass'], $selector === '' ? null : $selector);
                 $read[$version['major']] = substr(hash('sha256', $markup), 0, 12);
-                $names = $names || DemoMarkup::carries($markup, (string) $component['rootClass']);
+                $names = $names || DemoMarkup::contains($markup, (string) $component['rootClass']);
             }
             if ($read !== [] && !$names) {
                 ++$unnamed;
@@ -331,7 +331,7 @@ final class ComponentCheck
     /**
      * The demo as this checkout spells it, or nothing where it has none.
      *
-     * A branch older than the rename carries `.html` where the entry records
+     * A branch older than the rename has `.html` where the entry records
      * `.fluid.html`. A read of only the recorded form digested no demo at all
      * on that major, which read as four checkouts covered and was two.
      */
@@ -373,7 +373,7 @@ final class ComponentCheck
      *
      * `components:derive` writes them and nothing else does, so the only way
      * they go wrong is a core release with no run after it. A second derivation
-     * and a comparison is the whole check, and it is cheap: the sources are
+     * and a comparison is the whole check, and it is fast: the sources are
      * files in git, `D-CAT-008`.
      */
     private static function verifyDerived(OutputInterface $output, string $checkouts): int

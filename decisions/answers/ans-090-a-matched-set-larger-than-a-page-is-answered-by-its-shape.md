@@ -6,7 +6,7 @@ status: open
 coveredBy:
   - ForgeTest::aBreakdownCountsTheWholeSet
   - ForgeTest::aBreakdownSaysWhereTheBoundCutTheRead
-  - ForgeTest::aUnionIsTwoReadsMergedAndCountedWithoutTheIssuesBothCarry
+  - ForgeTest::aUnionIsTwoReadsMergedAndCountedWithoutTheIssuesBothHave
   - ForgeTest::theAreasComeBackOnlyWhereAWordOfTheCallersNeedsCorrecting
   - ForgeTest::theCountedReadPagesUntilTheWholeMatchedSetIsRead
   - ForgeTest::theLargestBucketsAreAnsweredAndTheTailIsCounted
@@ -22,7 +22,7 @@ second, and answers `categories` only on the call it corrects something on.
 
 All three came out of one session on the day the person filters shipped. All
 three are about a set rather than about a name. That is how big it is, which two
-questions it is, and what an answer carries that nobody asked for.
+questions it is, and what an answer has that nobody asked for.
 
 ## Evidence
 
@@ -51,10 +51,10 @@ questions it is, and what an answer carries that nobody asked for.
 - Redmine answers no counts for a `group_by` over its JSON API, measured the
   same day. So the tool reads a shape rather than asks for one.
 - The other vocabularies this server echoes already answer only where they do
-  work, which the feedback asked for as a check. `typo3_schema_lookup` carries
-  its table index on the call that named no table and on a name it does not
-  have. `typo3_changelog_lookup` fills its tag list only where the caller passed
-  a tag. The area list was the one that did not.
+  work, which the feedback asked for as a check. `typo3_schema_lookup` has its
+  table index on the call that named no table and on a name it does not have.
+  `typo3_changelog_lookup` fills its tag list only where the caller passed a
+  tag. The area list was the one that did not.
 
 ## Decided
 
@@ -83,7 +83,7 @@ questions it is, and what an answer carries that nobody asked for.
 - **A union is two reads, merged, and counted by a third.** The first `limit` of
   each read and then the first `limit` of what they merge to is the first
   `limit` of the union. Both come back in the same order. The count is the two
-  totals less the issues both carry, which is one more read of one row. A caller
+  totals less the issues both have, which is one more read of one row. A caller
   with 621 and 588 in hand cannot tell what that is together.
 - **The area list comes back only where a category word resolved to none or to
   several.** That is the call it does work on. Everywhere else it is vocabulary
@@ -116,7 +116,7 @@ questions it is, and what an answer carries that nobody asked for.
   instead.
 - A session passes `involving` and then needs to know which side a row came in
   on. The row's own `reportedBy` and `assignedTo` do not tell it. Then the union
-  owes each row the reason it is in the set.
+  must give each row the reason it is in the set.
 - A caller passes no `category`, needs the area names, and has to call
   `typo3_server_scope` for them. Then the echo did work nobody had measured.
 
@@ -135,9 +135,9 @@ The first **Wrong if** fired once.
 [`feedback/2026-10-21-154127-involving-with-breakdown`](../../feedback/archive/2026-10-21-154127-involving-with-breakdown-returns-no-rows-so-a.md)
 asked for a breakdown of 18 issues and then for the rows. The read had all 18
 and dropped them. A breakdown whose set is complete and fits a page of 50 now
-carries its rows beside the counts. The description of `involving` promised a
-side per row that no field carried. It now says that `reportedBy` and
-`assignedTo` carry the side.
+has its rows beside the counts. The description of `involving` promised a side
+per row that no field had. It now says that `reportedBy` and `assignedTo` have
+the side.
 
 [`feedback/2026-10-21-154706-breakdown`](../../feedback/archive/2026-10-21-154706-breakdown-with-fuzzy-category-found-the-hidden.md)
 reports the breakdown as a strength. `category="extbase"` reached "Extbase +

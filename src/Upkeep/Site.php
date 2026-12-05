@@ -15,7 +15,7 @@ use TYPO3\DevCompanion\Paths;
  * `D-DOC-026`. Every link that leaves the published pages changes here to the
  * file on GitHub, a literal block included. The sources keep the paths a reader
  * of the checkout follows, which is what `links:check` goes on to read. The
- * copy carries the renames a generator needs. `readme.rst` is what this
+ * copy contains the renames a generator needs. `readme.rst` is what this
  * repository calls a directory's own page, `index.rst` is what a generator
  * publishes as the directory itself.
  */
@@ -126,7 +126,7 @@ final class Site
      * Two of these compared is what a watch goes on. A file has the path this
      * repository knows it by, and its value moves on a save and on a save to a
      * different length. So two saves within one second still read as two. The
-     * skills are in it because the copy carries them.
+     * skills are in it because the copy contains them.
      *
      * @return array<string, string>
      */
@@ -229,7 +229,7 @@ final class Site
     }
 
     /**
-     * What stands in the target that this build did not write, taken back out.
+     * What is in the target that this build did not write, taken back out.
      * A renamed or deleted page otherwise stays on the site for as long as the
      * directory stays.
      *

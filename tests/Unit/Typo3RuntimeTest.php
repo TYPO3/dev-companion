@@ -23,7 +23,7 @@ use TYPO3\DevCompanion\Upkeep\Fixture;
  * Asking the installation itself, and what happens on the three ways that fail.
  *
  * There is no real TYPO3 here — this repository has none and never will — so
- * the installations below carry an autoloader shaped like one. Nothing
+ * the installations below have an autoloader shaped like one. Nothing
  * simulates the probe for that. It goes to a real interpreter, boots what the
  * autoloader gives it, and answers as data. That is how the same mechanism
  * contains the payload, the declared autoloader path, the three states and the
@@ -314,7 +314,7 @@ final class Typo3RuntimeTest extends TestCase
         );
         self::assertFalse(
             $checked['animalshelter_adoption']['labelsRegistered'],
-            'the domain form reads the title unit, which this file does not carry',
+            'the domain form reads the title unit, which this file does not contain',
         );
     }
 
@@ -369,7 +369,7 @@ final class Typo3RuntimeTest extends TestCase
     }
 
     #[Test]
-    public function anExtensionIsNamedByTheReferenceAnEntryCarries(): void
+    public function anExtensionIsNamedByTheReferenceAnEntryHas(): void
     {
         self::assertSame('news', Typo3Runtime::extensionIn('EXT:news/Resources/Public/Icons/list.svg'));
         self::assertSame('news', Typo3Runtime::extensionIn('LLL:EXT:news/Resources/Private/Language/locallang.xlf:plugin'));
@@ -433,7 +433,7 @@ final class Typo3RuntimeTest extends TestCase
         self::assertSame(
             ['found' => true, 'value' => '10.0.0.1'],
             Typo3Runtime::configuration('SYS/devIPmask'),
-            'asking discards the reading that did not carry the path and takes another',
+            'asking discards the reading that did not give the path and takes another',
         );
         self::assertSame(['found' => false, 'value' => null], Typo3Runtime::configuration('SYS/nothingHere'));
 
@@ -450,7 +450,7 @@ final class Typo3RuntimeTest extends TestCase
     /**
      * The probe and the callers that read it are two files, and a topic name is
      * the only thing between them. One that nothing asks for is dead weight in
-     * a payload every read carries. One nothing writes makes a tool say the
+     * a payload every read has. One nothing writes makes a tool say the
      * installation could not answer, which is what a caller acts on.
      *
      * Nothing else here can contain the probe. It runs in the installation, so no

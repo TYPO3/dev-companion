@@ -28,7 +28,7 @@ final class Todo
     public const CADENCE = 'session, or a number of days';
 
     /**
-     * What a todo's front matter carries, and the whole of it.
+     * What a todo's front matter contains, and the whole of it.
      *
      * The head is data, so it stands where a requirement and a decision already
      * write theirs, and the same `Entry` reads it, `D-DOC-062`. A key that is
@@ -46,7 +46,7 @@ final class Todo
      * `normal` are simply both normal. Nothing has to change its name to put
      * one between two others, because there is no between.
      *
-     * Every todo in a stage carries one, and that is what makes it checkable. A
+     * Every todo in a stage has one, and that is what makes it checkable. A
      * priority somebody forgot and one left off on purpose are the same file,
      * and while absence meant something no check could tell them apart. What a
      * card is for is readable without it, a judging card is the one that serves
@@ -102,7 +102,7 @@ final class Todo
      *
      * `bin/cli todo:claim` moves files and names branches, which is the half of
      * the arrangement this repository controls. The other half is not something a
-     * command can carry out. The worktree that has the branch, what a session
+     * command can do. The worktree that has the branch, what a session
      * does with a question it cannot settle, and who merges. A claim taken
      * without it is a lock nobody knows how to release.
      */
@@ -126,7 +126,7 @@ final class Todo
      */
     public const BRIEFING = <<<'TEXT'
         You work in the git worktree you were started in, and only there. Check with
-        `git rev-parse --show-toplevel` that you are standing in one: the main checkout
+        `git rev-parse --show-toplevel` that you are in one: the main checkout
         is worked by somebody else at the same time, and nothing in it is yours to
         change. Use paths below your own directory, or change into it first.
 
@@ -135,7 +135,7 @@ final class Todo
             bin/cli todo:next --worktree
 
         That names the one todo that is yours, the branch you commit it on, and what
-        that branch may not carry. Asked anywhere else it refuses, and a refusal ends
+        that branch may not contain. Asked anywhere else it refuses, and a refusal ends
         the session: report it rather than looking for something to do.
 
         If you hit a question this repository cannot answer and that would change what
@@ -193,7 +193,7 @@ final class Todo
     /**
      * Where the queue lives, for as long as a test says so.
      *
-     * The directory has to carry the name `todo` below a root of its own. A
+     * The directory has to have the name `todo` below a root of its own. A
      * todo's `path` is relative to that root, `todo/open/....md`, and a move
      * resolves the two against each other.
      */
@@ -224,7 +224,7 @@ final class Todo
      * branch follows from the todo and the todo from the branch. That is what
      * lets the worktree that stands on it say the todo is in hand, `D-DOC-060`.
      *
-     * The id is the whole of the name a todo carries, so the branch is that
+     * The id is the whole of the name a todo has, so the branch is that
      * name under `todo/` — `D-DOC-061`. Nothing has to come off it, and a
      * retitle moves neither the branch nor the worktree that stands on it.
      *
@@ -329,7 +329,7 @@ final class Todo
 
     /**
      * What a session has in hand, as the branch each worktree stands on and the
-     * directory it stands in.
+     * directory it is in.
      *
      * The queue is an order, not an assignment, and `bin/cli todo:next` reads
      * the same first item for everybody who asks. That is right while one
@@ -597,7 +597,7 @@ final class Todo
      * somebody has taken on. One in hand is in the queue with a worktree on it.
      * What `reference/` keeps names ids too, and one of those pages is the list
      * of what is on purpose *not* in the queue. That is the opposite of in
-     * hand. A recurring todo is not a take-on either: every session owes it.
+     * hand. A recurring todo is not a take-on either: every session must do it.
      *
      * @return array<int, string>
      */
@@ -663,7 +663,7 @@ final class Todo
      * to.
      *
      * A decision goes by its id rather than by the directory it sits in. The
-     * work such a todo carries is one entry's **Wrong if** gone back to, and
+     * work such a todo contains is one entry's **Wrong if** gone back to, and
      * `decisions/` says only that somebody sorts the pile.
      */
     public static function unreadable(string $what): ?string

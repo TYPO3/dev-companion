@@ -30,7 +30,7 @@ final class CustomElements
      *
      * Matched on the tag rather than on prose: `combobox` reaches
      * `typo3-backend-combobox`, and a sentence about something else reaches
-     * nothing. The prefix every tag carries is not a term, so a query naming it
+     * nothing. The prefix every tag has is not a term, so a query naming it
      * matches on the rest or not at all.
      *
      * @return list<array<string, mixed>>

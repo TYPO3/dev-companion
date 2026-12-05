@@ -65,7 +65,7 @@ anybody chose.
     `.checkouts/14.3/typo3/sysext/core/Classes/Site/Set/YamlSetDefinitionProvider.php:123`,
     beside `settings.definitions.yaml`, `settings.yaml` and `labels.xlf`. The
     answer names the set as `bk2k/printworks (Configuration/Sets/Printworks/)`
-    and says nothing about what the directory carries.
+    and says nothing about what the directory has.
   - `Configuration/Form/Printworks/config.yaml`, which registers the form
     storage the extension's `Resources/Private/Forms/ProductRequest.form.yaml`
     lives in.
@@ -116,9 +116,9 @@ anybody chose.
   would then select nothing reliable, and all the answer can add is what
   [`R-ANS-012`](../../requirements/answers/ans-012-an-answer-that-cannot-read-something-says-so.md)
   says.
-- A session with an answer that carries all three still walks the tree with
-  `glob` for the same surfaces. The declined half would then be the one the
-  session wanted, and the decline here the error.
+- A session with an answer that has all three still walks the tree with `glob`
+  for the same surfaces. The declined half would then be the one the session
+  wanted, and the decline here the error.
 - A feedback reports the enumeration as noise — an extension whose answer is
   longer than the tree it describes. The boundary would then be in the right
   place and drawn too far out.

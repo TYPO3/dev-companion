@@ -1,7 +1,7 @@
 # EXT-02 — A new extension from nothing
 
 **Environment:** `E-SITE`, in a project where the new extension will live
-under `packages/`, beside the one that environment already carries ·
+under `packages/`, beside the one that environment already contains ·
 **Contract:** `met` — `R-SCO-001`, `R-SCO-002`
 **Tested by:** `ScopeTest::workOnAProjectExtensionIsRecognizedAsOutsideTheCore`,
 `CatalogTest::aDomainIsDerivedForAFileThatDoesNotExistYet`,

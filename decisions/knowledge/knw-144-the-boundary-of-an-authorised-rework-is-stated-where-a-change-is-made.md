@@ -14,7 +14,7 @@ readings:
 unrequested change to the author's decision rather than makes it. The `audit`
 brief does not.**
 
-The card asked whether the audit checklist should carry the sentence in general.
+The card asked whether the audit checklist should have the sentence in general.
 That brief already opens with the statement that it changes nothing, so it is
 the one workflow in which the failure cannot arise.
 
@@ -22,8 +22,8 @@ the one workflow in which the failure cannot arise.
 
 - What `typo3_task_guide` returns for `changeType="audit"`, measured on
   2026-09-02. The brief opens with "This is a brief for work that changes
-  nothing, so what a patch owes — the deprecation sweep, the focused diff, the
-  test coverage, the commit message — is left out below". The intent carries
+  nothing, so what a patch needs — the deprecation sweep, the focused diff, the
+  test coverage, the commit message — is left out below". The intent has
   `changesNothing`, and its last checklist item says a review changes nothing
   itself and the report is what it produces.
 - The event the boundary came from was not a review. The session had
@@ -43,12 +43,12 @@ the one workflow in which the failure cannot arise.
 ## Decided
 
 - The `audit` checklist gains nothing. A fourth statement of it in the one
-  workflow where nobody writes buys nothing and costs out of the budget
+  workflow where nobody writes gains nothing and costs out of the budget
   `D-FBK-020` names.
 - The feedback goes to the archive whole. Its other half, that an agreed step
   proceeds with no question, is the client's work preference. This server states
   nothing about how a client drives a session.
-- Against a sentence in `skills/base.md`. Every task would carry it for a case
+- Against a sentence in `skills/base.md`. Every task would have it for a case
   that arises only where a change has authorisation on work somebody else
   decided.
 - No test checks this entry, because what it decided is that nothing changes.
@@ -72,4 +72,4 @@ the one workflow in which the failure cannot arise.
   place rather than say it is absent.
 - A session reports the same boundary line in a project or an extension
   repository. There the server withholds `core/contribution/rules` and both
-  skills that carry it are the core's.
+  skills that have it are the core's.

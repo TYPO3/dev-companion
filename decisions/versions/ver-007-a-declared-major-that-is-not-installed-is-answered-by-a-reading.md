@@ -5,7 +5,7 @@ date: 2026-08-18
 status: open
 coveredBy:
   - KnowledgeTest::aQuestionAboutADeclaredMajorReachesTheReadingThatSettlesIt
-  - KnowledgeTest::theCrossMajorPageHandsOverTheReadingAndNoSignature
+  - KnowledgeTest::theCrossMajorPageGivesTheReadingAndNoSignature
   - ScopeTest::everyKnowledgeDocumentIsAnnouncedByTheScope
 ---
 
@@ -27,14 +27,14 @@ Nothing here says how to settle that, so a session that needs it invents a way.
   `RecordFactory::createResolvedRecordFromDatabaseRow()`. It settled the 13.4
   half with five curls from raw.githubusercontent.com and then with a build of a
   second installation through `composer require typo3/cms-core:^13.4`.
-- The changelog reached that question and cannot answer it. A core package
-  carries every changelog down to 7.0. `.checkouts/14.3` ships 55 version
-  directories, `13.2/Feature-104002-SchemaAPI.rst` among them. So the entry the
-  session got back was on disk, and the downward direction was never the gap. A
-  changelog records change events. It says the Schema API arrived before 13.4,
-  and what its shape is there is a different kind of statement.
+- The changelog reached that question and cannot answer it. A core package has
+  every changelog down to 7.0. `.checkouts/14.3` ships 55 version directories,
+  `13.2/Feature-104002-SchemaAPI.rst` among them. So the entry the session got
+  back was on disk, and the downward direction was never the gap. A changelog
+  records change events. It says the Schema API arrived before 13.4, and what
+  its shape is there is a different kind of statement.
 - The read itself is one call per file where the branch is at hand. Re-run in
-  `.checkouts/` on 2026-08-18. `getSystemCapabilities(): array` stands in
+  `.checkouts/` on 2026-08-18. `getSystemCapabilities(): array` is in
   `Schema/Capability/TcaSchemaCapability.php` over a `SYSTEM_CAPABILITIES` const
   on 13.4 and on 14.3. `getTranslationSourceField(): ?FieldTypeInterface` stands
   in `Schema/Capability/LanguageAwareSchemaCapability.php` on both. The five
@@ -61,13 +61,13 @@ Nothing here says how to settle that, so a session that needs it invents a way.
 
 - No tool reads core source for a version. The `doesNotCover` entry on PHP
   source as code stands as written. One session that reports it as a cost and as
-  a strength is what that costs and what it buys, in one place.
+  a strength is what that costs and what it gives, in one place.
 - What is absent is the procedure, and it goes where the caller was. That is a
   `knowledge/documents/` page in the extension scope. It tells how to settle
   whether an API is true on a declared major that is not installed.
 - Its boundary. It names the constraint to read, and says what the changelog
   settles and what it does not. It names the invocation that settles the shape,
-  and says what a static compatibility argument owes where nothing can run. It
+  and says what a static compatibility argument needs where nothing can run. It
   states no signature and no per-version identifier list. That is the refused
   half, and a bundled one is wrong from the next release on.
 - The judge run takes the page on rather than writes it. What it says about a
@@ -95,7 +95,7 @@ Nothing here says how to settle that, so a session that needs it invents a way.
   caller stops at the document where the branch is what settles it. That is the
   half-answer `feedback/2026-08-18-080743` warns about, as prose instead of as a
   lookup.
-- A session follows the procedure and the curl stays cheaper, because the
+- A session follows the procedure and the curl stays less work, because the
   assembly of the other branch costs more than five files do.
 
 ## Since then
@@ -110,4 +110,4 @@ instead. A day later a dual-major audit asked the page's question of every
 deprecation a sweep returned and never reached it. None of the three routes
 covers a session that reads rather than writes. So the first **Wrong if** is not
 what happened. The procedure did not reach the session, rather than reach it and
-fail. `D-VER-009` carries that.
+fail. `D-VER-009` has that.

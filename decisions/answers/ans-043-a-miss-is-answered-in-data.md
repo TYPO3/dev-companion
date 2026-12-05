@@ -23,15 +23,15 @@ had already computed returns the one entry its review turned on.
 - `feedback/2026-08-03-144349`, re-run on 2026-08-03 from
   `/home/benji/projects/typo3-cms`, which ships 15.0. `typo3_changelog_lookup`
   with `query: "typo3 directory backend entry point"` still returns nothing. The
-  text carries the whole narrower query: five per-word counts, then
+  text has the whole narrower query: five per-word counts, then
   `"typo3 backend entry point" reaches 1 entry`.
-- The data half carries none of it. `query`, `matchCount: 0`, `tags: []`,
+- The data half has none of it. `query`, `matchCount: 0`, `tags: []`,
   `entries: []`, 55 `versions` and `answeredBy: "packages"`. Those are the six
-  fields the feedback quotes, and no field carries what the miss worked out.
+  fields the feedback quotes, and no field has what the miss worked out.
 - The narrower query was there when the session ran. `perTermCounts` reached
   this answer on 2026-08-01 in `40557f5`, the subsets on 2026-08-02 in
   `cf6bcdb`, the filter sentence at 09:47 on 2026-08-03 in `c410db4`. The
-  feedback carries the stamp 16:43 that day.
+  feedback has the stamp 16:43 that day.
 - The offered subset answers the review. `typo3 backend entry point` returns
   `13.0 Deprecation: TYPO3 backend entry point script deprecated (#87889)`,
   alone, in one call, matched by name.
@@ -71,10 +71,10 @@ had already computed returns the one entry its review turned on.
   sibling. Four sessions from two checkouts, none of them `low`.
 - **This entry takes the feedback's second suggestion in the other order.** It
   asks the zero to say that a changelog records change events and to send the
-  caller to `typo3_documentation_lookup`. Here the changelog did carry the
-  entry, one subset away. So a sentence that names the manual first would have
-  routed this session away from it. The query that reaches comes first, and the
-  corpus is what to ask once that comes back empty too.
+  caller to `typo3_documentation_lookup`. Here the changelog did have the entry,
+  one subset away. So a sentence that names the manual first would have routed
+  this session away from it. The query that reaches comes first, and the corpus
+  is what to ask once that comes back empty too.
 - **No new requirement.** `R-ANS-002` already says the reason is in the data and
   `R-ANS-018` that an answer names the tool for what it says is absent. Both are
   `held`, by cases over `typo3_server_scope` and `typo3_project_describe`. The
@@ -102,7 +102,7 @@ had already computed returns the one entry its review turned on.
 - A session follows the corpus sentence and the manual does not say whether a
   mechanism is still true. That is `D-ANS-010`'s first **Wrong if**, and it
   fires here on the same words.
-- A client reports the miss as too long to act on. It already carries up to five
+- A client reports the miss as too long to act on. It already has up to five
   sentences, and one more is the cost of an offer anybody reads at all.
 - A subset the data half now promises returns entries a caller cannot use,
   because the field has a value where the text withholds it. That is under a
@@ -115,20 +115,20 @@ Built on 2026-08-03. The miss branch had every value already and declared none
 of them, so this cost three fields and three lines beside the count. Each is
 present where the miss computed it and absent where the text withholds it.
 Re-run, the answer returns the per-word counts and the subset as data, and that
-subset still returns one entry alone. Which of the two count fields carries a
-number says where it comes from.
+subset still returns one entry alone. Which of the two count fields has a number
+says where it comes from.
 
 ## Since then
 
 The branch that paragraph reserved is where a session lost its question: it read
-a miss, and swept 1405 commits by hand. Re-run, the answer carries the miss, the
+a miss, and swept 1405 commits by hand. Re-run, the answer has the miss, the
 per-word counts and what the installation ships, and names no tool anywhere.
 
 The branch is larger than the paragraph that reserves it reads. The subsets skip
-a carried set of one and one of the full size. So a query of exactly two words
-can produce no subset at all whatever the corpus contains. The shortest queries
-are the ones that end with no route out. They are not an edge of this branch but
-the whole of it.
+a set of one and one of the full size. So a query of exactly two words can
+produce no subset at all whatever the corpus contains. The shortest queries are
+the ones that end with no route out. They are not an edge of this branch but the
+whole of it.
 
 ## Since then
 
@@ -136,7 +136,7 @@ The branch landed on 2026-08-26 and names both tools rather than one, which is
 [`D-ANS-110`](ans-110-a-changelog-miss-with-no-re-query-names-the-manual-and-the-rules.md).
 What decided it is that neither corpus answers the other's shape and the miss
 cannot tell them apart. The manual returns the Backend entry point page at 44%
-of the reported query's weight, and the rules return which change types owe an
+of the reported query's weight, and the rules return which change types need an
 entry.
 
 The single route this entry chose stays where it was. Its objection is true

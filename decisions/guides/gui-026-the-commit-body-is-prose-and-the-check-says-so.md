@@ -25,7 +25,7 @@ and passed a body of three dashes with "no issues found".
 - That one is the shape the rule allows: `19a47d9521a` explains the ruleset
   change in a paragraph and then lists the rule names it dropped. So the
   threshold cannot be "a list line" and cannot be "half the lines" either.
-- Counting only the items that carry four words or more separates them, and over
+- Counting only the items that have four words or more separates them, and over
   the same thousand bodies it fires on none. A shorter item is a class, a path
   or a rule name; a longer one is a sentence somebody wrote as a bullet.
 
@@ -37,12 +37,12 @@ and passed a body of three dashes with "no issues found".
   already uses for a preference (`D-GUI-003`).
 - The message says what a list in a body is for rather than only what to stop.
   The check fires on the shape and cannot see the intent.
-- The rule stands in `core/contribution/commit-messages` as well, in the section
-  that already carries the blank line and the width. The document is what a
-  session reads before it writes a message and the check is what fires on one.
-  That is the split the 52 and 72 limits already have.
-- The count stands in that document with its day, because it is a measure rather
-  than a rule. It stands in this entry too, which is where a number belongs.
+- The rule is in `core/contribution/commit-messages` as well, in the section
+  that already has the blank line and the width. The document is what a session
+  reads before it writes a message and the check is what fires on one. That is
+  the split the 52 and 72 limits already have.
+- The count is in that document with its day, because it is a measure rather
+  than a rule. It is in this entry too, which is where a number belongs.
 
 ## Assumed
 
@@ -64,7 +64,7 @@ On 2026-11-24 the first **Wrong if** fired in a variant. Patch set 2 of core
 change 97935 put its argument in four paragraphs and three sentence bullets
 between them. Half of the lines were prose, so the check passed it and the agent
 pushed it. The maintainer then chose one sentence bullet as the threshold. Over
-the last thousand merged commits on `main`, read the same day, 67 bodies carry
+the last thousand merged commits on `main`, read the same day, 67 bodies have
 such an item. So the check now reports what about a fifteenth of the core's own
 bodies do, and the rule is stricter than the core on purpose. A list of names
 beside a paragraph still passes.

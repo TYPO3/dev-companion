@@ -36,7 +36,7 @@ final class Miss
     }
 
     /**
-     * The largest part of the query something still carries, as the next call.
+     * The largest part of the query something still contains, as the next call.
      *
      * @param array<int, array{terms: array<int, string>, matchCount: int}> $subsets Narrowest first.
      * @param int $askedFor How many words the query had.
@@ -58,7 +58,7 @@ final class Miss
         $shown = array_slice($subsets, 0, self::SHOWN);
 
         return sprintf(
-            'No %s %scarries more than %d of the %d words: %s%s — ask again with the one that narrows best.',
+            'No %s %scontains more than %d of the %d words: %s%s — ask again with the one that narrows best.',
             $singular,
             $where === '' ? '' : $where . ' ',
             count($subsets[0]['terms']),

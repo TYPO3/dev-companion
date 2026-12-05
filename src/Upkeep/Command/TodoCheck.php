@@ -21,7 +21,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  * closed two commits ago is the failure worth the catch. The feedback is the
  * reason it is in the queue. When it goes the todo is either complete or needs
  * a trim to the part that remains. A todo in `waiting/` is limited to the one thing
- * it exists to carry. The question it waits on, in the words of the ask,
+ * it exists to state. The question it waits on, in the words of the ask,
  * because no session gets it to ask again.
  *
  * The last two things it says are about the other direction. There the fault is
@@ -55,7 +55,7 @@ final class TodoCheck
                 $problems[] = $where . ' opens with no heading, so nothing says what it is about';
             }
             foreach ($todo['strays'] as $stray) {
-                $problems[] = $where . ' carries `' . $stray . ':`, which is no field of a todo — '
+                $problems[] = $where . ' has `' . $stray . ':`, which is no field of a todo — '
                     . implode(', ', Todo::FIELDS);
             }
 
@@ -76,7 +76,7 @@ final class TodoCheck
                 $problems[] = $where . ' is ' . $todo['priority'] . ', and a priority is '
                     . implode(', ', Todo::PRIORITIES);
             }
-            // A todo in a stage carries a priority and one that recurs does
+            // A todo in a stage has a priority and one that recurs does
             // not. The clock is what orders an appointment, and a word beside
             // it would be a second answer to the same question — while a stage
             // without one is a file that says nothing about where it stands,
@@ -84,7 +84,7 @@ final class TodoCheck
             // something.
             if (in_array($todo['kind'], ['queue', 'waiting'], true)) {
                 if ($todo['priority'] === '') {
-                    $problems[] = $where . ' carries no `priority:`, so nothing says where it stands';
+                    $problems[] = $where . ' has no `priority:`, so nothing says where it stands';
                 }
                 // The id is the second half of the order and the only way to
                 // cite one, so a todo in a stage named anything else sorts
@@ -93,7 +93,7 @@ final class TodoCheck
                     $problems[] = $where . ' is not named `T-<yymmdd>-<hash>`, so nothing orders or cites it';
                 }
             } elseif ($todo['priority'] !== '') {
-                $problems[] = $where . ' recurs and carries a priority, where the cadence is what orders it';
+                $problems[] = $where . ' recurs and has a priority, where the cadence is what orders it';
             }
             foreach ($todo['serves'] as $what) {
                 $unreadable = Todo::unreadable($what);

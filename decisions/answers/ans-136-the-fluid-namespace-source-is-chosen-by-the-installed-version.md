@@ -38,7 +38,7 @@ console command that arrived above the lines this server covers.
 
 - Above the boundary the console answers, and the package files are the fallback
   that says what it leaves out.
-- Below it the container answers, because no command and no file carries the
+- Below it the container answers, because no command and no file has the
   registry there.
 - An absent `SYS/fluid/namespaces` means unsupported rather than none. Every
   covered version below 14 declares the key, so a read without it went wrong. An

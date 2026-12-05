@@ -10,13 +10,13 @@ coveredBy: []
 # D-ANS-023 — A ViewHelper question is answered by widening the manual index
 
 **`typo3_documentation_lookup` searches three books and none of them documents a
-ViewHelper, so a question about `f:if` comes back with whatever prose carries
-the word.**
+ViewHelper, so a question about `f:if` comes back with whatever prose has the
+word.**
 
 One session lost a task to three separate Fluid mistakes and read them as one
 systemic gap. It is one gap, and this is where it sits. The reference that
 answers what a ViewHelper does is a manual of its own, published the way the TCA
-reference is. The lookup does not carry it.
+reference is. The lookup does not have it.
 
 ## Evidence
 
@@ -39,10 +39,10 @@ reference is. The lookup does not carry it.
   answers 200 on 12.4, 13.4, 14.3 and main, with 341 to 401 anchors at each
   root. One page per ViewHelper stands below it,
   `typo3fluid/fluid/latest/If.html` for this one.
-- That page carries the `f:then` / `f:else` structure as its second example. It
-  does not carry the trap. Its Basic usage says everything inside the tag
-  appears when the condition is true. Nothing there says what an `f:else` beside
-  it does to that.
+- That page has the `f:then` / `f:else` structure as its second example. It does
+  not have the trap. Its Basic usage says everything inside the tag appears when
+  the condition is true. Nothing there says what an `f:else` beside it does to
+  that.
 - The claim the feedback makes about TYPO3 is true. Read in `typo3fluid/fluid`
   5.3.1 — the engine 14.3 pins,
   [`D-VER-003`](../versions/ver-003-the-fluid-engine-gets-no-version-axis-of-its-own.md)
@@ -70,7 +70,7 @@ reference is. The lookup does not carry it.
   and so the statement it queues stands once.
 - Not queued a second time. What a v14 preview template gets, and whether a
   relation field is iterable, are already
-  [`D-KNW-014`](../knowledge/knw-014-the-record-a-v14-preview-template-is-handed-is-a-subject-this-server-owns.md)
+  [`D-KNW-014`](../knowledge/knw-014-the-record-a-v14-preview-template-is-handed-is-a-subject-this-server-covers.md)
   and the todo in hand for it. This feedback reports both, and neither gets a
   second pass here.
 - Not step 3, and not step 4. The query reaches the hint it should reach, and
@@ -97,13 +97,13 @@ reference is. The lookup does not carry it.
 
 ## Confirmed on 2026-08-02
 
-The index has the book: each manual carries the collection it lives in, and one
+The index has the book: each manual has the collection it lives in, and one
 method builds every base from it.
 
 None of the three **Wrong if** was true. The root is a table of contents and the
 index reads 189 pages out of it. The excerpts are prose, and the shortest of
 them still says what its page is for. No Fluid question loses its rank, because
-every page of the book carries the word, and a term everything carries separates
+every page of the book has the word, and a term everything has separates
 nothing. The regressions asked for at the same time passed.
 
 ## Revoked on 2026-08-02

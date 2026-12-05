@@ -12,7 +12,7 @@ See [the requirements readme](../readme.md) for how a session writes an entry an
 - [`R-GUI-006`][R-GUI-006] — A review is not answered with a checklist for changing something
 - [`R-GUI-007`][R-GUI-007] — A body the guide reflowed or left too long says so
 - [`R-GUI-008`][R-GUI-008] — A brief states what the change is for before its steps
-- [`R-GUI-009`][R-GUI-009] — A hint a brief carries names the lookup that owns it
+- [`R-GUI-009`][R-GUI-009] — A hint a brief contains names the lookup it comes from
 - [`R-GUI-010`][R-GUI-010] — A review brief names what the change removes
 - [`R-GUI-011`][R-GUI-011] — A readiness answer names the classification it was not given
 - [`R-GUI-012`][R-GUI-012] — A brief names the hints it left behind
@@ -27,7 +27,7 @@ See [the requirements readme](../readme.md) for how a session writes an entry an
 [R-GUI-006]: gui-006-a-review-is-not-answered-with-a-checklist-for-changing-something.md
 [R-GUI-007]: gui-007-a-body-the-guide-reflowed-or-left-too-long-says-so.md
 [R-GUI-008]: gui-008-a-brief-states-what-the-change-is-for-before-its-steps.md
-[R-GUI-009]: gui-009-a-hint-a-brief-carries-names-the-lookup-that-owns-it.md
+[R-GUI-009]: gui-009-a-hint-a-brief-contains-names-the-lookup-it-comes-from.md
 [R-GUI-010]: gui-010-a-review-brief-names-what-the-change-removes.md
 [R-GUI-011]: gui-011-a-readiness-answer-names-the-classification-it-was-not-given.md
 [R-GUI-012]: gui-012-a-brief-names-the-hints-it-left-behind.md

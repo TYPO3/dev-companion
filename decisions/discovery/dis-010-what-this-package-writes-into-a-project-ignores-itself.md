@@ -10,8 +10,8 @@ coveredBy:
 
 # D-DIS-010 — What this package writes into a project ignores itself
 
-**Each directory the install writes carries a `.gitignore` of its own that says
-`*`, and the project's `.gitignore` stays the project's.**
+**Each directory the install writes has a `.gitignore` of its own that says `*`,
+and the project's `.gitignore` stays the project's.**
 
 The project's own `.gitignore` kept generated skills out of a project's history.
 So a use of this package meant a change to a tracked file that belongs to
@@ -82,13 +82,13 @@ somebody else, on every run.
 
 - A client no longer finds a published skill after this, or reports the extra
   file as part of the skill. Then the ignore belongs one level up, at a
-  directory this package owns outright, with the skills below it.
+  directory this package writes alone, with the skills below it.
 - Somebody's checkout loses skills they expected to have committed. A team that
   deliberately shares the published directories, where the `*` now hides them
-  from the commit that would carry them. Then this is a choice the project makes
-  rather than a property of the package.
+  from the commit that would contain them. Then this is a choice the project
+  makes rather than a property of the package.
 - The block a development build left behind outlives the reason for it in a
   project somebody works in. `install` writes the new layout beside it, the old
   lines ignore directories that ignore themselves, and nothing says so. Then the
   absent migration cost somebody a confused read of their own `.gitignore`, and
-  the release notes are what has to carry it.
+  the release notes are what has to say it.

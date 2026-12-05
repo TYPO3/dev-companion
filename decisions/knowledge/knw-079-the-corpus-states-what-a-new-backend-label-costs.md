@@ -13,14 +13,14 @@ coveredBy:
 **The corpus states both halves of the repair. The `l10n` cache keys on nothing
 about the file, and the module's URL does not move when a label changes.**
 
-`javascript-labels` carries it in `labels.json`, beside the hints on how to
-author, reference and retire a label. The import of one into a module is the
-fourth thing a session does to a label rather than a second subject.
+`javascript-labels` has it in `labels.json`, beside the hints on how to author,
+reference and retire a label. The import of one into a module is the fourth
+thing a session does to a label rather than a second subject.
 
 ## Evidence
 
 - The reading is
-  [`D-KNW-076`](knw-076-what-a-new-backend-label-costs-is-a-subject-this-server-owns.md)'s
+  [`D-KNW-076`](knw-076-what-a-new-backend-label-costs-is-a-subject-this-server-covers.md)'s
   **Confirmed on**, taken on `.checkouts/14.3` and `main` on the same day.
   Neither of its two **Wrong if** fired, so the report's two steps are both real
   and the statement is a procedure rather than a correction.
@@ -54,7 +54,7 @@ fourth thing a session does to a label rather than a second subject.
 - The green build is one statement and `scope: "core"`. `grunt scripts` and
   `Build/types/labels/` are the core's own build. An extension author gets the
   runtime throw with no stub in front of it, which is why the first statement
-  carries the throw instead.
+  has the throw instead.
 - Two pointers, and they are the two hints the session that reported got.
   `language-files` says a unit reaches a module later than it reaches PHP.
   `backend-typescript` says the bundle is not one of the generated files it is
@@ -70,8 +70,8 @@ fourth thing a session does to a label rather than a second subject.
   statements are in order for somebody who has a throw. The import stands as
   where the module comes from rather than as how to write one.
 - That the hard reload is the whole of the browser half. Nothing here drove a
-  browser. This run read the `max-age` and the identifier the URL carries. It
-  did not test a reload that a service worker or a proxy answers instead.
+  browser. This run read the `max-age` and the identifier the URL has. It did
+  not test a reload that a service worker or a proxy answers instead.
 - That the hint states the `cacheBustInfix` at the right altitude. It names it
   as the version, the project path and the package list, which is what
   `PackageDependentCacheIdentifier` composes. It does not name which of the two
@@ -81,7 +81,7 @@ fourth thing a session does to a label rather than a second subject.
 
 - A covered branch starts to feed the label files into the identifier, on either
   side. The `l10n` entry would then clear itself, or the URL would move, and the
-  statement would name a step nobody owes.
+  statement would name a step nobody needs to do.
 - The two steps turn out to be one in practice, because the flush already
   happened for another reason and the reload is all that remains. The hint would
   then read as twice the work it is.

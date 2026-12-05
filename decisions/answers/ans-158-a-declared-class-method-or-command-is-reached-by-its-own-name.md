@@ -56,7 +56,7 @@ anchor of the section that documents it.
 - A ViewHelper argument is not admitted. The ViewHelper reference declares 736
   of them, `value` on 48 pages and `additionalAttributes` on 38. The
   ViewHelper's own page is already titled after its tag.
-- The result carries the display name as its title. So a class answers as its
+- The result has the display name as its title. So a class answers as its
   qualified name, and a command with the binary in front of it. That is what the
   manual states, and a caller reads which one it got.
 
@@ -71,7 +71,7 @@ anchor of the section that documents it.
 ## Wrong if
 
 - A ranked prose question loses its page to a declared class. The class is
-  admitted only for a word in code form, so the question has to carry one. The
+  admitted only for a word in code form, so the question has to have one. The
   seven queries of `D-ANS-032` answer as before on 2026-09-15.
 - A caller writes a method alone often enough that the miss costs more than the
   48 pages would. Then the rule admits a method by its own name where it stands

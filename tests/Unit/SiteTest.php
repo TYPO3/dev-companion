@@ -14,10 +14,10 @@ use TYPO3\DevCompanion\Upkeep\Links;
 use TYPO3\DevCompanion\Upkeep\Site;
 
 /**
- * What the published copy of `documentation/` owes a reader who has no checkout.
+ * What the published copy of `documentation/` must give a reader who has no checkout.
  *
  * The corpus is the real one, because the defect this guards is a property of
- * these pages. Their authors wrote them against a tree the site does not carry.
+ * these pages. Their authors wrote them against a tree the site does not have.
  * A fixture of two invented files would say nothing about the hundred-odd links
  * that leave it.
  */
@@ -44,7 +44,7 @@ final class SiteTest extends TestCase
      */
     #[Decision('D-DOC-017')]
     #[Test]
-    public function noPublishedPageKeepsALinkToAFileTheSiteDoesNotCarry(): void
+    public function noPublishedPageKeepsALinkToAFileTheSiteDoesNotContain(): void
     {
         Site::build($this->target);
 
@@ -201,7 +201,7 @@ final class SiteTest extends TestCase
     /**
      * `D-DOC-026`: the site is `documentation/` and nothing besides. So it
      * opens on that directory's own page, and the checkout's readme is a file
-     * the site does not carry.
+     * the site does not have.
      *
      * `D-DOC-030`: and that page is the front page, which the theme reads from
      * a field list the parser only takes as metadata above the title. A field
@@ -251,11 +251,11 @@ final class SiteTest extends TestCase
     }
 
     /**
-     * The copy takes the images the pages carry, since a page without them says
+     * The copy takes the images the pages have, since a page without them says
      * less.
      */
     #[Test]
-    public function whatIsNotAPageIsCarriedOverUnchanged(): void
+    public function whatIsNotAPageIsCopiedUnchanged(): void
     {
         Site::build($this->target);
 
@@ -357,7 +357,7 @@ final class SiteTest extends TestCase
 
     /**
      * `D-DOC-032`: what a contents list shows for a section is the heading
-     * itself, since a section carries no second name. So the heading is a
+     * itself, since a section has no second name. So the heading is a
      * label.
      *
      * Five words where a page label gets four. A section may state a claim, and
@@ -425,7 +425,7 @@ final class SiteTest extends TestCase
      * `D-DOC-023`: no image sets type below the floor.
      *
      * 13px at drawn size is the system's, and an image renders at two thirds of
-     * that size in the column it sits in. Two of them carried 12px labels,
+     * that size in the column it sits in. Two of them had 12px labels,
      * which nothing but a measurement would have caught.
      */
     #[Test]
@@ -446,7 +446,7 @@ final class SiteTest extends TestCase
     }
 
     /**
-     * Every page of the copy, by the name it carries there.
+     * Every page of the copy, by the name it has there.
      *
      * @return array<string, string>
      */

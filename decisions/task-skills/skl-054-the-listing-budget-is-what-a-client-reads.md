@@ -44,7 +44,7 @@ room in a listing it does not appear in.
   in one listing, and a draft is in no client's listing.
 - The ceiling stays 3600. A raise now would spend room for a workflow nobody has
   reviewed, and the number is the one thing that keeps the twelve short.
-- Publication of a thirteenth skill owes the room. That is the commit where a
+- Publication of a thirteenth skill needs the room. That is the commit where a
   description shrinks, or where two workflows turn out to be one. That is a read
   of all thirteen descriptions, which the session that writes the first draft of
   one of them cannot make.
@@ -53,7 +53,7 @@ room in a listing it does not appear in.
   for the same.
 - Rejected: the assertion left on the directory and a published description cut
   now. The choice of the description to cut serves room for an unreviewed file,
-  which is the wrong order. `D-SKL-035` buys a new skill a baseline run
+  which is the wrong order. `D-SKL-035` gives a new skill a baseline run
   precisely so that the domain stands settled before anybody spends anything on
   it.
 

@@ -19,7 +19,7 @@ use TYPO3\DevCompanion\Knowledge\Versions;
  *
  * Read outright or not at all, `R-PRJ-013`. A version a matrix or another file
  * decides comes back as the workflow writes it. The caller reads that workflow
- * in one call, and a resolved wrong number would carry this answer's authority.
+ * in one call, and a resolved wrong number would have this answer's authority.
  */
 final class Node
 {
@@ -121,7 +121,7 @@ final class Node
      *
      * The pin is that number where there is one. `.nvmrc` is what a machine's
      * own version manager reads and so what a run executes on. The range's
-     * floor answers for it where there is none. Whichever wins carries the name
+     * floor answers for it where there is none. Whichever wins states the name
      * of the file it came from, which is not the same file in every repository.
      * Null where neither reads. Nothing declared is a state to say in words,
      * not one to relate three numbers to.
@@ -146,7 +146,7 @@ final class Node
 
         $inEnvironment = self::version($environment);
         // Several workflows in agreement are one answer. Several at odds are a
-        // finding the list above carries, and no single relation states it.
+        // finding the list above shows, and no single relation states it.
         $stated = array_values(array_unique(array_filter(array_column($ci, 'version'))));
 
         return [

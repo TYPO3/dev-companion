@@ -12,7 +12,7 @@ hints:
 
 The files a package needs to run its own unit and functional tests, and what you
 do with each afterwards. No `runTests.sh` exists outside the core repository.
-What runs is `vendor/bin/phpunit` against a configuration this package owns.
+What runs is `vendor/bin/phpunit` against a configuration this package ships.
 
 This page is one step of a larger workflow. Where you set up the harness rather
 than repair a configuration, `typo3-extension-testing` orders that work. This is

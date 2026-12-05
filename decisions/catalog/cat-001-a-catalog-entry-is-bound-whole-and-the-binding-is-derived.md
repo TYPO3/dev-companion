@@ -5,7 +5,7 @@ date: 2026-07-29
 status: confirmed
 coveredBy:
   - CatalogTest::aDemoIsFoundUnderEitherSpelling
-  - CatalogTest::everyDemoIsDigestedOnEveryMajorThatCarriesIt
+  - CatalogTest::everyDemoIsDigestedOnEveryMajorThatHasIt
 ---
 
 # D-CAT-001 — A catalog entry is bound whole, and the binding is derived

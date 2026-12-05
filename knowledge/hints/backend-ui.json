@@ -20,8 +20,8 @@
       "redundant annotation"
     ],
     "hints": [
-      "TypeScript source lives in Build/Sources/TypeScript/ and the JavaScript generated from it in the owning system extension's Resources/Public/JavaScript/. The generated file is committed, so a source change that is not built leaves the two disagreeing and the browser running the old one.",
-      "This is the core's asset pipeline. A project extension owns a separate build; see extension-asset-build.",
+      "TypeScript source lives in Build/Sources/TypeScript/ and the JavaScript generated from it in Resources/Public/JavaScript/ of the system extension it belongs to. The generated file is committed, so a source change that is not built leaves the two disagreeing and the browser running the old one.",
+      "This is the core's asset pipeline. A project extension has a separate build; see extension-asset-build.",
       {
         "text": "A label bundle a module imports as ~labels/<domain> is not one of these generated files. It is an HTTP response the backend builds per request, so no build invalidates it and no rebuild fixes it — javascript-labels says what does.",
         "since": 14
@@ -37,7 +37,7 @@
         "until": 14
       },
       {
-        "text": "jQuery is not a core dependency: Build/package.json does not list it and the lint config carries no restriction on it, because there is nothing left to restrict.",
+        "text": "jQuery is not a core dependency: Build/package.json does not list it and the lint config contains no restriction on it, because there is nothing left to restrict.",
         "since": 15
       },
       "Frontend modules with state transitions should have focused JavaScript unit coverage."
@@ -136,11 +136,11 @@
     ],
     "hints": [
       {
-        "text": "A backend dropdown is Bootstrap's dropdown plugin. The trigger carries data-bs-toggle=\"dropdown\", and Bootstrap fires show.bs.dropdown and hidden.bs.dropdown.",
+        "text": "A backend dropdown is Bootstrap's dropdown plugin. The trigger has data-bs-toggle=\"dropdown\", and Bootstrap fires show.bs.dropdown and hidden.bs.dropdown.",
         "until": 13
       },
       {
-        "text": "A backend dropdown is a native popover. The trigger names its menu with popovertarget, and the .dropdown-menu carries the popover attribute.",
+        "text": "A backend dropdown is a native popover. The trigger names its menu with popovertarget, and the .dropdown-menu has the popover attribute.",
         "since": 14
       },
       {

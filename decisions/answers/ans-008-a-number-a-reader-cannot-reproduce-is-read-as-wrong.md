@@ -23,7 +23,7 @@ as a wrong answer.
   `Updates (27)`; the session counted 21 and reported the count as overstated.
   Both numbers are right: 21 PHP files sit directly in `Classes/Updates/` and
   six more in `Classes/Updates/Criteria/`, which `Extension::countPhpFiles()`
-  includes because its Finder carries no `depth(0)`.
+  includes because its Finder has no `depth(0)`.
 - The count was not stale either. The last change to `Criteria/` in that
   checkout is from 2024-10-10 and its HEAD is 2026-06-30, so the directory was
   there on the feedback's date. Nothing about the answer had changed since.

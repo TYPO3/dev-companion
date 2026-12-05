@@ -4,7 +4,7 @@ title: A todo serves a decision by its id
 date: 2026-08-18
 status: open
 coveredBy:
-  - TodoTest::whatATodoServesIsCheckedAgainstThePlaceThatOwnsIt
+  - TodoTest::whatATodoServesIsCheckedAgainstThePlaceThatNamesIt
 ---
 
 # D-DOC-036 — A todo serves a decision by its id
@@ -42,7 +42,7 @@ a todo that sorts the pile names.**
 
 ## Assumed
 
-- That the recommendation the todo carried is what the maintainer wanted. The
+- That the recommendation the todo contained is what the maintainer wanted. The
   question is one nothing here answers, and nobody asked it. The todo sat in the
   queue with both options and a recommendation and then went out as work. That
   reads as the answer rather than as a blank.

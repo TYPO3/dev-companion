@@ -84,7 +84,7 @@ final class Forge implements IssueProvider
     /**
      * The most pages of them a shape count runs over. Ten reads take about
      * seven seconds against forge.typo3.org, measured on 2026-08-19. What a set
-     * larger than a thousand owes the caller is the bound rather than the wait.
+     * larger than a thousand must give the caller is the bound rather than the wait.
      */
     private const COUNTED_PAGES = 10;
 
@@ -132,7 +132,7 @@ final class Forge implements IssueProvider
 
     /**
      * The review server, asked which changes name an issue. The tracker cannot
-     * answer it, because the journal that carries a change reference is not in
+     * answer it, because the journal that contains a change reference is not in
      * the index answer at all (`D-ANS-069`).
      */
     private readonly Gerrit $review;
@@ -202,8 +202,8 @@ final class Forge implements IssueProvider
     /**
      * The fields of a set of issues, read in one request.
      *
-     * What makes filling a search page and an issue's relations cheaper than
-     * explaining why they are bare. The review server fills the issues a commit
+     * What makes filling a search page and an issue's relations less work than
+     * an explanation why they are bare. The review server fills the issues a commit
      * message names from here too (`D-ANS-098`).
      */
     public function fields(array $numbers): array
@@ -424,7 +424,7 @@ final class Forge implements IssueProvider
     }
 
     /**
-     * The members whose name carries every word, and the people the issues
+     * The members whose name contains every word, and the people the issues
      * name where no member does.
      *
      * The members are who works the project rather than everybody who has ever
@@ -433,9 +433,9 @@ final class Forge implements IssueProvider
      */
     public function people(string $name): array
     {
-        $members = IssueTracker::carrying($this->members(), $name);
+        $members = IssueTracker::containingEvery($this->members(), $name);
 
-        return $members !== [] ? $members : IssueTracker::carrying($this->found($name), $name);
+        return $members !== [] ? $members : IssueTracker::containingEvery($this->found($name), $name);
     }
 
     /**
@@ -514,7 +514,7 @@ final class Forge implements IssueProvider
     }
 
     /**
-     * The rows whose subject or description carries one of the words at the
+     * The rows whose subject or description contains one of the words at the
      * start of a word, so "translat" reaches translation and translated.
      *
      * Any of them rather than all, because the words of a topic are its
@@ -612,7 +612,7 @@ final class Forge implements IssueProvider
     }
 
     /**
-     * How many issues both reads of a union carry, which is what its two counts
+     * How many issues both reads of a union return, which is what its two counts
      * count twice.
      *
      * @param list<array<string, string>> $sides
@@ -630,7 +630,7 @@ final class Forge implements IssueProvider
     }
 
     /**
-     * The rows of an answer, added to what the reads before it carried, each
+     * The rows of an answer, added to what the reads before it returned, each
      * issue once.
      *
      * @param array<int, array<string, mixed>> $rows
@@ -650,7 +650,7 @@ final class Forge implements IssueProvider
 
     /**
      * The rows in the order of the request to the tracker, which a merge of two
-     * answers no longer carries.
+     * answers no longer keeps.
      *
      * @param array<int, array<string, mixed>> $rows
      * @return list<array<string, mixed>>
@@ -790,7 +790,7 @@ final class Forge implements IssueProvider
     }
 
     /**
-     * The people named by the issues whose text carries a name, name to id.
+     * The people named by the issues whose text contains a name, name to id.
      *
      * What resolves somebody the project contains no membership for, which is a
      * quarter of the reporters. It is the step the session that asked for this
@@ -924,7 +924,7 @@ final class Forge implements IssueProvider
      *
      * The tracker's own count of what matched comes with it. A page is not the
      * set, and only the envelope says which of the two the caller has. An
-     * answer carrying no count is one issue read whole, where the question does
+     * answer with no count is one issue read whole, where the question does
      * not arise.
      *
      * @return array{part: array<mixed>, total: int}|null
@@ -976,7 +976,7 @@ final class Forge implements IssueProvider
     }
 
     /**
-     * The journal entries that carry a note. One with no note is a field
+     * The journal entries that have a note. One with no note is a field
      * change, which the fields already report in their current state.
      *
      * @param array<mixed> $journals
@@ -1114,7 +1114,7 @@ final class Forge implements IssueProvider
     }
 
     /**
-     * A custom field is a list rather than a map, so the name it carries finds
+     * A custom field is a list rather than a map, so the name it has finds
      * it. The TYPO3 version an issue reports against lives in one.
      *
      * @param array<string, mixed> $raw

@@ -22,7 +22,7 @@ use TYPO3\DevCompanion\Upkeep\Requirements;
  * The entries a failed test names, printed where a reader meets the failure.
  *
  * The tests that declare `#[Decision]` and `#[Requirement]` name a decision and
- * a requirement. The session that changes the behaviour stands in the test
+ * a requirement. The session that changes the behaviour is in the test
  * rather than in `decisions/` or `requirements/`. The attribute reaches whoever
  * opens the file; this reaches whoever reads the run. Each entry comes with the
  * path to it. So a test made green again is an entry somebody looked at rather

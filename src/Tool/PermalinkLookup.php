@@ -61,14 +61,14 @@ final class PermalinkLookup extends ReadOnlyTool
                     'description' => 'Permalink identifiers written <shortcode>:<name>, as they appear in code — '
                         . 't3coreapi:extension-scanner, t3tca:columns-onchange, typo3/cms-felogin:start. An '
                         . '@<branch> at the end pins that identifier to a branch of its own and overrides targetVersion for it. '
-                        . 'A call carries identifiers, urls, or both.',
+                        . 'A call passes identifiers, urls, or both.',
                 ],
                 'urls' => [
                     'type' => 'array',
                     'items' => ['type' => 'string', 'minLength' => 1],
                     'description' => 'docs.typo3.org page URLs to read the other way, anchor included where there is '
                         . 'one. They resolve at targetVersion rather than at the branch they name, because a link '
-                        . 'up for replacement asks what the identifier is now. A call carries identifiers, '
+                        . 'up for replacement asks what the identifier is now. A call passes identifiers, '
                         . 'urls, or both.',
                 ],
                 'targetVersion' => [
@@ -91,7 +91,7 @@ final class PermalinkLookup extends ReadOnlyTool
             'identifiers' => Schema::listOf(Schema::object([
                 'identifier' => Schema::string('The identifier as the call passed it, @<branch> included.'),
                 'shortcode' => Schema::string('The manual it names, in the form that manual declares.'),
-                'name' => Schema::string('The name inside that manual, in the form its inventory carries.'),
+                'name' => Schema::string('The name inside that manual, in the form its inventory writes it.'),
                 'branch' => Schema::string('The branch the lookup ran on: its own @<branch>, else targetVersion.'),
                 'resolved' => ['type' => 'boolean', 'description' => 'Whether the manual registers this name. False '
                     . 'is a legitimate answer and reason says which of the three it is. The identifier is not '
@@ -108,7 +108,7 @@ final class PermalinkLookup extends ReadOnlyTool
                 'alsoKnownAs' => Schema::listOf(Schema::object([
                     'name' => Schema::string(),
                     'roles' => Schema::listOf(Schema::string()),
-                ], ['name', 'roles']), 'Every other name that reaches the same target. A configuration value carries two: '
+                ], ['name', 'roles']), 'Every other name that reaches the same target. A configuration value has two: '
                     . 'the std:confval the manual declares, and the std:label Sphinx generates from its anchor with '
                     . 'a confval- prefix. An old anchor survives here beside the current one.'),
                 'preferred' => Schema::nullableString('Which of the equivalent names to write. The std:confval one '

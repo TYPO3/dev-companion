@@ -18,17 +18,17 @@ is that it arrive. Every route through `knowledge/` opens on vocabulary the
 caller has to supply first. A match reaches a hint, and the words of the task
 text reach the `labels` intent. A session that describes its work as the work, a
 content element, a backend module, a plugin, describes something that will need
-labels. That is the point at which the source language is still cheap to get
+labels. That is the point at which the source language is still easy to get
 right.
 
 A caller names labels once it already knows they are a subject with rules of
 their own. A rule reachable only from there reaches the sessions that would not
 have broken it.
 
-So `typo3_label_lookup` carries it. The answer states the source language, where
-a translation goes, and that a session corrects a source file which is not
-English in place. That tool is what a session calls between the decision to add
-an element and its first unit. That makes it the one route a task that names no
+So `typo3_label_lookup` gives it. The answer states the source language, where a
+translation goes, and that a session corrects a source file which is not English
+in place. That tool is what a session calls between the decision to add an
+element and its first unit. That makes it the one route a task that names no
 label still takes (`D-ANS-024`).
 
 ## From

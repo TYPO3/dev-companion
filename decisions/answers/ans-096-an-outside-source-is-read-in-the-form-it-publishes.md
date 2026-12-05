@@ -31,8 +31,8 @@ date.
   `decode()` turns that into "the question was not answered" instead of into an
   answer.
 - The answer shape does not divide the four. `status` is `answered`, `empty` or
-  `unavailable` on all of them and `Result\Unreachable` carries the causes,
-  which is `D-ANS-007`'s and stays as it is here.
+  `unavailable` on all of them and `Result\Unreachable` has the causes, which is
+  `D-ANS-007`'s and stays as it is here.
 
 ## Decided
 
@@ -66,10 +66,10 @@ date.
 ## Confirmed on 2026-08-28
 
 A read of both **Wrong if** shows neither has happened. The manual still renders
-what the reader takes. Asked at a covered version, the answer carries six pages
-each with an excerpt of the article's own prose rather than a navigation tree.
-That is the first watch for a theme that moves under the reader, and the read is
-a live one, which the test is not. No second source without an API has arrived.
+what the reader takes. Asked at a covered version, the answer has six pages each
+with an excerpt of the article's own prose rather than a navigation tree. That
+is the first watch for a theme that moves under the reader, and the read is a
+live one, which the test is not. No second source without an API has arrived.
 
 ## Since then
 

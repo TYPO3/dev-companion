@@ -25,8 +25,8 @@ Forge. This server has a tool that answers the same question better.
   which dropped 12 of the 14 comments on issue #104460. The session had the
   worse route and did not take it, so nobody observed a failure. What the
   feedback reports is what a more obedient session would have done.
-- `AGENTS.md` at the root of the core checkout, read on 2026-08-25, still
-  carries the paragraph verbatim. No line of the file names an MCP server.
+- `AGENTS.md` at the root of the core checkout, read on 2026-08-25, still has
+  the paragraph verbatim. No line of the file names an MCP server.
 - The core repository tracks that file; `git log` names
   `781c8525870 [TASK] Add AGENTS.md with repository guidelines for coding agents`.
   So a patch through Gerrit changes it like any other core file, and not an edit
@@ -38,8 +38,8 @@ Forge. This server has a tool that answers the same question better.
   is lost.
 - Two open feedback report that file in disagreement with the guide rather than
   in agreement: `2026-08-24-183512` on `Signed-off-by` and `2026-08-24-205132`
-  on the 72-character body wrap. Both carry their own cards and this entry
-  judges neither.
+  on the 72-character body wrap. Both have their own cards and this entry judges
+  neither.
 
 ## Decided
 
@@ -105,4 +105,4 @@ rather than qualifies it. A correction of a rival route where it stands is what
 will not happen. The patch existed and passed its checks; what stopped it was
 neither its text nor Gerrit. What remains is `D-AUD-014`, the statement on this
 server's own surfaces. A session that reads the other file and never calls the
-tool is a cost this server carries.
+tool is a cost this server bears.

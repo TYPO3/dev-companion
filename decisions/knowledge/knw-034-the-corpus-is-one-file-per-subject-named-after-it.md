@@ -11,11 +11,11 @@ coveredBy:
 # D-KNW-034 — The corpus is one file per subject, named after it
 
 **The corpus is one file per subject, and the `javascript` domain that no path
-detected and no hint carried is gone.**
+detected and no hint had is gone.**
 
-Six of the twelve files still carried a domain's name, which `D-KNW-029` decided
-a file must not. `general.json` worst of all, because "general" meant nothing
-from the moment every entry named its own domains.
+Six of the twelve files still had a domain's name, which `D-KNW-029` decided a
+file must not. `general.json` worst of all, because "general" meant nothing from
+the moment every entry named its own domains.
 
 ## Evidence
 
@@ -29,7 +29,7 @@ from the moment every entry named its own domains.
   `.ts` one. `hintDomains()` added it whenever TypeScript was in the selection,
   so it could never select anything on its own.
 - A caller says "javascript" more readily than "typescript". Both words already
-  detect the domain; what did not carry the second one was the corpus itself.
+  detect the domain; what did not have the second one was the corpus itself.
   Neither backend hint had it in its `appliesTo`, and the section heading said
   TypeScript alone.
 
@@ -44,9 +44,9 @@ from the moment every entry named its own domains.
 - Domains::JAVASCRIPT is gone rather than kept for a hint that might want it. A
   domain nothing detects as is a tag that can only mislead the next author.
 - The heading is "Backend TypeScript and JavaScript", and both backend hints
-  carry the JavaScript vocabulary. The sources are TypeScript and the
-  conventions are TypeScript's, but the artefact is JavaScript. A heading that
-  names only the source reads as somebody else's subject.
+  have the JavaScript vocabulary. The sources are TypeScript and the conventions
+  are TypeScript's, but the artefact is JavaScript. A heading that names only
+  the source reads as somebody else's subject.
 
 ## Assumed
 

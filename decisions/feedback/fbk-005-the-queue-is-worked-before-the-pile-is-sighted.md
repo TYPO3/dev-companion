@@ -11,7 +11,7 @@ revokedBy: D-FBK-012
 **`bin/cli todo:next` asks what has a clock, then the queue, and only with the
 queue empty what recurs every session.**
 
-That sighting hands over five feedback at a time rather than the directory.
+That sighting gives five feedback at a time rather than the directory.
 
 What recurs every session is the sighting: a read of `feedback/` and the backlog
 and a decision what of it becomes work. It came first, on the argument that a
@@ -60,7 +60,7 @@ from outside it.
   the queue. The answer is probably a cadence in days like every other
   appointment. Or the five come round but nobody reads the judgements. Then the
   portion served a reader who does not exist and the number can be whatever a
-  session can carry.
+  session can have.
 
 ## Revoked on 2026-08-02
 

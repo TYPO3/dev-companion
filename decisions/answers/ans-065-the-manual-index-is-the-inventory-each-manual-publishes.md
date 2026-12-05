@@ -42,19 +42,19 @@ named CSS or JavaScript reached it.
   `page title event` 1 and 1. `f:if` **2 and 1**.
   `f:if f:then f:else condition ViewHelper` **5 and 3**. Sum 40 against 36.
 - The one that got worse is a chapter, not a miss.
-  `Testing/FunctionalTesting/Index.html` carries the title "Functional testing
-  with the TYPO3 testing framework", seven words against the two of the link
-  text. So dilution costs it the rank, and
-  `Testing/FunctionalTesting/Introduction.html` of the same chapter is third.
+  `Testing/FunctionalTesting/Index.html` has the title "Functional testing with
+  the TYPO3 testing framework", seven words against the two of the link text. So
+  dilution costs it the rank, and `Testing/FunctionalTesting/Introduction.html`
+  of the same chapter is third.
 - Wire size, compressed both ways. The TYPO3 Explained root is 19 951 B and its
   inventory 307 986 B. The four roots together are 41.6 kB against 494 kB of
   inventories. Revalidation answers **304 with a zero-byte body** on all four,
   in about 60 ms each.
 - `objects.inv` answers 200 for all four manuals on all four covered versions —
   12.4, 13.4, 14.3 and main. Over the 5498 `std:doc` lines those sixteen
-  inventories carry, not one abbreviates its URI with `$` or carries an anchor.
-  None abbreviates its display name to `-`. Three pages of the ViewHelper
-  reference carry the title `<Unknown>`.
+  inventories have, not one abbreviates its URI with `$` or has an anchor. None
+  abbreviates its display name to `-`. Three pages of the ViewHelper reference
+  have the title `<Unknown>`.
 - The host offered compression and nothing asked for it. `Vary: Accept-Encoding`
   and `Content-Encoding: gzip` on every artefact tried, and the root that is
   19.9 kB compressed is 169 693 B plain. So every manual lookup took 8.5 times
@@ -109,9 +109,9 @@ named CSS or JavaScript reached it.
   caller is told the source did not answer.
 - A session that makes one lookup is the ordinary one. Then this costs the host
   ten times what the navigation tree cost and the kept index never repays it.
-- The longer stated titles cost more ranks than they buy. The functional testing
-  chapter already answers with a sibling page rather than its index. A second
-  query that does the same is the pattern rather than the exception.
+- The longer stated titles cost more ranks than they gain. The functional
+  testing chapter already answers with a sibling page rather than its index. A
+  second query that does the same is the pattern rather than the exception.
 
 ## Since then
 

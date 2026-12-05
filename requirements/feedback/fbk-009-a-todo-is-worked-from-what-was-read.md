@@ -11,8 +11,8 @@ testedBy:
 **One page says how a session works a todo, and every todo the command hands
 over names it.**
 
-That page carries what the session reads before the first change. It says that
-the session judges the step rather than executes it. It says that the session
+That page lists what the session reads before the first change. It says that the
+session judges the step rather than executes it. It says that the session
 settles a question the work turns on from a source rather than recalls it. And
 it says that the session asks what has no source here before the change instead
 of a quiet decision.
@@ -31,17 +31,17 @@ those before the change rather than in the commit that presents it, with the
 read done and the options named. A silent choice is not a question saved; it is
 a question moved to where the answer costs a rewrite. To put the todo back is
 one of the answers on offer, because the person asked may have none either. A
-todo that carries its open question into the next session is worth more than one
+todo that passes its open question on to the next session is worth more than one
 closed on a guess. It goes to the end of the queue when it does.
-`bin/cli todo:next` hands over the first queued item and has no notion of
-blocked, so one left in place goes to every session behind it.
+`bin/cli todo:next` gives the first queued item and has no notion of blocked, so
+one left in place goes to every session behind it.
 
 Nothing can check that the read happened. A todo worked from the checkouts has
 exactly the shape of one worked from memory, and what this repository produces
 goes into use unchecked. That is a statement in `knowledge/`, a skill in
 somebody else's project, a requirement the next author reads. So the demand is
 that the procedure exists and travels with the todo rather than waits for a
-lookup. `bin/cli todo:next` prints the pointer with every todo it hands over.
+lookup. `bin/cli todo:next` prints the pointer with every todo it gives.
 
 ## From
 

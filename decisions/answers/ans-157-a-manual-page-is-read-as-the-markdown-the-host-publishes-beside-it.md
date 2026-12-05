@@ -44,11 +44,11 @@ front matter that states its title.
   Plain they are 2 976 916 against 111 844 bytes, 26.6 times. A lookup reads up
   to six pages for its excerpts. So it paid about 160 kB of transfer and six
   `DOMDocument` parses of a quarter-megabyte each, for six sentences.
-- **What the Markdown carries that the HTML reader dropped.** The definition
-  lists of a TCA property come out as nested lists with their values. The
-  ViewHelper reference, generated from JSON at build time, comes out whole.
-  Links are absolute permalinks, which `typo3_permalink_lookup` reads.
-- **The JSON inventory is no cheaper.** `objects.inv.json` is 342 196 bytes on
+- **What the Markdown has that the HTML reader dropped.** The definition lists
+  of a TCA property come out as nested lists with their values. The ViewHelper
+  reference, generated from JSON at build time, comes out whole. Links are
+  absolute permalinks, which `typo3_permalink_lookup` reads.
+- **The JSON inventory is no smaller.** `objects.inv.json` is 342 196 bytes on
   the wire for TYPO3 Explained at 14.3, against 315 820 for `objects.inv`.
   `Inventory` already reads the zlib form. `llms.txt` prefers the JSON only
   where no Sphinx parser is at hand.
@@ -67,16 +67,16 @@ front matter that states its title.
   rather than a miss and a read. A manual rendered again mid-session goes
   unnoticed until the process restarts, and answers as HTML meanwhile.
 - A result with an anchor is read as HTML still. The anchor names a section by
-  its id, and the Markdown carries no ids. Those results are the property
-  sections of the TCA reference.
+  its id, and the Markdown has no ids. Those results are the property sections
+  of the TCA reference.
 - The excerpt of a search is the lead of the Markdown, which is its paragraphs.
   The front matter, the headings, the lists, the quotes and the code stay out.
   So does the section list every page opens with.
 - The index stays `objects.inv`, and the changelog stays on `_sources/`. The
   entry RST is one file without includes, and `Changelog::parse()` reads it and
   the installation's own files alike.
-- The canonical URL a result carries stays `.html`. It is what the inventory
-  states, what a permalink resolves to, and what a caller hands back.
+- The canonical URL a result has stays `.html`. It is what the inventory states,
+  what a permalink resolves to, and what a caller hands back.
 
 ## Assumed
 
@@ -93,9 +93,9 @@ front matter that states its title.
 - A manual's Markdown answers 200 with a body that is not the page, a challenge
   page or a redirect target. The reader treats it as no Markdown and reads the
   HTML, and the caller sees a page that is heavier rather than wrong.
-- The Markdown of a page drops content the HTML carries. The two are one build,
-  and `llms.txt` states them as equal. A page read shorter as Markdown than as
-  HTML is the report that shows it.
+- The Markdown of a page drops content the HTML has. The two are one build, and
+  `llms.txt` states them as equal. A page read shorter as Markdown than as HTML
+  is the report that shows it.
 - One page of a rendered manual answers 404 as Markdown while the rest answer.
   Then the memo marks the manual as one without, and every later page of it is
   read as HTML for the rest of the process.

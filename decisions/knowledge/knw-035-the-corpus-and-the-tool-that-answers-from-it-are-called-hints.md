@@ -24,8 +24,8 @@ place in the repository that still used the word for it.
   the outward `topic` in `knowledge/server-scope.json` listed them under "Core
   architecture conventions".
 - `hint` was already the word everywhere else. The glossary defines it, the
-  `hints:probe` and `hints:coverage` subjects use it, `HintsTest` carries it,
-  and `knowledge/test-suite-hints.json` is a second corpus of them.
+  `hints:probe` and `hints:coverage` subjects use it, `HintsTest` has it, and
+  `knowledge/test-suite-hints.json` is a second corpus of them.
 - `typo3_rule_lookup` already answers the core contribution rules. So
   typo3_convention_lookup, the alternative the owner had on the table, would
   have put a synonym next to it in the registry.

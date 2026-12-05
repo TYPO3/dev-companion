@@ -24,7 +24,7 @@ from prose somebody thought through.
 - 47 of 169 leads ran past 30 words, the longest at 96. Every one of them came
   apart into a rule and the enumeration behind it and lost no word. Across the
   whole corpus 805 of 3944 sentences are over, concentrated in six files that
-  carry a fifth of them.
+  contain a fifth of them.
 
 ## Decided
 
@@ -63,7 +63,7 @@ The half that fails works and the half that reports did not move. No lead has
 run past the measure since the check arrived. The corpus stands at 21.4% of
 sentences over it against 20.4% on this entry's day, three weeks and about seven
 times the prose later. What the numbers also show is that the concentration
-went: the ten worst files carry 8% of the long sentences where six carried a
+went: the ten worst files contain 8% of the long sentences where six contained a
 fifth. So the count reads as a property of how this repository writes rather
 than as a backlog.
 

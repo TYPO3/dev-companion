@@ -9,7 +9,7 @@ Read what the TYPO3 Extension Repository has published under an extension key,
 live from extensions.typo3.org, or find the published extensions for a subject.
 Pass query with the subject, for example "news", "calendar" or "cookie consent",
 before you build a feature yourself. It searches extensions.typo3.org and the
-TYPO3 extension packages on packagist.org, because an extension can stand on
+TYPO3 extension packages on packagist.org, because an extension can be on
 Packagist alone. Each match names its Composer package, its extension key, its
 description, its downloads and the registries that found it. From the TER it
 also names the current version and the TYPO3 majors it declares. Pass extension
@@ -26,13 +26,12 @@ version free; the comparison against the working tree is yours. A key with
 nothing published under it gets that answer, which does not say that no such
 package exists. An extension that ships through Composer alone never registers
 here. A system extension of the core is never published here either, and the
-answer names its package and typo3_system_extension_lookup. The registry carries
-no price and no licence, so whether an extension has a paid edition is a
-question for the vendor's own page. What a release requires of the extension
-itself is typo3_hint_lookup with id="extension-ter-release". This tool reads
-only, with no credential. You register a key, upload a version and transfer an
-extension yourself, through Tailor and the token it carries. Answers from:
-network.
+answer names its package and typo3_system_extension_lookup. The registry has no
+price and no licence, so whether an extension has a paid edition is a question
+for the vendor's own page. What a release requires of the extension itself is
+typo3_hint_lookup with id="extension-ter-release". This tool reads only, with no
+credential. You register a key, upload a version and transfer an extension
+yourself, through Tailor and its token. Answers from: network.
 
 .. facts::
 
@@ -49,10 +48,10 @@ Takes
 
     # Instead of query. The extension key, for example "news" or
     # "bootstrap_package". That is the key extra.typo3/cms.extension-key declares in
-    # the package's composer.json, which every TYPO3 extension package has to carry
-    # to install at all. It is not the Composer package name, which the registry
-    # does not take. "georgringer/news" and "bootstrap-package" are the two shapes
-    # that reach it as a name of the wrong kind. Lowercase letters, digits and
+    # the package's composer.json, which every TYPO3 extension package must have to
+    # install at all. It is not the Composer package name, which the registry does
+    # not take. "georgringer/news" and "bootstrap-package" are the two shapes that
+    # reach it as a name of the wrong kind. Lowercase letters, digits and
     # underscores, three to thirty characters.
     extension: string  # optional
     # Instead of extension. The subject a feature is about, in English, for example
@@ -73,7 +72,7 @@ Takes
     # release audit reads is the top of them.
     limit: integer  # optional
 
-The call carries exactly one of these sets of arguments:
+The call has exactly one of these sets of arguments:
 
 - ``extension``
 - ``query``
@@ -108,8 +107,8 @@ Answers with
     # registry and not a judgement that the number is free to release.
     published: boolean or null
     # How many versions the registry contains under the key in total, of which
-    # versions carries at most limit. Zero where it contains none, and zero in a
-    # search, whose counts searches carries.
+    # versions contains at most limit. Zero where it contains none, and zero in a
+    # search, whose counts are in searches.
     total: integer
     # The published versions, highest number first. That is version order and not
     # upload order. A maintenance release on an older line sits further down and may
@@ -122,8 +121,8 @@ Answers with
         # obsolete.
         state: string
         # The upload day, as YYYY-MM-DD in UTC. The registry writes the same moment
-        # in its own timezone, so a release made late in the day carries the day
-        # before here.
+        # in its own timezone, so a release made late in the day has the day before
+        # here.
         uploaded: string
         # The TYPO3 majors the release declares it runs on, lowest first.
         majors: [integer]
@@ -170,7 +169,7 @@ Answers with
         url: string
         # One of: answered, empty, unavailable.
         status: string
-        # How many matches that registry counts, of which matches carries at most
+        # How many matches that registry counts, of which matches contains at most
         # limit.
         total: integer
     # Why the registry answered nothing, where status says unavailable. Null
@@ -185,7 +184,7 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
 Answered
@@ -458,7 +457,7 @@ Called with:
 
         .. code-block:: text
 
-            Published extensions for "news": 522 on https://extensions.typo3.org, 294 extension packages on https://packagist.org
+            Published extensions for "news": 522 on https://extensions.typo3.org, 293 extension packages on https://packagist.org
 
             - georgringer/news · key news · 14.1.3, uploaded 2026-12-03 · TYPO3 13, 14 · 5972696 installs
               News system - Versatile news system based on Extbase & Fluid and using the latest technologies provided by TYPO3 CMS.
@@ -496,7 +495,7 @@ Called with:
                             14
                         ],
                         "constraint": ">=13.4.29 <=14.99.99",
-                        "terDownloads": 4649802,
+                        "terDownloads": 4644978,
                         "packagistDownloads": 5972696,
                         "foundIn": [
                             "https://packagist.org",
@@ -543,7 +542,7 @@ Called with:
                         "source": "https://packagist.org",
                         "url": "https://packagist.org/search.json?q=news&type=typo3-cms-extension&per_page=3",
                         "status": "answered",
-                        "total": 294
+                        "total": 293
                     }
                 ],
                 "unavailable": null,

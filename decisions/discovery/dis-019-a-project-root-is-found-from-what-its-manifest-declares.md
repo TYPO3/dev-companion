@@ -49,10 +49,9 @@ above the caller.
 ## Decided
 
 - **Three declarations, all in the root's own manifest**. It is a TYPO3 package
-  itself, it requires a `typo3/cms-*` package, or it carries the
-  `extra.typo3/cms` block TYPO3's Composer installer reads. Each is something
-  somebody wrote down, which is what a directory with a `composer.json` in it is
-  not.
+  itself, it requires a `typo3/cms-*` package, or it has the `extra.typo3/cms`
+  block TYPO3's Composer installer reads. Each is something somebody wrote down,
+  which is what a directory with a `composer.json` in it is not.
 - `require-dev` counts as much as `require`. A package that installs the core
   for its test setup alone is a TYPO3 repository. It is the shape an extension
   that supports two majors takes.
@@ -70,16 +69,16 @@ above the caller.
 - Nothing is remembered. The walk is one manifest read per directory. The answer
   has to change the moment the install this state exists to prompt has run,
   which is `R-DIS-009` for the same reason.
-- The state stands in `installed` rather than in `kind`. `kind` stays what the
-  root declares itself to be. A third value there would have carried the state
-  at the price of the layout. A caller could no longer tell a site project from
-  an extension repository, which is what the boot workflow decides on.
+- The state is in `installed` rather than in `kind`. `kind` stays what the root
+  declares itself to be. A third value there would have stored the state at the
+  price of the layout. A caller could no longer tell a site project from an
+  extension repository, which is what the boot workflow decides on.
 
 ## Assumed
 
-- That a session stands in the repository it means, or below it. The walk
-  prefers the nearest root that declares, so a clone below another project's
-  tree answers for itself.
+- That a session is in the repository it means, or below it. The walk prefers
+  the nearest root that declares, so a clone below another project's tree
+  answers for itself.
 - That every repository which requires a `typo3/cms-*` package is a TYPO3
   repository. The prefix is TYPO3's own namespace for the CMS, and everything
   else it publishes has a name outside it.

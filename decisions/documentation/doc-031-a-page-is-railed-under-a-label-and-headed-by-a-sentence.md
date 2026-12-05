@@ -28,7 +28,7 @@ corpus titles a page with the question it answers.
   under two names is what a reader has to resolve first.
 - The generated tool pages needed nothing: a page titled after the tool it
   documents is already one word.
-- `_search.json` carries the heading, not the navigation title, so the sentence
+- `_search.json` contains the heading, not the navigation title, so the sentence
   is what a search still matches on.
 
 ## Decided

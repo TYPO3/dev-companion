@@ -28,7 +28,7 @@ something no file says.
   `typo3_extension_describe` already reports it per file. The field's own
   description draws this boundary: "This is what the file says, not what it
   should say."
-- Nothing else there carries it. An `.editorconfig` has no such field, and a
+- Nothing else there has it. An `.editorconfig` has no such field, and a
   contribution file states it in prose where it states it at all.
 - [`feedback/2026-08-31-234039`](../../feedback/archive/2026-08-31-234039-extension-describe-on-fluid-styled-content.md)
   asks `typo3_extension_describe` to report the top-level TypoScript objects a
@@ -45,8 +45,8 @@ something no file says.
   and per request rather than in the container, so `Typo3Runtime` has nothing to
   ask for.
 - Both reports landed everywhere but the tool. The practice is a hint,
-  `verifying-a-change-against-the-installation`, whose `appliesTo` carries
-  "which language the code is in". What `lib.contentElement` provides is
+  `verifying-a-change-against-the-installation`, whose `appliesTo` has "which
+  language the code is in". What `lib.contentElement` provides is
   `sitepackage-fluid-styled-content` of 2026-09-01.
 - The corpus: one session, one directory, one night. `bin/cli feedback:list` on
   2026-09-02 has nothing else of either shape, and the code-language report says
@@ -56,9 +56,9 @@ something no file says.
 
 - *Proposed* under `documentation/records/judging.rst`, put to the maintainer on
   2026-09-02 and answered there: neither field exists.
-- What a describe answer carries is a declaration somebody wrote in a file it
-  opens. That is what makes every other field of it checkable against the
-  checkout the caller stands in.
+- What a describe answer has is a declaration somebody wrote in a file it opens.
+  That is what makes every other field of it checkable against the checkout the
+  caller is in.
 - Against the inference. A project with English labels and German comments
   declares exactly the same thing. So the sentence would be a claim about the
   repository that the repository does not make.
@@ -76,8 +76,8 @@ something no file says.
 - That the XLF source language is the only code-language declaration an ordinary
   project makes. No corpus of projects was swept for another.
 - That a caller who reads `contentElements: []` reaches the hint. Its
-  `appliesTo` carries "do I need fluid_styled_content" and "lib.contentElement",
-  and nothing measures whether the describe answer's caller asks for it.
+  `appliesTo` has "do I need fluid_styled_content" and "lib.contentElement", and
+  nothing measures whether the describe answer's caller asks for it.
 
 ## Wrong if
 

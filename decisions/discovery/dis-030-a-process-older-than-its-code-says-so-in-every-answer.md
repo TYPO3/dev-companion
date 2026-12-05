@@ -28,8 +28,8 @@ restart the MCP server.**
 
 - A fingerprint of path, size and change time per file, taken at the start and
   compared at each call. No git, because a dependency install has no `.git`.
-- The notice stands in front of the text half. The data half keeps its schema,
-  so a client that validates it sees no new field.
+- The notice is in front of the text half. The data half keeps its schema, so a
+  client that validates it sees no new field.
 - No `notifications/tools/list_changed`. The process cannot load the new code,
   so a new list would offer tools the old code cannot answer.
 - Where the checkout stands against its upstream is a question of its own, the

@@ -3,7 +3,7 @@ id: R-ANS-004
 title: 'A tool implements the query language it documents'
 status: tested
 testedBy:
-  - LabelSearchTest::aLabelAnswersOnlyWhenItCarriesEveryWord
+  - LabelSearchTest::aLabelAnswersOnlyWhenItHasEveryWord
   - LabelSearchTest::theWordsMayComeInAnyOrderAndAnyCase
 ---
 

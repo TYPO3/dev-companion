@@ -95,7 +95,7 @@ final class Fetch
     private const XSSI_PREFIX = ")]}'";
 
     /**
-     * The JSON a body carries, or null for everything that is not JSON.
+     * The JSON a body contains, or null for everything that is not JSON.
      *
      * The sources that reach outside this package read JSON and nothing else
      * (`D-ANS-034`). A page with a 200 in front of it is what bot protection

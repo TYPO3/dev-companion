@@ -14,7 +14,7 @@ them.**
 
 A review of a link swap across git hooks, docblocks, an XML reference and five
 Fluid templates got four Fluid hint groups. It got the removal surface a review
-of an API change owes. It reported that none of it changed a decision.
+of an API change needs. It reported that none of it changed a decision.
 `coveredBy: []` because nothing here is a new promise: the entry records what
 the judgement of that report established and what it declined to build.
 
@@ -25,7 +25,7 @@ the judgement of that report established and what it declined to build.
   `targetVersion` `15.0`: `fluid-templates`, `fluid-viewhelpers`,
   `sitepackage-templates` and `system-extension-boundaries` come back, and
   `omittedHints` names five more. The brief is larger than the one reported. It
-  now also counts as "Documenting a package for its readers" and carries that
+  now also counts as "Documenting a package for its readers" and has that
   intent's six checklist items. The task text's only documentation word is
   "documentation URLs".
 - `Hints::find($group['paths'], $task, …)` matches the hints. The `.fluid.html`
@@ -72,7 +72,7 @@ the judgement of that report established and what it declined to build.
   `D-SKL-065`. The corpus behind it is one session. The bar
   `documentation/records/judging.rst` sets for a new shape is two from different
   task shapes.
-- What the card carries first is the other half: a `typo3_test_run_guide` that
+- What the card states first is the other half: a `typo3_test_run_guide` that
   names the paths that reached no suite. That is `R-GUI-012`'s rule and
   `D-ANS-074`'s one level down, an answer that narrows says what it left out. It
   applies to paths where both applied it to hints and domains. It touches `src/`

@@ -41,7 +41,7 @@ other than the one Composer resolved against.
 ## Decided
 
 - **A `RuntimeException` where the handle would be made**, and only where no
-  transport stands in. `Sdk\ToolHandler` carries its message to the caller as
+  transport exists. `Sdk\ToolHandler` passes its message to the caller as
   `D-ANS-143` decided for every refusal, so the shape is the one a refusal has.
 - **The message names ext-curl, `PHP_BINARY` and `PHP_VERSION`.** The path is
   what tells an install with the check off from an entry that starts another
@@ -63,7 +63,7 @@ other than the one Composer resolved against.
 - A session on a PHP without curl reports the tracker as down, or spends calls
   on the network. Then the text did not reach it, and the cause has to travel as
   data after all.
-- A refusal that names `PHP_BINARY` turns out to carry a path the caller may not
+- A refusal that names `PHP_BINARY` turns out to have a path the caller may not
   see. Then the message names the version alone.
 
 ## Revoked on 2026-10-11
@@ -72,4 +72,4 @@ The refusal stood in `Fetch` and reached a read with no caller behind it.
 `Upstream::check()` reads GitHub where the server starts. On a PHP without curl,
 the start died with 255 before the first request. Three more extensions the code
 calls had no refusal at all. `D-ANS-176` checks every extension `composer.json`
-requires at the start, and `Fetch` carries no check of its own.
+requires at the start, and `Fetch` has no check of its own.

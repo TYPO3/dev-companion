@@ -4,7 +4,7 @@ title: 'A command that always succeeds is told what a result looks like'
 date: 2026-08-18
 status: confirmed
 coveredBy:
-  - HintsTest::aCommandThatAlwaysSucceedsCarriesItsDiscriminator
+  - HintsTest::aCommandThatAlwaysSucceedsNamesItsDiscriminator
 ---
 
 # D-KNW-093 — A command that always succeeds is told what a result looks like
@@ -43,14 +43,14 @@ belongs.
   four rules for four mechanisms, none of them about what a caller may conclude
   from a success message.
 - The shape arrives from outside this session and outside TYPO3's console.
-  `knowledge/task-intents.json` carries "a post-start hook that installs the
+  `knowledge/task-intents.json` has "a post-start hook that installs the
   instance can fail while ddev start reports success" from a feedback of
-  2026-08-03. `R-KNW-049` carries `cglGit` with SUCCESS after it inspected
-  nothing, from one of 2026-08-02. Both stand where a session found them.
-- The corpus carries two discriminator sentences today, both from 2026-08-18. It
-  carries 24 statements that name a `typo3 <subject>:<verb>` command over 11
-  distinct commands, counted over `knowledge/hints/` on 2026-08-18. That is the
-  whole of what a sweep reads.
+  2026-08-03. `R-KNW-049` has `cglGit` with SUCCESS after it inspected nothing,
+  from one of 2026-08-02. Both stand where a session found them.
+- The corpus has two discriminator sentences today, both from 2026-08-18. It has
+  24 statements that name a `typo3 <subject>:<verb>` command over 11 distinct
+  commands, counted over `knowledge/hints/` on 2026-08-18. That is the whole of
+  what a sweep reads.
 - The session that reported paid between two and twelve round trips per
   sighting, four times. It says the four are most of its nine debug cycles.
 
@@ -69,7 +69,7 @@ belongs.
   than for every procedural hint as the feedback asks. A discriminator on a
   command that reports its own failure warns about a trap the reader does not
   walk into. That is what `D-KNW-087` says a pointer may not do. Every sentence
-  costs in the answer that carries the hint.
+  costs in the answer that has the hint.
 - What the discriminator names sits outside the command's own output: the
   artifact, the database, the parent's column. Where a lookup on this server can
   perform the check the statement names it, with what it does not settle.
@@ -84,10 +84,9 @@ belongs.
 - The card goes and one card titled after the work takes it over, with this
   feedback in its `**Serves:**` line, `R-FBK-014`.
 - `datahandler-seeding` takes nothing here, though the feedback names it. The
-  check it would carry is the parent's counter, which is
-  `datahandler-relations`' subject since `D-KNW-030` and stands there.
-  `installation-boot` takes nothing either, which `D-KNW-089` settled on its own
-  evidence.
+  check it would have is the parent's counter, which is `datahandler-relations`'
+  subject since `D-KNW-030` and stands there. `installation-boot` takes nothing
+  either, which `D-KNW-089` settled on its own evidence.
 
 ## Assumed
 
@@ -95,7 +94,7 @@ belongs.
   its pair against seven runs of the command on a 14.3.6 installation. The
   schema one comes off a read of `SetupExtensionsCommand` on four checkouts and
   not a run.
-- That the sweep's reading is cheap. A command's success path is one class, and
+- That the sweep's reading is quick. A command's success path is one class, and
   the 11 commands the corpus prescribes are the whole list. But a command whose
   success depends on what a service returned is a longer read than one whose
   `$io->success()` is unconditional.

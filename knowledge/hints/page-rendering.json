@@ -23,12 +23,12 @@
       "head of a page"
     ],
     "hints": [
-      "typo3/cms-seo renders all three, and nothing else in the core does. Without it a page carries no meta description, no canonical and no hreflang, and the page properties show no description field. Requiring the package is enough, because it hooks into the render rather than through a set.",
+      "typo3/cms-seo renders all three, and nothing else in the core does. Without it a page has no meta description, no canonical and no hreflang, and the page properties show no description field. Requiring the package is enough, because it hooks into the render rather than through a set.",
       "The meta description is the page's description column and nothing else. MetaTagGenerator writes <meta name=\"description\"> where that column is not empty and never reads abstract. So a page with a filled abstract and an empty description has no description.",
-      "Each language owes a description of its own. The tag reads the page record the request renders, which is the translation in a translated language. An empty description in the translation renders no tag, and the default language's text does not stand in.",
+      "Each language needs a description of its own. The tag reads the page record the request renders, which is the translation in a translated language. An empty description in the translation renders no tag, and the default language's text is no fallback.",
       "CanonicalGenerator writes <link rel=\"canonical\"> on every page below a site root. It takes the page's canonical_link where that is set, then the page whose content the page shows, then the page's own absolute URL. A page with no_index set, or config.disableCanonical, gets none.",
       "hreflang is one <link rel=\"alternate\"> per site language in which the page has a translation, and x-default for the first language the site configuration lists. Each value is the site language's hreflang key, and its locale where that key is empty. A language whose page record sets canonical_link is left out.",
-      "The frontend writes that set only where it has two entries or more. So a page that exists in one language carries no hreflang. no_index and config.disableHrefLang remove the whole set.",
+      "The frontend writes that set only where it has two entries or more. So a page that exists in one language has no hreflang. no_index and config.disableHrefLang remove the whole set.",
       "The sitemap is the other half of what a search engine reads, and xml-sitemap says which set brings it. page-heading-levels says where each heading level of a page comes from."
     ]
   },
@@ -50,7 +50,7 @@
       "styles.content.defaultHeaderType"
     ],
     "hints": [
-      "fluid_styled_content renders the header of a content element as an h2 where its header layout is the default. The setting styles.content.defaultHeaderType carries that level, and its default is 2.",
+      "fluid_styled_content renders the header of a content element as an h2 where its header layout is the default. The setting styles.content.defaultHeaderType sets that level, and its default is 2.",
       "So the h1 of a page is the page template's to render. No element of the core supplies it unless an editor sets the element's header layout to 1.",
       "The order of the headings is read off the rendered page. A header partial or a hero that renders an h2 above the page template's h1 puts that h2 first on every page."
     ]
@@ -134,7 +134,7 @@
         "text": "That state is `config['INTincScript_ext']['pageRendererState']` on TypoScriptFrontendController, and `INTincScript()` restores it with `updateState()` before it substitutes anything.",
         "until": 13
       },
-      "The uncached objects then run with that whole state populated rather than with an empty renderer, which is why an asset a USER_INT registers is added on top of what the cached page already carried. `renderJavaScriptAndCssForProcessingOfUncachedContentObjects()` substitutes the head placeholders last, and resets at the end of it.",
+      "The uncached objects then run with that whole state populated rather than with an empty renderer, which is why an asset a USER_INT registers is added on top of what the cached page already contained. `renderJavaScriptAndCssForProcessingOfUncachedContentObjects()` substitutes the head placeholders last, and resets at the end of it.",
       {
         "text": "`renderPageWithUncachedObjects()` empties `bodyContent` before it returns, so the body is cached as the content and not a second time inside the serialised state.",
         "since": 14
@@ -213,7 +213,7 @@
         "since": 15
       },
       {
-        "text": "An area carries the column's identifier, name and colPos beside its records. So {content.sidebar.identifier} in the rendered page proves that the page layout which declares that column was loaded.",
+        "text": "An area has the column's identifier, name and colPos beside its records. So {content.sidebar.identifier} in the rendered page proves that the page layout which declares that column was loaded.",
         "since": 13
       }
     ]
@@ -274,7 +274,7 @@
   },
   {
     "id": "content-element-record-row",
-    "title": "What a Row Handed to lib.contentElement Must Carry",
+    "title": "What a Row Handed to lib.contentElement Must Contain",
     "domains": [
       "php",
       "fluid",
@@ -303,11 +303,11 @@
         "since": 14
       },
       {
-        "text": "Name the table on the call. f:cObject hands its table argument to ContentObjectRenderer::start(), the processor falls back to that current table, and an empty one reaches RecordFactory as no table at all: InvalidArgumentException, exception 1715266929, \"Unable to create Record from non-TCA table\". The row also owes the typeField — CType for tt_content — or createRawRecord() throws exception 1715267513 before it looks at a single field. uid and pid are the only two it does without; both fall back to 0.",
+        "text": "Name the table on the call. f:cObject hands its table argument to ContentObjectRenderer::start(), the processor falls back to that current table, and an empty one reaches RecordFactory as no table at all: InvalidArgumentException, exception 1715266929, \"Unable to create Record from non-TCA table\". The row also needs the typeField — CType for tt_content — or createRawRecord() throws exception 1715267513 before it looks at a single field. uid and pid are the only two it does without; both fall back to 0.",
         "since": 14
       },
       {
-        "text": "What it does owe is every field TCA[ctrl] declares a capability for, guarded in three places that throw IncompleteRecordException one after the other: exception 1726046917 for the language fields, exception 1726046918 for the workspace fields, and exception 1726046919 for each system capability in turn. Every message names one field, so adding the field the message asks for buys exactly one more attempt — read the whole list instead.",
+        "text": "What it does need is every field TCA[ctrl] declares a capability for, guarded in three places that throw IncompleteRecordException one after the other: exception 1726046917 for the language fields, exception 1726046918 for the workspace fields, and exception 1726046919 for each system capability in turn. Every message names one field, so adding the field the message asks for gives exactly one more attempt — read the whole list instead.",
         "since": 14
       },
       {
@@ -375,7 +375,7 @@
       "TypoScript clears itself where it is a record and does not where it is a file. The typoscript cache keys a sys_template row on a hash of that row's own constants, config and include fields, so editing the record invalidates it; an @import target or an include_static_file set is keyed on the file name alone, so an edited .typoscript file in an extension keeps its parsed include tree until group pages is flushed.",
       "A TCA change needs group system. The compiled TCA sits in the core cache under an identifier made of the TYPO3 version, the project path and the installed package list, so nothing about a Configuration/TCA or TCA/Overrides file enters it and the old TCA is served until `typo3 cache:flush --group=system`.",
       "A change to the wiring needs group di. The compiled container is cached under an identifier made of the TYPO3 version, the project path and the installed package list, in every application context. No class and no Configuration/Services.yaml or Services.php enters it. So a new constructor argument, a changed service definition and an attribute the container autoconfigures, such as #[AsCommand], reach the running instance only after `typo3 cache:flush --group=di`. Until then a constructor that gained a parameter fails with «Too few arguments to function ...::__construct()», and a new service is not found.",
-      "`typo3 cache:flush` takes --group with system, pages, di or all and defaults to all, which is the one to reach for when the change touched more than one of them. di is not a group like the others — it has no cacheConfigurations entry, the command flushes the dependency injection container backend itself, and it does so for system and all as well. `typo3 cache:warmup` takes the same groups, for a deployment where the first request must not pay for the rebuild.",
+      "`typo3 cache:flush` takes --group with system, pages, di or all and defaults to all, which is the one to reach for when the change touched more than one of them. di is not a group like the others — it has no cacheConfigurations entry, the command flushes the dependency injection container backend itself, and it does so for system and all as well. `typo3 cache:warmup` takes the same groups, for a deployment where the first request must not wait for the rebuild.",
       {
         "text": "`typo3 cache:flushtags <tags>` flushes by tag rather than by group, narrowed with --groups. Where the core has no such command, flushing by tag is reachable only through CacheManager.",
         "since": 14

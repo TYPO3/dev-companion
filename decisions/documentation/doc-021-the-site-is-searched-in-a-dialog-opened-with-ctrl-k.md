@@ -19,11 +19,11 @@ the hits landed where nobody could see them.
 
 - Under 860 px the stylesheet hides the sidebar until the menu button opens it.
   A reader who searched from a phone filled a list that was `display: none`.
-- The hits and the page list shared one 16.5 rem column, and each hit carries a
+- The hits and the page list shared one 16.5 rem column, and each hit has a
   snippet. Twelve of them stood where 48 page names had been.
-- Nothing opened the search but the pointer. The field carried no shortcut, and
+- Nothing opened the search but the pointer. The field had no shortcut, and
   Ctrl-K is what the documentation sites this audience arrives from bind.
-- `showModal()` carries the focus, the backdrop and the escape key. Written
+- `showModal()` gives the focus, the backdrop and the escape key. Written
   against a `div` all three are the theme's, which is most of what a modal
   costs.
 - The return key that opens the best hit ran in Chromium. On a page two
@@ -34,19 +34,19 @@ the hits landed where nobody could see them.
 
 ## Decided
 
-- The dialog stands in the layout, closed, and the script opens it. A `<dialog>`
+- The dialog is in the layout, closed, and the script opens it. A `<dialog>`
   with no script is invisible rather than dead, which is what the hidden menu
   button already does for the sidebar.
 - The button in the bar says the shortcut, and the script rewrites it to `⌘ K`
   on a Mac. A shortcut nothing names is one only a reader who learnt it
   elsewhere has.
 - The index still arrives when the dialog first opens rather than with the page.
-  That is 245 KB nobody who does not search pays for.
+  That is 245 KB nobody who does not search loads.
 - The script picks the best hit when it renders the results. So three letters
   and the return key reach a page whose name the reader already knows.
-- The searched word carries a mark in the title and in the snippet. A snippet is
-  130 characters out of the middle of a page. The search for one's own word in
-  it again is the reader's work otherwise.
+- The searched word has a mark in the title and in the snippet. A snippet is 130
+  characters out of the middle of a page. The search for one's own word in it
+  again is the reader's work otherwise.
 - The footer names the three keys. The arrows and the return key are the half of
   this that nothing else would show.
 

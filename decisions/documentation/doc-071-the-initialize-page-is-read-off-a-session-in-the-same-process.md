@@ -33,7 +33,7 @@ prompts.
   keeps the session id and nothing else, and the protocol queues a session's
   answers for the transport to drain. `CapturingTransport` keeps both and
   returns them from `listen()`, in about forty lines.
-- **The page and the resources page carry counts the other pages avoid.** The
+- **The page and the resources page have counts the other pages avoid.** The
   weight of `tools/list` moves with every description and every schema, which
   already regenerate the tool pages. A size per resource moves with every edit
   to a knowledge document, so the page names no resource count.
@@ -45,7 +45,7 @@ prompts.
   and the answer-sources page already work.
 - The generated half shows the `initialize` result as JSON, with the
   `instructions` shown as text after it. It shows the prompts and the resource
-  template as the wire carries them. It shows the tool list as a count and its
+  template as the wire sends them. It shows the tool list as a count and its
   bytes per member. The prose above the marker says what each member is for. It
   names the three things that change the instructions from one start to the
   next.
@@ -69,5 +69,5 @@ diff in a page no edit had meant to touch. The maintainer had asked for no such
 churn before the page existed, and `D-DOC-009` says the same for every count of
 something that grows.
 
-The page is still read off a session in the same process, and `D-DOC-072`
-carries that with the weight taken out of it.
+The page is still read off a session in the same process, and `D-DOC-072` states
+that with the weight taken out of it.

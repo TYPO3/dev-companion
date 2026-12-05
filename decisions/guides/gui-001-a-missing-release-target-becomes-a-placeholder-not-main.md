@@ -7,8 +7,8 @@ status: open
 
 # D-GUI-001 — A missing release target becomes a placeholder, not `main`
 
-**A release target the caller did not name stands in the draft as
-`RELEASE_TARGET` and keeps its caveat, rather than gets a plausible default.**
+**A release target the caller did not name is in the draft as `RELEASE_TARGET`
+and keeps its caveat, rather than gets a plausible default.**
 
 `typo3_commit_message_guide` appended `Releases: main` when the caller named no
 release, and reported `missing-releases` in the same answer. Two ways out: drop
@@ -37,10 +37,10 @@ caveat, the way an absent issue has always produced `Resolves: #ISSUE_NUMBER`.
 
 The markers are unmistakable, and the other path was not. A message with both,
 handed back for a check, got "no readiness issues found". `parse()` read each
-placeholder as the answer it stands in for. That is the last moment before a
-push at which anything here can speak, and the guide called the message clean.
-The **Assumed** was true for the caller who never checks and failed for the one
-who did. `CommitMessage` drops both placeholders before the checks run now. The
+placeholder as the answer it replaces. That is the last moment before a push at
+which anything here can speak, and the guide called the message clean. The
+**Assumed** was true for the caller who never checks and failed for the one who
+did. `CommitMessage` drops both placeholders before the checks run now. The
 **Wrong if** stays unguarded.
 
 ## Since then
@@ -48,7 +48,7 @@ who did. `CommitMessage` drops both placeholders before the checks run now. The
 A third field of the same kind does not fit the mechanism. `isBreaking` is an
 input the tool never sees the diff for, so a review that passed a whole message
 without it got nothing at all. The caller who has not yet classified the change
-is the one most likely to ask. A placeholder cannot carry it, because the
+is the one most likely to ask. A placeholder cannot state it, because the
 answer's place in the subject is the absence of a marker. So the statement has
 to move into the checks. `R-GUI-011` is what must be true, queued rather than
 made because it adds a check code in `src/`.

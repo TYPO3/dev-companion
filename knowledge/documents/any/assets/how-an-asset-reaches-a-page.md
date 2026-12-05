@@ -43,9 +43,9 @@ A backend module does not declare its assets in a configuration file. It calls
 resolves, `addCssFile()` for a stylesheet. The module template does the same for
 what the backend itself needs.
 
-**You check it at the call site.** The path or specifier stands in PHP, so you
-find it when you read the controller. Whether the call runs is a question about
-the request rather than about the build.
+**You check it at the call site.** The path or specifier is in PHP, so you find
+it when you read the controller. Whether the call runs is a question about the
+request rather than about the build.
 
 ## TypoScript, for the Frontend
 

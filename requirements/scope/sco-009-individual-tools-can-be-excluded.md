@@ -16,7 +16,7 @@ testedBy:
 **A caller can exclude individual tools with
 `TYPO3_DEV_COMPANION_EXCLUDE_TOOLS`, except the three the server names.**
 
-The scope answer names the omissions that result, so a shorter tool list carries
+The scope answer names the omissions that result, so a shorter tool list gives
 its reason. It names nothing else. The answer reports a name in the variable
 that took no tool away as that, rather than as a capability the server lacks
 ([`D-AUD-006`](../../decisions/audience/aud-006-the-server-reports-the-exclusion-that-happened.md)).
@@ -42,8 +42,8 @@ never into the installation it reads.
 
 ## From
 
-The two fixed profiles forced a caller that wants all but one tool to pay for
-all of them (2026-07-30). `D-AUD-004` removed the profiles on 2026-08-02
+The two fixed profiles forced a caller that wants all but one tool to bear the
+cost of all of them (2026-07-30). `D-AUD-004` removed the profiles on 2026-08-02
 ([`D-AUD-004`](../../decisions/audience/aud-004-every-client-is-offered-every-tool.md)),
 and this is what remains of them: the subtraction the caller declares.
 

@@ -14,8 +14,8 @@ use TYPO3\DevCompanion\Tool\Registry;
 use TYPO3\DevCompanion\Upkeep\Fixture;
 
 /**
- * Where the effective configuration value comes from, and what stands in its
- * place where there was none to read.
+ * Where the effective configuration value comes from, and what replaces it
+ * where there was none to read.
  *
  * The source is the booted container on every covered line.
  * `configuration:show` arrived in TYPO3 14.2, so a console answer would leave

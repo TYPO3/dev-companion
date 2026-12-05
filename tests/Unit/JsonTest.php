@@ -155,7 +155,7 @@ final class JsonTest extends TestCase
 
     /**
      * A formatter that is not idempotent rewrites a file on every run, and every
-     * commit then carries a diff nobody made.
+     * commit then has a diff nobody made.
      */
     #[Test]
     #[DataProvider('knowledgeFiles')]

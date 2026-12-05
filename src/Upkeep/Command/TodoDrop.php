@@ -45,7 +45,7 @@ final class TodoDrop
             Voice::problem(
                 $output,
                 "This is a worktree, and one is taken down in the checkout it was cut from.\n"
-                . 'Nothing here can remove the directory it is standing in.',
+                . 'Nothing here can remove the directory it runs in.',
             );
 
             return 1;
@@ -74,7 +74,7 @@ final class TodoDrop
         return $dropped === count($todo) ? 0 : 1;
     }
 
-    /** One worktree down, and its branch kept or deleted by what it carries. */
+    /** One worktree down, and its branch kept or deleted by what it contains. */
     private static function drop(OutputInterface $output, string $root, string $name, string $branch): bool
     {
         Voice::heading($output, $name);
@@ -93,8 +93,8 @@ final class TodoDrop
             return false;
         }
 
-        [$carries, $said] = Checkouts::run(['git', '-C', $root, 'rev-list', '--count', 'main..' . $branch]);
-        $commits = $branch === '' || $carries !== 0 ? -1 : (int) trim($said);
+        [$counted, $said] = Checkouts::run(['git', '-C', $root, 'rev-list', '--count', 'main..' . $branch]);
+        $commits = $branch === '' || $counted !== 0 ? -1 : (int) trim($said);
 
         [$removed, $said] = Checkouts::run(['git', '-C', $root, 'worktree', 'remove', '.worktrees/' . $name]);
         if ($removed !== 0) {
@@ -106,16 +106,16 @@ final class TodoDrop
 
         if ($commits !== 0) {
             Voice::row($output, $commits < 0
-                ? ($branch === '' ? 'it stood on no branch' : $branch . ' carries what nothing here could count') . ', so nothing was deleted'
-                : sprintf('%s carries %d commits nothing else does, so it stays', $branch, $commits));
+                ? ($branch === '' ? 'it stood on no branch' : $branch . ' has what nothing here could count') . ', so nothing was deleted'
+                : sprintf('%s has %d commits nothing else does, so it stays', $branch, $commits));
 
             return true;
         }
 
         [$deleted, $said] = Checkouts::run(['git', '-C', $root, 'branch', '-d', $branch]);
         Voice::row($output, $deleted === 0
-            ? $branch . ' carried nothing and is deleted'
-            : $branch . ' carried nothing and is still there: ' . trim($said));
+            ? $branch . ' had nothing and is deleted'
+            : $branch . ' had nothing and is still there: ' . trim($said));
 
         return true;
     }

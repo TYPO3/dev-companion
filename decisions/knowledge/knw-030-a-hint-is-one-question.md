@@ -6,7 +6,7 @@ status: open
 coveredBy:
   - HintsTest::aRelationInADatamapSaysWhatTheParentColumnEndsUpContaining
   - HintsTest::readingRecordsIsAnswered
-  - HintsTest::theSeedingAdviceCarriesTheStepsItAsksFor
+  - HintsTest::theSeedingAdviceNamesTheStepsItAsksFor
   - HintsTest::theSeedingAnswerNamesImpexpAsTheWayATreeIsEstablishedAgain
 ---
 
@@ -79,4 +79,4 @@ patch-review obligation. Which of them a caller got depended on how much of its
 - `datahandler-basics` becomes the answer to every DataHandler question, which
   would mean the five specific ones are unreachable and the split is cosmetic.
 - Somebody asks how to read a record and gets `persistence-reading` plus four
-  write-path hints. `persistence` is a word both halves carry.
+  write-path hints. `persistence` is a word both halves have.

@@ -17,7 +17,7 @@ use TYPO3\DevCompanion\Server\Factory;
  * because the result is the SDK's and no class here spells it out. The
  * capabilities come from what the builder detects, the protocol version from
  * the negotiation, and both would be a copy anywhere else — `D-DOC-072`. The
- * prose above the marker is written by hand and carries over.
+ * prose above the marker is written by hand and stays as it is.
  */
 final class Handshake
 {
@@ -135,7 +135,7 @@ final class Handshake
 
         return [
             Wrap::rstText(sprintf(
-                '%s carries %d tools. Each entry is the %s, %s, %s, %s, %s and %s the tool\'s own page under %s '
+                '%s returns %d tools. Each entry is the %s, %s, %s, %s, %s and %s the tool\'s own page under %s '
                 . 'states. %s prints what each entry weighs on the wire, and what all of them weigh together.',
                 Rst::literal('tools/list'),
                 count($tools),

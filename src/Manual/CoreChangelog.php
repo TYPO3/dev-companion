@@ -53,7 +53,7 @@ final class CoreChangelog
      *
      * A changelog lookup is the tool a session calls most. A call to a server
      * that is not there costs the connect timeout, so this asks once. A session
-     * that starts offline pays three seconds once rather than three seconds a
+     * that starts offline spends three seconds once rather than three seconds a
      * question, and answers from the installation for the rest of it. A 404
      * for one major is an answer, and the next major is asked for.
      */
@@ -112,7 +112,7 @@ final class CoreChangelog
      * have.
      *
      * A listing this caches is asked for again under its tag, and a 304 is the
-     * cached one. So the second call of a session pays one round trip and no
+     * cached one. So the second call of a session costs one round trip and no
      * payload for a listing that is still current, and a render after a merge
      * arrives with the next call.
      *
@@ -303,7 +303,7 @@ final class CoreChangelog
                 'key' => $key,
                 'source' => Changelog::words(explode('-', $key, 3)[2] ?? $key),
                 // "Deprecation: #110148 - Experimental backend ViewHelpers" is
-                // what the title carries, and the two fields in front of it are
+                // what the title contains, and the two fields in front of it are
                 // fields of their own here. It is `stated` and not `title`
                 // because a search reads `title` and the installation's entries
                 // gain theirs only from a file read. Under that name it would

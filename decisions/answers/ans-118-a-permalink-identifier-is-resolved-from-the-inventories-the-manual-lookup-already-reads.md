@@ -5,7 +5,7 @@ date: 2026-08-27
 status: open
 coveredBy:
   - PermalinkTest::aManualServedFromAnotherBranchSaysWhichOneAnswered
-  - PermalinkTest::aUrlThatIsGoneIsAnsweredWithTheNamesCarryingItsWords
+  - PermalinkTest::aUrlThatIsGoneIsAnsweredWithTheNamesContainingItsWords
   - PermalinkTest::aUrlThatStillExistsIsAnsweredWithTheIdentifiersReachingIt
   - PermalinkTest::anIdentifierResolvesToThePageAndAnchorTheInventoryNames
   - PermalinkTest::bothSpellingsOfAConfigurationValueAnswerWithTheDeclaredOne
@@ -24,7 +24,7 @@ URL. It answered it with about sixty `curl` round trips against docs.typo3.org.
 
 - The knowledge half got its answer the same day and the other half did not.
   `documentation-links`
-  ([`D-KNW-128`](../knowledge/knw-128-building-a-link-into-the-official-documentation-is-a-subject-this-server-owns.md))
+  ([`D-KNW-128`](../knowledge/knw-128-building-a-link-into-the-official-documentation-is-a-subject-this-server-covers.md))
   states how to build such a link: the identifier, the appended branch, the
   ViewHelper, `getDocsLink`. Nothing in it says which identifier, whether one
   resolves, or what replaces an old URL.
@@ -33,9 +33,9 @@ URL. It answered it with about sixty `curl` round trips against docs.typo3.org.
   lever. The entry that exists arrives, and the half the session needed has no
   entry to deliver.
 - A caller cannot ask `typo3_documentation_lookup` for it. Its index is page
-  titles and section paths, and its results carry a URL, a document and a
-  section — never an identifier. The session read that from the description and
-  went to `curl`, which was the correct conclusion.
+  titles and section paths, and its results have a URL, a document and a section
+  — never an identifier. The session read that from the description and went to
+  `curl`, which was the correct conclusion.
 - The artefact is already fetched. `Manual\Documentation` reads each manual's
   `objects.inv` per branch and compares it with the host's `ETag` (`D-ANS-065`).
   So a second read of a current inventory costs one round trip and no payload.

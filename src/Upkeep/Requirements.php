@@ -49,7 +49,7 @@ final class Requirements
     public const FIELDS = ['From', 'Tested by'];
 
     /**
-     * The sections a file carries, in the order it carries them.
+     * The sections a file has, in the order it has them.
      *
      * @return array<int, string>
      */
@@ -172,7 +172,7 @@ final class Requirements
     /**
      * One group as a listing renders it.
      *
-     * The prefix is what the readme under construction stands in: nothing from
+     * The prefix is what the readme under construction is in: nothing from
      * the group's own, the group's directory from the one above it.
      *
      * @return array<int, array{ref: string, path: string, says: string}>
@@ -192,7 +192,7 @@ final class Requirements
     }
 
     /**
-     * `open` stands in the file and not in the code. Everything else has the
+     * `open` is in the file and not in the code. Everything else has the
      * tests it names, or says outright that no test checks it.
      *
      * @param array{status: string, testedBy: string, tests: list<string>} $requirement
@@ -254,7 +254,7 @@ final class Requirements
         // What checks the entry and is not a test: a `bin/cli` command, a half
         // no test checks, a clause that says what one of the tests checks. The
         // tests themselves are the front matter, generated from the
-        // `#[Requirement]` attributes they carry — `D-DOC-049`.
+        // `#[Requirement]` attributes they have — `D-DOC-049`.
         $testedBy = self::field($contents, 'Tested by');
 
         return [

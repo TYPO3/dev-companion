@@ -96,7 +96,7 @@ final class DecisionCheck
             $rank = -1;
             foreach ($decision['fields'] as $field) {
                 if (!in_array($field, $known, true)) {
-                    $problems[] = $id . ' carries a field nothing reads: ' . $field;
+                    $problems[] = $id . ' has a field nothing reads: ' . $field;
                     continue;
                 }
                 if (Decisions::rank($field) < $rank) {
@@ -138,7 +138,7 @@ final class DecisionCheck
 
             foreach ($decision['readings'] as $reading) {
                 if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $reading) !== 1) {
-                    $problems[] = $id . ' carries a reading that is not a date: ' . $reading;
+                    $problems[] = $id . ' has a reading that is not a date: ' . $reading;
                 }
             }
 
@@ -147,7 +147,7 @@ final class DecisionCheck
             $later = Decisions::fieldFor($decision['status']);
             if ($later !== $latest) {
                 $problems[] = $latest === ''
-                    ? $id . ' is ' . $decision['status'] . ' and carries no ' . $later . ' line'
+                    ? $id . ' is ' . $decision['status'] . ' and has no ' . $later . ' line'
                     : $id . ' is ' . $decision['status'] . ' and its last dated line is ' . $latest;
             }
         }
@@ -182,12 +182,12 @@ final class DecisionCheck
             }
 
             // `coveredBy` comes from the `#[Decision]` attributes the tests
-            // carry, so what matters here is that the copy still says what the
+            // declare, so what matters here is that the copy still says what the
             // source does. A test renamed, moved or given another entry leaves
             // the front matter behind otherwise, which is the drift `D-DOC-043`
             // measured.
             if (Entry::withNames($contents, 'coveredBy', $testNames[Decisions::read($path)['id']] ?? []) !== $contents) {
-                $problems[] = basename($path) . ' carries a coveredBy the tests do not write — run bin/cli decisions:cover';
+                $problems[] = basename($path) . ' has a coveredBy the tests do not write — run bin/cli decisions:cover';
             }
         }
 

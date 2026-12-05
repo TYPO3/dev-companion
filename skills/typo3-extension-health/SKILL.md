@@ -328,7 +328,7 @@ read the checkout. Remove it from the list only where the checklist section
    one call per declared major, over the paths the items name. A session that
    comes back here with the base already read often forgets the sweep.
 
-10. **Invoke the skill that covers them.** Hand over only the scope and the
+10. **Invoke the skill that covers them.** Pass it only the scope and the
     verified behaviour it needs: the finding, its evidence and the paths. Stop
     before you edit files in the area of another skill. Name that skill in the
     report whether or not the user asked for fixes. A reader who decides what to

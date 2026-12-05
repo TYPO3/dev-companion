@@ -45,8 +45,8 @@ release supports 13 and 14. Nothing in the brief had raised the question —
 - The search of 2026-10-29. extensions.typo3.org answers
   `/api/v1/extension?filter[search]=news` without a credential, with 522 results
   and `news` first. A `q` on the same route is ignored, and the route then
-  answers all of its 9218 extensions. A result carries the key, the Composer
-  name, the downloads and the current version with its majors. Packagist answers
+  answers all of its 9218 extensions. A result has the key, the Composer name,
+  the downloads and the current version with its majors. Packagist answers
   `search.json?q=news&type=typo3-cms-extension` with 283 results and
   `georgringer/news` first.
 
@@ -81,9 +81,9 @@ release supports 13 and 14. Nothing in the brief had raised the question —
 
 ## Wrong if
 
-- A session searches for a subject, and the extension it needed stands in
-  neither answer. Then the order or the limit hides it, and the join needs
-  another key than the Composer name.
+- A session searches for a subject, and the extension it needed is in neither
+  answer. Then the order or the limit hides it, and the join needs another key
+  than the Composer name.
 - A session builds a feature without the line in its brief because it passed no
   `changeType`. Then the checklist is the wrong owner, and `skills/base.md` or
   the task text match is where the question belongs.

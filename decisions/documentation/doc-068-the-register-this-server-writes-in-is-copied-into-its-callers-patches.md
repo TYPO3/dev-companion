@@ -4,7 +4,7 @@ title: The register this server writes in is copied into its callers' patches
 date: 2026-09-09
 status: open
 coveredBy:
-  - KnowledgeTest::aTaskThatWritesFilesIsOwedThePageAboutItsProse
+  - KnowledgeTest::aTaskThatWritesFilesNeedsThePageAboutItsProse
 ---
 
 # D-DOC-068 — The register this server writes in is copied into its callers' patches
@@ -12,8 +12,8 @@ coveredBy:
 **How this server writes is part of what it hands out. A session writes its
 comments in the register it read for the whole task.**
 
-The prose rules here serve the reader who pays per token. A second reader was
-never counted: the session that copies the style into a patch a person then
+The prose rules here serve the reader who is charged per token. A second reader
+was never counted: the session that copies the style into a patch a person then
 reviews.
 
 ## Evidence
@@ -22,7 +22,7 @@ reviews.
   `claude-opus-5[1m]`, on a fix of Forge #107495 into a patch with a new class,
   tests and a `Breaking` entry.
   [`225319`](../../feedback/archive/2026-09-09-225319-no-rule-constrains-the-prose-an-agent-writes.md)
-  reports that nothing constrains the prose a patch carries.
+  reports that nothing constrains the prose a patch contains.
   [`225815`](../../feedback/archive/2026-09-09-225815-ruleset-the-server-should-hand-an-agent-for.md)
   writes eleven rules off the sentences its reviewer rejected.
   [`230509`](../../feedback/archive/2026-09-09-230509-the-server-should-apply-its-own-comment-ruleset.md)
@@ -41,7 +41,7 @@ reviews.
   sentence to a short broken one.
 - **None of the eleven stands stated for the caller at all.**
   `bin/cli prose:check` reads this repository. Nothing below `knowledge/` says
-  how a comment in a patch should read, and the core's own `AGENTS.md` carries
+  how a comment in a patch should read, and the core's own `AGENTS.md` contains
   one sentence about when to write one.
 - **The report's cost claim is not true.** It offers six lines of this server's
   with a plain version each and says none is longer. Counted on 2026-09-09:
@@ -64,8 +64,8 @@ reviews.
   tokens, and one of them breaks a rule the same report asks for. A line gets a
   judgement rather than a substitute.
 - **A rule for the caller is a separate piece of work from one in force here.**
-  The first states what a patch's prose owes and lands below `knowledge/`; the
-  second is a sweep over this repository. Neither waits for the other.
+  The first states what a patch's prose must meet and lands below `knowledge/`;
+  the second is a sweep over this repository. Neither waits for the other.
 - Taken on rather than closed here. The caller's half states something and ships
   it; the sweep touches every surface this server describes itself with.
 
@@ -75,8 +75,9 @@ reviews.
   reports from one session say so about that session. Nothing here measures it
   across sessions, and the same session also called its own first drafts
   careless.
-- That a reviewer on review.typo3.org reads these comments and pays for them.
-  Stated by the report and consistent with what a core review is, not measured.
+- That a reviewer on review.typo3.org reads these comments and spends time on
+  them. Stated by the report and consistent with what a core review is, not
+  measured.
 
 ## Wrong if
 

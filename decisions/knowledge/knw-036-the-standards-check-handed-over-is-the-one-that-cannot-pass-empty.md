@@ -9,8 +9,8 @@ coveredBy:
 
 # D-KNW-036 — The standards check handed over is the one that cannot pass empty
 
-**`cgl -n` is the code-standards check this server hands over. `cglGit` stays
-where the entry has room to name the checkout it needs.**
+**`cgl -n` is the code-standards check this server gives. `cglGit` stays where
+the entry has room to name the checkout it needs.**
 
 `cglGit` reports SUCCESS from a git worktree after it read no file. A session
 that trusted it reported a standards check as passed after it ran none.
@@ -46,9 +46,9 @@ that trusted it reported a standards check as passed after it ran none.
 
 ## Decided
 
-- The `checks` of the patch-submission intent hand over `cgl -n`. A `checks`
-  entry is a bare command string with nowhere to put a condition. So what goes
-  there is the command that applies from either kind of checkout.
+- The `checks` of the patch-submission intent list `cgl -n`. A `checks` entry is
+  a bare command string with nowhere to put a condition. So what goes there is
+  the command that applies from either kind of checkout.
 - `cglGit` stays in `knowledge/test-suite-hints.json` and in
   `typo3-core-scripts.md`, where the entry has prose around it, and both now
   name the worktree condition beside the command. It is the faster variant and a
@@ -74,7 +74,7 @@ that trusted it reported a standards check as passed after it ran none.
 - A normal checkout is the case `cglGit` serves, and CI runs it there, so it
   costs nothing to keep. Nobody has checked what it does in a
   container-in-container CI where the mount may differ again.
-- `cgl -n` over the whole tree is cheap enough to be the default. Measured at
+- `cgl -n` over the whole tree is fast enough to be the default. Measured at
   fourteen seconds of fixer time on `main`, against a `cglGit` run whose cost
   was never measured because it read nothing.
 
@@ -99,7 +99,7 @@ the review and still did not know the two were one command.
 
 What it took four round trips to establish was the identity, which the corpus
 stated in a document the task never passed. That is against the rule that
-nothing carries a caller from the entry that offers a command to a sentence
+nothing has a caller from the entry that offers a command to a sentence
 elsewhere. The entry says what the suite runs now. The script named for the two
 file lists the suite cannot pass stays out, because that puts the host-PHP
 condition back in.
@@ -108,9 +108,9 @@ condition back in.
 
 A core session established this entire result again from scratch and asked this
 server nothing on the way. Its own "single answer that would have shortened this
-session most" is a paraphrase of the sentence the corpus already carried. That
-is not a gap: re-run with the session's own words, both tools answer with the
-mount contract and the false green.
+session most" is a paraphrase of the sentence the corpus already had. That is
+not a gap: re-run with the session's own words, both tools answer with the mount
+contract and the false green.
 
 What the second run did find is a sentence of the corpus that was wrong in this
 entry's area. The prose named one suite as what settles the hook's file-header

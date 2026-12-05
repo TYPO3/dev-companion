@@ -16,12 +16,12 @@ testedBy:
 the version the caller asks for.**
 
 `R-DOC-001` says the manuals in the search are the ones a question can be about.
-This names the one that was absent and what it costs to carry it. The Fluid
+This names the one that was absent and what it costs to include it. The Fluid
 ViewHelper Reference sits under `/other/` rather than the `/m/` the three
 manuals of the core sit in. So where a manual is depends on the collection that
 publishes it, and not on one base built for all of them. A base built wrong is
 silent. The root does not answer, and the book is absent from the index. The
-question comes back answered from whichever of the other manuals carries the
+question comes back answered from whichever of the other manuals contains the
 word. So three things have to be true. Its pages are in the index, they are
 there under its own base, and the same call takes a URL back that it handed out.
 

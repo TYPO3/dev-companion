@@ -193,7 +193,7 @@ body to the page renderer. The renderer empties it again once it has assembled
 the document. So a `bodyContent` of length 0 is a probe in the wrong moment, not
 a body that never came out.
 
-## Why the userFunc Carries an Attribute
+## Why the userFunc Has an Attribute
 
 **Since:** 14
 

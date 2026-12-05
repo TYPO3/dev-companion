@@ -51,7 +51,7 @@ was anywhere in the corpus.
 ## Decided
 
 - Three statements go into the `javascript-unit-tests` hint. The packages that
-  carry a `tests/` directory, the module shape a test can construct, and the
+  have a `tests/` directory, the module shape a test can construct, and the
   bootstrap-wired shape it cannot.
 - The second one ends where a reviewer needs it to. An absent test on a
   bootstrap-wired module is a cost a review states rather than a change it

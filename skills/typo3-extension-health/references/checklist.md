@@ -46,7 +46,7 @@ entry by what the check establishes, not by the tool behind it:
   It runs over the paths of the package, at a level the project can meet today.
 - **Coding standards** — the TYPO3 coding guidelines as the project applies
   them. The editor-configuration and declared-PHP-range checks run beside them.
-- **Manifests and dependencies** — the manifest validates and carries no open
+- **Manifests and dependencies** — the manifest validates and has no open
   advisory. It agrees with what the package declares about itself elsewhere.
 - **Shipped configuration and data** — the XLIFF, YAML and TypoScript the
   package ships are well-formed. Fluid templates have no established linter. The

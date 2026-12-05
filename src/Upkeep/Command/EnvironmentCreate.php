@@ -19,7 +19,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  * which `ddev exec vendor/bin/typo3 …` answers. That is the half of this server
  * no test reaches, and where a real run found `D-DIS-007` and `R-DIS-018`. One
  * per covered line, with the version as the second argument, `D-EVI-006`. It
- * carries one extension of its own, `D-EVI-010`, and it is not a repository to
+ * contains one extension of its own, `D-EVI-010`, and it is not a repository to
  * review, `D-EVI-001`.
  *
  * Every step prints before it runs and in full when it fails, because a build
@@ -161,7 +161,7 @@ final class EnvironmentCreate
             [$exitCode, $said] = Environments::run($discard);
             if ($exitCode !== 0) {
                 Voice::problem($output, rtrim($said));
-                Voice::problem($output, 'That registration stands in the way and this could not clear it.');
+                Voice::problem($output, 'That registration blocks the way and this could not clear it.');
 
                 return 2;
             }
@@ -190,7 +190,7 @@ final class EnvironmentCreate
         $stopped = $this->steps($output, Environments::build($branch, $driver, $camino), $path);
         if ($stopped !== null) {
             Voice::problem($output, sprintf(
-                'Stopped at "%s". What is there stays, and this command carries on from it.',
+                'Stopped at "%s". What is there stays, and this command continues from it.',
                 $stopped,
             ));
             // The one failure that never finishes on its own. `--force` covers

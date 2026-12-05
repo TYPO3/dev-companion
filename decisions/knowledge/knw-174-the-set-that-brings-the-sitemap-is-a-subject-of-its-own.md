@@ -37,15 +37,15 @@ coveredBy:
   index it. The same project filed the same shape for accessibility on the same
   day, in `feedback/2026-10-28-080312`. So a review of the finished site is a
   gap of the skill rather than one session's. It changes a skill's contract, so
-  `T-261028-5102` carries it.
+  `T-261028-5102` has it.
 - **Taken on: the head of a page, step 1a.** Nothing in `knowledge/` names the
   meta description, the canonical or hreflang. What TYPO3 renders for each is a
-  read of the checkouts, and the same todo carries it.
+  read of the checkouts, and the same todo has it.
 
 ## Assumed
 
 - That the session would have asked for a sitemap of pages in words the new hint
-  carries.
+  has.
 
 ## Wrong if
 
@@ -57,11 +57,10 @@ coveredBy:
 On 2026-10-28 step 1a went in as `page-head-seo` and `page-heading-levels`. The
 read was `typo3/sysext/seo` in `.checkouts/12.4`, `13.4`, `14.3` and `main`:
 `MetaTagGenerator`, `CanonicalGenerator`, `HrefLangGenerator` and the core
-`pages` TCA. The behaviour is the same on all four, so no statement carries a
-bound. The heading level came from the `fluid_styled_content` header partials
-and `styles.content.defaultHeaderType` on the same four. The feedback's query
-now reaches `page-head-seo`, `xml-sitemap` and `page-heading-levels` in that
-order.
+`pages` TCA. The behaviour is the same on all four, so no statement has a bound.
+The heading level came from the `fluid_styled_content` header partials and
+`styles.content.defaultHeaderType` on the same four. The feedback's query now
+reaches `page-head-seo`, `xml-sitemap` and `page-heading-levels` in that order.
 
 Step 1b went in as one pass in `typo3-sitepackage-development`, after the
 render. It covers search engines and the keyboard together, because the

@@ -25,8 +25,8 @@ reads.
   `hauptsacheNet/typo3-mcp-server` changes pages and records through workspaces.
   `marekskopal/typo3-mcp-server` offers 60+ tools over pages, content elements,
   files and backend users. `autodudesde/ai-suite-mcp` serves `EXT:ai_suite`, and
-  `netresearch/t3x-nr-mcp-agent` is a backend chat assistant. TYPO3 News carries
-  the category under the headline "AI Integration in TYPO3 Via MCP: The End of
+  `netresearch/t3x-nr-mcp-agent` is a backend chat assistant. TYPO3 News has the
+  category under the headline "AI Integration in TYPO3 Via MCP: The End of
   Backend Fumbling". A reader who knows the term expects the opposite of what
   this server does.
 - `typo3/` without `cms-` is where the official tools sit that are not a system
@@ -34,7 +34,7 @@ reads.
   `typo3/testing-framework`.
 - `typo3/dev-companion` answers 404 on Packagist, read on 2026-08-06. The only
   package on the term is `webregulate/dev-companion`, a vendor away and
-  unrelated, and GitHub carries no project of that name with a TYPO3 subject.
+  unrelated, and GitHub has no project of that name with a TYPO3 subject.
 - "Companion" is a common noun in TYPO3's developer tools rather than a taken
   brand. `ide_companion` is an extension key paired with a VS Code LSP client,
   and `praetorius/fluid-companion` backports Fluid's IDE integration. Both are
@@ -67,7 +67,7 @@ reads.
 ## Assumed
 
 - That this package may live under the `typo3/` vendor. Nobody has had the
-  question, and the vendor is the half of the name that carries the claim.
+  question, and the vendor is the half of the name that makes the claim.
 - That the TER key `dev_companion` is free. Nobody could read it on 2026-08-06;
   extensions.typo3.org blocked both the page and the API behind its bot
   protection. The package is a library and claims no extension key, so this only
@@ -97,7 +97,7 @@ watched for and what the assumption above rested on. Every address that named
 the old one moved the same day. That is the `support` block in `composer.json`,
 where `Upkeep\Site` reads the repository the rendered site links into, the
 GitHub button and the footer link. And the `compatibility` line each published
-skill carries into somebody else's project. The site is
+skill has into somebody else's project. The site is
 `typo3.github.io/dev-companion`.
 
 The other three **Wrong if** are unread. The package went to Packagist under

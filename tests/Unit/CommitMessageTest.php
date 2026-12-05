@@ -15,7 +15,7 @@ use TYPO3\DevCompanion\Tests\Support\Requirement;
 final class CommitMessageTest extends TestCase
 {
     #[Test]
-    public function theDraftCarriesKeywordIssueAndReleases(): void
+    public function theDraftHasKeywordIssueAndReleases(): void
     {
         $result = CommitMessage::create([
             'keyword' => 'BUGFIX',
@@ -237,7 +237,7 @@ final class CommitMessageTest extends TestCase
     }
 
     /**
-     * The body that carries its argument as bullets, and the one that lists
+     * The body that has its argument as bullets, and the one that lists
      * what the change touched.
      *
      * `D-GUI-026`. A list is how a body enumerates classes, paths or rule
@@ -361,7 +361,7 @@ final class CommitMessageTest extends TestCase
     #[Decision('D-GUI-029')]
     #[Test]
     #[DataProvider('workflows')]
-    public function aMessageWithoutABodyIsToldToCarryOne(string $workflow): void
+    public function aMessageWithoutABodyIsToldToAddOne(string $workflow): void
     {
         $drafted = CommitMessage::create(['keyword' => 'TASK', 'summary' => 'Do a thing', 'workflow' => $workflow]);
         $parsed = CommitMessage::parse("[TASK] Do a thing\n\nResolves: #1\nReleases: main", $workflow);
@@ -382,7 +382,7 @@ final class CommitMessageTest extends TestCase
 
     #[Requirement('R-GUI-001')]
     #[Test]
-    public function theDraftNeverCarriesAReleaseTheCallerDidNotName(): void
+    public function theDraftNeverHasAReleaseTheCallerDidNotName(): void
     {
         $result = CommitMessage::create(['keyword' => 'TASK', 'summary' => 'Do a thing', 'issue' => '1', 'workflow' => CommitMessage::WORKFLOW_CORE]);
 
@@ -399,7 +399,7 @@ final class CommitMessageTest extends TestCase
         if (preg_match('/^Resolves: (.*)$/m', $message, $resolves) !== 1
             || preg_match('/^Releases: (.*)$/m', $message, $releases) !== 1
         ) {
-            self::fail('the draft carries neither trailer, so there is no placeholder to read');
+            self::fail('the draft has neither trailer, so there is no placeholder to read');
         }
 
         // What the real values look like: a Forge issue is digits, a release
@@ -428,7 +428,7 @@ final class CommitMessageTest extends TestCase
 
     #[Requirement('R-GUI-001')]
     #[Test]
-    public function aTrailerTheDraftCarriesIsNotAlsoReportedAsMissing(): void
+    public function aTrailerTheDraftHasIsNotAlsoReportedAsMissing(): void
     {
         $parsed = CommitMessage::parse("Fix the thing\n\nBody.\n\nResolves: #1\n", CommitMessage::WORKFLOW_CORE);
         $result = CommitMessage::create($parsed['input'] + ['workflow' => CommitMessage::WORKFLOW_CORE]);
@@ -440,7 +440,7 @@ final class CommitMessageTest extends TestCase
 
     /**
      * The case of `feedback/2026-08-03-144432`: a whole core message checked
-     * with no `isBreaking`, whose subject carries no `[!!!]` — R-GUI-011. The
+     * with no `isBreaking`, whose subject has no `[!!!]` — R-GUI-011. The
      * subject cannot say which of "not breaking" and "nobody looked" it means,
      * so `parse()` hands the field back without an answer.
      */
@@ -462,7 +462,7 @@ final class CommitMessageTest extends TestCase
 
         $check = $this->checksWithCode($result['checks'], 'breaking-not-assessed')[0];
         self::assertSame('info', $check['level']);
-        self::assertStringContainsString('isDeprecation', $check['message'], 'the same field owes the same sentence');
+        self::assertStringContainsString('isDeprecation', $check['message'], 'the same field needs the same sentence');
     }
 
     /** @param array<string, mixed> $answered */
@@ -498,7 +498,7 @@ final class CommitMessageTest extends TestCase
 
         self::assertStringContainsString('whose signature it narrows or widens', $message);
         self::assertStringContainsString('A widened visibility is not one of them', $message);
-        // What each move owes is the corpus's to say, so the check enumerates
+        // What each move needs is the corpus's to say, so the check enumerates
         // the members and hands the obligations on. R-GUI-011 asks for the
         // classification by name and for no paragraph beside it.
         self::assertStringNotContainsString('extension scanner matcher', $message);
@@ -508,25 +508,25 @@ final class CommitMessageTest extends TestCase
         // as unsubmittable. The next widened a signature on an `@internal`
         // class and settled it from the docblock with `sed`. It filed no entry
         // at all where the core wants an Important — `D-KNW-123`.
-        self::assertStringContainsString('a member marked @internal owes an Important entry', $message);
-        self::assertStringContainsString('an entry is still owed', $message);
+        self::assertStringContainsString('a member marked @internal needs an Important entry', $message);
+        self::assertStringContainsString('and it still needs an entry', $message);
     }
 
     /** @return array<string, array{0: array<string, mixed>}> */
     public static function theWaysACallerAnswersTheClassification(): array
     {
         return [
-            'the subject carries the breaking marker' => [['isBreaking' => true]],
+            'the subject has the breaking marker' => [['isBreaking' => true]],
             'the caller passed isBreaking false' => [['isBreaking' => false]],
             'the caller named a deprecation, which is a classification too' => [['isDeprecation' => true]],
-            'outside the core there is no changelog and no matcher to owe' => [
+            'outside the core there is no changelog and no matcher to require' => [
                 ['workflow' => CommitMessage::WORKFLOW_PROJECT],
             ],
         ];
     }
 
     #[Test]
-    public function everyCheckCarriesALevelACodeAndAMessage(): void
+    public function everyCheckHasALevelACodeAndAMessage(): void
     {
         $result = CommitMessage::create(['keyword' => 'TASK', 'summary' => 'do a thing', 'workflow' => CommitMessage::WORKFLOW_CORE]);
 
@@ -719,9 +719,9 @@ final class CommitMessageTest extends TestCase
         self::assertContains('issue-owed-before-merge', $codes);
     }
 
-    /** Without the marker the same message owes the trailer as an error. */
+    /** Without the marker the same message needs the trailer as an error. */
     #[Test]
-    public function aChangeOfferedForMergeStillOwesTheForgeIssue(): void
+    public function aChangeOfferedForMergeStillNeedsTheForgeIssue(): void
     {
         $parsed = CommitMessage::parse("[TASK] Make GD the baseline\n\nReleases: main\n");
         $result = CommitMessage::create(
@@ -892,7 +892,7 @@ final class CommitMessageTest extends TestCase
 
     /**
      * The certificate is the contributor's to give, so a core draft neither
-     * asks for it nor moves one the message carries — `D-KNW-167`.
+     * asks for it nor moves one the message has — `D-KNW-167`.
      */
     #[Decision('D-KNW-167')]
     #[Test]
@@ -974,7 +974,7 @@ final class CommitMessageTest extends TestCase
         self::assertStringStartsWith(
             '[BUGFIX] Make the git based CGL suites work in worktrees',
             $result['message'],
-            'the draft carries the summary that was passed',
+            'the draft has the summary that was passed',
         );
     }
 
@@ -1005,13 +1005,13 @@ final class CommitMessageTest extends TestCase
 
     /**
      * A branch the list has never heard of is a warning, because the list ages
-     * in one direction. A line that ends does so on a date it already carries.
+     * in one direction. A line that ends does so on a date it already has.
      * A line that opens is a branch created after the read — `D-ANS-058`.
      */
     #[Decision('D-ANS-073')]
     #[Decision('D-ANS-058')]
     #[Test]
-    public function aBranchTheListDoesNotCarryIsAWarningSayingWhenItWasRead(): void
+    public function aBranchTheListDoesNotContainIsAWarningSayingWhenItWasRead(): void
     {
         $result = CommitMessage::create([
             'keyword' => 'BUGFIX',
@@ -1032,7 +1032,7 @@ final class CommitMessageTest extends TestCase
     /**
      * `D-ANS-073`. A maintained line further back than the ordinary reach is
      * neither an error nor nothing. A bug fix and a task go to the development
-     * line and the one back from it. The severity of the defect earns an older
+     * line and the one back from it. The severity of the defect justifies an older
      * one, rather than the presence of the defect there.
      *
      * The case asserts the change type and the lines it does go to, because
@@ -1046,7 +1046,7 @@ final class CommitMessageTest extends TestCase
     public function aMaintainedLineFurtherBackSaysWhatItClaims(): void
     {
         $older = ReleaseLines::releasable()[2] ?? null;
-        self::assertNotNull($older, 'the list carries no line beyond the ordinary reach to compare this with');
+        self::assertNotNull($older, 'the list has no line beyond the ordinary reach to compare this with');
 
         $result = CommitMessage::create([
             'keyword' => 'BUGFIX',

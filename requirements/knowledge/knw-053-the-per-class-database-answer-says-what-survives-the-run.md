@@ -18,7 +18,7 @@ cannot tell a leftover from the database the site runs on. It starts to account
 for records by hand. So three things stand with it. Nothing drops one when the
 run ends, and the next run of that class is what reclaims it. The suffix is a
 hash of the test class rather than of the run, so the classes bound the set.
-That suffix is what marks a test database, with the two cases that carry no such
+That suffix is what marks a test database, with the two cases that have no such
 name, `$initializeDatabase = false` and `pdo_sqlite`.
 
 ## From

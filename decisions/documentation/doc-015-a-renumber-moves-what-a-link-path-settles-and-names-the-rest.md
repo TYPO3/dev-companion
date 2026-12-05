@@ -36,8 +36,8 @@ wrong, twice, silently.
 - A sweep of everything git tracks on 2026-08-04, at 221 decisions, found 3026
   mentions of a decision id. 1356 sit in the listings `decisions:index`
   regenerates and 438 are an entry's own front matter and heading. Of the 1232
-  written by hand, 260 carry a link path that says which entry they mean. 86 are
-  a requirement's `restsOn:`, and 886 are bare. That is a mean of 3.97 per
+  written by hand, 260 contain a link path that says which entry they mean. 86
+  are a requirement's `restsOn:`, and 886 are bare. That is a mean of 3.97 per
   entry, a median of 3, 22 on the worst, and none at all on 35 of them.
 - The linked share rises. The same sweep on 2026-08-02, at 101 decisions, found
   66 of 601 hand-written mentions with a link: 11%, against 21% now.
@@ -51,7 +51,7 @@ wrong, twice, silently.
 
 - A command that renumbers, rather than a block of numbers reserved at
   `todo:claim` or a number taken out altogether. A reservation removes the
-  collision and buys it with gaps, which cost nothing. But a claim cannot know
+  collision and gets it with gaps, which cost nothing. But a claim cannot know
   which group it will write into, so it reserves in every one. Ten claims of ten
   apiece spend 100 numbers per group per run. Three digits then lasts about ten
   runs, and four happened in three days: it is the option that breaks
@@ -65,15 +65,15 @@ wrong, twice, silently.
   against `git diff main -- <file>`.
 - A `restsOn:` gets a name rather than a move, although the id in it is the one
   thing a check reads. It is the reference that went wrong the first time, and
-  it says nothing about which entry it means. What the existence check buys is
+  it says nothing about which entry it means. What the existence check gives is
   that one left behind fails loudly once the old number is free. In the
   collision case it is not free, which is why the command prints it as well.
 - Every mention has its account. A line that names the old id gets a rewrite or
   a report and never neither. That is the property that makes the printed list
   worth a read: a person who has it has all of it.
-- The generated listings go back in order, but only where they already carried
-  the entry. The id is what a group sorts on, so an in-place rewrite can leave a
-  listing `decisions:check` disagrees with. Where the listing never carried the
+- The generated listings go back in order, but only where they already had the
+  entry. The id is what a group sorts on, so an in-place rewrite can leave a
+  listing `decisions:check` disagrees with. Where the listing never had the
   entry, nothing writes one either. That is a branch that added it and left the
   block alone, which is what a worktree is told to do.
 - Decisions only. Requirement ids collide by the same mechanism, and no recorded
@@ -94,14 +94,14 @@ wrong, twice, silently.
 - A renumber leaves a reference that was neither rewritten nor printed. That is
   the failure this exists to prevent, and it would be silent.
 - Somebody rewrites the printed list and never opens `git diff main -- <file>`.
-  The list makes the wrong move as cheap as the right one, and nothing here can
+  The list makes the wrong move as easy as the right one, and nothing here can
   tell which one happened.
 - The linked share rises until the names half is what costs. A required link
-  form for a cross-entry citation would then be the cheaper fix. It is the only
+  form for a cross-entry citation would then be the simpler fix. It is the only
   option measured that would have caught both wrong pointers rather than
   reported them, and it composes with this one.
 - A requirement id collides and there is no `requirements:renumber` to move it.
-- A branch's listing does carry the entry and the regeneration fires in a
+- A branch's listing does contain the entry and the regeneration fires in a
   worktree. The merge conflicts on the one block a branch must not touch.
 
 ## Since then
@@ -112,6 +112,6 @@ groups shows a claim cannot know which group it will write into. So even one
 number per group per claim spends 24 in every group and makes the number count
 claims rather than entries. It would also bind only the sessions that read it.
 What the collisions cost is the other side, ten renumbers and thirty home
-invocations for 24 branches. The refusal is what made the repair cheap, since
-`todo:home` merges nothing red and leaves the worktree in place. `D-FBK-046`
-carries the fallback.
+invocations for 24 branches. The refusal is what made the repair easy, since
+`todo:home` merges nothing red and leaves the worktree in place. `D-FBK-046` has
+the fallback.

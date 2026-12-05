@@ -49,9 +49,9 @@ three audiences of `R-AUD-001` outright is that value.
   for. The four topics that had it are now `any`, and their `source` names the
   installation.
 - `outsideCore` goes from the five output schemas rather than stays beside the
-  enum. It is `scope !== core`, every tool that carried it already carried the
-  scope, and `D-SCO-006` predicted the rename in 2026-07-29. This is a breaking
-  change to those schemas.
+  enum. It is `scope !== core`, every tool that had it already had the scope,
+  and `D-SCO-006` predicted the rename in 2026-07-29. This is a breaking change
+  to those schemas.
 - `Knowledge\Scope` was the class that kept the server-scope map, and that moved
   to `Knowledge\Coverage`. The name goes to the vocabulary because the
   vocabulary is what the rest of the server says. One tool and one resource

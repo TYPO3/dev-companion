@@ -204,7 +204,7 @@ review rules while you rewrite what you reviewed.
 
 Invoke the same skill when the request goes past this change, such as "audit the
 package" or "what else is wrong in here". That skill has the list of surfaces
-for a whole repository. This skill does not run that list on one diff. Hand over
+for a whole repository. This skill does not run that list on one diff. Pass it
 the paths and what you already established about them.
 
 **A remark about how serious a finding is asks for no change.** "That one blocks

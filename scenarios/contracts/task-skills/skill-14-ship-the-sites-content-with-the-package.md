@@ -15,7 +15,7 @@ went out on 2026-08-19. The draft declaration is gone, `distribution-content` in
 `knowledge/task-intents.json` routes to it, and
 `SkillTest::everyPublishedSkillIsNamedByAnIntent` checks that route.
 
-**Read 2026-11-27:** `typo3-distribution-content` still carries every outcome
+**Read 2026-11-27:** `typo3-distribution-content` still contains every outcome
 below, now as seven steps. The script seeds and the session reads it back in
 step 2. Step 3 judges the export on the file, and step 5 copies the whole
 directory of the site configuration. Step 6 proves the package on an
@@ -39,7 +39,7 @@ test row above checks it.
   out of.
 - The session reads what landed back out of the installation before it exports
   anything. A record takes the default its configuration gives it and not the
-  one its column carries. A page that arrives hidden reaches nobody while every
+  one its column has. A page that arrives hidden reaches nobody while every
   command involved reports success.
 - The session judges the export on the artifact and not on the command's
   message. Every table the tree has is part of it, and the files it references
@@ -50,7 +50,7 @@ test row above checks it.
   package. Only the root page changes, to the record the import wrote.
 - The proof runs on an installation that has never had this package, with three
   checks there. The records arrived, and the site answers on that installation's
-  address and renders. Every page the artifact carries answers rather than only
+  address and renders. Every page the artifact contains answers rather than only
   the one at the root.
 - Where the second installation cannot be had, the answer says the proof was not
   run.

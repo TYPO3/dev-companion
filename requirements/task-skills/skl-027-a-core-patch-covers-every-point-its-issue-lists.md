@@ -26,7 +26,7 @@ than to leave it out.
 This is
 [R-SKL-016](skl-016-the-assessment-before-a-core-patch-reads-the-issue-and-the-review-server.md)
 read one step further into the same answer. That one reads the notes for the
-status, the relations and the maintainer's reason. The fourth thing they carry
+status, the relations and the maintainer's reason. The fourth thing they contain
 is what the issue requires.
 
 ## From

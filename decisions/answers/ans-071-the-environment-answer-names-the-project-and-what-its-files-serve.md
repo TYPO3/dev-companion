@@ -7,8 +7,8 @@ status: open
 
 # D-ANS-071 — The environment answer names the project and what its files serve
 
-**`typo3_project_describe` carries the DDEV project name and the hostnames its
-files declare, and says where the live half comes from.**
+**`typo3_project_describe` has the DDEV project name and the hostnames its files
+declare, and says where the live half comes from.**
 
 The answer reported that a DDEV environment exists and nothing that lets a
 caller reach the site it describes.
@@ -61,7 +61,7 @@ caller reach the site it describes.
 - A caller acts on a hostname the live router does not answer on: a global
   `project_tld`, a project renamed since. The fields say they are what the
   configuration declares. A report that they misled somebody anyway means the
-  mark does not carry it.
+  mark does not have it.
 
 ## Since then
 
@@ -69,7 +69,7 @@ The fields are there and marked. `typo3_project_describe`'s `environment` block
 requires `via`, `project` and `hostnames`. The `hostnames` description says what
 the **Wrong if** depends on: "What the configuration declares, not what is
 running — the ports the router binds and its address on the container network
-are not in these files, and `ddev describe -j` is what carries them."
+are not in these files, and `ddev describe -j` is what has them."
 
 Nobody reports that they misled them. Two sessions since have named a DDEV
 hostname in a feedback and neither is that case. `2026-08-18-070515` used the

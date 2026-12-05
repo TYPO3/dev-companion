@@ -35,11 +35,11 @@ stand open on a file, and whether anybody ever tried a fix.
   and NEW alike. So the path reaches what landed as well as what is open.
 - A bare term searches, and more than the subject. `AssetCollector` answers ten
   changes, headed by the deprecation 95040, among them 94979, whose subject does
-  not carry the word. `writePagesOrder` and `flatInversePageTree` answer none at
+  not have the word. `writePagesOrder` and `flatInversePageTree` answer none at
   all, which is the negative that says nobody has attempted the fix.
 - The session that reported it paid three calls for those, by hand and to an
   endpoint it composed itself. Its checkout could answer none of them: a core
-  clone carries what landed and says nothing about what is open.
+  clone has what landed and says nothing about what is open.
 - One of the 22 is that session's own patch, 95393. The surface this search
   answers is the one a triage tries to see.
 - `D-ANS-038` built the same second way into `typo3_forge_lookup`, and its third
@@ -83,7 +83,7 @@ stand open on a file, and whether anybody ever tried a fix.
   answer shape is what would revoke this entry.
 - A caller reads an empty path search as "nobody works on this file". An
   anonymous read cannot see a private or work-in-progress change, which
-  `D-ANS-033` states for the issue direction. So this one owes the caveat too,
+  `D-ANS-033` states for the issue direction. So this one needs the caveat too,
   and `indistinguishable` is where it goes.
 - The full-text match turns out not to reach the diff. It reaches the commit
   message body, which 94979 shows. Nothing measured whether it reaches the
@@ -99,11 +99,11 @@ stand open on a file, and whether anybody ever tried a fix.
 Built on 2026-08-24, with a measurement of what the composition costs. A hit at
 this boundary is 1.6 KB, and the commit message left out, which nothing on this
 path reads, saves 0.9 KB a hit. The form the two arguments come to rests on
-measurement, and each part is a query that fails without a failure. The value
-stands in quotes, because unquoted the pattern belongs to the server's own
-parser and silently answers nothing. The path and what is under it are one
-group, `^path(/.*)?`, since 2026-09-19. The two alternatives it was built as met
-the server's firewall: `file:"^a/tree/.*|a/tree"` answers 403 and the group 200.
-A bisection against `feedback/2026-09-18-093119` found that, where a path that
+measurement, and each part is a query that fails without a failure. The value is
+in quotes, because unquoted the pattern belongs to the server's own parser and
+silently answers nothing. The path and what is under it are one group,
+`^path(/.*)?`, since 2026-09-19. The two alternatives it was built as met the
+server's firewall: `file:"^a/tree/.*|a/tree"` answers 403 and the group 200. A
+bisection against `feedback/2026-09-18-093119` found that, where a path that
 ends in `tree` answered `source-not-answering` every time. The argument's
 description now says a change matches by the paths its own patch set touches.

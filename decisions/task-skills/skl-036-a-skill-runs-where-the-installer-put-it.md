@@ -18,8 +18,8 @@ nothing.
 
 ## Evidence
 
-- Every `SKILL.md` carries a `compatibility` line that names the server it needs
-  and how to install it, so a copy says what it lacks. It does not put the base
+- Every `SKILL.md` has a `compatibility` line that names the server it needs and
+  how to install it, so a copy says what it lacks. It does not put the base
   there.
 - The installer writes `Installer::BASE` at publication, one copy per skill.
   Each lands in another project alone, and a link out of its own directory would
@@ -35,7 +35,7 @@ nothing.
 
 - Unsupported, and said in `readme.md` where somebody about to copy the
   directory looks, rather than in a skill they would only read afterwards.
-- Rejected: a committed base per skill. It buys an unreported case with a file
+- Rejected: a committed base per skill. It covers an unreported case with a file
   in the repository that is stale between publications and overwritten at each
   one.
 - Rejected: a louder failure of the copy. The dead link and the `compatibility`

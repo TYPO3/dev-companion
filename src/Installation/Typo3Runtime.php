@@ -92,7 +92,7 @@ final class Typo3Runtime
      *
      * On request rather than with everything else. The whole of TYPO3_CONF_VARS
      * is around 50 kB of JSON before an extension has added to it. Every other
-     * read would carry it for nothing.
+     * read would include it for nothing.
      *
      * @return array{found: bool, value: mixed}|array{unavailable: string}|null
      */
@@ -126,7 +126,7 @@ final class Typo3Runtime
      *
      * On request, because it opens a connection and lists a schema. The derived
      * columns beside it say what TYPO3 would create, and a caller who asked
-     * about an icon should pay for neither. An empty table name lists the
+     * about an icon should wait for neither. An empty table name lists the
      * tables and nothing else. A table the schema does not have comes back
      * `present: false` rather than as a failure, `D-DIS-022`.
      *
@@ -145,14 +145,14 @@ final class Typo3Runtime
      * full read to take them from.
      *
      * On request, because it is the only read this server takes over rows and
-     * no read for anything else wants it. What a row always carries is the
+     * no read for anything else wants it. What a row always has is the
      * probe's to decide (`D-AUD-017`). The columns beside it are the caller's,
      * named and checked against the table first, `D-AUD-019`.
      *
      * @param array<string, scalar> $where exact matches, one per column
      * @param int $limit rows to read, 0 for none and -1 for all of them
      * @param int $departing rows departing from the grouped column's default to name
-     * @param array<int, string> $columns columns each row carries beside the ones it always has
+     * @param array<int, string> $columns columns each row has beside the ones it always has
      * @return array{table: string, deleteField: string, hiddenField: string, labelField: string, groups: array<int, array{pid: int, deleted: bool, hidden: bool, rows: int}>, groupDefault?: mixed, departing?: array<int, array{uid: int, pid: int, value: mixed}>, rows: array<int, array{uid: int, pid: int, label: string, changed: int, created: int, deleted: bool, hidden: bool, values?: array<int, array{column: string, value: mixed}>}>}|array{unavailable: string}|null
      */
     public static function records(string $table, array $where, int $limit, string $groupBy = '', int $departing = 20, array $columns = []): ?array
@@ -204,7 +204,7 @@ final class Typo3Runtime
      * Drops the memoized reading.
      *
      * Called at the end of every tool call, which is what bounds the read to
-     * the answer it came for. `Registry::call` carries the reason. Also what a
+     * the answer it came for. `Registry::call` states the reason. Also what a
      * recording and a test move between two installations with.
      */
     public static function forget(): void
@@ -217,7 +217,7 @@ final class Typo3Runtime
      * One topic the probe reads only where a caller asked for it, with the
      * argument of the ask.
      *
-     * A read from before this ask does not carry the topic, so the ask discards
+     * A read from before this ask does not contain the topic, so the ask discards
      * it and takes another. That is the whole of the order. No caller has to
      * ask its parameterized topic first, and two of them in one call cost two
      * boots rather than a wrong answer.
@@ -242,7 +242,7 @@ final class Typo3Runtime
      *
      * TCA and the icon registry are the installation's, not any package's. An
      * answer about one extension cannot come from a list that belongs to all of
-     * them. What every entry does carry is a reference into the package that
+     * them. What every entry does have is a reference into the package that
      * ships it. `LLL:EXT:news/…locallang.xlf:plugin.list` on a label or a ctrl
      * title, `EXT:news/Resources/Public/Icons/list.svg` on an icon. That
      * reference is evidence rather than a name convention. Where there is none,

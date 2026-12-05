@@ -35,12 +35,13 @@ returns a guide inline and still never saw one at work, because
 session earlier, with the report that no resource list rendered at any point.
 
 **Built on 2026-08-07.** `typo3_rule_lookup` takes a `documentId` and returns
-the document as written, no search, no version filter. Every answer that carries
-sections names the ids they come from as that call. `typo3_test_run_guide` names
-`core/testing/scripts` beside the invocation notes, with the two things the
-guide carries and it does not. The moment a caller is about to run something is
-the one moment they read for certain. `typo3_script_lookup` says the same where
-the section it returned is a cut, which is the case that produced the report.
+the document as written, no search, no version filter. Every answer that
+contains sections names the ids they come from as that call.
+`typo3_test_run_guide` names `core/testing/scripts` beside the invocation notes,
+with the two things the guide contains and it does not. The moment a caller is
+about to run something is the one moment they read for certain.
+`typo3_script_lookup` says the same where the section it returned is a cut,
+which is the case that produced the report.
 
 **Widened on 2026-08-27.** `typo3_commit_message_guide` returns no section and
 its whole subject is `core/contribution/commit-messages`. So the demand is on

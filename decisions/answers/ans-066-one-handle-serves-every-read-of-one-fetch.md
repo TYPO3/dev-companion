@@ -23,8 +23,8 @@ PHP's curl does the same thing, which is what this settles.
   versions, three rounds in turn. A handle per read is 1454 ms, one handle 442
   ms, a share handle with the connection pool 438 ms. Per read that is 90.9 ms
   against 27.6 and 27.4.
-- So keep-alive survives PHP's curl. The `curl(1)` measurement the card carried
-  was 98 ms against 21 ms per read, which is the same effect at the same scale.
+- So keep-alive survives PHP's curl. The `curl(1)` measurement the card had was
+  98 ms against 21 ms per read, which is the same effect at the same scale.
 - A share handle and a reused handle are within 1 % of each other, which is
   under the spread between rounds.
 - The changed class had the same measurement afterwards: 450 ms over the same
@@ -40,7 +40,7 @@ PHP's curl does the same thing, which is what this settles.
 
 - One handle per instance, created on the first read. A caller that wants a
   fresh connection takes a fresh `Fetch`, which is what every test already does.
-- The share handle failed. It buys nothing measurable and it keeps the
+- The share handle failed. It gives nothing measurable and it keeps the
   handle-per-read that the other variant removes, so it is one more concept for
   no gain.
 - Every read sets every option a read varies, rather than resets them between

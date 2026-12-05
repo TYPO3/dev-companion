@@ -37,16 +37,16 @@ than about the path.
   prose files that day and `DecisionsTest` 13340 times over the entries. Two
   counts eleven apart are two trees, not two runs.
 - The write of this entry demonstrated it. Four green runs on the branch that
-  carries it counted 66492, 66513, 66538 and 66525 assertions over the same 2019
+  has it counted 66492, 66513, 66538 and 66525 assertions over the same 2019
   cases. The only code in that branch is one line no test counts.
-- Every other temporary path below `tests/` already carries `getmypid()` or
-  `bin2hex(random_bytes())`. This was the one that carried neither.
+- Every other temporary path below `tests/` already has `getmypid()` or
+  `bin2hex(random_bytes())`. This was the one that had neither.
 
 ## Decided
 
-- The path carries the pid and a random suffix, which is what the rest of the
-  suite already does. The rule stands in the method that builds the path,
-  because that is where somebody would shorten it back. The measurement is here.
+- The path has the pid and a random suffix, which is what the rest of the suite
+  already does. The rule is in the method that builds the path, because that is
+  where somebody would shorten it back. The measurement is here.
 - Rejected: a check that reads the other test files for a fixed temporary path.
   `R-COD-003` is untested on purpose, for the reason `D-COD-004` gives. A suite
   that greps itself reports on its own shape instead of on this server's, and

@@ -5,7 +5,7 @@ status: tested
 restsOn: [D-KNW-044]
 testedBy:
   - HintsTest::aRenderedOutputChangeIsToldWhereTheExpectationsHide
-  - HintsTest::theIterateNarrowlyNoteCarriesTheOneChangeItIsWrongFor
+  - HintsTest::theIterateNarrowlyNoteNamesTheOneChangeItIsWrongFor
 ---
 
 # R-KNW-055 — A rendered-output change is told where the expectations hide
@@ -17,7 +17,7 @@ change.**
 Which suite can fail is not the question a rendered-output change asks. The
 change is one line. What it costs is the expectations elsewhere that quote the
 old shape verbatim, a URI, a tag, an attribute. So `core-tests` says where those
-sit and how to aim a search at them. The invocation notes carry the exception
+sit and how to aim a search at them. The invocation notes contain the exception
 beside the iterate-narrowly sentence, because that sentence is what sends this
 caller round the loop. A narrowed run reports the blast radius one failed suite
 at a time, at a full functional run per round.
@@ -25,7 +25,7 @@ at a time, at a full functional run per round.
 Two halves of the statement do the work, and either alone leaves it wrong. A
 search only in files named `*Test.php` misses about half of them. The
 expectation is as often in a fixture the test loads, and a test that `require`s
-its expected markup carries no literal at all. A search for the changed value
+its expected markup contains no literal at all. A search for the changed value
 misses the rest. It sits escaped in a PCRE, split across a `sprintf()` format,
 concatenated at runtime, substituted into a `{$...}` placeholder or soft-wrapped
 mid-path by quoted-printable. The resource path around it survives every one of

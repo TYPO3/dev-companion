@@ -7,7 +7,7 @@ testedBy:
   - FeedbackTest::aNameFromOutsideThisServerKeepsItsCapitals
   - FeedbackTest::aNameIsFoundHoweverItsSeparatorsAreSpelled
   - FeedbackTest::aRecordedNameKeepsTheSpellingItWasGivenIn
-  - FeedbackTest::everyNameTheCorpusCarriesIsSpelledTheWayThisProjectSpellsIt
+  - FeedbackTest::everyNameTheCorpusContainsIsSpelledTheWayThisProjectSpellsIt
 ---
 
 # R-FBK-013 — A recorded name keeps the spelling it was given in
@@ -17,7 +17,7 @@ It reconciles the forms where it compares two of them.**
 
 The name is what a search reads the corpus by. Half of that search is a grep
 over the markdown rather than a call to `typo3_feedback_list`. A stored name
-that no listing, no skill directory and no schema carries is reachable by the
+that no listing, no skill directory and no schema contains is reachable by the
 filter alone.
 
 ## From

@@ -14,9 +14,9 @@ It lists the commands composer.json and every package.json declare, each marked
 check, change or unknown. It says whether their interpreter clears the PHP bound
 the install wrote. It describes the environment it runs in, with its PHP, hooks
 and pull recipes, and which Node its npm commands run on. It lists its patched
-dependencies and the guides this server carries. Read from files alone — no
-console, no database — so it answers on a fresh clone as well. Before composer
-install has run, installed says so and four fields wait for it: typo3Version,
+dependencies and the guides this server has. Read from files alone — no console,
+no database — so it answers on a fresh clone as well. Before composer install
+has run, installed says so and four fields wait for it: typo3Version,
 corePhpConstraint, installedPhpBound and extensions. Call it first, before you
 boot the project and before you recommend or run a check. A check this
 repository does not declare does not exist here. The ones marked check are what
@@ -108,11 +108,11 @@ Answers with
     # every package it installed, and the autoloader includes it. So an interpreter
     # under it aborts there before any command's own tool starts. The commands list
     # marks what each one does to the sources and says nothing about that. No
-    # manifest field carries it, and a fixer required for development alone raises
-    # it above everything this project itself declares. Null means no bound:
-    # Composer leaves the file out where nothing requires a PHP version and deletes
-    # it where platform-check is off. Null is also what nothing installed yet
-    # answers, which installed is what says.
+    # manifest field states it, and a fixer required for development alone raises it
+    # above everything this project itself declares. Null means no bound: Composer
+    # leaves the file out where nothing requires a PHP version and deletes it where
+    # platform-check is off. Null is also what nothing installed yet answers, which
+    # installed is what says.
     installedPhpBound: string or null  # optional
     # How the four PHP numbers above stand to each other, which none of them says on
     # its own. Derived from the constraints, the bound and the environment as the
@@ -120,7 +120,7 @@ Answers with
     # project claims and not evidence that any of it works. Null where phpConstraint
     # names no floor: the project requires no PHP, or spells it in a way this will
     # not claim to read. A constraint it cannot read costs this object rather than
-    # buys a wrong relation. installedPhpBound stands on its own either way.
+    # give a wrong relation. installedPhpBound stands on its own either way.
     phpRelation:  # optional
       # The lowest PHP phpConstraint admits, as major.minor. What the project
       # promises to run on, and the number to compare its own commands with.
@@ -208,7 +208,7 @@ Answers with
           # The version that value names outright. Null where it does not. That is a
           # ${{ }} expression, a matrix entry, a file that names it, an lts alias,
           # or a range that takes the newest. Not resolved — the workflow is one
-          # file for you to read, and a resolved wrong number would carry this
+          # file for you to read, and a resolved wrong number would have this
           # answer's authority.
           version: string or null
       # How those numbers stand to each other, in the same three words phpRelation
@@ -222,7 +222,7 @@ Answers with
         # Which file that came from, relative to the project root — the nvmrcIn or
         # the enginesIn above. The .nvmrc wins where both state one: the pin is what
         # a version manager selects and therefore what a run executes on.
-        # engines.node is a range, and only its lowest version could stand in a
+        # engines.node is a range, and only its lowest version could take part in a
         # comparison.
         declaredBy: string
         # One of: below, same, above. Where the pin sits against the lowest version
@@ -235,7 +235,7 @@ Answers with
         inEnvironment: string or null
         # The Node the workflows set up, where they all state the same one. Null
         # where none states a version outright, or where they disagree. Which of
-        # them applies is then the workflow's own condition, and ci above carries
+        # them applies is then the workflow's own condition, and ci above contains
         # each statement.
         ci: string or null
         # One of: below, same, above. Where that version sits against declared. The
@@ -248,7 +248,7 @@ Answers with
     # server reads, and it reads .ddev/config.yaml and TYPO3_DEV_COMPANION_CONSOLE.
     # So the commands below run wherever the caller runs them.
     environment:  # optional
-      # One of: ddev, override. ddev: the repository carries a .ddev/config.yaml.
+      # One of: ddev, override. ddev: the repository has a .ddev/config.yaml.
       # override: nothing in the files says so, and TYPO3_DEV_COMPANION_CONSOLE
       # names a command that reaches this installation somewhere other than the
       # caller's own shell.
@@ -276,7 +276,7 @@ Answers with
       # additional_hostnames entry with the same top-level domain, and every
       # additional_fqdns entry as written. What the configuration declares, not what
       # runs. The ports the router binds and its address on the container network
-      # are not in these files, and `ddev describe -j` is what carries them. Empty
+      # are not in these files, and `ddev describe -j` is what returns them. Empty
       # where the environment is not DDEV.
       hostnames: [string]
       # True when this server already runs inside that environment. Then its shell
@@ -385,9 +385,9 @@ Answers with
     commands:  # optional
       - # As this repository declares it, run from the project root. Where
         # environment is not null, it runs inside that environment rather than in
-        # the caller's shell. An npm script declared below the root carries the
-        # --prefix that points npm at the manifest that declares it. So two
-        # manifests with a build script are two commands you can tell apart.
+        # the caller's shell. An npm script declared below the root has the --prefix
+        # that points npm at the manifest that declares it. So two manifests with a
+        # build script are two commands you can tell apart.
         command: string
         # The manifest that declares it, relative to the project root:
         # composer.json, package.json, or Build/package.json where the repository
@@ -436,13 +436,12 @@ Answers with
         description: string
         # The patch file, relative to the project root.
         file: string
-    # The whole procedures this server carries, named here because this is the call
+    # The whole procedures this server has, named here because this is the call
     # every task starts with. This server also serves them as typo3://guides
     # resources, and a client that lists no resources renders none of them. Four
     # sessions in one week finished without any knowledge that they exist. Each is
     # one typo3_rule_lookup call by documentId, which needs no resource list. A
-    # search over sections answers a question and never hands one of these over
-    # whole.
+    # search over sections answers a question and never gives one of these whole.
     guides:  # optional
       - # What typo3_rule_lookup takes as documentId to return the whole document.
         id: string
@@ -485,7 +484,7 @@ Answers with
       # What stopped it, in the words the attempt produced.
       reason: string
       # One of: installed, not-installed, undeclared. The state of the repository
-      # the caller stands in, which the cause does not say. installed: packages sit
+      # the caller works in, which the cause does not say. installed: packages sit
       # below the root the discovery found, so the caller lacks no install.
       # not-installed: the repository declares TYPO3 and has no packages below it
       # yet, so this call answers once composer install has run. undeclared: nothing
@@ -512,10 +511,10 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
-The answer carries exactly one of these sets of fields:
+The answer has exactly one of these sets of fields:
 
 - ``root``, ``installed``, ``installedAgainstLock``,
   ``installedAgainstLockOwed``, ``phpRelation``, ``node``, ``environment``,
@@ -527,14 +526,14 @@ Answered
 --------
 
 Recorded on 2026-12-05 by ``bin/cli tools:record``. Of two working directories,
-because what this server answers depends on the one a client stands in. Neither
+because what this server answers depends on the one a client is in. Neither
 fills the whole surface. Answered against core-checkout, TYPO3 14.3.11-dev, the
 14.3 core checkout below .checkouts/. Its console is out of reach:
 <installation> has no TYPO3 console — none of bin/typo3, vendor/bin/typo3
 exists. Its dependencies are not installed — vendor/autoload.php is not there
 either, and composer install writes both. Answered against composer-project,
 TYPO3 14.3.0, the installation this repository writes below .fixtures/. Its
-console answers. The tools that declare ``answeredBy`` carry an answer from
+console answers. The tools that declare ``answeredBy`` give an answer from
 each, under a heading that names which. Every other answer comes from the first
 alone, because nothing in it would differ. Nothing checks what is below this
 heading; everything above it is derived from the class that answers the call,
@@ -591,7 +590,7 @@ From the 14.3 core checkout
 
             The Node those npm commands run on. This repository declares 24.14, in Build/.nvmrc. Its Build/package.json admits >=24.14.0 <25.0.0, which that pin is the lowest version of. No workflow below .github/workflows/ sets Node up, so nothing here says which one CI runs them on. All of it read from these files. Nothing was run to find it out, and the Node your own shell has is not among them.
 
-            Whole procedures this server carries, each one typo3_rule_lookup with that documentId — no resource list needed, and none of them is answered by a search over sections. Read the one whose sentence names the work you are about to do:
+            Whole procedures this server has, each one typo3_rule_lookup with that documentId — no resource list needed, and none of them is answered by a search over sections. Read the one whose sentence names the work you are about to do:
             - any/assets/how-an-asset-reaches-a-page (any) — How a Package's Asset Reaches a Page. After a build wrote different files than it did before — renamed, split, hashed or moved — and before you change where a build writes. It names the route each output file takes and what proves the route still works. A broken route raises nothing in PHP and shows as a page without its styles.
             - any/backend/using-the-styleguide (any) — Using the Backend Styleguide. Before you write backend markup or borrow a core backend class or icon into a package. It names what the styleguide settles and what it leaves open, so you do not read a demo as a contract for the parts it happens to include.
             - any/icons/drawing-a-content-icon (any) — Drawing a Content Icon, and a Set of Them. When an extension registers content elements or record types of its own and needs icons for them, and when a borrowed core identifier was refused. To register one, or to ask whether an identifier resolves, call typo3_icon_lookup.
@@ -599,10 +598,10 @@ From the 14.3 core checkout
             - any/testing/browser-check (any) — Looking at a Change in a Real Browser. When you have to see a defect rather than assert it — a position, a stacking order, something that appears only while the page scrolls — and when a screenshot or a browser session has to run against an installation that already has the content.
             - any/testing/proving-a-condition (any) — Proving a TypoScript Condition Verdict. When you have to show that a TypoScript condition matched in the frontend, or stopped matching — a repair judged before and after, or a template swap that may never have fired. What a condition gets at evaluation time and how an extension registers one are hints instead.
             - any/testing/proving-a-rendering-held (any) — Proving a Rendering Survived a Change. When a change rewrites how pages render rather than what one page contains — a replaced rendering frame, a dropped dependency the site renders through, a moved template root, a rewritten layout — and you have to show that nothing else moved. To prove one unknown value a checkout does not produce, use the core rendering probe instead. To prove that one TypoScript condition matched, use the condition page.
-            - any/writing/the-prose-a-patch-carries (any) — The Prose a Patch Carries. Before you write the comments and docblocks of a patch somebody else reviews, and again before you hand the patch over. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.
-            - core/contribution/changelog (core) — The Changelog Entry a Core Patch Owes. When a core change adds, removes, deprecates or announces something an installation notices, and when a review asks for the entry.
+            - any/writing/the-prose-a-patch-carries (any) — The Prose a Patch Contains. Before you write the comments and docblocks of a patch somebody else reviews, and again before you submit the patch. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.
+            - core/contribution/changelog (core) — The Changelog Entry a Core Patch Needs. When a core change adds, removes, deprecates or announces something an installation notices, and when a review asks for the entry.
             - core/contribution/commit-messages (core) — TYPO3 Core Commit Message Rules. When you write or amend the message of a patch to the core, which is the only repository these rules describe.
-            - core/contribution/committed-build-output (core) — The Build Output the Core Commits. When a change touches Build/Sources/TypeScript or Build/Sources/Sass together with the generated file below Resources/Public/ that belongs to it. The question is whether the committed file carries the source change, how you produce it after an edit or after a rebase of a chain, or what you do with a backport that came back with conflict markers in it. The checkGruntClean suite answers the first of those, but it stages the whole tree. So do not run it in a checkout with uncommitted work of your own.
+            - core/contribution/committed-build-output (core) — The Build Output the Core Commits. When a change touches Build/Sources/TypeScript or Build/Sources/Sass together with the generated file below Resources/Public/ that belongs to it. The question is whether the committed file contains the source change, how you produce it after an edit or after a rebase of a chain, or what you do with a backport that came back with conflict markers in it. The checkGruntClean suite answers the first of those, but it stages the whole tree. So do not run it in a checkout with uncommitted work of your own.
             - core/contribution/gerrit-workflow (core) — TYPO3 Gerrit Workflow. When a change is ready to leave the checkout, when you have to read or try out a patch under review locally, when you have to change a patch already under review — your own or another author's — or when you have to answer a reviewer's comment and keep its thread open or resolve it.
             - core/contribution/rebasing-a-stale-patch (core) — Rebasing a Stale Patch. Before you report that a patch rebased onto current code still works — a change hundreds of commits behind its base, or one that rewrites, moves or deletes a class rather than edits it. typo3-core-patch-checkout says what a conflicting hunk means and where to stop; this page says what survives a rebase that raised no conflict at all.
             - core/contribution/reporting-an-issue (core) — Filing a TYPO3 Core Bug Report. When you write the title and the description of a core bug report, or fill in the new-issue form on forge.typo3.org — the report a patch's Resolves: trailer points at included.
@@ -868,14 +867,14 @@ From the 14.3 core checkout
                     },
                     {
                         "id": "any/writing/the-prose-a-patch-carries",
-                        "title": "The Prose a Patch Carries",
-                        "when": "Before you write the comments and docblocks of a patch somebody else reviews, and again before you hand the patch over. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.",
+                        "title": "The Prose a Patch Contains",
+                        "when": "Before you write the comments and docblocks of a patch somebody else reviews, and again before you submit the patch. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.",
                         "scope": "any",
                         "tool": "typo3_rule_lookup"
                     },
                     {
                         "id": "core/contribution/changelog",
-                        "title": "The Changelog Entry a Core Patch Owes",
+                        "title": "The Changelog Entry a Core Patch Needs",
                         "when": "When a core change adds, removes, deprecates or announces something an installation notices, and when a review asks for the entry.",
                         "scope": "core",
                         "tool": "typo3_rule_lookup"
@@ -890,7 +889,7 @@ From the 14.3 core checkout
                     {
                         "id": "core/contribution/committed-build-output",
                         "title": "The Build Output the Core Commits",
-                        "when": "When a change touches Build/Sources/TypeScript or Build/Sources/Sass together with the generated file below Resources/Public/ that belongs to it. The question is whether the committed file carries the source change, how you produce it after an edit or after a rebase of a chain, or what you do with a backport that came back with conflict markers in it. The checkGruntClean suite answers the first of those, but it stages the whole tree. So do not run it in a checkout with uncommitted work of your own.",
+                        "when": "When a change touches Build/Sources/TypeScript or Build/Sources/Sass together with the generated file below Resources/Public/ that belongs to it. The question is whether the committed file contains the source change, how you produce it after an edit or after a rebase of a chain, or what you do with a backport that came back with conflict markers in it. The checkGruntClean suite answers the first of those, but it stages the whole tree. So do not run it in a checkout with uncommitted work of your own.",
                         "scope": "core",
                         "tool": "typo3_rule_lookup"
                     },
@@ -1033,7 +1032,7 @@ From the fixture installation
 
             Files core has stopped reading, or is stopping, in the extensions this repository contains:
             - acme_events/ext_tables.php (#109438) — The file is there and this package is not a system extension. Deprecated in v14.3. Loading it raises an E_USER_DEPRECATED, on an uncached request and while the compiled ext_tables cache entry is written; a request served from that cache raises nothing, so a functional suite with failOnDeprecation is usually what surfaces it. From v15.0 nothing reads the file, and a backend module, a route or a user setting registered there is lost without a report.
-            Four predicates are checked, each off the extension's own tree: ext_tables.php, ext_emconf.php, ext_icon.svg/.png/.gif, and ext_typoscript_setup.txt beside ext_typoscript_constants.txt. One of them missing above was looked at rather than skipped — the extension ships no such file, or what core reads first stands beside it. It is not an upgrade check: nothing else these extensions ship was read for a deprecation, and typo3_changelog_lookup is what answers that. typo3_extension_describe carries the same verdict beside everything one extension registers.
+            Four predicates are checked, each off the extension's own tree: ext_tables.php, ext_emconf.php, ext_icon.svg/.png/.gif, and ext_typoscript_setup.txt beside ext_typoscript_constants.txt. One of them missing above was looked at rather than skipped — the extension ships no such file, or what core reads first stands beside it. It is not an upgrade check: nothing else these extensions ship was read for a deprecation, and typo3_changelog_lookup is what answers that. typo3_extension_describe gives the same verdict beside everything one extension registers.
 
             Sites, with the sets each one depends on:
             - fixture at https://fixture.example.org/, root page 1, sets: typo3/fluid-styled-content, acme/acme-events
@@ -1045,7 +1044,7 @@ From the fixture installation
             - composer cgl:ci (composer.json) — check: php-cs-fixer fix --dry-run --diff
             - composer test (composer.json) — unknown: phpunit -c Build/phpunit.xml
 
-            Whole procedures this server carries, each one typo3_rule_lookup with that documentId — no resource list needed, and none of them is answered by a search over sections. Read the one whose sentence names the work you are about to do:
+            Whole procedures this server has, each one typo3_rule_lookup with that documentId — no resource list needed, and none of them is answered by a search over sections. Read the one whose sentence names the work you are about to do:
             - any/assets/how-an-asset-reaches-a-page (any) — How a Package's Asset Reaches a Page. After a build wrote different files than it did before — renamed, split, hashed or moved — and before you change where a build writes. It names the route each output file takes and what proves the route still works. A broken route raises nothing in PHP and shows as a page without its styles.
             - any/backend/using-the-styleguide (any) — Using the Backend Styleguide. Before you write backend markup or borrow a core backend class or icon into a package. It names what the styleguide settles and what it leaves open, so you do not read a demo as a contract for the parts it happens to include.
             - any/icons/drawing-a-content-icon (any) — Drawing a Content Icon, and a Set of Them. When an extension registers content elements or record types of its own and needs icons for them, and when a borrowed core identifier was refused. To register one, or to ask whether an identifier resolves, call typo3_icon_lookup.
@@ -1053,10 +1052,10 @@ From the fixture installation
             - any/testing/browser-check (any) — Looking at a Change in a Real Browser. When you have to see a defect rather than assert it — a position, a stacking order, something that appears only while the page scrolls — and when a screenshot or a browser session has to run against an installation that already has the content.
             - any/testing/proving-a-condition (any) — Proving a TypoScript Condition Verdict. When you have to show that a TypoScript condition matched in the frontend, or stopped matching — a repair judged before and after, or a template swap that may never have fired. What a condition gets at evaluation time and how an extension registers one are hints instead.
             - any/testing/proving-a-rendering-held (any) — Proving a Rendering Survived a Change. When a change rewrites how pages render rather than what one page contains — a replaced rendering frame, a dropped dependency the site renders through, a moved template root, a rewritten layout — and you have to show that nothing else moved. To prove one unknown value a checkout does not produce, use the core rendering probe instead. To prove that one TypoScript condition matched, use the condition page.
-            - any/writing/the-prose-a-patch-carries (any) — The Prose a Patch Carries. Before you write the comments and docblocks of a patch somebody else reviews, and again before you hand the patch over. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.
-            - core/contribution/changelog (core) — The Changelog Entry a Core Patch Owes. When a core change adds, removes, deprecates or announces something an installation notices, and when a review asks for the entry.
+            - any/writing/the-prose-a-patch-carries (any) — The Prose a Patch Contains. Before you write the comments and docblocks of a patch somebody else reviews, and again before you submit the patch. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.
+            - core/contribution/changelog (core) — The Changelog Entry a Core Patch Needs. When a core change adds, removes, deprecates or announces something an installation notices, and when a review asks for the entry.
             - core/contribution/commit-messages (core) — TYPO3 Core Commit Message Rules. When you write or amend the message of a patch to the core, which is the only repository these rules describe.
-            - core/contribution/committed-build-output (core) — The Build Output the Core Commits. When a change touches Build/Sources/TypeScript or Build/Sources/Sass together with the generated file below Resources/Public/ that belongs to it. The question is whether the committed file carries the source change, how you produce it after an edit or after a rebase of a chain, or what you do with a backport that came back with conflict markers in it. The checkGruntClean suite answers the first of those, but it stages the whole tree. So do not run it in a checkout with uncommitted work of your own.
+            - core/contribution/committed-build-output (core) — The Build Output the Core Commits. When a change touches Build/Sources/TypeScript or Build/Sources/Sass together with the generated file below Resources/Public/ that belongs to it. The question is whether the committed file contains the source change, how you produce it after an edit or after a rebase of a chain, or what you do with a backport that came back with conflict markers in it. The checkGruntClean suite answers the first of those, but it stages the whole tree. So do not run it in a checkout with uncommitted work of your own.
             - core/contribution/gerrit-workflow (core) — TYPO3 Gerrit Workflow. When a change is ready to leave the checkout, when you have to read or try out a patch under review locally, when you have to change a patch already under review — your own or another author's — or when you have to answer a reviewer's comment and keep its thread open or resolve it.
             - core/contribution/rebasing-a-stale-patch (core) — Rebasing a Stale Patch. Before you report that a patch rebased onto current code still works — a change hundreds of commits behind its base, or one that rewrites, moves or deletes a class rather than edits it. typo3-core-patch-checkout says what a conflicting hunk means and where to stop; this page says what survives a rebase that raised no conflict at all.
             - core/contribution/reporting-an-issue (core) — Filing a TYPO3 Core Bug Report. When you write the title and the description of a core bug report, or fill in the new-issue form on forge.typo3.org — the report a patch's Resolves: trailer points at included.
@@ -1217,14 +1216,14 @@ From the fixture installation
                     },
                     {
                         "id": "any/writing/the-prose-a-patch-carries",
-                        "title": "The Prose a Patch Carries",
-                        "when": "Before you write the comments and docblocks of a patch somebody else reviews, and again before you hand the patch over. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.",
+                        "title": "The Prose a Patch Contains",
+                        "when": "Before you write the comments and docblocks of a patch somebody else reviews, and again before you submit the patch. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.",
                         "scope": "any",
                         "tool": "typo3_rule_lookup"
                     },
                     {
                         "id": "core/contribution/changelog",
-                        "title": "The Changelog Entry a Core Patch Owes",
+                        "title": "The Changelog Entry a Core Patch Needs",
                         "when": "When a core change adds, removes, deprecates or announces something an installation notices, and when a review asks for the entry.",
                         "scope": "core",
                         "tool": "typo3_rule_lookup"
@@ -1239,7 +1238,7 @@ From the fixture installation
                     {
                         "id": "core/contribution/committed-build-output",
                         "title": "The Build Output the Core Commits",
-                        "when": "When a change touches Build/Sources/TypeScript or Build/Sources/Sass together with the generated file below Resources/Public/ that belongs to it. The question is whether the committed file carries the source change, how you produce it after an edit or after a rebase of a chain, or what you do with a backport that came back with conflict markers in it. The checkGruntClean suite answers the first of those, but it stages the whole tree. So do not run it in a checkout with uncommitted work of your own.",
+                        "when": "When a change touches Build/Sources/TypeScript or Build/Sources/Sass together with the generated file below Resources/Public/ that belongs to it. The question is whether the committed file contains the source change, how you produce it after an edit or after a rebase of a chain, or what you do with a backport that came back with conflict markers in it. The checkGruntClean suite answers the first of those, but it stages the whole tree. So do not run it in a checkout with uncommitted work of your own.",
                         "scope": "core",
                         "tool": "typo3_rule_lookup"
                     },
@@ -1359,6 +1358,6 @@ From the fixture installation
                 "answeredBy": "packages",
                 "owed": [
                     "One of them runs PHPUnit, and its functional half stops before the first assertion where nothing gave it database credentials — an error that reads like a broken suite rather than like a missing setting. typo3_hint_lookup with id=project-extension-tests is what such a run needs: the variables, an account allowed to create one database per test class, and the interpreter it is run on.",
-                    "It is not an upgrade check: nothing else these extensions ship was read for a deprecation, and typo3_changelog_lookup is what answers that. typo3_extension_describe carries the same verdict beside everything one extension registers."
+                    "It is not an upgrade check: nothing else these extensions ship was read for a deprecation, and typo3_changelog_lookup is what answers that. typo3_extension_describe gives the same verdict beside everything one extension registers."
                 ]
             }

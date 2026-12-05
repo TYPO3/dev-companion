@@ -9,7 +9,7 @@ testedBy:
 
 # R-KNW-049 — A check that can pass without reading anything says so
 
-**A check whose file list comes from git carries, in the entry that offers it,
+**A check whose file list comes from git states, in the entry that offers it,
 the condition under which it inspects nothing and passes anyway.**
 
 `cglGit` and `cglHeaderGit` take the files of the last commit from
@@ -20,7 +20,7 @@ suite reports SUCCESS. A session that trusts it reports a standards check as
 passed after it ran none, and nothing in the output it keeps says otherwise.
 
 The condition goes in the same entry as the command. A caller reads one entry
-and gets one command. Nothing carries them from the entry that offers it to a
+and gets one command. Nothing moves them from the entry that offers it to a
 warning somewhere else in the corpus. Where an entry hands a check over without
 room for the condition, the command is the one that is true everywhere. The
 `checks` of a task intent are bare command strings. For coding standards that is

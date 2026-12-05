@@ -5,7 +5,7 @@ date: 2026-09-04
 status: confirmed
 coveredBy:
   - HintsTest::aCleanupOfOneNamedFileLeavesTheRepositoryItemsConditional
-  - HintsTest::aStatedChangeTypeNamesTheIntentThatOwnsIt
+  - HintsTest::aStatedChangeTypeNamesTheIntentThatCoversIt
   - HintsTest::namingASiteSetIsNotNamingASettingItDefines
 ---
 
@@ -29,7 +29,7 @@ prose beside a weak match and decides nothing.
 - The cleanup condition already excludes the call. *only if the task asks for
   the repository as a whole to be changed rather than reviewed, or for the
   findings of a review to be worked off*. `TaskIntents` reads it for nothing;
-  only a conditional match carries it into the answer.
+  only a conditional match puts it into the answer.
 - `feedback/2026-09-03-235330` is the same gap from the other side, and by words
   in the task text rather than by the change type. `site-setting` confirmed
   strong on a `Sets/` path and four items about the definition of a setting.
@@ -93,6 +93,6 @@ none of the four arrives. The feedback's second suggestion — mark the items th
 way the backend-UI ones are — is what a weak match already does.
 
 Two **Wrong if** had their measure and neither fired. A repository-wide cleanup
-still carries the six items, and each read change type still reaches its intent.
+still has the six items, and each read change type still reaches its intent.
 What remains is a caller whose own words say *clean up* on a scoped task, which
 gets the items bare and correctly so.

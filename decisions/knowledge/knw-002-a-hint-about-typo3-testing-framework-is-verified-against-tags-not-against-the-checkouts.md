@@ -9,8 +9,8 @@ revokedBy: D-KNW-106
 # D-KNW-002 — A hint about typo3/testing-framework is verified against tags, not against the checkouts
 
 **A hint whose subject is `typo3/testing-framework` stands verified against the
-tags that pair with the covered majors. Only what the core itself decides
-carries a range.**
+tags that pair with the covered majors. Only what the core itself decides has a
+range.**
 
 `project-extension-tests` is the first hint whose subject is not the core. The
 phpunit boilerplate, the environment variables, the extension-path resolution
@@ -22,8 +22,8 @@ package with its own release cycle that `.checkouts/` does not contain.
 - Verify it against the tags that pair with the covered majors, from a clone of
   the package repository. Those are 7.1.1 (v12), 8.3.3 (v13), 9.6.1 (v14) and
   `main` (v15). Leave the statements unbound where all four agree. Only what the
-  core itself decides carries a range: `SiteWriter` against `SiteConfiguration`,
-  and the site set that `setUpFrontendRootPage()` drops.
+  core itself decides has a range: `SiteWriter` against `SiteConfiguration`, and
+  the site set that `setUpFrontendRootPage()` drops.
 
 ## Assumed
 
@@ -36,7 +36,7 @@ package with its own release cycle that `.checkouts/` does not contain.
 
 - A testing-framework release changes one of them inside a major. Nothing here
   would notice: `bin/cli catalog:check` re-reads the core checkouts, and this
-  package is not one of them. The cheap fix is to teach that script the
+  package is not one of them. The simple fix is to teach that script the
   tag-to-major pairs. The honest alternative is to bind the statements to the
   package version instead of the TYPO3 one, which the hint format has no field
   for.
@@ -45,11 +45,11 @@ package with its own release cycle that `.checkouts/` does not contain.
 
 The command the **Wrong if** names closes the gap. The package sits beside the
 core checkouts, one worktree per pinned line. `catalog:check` derives the pairs
-from the pins again and reads the half of the statements that carries weight
-there. Nothing records the pairs, so a release inside a line arrives with the
-next update rather than with an entry somebody maintains. One that changes
-nothing relevant passes without a word, which is what separates a guard from a
-reminder to go and look. What no needle covers stays unguarded.
+from the pins again and reads the half of the statements that has weight there.
+Nothing records the pairs, so a release inside a line arrives with the next
+update rather than with an entry somebody maintains. One that changes nothing
+relevant passes without a word, which is what separates a guard from a reminder
+to go and look. What no needle covers stays unguarded.
 
 ## Revoked on 2026-08-01
 

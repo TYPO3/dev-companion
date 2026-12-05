@@ -31,7 +31,7 @@
     -->
     <project title="TYPO3 Dev Companion" copyright="© 2026 The TYPO3 Project — MIT licensed"/>
     <!--
-        The rail and the trail are the `toctree` each `index.rst` carries, which
+        The rail and the trail are the `toctree` each `index.rst` contains, which
         is what the corpus writes now that it can. `automatic-menu` stood here
         instead and derived the same thing from the directories, because the
         Markdown parser had no directive to say it with and marked every page an

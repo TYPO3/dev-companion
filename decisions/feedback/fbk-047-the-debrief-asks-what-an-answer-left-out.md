@@ -17,11 +17,11 @@ actually turned on gets no mention.
 
 ## Evidence
 
-- Of the ten bullets the prompt carried, six asked about the surface: skills
-  twice, calls, resources, names, errors. One asked what the session had to
-  establish elsewhere. That one ended "that this server should have answered".
-  That hands the scope judgement to a session that has read `doesNotCover` and
-  will drop exactly the results that say the boundary is wrong.
+- Of the ten bullets the prompt had, six asked about the surface: skills twice,
+  calls, resources, names, errors. One asked what the session had to establish
+  elsewhere. That one ended "that this server should have answered". That hands
+  the scope judgement to a session that has read `doesNotCover` and will drop
+  exactly the results that say the boundary is wrong.
 - The 29 open feedback on 2026-08-18: 17 `idea`, 6 `missing-knowledge`, 5
   `tool-gap`, 1 `bug`. The 404 in the archive: 140 `missing-knowledge`, 122
   `idea`, 64 `tool-gap`, 43 `bug`, 35 `wrong-answer`.
@@ -80,7 +80,7 @@ Two things it names fold into bullets rather than join as new ones, because what
 this entry rejected was a longer list. The round-trip bullet now asks for the
 walk and says what memory drops. A session that walked its own calls again found
 five where it remembered two. And the bullet about an answer that stopped one
-step short now carries a second read of the answers. The session read past a
+step short now has a second read of the answers. The session read past a
 strong-confidence answer while it was on the screen.
 
 What the feedback also shows is the boundary of a written list. Three results

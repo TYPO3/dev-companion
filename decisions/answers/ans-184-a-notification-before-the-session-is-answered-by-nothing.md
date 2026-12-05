@@ -18,7 +18,7 @@ connection has a session.**
 - **mcp/sdk v0.9.0**, released 2026-10-18. Its `StdioTransport` settles the era
   on the client's first request and serves `2026-07-28` beside the handshake.
   That is what `D-ANS-175` built ahead of it. php-sdk#537 closed in favour of
-  #546, #547 and #550, which the release carries.
+  #546, #547 and #550, which the release has.
 - **Tried on 2026-10-22.** The raise alone failed `composer stan`, because the
   old class lacked the new `$accessToken` parameter. With the SDK's transport in
   its place, one test failed:

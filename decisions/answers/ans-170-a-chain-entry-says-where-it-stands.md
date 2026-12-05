@@ -9,8 +9,8 @@ coveredBy:
 
 # D-ANS-170 — A chain entry says where it stands
 
-**Each chain entry of `typo3_gerrit_lookup` carries `place`: above, this or
-below. Whether a patch reaches the branches its `Releases:` names is one
+**Each chain entry of `typo3_gerrit_lookup` has `place`: above, this or below.
+Whether a patch reaches the branches its `Releases:` names is one
 `git merge-tree` per branch, which the Gerrit workflow page gives.**
 
 ## Evidence

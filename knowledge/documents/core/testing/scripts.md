@@ -42,8 +42,8 @@ CI=true ./Build/Scripts/runTests.sh -s functional -- typo3/sysext/impexp/Tests/F
 Frequently needed options:
 
 - `-d sqlite|mariadb|mysql|postgres` selects the database for `-s functional`
-  and for whichever installer suite the branch carries. sqlite is the default
-  and the fastest.
+  and for whichever installer suite the branch has. sqlite is the default and
+  the fastest.
 - `-a mysqli|pdo_mysql` selects the driver for mysql and mariadb.
 - `-i <version>` pins a database version, for example `-d mariadb -i 11.4`.
 - `-p <php minor>` selects the PHP version of the container.
@@ -120,10 +120,10 @@ back empty. The suite then reports SUCCESS after it read no file. `-s cgl` asks
 git nothing and works from either.
 
 The file header is a separate check. `-s cglHeader` runs php-cs-fixer over
-`Build/php-cs-fixer/header-comment.php`, and `-s cgl` carries no header rule at
-all. `-s cglHeaderGit` is its latest-commit form. It takes its file list from
-git the same way `-s cglGit` does. So from a git worktree it also reports
-SUCCESS after it read no file.
+`Build/php-cs-fixer/header-comment.php`, and `-s cgl` has no header rule at all.
+`-s cglHeaderGit` is its latest-commit form. It takes its file list from git the
+same way `-s cglGit` does. So from a git worktree it also reports SUCCESS after
+it read no file.
 
 ### Run PHPStan
 
@@ -145,7 +145,7 @@ Required for every changelog entry below
 ### Check and Normalize XLIFF
 
 An edit to a language file calls for two runs. One checks that the XLIFF is
-valid, and one normalizes its format. Then the diff carries no noise. Which
+valid, and one normalizes its format. Then the diff contains no noise. Which
 suites those are is a property of the branch, and some branches have neither.
 Ask `typo3_test_run_guide` with the `targetVersion` for the commands that exist
 on yours.
@@ -258,14 +258,14 @@ the same configuration as the failed script. For this message that is
 The third script is `spacesInPathsAndFilenames.sh`. It runs `find . -name "* *"`
 over the working directory, so it reads the file system rather than the commit.
 A git-ignored folder counts as much as a staged file. A Chromium profile below
-`.cache`, which carries `Crash Reports`, makes the hook print this:
+`.cache`, which contains `Crash Reports`, makes the hook print this:
 
 ```text
 >> ERROR: There are spaces in file or path names.
 ```
 
-That is about the folder and not about the commit. A fresh clone carries no
-ignored folder, so CI never sees it.
+That is about the folder and not about the commit. A fresh clone has no ignored
+folder, so CI never sees it.
 
 The walk grows with the working directory and not with the commit. Measured on
 2026-10-22 in a core checkout with 25 worktrees below an ignored `.worktrees/`.
@@ -275,13 +275,13 @@ last one below `.cache/`.
 
 A listed path is about the commit only where git tracks it.
 `git check-ignore -v <path>` names the rule that ignores a path.
-`git diff --cached --name-only` lists what the commit carries.
+`git diff --cached --name-only` lists what the commit contains.
 
 `git commit --no-verify` skips this hook and the `commit-msg` hook as well. The
 second one writes the `Change-Id`. So take it only on an amend of a commit that
-already carries one. Then run the checks of the hook in the container. From a
-normal checkout, that is `-s cglGit` and `-s cglHeaderGit`. From a worktree, it
-is `-s cgl -n` and `-s cglHeader -n`.
+already has one. Then run the checks of the hook in the container. From a normal
+checkout, that is `-s cglGit` and `-s cglHeaderGit`. From a worktree, it is
+`-s cgl -n` and `-s cglHeader -n`.
 
 `-s cgl` shows whether the guideline message the hook prints for
 `cglFixMyCommit.sh` is a real finding. Both suites run in the container on the

@@ -12,7 +12,7 @@ use TYPO3\DevCompanion\Knowledge\Versions;
 /**
  * Matched hints, as an answer.
  *
- * The hint lookup returns them as the answer and the task guide carries them
+ * The hint lookup returns them as the answer and the task guide includes them
  * inside a larger one. So the range beside a statement, the notice above a
  * core-scoped hint and the worked example under it stand once.
  */
@@ -94,7 +94,7 @@ final class MatchedHints
      * is a condition of a core patch and none of it is a condition of anything
      * in a project. That does not make it useless there, because a project that
      * builds a backend module wants exactly those rules. So the answer keeps
-     * them and says which of the two it hands over.
+     * them and says which of the two it gives.
      *
      * @param array<string, mixed> $hint
      */
@@ -144,7 +144,7 @@ final class MatchedHints
      * @param array<int, array<string, mixed>> $hints
      * @return array<int, string>
      */
-    public static function owed(array $hints, ?int $target): array
+    public static function due(array $hints, ?int $target): array
     {
         return array_values(array_intersect_key(self::examples($target), array_flip(array_column($hints, 'id'))));
     }

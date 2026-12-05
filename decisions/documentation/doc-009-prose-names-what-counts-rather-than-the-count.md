@@ -55,11 +55,11 @@ only numbers in `readme.md` are the covered majors, and the ones in `AGENTS.md`
 are thresholds and entry ids. Those are the 30 words `prose:check` counts, the
 80 columns `prose:format` wraps at, the ten lines a comment may spend on an
 entry. "34 files holding 120 hints" stands where it always did, as the example
-of the defect. Three tool descriptions carry a number and none of them counts
+of the defect. Three tool descriptions state a number and none of them counts
 anything that grows. `typo3_forge_lookup` says its limit stops at 50,
 `typo3_commit_message_guide` wraps a body at 72, and `typo3_flexform_lookup`
 names two TYPO3 majors.
 
-The second one was true too. `D-KNW-032` still carries the sweep it came from,
+The second one was true too. `D-KNW-032` still records the sweep it came from,
 66 hints to 120, a mean body from 297 words to 174. It stands dated and sourced
 where this entry says such a number belongs.

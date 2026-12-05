@@ -26,7 +26,7 @@ final class PinnedPackageTest extends TestCase
     #[Test]
     public function aPinThatNamesOneReleaseLineIsThatLine(): void
     {
-        // The harness pins the four covered branches carry today, and the
+        // The harness pins the four covered branches have today, and the
         // engine pins beside them. 12.4 reads Fluid 2, 13.4 reads 4, and the
         // two newest read 5.
         self::assertSame('8', PinnedPackage::line('^8.3.1'));

@@ -76,9 +76,9 @@ are two different requests. Only one of them is what a visitor gets.
 
 ## The Negative Control
 
-A page that carries the marker is also what a condition that matches everything
+A page that contains the marker is also what a condition that matches everything
 would produce. Only the pair of results is evidence. The page the condition must
-match carries the marker, and a page it must not match does not. Where the
+match contains the marker, and a page it must not match does not. Where the
 question is a repair rather than a rule, the pair is the same URL before and
 after. The marker is first absent and then present. One green run on its own
 establishes nothing.

@@ -15,7 +15,7 @@ use TYPO3\DevCompanion\Paths;
  */
 final class TestSuiteHints
 {
-    /** Generic words that appear in task descriptions but carry no suite signal. */
+    /** Generic words that appear in task descriptions but give no suite signal. */
     private const STOPWORDS = [
         'the', 'and', 'for', 'with', 'add', 'new', 'change', 'changes', 'update',
         'fix', 'fixes', 'core', 'typo3', 'file', 'files', 'code', 'support',
@@ -45,8 +45,8 @@ final class TestSuiteHints
                 // two questions (`D-AUD-009`).
                 'preconditions' => array_map('strval', $invocation['preconditions'] ?? []),
                 // The one note that is about lost work rather than about a
-                // failed run. Kept apart so the brief that hands over a command
-                // can carry it too, `D-ANS-145`.
+                // failed run. Kept apart so the brief that passes on a command
+                // can include it too, `D-ANS-145`.
                 'beforeYouRun' => (string) ($invocation['beforeYouRun'] ?? ''),
                 'notes' => array_map('strval', $invocation['notes'] ?? []),
                 'options' => array_map(static fn(array $o): array => [
@@ -137,7 +137,7 @@ final class TestSuiteHints
      * The suites any change in one of these domains runs, whatever the task
      * says about itself.
      *
-     * This is what the hints used to carry as a `checks` list on every entry.
+     * This is what the hints used to contain as a `checks` list on every entry.
      * Twenty-eight of them named nothing but the functional suite and phpstan,
      * which is not a property of the subject but of its domain. Declared once
      * here, a task in a domain gets them without a matcher. None has to

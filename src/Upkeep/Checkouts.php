@@ -36,14 +36,14 @@ final class Checkouts
     }
 
     /**
-     * What a checkout carries that `checkouts:update` did not put there, an
+     * What a checkout contains that `checkouts:update` did not put there, an
      * ignored directory collapsed to the one entry git reports it as.
      *
      * `--ignored` is the whole of it. The core's own `.gitignore` covers
      * everything `composer install` writes into a core checkout. So a plain
      * status calls such a tree clean while the console it installed answers. A
      * git that cannot answer reports nothing rather than a difference. The
-     * question is what the tree carries, and "not a checkout at all" is not an
+     * question is what the tree contains, and "not a checkout at all" is not an
      * answer to it.
      *
      * @return array<int, string>
@@ -55,15 +55,15 @@ final class Checkouts
             return [];
         }
 
-        $carried = [];
+        $extra = [];
         foreach (explode("\n", $said) as $line) {
             // Two status letters and a space, and the path after them.
             if (strlen($line) > 3) {
-                $carried[] = trim(substr($line, 3));
+                $extra[] = trim(substr($line, 3));
             }
         }
 
-        return $carried;
+        return $extra;
     }
 
     /**

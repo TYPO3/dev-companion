@@ -35,7 +35,7 @@ consistent with the rule.
   source (or switch source to en and add de.xlf)". The second is the convention
   and the first is not, and the hint separates them nowhere.
 - The TYPO3 claim is true, read in `.checkouts/14.3`. Every core source file
-  under `Resources/Private/Language/` carries no prefix and declares
+  under `Resources/Private/Language/` has no prefix and declares
   `source-language="en"`. Locale-prefixed files exist for de, fr, da, ru and
   others; the only `en.`-prefixed XLF in the tree is a Fluid test fixture.
 - Adding an `en.`-prefixed file does not correct the defect. `LabelFileResolver`
@@ -43,7 +43,7 @@ consistent with the rule.
   sets `default` as the fallback of every locale. The German labels still
   surface wherever a locale has no translation of its own.
 - The correction has a shape to state. A translation file declares
-  `source-language="en" target-language="de"`, and each unit carries the English
+  `source-language="en" target-language="de"`, and each unit has the English
   `<source>` beside the German `<target>` under the id the source file already
   uses.
 - `typo3_extension_describe` is not the gap. It reports the `source-language`
@@ -91,4 +91,4 @@ cleared, since that session named the file in its own call.
 What the audit reports instead is the other direction of the same rule. The
 correction says what a translation file declares and never what one without the
 declaration does. So nothing in it fires on a file that is already wrong. That
-is a gap rather than a wording failure, and `D-KNW-050` carries it.
+is a gap rather than a wording failure, and `D-KNW-050` has it.

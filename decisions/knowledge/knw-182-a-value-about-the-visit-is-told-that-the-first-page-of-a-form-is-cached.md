@@ -34,16 +34,16 @@ page renders once per page-cache entry, and what that does to the honeypot.**
   measured.
 - `FormRuntime::renderHoneypot()` writes the random name into the frontend
   session, and `initializeHoneypotFromRequest()` reads it back on submit. The
-  same code stands in all four checkouts. A cache hit writes no session entry,
-  so the submit adds no validator.
+  same code is in all four checkouts. A cache hit writes no session entry, so
+  the submit adds no validator.
 
 ## Decided
 
 - Closed on the spot under `D-FBK-052`. The checkouts contain the evidence, and
   no contract moves.
-- The prefill statement carries the cache, the fix and the missing symptom. The
-  fact sits where the reader decides on the listener, and not only in the
-  statement about a changed definition.
+- The prefill statement has the cache, the fix and the missing symptom. The fact
+  sits where the reader decides on the listener, and not only in the statement
+  about a changed definition.
 - The honeypot statement has no bound, because its code is the same on every
   covered line.
 

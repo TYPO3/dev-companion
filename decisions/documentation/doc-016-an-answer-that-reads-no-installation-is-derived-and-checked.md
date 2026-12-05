@@ -64,11 +64,11 @@ there was a derivation nobody checked.
   answer. A page that claims a check behind it would then show this repository's
   fixture where a reader expects TYPO3.
 - Rejected: the fixture as `tools:record`'s primary root, which is the answer
-  this card went back with on 2026-08-04. It buys the same check for the whole
-  surface and pays with every real answer on it. The two calls above are what
-  that reads like, and `D-DOC-012`'s first **Wrong if** is the entry that
-  already names the cost. Put back to the maintainer with the measurement, the
-  answer was to check what is derivable and keep the rest recorded.
+  this card went back with on 2026-08-04. It gives the same check for the whole
+  surface and costs every real answer on it. The two calls above are what that
+  reads like, and `D-DOC-012`'s first **Wrong if** is the entry that already
+  names the cost. Put back to the maintainer with the measurement, the answer
+  was to check what is derivable and keep the rest recorded.
 - Rejected: the set read off `answersFrom()`. `typo3_test_run_guide` and
   `typo3_script_lookup` declare `knowledge` alone and still moved with the root,
   because `Scope` asks the installation which repository the session is in. A
@@ -93,9 +93,9 @@ there was a derivation nobody checked.
 ## Wrong if
 
 - A derived tool starts to read the installation and the test stays green,
-  because the variant root has nothing of the kind it reads. It carries a
-  package, a stylesheet and a changelog for exactly that reason. A new kind of
-  read needs a new thing in it before the measure means anything again.
+  because the variant root has nothing of the kind it reads. It has a package, a
+  stylesheet and a changelog for exactly that reason. A new kind of read needs a
+  new thing in it before the measure means anything again.
 - A caller on another major takes a derived page for their answer. Each one
   states the version of its derivation in its first sentence and nothing else
   says it.

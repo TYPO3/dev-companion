@@ -39,7 +39,7 @@ bare name answers the same as a server that is not connected.
 ## Decided
 
 - **The check is where the sentence goes**, because that is where the empty
-  result turns into an absence. The report names it as the half that carries the
+  result turns into an absence. The report names it as the half that has the
   weight.
 - **Against the report's other half**, the initialize instructions, on a
   measurement rather than on judgement. They run to 1948 characters, and to 2033
@@ -70,8 +70,8 @@ bare name answers the same as a server that is not connected.
 
 ## Since then
 
-The check carries it as of 2026-08-28, in the bullet above the one that stops
-the workflow. A client may carry this server's name in each tool's. So a session
+The check has it as of 2026-08-28, in the bullet above the one that stops the
+workflow. A client may have this server's name in each tool's. So a session
 repeats an empty search for the bare name under the qualified form. Only then
 does it read it as an answer about the server.
 `SkillTest::theBaseFixesTheOrderEveryTaskStartsIn` checks the sentence.

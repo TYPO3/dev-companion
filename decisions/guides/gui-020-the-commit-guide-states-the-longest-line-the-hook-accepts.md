@@ -5,7 +5,7 @@ date: 2026-08-26
 status: open
 coveredBy:
   - CommitMessageGuideTest::theCoreAnswerNamesWhereTheHooksLengthBoundaryRuns
-  - CommitMessageGuideTest::theOverlongLineCheckCarriesTheBoundaryItself
+  - CommitMessageGuideTest::theOverlongLineCheckNamesTheBoundaryItself
   - CommitMessageTest::aCoreBodyWrapsOneColumnUnderTheHookAndAProjectBodyAtIt
 ---
 
@@ -80,8 +80,8 @@ boundary at all.
 ## Assumed
 
 - The hook a contributor has installed is `Build/git-hooks/commit-msg` from the
-  checkout. `D-GUI-003` carries that assumption and why nothing here can read
-  the installed copy; this rests on it unchanged.
+  checkout. `D-GUI-003` states that assumption and why nothing here can read the
+  installed copy; this rests on it unchanged.
 - The hook is the only thing that measures a line. Gerrit's own server-side
   validation was not read, and nothing in the checkout describes it.
 

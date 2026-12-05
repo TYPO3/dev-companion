@@ -51,7 +51,7 @@ than silent.
   implements an entry writes it, so every open decision is already in the code.
   `open` says nobody has been back to the **Wrong if**. `confirmed` rather than
   `tested`, because several of these readings are readings rather than runs.
-- The status names the last dated line. An entry may carry several, and what a
+- The status names the last dated line. An entry may have several, and what a
   reader relies on is the latest.
 - `Covered by` is optional. Most entries here are about process and nothing runs
   over them. A required field would have said "nothing" on two thirds of the
@@ -68,9 +68,9 @@ than silent.
 - The body is `## Evidence`, `## Decided`, `## Assumed`, `## Wrong if`,
   `## Covered by` and a dated section per later visit, each with bullets. It was
   a flat list of bullets with a bold label each, and the label repeated.
-  Measured over the 56 entries, `Decided` carries more than one item on 25 of
-  the 53 that have it. `Assumed` does on 22 of 49, up to seven in one entry. A
-  section says the word once. The dated sections carry prose instead of bullets,
+  Measured over the 56 entries, `Decided` has more than one item on 25 of the 53
+  that have it. `Assumed` does on 22 of 49, up to seven in one entry. A section
+  says the word once. The dated sections contain prose instead of bullets,
   because each is an account of one visit rather than a list.
 - `Covered by` is a list, one test per line, rather than a comma-separated
   sentence. A check reads it, and a list is what it is.
@@ -84,7 +84,7 @@ than silent.
   instead. The word is stronger than `corrected` was, and that is the point, but
   it is also the failure mode.
 - The 56 entries survived a rewrite by script: bullets to sections, re-wrapped
-  to 79 columns and sentence-cased where the label had carried the capital. The
+  to 79 columns and sentence-cased where the label had had the capital. The
   re-wrap broke 30 code spans across lines before a second pass made a span
   unbreakable. `D-DOC-001` is the entry against that, and nothing would have
   failed on it. `bin/cli decisions:check` checks the shape and `ProseTest` the
@@ -105,7 +105,7 @@ than silent.
 The second **Wrong if** has its answer and sessions maintain the crossing.
 `restsOn` stood on eleven entries and stands on 108 of 222 requirements, so the
 report reads what stands recorded rather than stays empty. The three states
-carry the corpus, and 33 of the 39 revoked entries name a successor. The first
+cover the corpus, and 33 of the 39 revoked entries name a successor. The first
 **Wrong if** is a judgement per entry rather than a sweep. Nobody has reached
 for a fourth word, and the six revocations that name no successor are the
 nearest thing to the shape.

@@ -5,7 +5,7 @@ date: 2026-08-27
 status: confirmed
 restsOn: [D-KNW-129]
 coveredBy:
-  - KnowledgeTest::aPatchSetOnSomebodyElsesChangeSaysWhatItOwesThatAuthor
+  - KnowledgeTest::aPatchSetOnSomebodyElsesChangeSaysWhatItMustGiveThatAuthor
 ---
 
 # D-KNW-131 — The author of a change survives every amend somebody else makes
@@ -50,4 +50,4 @@ line already says correctly.
 ## Confirmed on 2026-08-27
 
 The maintainer settled it the day the route came, before the merge of the branch
-that carries it. So nothing shipped under the read it replaced.
+that has it. So nothing shipped under the read it replaced.

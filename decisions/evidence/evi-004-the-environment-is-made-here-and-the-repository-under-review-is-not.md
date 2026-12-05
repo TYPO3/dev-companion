@@ -40,7 +40,7 @@ stays named in `todo/reference/`.
   `site:list`, `language:domain:search`, `debug:backend:modules` and
   `fluid:namespaces` all answered through `Typo3Cli`. It ran in 27 seconds on a
   warm Composer cache and a few minutes on a cold one.
-- The base distribution does not require `typo3/cms-lowlevel`, which carries
+- The base distribution does not require `typo3/cms-lowlevel`, which contains
   `language:domain:search` and `configuration:show`. `scenarios/readme.md`
   defines `E-SITE` by that first command, so a plain base distribution is not
   one.
@@ -50,8 +50,8 @@ stays named in `todo/reference/`.
   and the setup dies on the type. Nothing in the option's definition says so.
 - `bin/cli checkouts:update` is the precedent the cost stood against: in the
   ignore list, made by one command, re-fetchable at any time. An installation is
-  not cheap in the same way. That is why the build runs on demand rather than by
-  `todo:claim` the way a checkout link does.
+  not as quick to make in the same way. That is why the build runs on demand
+  rather than by `todo:claim` the way a checkout link does.
 
 ## Decided
 
@@ -82,8 +82,8 @@ stays named in `todo/reference/`.
 - Rejected: clones of the three extension checkouts at pinned revisions, the way
   the core has clones. It would work, and it would make this repository assert a
   revision of somebody else's repository. That includes the `--single-branch`
-  constraint the `news` checkout carries, which one `git fetch` by a later
-  session would end in silence.
+  constraint the `news` checkout has, which one `git fetch` by a later session
+  would end in silence.
 - Rejected: one environment shared across worktrees by symlink, as `.checkouts/`
   is. That one is for reads; this one has a database two sessions would write at
   once.

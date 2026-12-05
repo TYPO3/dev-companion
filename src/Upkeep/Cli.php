@@ -186,7 +186,7 @@ final class Cli
     /**
      * Where a command writes what went wrong, which is not where it writes its
      * answer. A check prints its problems here and its count on stdout, so the
-     * count survives a pipe that carries the problems away.
+     * count survives a pipe that takes the problems away.
      */
     public static function errors(OutputInterface $output): OutputInterface
     {

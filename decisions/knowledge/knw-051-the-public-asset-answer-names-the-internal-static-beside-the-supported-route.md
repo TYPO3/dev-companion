@@ -29,7 +29,7 @@ current API. One line above the signature the docblock reads
   `getSystemResourceUri` occurred nowhere in the answer.
 - The TYPO3 claim, read in `.checkouts/14.3` and `.checkouts/main`.
   `PathUtility::getSystemResourceUri()` is at `Classes/Utility/PathUtility.php`
-  line 135 on 14.3 and line 93 on `main`. It carries the same docblock on both:
+  line 135 on 14.3 and line 93 on `main`. It has the same docblock on both:
   `@internal Will be removed (or made private) before v14 LTS release`. It is
   four lines of body that call the factory and the publisher.
 - The feedback's premise fails on the half that decides it. It reports the
@@ -82,10 +82,10 @@ current API. One line above the signature the docblock reads
   finding rather than a shorthand.
 - Both contain no version number, no changelog id and no count, which is what
   `HintsTest::noHintStatesSomethingThatOnlyAppliesOnOneBranch` limits a hint to.
-  The band carries the branch and the sentence has to read the same on all of
-  them. "The next major has removed it" and "before this major reaches LTS" are
-  what that leaves. They are the reason a writer could not simply put the
-  deprecation into the sentence that was already there.
+  The band has the branch and the sentence has to read the same on all of them.
+  "The next major has removed it" and "before this major reaches LTS" are what
+  that leaves. They are the reason a writer could not simply put the deprecation
+  into the sentence that was already there.
 - The `getPublicResourceWebPath()` statement moves from `until: 14` to
   `until: 13`. On 13 it is what computes such a URL; on 14 the sentence above
   replaces it. A hint that names a deprecated method as current on the version
@@ -95,22 +95,23 @@ current API. One line above the signature the docblock reads
   A session arrives at this hint after it found the method in the class. A hint
   that is silent about it leaves what the class suggested in place. That is the
   shape of
-  [`D-KNW-043`](knw-043-a-rule-carries-the-strength-of-its-claim-and-its-source.md)
+  [`D-KNW-043`](knw-043-a-rule-has-the-strength-of-its-claim-and-its-source.md)
   read from the other side. There the corpus flattened two neighbour APIs into
   one strength, here it stated one and said nothing about the third.
 - This entry inverts the general rule the feedback proposed rather than adopts
   it. It asked that a hint state every supported alternative. This case shows
   that the reader's ambiguity is not *which of two supported routes*. It is
-  *this one compiles and works, am I allowed to call it*. So what a hint owes is
-  the entry points that are **not** for a caller, with the mark they carry.
+  *this one compiles and works, am I allowed to call it*. So what a hint must
+  give is the entry points that are **not** for a caller, with the mark they
+  have.
 - The hint names the three classes the route injects with their namespace,
   against the migration example that imports them from one they are not in.
 - `appliesTo` gains `PathUtility`, `getSystemResourceUri` and
   `getPublicResourceWebPath` — `R-KNW-002`, the subject asked about in the words
   of the API. The second of those reached this hint from no query before.
 - This commit archives the feedback and deletes its card. Nothing here needed a
-  lookup beyond the checkouts the ladder already owes a feedback that makes a
-  claim about TYPO3. It touches no schema, tool or skill contract.
+  lookup beyond the checkouts the ladder already requires for a feedback that
+  makes a claim about TYPO3. It touches no schema, tool or skill contract.
 - Not decided here: whether a call to `@internal` core API should be a named
   finding class in `typo3-extension-conformance`. `@internal` occurs in no skill
   under `skills/`, so nothing explains the mark to the reviewer today. But that
@@ -118,7 +119,7 @@ current API. One line above the signature the docblock reads
   it. It stays for the card that reaches the skill.
 - Not folded in either: the identifier lookup `feedback/2026-08-03-164805`
   proposes. It would have surfaced this docblock in one call, and it is a
-  capability rather than a wording fix; its own card carries it.
+  capability rather than a wording fix; its own card has it.
 
 ## Assumed
 
@@ -137,7 +138,7 @@ current API. One line above the signature the docblock reads
 
 - v14 LTS ships with `getSystemResourceUri()` public and the `@internal` gone.
   The statement then describes a boundary that closed, and an extension that
-  calls it was never a finding. The hint owes a `since`/`until` rather than a
+  calls it was never a finding. The hint needs a `since`/`until` rather than a
   correction, and the docblock's own wording makes this the likeliest failure.
 - A session reads the new statements and still reports the call as conformant,
   or still goes to `PathUtility` to decide. The wording was then not the gap.

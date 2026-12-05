@@ -11,7 +11,7 @@ coveredBy:
 # D-KNW-013 — This repository's own sentence is reworded rather than indexed
 
 **The conformance checklist's quality surface now names the test suite and the
-supported TYPO3 versions it runs on. `extension-repository-layout` carries
+supported TYPO3 versions it runs on. `extension-repository-layout` has
 `supported TYPO3 version` and `cross-version`. No sixth domain keyword joined.**
 
 `D-KNW-009`'s first **Wrong if** asked what to do when a test question still
@@ -36,12 +36,12 @@ cross-version testing", a package no covered line ships.
   same corpus with a diff against the same baseline.
 - **A phrase in `Domains::KEYWORDS[PHP]`** for that sentence can only be the
   bare `test`, so that is what the measure covered. It moves three texts and
-  buys nothing. The checklist query gains the PHP domain and still reaches
+  gains nothing. The checklist query gains the PHP domain and still reaches
   neither test hint. "browser tests for the site package" loses
   `extension-repository-layout` from its answer and gains
   `sitepackage-initial-content`. The reweigh `D-KNW-009` rejected it for is
   smaller than it was, since `test coverage` is in the vocabulary now and
-  `SKILL-01` no longer moves. The keyword still pays for nothing.
+  `SKILL-01` no longer moves. The keyword still gains nothing.
 - **A statement about the supported range in `project-extension-tests`** moves
   nothing at all: none of the 107 texts, and neither of the two queries. It is a
   second copy of a statement the corpus already has, and reach is not what it
@@ -51,9 +51,9 @@ cross-version testing", a package no covered line ships.
   the rule. `EXT-05` leads with the matrix rule and still returns the harness
   hint. It reads "wire them into our GitHub Actions so every pull request runs
   them against all supported TYPO3 versions". "does the test suite cover every
-  supported TYPO3 version" earns it at `appliesTo(23)` instead of reaches it
+  supported TYPO3 version" puts it at `appliesTo(23)` instead of reaches it
   text-only in second place. Nothing else in the corpus moves.
-- Any pattern with a form of the word *test* costs more than it buys. Three of
+- Any pattern with a form of the word *test* costs more than it gains. Three of
   them, `cross-version testing`, `test matrix`, `CI matrix`, lift the hint's
   whole `appliesTo` field against every test query. "how do I test my extension"
   then leads with a layout hint on a score tie that the title breaks. The two
@@ -70,9 +70,9 @@ cross-version testing", a package no covered line ships.
 
 - The sentence got a rewrite rather than an index. A surface as one bare noun is
   what made the query unanswerable. A wider vocabulary to meet a word this
-  repository chose pays for its own phrase twice. The keyword lists get longer
-  and the sentence stays vague. The Quality surface is the suite *and* the
-  versions it runs on, which is the half the feedback's audit never asked about.
+  repository chose costs its own phrase twice. The keyword lists get longer and
+  the sentence stays vague. The Quality surface is the suite *and* the versions
+  it runs on, which is the half the feedback's audit never asked about.
 - `D-KNW-009`'s **Decided** is true and is what the two halves are. The
   checklist sentence is the domain hop, the two patterns are the hint hop, and
   neither reaches the rule without the other.
@@ -80,8 +80,8 @@ cross-version testing", a package no covered line ships.
   the same measurement that kept it out before.
 - No second statement of the range rule in `project-extension-tests`. Where a
   rule lives is a corpus question and this one has its answer. The matrix
-  belongs with the repository whose lock file it stands in for. A copy that
-  moves no query is only a second thing to keep true.
+  belongs with the repository whose lock file it replaces. A copy that moves no
+  query is only a second thing to keep true.
 
 ## Assumed
 

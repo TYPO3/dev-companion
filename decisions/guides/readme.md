@@ -6,9 +6,9 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 
 - [`D-GUI-037`][D-GUI-037] — A core body names no path, and the check says so · 2026-11-24
 - [`D-GUI-035`][D-GUI-035] — A brief opens on the hint its confirmed intent names first · 2026-10-28
-- [`D-GUI-036`][D-GUI-036] — A brief carries a hint for each path before a second for any · 2026-10-28
-- [`D-GUI-033`][D-GUI-033] — A hint the brief names by id is carried or listed as left out · 2026-10-26
-- [`D-GUI-034`][D-GUI-034] — A sitepackage brief owes a rendered page per layout · 2026-10-26
+- [`D-GUI-036`][D-GUI-036] — A brief contains a hint for each path before a second for any · 2026-10-28
+- [`D-GUI-033`][D-GUI-033] — A hint the brief names by id is included or listed as left out · 2026-10-26
+- [`D-GUI-034`][D-GUI-034] — A sitepackage brief needs a rendered page per layout · 2026-10-26
 - [`D-GUI-031`][D-GUI-031] — Translation beside record localization is no label work · 2026-10-21
 - [`D-GUI-032`][D-GUI-032] — A test path the checkout does not have is named before the run · 2026-10-21
 - [`D-GUI-029`][D-GUI-029] — A commit body is the decision in one or two sentences · 2026-10-15
@@ -18,7 +18,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-GUI-026`][D-GUI-026] — The commit body is prose, and the check says so · 2026-09-02
 - [`D-GUI-025`][D-GUI-025] — A checklist item says that it does not decide everything · 2026-09-01
 - [`D-GUI-024`][D-GUI-024] — The intent that states an obligation names the page discharging it · 2026-08-28
-- [`D-GUI-021`][D-GUI-021] — The subject a draft carries is the summary the caller wrote · 2026-08-27
+- [`D-GUI-021`][D-GUI-021] — The subject a draft contains is the summary the caller wrote · 2026-08-27
 - [`D-GUI-022`][D-GUI-022] — The paths a brief is composed from name a subsystem rather than a diff · 2026-08-27
 - [`D-GUI-023`][D-GUI-023] — A checklist item names the call that can answer it · 2026-08-27
 - [`D-GUI-019`][D-GUI-019] — The audit brief names the lookup that reads a configuration default · 2026-08-26
@@ -26,9 +26,9 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-GUI-017`][D-GUI-017] — An issue the caller passed is written in either workflow · 2026-08-21
 - [`D-GUI-018`][D-GUI-018] — Keeping a package on the majors it declares is an intent · 2026-08-21
 - [`D-GUI-015`][D-GUI-015] — A case's own prompt reaches less than the brief · 2026-08-19
-- [`D-GUI-016`][D-GUI-016] — The brief carries its hints whether or not it names a skill · 2026-08-19
+- [`D-GUI-016`][D-GUI-016] — The brief contains its hints whether or not it names a skill · 2026-08-19
 - [`D-GUI-012`][D-GUI-012] — The brief names the guide the recognized work belongs to · 2026-08-18
-- [`D-GUI-013`][D-GUI-013] — The brief names the sweep a change owes · 2026-08-18
+- [`D-GUI-013`][D-GUI-013] — The brief names the sweep a change needs · 2026-08-18
 - [`D-GUI-014`][D-GUI-014] — Looking at a change is an intent of its own · 2026-08-18
 - [`D-GUI-011`][D-GUI-011] — Reviewing a report against code is a change type of its own · 2026-08-08
 - [`D-GUI-009`][D-GUI-009] — A stated change type keeps the skeleton · 2026-08-04
@@ -37,15 +37,15 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-GUI-004`][D-GUI-004] — A review brief states the removal surface rather than matching it · 2026-08-03
 - [`D-GUI-005`][D-GUI-005] — The product premise is one statement on every brief · 2026-08-03
 - [`D-GUI-006`][D-GUI-006] — A task that changes nothing is a change type of its own · 2026-08-03
-- [`D-GUI-007`][D-GUI-007] — The brief carries a selection of the hints and says whose they are · 2026-08-03
+- [`D-GUI-007`][D-GUI-007] — The brief contains a selection of the hints and says whose they are · 2026-08-03
 - [`D-GUI-008`][D-GUI-008] — Operating an installation is a change type of its own · 2026-08-03
 - [`D-GUI-001`][D-GUI-001] — A missing release target becomes a placeholder, not `main` · 2026-07-29
 
 [D-GUI-037]: gui-037-a-core-body-names-no-path-and-the-check-says-so.md
 [D-GUI-035]: gui-035-a-brief-opens-on-the-hint-its-confirmed-intent-names-first.md
-[D-GUI-036]: gui-036-a-brief-carries-a-hint-for-each-path-before-a-second-for-any.md
-[D-GUI-033]: gui-033-a-hint-the-brief-names-by-id-is-carried-or-listed-as-left-out.md
-[D-GUI-034]: gui-034-a-sitepackage-brief-owes-a-rendered-page-per-layout.md
+[D-GUI-036]: gui-036-a-brief-contains-a-hint-for-each-path-before-a-second-for-any.md
+[D-GUI-033]: gui-033-a-hint-the-brief-names-by-id-is-included-or-listed-as-left-out.md
+[D-GUI-034]: gui-034-a-sitepackage-brief-needs-a-rendered-page-per-layout.md
 [D-GUI-031]: gui-031-translation-beside-record-localization-is-no-label-work.md
 [D-GUI-032]: gui-032-a-test-path-the-checkout-does-not-have-is-named-before-the-run.md
 [D-GUI-029]: gui-029-a-commit-body-is-the-decision-in-one-or-two-sentences.md
@@ -55,7 +55,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-GUI-026]: gui-026-the-commit-body-is-prose-and-the-check-says-so.md
 [D-GUI-025]: gui-025-a-checklist-item-says-that-it-does-not-decide-everything.md
 [D-GUI-024]: gui-024-the-intent-that-states-an-obligation-names-the-page-discharging-it.md
-[D-GUI-021]: gui-021-the-subject-a-draft-carries-is-the-summary-the-caller-wrote.md
+[D-GUI-021]: gui-021-the-subject-a-draft-contains-is-the-summary-the-caller-wrote.md
 [D-GUI-022]: gui-022-the-paths-a-brief-is-composed-from-name-a-subsystem-rather-than-a-diff.md
 [D-GUI-023]: gui-023-a-checklist-item-names-the-call-that-can-answer-it.md
 [D-GUI-019]: gui-019-the-audit-brief-names-the-lookup-that-reads-a-configuration-default.md
@@ -63,9 +63,9 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-GUI-017]: gui-017-an-issue-the-caller-passed-is-written-in-either-workflow.md
 [D-GUI-018]: gui-018-keeping-a-package-on-the-majors-it-declares-is-an-intent.md
 [D-GUI-015]: gui-015-a-cases-own-prompt-reaches-less-than-the-brief.md
-[D-GUI-016]: gui-016-the-brief-carries-its-hints-whether-or-not-it-names-a-skill.md
+[D-GUI-016]: gui-016-the-brief-contains-its-hints-whether-or-not-it-names-a-skill.md
 [D-GUI-012]: gui-012-the-brief-names-the-guide-the-recognized-work-belongs-to.md
-[D-GUI-013]: gui-013-the-brief-names-the-sweep-a-change-owes.md
+[D-GUI-013]: gui-013-the-brief-names-the-sweep-a-change-needs.md
 [D-GUI-014]: gui-014-looking-at-a-change-is-an-intent-of-its-own.md
 [D-GUI-011]: gui-011-reviewing-a-report-against-code-is-a-change-type-of-its-own.md
 [D-GUI-009]: gui-009-a-stated-change-type-keeps-the-skeleton.md
@@ -74,7 +74,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-GUI-004]: gui-004-a-review-brief-states-the-removal-surface-rather-than-matching-it.md
 [D-GUI-005]: gui-005-the-product-premise-is-one-statement-on-every-brief.md
 [D-GUI-006]: gui-006-a-task-that-changes-nothing-is-a-change-type-of-its-own.md
-[D-GUI-007]: gui-007-the-brief-carries-a-selection-of-the-hints-and-says-whose-they-are.md
+[D-GUI-007]: gui-007-the-brief-contains-a-selection-of-the-hints-and-says-whose-they-are.md
 [D-GUI-008]: gui-008-operating-an-installation-is-a-change-type-of-its-own.md
 [D-GUI-001]: gui-001-a-missing-release-target-becomes-a-placeholder-not-main.md
 

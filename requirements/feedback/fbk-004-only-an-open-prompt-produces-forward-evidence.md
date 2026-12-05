@@ -15,14 +15,14 @@ implementation shape produces forward evidence.**
 
 Those are the open forward reviews in `scenarios/forward/`, one per working
 context, and they are the only cases with a recorded run. A case that names its
-own task shape lives in `scenarios/contracts/`. It carries a contract state
-instead of a mark, and a session prints it for inspection rather than runs it.
-Either kind is one file with one prompt, so a judgment cannot be about a prompt
-nobody can identify. The environment a prompt names is a kind of working
-directory rather than one installation on somebody's machine. Which checkout
-plays it belongs in `todo/reference/`. No run settles a contract state. So every
-case names the tests that check it, or says that something is untested, and a
-test it names has to exist.
+own task shape lives in `scenarios/contracts/`. It has a contract state instead
+of a mark, and a session prints it for inspection rather than runs it. Either
+kind is one file with one prompt, so a judgment cannot be about a prompt nobody
+can identify. The environment a prompt names is a kind of working directory
+rather than one installation on somebody's machine. Which checkout plays it
+belongs in `todo/reference/`. No run settles a contract state. So every case
+names the tests that check it, or says that something is untested, and a test it
+names has to exist.
 
 ## From
 

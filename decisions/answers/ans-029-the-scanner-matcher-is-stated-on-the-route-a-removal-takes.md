@@ -34,23 +34,22 @@ the matcher. The corpus does state the matcher. It states it under
   the section that names `Configuration/ExtensionScanner/Php/`. Reachability was
   never the failure.
 - The section a breaking change reaches names no matcher. The `breaking` intent
-  of `knowledge/task-intents.json` carries
+  of `knowledge/task-intents.json` has
   `rulesQuery: "breaking change changelog"`, which `TaskIntents::rules()` puts
   through `Documents::search` at `src/Knowledge/TaskIntents.php:168`. Run today
   that query returns `## Breaking Changes`, `## Changelog Files`,
   `## Review Readiness` and `## Summary Line`. None of the four mentions the
   extension scanner.
-- The rule exists on one route and carries a hedge there. The same intent
-  matches on `remove public` and `removed public`, its checklist says "consider
-  an extension scanner matcher", and its checks carry
-  `checkExtensionScannerRst`. A caller who reaches `typo3_task_guide` with a
-  task text that names a removal gets that much; a caller who asks
-  `typo3_rule_lookup` gets none of it.
+- The rule exists on one route and has a hedge there. The same intent matches on
+  `remove public` and `removed public`, its checklist says "consider an
+  extension scanner matcher", and its checks have `checkExtensionScannerRst`. A
+  caller who reaches `typo3_task_guide` with a task text that names a removal
+  gets that much; a caller who asks `typo3_rule_lookup` gets none of it.
 - The feedback's claim about TYPO3 is true, read in `.checkouts/main`.
   `typo3/sysext/core/Documentation/Changelog/13.0/Breaking-101955-RemovedPublicMethodsRelatedToImageGeneration.rst`
   is there, and
   `typo3/sysext/install/Configuration/ExtensionScanner/Php/MethodCallMatcher.php:5969`
-  carries `TYPO3\CMS\Core\Imaging\GraphicalFunctions->getTemporaryImageWithText`
+  has `TYPO3\CMS\Core\Imaging\GraphicalFunctions->getTemporaryImageWithText`
   with that file as its only `restFiles` entry.
 - The lookup the feedback asks for answers already. `typo3_changelog_lookup`
   with `type: breaking` and the query "removed public methods image generation",
@@ -76,7 +75,7 @@ the matcher. The corpus does state the matcher. It states it under
   `typo3_changelog_lookup` both returns that tag and reads it out in the same
   answer.
 - This entry does not name what the work has to establish. That is whether a
-  removal owes a matcher entry or only admits one, and which matcher file a
+  removal needs a matcher entry or only admits one, and which matcher file a
   removed method belongs in. And that the entry names the Breaking restFile.
 
 ## Assumed
@@ -90,7 +89,7 @@ the matcher. The corpus does state the matcher. It states it under
 - `## Breaking Changes` gains the matcher sentence and a later feedback still
   reports a removal reviewed without one. Delivery was then not the gap, and the
   wording is what to look at instead — step 4.
-- A read of `.checkouts/` finds that not every removed public method owes a
+- A read of `.checkouts/` finds that not every removed public method needs a
   matcher. The sentence is then a condition rather than a rule, and `R-ANS-017`
   demands the wrong thing.
 - A session gets the matcher rule and goes on to read the matcher files by hand
@@ -105,10 +104,10 @@ The measurement reproduced before the change. `Documents::search` on the
 four named a matcher. The feedback's own query "removing public method extension
 scanner matcher breaking changelog" still matched nothing at all.
 
-The second **Wrong if** fired in part. Not every removed public method owes a
+The second **Wrong if** fired in part. Not every removed public method needs a
 matcher, because not every removed public method is a breaking removal.
 `b08282345cd6175b02d69b710f19cd9cd40a04f8` removes an `@internal` one as a plain
-`[TASK]`. What owes it is what a Breaking or Deprecation entry's scanned tag
+`[TASK]`. What decides it is what a Breaking or Deprecation entry's scanned tag
 claims, so the sentence stands on the tag. `R-ANS-017` demanded delivery rather
 than content and stands unchanged.
 
@@ -116,6 +115,6 @@ than content and stands unchanged.
 
 `## Breaking Changes` states the matcher now, so the route this entry measured
 no longer stops at the marker and the changelog file.
-[`D-ANS-035`](ans-035-the-matcher-entry-is-owed-to-what-the-changelog-tag-claims.md)
+[`D-ANS-035`](ans-035-the-matcher-entry-follows-what-the-changelog-tag-claims.md)
 says what the rule says, and its **Wrong if** is a different list. What can go
 wrong from there is a tag nobody backs, not a section that says nothing.

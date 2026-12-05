@@ -141,7 +141,7 @@ final class PackageSourcesTest extends TestCase
 
         self::assertSame(['15.0', '15'], array_column($result->data['entries'], 'removal'));
         self::assertStringContainsString('(#109412) — removed in v15.0', $result->text);
-        // The rule is the default and the entry is what carries the exception.
+        // The rule is the default and the entry is what has the exception.
         // This one skips a major, and on `.checkouts/14.3` the core kept it.
         self::assertStringContainsString('(#105297) — removed in v15', $result->text);
     }
@@ -255,7 +255,7 @@ final class PackageSourcesTest extends TestCase
      * to — 23 ms for one major's deprecations, measured.
      */
     #[Test]
-    public function aSweepIsNarrowedByTheTagAnEntryCarries(): void
+    public function aSweepIsNarrowedByTheTagAnEntryHas(): void
     {
         $root = $this->composerProject();
         $this->changelogEntry($root, '14.0', 'Deprecation-1-Scanned', 'Deprecation: #1 - Scanned', ['PHP-API', 'FullyScanned', 'ext:core']);
@@ -268,7 +268,7 @@ final class PackageSourcesTest extends TestCase
         // Case is the caller's business, not the corpus's.
         self::assertSame(1, Registry::call('typo3_changelog_lookup', ['tag' => 'ext:FORM'])->data['matchCount']);
 
-        // A tag nothing carries is a miss that says which ones exist, because
+        // A tag nothing has is a miss that says which ones exist, because
         // nobody guesses the tag from the outside. An extension key of the
         // caller's own is exactly that case. The corpus names the system
         // extension a change is in, never the package it affects.
@@ -278,7 +278,7 @@ final class PackageSourcesTest extends TestCase
             ['NotScanned', 'PHP-API', 'TCA', 'ext:core', 'ext:form', 'FullyScanned'],
             $miss->data['tags'],
         )));
-        self::assertStringContainsString('The tags those entries carry', $miss->text);
+        self::assertStringContainsString('The tags those entries have', $miss->text);
     }
 
     /**
@@ -287,7 +287,7 @@ final class PackageSourcesTest extends TestCase
      */
     #[Decision('D-ANS-189')]
     #[Test]
-    public function aSweepKeepsTheEntriesThatCarryAnyOfTheTagsGiven(): void
+    public function aSweepKeepsTheEntriesThatHaveAnyOfTheTagsGiven(): void
     {
         $root = $this->composerProject();
         $this->changelogEntry($root, '14.0', 'Deprecation-1-Scanned', 'Deprecation: #1 - Scanned', ['PHP-API', 'FullyScanned', 'ext:core']);
@@ -300,7 +300,7 @@ final class PackageSourcesTest extends TestCase
         self::assertEqualsCanonicalizing(['2', '3'], array_column($sweep->data['entries'], 'issue'));
         self::assertStringContainsString('tagged "TypoScript" or "Fluid" or "YAML"', $sweep->text);
 
-        // And an entry that also carries an excluded tag stays out.
+        // And an entry that also has an excluded tag stays out.
         $this->changelogEntry($root, '14.0', 'Deprecation-4-Hook', 'Deprecation: #4 - Hook', ['TypoScript', 'PHP-API']);
         $narrowed = Registry::call('typo3_changelog_lookup', ['type' => 'deprecation', 'tags' => ['TypoScript', 'Fluid'], 'excludeTags' => ['PHP-API']]);
         self::assertEqualsCanonicalizing(['2', '3'], array_column($narrowed->data['entries'], 'issue'));
@@ -336,7 +336,7 @@ final class PackageSourcesTest extends TestCase
 
     /**
      * The miss the feedback of 2026-07-31 arrived through: five words, each of
-     * them reaches entries on its own, and nothing carries all five. What ends
+     * them reaches entries on its own, and nothing has all five. What ends
      * it is a query the caller can ask rather than five numbers, because two
      * words had to go before anything matched — `D-ANS-016`.
      */
@@ -353,7 +353,7 @@ final class PackageSourcesTest extends TestCase
         $result = Registry::call('typo3_changelog_lookup', ['query' => 'form set yaml registration deprecated']);
 
         self::assertSame(0, $result->data['matchCount']);
-        self::assertStringContainsString('No entry carries more than 3 of the 5 words', $result->text);
+        self::assertStringContainsString('No entry contains more than 3 of the 5 words', $result->text);
         self::assertStringContainsString('"form yaml registration" reaches 1 entry', $result->text);
         // On the subset, which a caller can ask for, rather than on the
         // per-word counts, which a caller cannot. The smallest reach is the
@@ -368,7 +368,7 @@ final class PackageSourcesTest extends TestCase
      * reported that nothing came back to re-ask with, and went to `grep`. The
      * subset that returns the entry its review turned on was in the text of
      * that same answer. So the counts and the subsets travel as data too. Which
-     * of the two count fields carries a number is what says whether the count
+     * of the two count fields has a number is what says whether the count
      * ran inside the filter or outside it.
      */
     #[Requirement('R-ANS-002')]
@@ -418,11 +418,11 @@ final class PackageSourcesTest extends TestCase
     }
 
     /**
-     * What the miss owes once the query it offered comes back empty too: the
+     * What the miss must give once the query it offered comes back empty too: the
      * corpus. A changelog records change events, so a mechanism nobody changed
      * has no entry here — `D-ANS-010`. `R-ANS-018` is that an answer that says
      * something is absent names the tool that has it. After the offer and not
-     * in place of it. The reported miss did carry the entry, one subset away. A
+     * in place of it. The reported miss did have the entry, one subset away. A
      * sentence that named the manual first would have routed that session away
      * from it — `D-ANS-043`.
      */
@@ -443,7 +443,7 @@ final class PackageSourcesTest extends TestCase
         self::assertStringContainsString('typo3_documentation_lookup with targetVersion', $text);
         self::assertLessThan(
             strpos($text, 'Where that comes back empty too'),
-            strpos($text, 'No entry carries more than'),
+            strpos($text, 'No entry contains more than'),
         );
 
         // Nowhere else, because "that" is the offered query: a miss with none
@@ -456,7 +456,7 @@ final class PackageSourcesTest extends TestCase
 
     /**
      * The branch the session of 2026-08-24 landed in, which named no tool at
-     * all. `Subsets` skips a carried set the size of the query, so a miss of
+     * all. `Subsets` skips a set the size of the query, so a miss of
      * two words offers none whatever the changelog contains. `R-ANS-018` had its
      * check over the offer branch alone. Both corpora, because nothing in a miss
      * says which of the two shapes the question had. A caller with no re-query
@@ -475,7 +475,7 @@ final class PackageSourcesTest extends TestCase
         $query = ['query' => 'visibility public'];
         $text = Registry::call('typo3_changelog_lookup', $query)->text;
 
-        self::assertStringNotContainsString('No entry carries more than', $text, 'two words leave no subset');
+        self::assertStringNotContainsString('No entry contains more than', $text, 'two words leave no subset');
         self::assertStringContainsString('typo3_documentation_lookup with targetVersion', $text);
         self::assertStringContainsString('typo3_rule_lookup with documentId "core/contribution/changelog"', $text);
 
@@ -504,7 +504,7 @@ final class PackageSourcesTest extends TestCase
 
         self::assertStringContainsString('On its own, "forms" reaches 1 entry', $result->text);
         self::assertStringContainsString('entry — ask again with the one that narrows best.', $result->text);
-        self::assertStringNotContainsString('No entry carries more than', $result->text);
+        self::assertStringNotContainsString('No entry contains more than', $result->text);
     }
 
     #[Test]
@@ -523,7 +523,7 @@ final class PackageSourcesTest extends TestCase
             Registry::call('typo3_changelog_lookup', $query)->text,
         );
         self::assertStringNotContainsString(
-            'No entry carries more than',
+            'No entry contains more than',
             Registry::call('typo3_changelog_lookup', $query + ['tag' => 'ext:core'])->text,
         );
     }
@@ -535,7 +535,7 @@ final class PackageSourcesTest extends TestCase
      * inside them. The reach line said so and did not say where the count ran.
      * The session read it as "the tool cannot reach that entry" and went to
      * `grep`, where all four words reach without the version. So the filter is
-     * what the miss opens with, and the counts that stay carry the mark that
+     * what the miss opens with, and the counts that stay have the mark that
      * they ran inside it — `D-ANS-016`.
      */
     #[Requirement('R-ANS-006')]
@@ -569,7 +569,7 @@ final class PackageSourcesTest extends TestCase
         );
 
         // The same query without the filter has no filter to name. Nothing
-        // carries all four words there either, and the words are the whole of
+        // has all four words there either, and the words are the whole of
         // the reason.
         $unnarrowed = Registry::call('typo3_changelog_lookup', $query);
         self::assertStringNotContainsString('Narrowed to', $unnarrowed->text);

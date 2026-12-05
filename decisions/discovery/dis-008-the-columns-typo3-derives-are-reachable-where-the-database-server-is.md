@@ -42,8 +42,8 @@ output". Whether that output can be had at all is what this settles.
 
 - Reachable, under one condition more than the other runtime answers have: a
   database server that responds. A stopped project therefore answers this with
-  the `unsupported` shape the installation-backed tools already carry. The
-  reason is the one `Typo3Cli` already reports for a container that is down.
+  the `unsupported` shape the installation-backed tools already have. The reason
+  is the one `Typo3Cli` already reports for a container that is down.
 - The tool is a step of its own and sits in the queue, bounded to the derived
   side. That is the columns TYPO3 adds for a table, and nothing about the live
   schema.
@@ -96,6 +96,6 @@ SQL, and an empty `Table` per TCA table.
 By the account above, once the work took it up. The title and the statement name
 a database server that responds as this answer's condition, and that turned out
 to belong to the driver. A listing shows the title and the status, so
-`confirmed` beside this sentence reads as a claim that every installation pays
+`confirmed` beside this sentence reads as a claim that every installation needs
 it. `D-DIS-012` names the split. The evidence stays — the answer exists, needs
 no schema and no SQL — and the successor's **Wrong if** is a different list.

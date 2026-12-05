@@ -192,7 +192,7 @@ final class CitedCodeTest extends TestCase
     }
 
     #[Test]
-    public function aNamespaceNoInstalledPackageOwnsIsUnplaced(): void
+    public function aNamespaceNoInstalledPackageDefinesIsUnplaced(): void
     {
         $root = $this->coreCheckoutShipping(['core' => ['Classes/Utility/GeneralUtility.php' => '']]);
         Instance::discoverFrom($root);

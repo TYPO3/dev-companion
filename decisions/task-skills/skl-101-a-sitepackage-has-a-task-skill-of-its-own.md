@@ -11,7 +11,7 @@ coveredBy:
 
 # D-SKL-101 — A sitepackage has a task skill of its own
 
-**`typo3-sitepackage-development` owns the creation of a sitepackage and the
+**`typo3-sitepackage-development` covers the creation of a sitepackage and the
 change of its layout. It offers the get.typo3.org builder as one start, beside a
 tree written by hand.**
 
@@ -29,8 +29,8 @@ tree written by hand.**
   id.
 - The maintainer decided on 2026-10-26 that the task needs a skill. A session
   had judged a checklist item enough and was overruled.
-- The maintainer chose the scope and the start. The skill owns the creation and
-  the layout. It offers the builder, whose schema the session fetches first,
+- The maintainer chose the scope and the start. The skill covers the creation
+  and the layout. It offers the builder, whose schema the session fetches first,
   because the official tutorial starts there.
 
 ## Decided
@@ -67,10 +67,10 @@ names each of them with its alternative.
 
 Three more runs followed, the last with a full shell. It took the builder,
 trimmed its output and rendered all three cases. Four things the runs still
-worked out alone now stand in the skill. One is the deprecation tags a
-sitepackage reads. Another is a second layout rendered through a page set for
-the request. The last two are a stop without a shell and each generated file
-read against the hints.
+worked out alone now are in the skill. One is the deprecation tags a sitepackage
+reads. Another is a second layout rendered through a page set for the request.
+The last two are a stop without a shell and each generated file read against the
+hints.
 
 ## Since then
 
@@ -84,7 +84,7 @@ both, so no hint lists the builder's output.
 
 The maintainer asked on 2026-10-26 that the skill take the site's design into
 account. So it asks one question before the first template: colours and fonts,
-logo and favicon, a design to follow, and a CSS framework. Each point carries a
+logo and favicon, a design to follow, and a CSS framework. Each point has a
 default, and one reply that accepts them is enough. This is the one question the
 skill asks before it works. A session that gets no reply waits, which the
 maintainer accepted in exchange for a package built to the design.
@@ -108,9 +108,9 @@ fixes as 14.3, keeping what 13.4 still reads.
 
 The tenth run, the second on 13.4, rendered both layouts with the steps as they
 stand. Its debrief asked for small things. The skill now excludes `PHP-API` from
-its sweep and skips the hints the brief already carried. It also sends the
-builder the vendor and the key it means. The runs end here, with the skill
-carrying the task on 13.4 and on 14.3.
+its sweep and skips the hints the brief already had. It also sends the builder
+the vendor and the key it means. The runs end here, and the skill does the task
+on 13.4 and on 14.3.
 
 ## Since then
 

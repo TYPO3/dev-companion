@@ -9,7 +9,7 @@ judged: 2026-08-28
 
 # R-KNW-075 — A change to the core commit trailer rule is the maintainer's
 
-**This repository settles which trailers a core commit message carries, and a
+**This repository settles which trailers a core commit message contains, and a
 session that would change it asks the maintainer first.**
 
 No checkout derives the rule. For four weeks it rested on the opposite of what

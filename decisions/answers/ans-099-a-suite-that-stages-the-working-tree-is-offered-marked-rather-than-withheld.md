@@ -19,8 +19,8 @@ checkout. It offers the ones that run git rather than leaves them out.**
 A task told not to change files runs the checks that hand the code back as they
 found it and no others (`D-EVI-003`). It reads that property off `runs` on every
 command `typo3_project_describe` lists. Where those checks are `runTests.sh`
-suites, which is every core patch, no answer here carries it. So the caller has
-to settle the instruction with a read of the script.
+suites, which is every core patch, no answer here has it. So the caller has to
+settle the instruction with a read of the script.
 
 ## Evidence
 
@@ -33,7 +33,7 @@ to settle the instruction with a read of the script.
 - Re-run on 2026-08-24 with the feedback's own arguments — the two form-wizard
   paths, `targetVersion="15"`. Seven suites come back: `build`,
   `lintTypescript`, `unitJavascript`, `e2e`, `e2e-prepare`, `e2e-browser` and
-  `npm`. Each record carries `suite`, `command`, `targeted`, `description`,
+  `npm`. Each record has `suite`, `command`, `targeted`, `description`,
   `whenToUse`, `domains` and `versions`, and none of those says what a run does
   to the tree. `checkGruntClean` is in neither the answer nor
   `knowledge/test-suite-hints.json`.
@@ -50,13 +50,13 @@ to settle the instruction with a read of the script.
   `cd Build; npm install && npm run build`, and what that writes is the
   committed JavaScript below
   `typo3/sysext/*/Resources/Public/JavaScript/`.
-- The property exists one tool over. `typo3_project_describe` carries `runs` per
+- The property exists one tool over. `typo3_project_describe` has `runs` per
   command as `check`, `change` or `unknown`, read off the declared body and
   never from a run of it — `R-PRJ-007`.
 - The near-miss is a second gap in the same answer. The session tried to confirm
   `-s build` with `grep -n "^ build)" Build/Scripts/runTests.sh` and got
   nothing. It came one step from a report of a correct answer as wrong. The
-  label is `build*)` on 13.4, 14.3 and main, and 12.4 carries `buildCss)` and
+  label is `build*)` on 13.4, 14.3 and main, and 12.4 has `buildCss)` and
   `buildJavascript)` instead, so that grep finds nothing on any covered branch.
   The invocation note that settles it says `runTests.sh -h` lists what the
   branch supports. It does not say that this is how a caller confirms a suite
@@ -93,7 +93,7 @@ to settle the instruction with a read of the script.
   which is what happened.
 - The mark is data before it is prose. The text half says it beside the command,
   because that is where a caller about to paste one reads.
-- The near miss is the same card's second step and the cheaper one. The `-h`
+- The near miss is the same card's second step and the less costly one. The `-h`
   note changes to say how a caller confirms a suite on a branch. It says that a
   grep for the case label misses a glob.
 - What the feedback asks for third goes to the queue as something to establish
@@ -122,7 +122,7 @@ to settle the instruction with a read of the script.
   distinction is this repository's rather than the caller's, and `change` with a
   sentence was enough.
 - `checkGruntClean` comes back on changes it cannot answer for, so that a caveat
-  is most of what the suite list carries.
+  is most of what the suite list has.
 - A branch adds a suite whose body no read of this kind covers, a case that
   dispatches to a script outside the file. That happens so often that `unknown`
   is the common answer, and then the field says nothing where a caller needs it
@@ -139,7 +139,7 @@ would offer them to every PHP patch, which is the third **Wrong if**. An
 invocation note names them instead.
 
 A read of the first **Wrong if** against a report shows it unmet. A session lost
-four untracked test files across a run of six suites, none of which carries the
-mark for a report only. The mark said what it could and the loss is what
-`unknown` covers. Which suite did it is not established here and the report does
-not claim one.
+four untracked test files across a run of six suites, none of which has the mark
+for a report only. The mark said what it could and the loss is what `unknown`
+covers. Which suite did it is not established here and the report does not claim
+one.

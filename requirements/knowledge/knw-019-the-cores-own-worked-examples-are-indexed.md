@@ -16,7 +16,7 @@ per subject.**
 [R-KNW-006](knw-006-where-the-core-ships-the-example-the-answer-names-it.md)
 says an answer names the example instead of describes one. That fixes the
 subject its author wrote it for, and the next one repeats it. The index is
-reachable on its own, carries the versions each example exists on, and stands
+reachable on its own, lists the versions each example exists on, and stands
 beside the hint it is an example of.
 
 ## From

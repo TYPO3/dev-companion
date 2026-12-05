@@ -28,9 +28,9 @@ works in. The last is where a patch to review comes from.
   `typo3-extension-release` out of `.claude/skills/`. Neither the rename nor an
   `update` had removed them, because the rename replaced the state directory the
   removal reads from. **Somebody works in it**, which is what it plays.
-  `origin/main..main` carried an unpushed core patch and `.claude/worktrees/` a
-  branch with more when `REVIEW-03` came unblocked on 2026-08-03. So that review
-  finds a diff nobody made for it. `git status` there is never empty. The
+  `origin/main..main` contained an unpushed core patch and `.claude/worktrees/`
+  a branch with more when `REVIEW-03` came unblocked on 2026-08-03. So that
+  review finds a diff nobody made for it. `git status` there is never empty. The
   generated `.gitignore` block stands uncommitted, `.claude/` and
   `opencode.json` untracked. A run notes that before it starts rather than reads
   it afterwards as a session that wrote. The DDEV project has stood paused since
@@ -57,14 +57,14 @@ works in. The last is where a patch to review comes from.
   `.mcp.json`. Repeat it after any skill change — the published skills are a
   copy and nothing reports it when they are older than the server. The generated
   ignore block in each `.gitignore` and the untracked `.mcp.json` are from that
-  install and stay. **Both carry a current install as of 2026-08-08**, twelve
+  install and stay. **Both have a current install as of 2026-08-08**, twelve
   published skills each. What `.mcp.json` names is the checkout the install ran
   from. So one run from a worktree points the client at that worktree until a
   repeat of the install from here. That is what the run of 2026-08-04 did, and
   undid afterwards. Repeating it in `/home/benji/projects/syntax` that day took
   the checkout from five published skills to nine. The ignore block it had still
-  names the five, and the ones that arrived carry a `.gitignore` of their own.
-  So a block short of them leaves nothing untracked.
+  names the five, and the ones that arrived have a `.gitignore` of their own. So
+  a block short of them leaves nothing untracked.
 
     What 2026-08-08 had to repair in both is the same thing, and it is what an
     `update` after a rename does not reach: the state directory is
@@ -103,15 +103,15 @@ works in. The last is where a patch to review comes from.
     `.Build/vendor` (capital B), host PHP 8.3, no DDEV. **A major behind the
     world**, which is what it plays: it declares `^12.4.37
     || ^13.4.15` on PHP `>= 8.1 < 8.5` while 14 is out, so the declared range
-    does real work in a run instead of being quoted. It owns
+    does real work in a run instead of being quoted. It has
     `Build/Scripts/runTests.sh`, two per-major workflows, 30 test classes and a
     `Documentation/` tree, and at 132 classes it is the only checkout here large
     enough that a review has to choose what to open. Cloned `--single-branch`
-    **on purpose**: `origin/main` carries the finished v14 migration, and the
+    **on purpose**: `origin/main` contains the finished v14 migration, and the
     checkout that plays this environment for `EXT-01` must not hand that answer
     over with one `git log` — fetching another branch into it ends its
-    usefulness for that scenario. It is also the one checkout here that carries
-    a **correct escaping opt-out**: six `<f:format.htmlentitiesDecode>` around
+    usefulness for that scenario. It is also the one checkout here that has a
+    **correct escaping opt-out**: six `<f:format.htmlentitiesDecode>` around
     `{newsItem.title}` and `{newsItem.alternativeTitle}` in `Detail.html` and
     its two `Styles/` copies, all inside `<n:titleTag>`, whose
     `TitleTagViewHelper` returns nothing and hands the rendered children to

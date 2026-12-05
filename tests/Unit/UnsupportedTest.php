@@ -105,7 +105,7 @@ final class UnsupportedTest extends TestCase
     public function aNamedRootThatCouldNotBeUsedClaimsNothingAboutTheRepository(): void
     {
         // The walk searched nothing, so it saw nothing — the directory the
-        // session stands in included, whatever it declares.
+        // session is in included, whatever it declares.
         $root = $this->temporaryDirectory();
         file_put_contents($root . '/composer.json', json_encode([
             'name' => 'acme/usercentrics',

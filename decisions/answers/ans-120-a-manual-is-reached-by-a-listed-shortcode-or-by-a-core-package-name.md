@@ -58,8 +58,8 @@ needs no list at all.
 ## Decided
 
 - `knowledge/manuals.json` is the one list of manuals this server knows, and
-  `Manual\Manuals` is what reads it. The constant `Documentation` carried was a
-  second list of the same manuals in PHP and is gone. The entries it had have
+  `Manual\Manuals` is what reads it. The constant `Documentation` was a second
+  list of the same manuals in PHP and is gone. The entries it had have
   `searched: true`, and which four those are stays the same.
 - The list names twelve manuals. The four searched, the core changelog, the
   three tutorials, the contribution guide, the documentation guide, the

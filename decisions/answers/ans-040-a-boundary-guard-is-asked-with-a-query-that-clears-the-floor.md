@@ -13,7 +13,7 @@ coveredBy:
 whose section clears the coverage floor by a margin. Not one that sits on it.**
 
 Coverage is a share of the query's weight, and a term weighs by how few sections
-carry it. So every section added anywhere in the corpus moves every query's
+have it. So every section added anywhere in the corpus moves every query's
 arithmetic. A fixture that passes at a hundredth above the floor is one entry
 away from a failure on a corpus that got better.
 
@@ -26,7 +26,7 @@ away from a failure on a corpus that got better.
   `R-KNW-057`, and the same section fell to 0.462. Nothing about it changed. The
   new sections say `reviewers`, `Under Review` and `git-review`, so `review`
   went from 1.02 to 0.88 and `readiness` from 2.53 to 2.27. `site` and
-  `package`, which that section never carried, rose with the corpus.
+  `package`, which that section never had, rose with the corpus.
 - To keep the old query green, the new prose would have had to give up the two
   words that are its subject. Those are the tracker status `"Under Review"` and
   the name of the `git-review` tool that reads `.gitreview`. Measured, that
@@ -45,7 +45,7 @@ away from a failure on a corpus that got better.
 - The knowledge prose keeps the words of its subject. A corpus edited to keep a
   fixture above the floor answers worse for every caller. The next entry would
   have to edit it again.
-- The margin is what makes a fixture a guard, so the docblock carries the
+- The margin is what makes a fixture a guard, so the docblock has the
   measurement rather than only the query.
 
 ## Assumed

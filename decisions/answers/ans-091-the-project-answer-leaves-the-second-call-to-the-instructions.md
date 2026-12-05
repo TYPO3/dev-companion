@@ -21,8 +21,8 @@ sentence rather than the answer of the call that fired.
   seventeen project tasks, eleven `typo3_project_describe` calls and one
   `typo3_task_guide`. Read again in this checkout on 2026-08-21,
   `src/Tool/ProjectDescribe.php` names `typo3_rule_lookup` for the guides it
-  lists. It carries the string `task_guide` in no description, no schema and no
-  line of its text.
+  lists. It has the string `task_guide` in no description, no schema and no line
+  of its text.
 - **The position the sentence would take has four sessions on record and routed
   none of them.**
   [`D-ANS-061`](ans-061-an-answer-that-names-a-document-hands-it-over.md) is
@@ -101,11 +101,11 @@ sentence rather than the answer of the call that fired.
   the lever `D-AUD-012` named, and this entry kept it back one run too long.
 - ~~A session reports that it called a tool because `typo3_project_describe`
   named it. That is `D-ANS-061`'s second **Assumed** met at last. It would say
-  the position carries a next step and fails only for a catalogue.~~ Fired on
+  the position has a next step and fails only for a catalogue.~~ Fired on
   2026-08-27 below. The catalogue is what the session acted on.
 - A session reports that it finished this answer and did not know what to call
-  next. Then the answer owes a next step whatever the ratio says, and the count
-  was never the question.
+  next. Then the answer must give a next step whatever the ratio says, and the
+  count was never the question.
 
 ## Since then
 

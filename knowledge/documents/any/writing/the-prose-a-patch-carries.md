@@ -2,11 +2,11 @@
 description: >-
   How a code comment, a docblock, a test name and a changelog entry in a patch have to read, with the rejected sentence and its replacement for each rule.
 whenToUse: >-
-  Before you write the comments and docblocks of a patch somebody else reviews, and again before you hand the patch over. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.
+  Before you write the comments and docblocks of a patch somebody else reviews, and again before you submit the patch. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.
 hints: []
 ---
 
-# The Prose a Patch Carries
+# The Prose a Patch Contains
 
 A reviewer reads your comments. A patch whose code is right and whose prose is
 not costs a review round. The reviewer spends that round on sentences rather
@@ -15,7 +15,7 @@ than on the change.
 Most of these rules come from one core patch. The reviewer accepted its code
 after one round and rejected its comments twice. The rules on terms and on the
 whole text come from a second patch. Its review found the gap late. Each rule
-carries a rejected sentence and the sentence that replaced it.
+gives a rejected sentence and the sentence that replaced it.
 
 Nothing here says whether a comment is necessary. That is the codebase's own
 rule. The TYPO3 core asks for a comment only where it adds meaning. This page is
@@ -34,7 +34,7 @@ keep two things in mind.
 
 Give every sentence a subject the codebase already has: `DataHandler`,
 `FormEngine`, the browser, this test. A passive with no actor hides the one fact
-the comment exists to carry.
+the comment exists to state.
 
 - Rejected: "So an annotation is written where inference cannot reach."
 - Written: "Add a type annotation only where TypeScript cannot infer the type."
@@ -122,7 +122,7 @@ one thing twice. Each text is correct alone, and only the comparison finds it.
 
 Read the commit message and the comments in the order a reviewer reads them.
 Each sentence connects clearly to the sentence before it. A chain of "this", "in
-this case" and "thus" makes the reader carry every step.
+this case" and "thus" makes the reader keep every step in mind.
 
 - Rejected: "A web mount page can be the parent page of site root pages. This
   web mount page can belong to no site itself. In this case, the module finds no
@@ -148,7 +148,7 @@ Two lines for an inline comment. A class docblock over three short paragraphs
 describes a design. A design belongs in the changelog entry of the patch, not in
 the class.
 
-## The Check Before You Hand It Over
+## The Check Before You Submit It
 
 Read each comment once, at reading speed. Where you have to go back to parse it,
 rewrite it. Every rejected sentence on this page failed that check, and its

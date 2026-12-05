@@ -13,7 +13,7 @@ coveredBy:
 and attributes the `uppercamelcase` derivation to `theme_camino`, which
 configures it.**
 
-`sitepackage-templates` carried the derivation as a property of
+`sitepackage-templates` had the derivation as a property of
 `lib.contentElement`, which is a package a project may not have installed. A
 sitepackage that trusted it would have named no template at all.
 
@@ -30,8 +30,8 @@ sitepackage that trusted it would have named no template at all.
   `tt_content.text =< lib.contentElement` followed by `templateName = Text`.
   There is one such file per element, and `setup.typoscript` imports each.
 - It is true on the branches below as well. Both files are the same in
-  `.checkouts/12.4` and `.checkouts/13.4`, so that half of the statement carries
-  no version boundary.
+  `.checkouts/12.4` and `.checkouts/13.4`, so that half of the statement has no
+  version boundary.
 - The derivation is `theme_camino`'s and nothing else's.
   `Configuration/Sets/camino/TypoScript/content.typoscript` unsets
   `templateName >` and sets `templateName.ifEmpty.cObject` to a `TEXT` with
@@ -68,9 +68,9 @@ sitepackage that trusted it would have named no template at all.
 - Closed in this run rather than queued. `documentation/records/judging.rst`
   puts a feedback that needs a TYPO3 lookup on the todo side of the line. The
   judgement run has read nothing but this repository. The read that disqualifies
-  it is the one the ladder owes any feedback that claims something about TYPO3.
-  That read happened here, in `.checkouts/`, on all three covered majors and
-  named by file above.
+  it is the one the ladder requires for any feedback that claims something about
+  TYPO3. That read happened here, in `.checkouts/`, on all three covered majors
+  and named by file above.
 - The ladder has no rung for a statement the server delivered, the session took,
   and that was wrong. This is step 1a by the gap, since the corpus never said
   what `fluid_styled_content` does, and step 4 by what the repair costs. One
@@ -97,7 +97,7 @@ sitepackage that trusted it would have named no template at all.
 - A session reports a copy of the theme's block where per-element `templateName`
   was what its project wanted, or the other way round. Then naming both
   configurations without saying which fits what is the gap, and the choice is
-  what the statement owes.
+  what the statement must give.
 - `fluid_styled_content` ships a `Default` template on a later branch. Then an
   element copied off `lib.contentElement` renders a frame instead of a failure,
   and the trap named here is the wrong one.

@@ -19,7 +19,7 @@ use TYPO3\DevCompanion\Process\SystemRunner;
  * ignores it and a command re-creates it, the way `.checkouts/` works. Where it
  * is a property of somebody else's repository it stays declared. A scaffold of
  * it would be this repository's grade of itself against its own idea of the
- * thing, `D-EVI-004`. So each id carries how it comes about. A request for one
+ * thing, `D-EVI-004`. So each id states how it comes about. A request for one
  * not made here answers with the reason rather than with a directory.
  */
 final class Environments
@@ -297,7 +297,7 @@ final class Environments
      *
      * sqlite is a file below `var/sqlite/` in the project directory. So an
      * environment is its directory and nothing else, and `rm -rf` is the whole
-     * of its removal. That is what `--omit-containers=db` in the build pays
+     * of its removal. That is what `--omit-containers=db` in the build is
      * for. What it says nothing about is what a database server does under the
      * same schema. So it is a default rather than the only one, `D-EVI-006`.
      */
@@ -371,7 +371,7 @@ final class Environments
      * that reads the driver the installation runs on. An installation on SQLite
      * runs with `omit_containers: [db]`, so the block points `mysqli` at a host
      * that does not exist. The block merges over the connection `settings.php`
-     * carries, so the installation talks to nothing. The backend then answers
+     * contains, so the installation talks to nothing. The backend then answers
      * "your login attempt did not succeed" to correct credentials, which names
      * neither the file nor the container.
      *
@@ -542,7 +542,7 @@ final class Environments
      * after the project with it.
      *
      * `ddev stop --unlist` is the smaller command and the wrong one. It frees
-     * the name and leaves the volumes, which carry the project's name rather
+     * the name and leaves the volumes, which have the project's name rather
      * than the directory's. So the next build registers the name again and
      * attaches to them. That mattered most while the installation was in a
      * database volume, measured on 2026-08-02 against a registration whose
@@ -610,7 +610,7 @@ final class Environments
      * before this extension existed gains it on the next request. All three
      * cost seconds and none of them skips on a state read from the directory. A
      * require that is already satisfied, a setup that finds its table and a
-     * seed that finds rows each say so and change nothing. That is cheaper than
+     * seed that finds rows each say so and change nothing. That costs less than
      * a check that can be wrong, `D-EVI-010`.
      *
      * @return array<string, list<string>>
@@ -694,7 +694,7 @@ final class Environments
         $create = ['ddev', 'composer', 'create-project', self::DISTRIBUTION . ':' . $constraint];
         if (self::development($branch)) {
             // The distribution's `dev-main` declares no `minimum-stability` of
-            // its own, so the twenty-four `dev-main` requires it carries are
+            // its own, so the twenty-four `dev-main` requires it has are
             // refused by the default `stable` before any download. The flag is
             // on `create-project` alone: the requires below name a dev version
             // outright, and a root requirement's own constraint is what sets
@@ -717,7 +717,7 @@ final class Environments
         // An installation left on a database driver with `--omit-containers=db`
         // in front of it builds its containers, installs a hundred packages and
         // dies at the setup step against a service that was never started; one
-        // on sqlite with a database container started pays for a second
+        // on sqlite with a database container started costs a second
         // container on every line, on a machine that contains one per covered
         // version.
         $configure[] = $database['ddev'] === null
@@ -775,7 +775,7 @@ final class Environments
         // What the connection needs, and only where there is one to make.
         // sqlite is a file the installation places below `var/sqlite/` itself,
         // and `SetupCommand` skips every one of these for it: its
-        // `sqliteManualConfigurationOptions` carry the driver alone, so a host
+        // `sqliteManualConfigurationOptions` contain the driver alone, so a host
         // passed there names a service that does not exist.
         if ($database['port'] !== null) {
             $setup = [...$setup,

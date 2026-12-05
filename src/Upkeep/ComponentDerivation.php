@@ -132,7 +132,7 @@ final class ComponentDerivation
         $positions = [];
         $within = [];
         foreach ($styles as $major => $css) {
-            if (!$css->carries($class)) {
+            if (!$css->contains($class)) {
                 continue;
             }
             $present[] = $major;

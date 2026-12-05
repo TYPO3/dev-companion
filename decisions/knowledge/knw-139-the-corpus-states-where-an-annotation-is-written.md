@@ -32,7 +32,7 @@ no rule about what to write.
   types on every task function. Both forms stand on `13.4`, `14.3` and `main`,
   so the statement is unbound.
 - This run could not establish two of the report's three defects, and the hint
-  does not carry them. A number assigned to `innerText` is in no covered
+  does not have them. A number assigned to `innerText` is in no covered
   checkout, since every assignment reads a string. The property spelled two ways
   is two types rather than a defect. `form-editor-tree.ts` declares its own
   `FormEditorTreeNode` with `expanded`, while the `node` it writes `__expanded`
@@ -51,9 +51,9 @@ no rule about what to write.
 - `any` on a callback parameter is the instance given, and the only one. It
   switches the check off where the query had just narrowed it, which needs no
   reading of the type system to see.
-- The `@lit/task` statement is `backend-lit-task`'s. That hint already owns the
-  class and says what its branches render; where its parameters get their types
-  is the same subject.
+- The `@lit/task` statement is `backend-lit-task`'s. That hint already covers
+  the class and says what its branches render; where its parameters get their
+  types is the same subject.
 
 ## Assumed
 

@@ -120,7 +120,7 @@ final class Instance
     }
 
     /**
-     * The kind of repository the session stands in, or null where nothing
+     * The kind of repository the session works in, or null where nothing
      * places it. Not always the installation under read, and not always an
      * installation at all.
      *
@@ -158,7 +158,7 @@ final class Instance
     }
 
     /**
-     * The extension key the repository the session stands in declares at its
+     * The extension key the repository the session works in declares at its
      * own root. Null where the walk up from the start directory reaches no such
      * root.
      *
@@ -166,7 +166,7 @@ final class Instance
      * place the work and never enough to report one. So nothing here starts to
      * speak for a checkout with no console behind it (`D-DIS-001`). Only
      * `typo3-cms-extension`. `typo3-cms-framework` would place a contributor
-     * who stands in `typo3/sysext/backend/` outside the core.
+     * who works in `typo3/sysext/backend/` outside the core.
      */
     public static function startedInPackage(): ?string
     {
@@ -241,7 +241,7 @@ final class Instance
     }
 
     /**
-     * The repository the session stands in, whether or not anything has
+     * The repository the session works in, whether or not anything has
      * installed in it. The installation where there is one, and otherwise the
      * nearest root whose own composer.json declares TYPO3.
      *
@@ -282,7 +282,7 @@ final class Instance
      *
      * A declaration in all three shapes rather than a name or a layout. The
      * root is a TYPO3 package itself, it requires one of TYPO3's own packages,
-     * or it carries the `extra.typo3/cms` block TYPO3's Composer installer
+     * or it has the `extra.typo3/cms` block TYPO3's Composer installer
      * reads. A rule that admits any composer.json would report a TYPO3 project
      * for every PHP repository up to twelve directories above the caller.
      *

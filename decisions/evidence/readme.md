@@ -10,7 +10,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-EVI-013`][D-EVI-013] — A forward review is measured three times and graded blind · 2026-10-29
 - [`D-EVI-012`][D-EVI-012] — A running environment says where it opens and the login · 2026-10-26
 - [`D-EVI-011`][D-EVI-011] — Which half a client hands the model is measured in the client · 2026-09-17
-- [`D-EVI-010`][D-EVI-010] — A made installation carries an extension of the project's own · 2026-09-02
+- [`D-EVI-010`][D-EVI-010] — A made installation has an extension of the project's own · 2026-09-02
 - [`D-EVI-009`][D-EVI-009] — A run is read against its own trace · 2026-09-01
 - [`D-EVI-007`][D-EVI-007] — A case no test checks says so with its exit code · 2026-08-18
 - [`D-EVI-008`][D-EVI-008] — The server collapses the spread of a lookup rather than its median · 2026-08-18
@@ -27,7 +27,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-EVI-013]: evi-013-a-forward-review-is-measured-three-times-and-graded-blind.md
 [D-EVI-012]: evi-012-a-running-environment-says-where-it-opens-and-the-login.md
 [D-EVI-011]: evi-011-which-half-a-client-hands-the-model-is-measured-in-the-client.md
-[D-EVI-010]: evi-010-a-made-installation-carries-an-extension-of-the-projects-own.md
+[D-EVI-010]: evi-010-a-made-installation-has-an-extension-of-the-projects-own.md
 [D-EVI-009]: evi-009-a-run-is-read-against-its-own-trace.md
 [D-EVI-007]: evi-007-a-case-no-test-checks-says-so-with-its-exit-code.md
 [D-EVI-008]: evi-008-the-server-collapses-the-spread-of-a-lookup-rather-than-its-median.md

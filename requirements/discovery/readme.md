@@ -1,6 +1,6 @@
 # Discovery — which installation is read, and how
 
-What the server may conclude about the checkout it started in, how it finds it, and how a client gets set up to reach it. A layout the server cannot read is a one-line fix for the user; five tools that go quiet are not.
+What the server may conclude about the checkout it started in, how it finds it, and how a client gets set up to reach it. A layout the server cannot read is a one-line fix for the user; five tools that fail without a word are not.
 
 See [the requirements readme](../readme.md) for how a session writes an entry and when it adds one.
 

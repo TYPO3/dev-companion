@@ -13,7 +13,7 @@ coveredBy:
 `typo3_commit_message_guide` with `workflow="project"`. The routing entry for
 the commit message names that argument.**
 
-Three of the four channels that could carry the step already do, and the fourth
+Three of the four channels that could have the step already do, and the fourth
 is the one an extension author arrives through. A session that fixes a bug in
 its own extension reaches the commit from its own habits. This server may take
 no credit for a message that conforms out of those habits.
@@ -30,11 +30,11 @@ no credit for a message that conforms out of those habits.
 - **The fourth channel, read in this checkout on 2026-08-04.** Only
   `skills/typo3-core-patch-development` and `skills/typo3-core-patch-review`
   name `typo3_commit_message_guide`, and both open with the core's Gerrit
-  workflow. None of the seven skills for extensions carries a commit step at
-  all. The single line about a commit anywhere in them,
+  workflow. None of the seven skills for extensions has a commit step at all.
+  The single line about a commit anywhere in them,
   `skills/typo3-extension-testing/references/static-quality.md`, says to keep a
   format pass in its own commit and routes nowhere.
-- **The other three carry it.** Driven over stdio the same day,
+- **The other three have it.** Driven over stdio the same day,
   `typo3_task_guide` with this feedback's own task text and
   `Configuration/Sets/Base/setup.typoscript` names the guide twice. Once in the
   checklist and again under "Next lookups for this task", both times with
@@ -66,11 +66,11 @@ no credit for a message that conforms out of those habits.
   the route to it does not pass where this task passed. Nobody builds a tool or
   a `knowledge/` entry.
 - **In the skill body, not in `skills/base.md`.** That file is the order every
-  task *starts* in and all nine skills carry a copy of it. So a commit line
-  there would repeat in the two core skills what their own sections state. Those
-  are "Commit and push" and "Commit shape and target branch". `D-SKL-013`
-  settled the same fork the same way. The side that reaches a caller who arrived
-  without a skill is the tool's answer, and that side already carries the step.
+  task *starts* in and all nine skills have a copy of it. So a commit line there
+  would repeat in the two core skills what their own sections state. Those are
+  "Commit and push" and "Commit shape and target branch". `D-SKL-013` settled
+  the same fork the same way. The side that reaches a caller who arrived without
+  a skill is the tool's answer, and that side already has the step.
 - **The routing entry gains the argument**, so the one place outside a skill
   that names the step says which workflow the caller is in.
 - **A read decides which of the seven get it, not this entry.** A workflow that
@@ -84,7 +84,7 @@ no credit for a message that conforms out of those habits.
   is the one read there is, a run that activated the skill and followed it to
   step 2 of five.
 - That a tool named at the end of a body is routing rather than a second copy of
-  what the tool owns. That is what the two core skills already do.
+  what the tool covers. That is what the two core skills already do.
 
 ## Wrong if
 
@@ -105,12 +105,12 @@ no credit for a message that conforms out of those habits.
 
 Implemented on 2026-08-04. A read of each body found where its own workflow
 ends, and the five that end in files take the step in every case. The
-unpublished draft carries it into its review. The two core skills stay as they
+unpublished draft brings it into its review. The two core skills stay as they
 were, since the project workflow in either would drop the rules that apply to a
 core patch.
 
 The second **Wrong if** fired the same day: a skill that only reviews had gained
-the step, because its own body carried an improvement branch. The maintainer's
+the step, because its own body had an improvement branch. The maintainer's
 answer is that the branch should not have been there. The first of the three
 places was the one no body could have corrected. The `description` opened
 "Review, audit, or improve", which is the line a client selects on. A skill of

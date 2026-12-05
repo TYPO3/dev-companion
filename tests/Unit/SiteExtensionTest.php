@@ -14,7 +14,7 @@ use TYPO3\DevCompanion\Upkeep\SiteExtension;
 use TYPO3\DevCompanion\Upkeep\ToolCalls;
 
 /**
- * The extension a made `E-SITE` carries, limited to its purpose.
+ * The extension a made `E-SITE` has, limited to its purpose.
  *
  * Nothing here starts an installation: what the environment does with these
  * files is minutes of DDEV and is the record's business. This test checks that the

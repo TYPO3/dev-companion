@@ -12,8 +12,8 @@ coveredBy:
 **`typo3_issue_report_guide` drafts a new TYPO3 Core issue and returns the
 tracker's form with every field it can fill. Filing stays with the person.**
 
-The same call checks the draft and searches for duplicates. Every draft carries
-the tag `dev-companion`.
+The same call checks the draft and searches for duplicates. Every draft has the
+tag `dev-companion`.
 
 ## Evidence
 
@@ -45,10 +45,10 @@ the tag `dev-companion`.
   reporting page. The checks are the page's markup traps, the Bug's one required
   field, and a category or target version the project does not have. A value the
   project does not have stays out of the form.
-- The duplicate search runs in the same call, because the reporting page owed it
-  first anyway. An empty search is not a negative, and the answer says so.
+- The duplicate search runs in the same call, because the reporting page needed
+  it first anyway. An empty search is not a negative, and the answer says so.
 - Where the login link would pass 7900 characters, the link fills everything but
-  the description, and the answer carries the description to paste.
+  the description, and the answer has the description to paste.
 - Assignee, Sprint Focus, the dates and the status stay as the form leaves them.
   Whoever takes the issue on sets them.
 
@@ -59,5 +59,5 @@ the tag `dev-companion`.
 
 ## Wrong if
 
-- A filled form arrives with a field empty that the link carried.
+- A filled form arrives with a field empty that the link had.
 - A description below the measured length still fails at the login.

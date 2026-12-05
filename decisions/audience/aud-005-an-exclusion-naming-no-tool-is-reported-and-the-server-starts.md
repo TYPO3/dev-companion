@@ -44,35 +44,35 @@ nothing away and said so nowhere.
   project. `install` and `update` replaced the whole server entry. So an `env`
   block a caller had written into `.mcp.json` was gone after the next run, and
   the tools came back. That block is the only place a client configuration can
-  carry `TYPO3_DEV_COMPANION_EXCLUDE_TOOLS`. Nothing this package writes ever
+  contain `TYPO3_DEV_COMPANION_EXCLUDE_TOOLS`. Nothing this package writes ever
   names the variable, so the installer did not write exclusions; it deleted
   them.
 
 ## Decided
 
 - The unknown names appear once, before the transport starts, with the variable
-  that carried them and the tool that lists the offer.
+  that contained them and the tool that lists the offer.
 - A caveat rather than a refusal. An exit on a stale variable trades one wrong
   word for every tool. A client launches this process, and the person who wrote
   that word is not there to read the exit code.
 - No alias: the old names no longer exclude the renamed tools. `7553cb3` and
   `a4470ee` both renamed without one. An alias is a second name for one thing
-  that stays forever. What it would buy is a configuration the caller now has to
-  correct exactly once.
+  that stays forever. What it would give is a configuration the caller now has
+  to correct exactly once.
 - No suggested name beside the unknown one. A nearest match by edit distance is
   a guess, and somebody who cannot check it acts on a guess in a startup
   diagnostic. That is the reason `Installer::REMAINING` says a client's
   documentation is silent rather than what the answer probably is.
 - The setup commands own the command in an entry and nothing else. What a JSON
-  entry already carries beside `type`, `command`, `args` and `enabled` goes back
-  as it was. So an exclusion in `env` survives an `install` or an `update`. The
+  entry already has beside `type`, `command`, `args` and `enabled` goes back as
+  it was. So an exclusion in `env` survives an `install` or an `update`. The
   TOML section the two `.toml` clients get still comes back whole, which is a
   card rather than a second half repair. That path replaces text it never
   parsed.
 - `ExcludedTools::all()` stays what the caller wrote. A cut to the names that
   are real would also change what `typo3_server_scope` reports and what the
   initialize instructions claim. That is the in-band half of this and belongs to
-  whoever owns those answers.
+  whoever answers for those answers.
 
 ## Assumed
 

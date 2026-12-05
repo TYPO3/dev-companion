@@ -57,9 +57,9 @@ half is everything else.
 - The test reads the bodies flat. The construct is a sentence, and a rewrap at
   80 columns moves its line break through the middle of it.
 - Rejected: a vocabulary of discharge words, "skip", "already answered", "no
-  need", matched against the sentence the routing stands in. It bans the phrases
+  need", matched against the sentence the routing is in. It bans the phrases
   that have happened and lets the next one through. It misreads a routing whose
-  own sentence carries one of the words.
+  own sentence has one of the words.
 - Rejected: a check on every mention of a tool as either a routing or a
   discharge. Bodies that do not route to the four calls the base fixes name
   them, deliberately, so most mentions are neither.
@@ -73,13 +73,13 @@ half is everything else.
 
 ## Wrong if
 
-- A skill disowns a call in prose that carries no discharge, keeps the tool in
-  its routing list, and passes. The construct would then be documentation rather
+- A skill disowns a call in prose that has no discharge, keeps the tool in its
+  routing list, and passes. The construct would then be documentation rather
   than a discriminator. What separates the two would then have to come off the
   routing side instead. That is the mention written as a call, which the corpus
   does not support today.
 - A second skill discharges a call and the sentence reads worse in these forced
-  words. The construct would then cost prose to buy an assertion, and the
+  words. The construct would then cost prose to gain an assertion, and the
   assertion is worth less than one readable step.
 - `DISCHARGED_TOOLS` grows past a handful of entries. A skill that discharges
   several calls is a skill that restates what the base already fixes, which is

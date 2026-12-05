@@ -14,7 +14,7 @@ coveredBy:
 name from.**
 
 A review shipped the claim that a stdWrap property's documentation lives outside
-the core repository, as the reason the patch owed no documentation change. The
+the core repository, as the reason the patch needed no documentation change. The
 page is one call away, and the patch makes its wording false.
 
 ## Evidence
@@ -27,10 +27,10 @@ page is one call away, and the patch makes its wording false.
   `queries: ["stdWrap override"]` and `targetVersion: "13.4"`. It answers, and
   its first result is the page titled `stdWrap` in `typo3/reference-typoscript`,
   at `Functions/Stdwrap.html`. The manual is reachable and the claim was wrong.
-- That page carries an `override` section that says the content loads when
-  override returns something other than the empty string or zero. The patch
-  makes zero apply, so the documented sentence becomes false. The patch owed a
-  follow-up where the review said it owed none.
+- That page has an `override` section that says the content loads when override
+  returns something other than the empty string or zero. The patch makes zero
+  apply, so the documented sentence becomes false. The patch needed a follow-up
+  where the review said it needed none.
 - `src/Manual/Documentation.php` searches four manuals and
   `typo3/reference-typoscript` is one of them.
   `DocumentationLookup::description()` names none of the four. The only book it
@@ -42,12 +42,12 @@ page is one call away, and the patch makes its wording false.
 - The surface exists and its name covers two things. `references/checklist.md`
   heads it **Documentation and changelog** and then lists the entry, its
   directory, its file name and its cross-references — every item the
-  changelog's. A session that disposes of the surface finds no manual in it and
-  no lookup with one.
+  changelog's. A session that settles the surface finds no manual in it and no
+  lookup with one.
 - `R-SKL-013` already binds the reviewer. A surface reported as assessed names
   what the review read. It was the skill that had nothing to name.
 - `knowledge/documents/core/contribution/rules.md` says nothing about when a
-  patch owes a documentation change. So what the surface routes to is a page of
+  patch needs a documentation change. So what the surface routes to is a page of
   the manual. Whether the obligation itself stands anywhere is a second question
   this entry does not answer.
 
@@ -70,8 +70,8 @@ page is one call away, and the patch makes its wording false.
   `D-SKL-001`'s **Wrong if** watches, and it has grown from 496 words to over
   1500.
 - The moment the feedback names is real, and it is not the start of a session. A
-  session asserts a boundary while it disposes of a surface, which is the
-  skill's moment rather than the base's.
+  session asserts a boundary while it settles a surface, which is the skill's
+  moment rather than the base's.
 
 ## Assumed
 
@@ -95,22 +95,22 @@ page is one call away, and the patch makes its wording false.
   exists. The obligation belongs to the change types that alter documented
   behaviour rather than to the surface.
 - A fourth session reports `typo3_server_scope` unreached for a question no
-  skill's surface owns. Then the moment is not the surface, and the base is back
-  on the table.
+  skill's surface covers. Then the moment is not the surface, and the base is
+  back on the table.
 
 ## Since then
 
-The second question this entry left open, whether what a patch owes the manual
-stands anywhere, got its answer on 2026-08-09. The answer is a rule, now
+The second question this entry left open, whether what a patch must give the
+manual stands anywhere, got its answer on 2026-08-09. The answer is a rule, now
 `## Documentation` in `knowledge/documents/core/contribution/rules.md`. The core
-repository carries the changelog and the manuals of the system extensions, and a
+repository has the changelog and the manuals of the system extensions, and a
 patch changes both itself. The TYPO3-Documentation organisation maintains the
 four books this lookup searches, and a pull request there changes them. What the
-patch owes them is the changelog entry. `Documentation/Changelog/Howto.rst`
+patch must give them is the changelog entry. `Documentation/Changelog/Howto.rst`
 names that as the channel that informs the documentation team, the same on 12.4,
 13.4, 14.3 and `main`. So the claim the review shipped was half right and drew
 the wrong conclusion from it. Outside the repository is where the follow-up goes
-rather than a reason the patch owes none. The routing is `R-SKL-022`.
+rather than a reason the patch needs none. The routing is `R-SKL-022`.
 
 ## Since then
 
@@ -124,5 +124,5 @@ bounds the second **Assumed**. A session that reads the surface takes a route at
 the surface. The description is not the lever the feedback asks for either. What
 it asks for landed two days before the session ran, and every tool arrived as a
 bare name with its schema deferred. Both questions re-run here return the page
-that carries both halves the session wanted, so its second finding is intent the
+that has both halves the session wanted, so its second finding is intent the
 manual documents.

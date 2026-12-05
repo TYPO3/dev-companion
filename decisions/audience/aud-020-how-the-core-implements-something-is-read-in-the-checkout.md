@@ -22,8 +22,8 @@ registry composed them.**
   source questions were in scope, and asked for a lookup or for one sentence
   that rules them out.
 - Step 2 of the ladder, delivery. `doesNotCover` already said "PHP source as
-  code … Read the class". Only `typo3_server_scope` carries that, and the
-  session had no reason to call it.
+  code … Read the class". Only `typo3_server_scope` states that, and the session
+  had no reason to call it.
 - The same session found `typo3_backend_module_lookup` the better evidence for
   the claim about route names, once its installation ran. The description said
   "the route it answers on" and not that the identifiers are the composed ones.

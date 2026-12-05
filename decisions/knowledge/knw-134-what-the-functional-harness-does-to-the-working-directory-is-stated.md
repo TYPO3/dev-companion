@@ -13,9 +13,9 @@ readings:
 directory at the instance path. A test written without that passes with the
 defect it exists to prove.**
 
-The hint already carries what the harness does around a test — the databases,
-the instance directory, the interpreter check. The work directory was the one
-thing it did not carry, and it is the one a path-resolution test turns on.
+The hint already has what the harness does around a test — the databases, the
+instance directory, the interpreter check. The work directory was the one thing
+it did not have, and it is the one a path-resolution test turns on.
 
 ## Evidence
 
@@ -45,9 +45,9 @@ thing it did not carry, and it is the one a path-resolution test turns on.
 
 ## Decided
 
-- One statement, beside the instance-directory statements the hint already
-  carries. It names `Testbase::setUpInstanceCoreLinks()` and `chdir` so a grep
-  finds the symptom, which is how the session found it in the end.
+- One statement, beside the instance-directory statements the hint already has.
+  It names `Testbase::setUpInstanceCoreLinks()` and `chdir` so a grep finds the
+  symptom, which is how the session found it in the end.
 - **Made in this run rather than queued.** The read is
   `.checkouts/testing-framework`, which this judgement did, and `D-FBK-052`
   bounds the queue rule to a lookup still open.

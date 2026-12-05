@@ -29,8 +29,8 @@ does not report is the one that is absent.
   `package.json` beside them. The session names a fourth signal it saw, an
   `.editorconfig` stanza for `.stylelintrc` with no such file. That is a hint
   about intent rather than about coverage.
-- The frame that made the commands block pay is the one this has to keep.
-  `feedback/2026-09-03-235407` credits "a check you recommend that the
+- The frame that made the commands block worth its cost is the one this has to
+  keep. `feedback/2026-09-03-235407` credits "a check you recommend that the
   repository does not declare is a wrong answer" as what stopped its reach for a
   static analyser. A gap named wrongly is the same mistake from the other side.
 

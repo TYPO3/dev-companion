@@ -31,7 +31,7 @@ final class CoreFixture
      * its first patch.
      *
      * The patch level stands here rather than as a guess because nothing
-     * derived from here may carry it. `typo3_translation_domain_lookup` prints
+     * derived from here may contain it. `typo3_translation_domain_lookup` prints
      * the installation's exact version into its answer and is out of the
      * derived set for that reason, measured on 2026-08-04.
      */

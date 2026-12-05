@@ -15,7 +15,7 @@ use TYPO3\DevCompanion\Paths;
  * A convention is not timeless. The one that is current on the development line
  * may not exist on the LTS a site runs. A handover of it anyway produces code
  * that fails at runtime, silently: a translation domain that resolves to
- * nothing, a content column nothing can address. So a statement carries the
+ * nothing, a content column nothing can address. So a statement has the
  * majors it is true for, and the answer either drops it or renders the range
  * beside it.
  *
@@ -261,7 +261,7 @@ final class Versions
      * `admits()` one level down, and for a subject that is not TYPO3. A PHP
      * constraint stands against another and against the interpreter an
      * environment runs, and `^8.3` against `^8.2` is a difference the major
-     * does not carry. The minor is the whole of the depth, because a floor
+     * does not have. The minor is the whole of the depth, because a floor
      * stands against a DDEV `php_version`. Null rather than a number wherever
      * the read is not certain. A constraint with no lower bound, an alternative
      * that states none, a comparator this does not read. `D-ANS-082` is wrong

@@ -39,8 +39,8 @@ It did not say where they were.
   - **`runTests` answered "No tests found", and what to run instead** — nothing
 
 - The last of them is the first **Wrong if** of `D-FBK-021`, fired. No sibling
-  of this session owns it. `114526` mentions the same failure in one clause and
-  files it under "not MCP issues". The debrief here is the only place the
+  of this session covers it. `114526` mentions the same failure in one clause
+  and files it under "not MCP issues". The debrief here is the only place the
   session says what it concluded from it.
 - What it concluded is wrong about the checkout. It reports that it prefers
   "`Build/bin/phpunit` or the project's `Build/phpunit/*` runner with proper
@@ -49,7 +49,7 @@ It did not say where they were.
   and a bootstrap for each. None of them is a runner.
 - The answer is here, whole.
   `bin/cli hints:probe "run PHPUnit tests in the TYPO3 core checkout"` reaches
-  `project-extension-tests`, and `knowledge/test-suite-hints.json` carries the
+  `project-extension-tests`, and `knowledge/test-suite-hints.json` has the
   invocation notes. `typo3_test_run_guide`, re-run on 2026-08-02 through
   `bin/typo3-dev-companion` from that directory with the two processor classes
   the session read, answers `unit`, `functional` and `e2e`. Each is a
@@ -62,8 +62,8 @@ It did not say where they were.
   other core check", is in the `routing` block of `knowledge/server-scope.json`.
   A caller sees that only through a call of `typo3_server_scope`. The
   `instructions` the server returns at initialize name two tools.
-  `typo3_project_describe` stands in the imperative ("Start every task with"),
-  and `typo3_task_guide` in a sentence that describes what it gives. The session
+  `typo3_project_describe` is in the imperative ("Start every task with"), and
+  `typo3_task_guide` in a sentence that describes what it gives. The session
   called the first and reports that it activated no other lookup.
 - The answer it did have is where the question came up. Re-run on 2026-08-02
   from the same directory, `typo3_project_describe` opens "core-checkout, TYPO3
@@ -114,8 +114,8 @@ It did not say where they were.
   `115220` has a card in `todo/open/`. So neither file changed and neither
   `Serves:` line gained this feedback.
 - This entry does not decide whether this feedback may go to the archive. That
-  is not the archive question the three summaries in `todo/waiting/` carry. This
-  one has a half no sibling owns, so it stays open behind the todo that half
+  is not the archive question the three summaries in `todo/waiting/` have. This
+  one has a half no sibling covers, so it stays open behind the todo that half
   produced.
 
 ## Assumed
@@ -139,7 +139,7 @@ It did not say where they were.
   a runner by hand. The pointer would then arrive and the session would not take
   it, which is step 4 and a rewrite rather than a placement.
 - The orphaned half turns out to have a sibling after all, in a feedback this
-  read did not open. The mapping above is then wrong and that sibling owed the
+  read did not open. The mapping above is then wrong and that sibling has the
   ladder instead.
 - The pointer belongs in the `instructions` rather than in the answer. The tool
   a session skips is the one nobody told it to call. That is a different change,

@@ -26,13 +26,13 @@ three.
 - The feedback's question was re-asked against `review.typo3.org` on 2026-08-25,
   because the session's own query was git rather than this server.
 - `commit:cf227b18e20` answers change 89740, MERGED on `main`. The commit
-  message that comes back with it carries `Releases: main, 13.4, 12.4`, the line
-  the session reached last and had already contradicted.
+  message that comes back with it has `Releases: main, 13.4, 12.4`, the line the
+  session reached last and had already contradicted.
 - The Change-Id query `Gerrit::change()` already makes for every named change
   answers all three siblings. Those are 89740 on `main`, 90012 on `13.4` at
   commit `aaec618cf33`, and 90014 on `12.4`. That commit is the backport hash
   the session went to `git log origin/13.4 -S` for.
-- So one call carries what the feedback counted as six, which is the measure
+- So one call has what the feedback counted as six, which is the measure
   [`D-FBK-027`](../feedback/fbk-027-the-server-builds-what-costs-its-caller-round-trips.md)
   sets.
 - The handle is absent rather than undocumented. `change` is a Change-Id or a
@@ -49,20 +49,20 @@ three.
   either. The fact is on the review server rather than absent from the world.
 - One session reports it. What weighs beside that count is the correction. The
   session stated the release set wrongly to the user and took it back a turn
-  later, which is a cost no round trip carries.
+  later, which is a cost no round trip has.
 
 ## Decided
 
 - Taken on, step 1b, an absent shape. Not 1a, because nothing about TYPO3 is
-  unknown here. Not 2, because no answer carries the fact and there is nothing
-  to move. Not 4, because no wording hands a caller a handle the schema refuses.
+  unknown here. Not 2, because no answer has the fact and there is nothing to
+  move. Not 4, because no wording hands a caller a handle the schema refuses.
 - `commit` is a fourth way in beside `issue`, `change` and the search, and it
   queries `commit:`. What it answers is what `change` answers: it names one
   change, and everything after that is the read the tool already makes.
 - `releases` is a field per change — the branches the commit message's
   `Releases:` trailer names, read from the message the answer already fetches.
-  Empty where the message carries no trailer, which is every change outside the
-  core project.
+  Empty where the message has no trailer, which is every change outside the core
+  project.
 - Release versions stay outside the boundary. Gerrit answers branches, and a tag
   needs the release list compared with a merge date, which is a second source
   and a second read.
@@ -73,15 +73,15 @@ three.
   one level down.
 - The tracker half the feedback asks for is not built.
   [`D-ANS-064`](ans-064-an-issue-answer-contains-what-a-triage-needs.md) decided
-  that `reviews[]` carries handles because the state is one
-  `typo3_gerrit_lookup` call away. A trailer there costs one review-server call
-  per change on every issue read.
+  that `reviews[]` has handles because the state is one `typo3_gerrit_lookup`
+  call away. A trailer there costs one review-server call per change on every
+  issue read.
 - Queued rather than built in this run. It changes `src/` and a declared output
   schema, which
   [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-has-the-evidence-makes-the-change.md)
   leaves on the far side of the line whatever evidence the judging run has.
-- The card carries `normal`, set by the measured calls and the correction
-  against the one session that reported both.
+- The card has `normal`, set by the measured calls and the correction against
+  the one session that reported both.
 
 ## Assumed
 
@@ -109,9 +109,9 @@ Built the same day the card came up. The commit hash is the fourth way in, and
 the trailer is a field on every change whose message came back. The routing that
 says the handle is there is in three places. A second read of the query and the
 trailer against the review server came with the tests. The fixtures are that
-read: one change, its two backports, and the trailer all three carry.
+read: one change, its two backports, and the trailer all three have.
 
-The issue direction carries the field too, which the decision neither asked for
-nor ruled out. That search already fetches the message, so one rule covers every
+The issue direction has the field too, which the decision neither asked for nor
+ruled out. That search already fetches the message, so one rule covers every
 path: the tool reads the trailer wherever the message came back. What stays
 outside is the search that asks for no message at all.

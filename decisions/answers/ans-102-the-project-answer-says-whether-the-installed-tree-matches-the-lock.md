@@ -48,12 +48,12 @@ caller's own change never touched.
 - The modification times the feedback proposes report a drift that is not there.
   In that checkout on 2026-08-24 `composer.lock` dates from 14:50 and
   `vendor/composer/installed.json` from 12:41. Every one of the 129 packages the
-  lock names carries the version `installed.json` records for it.
+  lock names has the version `installed.json` records for it.
 
 ## Decided
 
 - Step 1b of the ladder, the shape. What both sessions lacked is not the rule
-  but the fact that the lock had moved. Two files on disk carry it and no call
+  but the fact that the lock had moved. Two files on disk have it and no call
   here returns it.
 - Queued rather than closed on the spot: it changes `Project::describe()` and
   the tool's declared `outputSchema`.
@@ -69,7 +69,7 @@ caller's own change never touched.
   every task with the describe call.
 - Not the autoload drift `feedback/archive/2026-08-07-130007` reported: a PSR-4
   mapping added to `composer.json` leaves the two package lists identical.
-  Whether one field carries both is the todo's to settle.
+  Whether one field has both is the todo's to settle.
 - No test checks this yet, so it has no `coveredBy`. The test arrives with the
   change.
 
@@ -79,9 +79,8 @@ caller's own change never touched.
   `installed.json`. Composer writes that file there and nothing here has driven
   an install to watch it happen.
 - That a difference the two files agree about is rare enough to leave
-  unreported. A package patched through `extra.patches` carries the version the
-  lock names and not the behaviour, and this answer already says that
-  separately.
+  unreported. A package patched through `extra.patches` has the version the lock
+  names and not the behaviour, and this answer already says that separately.
 - That the two sessions that reported it counted their own cost correctly. Each
   names the runs it spent, and neither can be re-run from here.
 
@@ -91,8 +90,8 @@ caller's own change never touched.
   would have done nothing. Then the two files are the wrong pair to compare, and
   what says an install is due is something else.
 - The next stale-vendor report is the autoload flavour again. Then the field
-  covers half the drift and the scripts document carried the other half alone
-  all along.
+  covers half the drift and the scripts document had the other half alone all
+  along.
 - A session gets the line and still spends a suite run to attribute the
   failures. Then the fact arrived and was not taken, which is step 4 and a
   rewrite.
@@ -101,10 +100,10 @@ caller's own change never touched.
 
 Built the same day as a field beside the installed flag: a state of four values
 and the packages the two files disagree about. A package the lock names and no
-install carries is one of those entries with a null. So the absent package and
-the wrong version are one field and one sentence. A locked dev package counts
-only where the install took them.
+install has is one of those entries with a null. So the absent package and the
+wrong version are one field and one sentence. A locked dev package counts only
+where the install took them.
 
 The autoload drift stayed out, as the decision had it. The pair of files that
-would carry it is the manifest against generated PHP this server would have to
+would have it is the manifest against generated PHP this server would have to
 execute to read.

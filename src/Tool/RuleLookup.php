@@ -37,7 +37,7 @@ final class RuleLookup extends ReadOnlyTool
 
     public static function description(): string
     {
-        return 'Search the TYPO3 rules and procedures this server carries, by topic. The core contribution process is most of it. That is the commit message conventions, which branches take a patch today, and the changelog entry each change type owes. It is the Gerrit push and amend workflow with both refspecs, and the notes beside runTests.sh. It answers outside a core checkout too: the setup of an extension manual, PHPUnit in an extension, Playwright in a project. There the answer withholds the core-only documents and names them rather than drops them in silence. What comes back is the sections that matched, each with the document it comes from. Where more than one of them is in one document, that document comes back whole. The rest of the page regularly answers the next thing. What the code itself has to look like is typo3_hint_lookup instead: the convention at a path you change, the idiom a subsystem uses. Pass a documentId back instead of a query to read any page whole; it needs no resource list.';
+        return 'Search the TYPO3 rules and procedures this server has, by topic. The core contribution process is most of it. That is the commit message conventions, which branches take a patch today, and the changelog entry each change type needs. It is the Gerrit push and amend workflow with both refspecs, and the notes beside runTests.sh. It answers outside a core checkout too: the setup of an extension manual, PHPUnit in an extension, Playwright in a project. There the answer withholds the core-only documents and names them rather than drops them in silence. What comes back is the sections that matched, each with the document it comes from. Where more than one of them is in one document, that document comes back whole. The rest of the page regularly answers the next thing. What the code itself has to look like is typo3_hint_lookup instead: the convention at a path you change, the idiom a subsystem uses. Pass a documentId back instead of a query to read any page whole; it needs no resource list.';
     }
 
     public static function inputSchema(): array
@@ -45,8 +45,8 @@ final class RuleLookup extends ReadOnlyTool
         return [
             'type' => 'object',
             'properties' => [
-                'query' => ['type' => 'string', 'minLength' => 1, 'description' => 'Topic to look up, in English, for example tests, review, deprecation, or code style. A call carries query or documentId, never both.'],
-                'documentId' => ['type' => 'string', 'minLength' => 1, 'description' => 'One document to read whole instead of a search, named by the documentId a match carries, for example "core/contribution/commit-messages". Use it when a matched section came out of a document whose other sections may answer what the query did not. The whole page comes back, no search, no version filter. A call carries query or documentId, never both.'],
+                'query' => ['type' => 'string', 'minLength' => 1, 'description' => 'Topic to look up, in English, for example tests, review, deprecation, or code style. A call passes query or documentId, never both.'],
+                'documentId' => ['type' => 'string', 'minLength' => 1, 'description' => 'One document to read whole instead of a search, named by the documentId a match has, for example "core/contribution/commit-messages". Use it when a matched section came out of a document whose other sections may answer what the query did not. The whole page comes back, no search, no version filter. A call passes query or documentId, never both.'],
                 'targetVersion' => ['type' => 'string', 'description' => 'The TYPO3 version the answer has to be true on, for example "13.4" or "14". The answer leaves out a section bound to another major. Defaults to every major this repository declares typo3/cms-core for, or to the installation this server started in. Where there is neither, every section comes back with the range it is true for. Ignored for documentId, which returns the document as written.'],
             ],
             'oneOf' => [
@@ -71,7 +71,7 @@ final class RuleLookup extends ReadOnlyTool
             . 'every kind of work, and the answer to an id no document has.';
         $schema['properties']['matchedHeadings'] = Schema::listOf(Schema::string(), 'The headings the query '
             . 'matched, where more than one match was in one document and the answer is that document whole rather '
-            . 'than the excerpts. Empty on every other answer, whose matches carry their own heading each. The text '
+            . 'than the excerpts. Empty on every other answer, whose matches have their own heading each. The text '
             . 'above a page\'s first heading is no heading and is not one of them. Where it is one of the matches, '
             . 'the answer names it in words.');
         $schema['properties']['withheldDocuments'] = Schema::listOf(Schema::object([
@@ -174,7 +174,7 @@ final class RuleLookup extends ReadOnlyTool
         }
 
         $lines = [];
-        $owed = [];
+        $due = [];
         if ($withheld !== []) {
             $lines[] = Scope::OUTSIDE_CORE_NOTICE;
             $lines[] = '';
@@ -185,17 +185,17 @@ final class RuleLookup extends ReadOnlyTool
             $lines[] = '';
             $lines[] = self::WITHHELD_COUNTERPART;
             $lines[] = '';
-            $owed = [self::WITHHELD_READABLE, self::WITHHELD_COUNTERPART];
+            $due = [self::WITHHELD_READABLE, self::WITHHELD_COUNTERPART];
         }
         // Where several matches are in one page, the page is the answer. The
-        // cut is what a caller pays a second call to undo, and two sessions
-        // have now paid it into the same document, `D-ANS-076`. One match is
+        // cut is what a caller spends a second call to undo, and two sessions
+        // have now spent it on the same document, `D-ANS-076`. One match is
         // below the floor and gets the section, `D-ANS-101`.
         $concentrated = self::oneDocument($results);
-        $owed = [...$owed, ...match (true) {
+        $due = [...$due, ...match (true) {
             $results === [] => [],
-            $concentrated !== null => Prose::owedByWholePage($outsideCore),
-            default => Prose::owedBySections($outsideCore),
+            $concentrated !== null => Prose::dueByWholePage($outsideCore),
+            default => Prose::dueBySections($outsideCore),
         }];
         $lines[] = match (true) {
             $results === [] => sprintf('No section that is true outside the core matched "%s".', $query),
@@ -203,11 +203,11 @@ final class RuleLookup extends ReadOnlyTool
             default => Prose::sections($results, $outsideCore),
         };
         // The offer to read the page whole is `Prose::sections()`'s own line
-        // now, so every tool that renders this corpus carries it. A second
+        // now, so every tool that renders this corpus gives it. A second
         // block here said the same thing twice in one answer.
         if ($hints !== []) {
             $lines[] = "\n" . self::alsoInHints($hints);
-            $owed[] = self::ALSO_IN_HINTS;
+            $due[] = self::ALSO_IN_HINTS;
         }
 
         return ToolResult::create(implode("\n", $lines), [
@@ -223,13 +223,13 @@ final class RuleLookup extends ReadOnlyTool
                 static fn(array $hint): array => ['id' => $hint['id'], 'title' => $hint['title']],
                 $hints,
             ),
-        ], $owed);
+        ], $due);
     }
 
     /**
      * One document, whole, for a caller who cannot read the resource.
      *
-     * A match carries `uri`, and a `typo3://guides` resource is only reachable
+     * A match has `uri`, and a `typo3://guides` resource is only reachable
      * where the client lists resources at all. Three core sessions had that
      * uri and read none of them (`D-ANS-061`, `R-ANS-028`). No search and no
      * version filter. The caller named the document. A section left out for a
@@ -303,7 +303,7 @@ final class RuleLookup extends ReadOnlyTool
     /**
      * What the knowledge base does cover, for a query that reached none of it.
      *
-     * It carries the same fields a hit does, boundary included. So a client
+     * It has the same fields a hit does, boundary included. So a client
      * that validates the answer never has to branch on which of the two it got.
      * The words that emptied it come first, because that is what the caller can
      * act on in the same call (`R-ANS-006`). The subsets count over the

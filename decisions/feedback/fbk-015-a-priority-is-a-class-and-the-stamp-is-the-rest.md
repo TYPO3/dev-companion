@@ -9,8 +9,8 @@ coveredBy:
 
 # D-FBK-015 — A priority is a class, and the stamp is the rest
 
-**A queued todo carries one of three words, the order below that is the date in
-its name, and no move renames anything.**
+**A queued todo has one of three words, the order below that is the date in its
+name, and no move renames anything.**
 
 The number in the name was a rank, which is a thing only one session at a time
 can hand out. Three words and an arrival time say what it said, and two sessions
@@ -18,7 +18,7 @@ that queue work at once cannot pick the same one.
 
 ## Evidence
 
-- `bin/cli todo:check` carried a collision report for two files with one number.
+- `bin/cli todo:check` had a collision report for two files with one number.
   [`working-todos-in-parallel.md`](../../documentation/records/working-todos-in-parallel.rst)
   named a renumber as the fix in the paragraph about the way branches come home.
   Both existed because both sessions read the same last number and both took it.
@@ -74,10 +74,10 @@ that queue work at once cannot pick the same one.
 
 ## Wrong if
 
-- Everything queued ends up `high`, or nothing carries a priority at all. The
-  first is a rank on its way back through the vocabulary. The second means the
-  field is ceremony and the order is really the age. `bin/cli todo:list` prints
-  the word on every line, so either is visible from one command.
+- Everything queued ends up `high`, or nothing has a priority at all. The first
+  is a rank on its way back through the vocabulary. The second means the field
+  is ceremony and the order is really the age. `bin/cli todo:list` prints the
+  word on every line, so either is visible from one command.
 - A dependency appears as a priority often enough that the word no longer means
   importance. The assumption above says this has already happened once.
 - Two todos at one priority and one age turn out to need a split. That would

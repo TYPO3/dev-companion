@@ -33,7 +33,7 @@ final class ConfigurationLookup extends ReadOnlyTool
 
     public static function description(): string
     {
-        return 'Read an effective TYPO3_CONF_VARS value from the installation you work in. That is the value as it is at runtime after every extension has had its say, not the shipped default. Use it for configuration whose assembled shape matters, such as SYS/formEngine/formDataGroup, SYS/caching/cacheConfigurations, or SYS/fluid. Ask it for one form data group, SYS/formEngine/formDataGroup/tcaDatabaseRecord, and the answer also carries the order the providers run in. The installation resolves that order from the depends and before each declares, and it decides whether one provider sees what another wrote. It answers for the installation as it stands, in the environment it is in. A value that has to resolve under another environment is the project\'s own console, one run per environment. That is a variable set, or a development-environment marker absent.';
+        return 'Read an effective TYPO3_CONF_VARS value from the installation you work in. That is the value as it is at runtime after every extension has had its say, not the shipped default. Use it for configuration whose assembled shape matters, such as SYS/formEngine/formDataGroup, SYS/caching/cacheConfigurations, or SYS/fluid. Ask it for one form data group, SYS/formEngine/formDataGroup/tcaDatabaseRecord, and the answer also gives the order the providers run in. The installation resolves that order from the depends and before each declares, and it decides whether one provider sees what another wrote. It answers for the installation as it stands, in the environment it is in. A value that has to resolve under another environment is the project\'s own console, one run per environment. That is a variable set, or a development-environment marker absent.';
     }
 
     public static function inputSchema(): array
@@ -51,7 +51,7 @@ final class ConfigurationLookup extends ReadOnlyTool
     {
         return Schema::installationAnswer([
             'configurationPath' => Schema::string('The TYPO3_CONF_VARS path the call read.'),
-            'found' => ['type' => 'boolean', 'description' => 'Whether the installation has a value at that path. Present only where the call asked one. False is a statement about an installation, and where there was none to ask, unsupported stands in place of this answer.'],
+            'found' => ['type' => 'boolean', 'description' => 'Whether the installation has a value at that path. Present only where the call asked one. False is a statement about an installation, and where there was none to ask, unsupported replaces this answer.'],
             'value' => Schema::any('The effective runtime value, of whatever shape the configuration has.'),
             'resolvedOrder' => Schema::listOf(Schema::object([
                 'index' => ['type' => 'integer', 'description' => 'Position in the run, counted from zero.'],
@@ -100,7 +100,7 @@ final class ConfigurationLookup extends ReadOnlyTool
         $text = sprintf(
             "Effective value of TYPO3_CONF_VARS/%s in this installation:\n\n```json\n%s\n```\n\n"
             . 'This is the assembled runtime value, not the default the core ships. Reading the files '
-            . 'instead answers something narrower: config/system/settings.php carries the layer that file '
+            . 'instead answers something narrower: config/system/settings.php contains the layer that file '
             . 'sets, config/system/additional.php the code that runs over it, and every extension changes it '
             . 'again from ext_localconf.php — none of which the file you opened shows.',
             $path,

@@ -47,9 +47,9 @@ run it. The knowledge that would have answered it sits one lookup away.
   `routing-request-handling` and `extension-ter-release` and no test hint. Its
   `nextTools` names `typo3_project_describe`, `typo3_extension_describe`,
   `typo3_changelog_lookup`, `typo3_hint_lookup` with the file paths,
-  `typo3_task_guide` again and `typo3_feedback_record`. Its checklist carries
-  *Run the checks this repository declares rather than recommending them* and
-  names no answer for one that does not start.
+  `typo3_task_guide` again and `typo3_feedback_record`. Its checklist has *Run
+  the checks this repository declares rather than recommending them* and names
+  no answer for one that does not start.
 - `ProjectDescribe::suites()` is where the core checkout gets that pointer, and
   it returns the empty string for every other kind of instance. The answer that
   lists the declared commands therefore says how to run them only where the
@@ -72,15 +72,15 @@ run it. The knowledge that would have answered it sits one lookup away.
   segment separates nothing.
 - Rejected: `typo3_test_run_guide` in the audit brief's `nextTools`, which this
   feedback asks for second. `TaskGuide` drops it outside the core through
-  `Scope::isCoreOnly`, and its return would hand over commands that do not exist
-  in that repository.
+  `Scope::isCoreOnly`, and its return would give commands that do not exist in
+  that repository.
 - Rejected: a line in the `audit` intent's `tools` or `checklist`. Both filters
   in `TaskGuide` only drop core-only lines outside the core, and neither drops
   an extension-only line inside it. So the pointer would reach a core patch
   review as well.
 - Not step 1b. No tool and no skill is absent. `typo3_project_describe` already
-  owns what this repository declares and whether it starts, and
-  `typo3-extension-testing` already owns the run of a suite.
+  answers for what this repository declares and whether it starts, and
+  `typo3-extension-testing` already answers for the run of a suite.
 - The two things the feedback wants that this repository has not established
   stay out of the change and are the todo's first step. One is that `ddev exec`
   refuses from a git worktree. The other is that the PHP a container runs and
@@ -119,6 +119,6 @@ follows it.
 
 The matcher and not the prose decided how much could go in. The body had room
 for two statements and not three. At three the dilution put one statement below
-the coverage floor and the hint no longer answered a question it owns. The two
-facts the todo kept back had their measurement in a project started for it and
-deleted afterwards.
+the coverage floor and the hint no longer answered a question it answers for.
+The two facts the todo kept back had their measurement in a project started for
+it and deleted afterwards.

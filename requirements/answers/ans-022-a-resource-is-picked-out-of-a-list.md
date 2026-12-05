@@ -10,7 +10,7 @@ testedBy:
   - ScopeTest::everyKnowledgeDocumentIsAnnouncedByTheScope
   - ScopeTest::everyPublishedSkillIsAnnouncedByTheScope
   - StdioServerTest::aTaskWorkflowIsServedWithWhatItSendsItsReaderTo
-  - StdioServerTest::theResourceListCarriesWhatAPickerChoosesBy
+  - StdioServerTest::theResourceListHasWhatAPickerChoosesBy
 ---
 
 # R-ANS-022 — A resource is picked out of a list
@@ -39,7 +39,7 @@ What the caller picks has to be the whole of what it picked. A skill is a
 directory. Its body is short routing, and every one of them opens with a route
 to `references/base.md`. That is a file in no skill here; `Installer` writes it
 at publication. So the server serves the body at `typo3://skill/{id}/SKILL.md`.
-There the relative links it already carries resolve to the reference URIs this
+There the relative links it already contains resolve to the reference URIs this
 server answers, and nothing needs a rewrite to point somewhere. The references
 are a resource template rather than list entries. A reader follows them from the
 workflow that names them, and a checklist offered beside its own workflow is an
@@ -61,7 +61,7 @@ coverage because four sections went in elsewhere.
   describes itself, says who its answers oblige, and declares the size and the
   priority a picker sorts by.
 - `ResourceSurfaceTest::everyLinkASkillWritesResolvesToAResourceThisServerServes`,
-  for the half a description cannot carry. Every link a workflow writes,
+  for the half a description cannot state. Every link a workflow writes,
   resolved against the URI it lives at, is a URI this server answers.
 - `ResourceSurfaceTest::onlyAPublishedSkillIsOffered`, so a draft does not slip
   into publication by the back door.
@@ -69,6 +69,6 @@ coverage because four sections went in elsewhere.
   `ScopeTest::everyPublishedSkillIsAnnouncedByTheScope`, for the coverage that
   says which audience each one is for. Nothing else says it, and what no topic
   names goes out as core-only.
-- `StdioServerTest::theResourceListCarriesWhatAPickerChoosesBy` and
+- `StdioServerTest::theResourceListHasWhatAPickerChoosesBy` and
   `StdioServerTest::aTaskWorkflowIsServedWithWhatItSendsItsReaderTo`, on the
   list and both families as they go over the wire.

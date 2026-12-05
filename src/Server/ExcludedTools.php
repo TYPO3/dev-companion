@@ -12,7 +12,7 @@ use TYPO3\DevCompanion\Tool\Registry;
  * The only subtraction this server makes, and the caller makes it. What was
  * here before decided per checkout instead, which is a reason that is true for
  * the repository and not for the task, `R-AUD-002`. Which half of an answer is
- * worth its place stands in the answer, per topic and per path. A tool left
+ * worth its place is in the answer, per topic and per path. A tool left
  * out costs the caller the doorway and leaves it the knowledge.
  */
 final class ExcludedTools

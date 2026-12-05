@@ -48,9 +48,9 @@ judgement and what the maintainer decided on it.
   over six sentences: 37 of 5153, and each one opened was a code block. Runs of
   four content words: 1584, and none of 25 read was a noun cluster. List items
   with two chained instructions: 3, each "X, then Y".
-- **One word carries two meanings and the glossary did not say so.** In
-  AGENTS.md and `documentation/`, "hold" means "is true on a version" 81 times
-  and "a test guards a rule" 16 times.
+- **One word has two meanings and the glossary did not say so.** In AGENTS.md
+  and `documentation/`, "hold" means "is true on a version" 81 times and "a test
+  guards a rule" 16 times.
 - **Ten page names under `documentation/` are gerunds.** STE permits the -ing
   form inside a technical name, and a file name is one.
 - **"Terse and condensed" is the motto the proposal came with.** STE itself adds
@@ -61,13 +61,13 @@ judgement and what the maintainer decided on it.
 
 - **The Prose list in AGENTS.md states the STE rules this corpus can keep.** A
   sentence has at most 25 words, or 20 in a procedure. A sentence names who
-  acts. A verb stands in the present tense and in a finite form, so no -ing form
+  acts. A verb is in the present tense and in a finite form, so no -ing form
   outside a name. A paragraph has at most six sentences and opens with its
   topic. A procedure gives one instruction per sentence. A word has one meaning,
   and the glossary is the dictionary.
 - **The glossary replaces the dictionary half.** The glossary defines the words
   this repository uses in a sense of its own, and `hold` enters it with its two
-  senses. Plain words stand in for the approved list.
+  senses. Plain words replace the approved list.
 - **The active voice overturns `D-DOC-069`'s decline.** The maintainer chose the
   active voice for the records too. A sentence that states what must be true
   names what checks it — the test, the check, the session — as its actor.

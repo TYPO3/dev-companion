@@ -62,5 +62,5 @@ appear nowhere in `src/`, `bin/` or `tests/`, and the test has widened to
 `opendir`, `readdir` and `FilesystemIterator`. Two things moved.
 `Directory::remove()`, which the **Wrong if** names, is no class this repository
 declares any more. And the **Assumed** is narrower than it read. Four call sites
-turn `ignoreDotFiles(false)` on, because a published copy carries dot files a
+turn `ignoreDotFiles(false)` on, because a published copy has dot files a
 session writes.

@@ -100,7 +100,7 @@ final class Channel
         $observation = self::withoutSecrets('observation', $observation, $redacted);
         $query = self::withoutSecrets('query', self::text('query', $args['query'] ?? '', $cut), $redacted);
         // The third field for the same reason as the other two, though neither
-        // the leak behind this nor the todo that carried it named it. It is
+        // the leak behind this nor the todo that contained it named it. It is
         // prose a session writes and it goes into the same file, so a gap there
         // would be a hole with nothing behind it.
         $suggestion = self::withoutSecrets('suggestion', self::text('suggestion', $args['suggestion'] ?? '', $cut), $redacted);
@@ -112,7 +112,7 @@ final class Channel
         }
 
         // The one field that is a name rather than a report. So it gets the
-        // same redaction as the rest and carries no marker where it lost
+        // same redaction as the rest and has no marker where it lost
         // length. A title with a marker in the middle of it is what a listing
         // shows. What it lost still comes back in words. That half of
         // `R-FBK-015` reaches the session that still has the line, and the
@@ -191,7 +191,7 @@ final class Channel
      *
      * Both halves are the same files read the same way. So a query that asks
      * for a category or a tool answers over all of them. That is what the
-     * archive buys. A closed feedback used to be a filename in a commit, with
+     * archive gives. A closed feedback used to be a filename in a commit, with
      * the front matter that says what it was about long gone.
      *
      * @return array<int, array{file: string, date: string, category: string, status: string, model: string, directory: string, tool: string, tools: array<int, string>, title: string, closedBy: ?array{commit: string, date: string, subject: string}}>
@@ -250,7 +250,7 @@ final class Channel
      * copy of what git already has. A feedback in the archive but not yet in a
      * commit simply has no answer yet.
      *
-     * The feedback from before this archive existed carry their own commit in
+     * The feedback from before this archive existed have their own commit in
      * the front matter, which wins. They all moved here in one commit, and that
      * move says nothing about any of them.
      *
@@ -263,7 +263,7 @@ final class Channel
             '--diff-filter=A',
             '--name-only',
             '--date=short',
-            // %x00 and %x1f are git's own escapes. The argument carries them as
+            // %x00 and %x1f are git's own escapes. The argument passes them as
             // text, and git writes the separators the output splits on.
             '--format=%x00%h%x1f%ad%x1f%s',
             '--',
@@ -298,7 +298,7 @@ final class Channel
      * not answer.
      *
      * The working directory is the store's own root rather than
-     * `Paths::root()`. So a test that writes into a store of its own carries no
+     * `Paths::root()`. So a test that writes into a store of its own has no
      * `.git`. This answers null before it starts anything, and no unit test
      * runs `git log`, `R-COD-003`.
      *
@@ -409,7 +409,7 @@ final class Channel
             // answer is one that moved. A status somebody edited in place is
             // the one thing that could disagree with where it is.
             'status' => $archived ? 'closed' : 'open',
-            // A feedback written before the field existed carries no model, which
+            // A feedback written before the field existed has no model, which
             // is the same thing the field says when it was not answered.
             'model' => $meta['model'] ?? self::UNATTRIBUTED,
             // Where the session stood. It goes into every feedback and was
@@ -417,7 +417,7 @@ final class Channel
             // sessions out of one checkout reported a gap rather than one,
             // which is a different judgement (`D-FBK-025`).
             'directory' => $meta['directory'] ?? '',
-            // Both. The string is what a feedback has always carried, the list
+            // Both. The string is what a feedback has always had, the list
             // is what a caller can filter or group by without a parse back.
             'tool' => implode(', ', $tools),
             'tools' => $tools,
@@ -431,7 +431,7 @@ final class Channel
 
     /**
      * What the feedback itself says became of it, and otherwise what the history
-     * says. Only the feedback restored from before the archive existed carry it
+     * says. Only the feedback restored from before the archive existed have it
      * themselves — see answers().
      *
      * @param array<string, string> $meta
@@ -463,7 +463,7 @@ final class Channel
      * from instead of against whatever is at hand.
      *
      * Only ever the directory an entrypoint handed to Instance. So a feedback
-     * left through an endpoint that has no caller directory simply carries none
+     * left through an endpoint that has no caller directory simply has none
      * rather than that endpoint's own.
      */
     private static function origin(): string
@@ -490,7 +490,7 @@ final class Channel
             'date: ' . date('c'),
             'category: ' . $category,
             'status: open',
-            // Always present, "unknown" included. A feedback that carries no
+            // Always present, "unknown" included. A feedback that has no
             // model at all looks the same as one from before the field existed.
             // The whole point of the field is that a feedback without an
             // attribution says so.
@@ -574,7 +574,7 @@ final class Channel
         return $shared;
     }
 
-    /** A feedback's own first line, as it stands in the file. */
+    /** A feedback's own first line, as it is in the file. */
     private static function heading(string $file): string
     {
         $contents = (string) file_get_contents($file);
@@ -610,7 +610,7 @@ final class Channel
      *
      * `substr()` counts bytes, and a feedback is prose an agent wrote. One that
      * arrived with a dash or a quotation mark past the ninety-seventh byte got
-     * a cut through the middle of it. What the heading then carried was half a
+     * a cut through the middle of it. What the heading then contained was half a
      * character. It is not only ugly. The file stops as valid UTF-8, so `grep`
      * treats it as binary and silently matches nothing in it, which is how this
      * turned up.
@@ -694,7 +694,7 @@ final class Channel
         }
 
         throw new \InvalidArgumentException(sprintf(
-            'The %s carries the frame of the call it arrived in. A parameter closed with a tag named after itself '
+            'The %s contains the frame of the call it arrived in. A parameter closed with a tag named after itself '
             . 'swallows everything after it, arguments included, so what reached this server is one field containing '
             . 'the rest of the call. Close every parameter with the closing tag its opening declared and send the '
             . 'call again.',

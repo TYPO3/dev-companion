@@ -8,7 +8,7 @@ revokedBy: D-DOC-066
 
 # D-DOC-041 — An entry outgrown by its own history is read out
 
-**`bin/cli decisions:check` names the entries that carry more later account than
+**`bin/cli decisions:check` names the entries that have more later account than
 decision, and fails on none of them.**
 
 A rule the repository applies often collects a **Confirmed on** per application.
@@ -17,22 +17,22 @@ Nothing about that is wrong, which is why nothing had counted it.
 ## Evidence
 
 - Measured on 2026-08-22 over 441 entries, 51 684 lines. The median is 105 lines
-  and 373 entries carry no dated section or one, so the format is not the cost.
-  30 entries carry more later account than decision, and 13 carry four or more
+  and 373 entries have no dated section or one, so the format is not the cost.
+  30 entries have more later account than decision, and 13 have four or more
   dated sections.
 - `D-FBK-018` is the shape at its extreme: 107 lines of decision and 1283 of
   later account, in nineteen sections. Twelve of those stamp a date another
   already stamped. It states how a session reads a strength, and each section is
   one more strength read by that rule: eighteen visits, eighteen confirmations.
-  That is what **Confirmed on** is for, and a reader who wants the rule pays for
+  That is what **Confirmed on** is for, and a reader who wants the rule reads
   all of it.
 - Two kinds sit in that one entry. Four sections open "the reading held a fourth
   time", "a fifth time", "a sixth time" and add no account. The rest fire a
   **Wrong if** or add a clause. Only the second kind is a decision under a
   visit.
-- The strikethrough that retires a bullet a visit overtook stands in 4 entries
-  of 441. `D-SKL-001` carries 57 lines of decision under ten readings and not
-  one strike, so what of **Decided** still stands is the reader's arithmetic.
+- The strikethrough that retires a bullet a visit overtook appears in 4 entries
+  of 441. `D-SKL-001` has 57 lines of decision under ten readings and not one
+  strike, so what of **Decided** still stands is the reader's arithmetic.
 - The cost sits at the top but not only there. The 13 have 30% of every
   later-account line, and the other 428 average 110 lines of which 20 are later
   account.
@@ -82,19 +82,19 @@ The thirteen got their judgement one commit each, and the corpus went from 5337
 lines of later account to 4377. The second **Assumed** is what the sweep
 corrected. The split is visible per section only where the section says what it
 is. Per entry the share runs from all of it to none. Two had nothing to
-collapse. One because every visit carries a mapping its own **Decided** says to
+collapse. One because every visit contains a mapping its own **Decided** says to
 write down, the other because every visit measures a different run.
 
 What the readings had overtaken was mostly a bullet nobody had struck. Twice a
 bullet had to split first, because it contained two falsifiers in one. Twice a
 visit had written a new **Wrong if** into its own prose where a reader had to
 find it. No collapsed visit needed an entry of its own: each already pointed at
-what carried its result, which is what made it collapsible.
+what contained its result, which is what made it collapsible.
 
 ## Revoked on 2026-08-28
 
 The report is per dated section now rather than per entry, and the ratio this
 measured is gone with it. What the two counted is the same cost. What changed is
 that a reader can act on the new one. It names the section to compact rather
-than the entry to feel bad about. `D-DOC-066` carries the measure and the rule
-under it.
+than the entry to feel bad about. `D-DOC-066` has the measure and the rule under
+it.

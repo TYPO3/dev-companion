@@ -20,7 +20,7 @@ The resolved `SYS/trustedHostsPattern` was its open question, and it read
 
 ## Evidence
 
-- `feedback/2026-08-24-140421`, an extension carried to v13.4 and v14 in
+- `feedback/2026-08-24-140421`, an extension ported to v13.4 and v14 in
   `/home/benji/projects/ext-usercentrics`. It reports five tools it loaded or
   got a pointer to and never called. `typo3_configuration_lookup` is the one
   where it names the moment. *The right moment was a frontend answering HTTP 500
@@ -50,11 +50,11 @@ The resolved `SYS/trustedHostsPattern` was its open question, and it read
   `fal.json`: *The list is the installation's rather than the core's, because
   every extension may add to it.* Both are the same shape. A value more than one
   contributor assembles, and the call that reads the assembly.
-- `installation-boot` and `installation-exception-output` carry the
-  trusted-hosts mechanism too, and neither is the placement. The first states
-  the host check inside the boot sequence. The second states which exceptions go
-  to the log and which only show, which is the diagnosis rather than the value.
-  `project-configuration-files` is the one that owns the two files.
+- `installation-boot` and `installation-exception-output` have the trusted-hosts
+  mechanism too, and neither is the placement. The first states the host check
+  inside the boot sequence. The second states which exceptions go to the log and
+  which only show, which is the diagnosis rather than the value.
+  `project-configuration-files` is the one that covers the two files.
 
 ## Decided
 
@@ -74,7 +74,7 @@ The resolved `SYS/trustedHostsPattern` was its open question, and it read
 - **Not the placement the feedback asks for.** It proposes
   `installation-exception-output`, on the symptom. The session's own strength
   report says `project-configuration-files` answered it.
-  [`D-KNW-092`](knw-092-what-an-unanswering-installation-is-diagnosed-from-is-a-subject-this-server-owns.md)
+  [`D-KNW-092`](knw-092-what-an-unanswering-installation-is-diagnosed-from-is-a-subject-this-server-covers.md)
   built the symptom hint to say what a failure writes down rather than what a
   value resolves to.
 - **The document keeps the procedure.**

@@ -28,7 +28,7 @@ final class Text
     private const INFLECTIONS = ['s', 'es', 'e', 'd', 'ed', 'ing', 'ion', 'ions'];
 
     /**
-     * Whether $haystack carries $needle as the word it is.
+     * Whether $haystack contains $needle as the word it is.
      *
      * A plain substring match is hard to police: "preview" contains "review",
      * "success" contains "css". The word boundary keeps the prefix match
@@ -44,7 +44,7 @@ final class Text
     }
 
     /**
-     * Whether $haystack carries $needle at the start of a word.
+     * Whether $haystack contains $needle at the start of a word.
      *
      * The same rule with its right side open, for a needle that is not a word.
      * `TermSearch::stem()` cuts a query word to six characters, so the search

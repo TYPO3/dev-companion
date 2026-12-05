@@ -15,7 +15,7 @@
     ],
     "hints": [
       "Files are addressed through the FAL objects — ResourceStorage, Folder, File, FileReference — not by a filesystem path. A storage may be remote, and an absolute path assumes it is not.",
-      "The rest of the subject is its own hint: fal-storages-drivers for where a storage comes from and what a driver owns, fal-reading for getting a File and its metadata, fal-writing for putting one in, fal-processing for which processor claims it and what runs below the task layer, fal-testing for covering any of it."
+      "The rest of the subject is its own hint: fal-storages-drivers for where a storage comes from and what a driver is responsible for, fal-reading for getting a File and its metadata, fal-writing for putting one in, fal-processing for which processor claims it and what runs below the task layer, fal-testing for covering any of it."
     ]
   },
   {
@@ -62,7 +62,7 @@
     ],
     "hints": [
       "ResourceFactory turns what a record contains into an object: getFileObject($uid) for a sys_file uid, getFileReferenceObject($uid) for a sys_file_reference, getFileObjectFromCombinedIdentifier('<storage>:<identifier>') for the form a storage writes, and retrieveFileOrFolderObject() where the input could be any of them.",
-      "A FileReference is not the file. It carries the fields of the reference record — the title, the alternative text, the crop — over the ones of the sys_file behind it, which getOriginalFile() returns. Reading the title off the original is how a caption set by an editor goes missing.",
+      "A FileReference is not the file. It overlays the fields of the reference record — the title, the alternative text, the crop — onto the ones of the sys_file behind it, which getOriginalFile() returns. Reading the title off the original is how a caption set by an editor goes missing.",
       "File metadata is reached through the MetaDataAspect of a file — $file->getMetaData() — rather than by querying sys_file_metadata.",
       "The contents come from getContents(), the address for a link or a tag from getPublicUrl(). A public URL may be null, because a storage does not have to be publicly reachable."
     ]
@@ -85,8 +85,8 @@
       "attach a file to a record"
     ],
     "hints": [
-      "A file enters a storage through the folder it lands in: $folder->addFile($localFilePath) takes a file that is already on disk and removes the original, $folder->addUploadedFile() takes a PSR-7 UploadedFileInterface, and createFile() plus setFileContents() writes one from a string. ResourceStorage carries the same operations with the target folder as an argument.",
-      "The conflict mode decides what an existing name does, and the default depends on which object the call was made on: Folder::addFile() cancels and throws ExistingTargetFileNameException, ResourceStorage::addFile() renames the incoming file and returns it under the new name. Both uploads cancel. Pass the mode rather than inheriting whichever default the object happened to carry.",
+      "A file enters a storage through the folder it lands in: $folder->addFile($localFilePath) takes a file that is already on disk and removes the original, $folder->addUploadedFile() takes a PSR-7 UploadedFileInterface, and createFile() plus setFileContents() writes one from a string. ResourceStorage has the same operations with the target folder as an argument.",
+      "The conflict mode decides what an existing name does, and the default depends on which object the call was made on: Folder::addFile() cancels and throws ExistingTargetFileNameException, ResourceStorage::addFile() renames the incoming file and returns it under the new name. Both uploads cancel. Pass the mode rather than inheriting whichever default the object happened to have.",
       {
         "text": "It is the backed enum TYPO3\\CMS\\Core\\Resource\\Enum\\DuplicationBehavior.",
         "since": 13
@@ -146,14 +146,14 @@
       "preview image"
     ],
     "hints": [
-      "Processing starts at the file: $file->process($taskType, $configuration) hands over to ResourceStorage::processFile() and then to FileProcessingService. There are two task types and no more — Image.Preview and Image.CropScaleMask, declared in SYS/fal/processingTaskTypes — so a processor can only claim one of those two unless a task type is registered beside them.",
+      "Processing starts at the file: $file->process($taskType, $configuration) passes the call to ResourceStorage::processFile() and then to FileProcessingService. There are two task types and no more — Image.Preview and Image.CropScaleMask, declared in SYS/fal/processingTaskTypes — so a processor can only claim one of those two unless a task type is registered beside them.",
       "Nothing is processed twice. The service asks ProcessedFileRepository::findOneByOriginalFileAndTaskTypeAndConfiguration() first, and a processor runs only where the row that comes back needs it. A BeforeFileProcessingEvent and an AfterFileProcessingEvent bracket that, and the first of them can replace the processed file outright. fal-processed-file-cache says what keys a row, what makes it stale and what clears it.",
       {
         "text": "AbstractTask::fileNeedsProcessing() makes that decision, and FileProcessingService asks the task.",
         "since": 13
       },
       {
-        "text": "FileProcessingService::process() makes that decision with ProcessedFile::isOutdated(). The tasks carry a fileNeedsProcessing() of their own that returns false and is marked as a todo.",
+        "text": "FileProcessingService::process() makes that decision with ProcessedFile::isOutdated(). The tasks have a fileNeedsProcessing() of their own that returns false and is marked as a todo.",
         "until": 12
       },
       "Which processor runs is decided by ProcessorRegistry: it orders SYS/fal/processors with DependencyOrderingService using the before and after keys each entry declares, then asks canProcessTask() down that order and stops at the first that says yes. First match wins, so taking a case over means registering before the processor that would otherwise claim it, never after it. Where none says yes the registry throws exception 1560876294, naming the task type and the task name.",
@@ -173,7 +173,7 @@
         "since": 13
       },
       {
-        "text": "Below it is GraphicalFunctions, which is reached with paths: imageMagickConvert($imagefile, …) is the entry and getImageDimensions($imageFile) returns the info array. It carries no resize() and no mask(), so masking runs through imageMagickExec() and combineExec() instead.",
+        "text": "Below it is GraphicalFunctions, which is reached with paths: imageMagickConvert($imagefile, …) is the entry and getImageDimensions($imageFile) returns the info array. It has no resize() and no mask(), so masking runs through imageMagickExec() and combineExec() instead.",
         "until": 12
       },
       "Image dimensions need no FAL record: GraphicalFunctions::getImageDimensions() and TYPO3\\CMS\\Core\\Type\\File\\ImageInfo both take a path.",
@@ -242,7 +242,7 @@
       },
       "A row is processed again on four conditions and on no other: it is new, its file is gone from the processing folder, the original's sha1 differs from originalfilesha1, or its checksum differs. The checksum is the first ten characters of md5 over the original's uid, the task type and name with the original's modification time, and the serialised configuration.",
       "$GLOBALS['TYPO3_CONF_VARS']['GFX'] is in neither the sha1 nor the checksum. The docblock over AbstractTask::getChecksumData() asks a subclass to add it, and none does. So a changed colorspace, quality or processor leaves every existing variant as it is until its row goes.",
-      "The file GraphicalFunctions writes is named md5 over the convert command, the crop area, the absolute source path, the source's filemtime and the frame. file_exists() on that name is the whole check. The command carries the geometry, the colorspace and the quality, so a GFX change misses here where it hits a row. The absolute path is in the key, so a deployment into a new release directory makes every such file again.",
+      "The file GraphicalFunctions writes is named md5 over the convert command, the crop area, the absolute source path, the source's filemtime and the frame. file_exists() on that name is the whole check. The command contains the geometry, the colorspace and the quality, so a GFX change misses here where it hits a row. The absolute path is in the key, so a deployment into a new release directory makes every such file again.",
       "Three clean-ups exist, and none reaches everything. The Install Tool's Clear processed files runs ProcessedFileRepository::removeAll() per storage: every row with an identifier, and the file each row names. cleanup:localprocessedfiles walks the processing folder of every Local storage and deletes a file no row names and a row whose file is gone. Neither reads typo3temp/assets/images/. Only the Install Tool's Clear typo3temp/assets empties that directory, one folder at a time through Typo3tempFileService::clearAssetsFolder(), and nothing runs it on its own.",
       {
         "text": "cleanup:localprocessedfiles --all deletes every file in those folders and every Local row, the identifier-less stubs included.",

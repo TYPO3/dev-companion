@@ -35,7 +35,7 @@ final class CommitMessage
      * What the draft writes where an answer belongs, and what it refuses to
      * read back as one.
      *
-     * A message handed in for a check carries whatever the caller left in it. A
+     * A message handed in for a check contains whatever the caller left in it. A
      * placeholder that survived that far is still the unanswered field it
      * started as. So it drops before the checks run and the field reports as
      * absent again. Otherwise the one moment a caller asks about the message
@@ -76,18 +76,18 @@ final class CommitMessage
     public const PROJECT_KEYWORDS = ['BUGFIX', 'FEATURE', 'TASK', 'DOCS', 'SECURITY'];
 
     /**
-     * Trailers this class understands; anything else carries through as it
-     * stands.
+     * Trailers this class understands; anything else stays as it
+     * is.
      */
     private const KNOWN_TRAILERS = ['resolves', 'related', 'releases'];
 
     /**
-     * Trailers a core commit message may not carry.
+     * Trailers a core commit message may not contain.
      *
      * What an agent adds about itself, which the author field already says. The
      * sign-off is not among them: a contributor may set it, and nothing asks
      * for it, `D-KNW-167`. A list of names rather than a list of what may
-     * stay, because the merged history carries `Reverts:` and the security
+     * stay, because the merged history contains `Reverts:` and the security
      * team's trailers too, `D-KNW-161`.
      */
     private const REFUSED_TRAILERS = ['co-authored-by', 'claude-session', 'assisted-by', 'generated-by'];
@@ -99,7 +99,7 @@ final class CommitMessage
      * A subject reads `[WIP][BUGFIX] …`. `[POC]` appears as `[PoC]` as often as
      * not, which is why the match ignores case. What they mark is a state
      * rather than a kind of change, so they come off before the merge and no
-     * merged commit carries one.
+     * merged commit has one.
      */
     private const DRAFT_PREFIXES = ['WIP', 'POC'];
 
@@ -242,7 +242,7 @@ final class CommitMessage
      * What the caller said about the change, or null where nobody said.
      *
      * `false` and "not supplied" are different answers to a classification the
-     * tool cannot derive. So the second carries through rather than folds into
+     * tool cannot derive. So the second stays separate rather than folds into
      * the first, R-GUI-011.
      */
     private static function classification(mixed $value): ?bool
@@ -273,7 +273,7 @@ final class CommitMessage
      * message written by hand, or amended on a patch set that exists, passes
      * the check as a whole. No second assembly from fields.
      *
-     * Trailers this class does not know carry through untouched, `Change-Id:`
+     * Trailers this class does not know stay untouched, `Change-Id:`
      * above all, which the commit hook writes and an amend must keep.
      *
      * @return array{
@@ -331,7 +331,7 @@ final class CommitMessage
                 'code' => 'not-merge-ready',
                 'message' => sprintf(
                     '%s says the change is still being worked on and is not offered for merge. It comes off '
-                        . 'before the patch is merged, where [!!!] is the only prefix a subject may carry.',
+                        . 'before the patch is merged, where [!!!] is the only prefix a subject may have.',
                     implode('', array_map(
                         static fn(string $marker): string => '[' . $marker . ']',
                         $draftPrefixes,
@@ -366,7 +366,7 @@ final class CommitMessage
         }
 
         // Everything from the last trailer block to the end belongs to the
-        // trailers. A line only counts as one when it carries a known trailer
+        // trailers. A line only counts as one when it has a known trailer
         // name or a hyphenated git-style one (Change-Id, Reviewed-by). So a
         // body sentence like "Note: ..." stays body text.
         $trailerLines = [];
@@ -397,15 +397,15 @@ final class CommitMessage
                         'level' => 'error',
                         'code' => 'refused-trailer',
                         'message' => sprintf(
-                            'The %s: line is off the draft. A core commit carries no trailer that names the agent or '
+                            'The %s: line is off the draft. A core commit has no trailer that names the agent or '
                                 . 'the session it came from, whatever the checkout you are working in says. Merged '
-                                . 'commits by people who do not follow the rule carry one now and then, and that is no '
+                                . 'commits by people who do not follow the rule have one now and then, and that is no '
                                 . 'precedent for a draft. typo3_rule_lookup with documentId '
                                 . 'core/contribution/commit-messages has the rule.',
                             $name,
                         ),
                     ];
-                    // Dropped rather than carried through. The draft this
+                    // Dropped rather than kept. The draft this
                     // returns goes into the commit as it stands. A refused
                     // trailer left in it would be the answer at odds with its
                     // own check.
@@ -426,7 +426,7 @@ final class CommitMessage
         }
 
         // The draft writes the three in one order, which is the order merged
-        // core commits carry them. A reviewer reads the checks rather than a
+        // core commits have them. A reviewer reads the checks rather than a
         // diff of the draft, so a move says so.
         $given = array_values(array_unique($order));
         $drafted = array_values(array_intersect(self::KNOWN_TRAILERS, $given));
@@ -441,7 +441,7 @@ final class CommitMessage
                 'message' => sprintf(
                     'The draft puts %s%s. The message had %s.',
                     $named($drafted),
-                    $workflow === self::WORKFLOW_CORE ? ', the order merged core commits carry them in' : '',
+                    $workflow === self::WORKFLOW_CORE ? ', the order merged core commits have them in' : '',
                     $named($given),
                 ),
             ];
@@ -467,7 +467,7 @@ final class CommitMessage
      * What is wrong with the keyword, or null when nothing is.
      *
      * Written once because both entry points need the same verdict. A parsed
-     * message carries its keyword in the subject, an assembled one carries it
+     * message has its keyword in the subject, an assembled one has it
      * as an argument. A keyword the core reserves has to meet a refusal on both
      * paths.
      *
@@ -508,7 +508,7 @@ final class CommitMessage
      * makes of it. So a message that names one and counts the other reads as a
      * claim about what the caller passed. A session cut the nine characters it
      * was over, twice, before the arithmetic became visible, the feedback of
-     * 2026-08-05. The room stands in the answer so the first answer is enough.
+     * 2026-08-05. The answer states the room so the first answer is enough.
      *
      * The draft keeps the summary it got, and the check says so and names the
      * call that measures a replacement, `D-GUI-021`.
@@ -520,7 +520,7 @@ final class CommitMessage
         return sprintf(
             'The subject line is %d characters long: a %d-character summary plus %d for the keyword prefix. '
                 . '%s in total, which leaves the summary %d — %d fewer than the one you passed. '
-                . 'The draft carries your summary as you wrote it: a shorter one makes a different claim about '
+                . 'The draft contains your summary as you wrote it: a shorter one makes a different claim about '
                 . 'the change, and that claim is yours. '
                 . 'Call again with the shortened text as summary="..." and this call measures the subject it makes. '
                 . 'Passed beside a message it replaces the subject alone, keeping the body and every trailer, '
@@ -542,7 +542,7 @@ final class CommitMessage
      * defect is on it stays the author's read, `D-ANS-058`. A branch nobody
      * knows is a warning rather than an error, because the list ages in one
      * direction only. A maintained line further back than the ordinary reach is
-     * legitimate exactly where the severity earns it. So the check names what
+     * legitimate exactly where the severity justifies it. So the check names what
      * the trailer then claims rather than refuses it, `D-ANS-073`.
      *
      * @return array{level: string, code: string, message: string}|null
@@ -567,7 +567,7 @@ final class CommitMessage
                 'code' => 'older-release-line',
                 'message' => sprintf(
                     '%s is maintained, and a %s is released on %s. An older line takes a priority bug fix and a '
-                        . 'grave or security-relevant defect, so naming it claims the severity earns it — say so in '
+                        . 'grave or security-relevant defect, so naming it claims the severity justifies it — say so in '
                         . 'the body, or leave the line out.',
                     $release,
                     $keyword,
@@ -707,7 +707,7 @@ final class CommitMessage
                 'code' => 'body-names-a-path',
                 'message' => sprintf(
                     'The body names "%s". A core commit body names no file path and no fully qualified class '
-                        . 'name: the diff carries both. Say what the change does in the words a reader knows.',
+                        . 'name: the diff shows both. Say what the change does in the words a reader knows.',
                     $named[0],
                 ),
             ];
@@ -718,10 +718,10 @@ final class CommitMessage
                 'level' => 'warning',
                 'code' => 'missing-releases',
                 'message' => sprintf(
-                    'The draft carries "Releases: %s". Replace it with the branches this change is released on. '
+                    'The draft contains "Releases: %s". Replace it with the branches this change is released on. '
                         . 'The lines that can take a patch at all are %s, which is not the list this change belongs '
                         . 'on: a bug fix and a task go to %s, and an older line is named only where the severity '
-                        . 'earns it — a priority bug fix, a grave or security-relevant defect. Which lines carry the '
+                        . 'justifies it — a priority bug fix, a grave or security-relevant defect. Which lines have the '
                         . 'defect is the other half and is your reading, verified on each branch you name.',
                     self::RELEASE_PLACEHOLDER,
                     implode(', ', ReleaseLines::releasable()),
@@ -803,7 +803,7 @@ final class CommitMessage
                 'level' => 'warning',
                 'code' => 'body-written-as-a-list',
                 'message' => 'The body is written as a list. Write it as short, precise prose; a list '
-                    . 'belongs there to name what the change touched, not to carry the argument.',
+                    . 'belongs there to name what the change touched, not to make the argument.',
             ];
         }
 
@@ -840,7 +840,7 @@ final class CommitMessage
         }
 
         // The boundary rather than the width, and beside the clearance rather
-        // than inside it. Where `body-line-too-long` fired it carries the same
+        // than inside it. Where `body-line-too-long` fired it states the same
         // sentence, so the answer states the boundary once — `D-GUI-020`.
         if ($isCore && $overlong === []) {
             $checks[] = [
@@ -856,22 +856,22 @@ final class CommitMessage
         // Beside whatever else the checks found rather than inside the
         // clearance. The message this came in on returned five reflow infos and
         // no clearance at all, R-GUI-011. A caller who named a deprecation has
-        // read the diff, so the answer owes nothing there.
+        // read the diff, so the answer needs to say nothing there.
         if ($isCore && $isBreaking === null && $isDeprecation !== true) {
             $checks[] = [
                 'level' => 'info',
                 'code' => 'breaking-not-assessed',
-                'message' => 'The subject carries no [!!!] and the call passed no isBreaking, so the '
+                'message' => 'The subject has no [!!!] and the call passed no isBreaking, so the '
                     . 'classification was assumed rather than checked. It is a property of the diff, which this '
                     . 'tool never sees. Enumerate the public and protected members the diff removes, and the '
                     . 'ones whose signature it narrows or widens: a parameter added to a method widens that '
                     . 'signature whether or not the parameter is optional. A widened visibility is not one of '
                     . 'them. Read the class and member docblocks while you are at it: a member marked '
-                    . '@internal owes an Important entry rather than a Breaking one, and an entry is still owed '
+                    . '@internal needs an Important entry rather than a Breaking one, and it still needs an entry '
                     . '— only its type changes, which is what lets such a change reach a maintained release '
                     . 'line. isDeprecation is assumed the same way. Confirm all of it against the diff and call '
                     . 'again with what you found; typo3_rule_lookup(query "breaking change") has what each move '
-                    . 'owes.',
+                    . 'needs.',
             ];
         }
 
@@ -1016,7 +1016,7 @@ final class CommitMessage
     }
 
     /**
-     * Whether the body carries its argument as a list rather than as prose.
+     * Whether the body makes its argument as a list rather than as prose.
      *
      * An item of four words or more is a sentence somebody wrote as a bullet. A
      * shorter one names a class, a path or a rule the change touched, which is

@@ -6,7 +6,7 @@ status: open
 coveredBy:
   - TodoTest::everySentenceOfTheCardStepKeepsTheProseMeasure
   - TodoTest::noJudgementLeavesBehindTheCardItReplaced
-  - TodoTest::theCardAJudgementReplacedIsFoundByTheStepItStillCarries
+  - TodoTest::theCardAJudgementReplacedIsFoundByTheStepItStillHas
 ---
 
 # D-FBK-040 — A card a judgement folds into another goes with it
@@ -22,7 +22,7 @@ second card is not a duplicate anybody can see.
 ## Evidence
 
 - This session is the cost. `todo/progress/2026-08-02-145217` went out on
-  2026-08-03 with the step every sync card carries, judge this feedback. The
+  2026-08-03 with the step every sync card has, judge this feedback. The
   judgement already existed. `D-ANS-034`, `D-ANS-038`, `D-FBK-027` and
   `D-SKL-005` each cite `145217`, and `todo/progress/2026-08-03-125637` names it
   in `Serves:` beside `144511`. It ends "archive both feedback in the commit
@@ -32,10 +32,10 @@ second card is not a duplicate anybody can see.
   was already there when a later judgement folded the feedback elsewhere.
 - No check sees the pair. `Todo::serves()` counts one card and two alike, so
   `bin/cli todo:check` reported `47 files, 0 problems` while both stood.
-- The two do not look related in a listing. A sync card carries the feedback's
+- The two do not look related in a listing. A sync card has the feedback's
   title, "Task: assess Forge #105403. Recording how Forge has to be operated". A
-  judged card carries its work, "Search the issue tracker by words, and not only
-  by number". `bin/cli todo:list` printed them ten lines apart with no word in
+  judged card has its work, "Search the issue tracker by words, and not only by
+  number". `bin/cli todo:list` printed them ten lines apart with no word in
   common.
 
 ## Decided
@@ -55,7 +55,7 @@ second card is not a duplicate anybody can see.
 
 ## Assumed
 
-- That a card which still carries the sync step verbatim has no judgement yet. A
+- That a card which still has the sync step verbatim has no judgement yet. A
   judgement could leave the text and add its argument elsewhere, but a new step
   is what a judgement of a feedback does.
 - That folding stays occasional. It arrives when one session judges a cluster,
@@ -68,7 +68,7 @@ second card is not a duplicate anybody can see.
 - A pair appears again after the check lands. Reporting it would then be too
   late, and the deletion belongs inside whatever writes the `Serves:` line.
 - The deletion loses a judgement rather than a duplicate: a card goes whose
-  feedback the todo that stays does not actually carry. That is the failure
+  feedback the todo that stays does not actually have. That is the failure
   `D-FBK-017` names, reached from the other side.
 
 ## Since then

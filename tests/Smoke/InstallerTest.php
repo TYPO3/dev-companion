@@ -52,7 +52,7 @@ final class InstallerTest extends TestCase
     }
 
     /**
-     * The entry is the caller's file, and the run owns the command in it and
+     * The entry is the caller's file, and the run has the command in it and
      * nothing else. `env` is where that matters. The next install replaced an
      * exclusion written in by hand, and the tools it had taken out came back
      * with nothing said. That is the same silence `D-AUD-005` is about, reached
@@ -699,7 +699,7 @@ final class InstallerTest extends TestCase
 
     /**
      * The TOML half of what `453e439` fixed for JSON. The install replaced the
-     * section whole. So the `env` block, the only place a TOML client can carry
+     * section whole. So the `env` block, the only place a TOML client can have
      * `TYPO3_DEV_COMPANION_EXCLUDE_TOOLS`, was gone after an `install` —
      * measured 2026-08-04, `D-AUD-006`.
      */
@@ -914,7 +914,7 @@ final class InstallerTest extends TestCase
      * Antigravity reads no `.mcp.json`, so its entry goes into a plugin. The
      * client starts a plugin's server in the plugin directory, where no
      * project is found, so the entry names the project as `cwd`. That path is
-     * this machine's, and git never sees the directory that carries it.
+     * this machine's, and git never sees the directory that has it.
      */
     #[Decision('D-DIS-032')]
     #[Test]

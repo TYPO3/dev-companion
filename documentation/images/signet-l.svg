@@ -3,7 +3,7 @@
   <!-- Every colour sits on its own shape, as a var() with a hex fallback: a
        page that declares the tokens gets its own ink, and this file still
        renders on its own. Nothing colours it from a <style> or from the root,
-       and no comment in here may carry a double dash, which is what makes an
+       and no comment in here may contain a double dash, which is what makes an
        SVG malformed and a reference to it draw nothing. -->
   <!-- L - drawn at 32, where one unit is one pixel. Stroke 2, rounding 1,
        gap 2. The full statement: three lines, and the marker the frame opens

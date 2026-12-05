@@ -35,9 +35,9 @@ the draft ever became a contract.
 
 - The session read the draft whole on 2026-08-04 at
   <https://gist.github.com/dkd-dobberkau/1f87ba4051fc85efbb9475d96babf1d5>. It
-  carries one revision, created 2026-08-03, and no comments. Its **Process
-  History** table dates a single row, "Draft created"; every later row has no
-  date. Its own target for v1.0 is Q1 2027.
+  has one revision, created 2026-08-03, and no comments. Its **Process History**
+  table dates a single row, "Draft created"; every later row has no date. Its
+  own target for v1.0 is Q1 2027.
 - It is a gist published under one person's account. It names no TYPO3 body that
   adopted it, and it names this repository not at all.
 - Its **Namespace and Tool Naming** section reserves one prefix and puts a dot
@@ -88,9 +88,9 @@ the draft ever became a contract.
   knows what that was.
 - The scheme stays and nobody renames anything ahead of anything. A scheme
   nobody has allocated is a sentence in one person's gist. A rename against it
-  pays the whole cost of a rename to settle nothing. Four classes print the URI,
-  two tool descriptions send it to the caller, and every published skill's own
-  links resolve against it.
+  spends the whole cost of a rename to settle nothing. Four classes print the
+  URI, two tool descriptions send it to the caller, and every published skill's
+  own links resolve against it.
 - [documentation/server/interface-contract.rst](../../documentation/server/interface-contract.rst)
   writes down what the draft says, what it would collide with here and what
   would have to change under it. Nobody argues with it. Nobody files anything
@@ -101,7 +101,7 @@ the draft ever became a contract.
   while nobody publishes, because a name that resolves nothing costs nothing.
 - Rejected: a rename of the scheme now, to `typo3-dev-companion://` or similar.
   This server is pre-release and can change any of the three names on the day
-  there is something to change them against. So a rename today buys a guess and
+  there is something to change them against. So a rename today gives a guess and
   loses the four URI shapes that already work.
 - Rejected: a rename of the tool prefix. The reservation does not reach it, and
   a tool name is what clients installed months ago call. That is the outward
@@ -109,7 +109,7 @@ the draft ever became a contract.
 
 ## Assumed
 
-- The dot in `typo3.` is deliberate and the contract's own tool names will carry
+- The dot in `typo3.` is deliberate and the contract's own tool names will have
   it. The draft states the prefix once and never gives the separator a rule, so
   this interpretation rests on one sentence.
 - A client resolves a URI scheme this server hands it against no registry. So
@@ -132,11 +132,11 @@ the draft ever became a contract.
 - Another MCP server claims `typo3://` in a client that also loads this one.
   That needs no RFC and is visible in the client's own resource list: two
   `typo3://` trees, where the URI no longer says which server answered. Then the
-  scheme has to carry something this server owns, whatever any contract says.
+  scheme has to have something this server covers, whatever any contract says.
 - A published contract or its conformance suite rejects a tool whose name begins
   with `typo3` under any separator, rather than only with the dot. Then all 26
   names go, and the only reason this entry gives for the prefix goes with them.
 - Somebody publishes this package and Packagist refuses the `typo3` vendor, or
-  the Association asks for the name back. Then `composer.json` carries a name
-  this package may not use, and the rename is cheap only for as long as nothing
+  the Association asks for the name back. Then `composer.json` has a name this
+  package may not use, and the rename costs little only for as long as nothing
   has installed it.

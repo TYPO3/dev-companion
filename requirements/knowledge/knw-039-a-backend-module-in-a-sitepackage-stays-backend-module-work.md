@@ -8,7 +8,7 @@ testedBy:
 
 # R-KNW-039 — A backend module in a sitepackage stays backend-module work
 
-**A backend module a sitepackage owns stays backend-module work.**
+**A backend module that a sitepackage contains stays backend-module work.**
 
 Its domains include PHP, and its registration hint ranks first. Generic mentions
 of `sitepackage` and `records` do not pull in the package-layout,

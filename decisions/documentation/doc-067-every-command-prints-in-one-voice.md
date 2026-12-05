@@ -48,7 +48,7 @@ read the sum of them as unfinished, which it was.
   output gets the blank lines while neither of them manages it.
 - A check's problems go to the error stream and its verdict to stdout, which is
   what `Cli::errors()` promised and half the checks did.
-- A count stands in the number's form, `1 problem`, `3 problems`, and never as
+- A count is in the number's form, `1 problem`, `3 problems`, and never as
   `problem(s)`.
 - A bar draws on a terminal and on nothing else. On an output without decoration
   it attaches to a `NullOutput`, because a bar that cannot redraw is a line per
@@ -74,7 +74,7 @@ read the sum of them as unfinished, which it was.
 
 - A command grows a sixth shape that fits none of the five, and the fix is a
   `writeln` beside them rather than a method.
-- A CI log carries a redrawn bar, because some output in the chain reported
+- A CI log contains a redrawn bar, because some output in the chain reported
   itself decorated.
 - A reader cannot tell a check's verdict from its rows without the colour. That
-  would mean the mark is not enough and the words have to carry it.
+  would mean the mark is not enough and the words have to say it.

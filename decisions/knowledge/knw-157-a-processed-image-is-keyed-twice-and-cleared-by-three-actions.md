@@ -78,7 +78,7 @@ in five parts and guessed in one, and nothing below `knowledge/` said any of it.
   when a checkout shows both sides of it. The session that finds an `EXT:` path
   reach the pipeline without `ResourceFactory` binds it then.
 - **Against the report's sixth statement as written.** The installer detail was
-  a guess, and the hint carries what the checkouts show.
+  a guess, and the hint has what the checkouts show.
 
 ## Assumed
 
@@ -90,8 +90,7 @@ in five parts and guessed in one, and nothing below `knowledge/` said any of it.
 ## Wrong if
 
 - A session reports a stale variant that survived one of the four conditions the
-  hint names. Then the checksum or the row lookup carries something the read
-  missed.
+  hint names. Then the checksum or the row lookup has something the read missed.
 - One of the three changes lands and an `EXT:` path reaches `GraphicalFunctions`
   without a FAL object. Then the `fal-processing` sentence about
   `getImgResource()` needs an `until`, and `fal-storages-drivers` and

@@ -19,13 +19,13 @@ The process memoizes a successful resolution. It retries a failure on every
 call. The caller who reads that answer is the one likely to install, migrate or
 start something and ask again in the same session.
 
-It retries a success that carries a caveat for the same reason. That is the
-weaker of two answers, the console of a stopped DDEV project reached through an
+It retries a success that has a caveat for the same reason. That is the weaker
+of two answers, the console of a stopped DDEV project reached through an
 interpreter of this machine. The stronger one arrives during the session, by the
 `ddev start` the caveat asked the caller for. What it costs is one
 `ddev describe -j` per call while the project stands still, 0.25s against
 `.environments/e-site-13.4` on 2026-08-04. A failed resolution on that same path
-already pays that.
+already costs that.
 
 The price falls per read, so a caller reads the state once and writes its whole
 answer from it rather than resolves per sentence. Two is where that stops.

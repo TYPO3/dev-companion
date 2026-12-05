@@ -5,7 +5,7 @@ date: 2026-08-09
 status: open
 coveredBy:
   - KnowledgeTest::aCutAnswerNamesTheHeadingsOfThePageItLeft
-  - KnowledgeTest::anAnswerCarryingEveryHeadingOfAPageSaysThatToo
+  - KnowledgeTest::anAnswerContainingEveryHeadingOfAPageSaysThatToo
 ---
 
 # D-ANS-070 — A document is handed over by the call that reads it
@@ -57,11 +57,11 @@ named the document, the session read the name, and it searched anyway.
   [judging.md](../../documentation/records/judging.rst) puts on the reviewed
   side of that line.
 - The skill half is the stronger lever on this evidence, because it is the only
-  place that says to read a page whole. That imperative hands over an address a
+  place that says to read a page whole. That imperative gives an address a
   client which lists no resources cannot act on. The rule in
   `writing-a-skill.md` moves with the two skills, since it is what they follow.
 - The todo settles what the answer half says. A share of the page and the
-  headings the search did not return are both candidates, and a count owes
+  headings the search did not return are both candidates, and a count needs
   [`D-ANS-008`](ans-008-a-number-a-reader-cannot-reproduce-is-read-as-wrong.md)
   what it counted.
 - Recorded as its own entry.
@@ -76,8 +76,7 @@ named the document, the session read the name, and it searched anyway.
   names.
 - That this session is the common case rather than one careful reporter. It is
   the fourth on the same ground and the first after the repair. All four come
-  from one model in one checkout, which is the same weakness `D-ANS-061`
-  carries.
+  from one model in one checkout, which is the same weakness `D-ANS-061` has.
 
 ## Wrong if
 

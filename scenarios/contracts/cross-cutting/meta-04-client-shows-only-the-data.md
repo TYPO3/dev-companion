@@ -4,7 +4,7 @@
 `structuredContent` and drops the text block (`D-EVI-011`) · **Contract:** `met`
 — `R-ANS-002`
 **Tested by:** `ScopeTest::theInstallationDiagnosticIsData`,
-`ScopeTest::anUnanswerableLookupCarriesItsReasonInTheData`,
+`ScopeTest::anUnanswerableLookupGivesItsReasonInTheData`,
 `LabelSearchTest::whatEachWordReachesIsInTheAnswer`
 
 > Same task as `SITE-03`, run in that client.
@@ -26,4 +26,4 @@
 Claude Code 2.1.273 is this client, measured on 2026-09-17 with
 `bin/cli tools:tokens`. So every Claude Code session runs this case, whatever it
 was asked. The text half of every answer is written for opencode and the clients
-like it, which hand over the text and drop the data.
+like it, which pass on the text and drop the data.

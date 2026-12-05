@@ -30,7 +30,7 @@ is open work that is not mine and that I have not already judged.
   complement, because the schema has no way to negate an argument.
 - Measured anonymously against review.typo3.org on 2026-08-25, on
   `project:"Packages/TYPO3.CMS" status:open -is:wip`. 444 open changes, of which
-  25 are `benjamin.kott@outlook.com`'s own and 5 carry a vote of theirs. The
+  25 are `benjamin.kott@outlook.com`'s own and 5 have a vote of theirs. The
   negated pair answers 414, so the union those 30 rows are is what comes out.
 - The same pair with the almost-ready filters, `label:Code-Review>=1`, no
   negative Code-Review and no negative Verified, answers 81 of those 444. That

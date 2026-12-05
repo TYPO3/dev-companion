@@ -59,7 +59,7 @@ final class CitedCode
      * A class named with its namespace, and the member named on it.
      *
      * Three segments at least: `Vendor\Extension\Class` is the shortest name
-     * that carries a package, and two segments carry none.
+     * that names a package, and two segments name none.
      */
     private const QUALIFIED_NAMES = '~(?<![\w\\\\])\\\\?(?P<class>[A-Z][A-Za-z0-9_]*(?:\\\\[A-Z][A-Za-z0-9_]*){2,})(?:(?:::|->)(?P<member>[A-Za-z_][A-Za-z0-9_]*))?~';
 
@@ -146,7 +146,7 @@ final class CitedCode
     }
 
     /**
-     * The names the text carries, strongest handle first and each of them once.
+     * The names the text contains, strongest handle first and each of them once.
      *
      * `cue` is whether the text itself says the name is code. A namespace, a
      * call and a file path say so by their shape. A bare name says so by the
@@ -177,15 +177,15 @@ final class CitedCode
         // The bare names last and against what is already there, because the
         // same class regularly stands out once and by its short name
         // afterwards.
-        $carried = [];
+        $shortNames = [];
         foreach ($named as $entry) {
             $segments = explode('\\', basename($entry['name'], '.php'));
-            $carried[strtolower((string) end($segments))] = true;
+            $shortNames[strtolower((string) end($segments))] = true;
         }
         $bare = [];
         preg_match_all(self::BARE_NAMES, $text, $names, PREG_SET_ORDER);
         foreach ($names as $name) {
-            if (!isset($carried[strtolower($name['class'])]) && !in_array($name['class'], self::NOT_A_CLASS, true)) {
+            if (!isset($shortNames[strtolower($name['class'])]) && !in_array($name['class'], self::NOT_A_CLASS, true)) {
                 self::add($bare, $name['class'], self::UNQUALIFIED, '', isset($cued[strtolower($name['class'])]));
             }
         }
@@ -243,7 +243,7 @@ final class CitedCode
         $text = (string) preg_replace('~@([^@\n]{1,200})@~', ' $1 ', $text);
         $text = (string) preg_replace('~(?<!\w)_([^_\n]{1,200})_(?!\w)~', ' $1 ', $text);
 
-        // A namespace written inside a PHP string carries its backslashes
+        // A namespace written inside a PHP string has its backslashes
         // doubled, which is the same name and no other.
         return str_replace('\\\\', '\\', $text);
     }
@@ -274,7 +274,7 @@ final class CitedCode
     }
 
     /**
-     * Where one name stands in the installed packages.
+     * Where one name is in the installed packages.
      *
      * @param array{name: string, kind: string, method: string} $cited
      * @param array<string, string>                             $packages
@@ -313,7 +313,7 @@ final class CitedCode
     private static function shippedClass(string $class, array $packages): ?array
     {
         $segments = explode('\\', $class);
-        // TYPO3's own packages carry the vendor and the product in front of the
+        // TYPO3's own packages put the vendor and the product in front of the
         // extension: `TYPO3\CMS\Core` is `core`, where `BK2K\BootstrapPackage`
         // is `bootstrap_package`.
         $at = $segments[0] === 'TYPO3' && ($segments[1] ?? '') === 'CMS' ? 2 : 1;
@@ -423,7 +423,7 @@ final class CitedCode
         return strtolower((string) preg_replace('~(?<!^)[A-Z]~', '_$0', $segment));
     }
 
-    /** Where the file is, from the installation root a caller stands in. */
+    /** Where the file is, from the installation root a caller works in. */
     private static function relative(string $file): string
     {
         $root = str_replace('\\', '/', (string) Instance::root());

@@ -7,13 +7,13 @@ status: open
 
 # D-CAT-005 — A reference entry names a form to imitate
 
-**A directory earns an entry in `knowledge/catalog/reference/entries.json` where
-a caller reads it before it writes one of the same shape. A fact that happens to
-sit in it earns nothing.**
+**A directory justifies an entry in `knowledge/catalog/reference/entries.json`
+where a caller reads it before it writes one of the same shape. A fact that
+happens to sit in it justifies nothing.**
 
 A session that had read the frontend's middleware registration on two branches
 asked for that file in the list. The next caller would then find it. What the
-next caller needs is the order, and a path does not carry one.
+next caller needs is the order, and a path does not give one.
 
 ## Evidence
 
@@ -23,7 +23,7 @@ next caller needs is the order, and a path does not carry one.
   because "neither is discoverable as a reference today". Neither is in the
   seven entries of `knowledge/catalog/reference/entries.json`.
 - The corpus already names both, from the hint that also answers the question
-  behind them. `routing-request-handling` carries
+  behind them. `routing-request-handling` has
   `Configuration/RequestMiddlewares.php` in its `appliesTo`. It states that
   middleware registers there per request scope with `before` and `after` that
   name other middleware. `events-extension-points` states that event classes
@@ -51,9 +51,9 @@ next caller needs is the order, and a path does not carry one.
 - The two entries stay unwritten. A reference answers *what do I read before
   writing one of these*. The feedback asks *where is this declared*, which is a
   lookup's question, and the lookup already names both files.
-- What earns an entry is the write it saves, not that a session opened the file.
-  A path in an index is one call spent to learn where to spend the next four.
-  That is the trade `D-FBK-027` measures the other way round.
+- What justifies an entry is the write it saves, not that a session opened the
+  file. A path in an index is one call spent to learn where to spend the next
+  four. That is the trade `D-FBK-027` measures the other way round.
 - The subject does not go out with the entries. What the session wanted from
   those two directories has an answer, and it has it where an answer is.
 
@@ -72,7 +72,7 @@ next caller needs is the order, and a path does not carry one.
 - A session reports that it reached the middleware hint and still did not know
   what to write in its own registration. The core's file is then a worked
   example under the tool's own reading, and the entry is due.
-- A second session pays round trips to find where the frontend declares its
+- A second session spends round trips to find where the frontend declares its
   middleware order while the hint is reachable. That is the ladder's step 2 and
   a placement question, not a catalog one. This entry would have sent it to the
   wrong lever.

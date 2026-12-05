@@ -61,7 +61,7 @@ final class Documents
      * Two labelled lines directly under the heading, the shape of a todo head,
      * so one habit covers both. They are data rather than a sentence,
      * `D-VER-001`, and they come off before the body goes over. A section whose
-     * body is a file would otherwise carry them into the file the caller writes
+     * body is a file would otherwise copy them into the file the caller writes
      * out.
      */
     private const BINDING = '/^\*\*(Since|Until):\*\*\s*(\d+)\s*$/';
@@ -140,7 +140,7 @@ final class Documents
      *
      * Declared once and in the one place a move cannot leave behind —
      * `D-KNW-058`. It was the coverage row before that, and the file name
-     * carried the same word beside it.
+     * contained the same word beside it.
      */
     public static function scopeOf(string $id): Scope
     {
@@ -165,7 +165,7 @@ final class Documents
     {
         preg_match('/\A---\R(.*?)\R---\R/s', $content, $matches);
         // Yaml rather than a value per key, the way a decision reads. A
-        // description is a sentence and a sentence carries colons.
+        // description is a sentence and a sentence contains colons.
         $declared = $matches === [] ? [] : Yaml::parse($matches[1]);
         $declared = is_array($declared) ? $declared : [];
 
@@ -234,11 +234,11 @@ final class Documents
      * One document as an answer names it. The call that reads it, what it is,
      * and what the caller has to do for it to be the page to read.
      *
-     * The orientation answer and a brief both carry these. So the map from what
+     * The orientation answer and a brief both contain these. So the map from what
      * a document declares to what an answer says lives here rather than in each
      * of them, `D-GUI-012`.
      *
-     * The scope stands in words rather than in the id. A session filtered the
+     * The answer states the scope in words rather than in the id. A session filtered the
      * listing on the prefix, read `core/` as "not mine" and worked out the
      * procedure itself. It filtered correctly that time, and what it did was
      * treat a path segment as data, `D-ANS-150`.
@@ -269,7 +269,7 @@ final class Documents
     }
 
     /**
-     * The `##` headings of one document, in the order the page carries them.
+     * The `##` headings of one document, in the order the page has them.
      *
      * Each once, because one subject bound to two ranges is two sections under
      * one heading. A reader who counts the headings of `playwright.md` gets
@@ -419,10 +419,10 @@ final class Documents
     }
 
     /**
-     * The most of a query some section still carries, as a query a caller can
+     * The most of a query some section still contains, as a query a caller can
      * ask outright.
      *
-     * What a miss here owes that the topic list cannot say: which words emptied
+     * What a miss here must say that the topic list cannot say: which words emptied
      * it. MIN_COVERAGE drops a query longer than the topic it names whole. So
      * the section that answers part of it is out of reach and nothing in the
      * answer points at it.
@@ -432,7 +432,7 @@ final class Documents
      * something for it. What comes back is the caller's own form of each term
      * rather than the stem behind it; both reach the same sections.
      *
-     * The count is what carries every word of the subset, which here is a floor
+     * The count is what contains every word of the subset, which here is a floor
      * rather than the length of the answer. `search()` keeps a section that
      * covers half the query's weight, so the re-query returns those sections
      * and whatever else clears MIN_COVERAGE. It is one pass and it is
@@ -457,7 +457,7 @@ final class Documents
         }
 
         $words = TermSearch::words($query);
-        $subsets = Subsets::largestReaching($texts, TermSearch::terms($query), TermSearch::carries(...));
+        $subsets = Subsets::largestReaching($texts, TermSearch::terms($query), TermSearch::contains(...));
 
         return array_map(static fn(array $subset): array => [
             'terms' => array_map(static fn(string $term): string => $words[$term] ?? $term, $subset['terms']),
@@ -618,7 +618,7 @@ final class Documents
         $lastBreak = strrpos($cut, "\n");
         $cut = $lastBreak === false ? $cut : substr($cut, 0, $lastBreak);
 
-        // A cut that lands between the two fences of a code block hands over a
+        // A cut that lands between the two fences of a code block passes on a
         // first ``` with nothing to close it. Every line the caller reads after
         // that is inside a code block that never ends. Which byte the budget
         // falls on is a property of the text above it, so this was true only as

@@ -18,7 +18,7 @@ in one entry. That reason does not exist here, and a different one does.
 
 ## Evidence
 
-- Requirements carry a median of two labelled fields and a maximum of two. Those
+- Requirements have a median of two labelled fields and a maximum of two. Those
   are `From`, on 115 entries, and `Held by`, on 123, and neither ever appears
   twice in one file. Nothing like the repetition `D-DOC-003` stands against.
 - `Held by` names more than one test on 60 of the 123 entries, three or more on

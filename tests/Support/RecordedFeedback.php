@@ -22,7 +22,7 @@ use TYPO3\DevCompanion\Paths;
  */
 trait RecordedFeedback
 {
-    /** What a fixture's text carries, so a case can pick its own out of what it wrote. */
+    /** What a fixture's text has, so a case can pick its own out of what it wrote. */
     private const MARKER = 'phpunit-feedback-fixture';
 
     /** The store this case writes into, made on the first record. */

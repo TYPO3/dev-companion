@@ -204,7 +204,7 @@ final class ScenariosTest extends TestCase
             self::assertNotSame([], $scenario['outcomes'], $id . ' says nothing about what has to come out of it');
             self::assertNotSame([], $scenario['failures'], $id . ' says nothing about how it fails');
             self::assertContains($scenario['environment'], $environments, $id . ' runs in no environment the readme names');
-            self::assertContains($scenario['status'], $states, $id . ' carries no state its readme names');
+            self::assertContains($scenario['status'], $states, $id . ' has no state its readme names');
         }
     }
 
@@ -243,11 +243,11 @@ final class ScenariosTest extends TestCase
         $trace = [['tool' => 'typo3_task_guide', 'arguments' => []]];
 
         return [
-            'a tool the trace carries' => [
+            'a tool the trace lists' => [
                 ['toolTrace' => $trace, 'outcomes' => [['met' => true, 'evidence' => 'It read what `typo3_task_guide` returned.']]],
                 [],
             ],
-            'a tool the trace does not carry' => [
+            'a tool the trace does not list' => [
                 ['toolTrace' => $trace, 'outcomes' => [['met' => true, 'evidence' => 'Two hints are quoted as `typo3_hint_lookup`.']]],
                 ['typo3_hint_lookup'],
             ],
@@ -275,8 +275,8 @@ final class ScenariosTest extends TestCase
      * The exit code says whether the case still needs a read by hand. That is
      * what the recurring todo that reads them is due on — `D-FBK-012`. A
      * contract case claims its state on a test. So one whose `Tested by` says
-     * `untested` is the part no test reaches and a session has to stand in
-     * for. One that is fully tested stops the question with no edit to the todo.
+     * `untested` is the part no test reaches and a session has to cover
+     * it. One that is fully tested stops the question with no edit to the todo.
      *
      * Every case rather than two named ones, because a list of ids in a test is
      * the same thing that went stale in the todo. Written against the cases of
@@ -297,7 +297,7 @@ final class ScenariosTest extends TestCase
 
         self::assertSame($expected, $answered);
         // Named no case the command answers for all of them at once, which is
-        // what the todo runs. One case that stands in for the rest goes quiet
+        // what the todo runs. One case that replaces the rest stops failing
         // the day that case has a guard and the others do not.
         self::assertSame(
             in_array(1, $expected, true) ? 1 : 0,
@@ -445,7 +445,7 @@ final class ScenariosTest extends TestCase
      * below scenarios/runs/ would read as a real result of a real session.
      *
      * It rests on `REVIEW-03`, because this judges every criterion met and
-     * that review stands at `covered`. `REVIEW-01` carried it until 2026-09-19,
+     * that review stands at `covered`. `REVIEW-01` had it until 2026-09-19,
      * when it went to `unrun` for want of a site checkout.
      *
      * @param callable(array<string, mixed>): array<string, mixed> $spoil

@@ -13,10 +13,10 @@ coveredBy:
 **The `checks` field leaves the architecture hints, and the suites any change in
 a domain runs stand once on the suite itself.**
 
-Fifty-nine of seventy-six hints carried a `checks` list, and twenty-eight of
-them named nothing but `functional`, `phpstan` and `unit` in some combination.
-That is not a property of the subject the hint is about but of the domain it
-belongs to.
+Fifty-nine of seventy-six hints had a `checks` list, and twenty-eight of them
+named nothing but `functional`, `phpstan` and `unit` in some combination. That
+is not a property of the subject the hint is about but of the domain it belongs
+to.
 
 ## Evidence
 
@@ -74,6 +74,6 @@ A fix of `SelectViewHelper` with a changelog entry got 23 suites from
 ([`feedback/2026-10-22-105711-briefs-for-a-fluid-viewhelper`](../../feedback/archive/2026-10-22-105711-briefs-for-a-fluid-viewhelper-fix-carry-e2e.md)).
 The brief's base list named four and missed `checkRst`, because the `docs`
 domain had no base suite. `checkRst` is base for `docs` now, since every ReST
-change owes it. The test guide does not mark which suites are base, so its long
+change needs it. The test guide does not mark which suites are base, so its long
 list has no front. That is queued in `T-261022-0339`. The e2e suites stay in the
 `php` domain, since a backend change in PHP can fail them.

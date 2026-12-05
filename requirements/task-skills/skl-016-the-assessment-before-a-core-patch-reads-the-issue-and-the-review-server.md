@@ -24,9 +24,9 @@ nothing says that nothing public names the issue rather than that nobody has
 fixed it.
 
 Three rungs go with the two calls, because each is a judgement the assessment
-makes and the order carried none of them. The session checks a deferred decision
+makes and the order named none of them. The session checks a deferred decision
 against what the branch has today before its blocker counts. The argument that
-carries a bugfix is the same inconsistency inside one version, which is what
+supports a bugfix is the same inconsistency inside one version, which is what
 separates a defect from a wish. The session establishes the blast radius during
 the assessment, because it decides the change type and everything downstream of
 it.
@@ -34,7 +34,7 @@ it.
 This is
 [R-SKL-014](skl-014-a-review-reads-what-the-project-already-says-about-the-patch.md)
 on the other side of the same work. The review reads both surfaces by the
-numbers the commit message carries. The session about to write the patch has
+numbers the commit message contains. The session about to write the patch has
 only the issue number, and it is the one the answer can still spare the work.
 
 ## From
@@ -42,7 +42,7 @@ only the issue number, and it is the one the answer can still spare the work.
 Five sessions of one cluster, all on Forge #105403 (2026-08-02). Four ran both
 lookups by hand: `feedback/2026-08-02-144511`, `144848`, `145217`, `145230`. The
 fifth, `feedback/2026-08-02-145128`, filed the assessment method it had had to
-rediscover, of which the three rungs are the part no order here carried. That
+rediscover, of which the three rungs are the part no order here stated. That
 session treated a 2024 objection as current after the API it rested on had
 arrived. It characterised the change before it found that it moved about 141
 expectations across 23 files. It reached the change that introduced the

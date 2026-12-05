@@ -11,7 +11,7 @@ coveredBy: []
 # D-KNW-138 — A hint names its next call in a statement
 
 **A hint that implies a tool or a scope of repair says so in one of its own
-statements, and carries no field for either.**
+statements, and has no field for either.**
 
 Three feedback asked for both as data beside the statements, and the corpus
 already answers them as prose in a quarter of its entries.

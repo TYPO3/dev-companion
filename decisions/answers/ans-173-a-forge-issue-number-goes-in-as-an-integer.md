@@ -28,8 +28,8 @@ refused the call.
 - The same session sent `change` to `typo3_gerrit_lookup` as `"93806"`, and that
   call answered. `change` stays a string, because a Change-Id is one of its two
   forms.
-- Every answer that names a Forge issue already carries it as an integer: the
-  rows of `typo3_forge_lookup` and the changes on review.
+- Every answer that names a Forge issue already has it as an integer: the rows
+  of `typo3_forge_lookup` and the changes on review.
 - `D-ANS-017` rules out the union of the two types, and
   `ToolContractTest::noArgumentDeclaresMoreThanOneType` checks that.
 

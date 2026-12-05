@@ -69,7 +69,7 @@ ever produced it.
 
 - The next run still reports its suites without naming the rest. The wording
   would then have been the wrong hypothesis twice. What remains is where the
-  sentence sits and how much stands in front of it.
+  sentence sits and how much is in front of it.
 - The next run no longer makes a call the fourth one made. That would say the
   section is over its budget whatever the sentences say, and the answer is
   subtraction rather than another rewrite.
@@ -87,16 +87,16 @@ back inside the brief, so the call is redundant on this task rather than lost.
 
 What it leaves open is smaller. The run cites those hints as the lookup it never
 called. The quotes of the rules are correct and came from this server, so it is
-a mislabelled source. Nothing says the guide carries hints of its own.
+a mislabelled source. Nothing says the guide has hints of its own.
 
 ## Since then
 
 That last question has its answer. A run of the two payloads against each other
-on this run's own call shows what the brief carries. It carries the four
-strongest of `typo3_hint_lookup`'s hints for those paths, quoted statement for
-statement. The lookup answers with three more. So the citation was right and the
-gap is a sentence in the brief that says whose the hints are, which
-[`D-GUI-007`](../guides/gui-007-the-brief-carries-a-selection-of-the-hints-and-says-whose-they-are.md)
+on this run's own call shows what the brief has. It has the four strongest of
+`typo3_hint_lookup`'s hints for those paths, quoted statement for statement. The
+lookup answers with three more. So the citation was right and the gap is a
+sentence in the brief that says whose the hints are, which
+[`D-GUI-007`](../guides/gui-007-the-brief-contains-a-selection-of-the-hints-and-says-whose-they-are.md)
 adds. The read above is true for this task and does not generalise. The four
 that came back were the ones the findings rested on. The three the call would
 have added are the reason it stays in the skill.

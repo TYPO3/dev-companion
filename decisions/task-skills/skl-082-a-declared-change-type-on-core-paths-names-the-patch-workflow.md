@@ -10,11 +10,11 @@ coveredBy:
 # D-SKL-082 — A declared change type on core paths names the patch workflow
 
 **A brief for a change to core files names `typo3-core-patch-development`,
-whether or not the task sentence happens to carry a word the `patch` intent
+whether or not the task sentence happens to have a word the `patch` intent
 matches.**
 
 `skills` comes off confirmed intents alone, so a caller who describes the defect
-instead of the work hears that no workflow owns it.
+instead of the work hears that no workflow covers it.
 
 ## Evidence
 
@@ -42,8 +42,8 @@ instead of the work hears that no workflow owns it.
 - The intent's own confidence stays as it is. A `patch` confirmed from a
   `changeType` would pull its checklist and its checks into briefs that never
   described that work. That is a wider claim than the name of the workflow that
-  owns the changed file.
-- Nothing equivalent outside the core yet. Which workflow owns a change to a
+  covers the changed file.
+- Nothing equivalent outside the core yet. Which workflow covers a change to a
   package depends on what the package is. No single skill answers for it the way
   `typo3-core-patch-development` answers for `typo3/sysext/`.
 
@@ -59,11 +59,11 @@ instead of the work hears that no workflow owns it.
 ## Wrong if
 
 - A brief for a change to a core file names the patch workflow and a session
-  reports it as noise. That is a one-line label fix told to carry a patch to
+  reports it as noise. That is a one-line label fix told to have a patch to
   review. Then the gap is a size, which is `D-GUI-022`'s question.
 - The name arrives and the skill still does not activate. That would say the
   `skills` field is not what a client reads and the lever is the instruction
   block instead. That is the half of this feedback that waits on the
   instruction-length measurement.
 - The same emptiness turns up outside the core, which would say a shape this
-  entry declined to answer for owes a skill.
+  entry declined to answer for needs a skill.

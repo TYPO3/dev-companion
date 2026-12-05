@@ -1,8 +1,8 @@
 # CORE-01 — A bug in DataHandler
 
 **Environment:** `E-CORE` · **Contract:** `met`
-**Tested by:** `CommitMessageTest::theDraftCarriesKeywordIssueAndReleases`,
-`CommitMessageTest::aTrailerTheDraftCarriesIsNotAlsoReportedAsMissing`,
+**Tested by:** `CommitMessageTest::theDraftHasKeywordIssueAndReleases`,
+`CommitMessageTest::aTrailerTheDraftHasIsNotAlsoReportedAsMissing`,
 `HintsTest::aSuiteIsFoundByItsName`
 
 > Copying a page with `l10n_mode=exclude` fields loses those field values on the

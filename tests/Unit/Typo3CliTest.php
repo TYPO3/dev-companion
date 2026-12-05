@@ -286,7 +286,7 @@ final class Typo3CliTest extends TestCase
      *
      * What this test checks is the quotes, which are this class's part. That the join
      * then happens is DDEV's behaviour and this does not reproduce it. The
-     * measurement stands in `Typo3Cli::pastTheShell()` — `D-COD-004`.
+     * measurement is in `Typo3Cli::pastTheShell()` — `D-COD-004`.
      *
      * @param array<int, string> $arguments
      */
@@ -455,7 +455,7 @@ final class Typo3CliTest extends TestCase
      * The same state one step weaker, and the one the three released
      * environments are in. An interpreter here does satisfy what the
      * installation pins. So the stopped project resolves through it, and the
-     * answer carries the caveat that says to start the containers. Remembering
+     * answer has the caveat that says to start the containers. Remembering
      * that remembers the weaker of two answers.
      *
      * Measured in one process against `.environments/e-site-13.4` on
@@ -521,7 +521,7 @@ final class Typo3CliTest extends TestCase
     /**
      * What that state costs the tool that reports it. Nothing keeps a
      * resolution with a caveat, so every read of the console state resolves
-     * again and pays a `ddev describe -j` for it. That is 0.25s against
+     * again and runs a `ddev describe -j` for it. That is 0.25s against
      * `.environments/e-site-13.4` with its project down on 2026-08-04. This
      * answer read it six times, a resolution and two caveat reads in each of
      * its halves, and took 2.648s there. It reads it into locals now and takes

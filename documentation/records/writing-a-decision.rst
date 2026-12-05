@@ -21,8 +21,10 @@ number.
   server reads, and how
 * `answers/ <../../decisions/answers/readme.md>`__ — What a lookup returns, and
   what decides it
-* `knowledge/ <../../decisions/knowledge/readme.md>`__ — What the corpus contains and how to write it
-* `versions/ <../../decisions/versions/readme.md>`__ — Which versions a statement applies to
+* `knowledge/ <../../decisions/knowledge/readme.md>`__ — What the corpus
+  contains and how to write it
+* `versions/ <../../decisions/versions/readme.md>`__ — Which versions a
+  statement applies to
 * `catalog/ <../../decisions/catalog/readme.md>`__ — The curated indexes and
   where their contract comes from
 * `scope/ <../../decisions/scope/readme.md>`__ — Core conventions where they
@@ -32,7 +34,7 @@ number.
 * `evidence/ <../../decisions/evidence/readme.md>`__ — How to measure this
   server
 * `task-skills/ <../../decisions/task-skills/readme.md>`__ — What an installed
-  workflow owes the task
+  workflow needs for the task
 * `feedback/ <../../decisions/feedback/readme.md>`__ — What the feedback channel
   has to stay usable for
 * `documentation/ <../../decisions/documentation/readme.md>`__ — How to write
@@ -141,8 +143,8 @@ What an entry contains
 
 * The **title** is the one in the front matter. The heading repeats it, so a
   reader of the file sees it where a heading belongs.
-  ``bin/cli decisions:check`` checks the two against each other, so a rewrite of one
-  is a rewrite of both.
+  ``bin/cli decisions:check`` checks the two against each other, so a rewrite of
+  one is a rewrite of both.
 
   The title is the name a reader finds the entry by, in a listing of hundreds.
   It is not the statement. The statement is the bold sentence under it, which
@@ -155,11 +157,11 @@ What an entry contains
   ``bin/cli prose:check`` counts the titles that say more than one thing, worst
   first. It fails on none of them.
 
-  A title says what is true from now on, in the affirmative. It names neither the
-  deficiency it corrects nor a negation. Write "The ladder needs an outcome that
-  builds something", not "the ladder had no outcome that builds" and not "the
-  ladder is not a filter". What was wrong is evidence, and it belongs in the
-  paragraph under the bold sentence.
+  A title says what is true from now on, in the affirmative. It names neither
+  the deficiency it corrects nor a negation. Write "The ladder needs an outcome
+  that builds something", not "the ladder had no outcome that builds" and not
+  "the ladder is not a filter". What was wrong is evidence, and it belongs in
+  the paragraph under the bold sentence.
 
   A reader reads the whole listing for what each entry settled. A title in the
   past tense or in the negative makes the reader reconstruct that. It is
@@ -170,7 +172,8 @@ What an entry contains
   its statement and its **Revoked on** section. A listing where some titles name
   a fix and others name a gap reads as two kinds of entry, when there is one.
 
-  The check verifies only that the two spellings agree, and no test checks the shape. A read of the corpus for the shape on 2026-08-22 returned thirty-five
+  The check verifies only that the two spellings agree, and no test checks the
+  shape. A read of the corpus for the shape on 2026-08-22 returned thirty-five
   titles, of which one had drifted. The rest were the affirmative "A is B, not
   C", which states what is and then excludes. A check would report those
   thirty-four every time. So a second read of the title before the commit keeps
@@ -210,7 +213,8 @@ What an entry contains
   ``DecisionsTest::everyTestADecisionNamesExists``.
 
 * ``coveredBy`` is front matter, not a section, because it is data. A listing
-  counts it, a check reads it, and a failed test prints it. Where no test can check an entry, ``coveredBy: []`` says so, and a bullet of **Decided** gives
+  counts it, a check reads it, and a failed test prints it. Where no test can
+  check an entry, ``coveredBy: []`` says so, and a bullet of **Decided** gives
   the reason. Otherwise an empty list somebody read and a list nobody wrote look
   identical.
 
@@ -219,7 +223,8 @@ The dated sections
 
 The foot of an entry contains dated sections and nothing else:
 
-* **Confirmed on** ``<date>`` where somebody went back and the decision was still true.
+* **Confirmed on** ``<date>`` where somebody went back and the decision was
+  still true.
 * **Revoked on** ``<date>`` where it did not.
 * **Since then** for what followed without a date of its own.
 
@@ -249,16 +254,17 @@ Revoking a statement
 --------------------
 
 A revocation is not only for an entry that turned out wrong. An entry whose
-**statement** no longer describes this server gets a revocation as well, and a new entry for what is true instead. The reader of a listing has the headline and
+**statement** no longer describes this server gets a revocation as well, and a
+new entry for what is true instead. The reader of a listing has the headline and
 the status and nothing else. ``confirmed`` beside a sentence that is no longer
 the case reads as a claim about today.
 
 `D-ANS-023 <../../decisions/answers/ans-023-a-viewhelper-question-is-answered-by-widening-the-manual-index.md>`_
 is the worked example. Its statement said that no manual this lookup indexes
 documents a ViewHelper. That was true, and the change it asked for landed the
-same day. A measure of its three **Wrong if** found that none of them was true. From
-that moment the statement described a lookup that no longer existed. It has its
-**Confirmed on** for the read, and a **Revoked on** below it for the
+same day. A measure of its three **Wrong if** found that none of them was true.
+From that moment the statement described a lookup that no longer existed. It has
+its **Confirmed on** for the read, and a **Revoked on** below it for the
 supersession.
 
 ``revokedBy`` points at
@@ -313,9 +319,9 @@ event could answer stays open, however careful the read. Such a read leaves a
 it. The entry stays ``open``. It now differs from one that nobody has opened,
 and the listing counts that difference.
 
-``bin/cli decisions:check`` checks every file against the shape this page describes.
-``composer test`` runs the same check through ``DecisionsTest``, except for the
-listing. The listing comes from every file in a group, so it can only be true on
-a checkout that has all of them. ``DecisionsTest`` would fail every branch that
-adds an entry —
+``bin/cli decisions:check`` checks every file against the shape this page
+describes. ``composer test`` runs the same check through ``DecisionsTest``,
+except for the listing. The listing comes from every file in a group, so it can
+only be true on a checkout that has all of them. ``DecisionsTest`` would fail
+every branch that adds an entry —
 `D-FBK-011 <../../decisions/feedback/fbk-011-the-suite-checks-what-one-branch-can-be-right-about.md>`_.

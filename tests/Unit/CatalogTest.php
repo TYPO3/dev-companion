@@ -48,7 +48,7 @@ final class CatalogTest extends TestCase
         self::assertStringContainsString('13.4.33', (string) $result->data['catalog']['skew']);
         self::assertStringContainsString('13.4.33', $result->text);
 
-        // A component answer carries the pin, so it carries the gap too.
+        // A component answer has the pin, so it has the gap too.
         self::assertStringContainsString('13.4.33', Registry::call('typo3_component_lookup', ['query' => 'badge'])->text);
     }
 
@@ -351,7 +351,7 @@ final class CatalogTest extends TestCase
      */
     #[Decision('D-CAT-001')]
     #[Test]
-    public function everyDemoIsDigestedOnEveryMajorThatCarriesIt(): void
+    public function everyDemoIsDigestedOnEveryMajorThatHasIt(): void
     {
         $onOlderMajors = 0;
         foreach (Catalogs::read('component/entries') as $entry) {
@@ -366,7 +366,7 @@ final class CatalogTest extends TestCase
 
     /**
      * Where the backend declares an element, that is the answer. An element
-     * carries its own position and cannot land on the wrong node. That is the
+     * has its own position and cannot land on the wrong node. That is the
      * whole of what went wrong with a borrowed class — `D-CAT-009`.
      */
     #[Decision('D-CAT-009')]
@@ -409,7 +409,7 @@ final class CatalogTest extends TestCase
      * A class belongs to one component, because what the derivation says about
      * it is relative to that component's root. The same name under two entries
      * would land twice and differently. The answer keyed by the class would
-     * carry whichever read came last — `D-CAT-008`.
+     * keep whichever read came last — `D-CAT-008`.
      */
     #[Decision('D-CAT-008')]
     #[Test]
@@ -461,7 +461,7 @@ final class CatalogTest extends TestCase
      */
     #[Decision('D-ANS-139')]
     #[Test]
-    public function aComponentCarriesTheAttributesItsOwnModuleReads(): void
+    public function aComponentHasTheAttributesItsOwnModuleReads(): void
     {
         $root = $this->coreCheckout('14.3.5');
         $backend = $root . '/typo3/sysext/backend/Resources/Public';
@@ -484,7 +484,7 @@ final class CatalogTest extends TestCase
         self::assertContains('data-button-ok-text', $entry['dataAttributes']);
         self::assertStringContainsString('data-content', $modal->text);
 
-        // A component no module drives carries none rather than the module's
+        // A component no module drives has none rather than the module's
         // attributes under another name.
         $badge = Registry::call('typo3_component_lookup', ['query' => 'badge', 'targetVersion' => '14.3']);
         self::assertSame([], $badge->data['components'][0]['dataAttributes']);
@@ -514,13 +514,13 @@ final class CatalogTest extends TestCase
     /**
      * A miss that says "not in this snapshot" says how to check the snapshot in
      * the same breath. It names no second call for it — `D-CAT-010`. The
-     * catalog scope keeps the questions no answer carries. What each catalog
+     * catalog scope keeps the questions no answer has. What each catalog
      * contains, how many entries it has, and the system extension catalog, which
      * no component answer reports on at all.
      */
     #[Decision('D-CAT-010')]
     #[Test]
-    public function aCatalogMissCarriesItsOwnRecheck(): void
+    public function aCatalogMissHasItsOwnRecheck(): void
     {
         $result = Registry::call('typo3_component_lookup', ['query' => 'a component nothing here is called']);
 
@@ -529,7 +529,7 @@ final class CatalogTest extends TestCase
         self::assertStringNotContainsString(
             'typo3_snapshot_scope',
             $result->text,
-            'the miss sends the caller on a round trip for what it carries',
+            'the miss sends the caller on a round trip for what it has',
         );
 
         // What the scope answers that no component answer does. A proposal to
@@ -594,7 +594,7 @@ final class CatalogTest extends TestCase
 
     #[Requirement('R-AUD-004')]
     #[Test]
-    public function aComponentVerifiedOnTheTargetCarriesItsRange(): void
+    public function aComponentVerifiedOnTheTargetHasItsRange(): void
     {
         $result = Registry::call('typo3_component_lookup', ['query' => 'status indicator', 'targetVersion' => '14.3']);
 
@@ -608,7 +608,7 @@ final class CatalogTest extends TestCase
 
     #[Requirement('R-AUD-004')]
     #[Test]
-    public function withoutATargetEachEntryCarriesItsRange(): void
+    public function withoutATargetEachEntryHasItsRange(): void
     {
         // Nobody said which version this is for, so nothing stays back and the
         // caller gets the range instead. That is the same rule the hints
@@ -654,7 +654,7 @@ final class CatalogTest extends TestCase
     }
 
     #[Test]
-    public function aComponentCarriesEverySassFileItSpans(): void
+    public function aComponentHasEverySassFileItSpans(): void
     {
         $input = array_values(array_filter(Components::load(), static fn(array $c): bool => $c['name'] === 'input'))[0];
 
@@ -828,18 +828,18 @@ final class CatalogTest extends TestCase
         // And what it may not notice: a demo that renders the component through
         // a ViewHelper names it nowhere, so nothing there contains its markup.
         $viewHelper = '<sg:example><f:flashMessages queueIdentifier="styleguide.default" /></sg:example>';
-        self::assertFalse(DemoMarkup::carries(implode("\n", DemoMarkup::examples($viewHelper, 'alert')), 'alert'));
-        self::assertTrue(DemoMarkup::carries(implode("\n", DemoMarkup::examples($one, 'badge')), 'badge'));
+        self::assertFalse(DemoMarkup::contains(implode("\n", DemoMarkup::examples($viewHelper, 'alert')), 'alert'));
+        self::assertTrue(DemoMarkup::contains(implode("\n", DemoMarkup::examples($one, 'badge')), 'badge'));
     }
 
     #[Test]
     public function aCuratedSelectorDecidesWhichExampleIsTheComponent(): void
     {
         // The failure D-CAT-003 named as what would show it wrong: a demo page
-        // that opens with scaffolding. Both examples below carry `card`, so the
+        // that opens with scaffolding. Both examples below have `card`, so the
         // root class cannot tell them apart. The first is a settings form built
-        // out of a card, the second is the card. To hand over the first is to
-        // hand over the page. No more permissive extractor fixes that, because
+        // out of a card, the second is the card. To give the first is to
+        // give the page. No more permissive extractor fixes that, because
         // there is nothing about it to be permissive towards.
         $template = <<<'HTML'
             <sg:example>
@@ -865,7 +865,7 @@ final class CatalogTest extends TestCase
         self::assertStringContainsString('card-title', $selected[0]);
         self::assertStringNotContainsString('<form>', implode("\n", $selected), 'the selected example, not the first one');
 
-        // Narrowing only. A selector nothing carries derives nothing. So the
+        // Narrowing only. A selector nothing has derives nothing. So the
         // caller keeps the curated markup with a fallback label rather than
         // falls back without a word to the scaffold the selector stands
         // against.
@@ -876,7 +876,7 @@ final class CatalogTest extends TestCase
     public function theCardEntrySelectsPastItsDemosOpeningForm(): void
     {
         // Read on 2026-08-02 out of .checkouts/14.3 and .checkouts/main:
-        // Cards.fluid.html has three examples carrying `card`, and the first is
+        // Cards.fluid.html has three examples with `card`, and the first is
         // the `<form>` of switches. The entry's own markup spells card-title,
         // which is the sub-component that example does not have.
         $card = array_values(array_filter(Catalogs::read('component/entries'), static fn(array $c): bool => $c['name'] === 'card'))[0];
@@ -887,7 +887,7 @@ final class CatalogTest extends TestCase
 
     /**
      * The other four demos D-CAT-003 read on 2026-08-02. They build the page
-     * out of the component, so every example carries the root class and none of
+     * out of the component, so every example has the root class and none of
      * them is the component. There is nothing better to select, and a selection
      * would only move which scaffold goes out. The entry says so, and the demo
      * is then not read at all rather than read and filtered.
@@ -933,7 +933,7 @@ final class CatalogTest extends TestCase
 
     /**
      * The two curated fields are alternatives: one picks the example that shows
-     * the component, the other says there is none. An entry carrying both says
+     * the component, the other says there is none. An entry with both says
      * which was meant to nobody.
      */
     #[Test]
@@ -960,7 +960,7 @@ final class CatalogTest extends TestCase
     public function onlyAnEntryWithADemoSelectsWithinIt(): void
     {
         // A selector without a demo selects nothing and reads as a rule in
-        // force. A selector no example could carry withholds the derived markup
+        // force. A selector no example could have withholds the derived markup
         // on every version at once, and that is the failure this field's
         // fallback makes quiet.
         foreach (Catalogs::read('component/entries') as $entry) {
@@ -1077,7 +1077,7 @@ final class CatalogTest extends TestCase
     }
 
     #[Test]
-    public function everyComponentCarriesItsSassSource(): void
+    public function everyComponentHasItsSassSource(): void
     {
         foreach (Components::load() as $component) {
             self::assertNotSame('', $component['rootClass'], $component['name'] . ' has no root class');

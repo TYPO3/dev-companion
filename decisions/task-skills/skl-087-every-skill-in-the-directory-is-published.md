@@ -16,8 +16,8 @@ workflow's directory publishes it, and there is no draft status and no
 
 `D-SKL-027` gave a skill a way to keep itself back until somebody had reviewed
 it. No file has declared itself one since 2026-08-19. The installer, the
-entrypoint, the record, the digest and three tests carried the mechanism the
-whole time.
+entrypoint, the record, the digest and three tests had the mechanism the whole
+time.
 
 ## Evidence
 
@@ -46,7 +46,7 @@ whole time.
 - The digest drops the set it folded in, because there is one publication per
   release again rather than two.
 - The record drops `drafts`. The installer reads past a state file that still
-  carries the key rather than migrates it.
+  has the key rather than migrates it.
 - The sentences in `D-DIS-013`, `D-DIS-021`, `D-SKL-021` and `D-SKL-054` that
   name the mechanism keep their finding and gain a pointer here. `R-DIS-025` and
   the three documentation pages state what is true and get their correction in

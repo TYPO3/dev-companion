@@ -20,7 +20,7 @@ what this entry records.
 ## Evidence
 
 - The order closed on what it did not reach and opened on nothing.
-  `typo3-extension-health` carried the front block for its own audit.
+  `typo3-extension-health` had the front block for its own audit.
   `SkillTest::theBaseIsEstablishedBeforeTheCheckoutIsOpened` checks that for
   `R-SKL-004`, and `REVIEW-01` grades it. So nothing checked a body that did not
   happen to say it.
@@ -37,9 +37,9 @@ what this entry records.
 
 ## Decided
 
-- Both go into `skills/base.md`, which every published skill carries, rather
-  than into the three skills that report or the seven that end in a change.
-  Copies are what `D-SKL-088` started to count.
+- Both go into `skills/base.md`, which every published skill has, rather than
+  into the three skills that report or the seven that end in a change. Copies
+  are what `D-SKL-088` started to count.
 - Asked before the change with the read done, and the maintainer took both on
   2026-09-01. The second came with the reason that a deletion in somebody else's
   checkout is the one act nothing here can put back.
@@ -54,7 +54,7 @@ what this entry records.
   calls answered. A block that grows into a summary of the read is the second
   report this entry stands against.
 - That the client's own permission layer is not already the whole of the second
-  one. What a skill buys there is the announcement rather than the gate, and
+  one. What a skill gives there is the announcement rather than the gate, and
   which clients gate a write is not readable from here.
 
 ## Wrong if
@@ -62,6 +62,6 @@ what this entry records.
 - Either statement is what a session drops first under pressure, so the order
   ends up with three obligations and two of them met.
 - The front block comes from the read rather than from the calls, which makes it
-  a summary the report already carries.
+  a summary the report already has.
 - A session names its files and deletes something else anyway, which would say
   the announcement was never the gate.

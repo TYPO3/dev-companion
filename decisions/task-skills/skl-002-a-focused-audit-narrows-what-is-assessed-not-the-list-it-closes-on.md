@@ -13,7 +13,7 @@ coveredBy:
 report closes on.**
 
 The report marks a surface nobody asked about as out of scope. To drop it from
-the list is the failure `R-SKL-004` stands against, and a cheaper review is not
+the list is the failure `R-SKL-004` stands against, and a smaller review is not
 a reason to reopen it.
 
 ## Evidence
@@ -38,13 +38,13 @@ a reason to reopen it.
 - `bin/cli hints:probe "quick start audit skip full surface list"` reaches
   nothing, and "security-only focused conformance review scope" reaches only
   `security-sinks`, which is about sinks. Nothing in `knowledge/` was ever meant
-  to carry this: how much of a task to do is a skill's job.
+  to decide this: how much of a task to do is a skill's job.
 - Against it, `R-SKL-004` rests on runs that went narrow. A run that read three
   XLF files and never asked what governs them. A run that filed translations as
   "assessed and clean" with `source-language="de"` on screen. Two runs produced
   no finding about static analysis in a repository with no analyser. One had an
   absent `Documentation/` that appeared neither as a finding nor as unassessed.
-  In every one of them the cheap review and the thorough one produced the
+  In every one of them the short review and the thorough one produced the
   same-looking report.
 
 ## Decided
@@ -93,22 +93,22 @@ a reason to reopen it.
 - Or the reverse: runs given a focused prompt keep on with the full list
   unprompted. In which case nothing outranked anything, the cost the feedback
   reports is the read and not the list. A paragraph then went into a file that
-  carries the load because it is short.
+  bears the load because it is short.
 
 ## Since then
 
 The wording landed on 2026-08-02, and what settled the assumption first is two
 runs the decision had not read for it. Both halves come apart in them. One
 report already keeps four kinds of "no finding here" apart, so a fifth is the
-cheaper one to write. The other closes three surfaces off the scope call without
+easier one to write. The other closes three surfaces off the scope call without
 a look into the checkout. So a list without a read is what the runs already do.
 
 What neither measures is the cut this is about. Both had an open prompt, so
-every cheap closure was an absent surface rather than a request that left it
-out. Whether a session told "security only" writes the whole list has no
-measure. One thing the wording decides that the entry did not. The state is
-**not requested** rather than "out of scope", because two phrases next to it
-already mean other things.
+every easy closure was an absent surface rather than a request that left it out.
+Whether a session told "security only" writes the whole list has no measure. One
+thing the wording decides that the entry did not. The state is **not requested**
+rather than "out of scope", because two phrases next to it already mean other
+things.
 
 ## Since then
 
@@ -124,6 +124,6 @@ one nobody can check it against. Step 3 now says to write it into the reply.
 
 The `REVIEW-01` and `REVIEW-02` runs of 2026-10-28 read that clause and still
 wrote the list only at the end. So the wording was not the lever twice.
-[`D-SKL-103`](skl-103-a-review-brief-carries-the-surface-list-it-is-written-from.md)
+[`D-SKL-103`](skl-103-a-review-brief-has-the-surface-list-it-is-written-from.md)
 moves the list into the audit brief, which both runs asked for before their
 first read.

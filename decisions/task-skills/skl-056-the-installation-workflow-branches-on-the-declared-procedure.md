@@ -71,7 +71,7 @@ environment and nothing else falls on the wrong side of each.
 - **The closing obligations follow what the run wrote into the repository.**
   Where every path the install wrote is in the ignore rules, the unattended
   re-run and the commit message have no subject. The site that answers is the
-  whole proof, and the report says why the run owed the other two nothing.
+  whole proof, and the report says why the other two were not needed.
 - **No third section.** A third branch restates the create branch's steps, and
   what a skill costs is paid by every session that loads it — `D-SKL-052`.
 - **Priority `normal`, set by two task shapes in one directory that reach the
@@ -95,16 +95,16 @@ environment and nothing else falls on the wrong side of each.
   the discriminant, and the third shape is a branch of its own after all.
 - A session that committed its setup skips the second start because this run
   wrote nothing. The session would then read the discriminant as what happened
-  today rather than as what the repository now carries.
+  today rather than as what the repository now has.
 - The fork sends a repository with a full boot procedure through the create
   branch's steps. The condition would then catch more than it exists for.
 
 ## Since then
 
-The third shape carries a second cost. What sends a session into the create
-branch is also what skips its first two steps. "change nothing that is declared"
-passes over the steps the repository already declares. Step 1 is where the
-layout hint stands, which the session probed by hand. `D-SKL-058` routes the
-boot branch to that hint, which leaves the fork as this entry cut it. The last
-**Decided** turned the same day. The card folds into the one that answers its
-question rather than into a rewrite, which is the reason it stayed.
+The third shape has a second cost. What sends a session into the create branch
+is also what skips its first two steps. "change nothing that is declared" passes
+over the steps the repository already declares. Step 1 is where the layout hint
+stands, which the session probed by hand. `D-SKL-058` routes the boot branch to
+that hint, which leaves the fork as this entry cut it. The last **Decided**
+turned the same day. The card folds into the one that answers its question
+rather than into a rewrite, which is the reason it stayed.

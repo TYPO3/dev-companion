@@ -25,11 +25,11 @@ nothing to compare it to. Which mechanism left a file out, and where the list
 that decided it lives, is part of the difference rather than background to it. A
 rule the maintainer cannot find is a rule they cannot fix.
 
-What a workflow around that owes is not settled, and this entry does not settle
-it. Four questions are open. What such a task is for at all. That is to carry a
-release out, to describe the procedure so the maintainer does it, or to set the
-release tools up. Where it stops, since a tag, a push or an upload changes state
-other people depend on. Whether the session runs the commands the project
+What a workflow around that must do is not settled, and this entry does not
+settle it. Four questions are open. What such a task is for at all. That is to
+run a release, to describe the procedure so the maintainer does it, or to set
+the release tools up. Where it stops, since a tag, a push or an upload changes
+state other people depend on. Whether the session runs the commands the project
 declares as checks against the candidate. And whether the session resolves the
 package from its declared dependencies somewhere other than the working tree,
 which already has them. Nothing here has measured or decided any of the four.
@@ -37,10 +37,10 @@ which already has them. Nothing here has measured or decided any of the four.
 Extension release is due to come back, and what it comes back as is open. A
 session worked `typo3/tailor` setup first, and it turned out not to be the
 piece. What it asks of an extension is four facts, which `extension-ter-release`
-in `knowledge/hints/extension.json` carries, and nothing in them is an order a
-workflow keeps. The card that carried the question went to the maintainer on
+in `knowledge/hints/extension.json` contains, and nothing in them is an order a
+workflow keeps. The card that contained the question went to the maintainer on
 2026-08-04, 2026-08-12 and 2026-08-19, and the third answer deleted it. Whether
-the release run earns a skill instead is open and nothing queues it. The run
+the release run justifies a skill instead is open and nothing queues it. The run
 stops short of `ter:publish`, which needs a TER token nothing here has. What
 revives the question is a filed session that brings the words, or somebody who
 wants the release driven end to end.
@@ -49,7 +49,7 @@ wants the release driven end to end.
 
 The feedback of 2026-07-30 17:44 and its re-run in `E-EXT` on 2026-07-31, seven
 commits past a tag. No skill activated and the session called no tool across
-forty-one `Bash` calls. Not one of the six published skills carried the words
+forty-one `Bash` calls. Not one of the six published skills contained the words
 *release*, *publish*, *registry*, *artifact*, *archive* or *tag*. The run
 established the gap the user asked it to name. The export and the registry
 tool's archive shipped different file sets out of one commit. The difference was

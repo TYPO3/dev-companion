@@ -35,7 +35,7 @@ drops the notes a review bot wrote and nothing else. Measured against
 forge.typo3.org the same day, issue 14858's journal falls from 2573 to 1480
 characters. All eight notes a person wrote come back where fifteen of sixteen
 did before; the pings were what the bound spent itself on. The change numbers
-those notes carry are a field of their own by then, so the filter costs no
+those notes contain are a field of their own by then, so the filter costs no
 handle.
 
 ## Tested by

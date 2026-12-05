@@ -28,11 +28,11 @@ final class Wrap
      */
     public const COLUMN = 80;
 
-    /** What stands in for a space that may not be broken at. */
+    /** What replaces a space that may not be broken at. */
     private const KEPT = "\x00";
 
     /**
-     * What opens a list item: a bullet or a number, and text for it to carry.
+     * What opens a list item: a bullet or a number, and text after it.
      *
      * A full stop or a bracket closes the number, both of which markdown reads
      * as a marker. It runs to nine digits, which is where markdown stops to
@@ -266,7 +266,7 @@ final class Wrap
      * A reStructuredText document, rewrapped.
      *
      * The markup is different enough for a reader of its own rather than
-     * markdown with exceptions. A line break or an indent carries almost
+     * markdown with exceptions. A line break or an indent states almost
      * everything structural here. A heading is a line and the rule under it, a
      * directive includes whatever stands indented below it, a table consists of
      * drawn rules. So what may rewrap is a smaller set than in markdown rather
@@ -301,7 +301,7 @@ final class Wrap
             // A drawn table is verbatim, rules and rows alike: every column
             // boundary in it is a character position, so one rewrapped row
             // moves the text out of the column it belongs to and the parser
-            // reports content that stands in a gap. Where it ends comes from a
+            // reports content that is in a gap. Where it ends comes from a
             // search rather than a toggle. A simple table has three rules and
             // not two, above the head, under it, and at the foot. So a state
             // each one flips is inside the table exactly when it is not.
@@ -398,7 +398,7 @@ final class Wrap
      * Where the table that opens at $from runs to.
      *
      * The foot is the rule with a blank line or the end of the file after it.
-     * That tells it from the rule under the head, which always carries a row.
+     * That tells it from the rule under the head, which always has a row.
      *
      * @param list<string> $lines
      */
@@ -459,7 +459,7 @@ final class Wrap
             && substr($open, -1) === substr($marker[1], -1);
     }
 
-    /** How far a line stands in. */
+    /** How far a line is indented. */
     private static function indent(string $line): int
     {
         return mb_strlen($line) - mb_strlen(ltrim($line));
@@ -468,7 +468,7 @@ final class Wrap
     /**
      * A line no wrap may join to another.
      *
-     * The blank line ends a paragraph, and the rest carry their meaning as
+     * The blank line ends a paragraph, and the rest have their meaning as
      * lines of their own. A heading, a table row, a quote, the `---` of a front
      * matter or a rule. The link definitions a generated listing ends with, and
      * a line of HTML.
@@ -511,14 +511,14 @@ final class Wrap
         // A field on one line stays on one line, however wide. A label and the
         // name after it are one field, and split over two lines the label is all
         // a reader of it finds — a long name is a long line, and that is the
-        // cheaper of the two.
+        // smaller cost of the two.
         if (!isset($paragraph[1]) && preg_match('/^\*\*[^*]+:\*\*/', trim($paragraph[0])) === 1) {
             return [$paragraph[0]];
         }
 
         $first = preg_match('/^(\s*)/', $paragraph[0], $match) === 1 ? $match[1] : '';
         if ($item && preg_match(self::MARKER, $paragraph[0], $match) === 1) {
-            // The first prefix carries the marker, so the text it belongs to
+            // The first prefix contains the marker, so the text it belongs to
             // starts after it.
             $first = $match[1] . $match[2] . $match[3];
             $paragraph[0] = mb_substr($paragraph[0], mb_strlen($first));

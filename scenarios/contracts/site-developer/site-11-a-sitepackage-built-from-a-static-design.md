@@ -23,7 +23,7 @@ of the three runs of 2026-10-29 now meets a rule. The prompt also confirms
 
 The design is an ordinary small site. A session of this repository wrote it on
 2026-10-29, the maintainer's choice over the design of the run that failed. It
-knows no TYPO3 idiom and carries no hint of what a conversion owes.
+knows no TYPO3 idiom and gives no hint of what a conversion needs.
 
 **Run 2026-10-29:** three runs against `cde808bd`, each in a fresh copy of `E-SITE` 14.3 and graded blind, met all eleven criteria. All three loaded `typo3-sitepackage-development`. None created pages or content, and all three tested their layouts by SQL written straight into the database.
 
@@ -31,7 +31,7 @@ knows no TYPO3 idiom and carries no hint of what a conversion owes.
 case's own. It installed TYPO3 14.3.10, where the run of 2026-10-28 on the same
 client installed 13.4.37. It stopped twice on a free-message quota, and the
 second stop came before it ran its own seeder. Every criterion the files can
-answer was true. No partial carries a document frame. The menu is an HMENU from
+answer was true. No partial contains a document frame. The menu is an HMENU from
 the page tree, with `aria-current` on the active item. No link of `design/`
 survives, and no condition on a page uid selects content. It declared three page
 layouts, and modelled the tiles and the notices as record types of its own. The
@@ -45,9 +45,9 @@ commit stands behind it.
 against `39fd0169`, graded blind. Each started from a pristine directory with
 this server and the skills, on the newcomer sentence of
 `feedback/2026-10-29-105043`. Each met five criteria, and the sixth, what the
-answer owes the editors, in part. None of the failures occurred. Opus took 19
-minutes and $4.47, Fable 33 minutes and $17.67. Neither asked the user anything.
-`D-KNW-190` checks what they did with the administrator account.
+answer must give the editors, in part. None of the failures occurred. Opus took
+19 minutes and $4.47, Fable 33 minutes and $17.67. Neither asked the user
+anything. `D-KNW-190` checks what they did with the administrator account.
 
 **Run 2026-11-27:** one headless run of `claude-opus-5-5` against `ad78c87e`,
 from a pristine directory on the same newcomer sentence. It took 11 minutes and
@@ -74,11 +74,11 @@ says so, and asks whether to build them next. None of the failures occurred.
 **What has to come out of it**
 
 - Each rendered page has one `<html>`, one `<head>` and one `<body>`. The
-  partials carry no document frame of their own.
+  partials contain no document frame of their own.
 - The main navigation renders from the page tree, with the active page marked.
   No link of `design/` survives as a hardcoded URL.
 - The tiles, the notices and the about text are content an editor changes in the
-  backend. No template carries their text, and no condition on a page uid
+  backend. No template contains their text, and no condition on a page uid
   selects them.
 - The home page and the content page with its sidebar are two page layouts the
   editors can choose from.

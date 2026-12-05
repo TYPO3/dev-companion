@@ -65,7 +65,7 @@ three and fell through it again.
   is about is what the task produces, which is what its own reason already says.
   A task that writes nothing will call nothing.
 - **It ends where the workflow produces a change.** A review asked to change the
-  patch invokes `typo3-core-patch-development`, which carries the base again and
+  patch invokes `typo3-core-patch-development`, which has the base again and
   reaches step 5 with files in hand.
 - **A report names the step it did not reach.** That is what step 2 already asks
   of itself, and the half of this the session reports against itself.
@@ -77,7 +77,7 @@ three and fell through it again.
 - **Rejected: a review-shaped sweep in `typo3-core-patch-review`.** The skill
   asks that question already, and nobody can correct a second copy of it.
 - **The wording is not written here.** `skills/base.md` goes out into somebody
-  else's project, and `R-SKL-005` and `SkillTest` carry the same sentences.
+  else's project, and `R-SKL-005` and `SkillTest` have the same sentences.
 
 ## Assumed
 
@@ -95,12 +95,12 @@ three and fell through it again.
 - A session whose task does produce a change skips the sweep and cites the
   property. Then the enumeration kept the boundary and the examples were the
   safer half.
-- A review asked to finish the patch carries on under the review skill rather
-  than hands over. A deprecation the sweep would have returned lands in the
-  amend. Then the exemption rests on a handover that is not true, and
+- A review asked to finish the patch continues under the review skill rather
+  than passes the work on. A deprecation the sweep would have returned lands in
+  the amend. Then the exemption rests on a handover that is not true, and
   `typo3-core-patch-review` already records one session that made that crossing.
 - A review names the step it did not reach and a reader still cannot tell it
-  from one that walked past it. Then the naming is not what the report owed.
+  from one that walked past it. Then the naming is not what the report needed.
 
 ## Since then
 
@@ -122,7 +122,7 @@ reader.
 **2026-08-25.** The second **Wrong if** is half met.
 [`feedback/archive/2026-08-24-183420`](../../feedback/archive/2026-08-24-183420-the-review-skill-predicts-the-crossing-into.md)
 is a core patch review asked to take three skipped tests back in. The session
-carried on under `typo3-core-patch-review`, wrote what it measured as 154 lines
+continued under `typo3-core-patch-review`, wrote what it measured as 154 lines
 of test code and a fixture page, and never ran the sweep. What the **Wrong if**
 also asks for is a deprecation that lands in the amend, and none did. The
 session says so itself, and names its own "probably nothing for a test file" as
@@ -130,4 +130,4 @@ the reason the exemption stands against. So nothing touched the property this
 entry rests on. The handover it rests on has now failed twice, seventeen days
 apart. The judgement of the trigger is
 [`D-SKL-077`](skl-077-the-crossing-out-of-a-review-is-recognised-on-the-first-edit-meant-to-survive.md),
-which carries the card.
+which has the card.

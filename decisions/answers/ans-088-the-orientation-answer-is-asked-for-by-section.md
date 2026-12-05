@@ -70,27 +70,27 @@ part of the orientation it lacks.
   the one part of this answer that costs seconds rather than bytes: two
   `ddev describe` calls, 0.869s against a stopped project on 2026-08-04.
 - **The output schema requires three fields where it required eight.** A whole
-  answer still carries every field it did. So only a caller that passes
-  `sections` meets the difference, and it met it because it asked.
+  answer still has every field it did. So only a caller that passes `sections`
+  meets the difference, and it met it because it asked.
 - **Rejected: the name `topics` for the argument.** Every `covers` and
-  `doesNotCover` entry already carries a `topic`. A caller who passes one of
-  those as a section name would make a different call than it thought.
+  `doesNotCover` entry already has a `topic`. A caller who passes one of those
+  as a section name would make a different call than it thought.
 - **`typo3-backend-module-development` is the first caller**, and it was one
   before this. Its step asked for the knowledge depth available and any tool the
   caller excluded, which is `covers` and what no selection can take away. It now
   names `sections: ["covers"]` and reads about a twelfth of what it did.
 - **Nothing changes in `typo3-development-installation`.**
   `typo3_project_describe` discharges its `typo3_server_scope` step, and
-  `D-ANS-083` records why that survives a cheap form. The answer arrives in the
+  `D-ANS-083` records why that survives a short form. The answer arrives in the
   first call's own payload, so the second one fetches what the caller has.
 
 ## Assumed
 
 - That a caller who needs one part names it. Nobody has watched a session do it;
   the measurement covers two sessions that took the whole answer for a part of
-  it. `D-AUD-011` carries the same assumption about its index.
+  it. `D-AUD-011` has the same assumption about its index.
 - That the purpose is worth its 1,318 characters in a narrowed answer. It is the
-  largest thing this entry keeps always on. What it buys is a text half that
+  largest thing this entry keeps always on. What it gives is a text half that
   stands on its own whatever the caller named.
 - That the whole answer stays the same. A test asserts it rather than assumes it
   for the text, which is byte-identical, and the data half gained `withheld`

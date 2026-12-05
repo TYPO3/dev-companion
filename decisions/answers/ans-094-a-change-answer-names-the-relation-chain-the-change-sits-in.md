@@ -6,11 +6,11 @@ status: open
 coveredBy:
   - GerritTest::aChainCallThatDidNotAnswerIsNotAChangeStandingAlone
   - GerritTest::aChainEntryNamesThePatchSetInTheStackAndTheOneItStandsAt
-  - GerritTest::aChangeCarriesTheStackOfChangesItIsOnePartOf
+  - GerritTest::aChangeHasTheStackOfChangesItIsOnePartOf
   - GerritTest::aChangeStandingAloneHasAnEmptyChain
   - GerritTest::theChainIsAskedByTheChangeNumberOfEveryChangeInTheAnswer
   - GerritTest::theTextHalfSaysWhereInTheStackTheChangeSits
-  - GerritTest::theTwoRelationsAChangeStandsInAreToldApart
+  - GerritTest::theTwoRelationsAChangeIsInAreToldApart
 ---
 
 # D-ANS-094 — A change answer names the relation chain the change sits in
@@ -37,8 +37,8 @@ alone. Nothing in the answer says there is more to read.
   entries: twelve NEW, 92323 MERGED and 92724 ABANDONED. Which parts of the
   feature landed and which the authors gave up is in that one response and in no
   other.
-- An entry carries what the report asks for and needs no fetch per change. That
-  is `project`, `change_id`, `_change_number`, `status`, `_revision_number`,
+- An entry has what the report asks for and needs no fetch per change. That is
+  `project`, `change_id`, `_change_number`, `status`, `_revision_number`,
   `_current_revision_number`, and the commit with its subject and its parents.
 - The order is git parentage, child first. Entry 0, change 92197, names
   `9ada9785…` as its parent, which is the commit of entry 1, change 92196. The
@@ -56,14 +56,14 @@ alone. Nothing in the answer says there is more to read.
   `Multiple changes found for I4b0290760f14296feec6ab30ad49595899ca08f4` on
   2026-08-21, the backport pair behind `D-ANS-080`. 95169 by number answered
   200.
-- Anonymous throughout. No call above carried a credential, over the host and
-  the REST API `D-ANS-033` already settled, so this costs no second host and no
+- Anonymous throughout. No call above had a credential, over the host and the
+  REST API `D-ANS-033` already settled, so this costs no second host and no
   secret.
 - Nothing here reaches it today. `Gerrit::change()` runs `change:<handle>` and
-  one further query for the Change-Id siblings, and no query option carries the
+  one further query for the Change-Id siblings, and no query option has the
   related changes. That is the same reason `Gerrit::comments()` has an endpoint
   of its own.
-- The corpus does not carry the concept either.
+- The corpus does not have the concept either.
   `bin/cli hints:probe "gerrit relation chain related changes stacked patch series"`
   matched nothing. `knowledge/documents/core/contribution/gerrit-workflow.md`
   names the parent relationship once, by the way, under what `%private` does not
@@ -88,13 +88,13 @@ alone. Nothing in the answer says there is more to read.
   on its own and lost no task.
 - A field on the change entry, not a tool of its own. It is the same subject,
   the same handle and the same moment, and the six verbs give it no name a
-  second tool could carry. A caller who asks twice for one read is what
+  second tool could have. A caller who asks twice for one read is what
   `D-FBK-020` counts.
 - The `change` form alone. An issue search answers up to 25 changes and asks
   whether a patch exists at all, which no stack under one of them changes. That
   is the rule `REVIEW` and `MESSAGES` already follow.
-- Every change the answer carries, siblings included. A backport read alone has
-  the same blind spot the report is about, and that loop is the one that already
+- Every change the answer has, siblings included. A backport read alone has the
+  same blind spot the report is about, and that loop is the one that already
   fills `comments`.
 - The answer says which relation is which. A stack is a sequence of different
   changes built on one another; a shared Change-Id is one patch on several
@@ -102,7 +102,7 @@ alone. Nothing in the answer says there is more to read.
   (`D-ANS-080`), and the first read as the second is the mistake this field
   makes possible.
 - Number, status and subject per entry, and which of them the named change is.
-  Not the commit and not the fetch ref. The answer already carries those for the
+  Not the commit and not the fetch ref. The answer already has those for the
   change under review, and a caller that wants another entry has its number.
 - The field's name and how the text half prints it belong to the work, against
   the schema this tool already declares.
@@ -110,7 +110,7 @@ alone. Nothing in the answer says there is more to read.
 ## Assumed
 
 - That the chain is worth its call where there is none. Nothing in the change
-  payload says whether one exists, so every change lookup pays the round trip.
+  payload says whether one exists, so every change lookup spends the round trip.
   0.07 seconds and 20 bytes is one measurement on one day.
 - That git parentage is what a caller means by the feature. A stack is a
   relationship between commits rather than a group somebody declared. So a
@@ -128,7 +128,7 @@ alone. Nothing in the answer says there is more to read.
 - A session acts on a chain entry at the patch set the chain names, where the
   change has moved on since. The two numbers are one apart on a merged entry
   already.
-- The chain comes back empty often enough that the call buys nothing, which is
+- The chain comes back empty often enough that the call gives nothing, which is
   `D-FBK-027`'s own **Wrong if** on the change path.
 - A long chain makes a review lookup longer than the review it serves. Then the
   list needs a bound where nothing bounds it here.

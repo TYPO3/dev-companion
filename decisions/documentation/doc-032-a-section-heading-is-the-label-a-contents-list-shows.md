@@ -18,7 +18,7 @@ page shows its sections, and nothing had covered those.
 
 ## Evidence
 
-- `records/judging` carried 24 entries in that list, five of them sentences:
+- `records/judging` had 24 entries in that list, five of them sentences:
   `5. Decision — everything worked as designed, and the design is the price` at
   72 characters. And
   `The answer names the gap, not the fix — where the fix is about TYPO3` at 68.
@@ -27,9 +27,9 @@ page shows its sections, and nothing had covered those.
   is 81 characters. It stood three times on each of nine pages, beside a second
   of 84.
 - The theme reads the list out of the document; `Compiler\OnThisPage` inserts
-  the node the core fills. So a section carries no `:navigation-title:` and
-  there is nothing else to shorten.
-- `_search.json` carries the page title and its first text and no heading below
+  the node the core fills. So a section has no `:navigation-title:` and there is
+  nothing else to shorten.
+- `_search.json` contains the page title and its first text and no heading below
   them, so nothing here matches and gets lost.
 
 ## Decided
@@ -38,13 +38,13 @@ page shows its sections, and nothing had covered those.
   ones this corpus writes are of the form *judged, not executed*.
 - 61 handwritten headings were rewritten. The longest entry any list now shows
   is 25 characters.
-- What a heading said and its body did not now stands in the body. The five
-  rungs of the ladder in `records/judging` and the seven answers under it each
-  gained the line their heading used to carry. That is the rung's definition,
-  and whether a session may reach the answer without a question.
+- What a heading said and its body did not now is in the body. The five rungs of
+  the ladder in `records/judging` and the seven answers under it each gained the
+  line their heading used to state. That is the rung's definition, and whether a
+  session may reach the answer without a question.
 - The generated half takes the same rule from the generator:
   `ToolAnswers::shortly()` names the root and stops. Where that root sits, which
-  version it declares and whether its console answered stand in the page's first
+  version it declares and whether its console answered are in the page's first
   sentence already. Repeated into every heading they were longer than several of
   the answers under them.
 - The page heading stays the sentence `D-DOC-031` left it as. What is short is

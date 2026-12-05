@@ -63,7 +63,7 @@ final class Voice
      * What went wrong, on the error stream.
      *
      * A check prints its problems here and its verdict on stdout. So the count
-     * survives a pipe that carries the problems away, `Cli::errors()`.
+     * survives a pipe that takes the problems away, `Cli::errors()`.
      */
     public static function problem(OutputInterface $output, string $text): void
     {
@@ -109,7 +109,7 @@ final class Voice
         return '<fg=cyan>' . OutputFormatter::escape(str_pad($text, $width)) . '</>';
     }
 
-    /** What a row carries that a reader skims past — a path, a date, a clock time. */
+    /** What a row has that a reader skims past — a path, a date, a clock time. */
     public static function dim(string $text): string
     {
         return '<fg=gray>' . OutputFormatter::escape($text) . '</>';

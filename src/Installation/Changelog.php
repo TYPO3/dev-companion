@@ -13,7 +13,7 @@ use Symfony\Component\Finder\Finder;
  * change, deprecation, feature and important note. Nothing ships here as a
  * bundle. A snapshot would answer for the version it came from, while the
  * installation's own copy answers for the version the caller runs. The scan
- * reads file names and not files. What a name does not carry comes out of the
+ * reads file names and not files. What a name does not contain comes out of the
  * file only where the names reached nothing. The stated title (`D-ANS-041`),
  * and the identifiers a caller asks for a removed method by (`D-ANS-042`).
  */
@@ -88,7 +88,7 @@ final class Changelog
                     'issue' => $matches[2],
                     'version' => $inVersion,
                     // The two fields a label search works on, so the same
-                    // "carries every word" rule applies here without a second
+                    // "contains every word" rule applies here without a second
                     // matcher. The title as words, and the file name as it is.
                     'key' => $name,
                     'source' => self::words($matches[3]),
@@ -120,7 +120,7 @@ final class Changelog
     }
 
     /**
-     * The title, the index tags and the stated removal a matched entry carries,
+     * The title, the index tags and the stated removal a matched entry has,
      * read from the file.
      *
      * @param array{file: string, version: string, type: string} $entry
@@ -216,7 +216,7 @@ final class Changelog
     /**
      * The identifiers an entry names, as its body spells them.
      *
-     * Every inline literal counts whatever markup it stands in, because the
+     * Every inline literal counts whatever markup it is in, because the
      * `:php:` role postdates 9.0. Only a word with a hump or an underscore is
      * one, `D-ANS-042`.
      *
@@ -258,7 +258,7 @@ final class Changelog
      * failure.
      *
      * Only a Deprecation states one about itself. Ten entries of the other
-     * three types carry the same clause about something else. `14.2`
+     * three types contain the same clause about something else. `14.2`
      * Feature-109412 announces the replacement and says the mechanism it
      * replaces will be removed in v15.0, which is the deprecation's removal and
      * not the feature's.
@@ -267,7 +267,7 @@ final class Changelog
      * of the entry's release. Two things in the corpus are not this entry's
      * removal and read like one. A 13.3 deprecation says its subject "will be
      * removed with v5", which is Fluid standalone. An entry that recounts what
-     * an earlier release already removed carries that release's number.
+     * an earlier release already removed has that release's number.
      *
      * @param array{version: string, type: string} $entry
      */

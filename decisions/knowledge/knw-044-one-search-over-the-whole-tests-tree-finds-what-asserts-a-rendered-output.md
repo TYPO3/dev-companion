@@ -5,7 +5,7 @@ date: 2026-08-03
 status: open
 coveredBy:
   - HintsTest::aRenderedOutputChangeIsToldWhereTheExpectationsHide
-  - HintsTest::theIterateNarrowlyNoteCarriesTheOneChangeItIsWrongFor
+  - HintsTest::theIterateNarrowlyNoteNamesTheOneChangeItIsWrongFor
 ---
 
 # D-KNW-044 — One search over the whole Tests/ tree finds what asserts a rendered output
@@ -53,7 +53,7 @@ them.
   a half outside in each case. The non-`*Test.php` half is `.php` fixtures that
   return a heredoc (52), `.csv` (23), `.xml` (14), `.typoscript` (4). And one
   each of `.zip`, `.message` and two `.htaccess_*`.
-- The shapes carry no version range. On 13.4 at `1d104f3b95` the path search
+- The shapes have no version range. On 13.4 at `1d104f3b95` the path search
   reaches 179 files of which 85 are `*Test.php`. On 14.3 at `faf60eea22` 192 of
   which 94, against main's 188 of which 91. `contentMatchRegExp` is in 2 files
   on all three, the quoted-printable fixture in 1, the `{$...}` placeholder
@@ -92,8 +92,8 @@ them.
 
 - A rendered-output change arrives whose value has no stable neighbourhood — the
   whole rendered token changes — and the search reaches nothing. The statement
-  then owes a second move, and "search around the value" is what sent the caller
-  on the search for one.
+  then needs a second move, and "search around the value" is what sent the
+  caller on the search for one.
 - The soft wrap lands inside the marker rather than beside it. `Resources/`
   survived intact in `BoE4HIpmXv.message` by where the 76th column fell. A
   quoted-printable fixture that breaks mid-marker is a file this search does not

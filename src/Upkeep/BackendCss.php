@@ -42,7 +42,7 @@ final class BackendCss
         return $this->selectors;
     }
 
-    public function carries(string $class): bool
+    public function contains(string $class): bool
     {
         return $this->mentioning($class) !== [];
     }
@@ -51,7 +51,7 @@ final class BackendCss
      * Where `$class` sits relative to `$root`. `around` where a selector makes
      * it an ancestor of the root. `below` where it makes it a descendant. `on`
      * where the two stand on one element. Null where no selector places them
-     * together, which is the honest answer for a modifier that carries no
+     * together, which is the honest answer for a modifier that has no
      * position to get wrong.
      */
     public function position(string $class, string $root): ?string
@@ -194,7 +194,7 @@ final class BackendCss
     }
 
     /**
-     * Whether one compound carries `$name`, which is a class where it stands
+     * Whether one compound contains `$name`, which is a class where it stands
      * with its dot and an element tag where it does not. The caller says which,
      * because `table-fit` and `typo3-backend-icon` are told apart by nothing in
      * the name itself.

@@ -40,7 +40,7 @@ final class ToolRecord
         OutputInterface $output,
         #[Argument('the installation to answer from, defaulting to the newest core checkout below .checkouts/')]
         ?string $root = null,
-        #[Argument('the date the recording carries, defaulting to today in UTC')]
+        #[Argument('the date the recording states, defaulting to today in UTC')]
         ?string $today = null,
         #[Argument('the tools to answer for, defaulting to all of them')]
         array $tools = [],
@@ -61,16 +61,16 @@ final class ToolRecord
             return 2;
         }
 
-        $carried = self::carriedBeyondTheIndex($found);
-        if ($carried !== []) {
+        $extra = self::beyondTheIndex($found);
+        if ($extra !== []) {
             Voice::problem($output, sprintf(
-                '%s carries what bin/cli checkouts:update did not put there: %s.
+                '%s contains what bin/cli checkouts:update did not put there: %s.
 '
                 . 'A recording is evidence about the checkout that command makes, and this is no longer it — an '
                 . "installed console answers from a database nothing here creates.\n"
                 . 'Take it back with "git -C %s clean -xdff", or name an installation to record from.',
                 $found,
-                self::shortly($carried),
+                self::shortly($extra),
                 $found,
             ));
 
@@ -143,7 +143,7 @@ final class ToolRecord
             Voice::note($output, sprintf(
                 'The fixture installation is written and its console does not answer here: %s
 '
-                . '    Nothing records what a booted TYPO3 answers, so those pages carry one answer per call.',
+                . '    Nothing records what a booted TYPO3 answers, so those pages contain one answer per call.',
                 Typo3Cli::reason(),
             ));
 
@@ -156,7 +156,7 @@ final class ToolRecord
     }
 
     /**
-     * What a core checkout below `.checkouts/` carries beyond its index, and
+     * What a core checkout below `.checkouts/` contains beyond its index, and
      * nothing at all for any other root.
      *
      * The first root is one of ours, and the record is evidence about the
@@ -167,7 +167,7 @@ final class ToolRecord
      *
      * @return array<int, string>
      */
-    private static function carriedBeyondTheIndex(string $root): array
+    private static function beyondTheIndex(string $root): array
     {
         $checkouts = (string) realpath(Checkouts::directory());
         $root = (string) (realpath($root) ?: $root);
@@ -184,12 +184,12 @@ final class ToolRecord
      * A list of paths, short enough to sit in one sentence. What it names is
      * where to look, and a reader who wants all of it runs git.
      *
-     * @param array<int, string> $carried
+     * @param array<int, string> $extra
      */
-    private static function shortly(array $carried): string
+    private static function shortly(array $extra): string
     {
-        $shown = array_slice($carried, 0, 5);
-        $rest = count($carried) - count($shown);
+        $shown = array_slice($extra, 0, 5);
+        $rest = count($extra) - count($shown);
 
         return implode(', ', $shown) . ($rest > 0 ? sprintf(', and %d more', $rest) : '');
     }

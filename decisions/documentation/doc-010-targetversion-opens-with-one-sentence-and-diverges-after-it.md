@@ -16,8 +16,8 @@ because what one tool does without a version is not what another does.
 
 ## Evidence
 
-- The six descriptions are 2135 characters of the 11027 the input schemas carry,
-  measured 2026-08-03. All six already opened with the shape
+- The six descriptions are 2135 characters of the 11027 the input schemas
+  contain, measured 2026-08-03. All six already opened with the shape
   `The TYPO3 version <what it is for>, for example "13.4" or "14".`
 - The second halves are not interchangeable, which is why they stayed apart.
   `typo3_component_lookup` withholds a component not verified on that version,
@@ -43,7 +43,8 @@ because what one tool does without a version is not what another does.
 ## Assumed
 
 - A caller reads one of the six at a time. The duplication then costs tokens and
-  not confusion, which is what makes the copy as it stands the cheaper side.
+  not confusion, which is what makes the copy as it stands the side that costs
+  less.
 
 ## Wrong if
 

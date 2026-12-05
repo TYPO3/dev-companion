@@ -10,7 +10,7 @@ coveredBy:
 # D-ANS-083 — The unsupported answer is the whole diagnostic
 
 **A caller that hears its question has no answer here does not go on to
-`typo3_server_scope`. The answer beside that sentence already carries what the
+`typo3_server_scope`. The answer beside that sentence already has what the
 orientation would add.**
 
 `typo3_server_scope` is the tool for a caller who does not know whether this
@@ -32,7 +32,7 @@ was after.
 - **The `installation` block is 389 of those 40,366 characters**, under 1% of
   the answer the step prescribes. `covers` alone is 19,265, `doesNotCover` 7,532
   and `routing` 5,896.
-- The 279 characters of the describe answer's `unsupported` object carry
+- The 279 characters of the describe answer's `unsupported` object have
   `cause: no-installation`, the reason, the same three `searched` directories,
   `misconfiguration` and both settings variables. What the scope block adds is
   `found: false`, four nulls and `packageCount: 0`. And a console reported out
@@ -51,9 +51,9 @@ was after.
   `GerritTest::aNamedChangeIsHandedTheWorkflowsThatOwnIt` keeps the name out of
   that answer. This is the first session on record that did call it, and the
   cost is what it reports.
-- `D-SKL-034` took a duplicate call on the second **Assumed** that it is cheap.
-  That is "measured as a count and not against what a session gives up for it".
-  This is that measurement, for a different step.
+- `D-SKL-034` took a duplicate call on the second **Assumed** that it costs
+  little. That is "measured as a count and not against what a session gives up
+  for it". This is that measurement, for a different step.
 - What the repository budgets today is the initialize instructions, at 2,048
   characters — `R-ANS-013`. Nothing limits a tool answer to anything.
 - The corpus: 20 open feedback, all from one build in
@@ -67,7 +67,7 @@ was after.
 - **The sentence comes out of `Result\Unsupported`.** For `no-installation` and
   `misconfigured` the orientation answer adds nothing the caller does not have.
   For `installation-not-answering` it adds the root, the kind and the package
-  count of an installation the caller stands in.
+  count of an installation the caller is in.
 - **Any `typo3_project_describe` answer discharges the `typo3_server_scope` step
   in `typo3-development-installation`**, the unsupported one included. The step
   exists for whether an installation and a console are in reach at all.
@@ -79,8 +79,7 @@ was after.
   weighs. The round trip is what `D-FBK-027` measures a tool by.
 - **Not decided here: what an always-attached block costs across the server.**
   That is the series' question rather than this feedback's. `D-FBK-021` is why
-  the judgement goes with the series, and `feedback/2026-08-17-211826` carries
-  it.
+  the judgement goes with the series, and `feedback/2026-08-17-211826` has it.
 
 ## Assumed
 
@@ -97,7 +96,7 @@ was after.
 
 - A session reports it could not tell a server that started in the wrong
   directory from an installation that merely does not run. That is after the
-  sentence came out. Then `cause` did not carry the distinction and the pointer
+  sentence came out. Then `cause` did not have the distinction and the pointer
   did.
 - A session with the discharged step creates an installation beside one that
   already exists, or boots nothing where a repository declares one. Then the

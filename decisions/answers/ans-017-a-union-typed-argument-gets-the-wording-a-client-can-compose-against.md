@@ -39,28 +39,28 @@ offers. One model recorded four feedback in 49 seconds with none.
   fine. `feedback/2026-07-31-194459`, `feedback/archive/2026-07-31-194504`,
   `feedback/2026-07-31-194510` and the report itself at `194548` are four writes
   from `/home/benji/projects/site-new` inside 49 seconds. All four are on disk.
-  None of the four carries a `tool:` line.
+  None of the four has a `tool:` line.
 - Nothing else in the surface has this shape. Walking every offered tool's
   `inputSchema` — properties, items and the `oneOf` branches under them — finds
   exactly one union: `typo3_feedback_record` `/properties/tool`. Every other
   union in the code is `[X, "null"]` and lives in an output schema.
-- The corpus says which clients it stops. Of 207 feedback, 201 carry a `tool:`
+- The corpus says which clients it stops. Of 207 feedback, 201 have a `tool:`
   line, across six distinct model identifiers. That is
   `opencode/deepseek-v4-flash-free` 31 times, `nemotron-3-ultra-free` 9,
   `deepseek-v4-flash-free` 8, `big-pickle` and `GPT-5 mini` 3 each,
   `opencode/ling-3.0-flash-free` 2. And 139 from before the model field existed.
-  Six carry none: four are this session's, and the other two sit in the archive
+  Six have none: four are this session's, and the other two sit in the archive
   and predate the model field. `opencode/mimo-v2.5-free` is the only model that
   has ever recorded feedback and never once sent `tool`.
-- The union buys nothing the string branch does not. `Channel::toolNames()`
+- The union gives nothing the string branch does not. `Channel::toolNames()`
   splits a string on `[\s,;]+`. The argument description already says "Several
   may be named, as a list or separated by commas", and
   `FeedbackTest::severalToolsStaySeveralTools` covers the comma form on its own.
   `15405e5`, which introduced the list, wanted names that stay apart — not a
   second declared type.
 - This is not a delivery gap. `documentation/clients/tools.md:1812` renders the
-  argument as *(string or array)* and `tools/list` carries the union unaltered,
-  so what the session read was accurate.
+  argument as *(string or array)* and `tools/list` has the union unaltered, so
+  what the session read was accurate.
 
 ## Decided
 
@@ -76,10 +76,10 @@ offers. One model recorded four feedback in 49 seconds with none.
   `tool` collides with no internal variable. What it got right is the parameter
   and the symptom, which is what a report from outside can see.
 - Two candidates, and this entry chooses neither. Declare `tool` as a plain
-  `string` and let the comma form carry the several, or keep the union and
-  accept that it costs a client. The first gives up a machine-readable list and
-  would start to refuse an array over the wire. The unit case that covers the
-  list, since renamed
+  `string` and let the comma form have the several, or keep the union and accept
+  that it costs a client. The first gives up a machine-readable list and would
+  start to refuse an array over the wire. The unit case that covers the list,
+  since renamed
   `FeedbackTest::theRecorderStillTakesAListTheSchemaNoLongerDeclares`, stays
   green, because that test calls `Channel::record` directly. `R-FBK-001` is what
   either has to keep true.

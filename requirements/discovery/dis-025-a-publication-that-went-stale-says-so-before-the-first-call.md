@@ -20,14 +20,14 @@ rather than at the load. Nothing on either side changes when this package moves.
 The names in the record are the names in the project, and both keep the same
 twelve words. `update` was always the answer and nothing ever said it was due.
 
-So the record carries a digest of what a publication writes. That is each
+So the record contains a digest of what a publication writes. That is each
 skill's own files and `skills/base.md`, which goes into every one of them as a
 copy.
 
 The check says what it says twice, because the two readers are different people.
 The line on stderr names what differs and the command that fixes it, for whoever
-is at a terminal. The instructions carry one short sentence, for the agent that
-is about to load a skill. It is short because
+is at a terminal. The instructions contain one short sentence, for the agent
+that is about to load a skill. It is short because
 [`R-ANS-013`](../answers/ans-013-the-instructions-fit-what-a-client-keeps.md)
 limits the whole assembly to what a client keeps.
 [`D-DIS-013`](../../decisions/discovery/dis-013-the-record-contains-a-digest-of-what-was-published.md)

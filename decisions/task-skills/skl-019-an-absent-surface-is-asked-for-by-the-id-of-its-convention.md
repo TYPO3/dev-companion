@@ -8,7 +8,7 @@ status: open
 # D-SKL-019 — An absent surface is asked for by the id of its convention
 
 **A session asks a conformance surface the checkout has no files for with the
-hint id that owns it. The checklist writes that id beside the surface.**
+hint id that covers it. The checklist writes that id beside the surface.**
 
 An audit published "no manual needed" for a project sitepackage and never asked
 the convention that says an extension has one.
@@ -34,10 +34,10 @@ the convention that says an extension has one.
 
 - The judgement is **step 3**, routing, and it is **closed on the spot**. That
   is a routing line onto a hint that exists, with no lookup about TYPO3.
-- Both halves are written. The Quality row carries `id=extension-documentation`.
-  The method bullet says that a session asks a surface with no files by its id
+- Both halves are written. The Quality row has `id=extension-documentation`. The
+  method bullet says that a session asks a surface with no files by its id
   rather than by its paths.
-- The other bare nouns in that row stay as they are. Which hint owns "the test
+- The other bare nouns in that row stay as they are. Which hint covers "the test
   suite" or "upgrade readiness" for an extension audit is a read of the corpus
   rather than a rename. One wrong id in a published skill is worse than a noun.
 
@@ -57,7 +57,7 @@ the convention that says an extension has one.
 
 ## Since then
 
-The row still carries the id and it survived the merge into
+The row still has the id and it survived the merge into
 `typo3-extension-health`, where it is the only id the checklist names. So the
 first **Wrong if** is open rather than fired. Four nouns in that row are still
 bare, and the one with an answer elsewhere is the check layer. Nothing reports a

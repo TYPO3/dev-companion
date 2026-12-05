@@ -21,7 +21,7 @@ The session raises a pin behind the current release, or writes the reason it
 stays beside it. Where a runtime this package declares rules the newest release
 out, the pin takes the newest version that declaration allows. That is the
 reason and the target at once, never a licence to leave it where it was. Where
-the constraint can carry both, it carries both and the resolver picks per
+the constraint can allow both, it allows both and the resolver picks per
 version, which is what `D-COD-008` measured on PHPUnit. The other reasons are a
 runtime this repository still supports and a library whose next line needs a
 change. A version the render or the suite breaks on is one too. Where nobody has
@@ -44,6 +44,6 @@ Nothing here said when a session reads any of them again.
 - It is **untested**, and no test can check it. An assertion that names the
   version to pin is the fixed target this forbids. One that reads the network
   fails on the day a release lands rather than on a defect.
-- What stands in for a guard is the rule in `AGENTS.md` and how few files carry
-  a pin at all. Those are `.github/workflows/`, `composer.json`, and a
+- What replaces a guard is the rule in `AGENTS.md` and how few files contain a
+  pin at all. Those are `.github/workflows/`, `composer.json`, and a
   `.ddev/config.yaml` where a checkout has one.

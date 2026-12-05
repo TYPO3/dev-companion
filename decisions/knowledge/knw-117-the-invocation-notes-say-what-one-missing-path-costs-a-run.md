@@ -14,7 +14,7 @@ before it builds anything. So the first one that does not exist ends the whole
 run.**
 
 A caller that assembles a path list learns that an entry is not there when it
-pays a container start for it. The corpus says how to narrow a run and nothing
+spends a container start on it. The corpus says how to narrow a run and nothing
 about what a wrong path in that list costs.
 
 ## Evidence
@@ -38,11 +38,11 @@ about what a wrong path in that list costs.
   containers, and the database container where the DBMS has one, before that
   command runs.
 - The list of system extensions is what this rejects. On `.checkouts/main` at
-  `3cbdea24dd`, five carry no `Tests/Functional` at all — `belog`,
+  `3cbdea24dd`, five have no `Tests/Functional` at all — `belog`,
   `filemetadata`, `opendocs`, `reports` and `tstemplate`. One commit changes
   that list, and one `ls` in the caller's own checkout answers it.
   [`D-FBK-027`](../feedback/fbk-027-the-server-builds-what-costs-its-caller-round-trips.md)
-  names a fact of that shape as what does not earn a place here.
+  names a fact of that shape as what does not justify a place here.
 - It settles the second **Assumed** of
   [`D-KNW-112`](knw-112-the-invocation-notes-say-where-runtests-sh-stops-reading-its-own-options.md),
   which wrote the neighbouring note without running the failing command. The
@@ -54,9 +54,9 @@ about what a wrong path in that list costs.
 - The statement goes into `invocation.notes`, beside the option-parse note that
   produces the same message from the other cause. Both are about what phpunit
   gets, and the reader who meets the line needs the pair.
-- What the note carries is the mechanism and the price. Nothing checks the
-  paths, one that does not exist ends the run, and the paths beside it never
-  run. The container start is already paid when that happens.
+- What the note has is the mechanism and the price. Nothing checks the paths,
+  one that does not exist ends the run, and the paths beside it never run. The
+  container start is already paid when that happens.
 - The five system extensions are not written down, and neither is any other
   count of them. The note names the case, a system extension with no
   `Tests/Functional`, and leaves the enumeration to the checkout.
@@ -68,7 +68,7 @@ about what a wrong path in that list costs.
 
 ## Assumed
 
-- That the container start is what the caller pays. The reporting session's
+- That the container start is what the caller spends. The reporting session's
   account is that the run "died before a test ran"; nothing here timed one.
 - That a caller that assembles a list reads the notes before it runs. Every note
   in this block rests on that, and the measure is a session that reached
@@ -79,7 +79,7 @@ about what a wrong path in that list costs.
 - A session reports the same failure after it read the answer. Then the cost
   belongs beside the targeted command rather than among the notes.
 - A phpunit the core pins no longer resolves the list up front and runs the
-  paths that exist. The note would name a cost nobody pays any more.
+  paths that exist. The note would name a cost nobody bears any more.
 - A session reads the two notes as one trap and drops a path that was there,
   when the cause was the option written after it. Then the shared message needs
   one note that separates the causes rather than two that share it.

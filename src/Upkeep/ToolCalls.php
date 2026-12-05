@@ -40,7 +40,7 @@ final class ToolCalls
                 . 'rather than one. A call recorded from it would file a real feedback into the open ones every '
                 . 'time ``ToolContractTest`` runs, not only when the recording does.',
             'typo3_feedback_list' => 'it answers with the feedback somebody else wrote. That differs in every '
-                . 'checkout and carries the tool names that were current on the day of each feedback. '
+                . 'checkout and contains the tool names that were current on the day of each feedback. '
                 . 'One recorded title ends in a tool name cut to length, which reads to ``ToolNamingTest`` as a '
                 . 'tool this server does not have.',
         ];
@@ -82,10 +82,10 @@ final class ToolCalls
     /**
      * The calls, keyed by what each one is an example of.
      *
-     * An installation-backed tool answers from whatever the caller stands in.
+     * An installation-backed tool answers from whatever directory the caller is in.
      * Nothing in a test run, so the entry exercises the unsupported path there,
      * and the packages of a core checkout when `tools:record` points at one.
-     * Both are worth a look and neither stands in the key, because the key
+     * Both are worth a look and neither is in the key, because the key
      * describes the call rather than the answer.
      *
      * @return array<string, array{0: string, 1: array<string, mixed>}>
@@ -138,7 +138,7 @@ final class ToolCalls
                 'issue' => '88556',
             ]],
             // Half of this journal is a review bot that pings the tracker,
-            // which is what a session that sweeps candidates pays for.
+            // which is what a session that sweeps candidates spends its calls on.
             'forge: an issue without the patch-set pings' => ['typo3_forge_lookup', [
                 'issue' => '14858',
                 'notes' => 'people',

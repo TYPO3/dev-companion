@@ -21,8 +21,8 @@ two disagree.
   `bin/typo3-dev-companion` from `/home/benji/projects/site-new`, the directory
   it came from. `typo3_project_describe` opens with "composer-project, TYPO3
   14.3.5, PHP ^8.4". `typo3_extension_describe` with `printworks_sitepackage`
-  carries "Requires: php ^8.3, typo3/cms-core ^14.3" and, on its own line,
-  "Ships: manual none, readme none, tests Functional+Unit".
+  has "Requires: php ^8.3, typo3/cms-core ^14.3" and, on its own line, "Ships:
+  manual none, readme none, tests Functional+Unit".
 - Both things the feedback records as established elsewhere were in answers it
   says it already had. It lists both calls as made, then reports that it read
   composer.json for the PHP constraint and that the absent manual and README
@@ -40,8 +40,8 @@ two disagree.
 - The comparison is already somebody's.
   `skills/typo3-extension-conformance/references/checklist.md` opens its
   surfaces with "Package: identity, Composer constraints, autoloading, extension
-  metadata, and supported TYPO3/PHP range". The skill states that it owns
-  assessment and prioritization.
+  metadata, and supported TYPO3/PHP range". The skill states that it is
+  responsible for assessment and prioritization.
 
 ## Decided
 
@@ -56,7 +56,7 @@ two disagree.
 - The boundary stays where it is. A tool that reported a disagreement between
   two declarations would judge rather than answer. `validate` is not one of the
   five verbs in [AGENTS.md](../../AGENTS.md), and the checklist surface above
-  already owes that judgement.
+  already has to make that judgement.
 - This entry names the runtime half and does not fill it.
   `feedback/2026-07-31-193611` asks what PHP the container runs, and it has a
   card of its own. An answer from this run would be the copy-down

@@ -13,7 +13,7 @@ coveredBy:
 **A file's name is the id and the title of the entry in it, and
 `bin/cli decisions:rename` is what moves one after a title correction.**
 
-The corpus had never kept the two together. 104 of 669 files carried an older
+The corpus had never kept the two together. 104 of 669 files had an older
 wording, and 60 of those predate any change of today.
 
 ## Evidence
@@ -54,7 +54,7 @@ wording, and 60 of those predate any change of today.
 ## Assumed
 
 - That a file name may be long. The longest this produces is 118 characters,
-  which every filesystem this runs on takes. What it buys is a name that says
+  which every filesystem this runs on takes. What it gives is a name that says
   what the entry says. The pressure it puts on a long title is the pressure
   `D-DOC-046` wants.
 - That nothing outside this repository links to a file by path. The published

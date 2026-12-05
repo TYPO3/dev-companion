@@ -25,7 +25,7 @@ use TYPO3\DevCompanion\Tool\Registry;
 final class ToolAnswers
 {
     /**
-     * What stands in for an absolute path, so the pages are not one machine's
+     * What replaces an absolute path, so the pages are not one machine's
      * layout. Deepest first, because an installation below this checkout has to
      * match before the checkout around it does.
      *
@@ -59,7 +59,7 @@ final class ToolAnswers
      *
      * Both days the drift report compares come through here. A comparison of
      * days is one only where both sides are on one clock, `D-DOC-059`. UTC
-     * rather than the machine's, so the day a page carries does not depend on
+     * rather than the machine's, so the day a page states does not depend on
      * where its recorder stood.
      */
     public static function day(?int $instant = null): string
@@ -217,7 +217,7 @@ final class ToolAnswers
      * current one.
      *
      * `$tools` narrows the run to the tools named. What the caller does not
-     * name keeps the section its page already carries. That is the only way to
+     * name keeps the section its page already has. That is the only way to
      * answer for one tool without a loss of every answer this root cannot
      * produce.
      *
@@ -353,9 +353,9 @@ final class ToolAnswers
         }
 
         return 'Of two working directories, because what this server answers depends on the one a client '
-            . 'stands in. Neither fills the whole surface. '
+            . 'is in. Neither fills the whole surface. '
             . implode(' ', array_column($recordings, 'against'))
-            . ' The tools that declare ``answeredBy`` carry an answer from each, under a heading that names which. '
+            . ' The tools that declare ``answeredBy`` give an answer from each, under a heading that names which. '
             . 'Every other answer comes from the first alone, because nothing in it would differ.';
     }
 
@@ -450,7 +450,7 @@ final class ToolAnswers
         $opening = sprintf(
             'Derived by ``bin/cli tools:index``, and ``bin/cli tools:check`` checks it, the same as everything above '
             . 'this heading. This tool reads nothing an installation contains. What reaches its answer is the '
-            . 'bundled knowledge and which TYPO3 major the caller is on. So what comes back stands in a file rather '
+            . 'bundled knowledge and which TYPO3 major the caller is on. So what comes back is in a file rather '
             . 'than in a recording from one machine\'s checkout. Answered against %s, which declares TYPO3 %s.',
             self::describeRoot(CoreFixture::root()),
             CoreFixture::typo3Version(),
@@ -513,9 +513,9 @@ final class ToolAnswers
      * The same, short enough to head one answer among several.
      *
      * A reader meets a heading in the contents list beside every other heading
-     * of the page. So it carries the one thing a reader tells apart: which of
+     * of the page. So it names the one thing a reader tells apart: which of
      * the two roots. Where it sits, which version it declares and whether its
-     * console answered stand in the sentence above, once. In every heading they
+     * console answered are in the sentence above, once. In every heading they
      * were longer than several of the answers under them.
      */
     private static function shortly(): string
@@ -535,7 +535,7 @@ final class ToolAnswers
      * A recorded root, named by what it is rather than by where it sits. What a
      * heading calls it, and what a sentence says it is.
      *
-     * The three this repository can produce carry that name. `bin/cli
+     * The three this repository can produce have that name. `bin/cli
      * tools:record` writes the fixture itself, `bin/cli checkouts:update` makes
      * a core checkout and `bin/cli environment:create` an environment. So the
      * name says how to record the same thing again. Anything else is somebody's
@@ -614,7 +614,7 @@ final class ToolAnswers
      */
     private static function fenced(string $language, string $content): array
     {
-        // A recorded answer carries whatever the tool said, fences and
+        // A recorded answer contains whatever the tool said, fences and
         // directives included, and none of it can end the block: the content of
         // a directive is what stands indented under it, so there is no close
         // marker for the content to imitate. Counting backtick runs to outrun

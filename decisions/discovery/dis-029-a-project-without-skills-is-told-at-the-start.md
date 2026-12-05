@@ -39,8 +39,8 @@ skills are installed there and names `typo3-dev-companion install`.**
 
 ## Assumed
 
-- That a project which carries the skills does so through `install`. A client
-  that has them from somewhere else gets a notice that is wrong for it.
+- That a project which has the skills does so through `install`. A client that
+  has them from somewhere else gets a notice that is wrong for it.
 
 ## Wrong if
 

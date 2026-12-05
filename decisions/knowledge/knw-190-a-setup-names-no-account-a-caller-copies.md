@@ -21,7 +21,7 @@ session choose one and commit `settings.php` without its secrets.**
   on 2026-10-29.
 - Both read `project-configuration-files` and ignored `settings.php`. Opus asked
   about it afterwards, and Fable called it deliberate.
-- `.checkouts/12.4`, `13.4`, `14.3` and `main` carry `--admin` on
+- `.checkouts/12.4`, `13.4`, `14.3` and `main` have `--admin` on
   `backend:user:create`, which asks for what no option supplies.
 - The generated `.ddev/.gitignore` of DDEV v1.25.5 excludes `config.local.y*ml`
   and leaves `.env.web` out.

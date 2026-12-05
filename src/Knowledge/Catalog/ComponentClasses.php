@@ -17,7 +17,7 @@ use TYPO3\DevCompanion\Paths;
  *
  * A position is what the core's own selectors write and never a promise that
  * the class is a must. Where no selector places a class, this answers nothing,
- * which is the honest reading for a modifier that carries no position to get
+ * which is the honest reading for a modifier that has no position to get
  * wrong.
  */
 final class ComponentClasses

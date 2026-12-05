@@ -23,7 +23,7 @@ which clock either is on, and they were on different ones.
   minute old reported itself a day behind.
 - The stamp was PHP's `date('Y-m-d')`, which answers in `date.timezone`, unset
   on this machine, so UTC. The comparison was git's `%cs`, which answers in the
-  zone the committer's clock carried.
+  zone the committer's clock showed.
 - The repository already dates one thing it did not observe itself in UTC.
   `Publication\Ter` writes a release's upload day with `gmdate()`, and
   `typo3_ter_lookup` says so in the field's own description.
@@ -47,8 +47,8 @@ which clock either is on, and they were on different ones.
 ## Assumed
 
 - That a page dated in UTC reads as current to whoever wrote it. For the hours
-  between midnight local and midnight UTC it carries yesterday's day. That makes
-  a fresh recording look a day old rather than makes the report wrong.
+  between midnight local and midnight UTC it shows yesterday's day. That makes a
+  fresh recording look a day old rather than makes the report wrong.
 
 ## Wrong if
 

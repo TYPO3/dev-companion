@@ -18,16 +18,16 @@ testedBy:
 
 A tool that cannot reach the installation answers with `unsupported` and states
 nothing else. No count to read as a count, no flag to read as a fact, no empty
-list that stands in for a result. Beside it stands only the caller's own
-arguments, echoed back. `unsupported` carries a `cause`, the reason, where
-discovery looked, and the setting the server could not use. The cause is
-`no-installation`, `misconfigured` or `installation-not-answering`.
+list that replaces a result. Beside it stands only the caller's own arguments,
+echoed back. `unsupported` has a `cause`, the reason, where discovery looked,
+and the setting the server could not use. The cause is `no-installation`,
+`misconfigured` or `installation-not-answering`.
 
 `Result\Unsupported` is the only place that builds that shape, so no path
-reaches it without a reason to hand over. `answeredBy` says which of the two
-sources answered and has no case for neither, because that is this key instead.
-The output schema declares the result and the unsupported answer as `oneOf`. So
-a hit promises every field it always did, and an answer with both is invalid.
+reaches it without a reason to give. `answeredBy` says which of the two sources
+answered and has no case for neither, because that is this key instead. The
+output schema declares the result and the unsupported answer as `oneOf`. So a
+hit promises every field it always did, and an answer with both is invalid.
 
 ## From
 

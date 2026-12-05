@@ -14,8 +14,8 @@ costs above the text are accepted for that.
 
 `D-EVI-011` measured that Claude Code hands the model `structuredContent` and
 drops the text, at 22 percent more tokens for one lookup. That left the question
-which half a session should read, and `T-260917-cffb` carried it with three
-options. The maintainer answered it on 2026-09-17.
+which half a session should read, and `T-260917-cffb` had it with three options.
+The maintainer answered it on 2026-09-17.
 
 ## Evidence
 
@@ -34,7 +34,7 @@ options. The maintainer answered it on 2026-09-17.
 - **Both halves stay, unchanged, for every client.** No branch on
   `clientInfo.name`, no answer shape per client.
 - **The data half is the answer a session acts on**, and the text is the same
-  answer for a client that hands over text. `ToolResult` says so. The rule for a
+  answer for a client that passes on text. `ToolResult` says so. The rule for a
   change to an answer follows from it. A fact goes into the data first, and into
   the text where the text renders it.
 - **The cost is accepted as measured**, and `bin/cli tools:measure` prints it

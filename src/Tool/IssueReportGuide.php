@@ -37,7 +37,7 @@ final class IssueReportGuide extends ReadOnlyTool
 
     public static function description(): string
     {
-        return 'Draft a new issue for the TYPO3 Core project on forge.typo3.org, for a bug or a task found on the way. Core only. The answer is the draft, the checks, and a link that opens the tracker\'s new-issue form with every field filled in. The fields are tracker, subject, description, TYPO3 Version, PHP Version, category, priority, target version, complexity, Is Regression, tags and parent task. Submitting stays yours: the form needs an account, and this tool files nothing. Pass the description as Textile, or as its parts: problem, stepsToReproduce, cause and suggestedFix. The draft writes the parts in the order the core\'s own reports use. The checks name what the tracker would render wrong and a Bug without its TYPO3 Version. They also name a category or target version the project does not have. The same call searches the tracker for issues that match searchFor, the subject by default, and lists them as possible duplicates. Every draft carries the tag dev-companion. typo3_forge_lookup reads issues that already exist, and settles a negative this search leaves open.';
+        return 'Draft a new issue for the TYPO3 Core project on forge.typo3.org, for a bug or a task found on the way. Core only. The answer is the draft, the checks, and a link that opens the tracker\'s new-issue form with every field filled in. The fields are tracker, subject, description, TYPO3 Version, PHP Version, category, priority, target version, complexity, Is Regression, tags and parent task. Submitting stays yours: the form needs an account, and this tool files nothing. Pass the description as Textile, or as its parts: problem, stepsToReproduce, cause and suggestedFix. The draft writes the parts in the order the core\'s own reports use. The checks name what the tracker would render wrong and a Bug without its TYPO3 Version. They also name a category or target version the project does not have. The same call searches the tracker for issues that match searchFor, the subject by default, and lists them as possible duplicates. Every draft has the tag dev-companion. typo3_forge_lookup reads issues that already exist, and settles a negative this search leaves open.';
     }
 
     public static function inputSchema(): array
@@ -53,7 +53,7 @@ final class IssueReportGuide extends ReadOnlyTool
             'typo3Version' => ['type' => 'string', 'description' => 'The TYPO3 major you saw it on, such as 14. A full release number is cut to its major. A Bug does not go without it.'],
             'phpVersion' => ['type' => 'string', 'description' => 'The PHP major and minor you saw it on, such as 8.4. Optional.'],
             'category' => ['type' => 'string', 'description' => 'The area, in the tracker\'s own spelling. typo3_forge_lookup with category in your own words answers that spelling.'],
-            'priority' => ['type' => 'string', 'enum' => array_keys(IssueReport::PRIORITIES), 'description' => 'Left out, the form keeps its default, Should have, which nearly every report carries.'],
+            'priority' => ['type' => 'string', 'enum' => array_keys(IssueReport::PRIORITIES), 'description' => 'Left out, the form keeps its default, Should have, which nearly every report has.'],
             'fixedVersion' => ['type' => 'string', 'description' => 'The form\'s Target version, by the name the form shows, such as next-patchlevel. It is the schedule\'s call, so set it where you take the fix on yourself.'],
             'isRegression' => ['type' => 'boolean', 'description' => 'Whether an earlier release did not have the defect.'],
             'complexity' => ['type' => 'string', 'enum' => IssueReport::COMPLEXITIES, 'description' => 'A guess at the fix. Optional.'],
@@ -88,7 +88,7 @@ final class IssueReportGuide extends ReadOnlyTool
             'duplicateSearch' => Schema::object([
                 'query' => Schema::string('The words the search took.'),
                 'status' => ['type' => 'string', 'enum' => ['answered', 'empty', 'unavailable']],
-                'total' => Schema::integer('How many issues matched, which may be more than the list carries.'),
+                'total' => Schema::integer('How many issues matched, which may be more than the list contains.'),
             ], ['query', 'status', 'total']),
             'possibleDuplicates' => Schema::listOf(Schema::object([
                 'issue' => Schema::integer('The issue number; typo3_forge_lookup with issue reads it whole.'),
@@ -96,7 +96,7 @@ final class IssueReportGuide extends ReadOnlyTool
                 'tracker' => Schema::string(),
                 'status' => Schema::string(),
                 'url' => Schema::string('Where a person reads it.'),
-            ], ['issue', 'subject', 'tracker', 'status', 'url']), 'Issues that carry every word of the search. Empty is not a negative: a wording reaches only the issues worded that way.'),
+            ], ['issue', 'subject', 'tracker', 'status', 'url']), 'Issues that contain every word of the search. Empty is not a negative: a wording reaches only the issues worded that way.'),
             'checks' => Schema::listOf(Schema::object([
                 'level' => ['type' => 'string', 'enum' => ['error', 'warning', 'info']],
                 'code' => Schema::string('Stable identifier of the check, for example missing-typo3-version.'),

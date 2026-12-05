@@ -50,7 +50,7 @@ final class Decisions
     ];
 
     /**
-     * The labels an entry may carry, in the order they have to appear. The
+     * The labels an entry may have, in the order they have to appear. The
      * evidence at hand comes before the decision on it, the assumptions it
      * rests on come after, and what would show it wrong follows them. What
      * would catch that closes the entry. Everything below that line arrived
@@ -78,7 +78,7 @@ final class Decisions
     /**
      * The labels a later session adds. The dated ones belong to
      * `DecisionStatus`, which is what says whether a reader may still build on
-     * the entry. `Since then` carries what followed without a date of its own
+     * the entry. `Since then` states what followed without a date of its own
      * and says nothing about that.
      *
      * @return array<int, string>
@@ -89,7 +89,7 @@ final class Decisions
     }
 
     /**
-     * The dated lines an entry may carry, most recent last. The status names
+     * The dated lines an entry may have, most recent last. The status names
      * the last of them.
      *
      * @param array<int, string> $fields
@@ -242,7 +242,7 @@ final class Decisions
     /**
      * What the failure says, which is all a reader of it gets. `todo:home`
      * prints the tail of a red `composer ci` and adds nothing to it. So the id,
-     * both files and the command that repairs it stand in the message. Not on
+     * both files and the command that repairs it are in the message. Not on
      * the page the reader would have to know to open, `D-FBK-046`.
      *
      * @param array<string, array<int, string>> $duplicates
@@ -262,7 +262,7 @@ final class Decisions
             $message .= '    bin/cli decisions:renumber <the file this branch added>' . "\n";
         }
 
-        return $message . "\nName the file rather than the id: both carry it, so the id says which number\n"
+        return $message . "\nName the file rather than the id: both have it, so the id says which number\n"
             . 'is meant and not which entry moves. The command names what it cannot move.';
     }
 
@@ -284,7 +284,7 @@ final class Decisions
     /**
      * The table under a readme. Generated rather than written, because a
      * listing maintained by hand is a second copy of the directory that only
-     * says what was true once. The root listing carries the group as well, and
+     * says what was true once. The root listing has the group as well, and
      * is the one place every decision is in one order.
      */
     public static function listing(string $group): string
@@ -402,7 +402,7 @@ final class Decisions
     }
 
     /**
-     * The sections an entry carries, in the order it carries them, with the
+     * The sections an entry has, in the order it has them, with the
      * date of a later addition folded away. `Revoked on 2026-07-31` is the
      * section `Revoked on`, and the date belongs to the entry rather than to
      * the shape.

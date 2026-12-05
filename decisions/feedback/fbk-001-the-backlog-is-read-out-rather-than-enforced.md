@@ -10,7 +10,7 @@ status: confirmed
 **What `requirements/` and `decisions/` call unfinished goes into a report and
 never fails a check. The bond to the queue is a line of output, not a rule.**
 
-Both directories carry a state that means unfinished, and until today nothing
+Both directories have a state that means unfinished, and until today nothing
 read either of them. The question was whether a visible list is enough, or
 whether the check has to fail until an entry sits in the queue.
 

@@ -79,7 +79,7 @@ final class FixtureTest extends TestCase
             if (!$this->declaresAnsweredBy($name)) {
                 continue;
             }
-            // The one call this root cannot stand in for. It assembles the
+            // The one call this root cannot replace. It assembles the
             // installation's container a second time through the core's own
             // builder. A fixture that could answer it would have to be a TYPO3
             // rather than a shape of one — `D-DIS-023`.
@@ -88,7 +88,7 @@ final class FixtureTest extends TestCase
             }
             // And the three calls that reach the database. The fixture is a
             // shape of an installation and contains no rows to read, so what it
-            // stands in for here is the boundary. The other two calls of this
+            // stubs here is the boundary. The other two calls of this
             // tool answer from it — `D-AUD-018`.
             if (str_starts_with($label, 'records: ') && str_contains($label, 'table of this project')) {
                 continue;

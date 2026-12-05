@@ -15,7 +15,7 @@ command refuses.**
 
 The core composes one of those option descriptions from the packages the
 installation has active. So the manual's option list and this installation's
-differ by a package, and no version-bound page can carry the difference.
+differ by a package, and no version-bound page can have the difference.
 
 ## Evidence
 
@@ -30,9 +30,8 @@ differ by a package, and no version-bound page can carry the difference.
 - `.checkouts/14.3/typo3/sysext/install/Classes/Command/SetupCommand.php:151`
   composes that description from
   `$this->packageManager->isPackageActive('impexp')`, so the string is a fact
-  about the installation and not about the version. `.checkouts/main` carries
-  the same composition; `.checkouts/13.4` has none, so the property starts at
-  14.
+  about the installation and not about the version. `.checkouts/main` has the
+  same composition; `.checkouts/13.4` has none, so the property starts at 14.
 - It is the only one of its kind. Swept on 2026-08-18, `isPackageActive` occurs
   in two of the core's own command classes under `.checkouts/14.3`. Only
   `SetupCommand` uses it to compose an option description. The other,
@@ -42,7 +41,7 @@ differ by a package, and no version-bound page can carry the difference.
   So the binary that prints the option set is the one the install is about to
   run with.
 - The manual half is not redundant, and the same step names what `--help` does
-  not carry. The value a connection option accepts is not necessarily the value
+  not have. The value a connection option accepts is not necessarily the value
   that lands in the settings afterwards. The command refuses a database that
   already contains tables.
 - Step 4 is where the difference lands. `--distribution` is the seeding option,
@@ -52,13 +51,13 @@ differ by a package, and no version-bound page can carry the difference.
   `D-FBK-027`'s measure does not apply. What is at stake is whether the answer
   describes this installation.
 - [AGENTS.md](../../AGENTS.md) already states the rule this is an instance of.
-  The server reads facts an installation owns from that installation, because no
-  bundled answer could be right for it.
+  The server reads facts that belong to an installation from that installation,
+  because no bundled answer could be right for it.
 
 ## Decided
 
-- **Rung 3, routing, and queued.** The source that owns the fact exists and the
-  step sends the question elsewhere. The change is a sentence in a published
+- **Rung 3, routing, and queued.** The source that covers the fact exists and
+  the step sends the question elsewhere. The change is a sentence in a published
   skill, which [judging.rst](../../documentation/records/judging.rst) reviews
   rather than improvises.
 - **The boundary is the option set against what an option means.** Which options
@@ -66,7 +65,7 @@ differ by a package, and no version-bound page can carry the difference.
   installation's. What a value does to the settings, and what the command
   refuses, is the manual's. That is the split
   [`D-FBK-018`](../feedback/fbk-018-a-strength-is-evidence-about-a-boundary-not-about-a-decision.md)
-  says a strength carries.
+  says a strength has.
 - **Rejected: a tool that answers a console command's options.** Both sources
   are one call, so nothing comes off the caller, and the surface would be
   Symfony's help output for every command an installation registers.
@@ -97,7 +96,7 @@ differ by a package, and no version-bound page can carry the difference.
 ## Wrong if
 
 - A session reads the option set off the installed console and misses one of the
-  two things the manual carries. The routing would then have moved the whole
+  two things the manual has. The routing would then have moved the whole
   question where only half of it belonged.
 - A second option of this kind appears, in `setup` or in another command a
   workflow here routes to. The name `--distribution` would then be the narrow
@@ -106,14 +105,14 @@ differ by a package, and no version-bound page can carry the difference.
 - The option set the console prints turns out to differ from the manual's in
   ways a caller acts on wrongly. That is an option present here and
   undocumented, or a name the manual spells differently. The split would then be
-  finer than two sources, and what the step owes is which one wins rather than
-  which one to ask.
+  finer than two sources, and what the step must state is which one wins rather
+  than which one to ask.
 
 ## Since then
 
-The sentence stands in step 3, and a read of `.checkouts/13.4` during the write
-made the version bound worth more than this entry states. That branch declares
-no `--distribution` on `setup` at all, so the option is absent there rather than
+The sentence is in step 3, and a read of `.checkouts/13.4` during the write made
+the version bound worth more than this entry states. That branch declares no
+`--distribution` on `setup` at all, so the option is absent there rather than
 merely unmarked. A caller below 14 given it unbounded would look for one that is
 not in its help.
 

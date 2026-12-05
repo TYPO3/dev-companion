@@ -150,7 +150,7 @@ final class RequirementsTest extends TestCase
 
     /**
      * The sections are what a reader navigates an entry by, and the order
-     * carries meaning. Where the demand came from is evidence, and what tests
+     * has meaning. Where the demand came from is evidence, and what tests
      * it there is the claim the suite keeps — `D-DOC-004`.
      */
     #[Decision('D-DOC-004')]
@@ -164,7 +164,7 @@ final class RequirementsTest extends TestCase
                 self::assertContains(
                     $field,
                     Requirements::FIELDS,
-                    $requirement['id'] . ' carries a section nothing reads: ' . $field,
+                    $requirement['id'] . ' has a section nothing reads: ' . $field,
                 );
                 $position = (int) array_search($field, Requirements::FIELDS, true);
                 self::assertGreaterThan(

@@ -45,8 +45,8 @@ cover.**
 
 - Closed on the spot under `D-FBK-052`. The run read the checkouts and has the
   evidence, and no contract moves.
-- A new hint `plugin-template-override` in `knowledge/hints/fluid.json` carries
-  the roots, the per-file fallback, the trade and what CSS cannot reach.
+- A new hint `plugin-template-override` in `knowledge/hints/fluid.json` has the
+  roots, the per-file fallback, the trade and what CSS cannot reach.
   `sitepackage-templates` gains one sentence that scopes its collisions to
   `lib.contentElement` and PAGEVIEW and points at the new hint.
 - One session reported it, so nothing here goes beyond the hint.

@@ -9,11 +9,11 @@ coveredBy:
 
 # D-KNW-069 — A browser in a container reaches a site on the router
 
-**Joining `ddev_default` is the whole of it, because the router carries each
+**Joining `ddev_default` is the whole of it, because the router has each
 project's hostname as a network alias.**
 
 The other half of
-[`D-KNW-068`](knw-068-looking-at-a-backend-change-is-a-suite-the-core-already-carries.md).
+[`D-KNW-068`](knw-068-looking-at-a-backend-change-is-a-suite-the-core-already-has.md).
 The prepared instance is a styleguide, and the defect that needs the developer's
 own content still had no place to show.
 
@@ -33,9 +33,8 @@ installation the report came from.
   router's address in that network and a map of the hostname onto it, also
   answers 200. It is what a hostname the resolver cannot answer still needs.
 - HTTPS from a plain container fails verification. The certificate authority
-  sits on the host and not in the image. `ddev describe -j` carries `httpurl`
-  beside `primary_url`, which is the way around it that changes no
-  configuration.
+  sits on the host and not in the image. `ddev describe -j` has `httpurl` beside
+  `primary_url`, which is the way around it that changes no configuration.
 - This run checked Node's resolution directly.
   `require.resolve('@playwright/test')` from a directory outside the one that
   contains `node_modules` throws, and resolves once a `node_modules` symlink
@@ -51,9 +50,9 @@ installation the report came from.
   [`D-FBK-043`](../feedback/fbk-043-a-structure-is-answered-with-a-document-rather-than-with-a-rule.md)
   answers with a document. `any/testing/browser-check`, because a session
   reaches a DDEV site the same way whoever works on it.
-- It carries the simple route first and the feedback's own as the case that
-  needs it. A wildcard additional hostname is not an alias Docker can answer,
-  and that is the one place a session has to read the router's address.
+- It has the simple route first and the feedback's own as the case that needs
+  it. A wildcard additional hostname is not an alias Docker can answer, and that
+  is the one place a session has to read the router's address.
 - `browser-tests` gains the words a reviewer uses: visual check, screenshot,
   render correctly, reproduce in the backend. The session had that hint listed
   under `omittedHints` and skipped it. Its own vocabulary was the vocabulary of
@@ -97,5 +96,5 @@ visual patch is the caller who has not. That is the second step of the ladder
 rather than the first.
 
 A session measured two other placements and took neither, and the answer the
-session already read is the cheaper place. **Built on 2026-08-11**: the suite
-guide names the page under its blocks wherever one is an e2e suite.
+session already read is the place that costs less. **Built on 2026-08-11**: the
+suite guide names the page under its blocks wherever one is an e2e suite.

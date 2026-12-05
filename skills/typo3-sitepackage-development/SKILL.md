@@ -32,7 +32,7 @@ copy of them here would go out of date, and nobody could correct it.
 5. Install the package in the site.
 6. Render one page for each page layout.
 7. Read what the finished site serves.
-8. Hand over what is outside this skill, and commit.
+8. Pass on what is outside this skill, and commit.
 
 ## 1. Establish the site and the package
 
@@ -238,14 +238,14 @@ the rest with the page and the language. An empty description is text the
 editors write. For a sitemap or a `robots.txt` that is missing, report the fix
 the hints name.
 
-## 8. Hand over, and commit
+## 8. Pass on the rest, and commit
 
 - **When the user asks for a content element, invoke
-  `typo3-content-element-development`.** Hand over the extension key, the set
-  and the template root.
+  `typo3-content-element-development`.** Pass it the extension key, the set and
+  the template root.
 
 - **When the package needs an asset build, invoke
-  `typo3-extension-asset-build`.** Hand over the same three.
+  `typo3-extension-asset-build`.** Pass it the same three.
 
 - **Where the site has no installation to render in, invoke
   `typo3-development-installation`.** Do this after you wrote the package and

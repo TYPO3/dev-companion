@@ -37,7 +37,7 @@ write a commit message. That is for work that writes no file.
   tool password it derives from the same value. The reset path for both, and
   `--create-site` beside a sitepackage. Each is true for the creation of an
   installation and none of them for the start of one that exists.
-- The corpus already carries the condition the absent value would settle. Both
+- The corpus already has the condition the absent value would settle. Both
   `installation-setup` and `installation-upgrade` end their `condition` with
   "rather than working on the code in one" and "rather than about the code in
   it". Those are two intents that ask the caller for a fact the enum has no way
@@ -78,7 +78,7 @@ write a commit message. That is for work that writes no file.
 - **The hint half of the feedback gets taken here too.** Three of the four hints
   it got — `datahandler-basics`, `fal-basics`, `public-assets` — are PHP hints,
   and `php` is the only domain the call detected. `CHANGE_TYPE_TERMS` is the
-  extra domain signal a change type carries into `Domains::detect()`. So the new
+  extra domain signal a change type passes into `Domains::detect()`. So the new
   value's terms are what moves that selection, and they are part of the same
   change rather than a second card.
 - **Queued rather than closed on the spot.** It adds a value to a declared
@@ -112,7 +112,7 @@ write a commit message. That is for work that writes no file.
 - A brief comes back without the patch steps for work that does change
   something. "fix the deploy hook so the import runs" is the form it would take.
   The answer is then the one `D-GUI-006`'s **Wrong if** names: the needle or the
-  value carries a condition, rather than the shape goes.
+  value has a condition, rather than the shape goes.
 - The narrow `install` needle no longer reaches a task that really does create
   an installation. `feedback/2026-08-03-162826`, an unattended TYPO3 install
   from a shell script, is the task to measure it against.

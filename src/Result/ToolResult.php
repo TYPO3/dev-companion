@@ -11,13 +11,13 @@ namespace TYPO3\DevCompanion\Result;
  * Both halves describe one result and come from the same values, so they cannot
  * drift apart. The data is the answer a session acts on: identifiers, commands,
  * paths, scores and levels, with no parse of headings and code fences back out
- * of prose. A client hands the model one half, and the one that hands over the
- * data hands over the preferred one — `D-ANS-162`. The text is the same answer
- * for a client that hands over text, with the emphasis and the caveats a
+ * of prose. A client gives the model one half, and the one that passes on the
+ * data passes on the preferred one — `D-ANS-162`. The text is the same answer
+ * for a client that passes on text, with the emphasis and the caveats a
  * reader wants in prose.
  *
  * `owed` is what the caller has to do that no field states beside the value
- * it is about. It stands in the data on every answer, because Claude Code
+ * it is about. It is in the data on every answer, because Claude Code
  * hands the model that half alone (`D-EVI-011`, `R-ANS-002`).
  */
 final class ToolResult
@@ -30,12 +30,12 @@ final class ToolResult
 
     /**
      * @param array<string, mixed> $data
-     * @param array<int, string> $owed each sentence the text also says
+     * @param array<int, string> $due each sentence the text also says
      */
-    public static function create(string $text, array $data, array $owed = []): self
+    public static function create(string $text, array $data, array $due = []): self
     {
         return new self($text, $data + ['owed' => array_values(array_filter(
-            $owed,
+            $due,
             static fn(string $sentence): bool => $sentence !== '',
         ))]);
     }

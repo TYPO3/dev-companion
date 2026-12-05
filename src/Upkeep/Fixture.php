@@ -11,7 +11,7 @@ use TYPO3\DevCompanion\Paths;
  * A TYPO3 installation this repository writes, whose console answers.
  *
  * Nine tools answer `installation` where TYPO3 booted and said so and
- * `packages` where the files had to stand in. A core checkout can only ever
+ * `packages` where the files had to answer instead. A core checkout can only ever
  * produce the second, so the first shape used to come from whichever real site
  * the machine had, `D-DOC-006`. Nothing is fake on this side of the process
  * boundary: `Typo3Cli` resolves this project, starts it and reads what it
@@ -19,7 +19,7 @@ use TYPO3\DevCompanion\Paths;
  *
  * Written rather than committed, like `.checkouts/`, and shaped by `ToolCalls`
  * rather than after a real site. Everything in it says whose it is, because a
- * recorded answer must not carry an entry a reader could take for TYPO3's own.
+ * recorded answer must not contain an entry a reader could take for TYPO3's own.
  */
 final class Fixture
 {
@@ -81,7 +81,7 @@ final class Fixture
      *
      * The probe is the real one and this is what it lands in. So everything it
      * reads has to be here in the shape it reads it in. A registry whose icons
-     * carry `EXT:<key>/` sources and a TCA whose titles carry `LLL:EXT:<key>/`,
+     * have `EXT:<key>/` sources and a TCA whose titles have `LLL:EXT:<key>/`,
      * because that reference is the only attribution either of them has.
      *
      * The Doctrine and schema classes are the fourth topic. `DefaultTcaSchema`
@@ -535,7 +535,7 @@ final class Fixture
      * The icons the registry answers with.
      *
      * `actions-open` is the one `ToolCalls` asks for by name. The rest are what
-     * a list looks like around it, and the `EXT:` source each carries says
+     * a list looks like around it, and the `EXT:` source each has says
      * whose it is.
      *
      * @var array<string, string>
@@ -566,7 +566,7 @@ final class Fixture
     ];
 
     /**
-     * The flex column the fixture's content element carries.
+     * The flex column the fixture's content element has.
      *
      * Written in the shape the stable line uses, because that is the version
      * this installation states it is. One `ds` string on the column and a
@@ -607,7 +607,7 @@ final class Fixture
     ];
 
     /**
-     * What its FlexFormTools answers: the column that carries the key in the
+     * What its FlexFormTools answers: the column that contains the key in the
      * record, and one parsed structure per key.
      *
      * Parsed rather than declared. This stands where the installation does, and
@@ -673,7 +673,7 @@ final class Fixture
      * `web` is what a first-level module looks like: it declares the navigation
      * component and registers no route of its own. `web_list` declares neither
      * and inherits the page tree, which is the value no registration file
-     * carries and the one this fixture exists to show. `acme_events` is the
+     * contains and the one this fixture exists to show. `acme_events` is the
      * project extension's, with a sub-route beside its default.
      *
      * @var array<string, array<string, mixed>>
@@ -734,7 +734,7 @@ final class Fixture
      *
      * Three entries, and each is one of the states `ToolCalls` asks for. The
      * query that names a file, the sweep for a deprecation with a scanner tag,
-     * and the deprecation that carries none. Every issue number is far outside
+     * and the deprecation that has none. Every issue number is far outside
      * the range Forge has ever issued and every title names this fixture. So no
      * entry here can pass as something TYPO3 deprecated.
      *

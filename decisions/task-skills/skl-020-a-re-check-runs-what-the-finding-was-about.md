@@ -32,7 +32,7 @@ regression.
   not a defect.
 - The report says the rest of the step paid for itself, and it stays as it is.
   "What a dropped candidate owes" made the session write down 13 candidates it
-  had raised and let go. Several of them would have been false findings, the
+  had raised and dropped. Several of them would have been false findings, the
   `<f:layout name="Default"/>` its own `settings.yaml` documents as deliberate
   among them.
 
@@ -58,7 +58,7 @@ regression.
 ## Wrong if
 
 - A re-check re-runs everything and the cost is a cleanup nobody finishes. Then
-  what a finding was "about" has to name the environment that owns the file
+  what a finding was "about" has to name the environment that covers the file
   rather than leave that to the reader.
 - A session misses a finding of this shape again with the sentence in place.
   Then the lever is the audit's evidence rule rather than the re-check's
@@ -68,6 +68,6 @@ regression.
 
 The sentence survived the merge and moved into `typo3-extension-health`, where
 it answers half of the first **Wrong if** before it can fire. The re-run binds
-to the worked list, and the sentence names the environment that owns the file
+to the worked list, and the sentence names the environment that covers the file
 rather than leaves it to the reader. What it does not bound is what that re-run
 costs, and no session has reported it. Nothing reports the second one either.

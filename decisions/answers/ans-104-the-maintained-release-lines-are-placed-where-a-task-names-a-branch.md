@@ -29,7 +29,7 @@ here nineteen days before the session that went to `git branch -r` for it.
   remote branches cannot.
 - Both halves predate the feedback. `knowledge/release-lines.json` landed on
   2026-08-05 with `D-ANS-058`, and `ReleaseLines::ordinary()`, which is what
-  narrows a bug fix to two lines, on 2026-08-10. The feedback carries the stamp
+  narrows a bug fix to two lines, on 2026-08-10. The feedback has the stamp
   2026-08-24T12:23:48.
 - The routing covers this exact task shape. The `routing` block of
   `knowledge/server-scope.json` ends the review entry with
@@ -49,14 +49,14 @@ here nineteen days before the session that went to `git branch -r` for it.
   `extension-ter-release` and nothing else. The fact is not in the hint corpus
   at all: it is a JSON file and a class behind one tool's checks.
 - This run established nothing about TYPO3. The branch facts are the ones
-  `knowledge/release-lines.json` already carries, and its windows are what the
+  `knowledge/release-lines.json` already has, and its windows are what the
   re-run printed.
 
 ## Decided
 
 - Step 2, delivery. Not 1a, because `release-lines.json` contains the windows
   and the guide prints them. Not 1b, because no verb is absent. The session had
-  a commit message in hand and the tool that owns the trailer would have
+  a commit message in hand and the tool that covers the trailer would have
   answered it. Not 3, because the routing entry exists and names that tool for
   this task shape. It sits behind a tool the task did not go to, which is what
   step 2 describes.
@@ -64,7 +64,7 @@ here nineteen days before the session that went to `git branch -r` for it.
   which changes `src/` and a declared output schema.
   [judging.rst](../../documentation/records/judging.rst) puts both beyond a run
   that has read only this repository.
-- Which call carries it is the todo's first step, and the session named both
+- Which call has it is the todo's first step, and the session named both
   candidates itself. One is `typo3_project_describe`, the one call it did make
   and the one the `instructions` tell every session to start with. It already
   reports the installed version. The other is `typo3_gerrit_lookup`, which
@@ -76,7 +76,7 @@ here nineteen days before the session that went to `git branch -r` for it.
 - The requirement comes with the placement rather than before it, because the
   demand has the carrier's shape.
   [`R-PRJ-008`](../../requirements/project/prj-008-the-project-answer-says-what-runs-it-not-only-what-it-declares.md)
-  and `R-ANS-018` each stand on the answer that carries them. It is
+  and `R-ANS-018` each stand on the answer that has them. It is
   [`R-ANS-035`](../../requirements/answers/ans-035-an-answer-that-names-a-target-branch-names-the-lines-that-take-a-patch.md).
 - The feedback shrinks rather than goes to the archive. Its first claim, that
   nothing names the maintained branches, has its answer; the placement it asks
@@ -112,10 +112,10 @@ here nineteen days before the session that went to `git branch -r` for it.
 ## Since then
 
 **2026-08-24.** The carrier is the review lookup and the placement is a field of
-its answer, beside the branch every change already carried. The orientation
-answer was the other candidate and this entry did not take it. It is the call
-every session starts with. But its subject is the repository the server started
-in, and the release calendar is a fact about TYPO3. That choice would also have
+its answer, beside the branch every change already had. The orientation answer
+was the other candidate and this entry did not take it. It is the call every
+session starts with. But its subject is the repository the server started in,
+and the release calendar is a fact about TYPO3. That choice would also have
 handed the core's release branches to every site developer who calls it. That is
 the third **Wrong if**, taken on purpose.
 

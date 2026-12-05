@@ -9,12 +9,12 @@ coveredBy:
 
 # D-ANS-144 — A declared property is reached by its own name
 
-**The manual index carries the `std:confval` objects beside the pages. So a
-question that names a property answers with the section that documents it and
-the anchor it sits at.**
+**The manual index has the `std:confval` objects beside the pages. So a question
+that names a property answers with the section that documents it and the anchor
+it sits at.**
 
-A manual written as a few large pages has a table of contents that carries none
-of the hundreds of names it documents.
+A manual written as a few large pages has a table of contents that has none of
+the hundreds of names it documents.
 
 ## Evidence
 

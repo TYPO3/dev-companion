@@ -17,7 +17,7 @@ coveredBy:
 first, instead of from a second read of the corpus in file order.**
 
 The fourth **Wrong if** of
-[`D-KNW-055`](../knowledge/knw-055-the-first-check-a-standalone-extension-gets-is-a-subject-this-server-owns.md)
+[`D-KNW-055`](../knowledge/knw-055-the-first-check-a-standalone-extension-gets-is-a-subject-this-server-covers.md)
 fired and disproved the remedy it named. A session gave up on the index, and the
 id it needed was in it. It stood three from the bottom, while the matcher had
 just ranked it seventh.
@@ -34,9 +34,9 @@ just ranked it seventh.
   a second `load()` and orders what it finds by file, in the same `return` where
   `find()` still has the sorted `$scored`. Nothing separates a hint the matcher
   ranked seventh from one that answered nothing.
-- **The index is two things, and only one of them can carry a rank.** Of the 52,
+- **The index is two things, and only one of them can have a rank.** Of the 52,
   seven passed and the limit cut them, and the coverage floor refused 39. The
-  first seven carry a rank the matcher stands behind; the rest carry a score it
+  first seven have a rank the matcher stands behind; the rest have a score it
   has already judged too low to answer on.
 - **The second id of the same report is not this question, and not a gap
   either.** `css-tokens-specificity` is 16th of the 39 refused, tied at 47 with
@@ -65,9 +65,9 @@ just ranked it seventh.
 - **Built from the candidates rather than filtered afterwards.** The refused
   hints stay where the matcher scores them instead of drop out, so the index is
   the list the matcher already worked on. What follows from that is what the
-  index no longer carries. A hint withheld for the frontend and one excluded
-  because it displaces no longer appear by id. Nor does one whose statements do
-  not apply on the target. None of them was ever an answer this call would give.
+  index no longer has. A hint withheld for the frontend and one excluded because
+  it displaces no longer appear by id. Nor does one whose statements do not
+  apply on the target. None of them was ever an answer this call would give.
 - **Flat, with the order said in the copy.** A tier marker in the payload would
   be a second concept for the reader. The first entry is what a caller acts on
   either way.
@@ -94,7 +94,7 @@ just ranked it seventh.
 
 - A session gets an ordered index, the id it needed is at the top, and it goes
   to the filesystem anyway. Then the order was never what stopped it, and what
-  remains is the length or the place the list stands in.
+  remains is the length or the place the list is in.
 - A hint the floor refused turns out to be what a session needed, and it was
   below the seven the limit cut. Then the two tiers are the wrong split and the
   matcher's floor is what has to move.
@@ -110,7 +110,7 @@ ids were reachable, and it cannot say what the sessions that do use the index
 would lose.
 
 The maintainer answered on 2026-08-18, and **Decided** turns around on the id
-path. A call that names an id and matches one carries the index empty and counts
+path. A call that names an id and matches one has the index empty and counts
 what it left out. A call that matches by paths or task stays as it was. Measured
 after the change on one id, the answer falls from 8,227 characters of text to
 1,565 and from 10,859 of payload to 1,843. It counts 93 neighbours rather than

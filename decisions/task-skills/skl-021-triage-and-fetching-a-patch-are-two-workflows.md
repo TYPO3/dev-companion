@@ -12,11 +12,11 @@ coveredBy:
 # D-SKL-021 — Triage and fetching a patch are two workflows
 
 **To say what an open issue still claims and to fetch a patch under review each
-earn a task skill. Each ends at the outcome that stops the work.**
+need a task skill. Each ends at the outcome that stops the work.**
 
 Both were in reach only as the first steps of `typo3-core-patch-development`.
 That skill prices them as the prelude to a change somebody has already decided
-to make. Read that way the cheap outcomes disappear. A triage exists to be able
+to make. Read that way the quick outcomes disappear. A triage exists to be able
 to end at "this is gone". A fetch of a patch exists to be able to end at "this
 no longer applies, and here is where". A workflow that treats those as failures
 resolves past them, which is how a session produces a patch nobody wrote.
@@ -24,17 +24,17 @@ resolves past them, which is how a session produces a patch nobody wrote.
 ## Evidence
 
 - `R-SKL-016` already fixes that the assessment before a patch reads the tracker
-  and the review server. What it does not carry is the case where there is no
+  and the review server. What it does not have is the case where there is no
   patch to assess yet. The session has no issue number, and the backlog is the
   input.
 - The tracker offers no way to reach that backlog until `D-ANS-054`, so no skill
   could have routed to it.
-- The Gerrit workflow document carried the push side whole and the read side as
-  one bullet that points at a menu in a browser. Measured on 2026-08-05, nobody
-  can guess the fetch from it. `refs/changes/02/95102/2` resolves over the
-  review server's URL and returns nothing over the GitHub URL the same checkout
-  fetches from. So `git fetch origin refs/changes/…` fails in a checkout whose
-  push would reach the change.
+- The Gerrit workflow document had the push side whole and the read side as one
+  bullet that points at a menu in a browser. Measured on 2026-08-05, nobody can
+  guess the fetch from it. `refs/changes/02/95102/2` resolves over the review
+  server's URL and returns nothing over the GitHub URL the same checkout fetches
+  from. So `git fetch origin refs/changes/…` fails in a checkout whose push
+  would reach the change.
 - Both skills judge rather than build, so both keep a checklist beside them —
   the verdicts, and the rule that decides a conflict.
 
@@ -60,7 +60,7 @@ resolves past them, which is how a session produces a patch nobody wrote.
   silence. The change refs are on the other URL, and dependencies that belong to
   the other revision fail as a test failure.
 - The fetch went into `knowledge/documents/`, not into the skill. A skill may
-  carry no command nobody asked the checkout for. A ref form in a file installed
+  have no command nobody asked the checkout for. A ref form in a file installed
   in somebody else's project is a fact no release here corrects.
 - Both shipped as drafts first, kept back by a declaration in their own front
   matter that no longer exists — `D-SKL-087`. Published on 2026-08-05 after the

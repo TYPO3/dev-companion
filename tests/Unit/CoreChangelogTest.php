@@ -18,7 +18,7 @@ use TYPO3\DevCompanion\Tool\Registry;
 /**
  * The versions above the installed major, which the installation cannot ship.
  *
- * A package carries every changelog down to 7.0 and nothing above its own, so
+ * A package has every changelog down to 7.0 and nothing above its own, so
  * the entries an upgrade is *to* are exactly the absent ones. 469 of them over
  * six directories for a 13.4 installation, measured 2026-08-08. They come from
  * the one changelog manual docs.typo3.org publishes, and since `D-ANS-165` so
@@ -115,7 +115,7 @@ final class CoreChangelogTest extends TestCase
 
     /**
      * docs.typo3.org is asked once per process where it does not answer. A session
-     * that starts offline pays the connect timeout once rather than once a
+     * that starts offline spends the connect timeout once rather than once a
      * question — `D-ANS-165`.
      */
     #[Decision('D-ANS-165')]
@@ -309,7 +309,7 @@ final class CoreChangelogTest extends TestCase
     }
 
     /**
-     * The listing carries the stated title, and an installed entry's
+     * The listing has the stated title, and an installed entry's
      * title is a file read away. Under the field a search reads, a manual entry
      * would answer in the pass that reads file names alone. The installed one
      * it should have found is still there by name only — `D-ANS-165`.
@@ -449,7 +449,7 @@ final class CoreChangelogTest extends TestCase
      * classes given for it. The closure returned says what was asked.
      *
      * @param array<string, string> $pages page name to stated title
-     * @param array<string, array<int, string>> $tags page name to the index tags it carries
+     * @param array<string, array<int, string>> $tags page name to the index tags it has
      * @param array<int, int> $silent the majors docs.typo3.org does not answer for
      * @param array<string, array<string, list<array<string, mixed>>>> $classes page name to class name to the places it is named in
      * @return \Closure(): array<int, string>
@@ -460,7 +460,7 @@ final class CoreChangelogTest extends TestCase
         $rendered = [];
         foreach ($pages as $name => $title) {
             [$version] = explode('/', $name, 2);
-            $carried = $tags[$name] ?? ['Fluid', 'FullyScanned'];
+            $listed = $tags[$name] ?? ['Fluid', 'FullyScanned'];
             // "15.0/Deprecation-5-InFluid" spells its type and issue.
             [$type, $issue] = explode('-', explode('/', $name, 2)[1], 3);
             $listings[(int) $version][] = [
@@ -469,14 +469,14 @@ final class CoreChangelogTest extends TestCase
                 'type' => strtolower($type),
                 'issue' => (int) $issue,
                 'typo3-version' => $version,
-                'tags' => $carried,
+                'tags' => $listed,
             ] + (isset($classes[$name]) ? ['classes' => $classes[$name]] : []);
             $rendered['Changelog/' . $name . '.md'] = implode("\n", [
                 '---',
                 'title: ' . json_encode($title),
                 'typo3-version: "' . $version . '"',
                 'type: "' . strtolower($type) . '"',
-                'tags: ' . json_encode($carried),
+                'tags: ' . json_encode($listed),
                 '---',
                 '',
                 '# ' . $title . ' {#anchor}',

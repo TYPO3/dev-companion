@@ -28,7 +28,7 @@ down.
   results into an `InvalidSetException` whose message ends in
   `Invalid properties: <key>`.
 - The same reading found a second defect the feedback did not report. That list
-  carried `route-enhancers.yaml` bound `since: 13`, and `routeEnhancers` is a
+  had `route-enhancers.yaml` bound `since: 13`, and `routeEnhancers` is a
   `SetDefinition` parameter only from 14 — `13.4`'s provider reads no such file.
 - `routes` is the site's own key on both branches:
   `StaticRouteResolver::process()` reads `$site->getConfiguration()['routes']`,
@@ -55,7 +55,7 @@ down.
 ## Wrong if
 
 - A session reads the new statement and still treats an unlisted key as ignored.
-  Then the sentence is not what carries it and the placement is the question.
+  Then the sentence is not what has it and the placement is the question.
 - A later major validates a set's keys and reports them instead of fails the
   site, which makes the HTTP 500 half of the statement wrong.
 - A sweep of the corpus finds other allow-lists whose "and nothing else" is

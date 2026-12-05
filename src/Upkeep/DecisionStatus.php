@@ -48,9 +48,9 @@ enum DecisionStatus: string
     }
 
     /**
-     * The dated lines, in the order a file may carry them.
+     * The dated lines, in the order a file may list them.
      *
-     * An entry may carry several, because a decision has a history. A run on
+     * An entry may have several, because a decision has a history. A run on
      * the morning of 2026-08-02 confirmed `D-KNW-003`, and the evidence that
      * arrived the same day revoked it. The status names the most recent one, so
      * what a reader relies on is the last line rather than the only one.

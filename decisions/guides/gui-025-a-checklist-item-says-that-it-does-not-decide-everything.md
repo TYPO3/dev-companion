@@ -10,8 +10,8 @@ coveredBy:
 
 # D-GUI-025 — A checklist item says that it does not decide everything
 
-**An item that summarizes a rule carries a clause that says it does not decide
-the whole of it. The page it already names carries the edge itself.**
+**An item that summarizes a rule has a clause that says it does not decide the
+whole of it. The page it already names has the edge itself.**
 
 Two sessions acted on an item and never opened the page behind it, which is what
 a summary good enough to act on costs.
@@ -19,10 +19,10 @@ a summary good enough to act on costs.
 ## Evidence
 
 - `feedback/2026-08-27-145507`: a session read the changelog item's one-sentence
-  summary and judged from it that a bugfix on only an `@internal` class owed no
-  entry. It never opened `core/contribution/changelog`, where that edge has its
-  decision. It says the summary "is good enough often enough that the document
-  never gets opened".
+  summary and judged from it that a bugfix on only an `@internal` class needed
+  no entry. It never opened `core/contribution/changelog`, where that edge has
+  its decision. It says the summary "is good enough often enough that the
+  document never gets opened".
 - The second is the same shape one step further in. A session dropped the
   deprecation sweep on a three-statement diff because the item read as
   unconditional, and reports that it would drop it again.

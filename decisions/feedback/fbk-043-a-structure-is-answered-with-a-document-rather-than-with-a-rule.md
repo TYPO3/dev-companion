@@ -11,7 +11,7 @@ status: open
 is a document. `knowledge/documents/` where the caller needed it,
 `documentation/` where a session here did.**
 
-The three directories a judgement writes into carry a rule, a rationale and a
+The three directories a judgement writes into have a rule, a rationale and a
 next step. A procedure whose shape is the gap fits none of them. As a
 requirement it becomes one sentence that says the shape should be clear.
 
@@ -55,8 +55,8 @@ requirement it becomes one sentence that says the shape should be clear.
 - That a judgement run can tell a structure from a statement. The distinction is
   whether the answer is one sentence somebody follows or a thing they copy. It
   comes off the feedback rather than off the category.
-- That a procedure carried out here is safe to write from a judgement, because
-  the evidence for it is in this checkout and nowhere else.
+- That a procedure done out here is safe to write from a judgement, because the
+  evidence for it is in this checkout and nowhere else.
 
 ## Wrong if
 

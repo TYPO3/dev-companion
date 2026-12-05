@@ -9,9 +9,9 @@ coveredBy:
 
 # D-ANS-039 — The Extbase fork is delivered by the content-element intent
 
-**The `content-element` intent carries the Extbase-or-not fork, worded as
-whether a controller has to answer the request rather than as a choice between
-two categories.**
+**The `content-element` intent has the Extbase-or-not fork, worded as whether a
+controller has to answer the request rather than as a choice between two
+categories.**
 
 It has that wording because on the covered versions a plugin is a content
 element. One selector has both, and what differs is what renders inside the
@@ -50,10 +50,10 @@ demands.
   before the session reads the checkout at all. It matches on the words of the
   task, `content element`, `CType`, `tt_content`, which is what the session that
   reported it called its work.
-- The intent already carried the wrong categories in the two places this
-  feedback is about. Its condition read "rather than the page or the plugin
-  around it", and its `typo3_extension_describe` line described that answer as
-  the templates elements render through.
+- The intent already had the wrong categories in the two places this feedback is
+  about. Its condition read "rather than the page or the plugin around it", and
+  its `typo3_extension_describe` line described that answer as the templates
+  elements render through.
 - The route to the two hints is in the checklist item rather than in the
   intent's `tools` list. `TaskGuide::nextTools()` keeps one entry per tool name,
   and `content-element` is not the first matched intent that names
@@ -99,7 +99,7 @@ demands.
 
 - A report arrives from a content-element session that read the fork and
   answered it by category anyway — "this is an element, not a plugin". The
-  wording would then still carry the two categories the checkouts say are one.
+  wording would then still have the two categories the checkouts say are one.
   The sentence rather than the placement is what is wrong.
 - A session builds a content element against an extension whose scope answer
   said `kind: plugin` and never weighs it. That is step 4 of the ladder and a
@@ -108,4 +108,4 @@ demands.
   `typo3_hint_lookup` alone. The intent would then be the wrong owner for
   anything a session has to see, and the hint or the skill is where it belongs.
 - The checklist grows so long that a reader takes a fork sixth in it as
-  procedure. Seven items is what a content-element task now carries.
+  procedure. Seven items is what a content-element task now has.

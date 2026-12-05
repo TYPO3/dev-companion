@@ -16,8 +16,8 @@ coveredBy:
 
 **A client hands the model one half of an answer, and `bin/cli tools:tokens`
 reads which half and what it cost off the client's own trace.** Claude Code
-hands over the data half and drops the text. opencode hands over the text half.
-Neither hands over the output schema, and opencode refuses an answer without
+passes on the data half and drops the text. opencode passes on the text half.
+Neither passes on the output schema, and opencode refuses an answer without
 `structuredContent` once a schema is declared.
 
 A thread on r/mcp asked whether `outputSchema` is a feature or a token tax. The
@@ -60,7 +60,7 @@ the session read two clients' code and then measured both.
 
 ## Decided
 
-- **The measurement stands in the repository.** `bin/cli tools:proxy` relays a
+- **The measurement is in the repository.** `bin/cli tools:proxy` relays a
   client to the server with `structuredContent` or `outputSchema` taken away.
   `bin/cli tools:tokens` runs `claude -p` through it three ways and reads the
   traces. A reader who doubts a number in this entry runs it.
@@ -74,8 +74,7 @@ the session read two clients' code and then measured both.
   the typed function a code-mode client builds.
 - **What follows for the text half is a question for the maintainer** rather
   than this entry. A Claude Code session reads the data half alone, at 22
-  percent more tokens than the text it never sees. `D-ANS-162` carries the
-  answer.
+  percent more tokens than the text it never sees. `D-ANS-162` has the answer.
 - **The proxy rewrites; the server does not switch.** A measurement that changes
   the thing it measures is not one.
 
@@ -93,7 +92,7 @@ the session read two clients' code and then measured both.
 ## Wrong if
 
 - A Claude Code release hands the model the text block beside the data. Then a
-  session pays both halves, and `D-ANS-162` accepted the cost of one.
+  session is charged for both halves, and `D-ANS-162` accepted the cost of one.
   `bin/cli tools:tokens` shows it as a `tool_result` that is text where it was
   JSON, or as a cost that grew by the text's share.
 - A client folds `outputSchema` into the description it sends the model. Then

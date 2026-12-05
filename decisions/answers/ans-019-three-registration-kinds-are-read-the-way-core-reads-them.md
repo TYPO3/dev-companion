@@ -21,8 +21,8 @@ directory, and two ways to register a form configuration.
 `D-ANS-014` left what each of the three is to this step, because a fix named
 from a single sitepackage is a copy-down. The read is against `.checkouts/` at
 12.4, 13.4 and 14.3, and it changed the answer in two places. The FlexForm call
-the feedback named carries a deprecation on the version the audit ran on. One of
-the three kinds does not exist at all on the oldest covered major.
+the feedback named has a deprecation on the version the audit ran on. One of the
+three kinds does not exist at all on the oldest covered major.
 
 ## Evidence
 
@@ -36,14 +36,14 @@ the three kinds does not exist at all on the oldest covered major.
   (`extbase/Classes/Utility/ExtensionUtility.php:119`). The fourth is the
   `columnsOverrides` assignment on `pi_flexform` the deprecation message names,
   which is what the first one writes into TCA anyway.
-- The bound file stands in the file's own text, and the identifier it belongs to
+- The bound file is in the file's own text, and the identifier it belongs to
   usually does too. Every core caller passes the data structure as a `FILE:EXT:`
   literal. The identifier is a literal in the `columnsOverrides` and direct
   forms. In the shape core writes itself, felogin and form on 13.4, it is the
   variable `$contentTypeName` with what `registerPlugin()` returned. That return
   is `strtolower($extensionName)` without its underscores plus `'_'` plus
-  `strtolower($pluginName)`. It comes from two arguments that do stand in the
-  file, on all three majors.
+  `strtolower($pluginName)`. It comes from two arguments that are in the file,
+  on all three majors.
 - The answer reads a site set directory for eight names beside `config.yaml`.
   `YamlSetDefinitionProvider` reads `settings.definitions.yaml`, `settings.yaml`
   and `labels.xlf` on 13.4 and 14.3, and `route-enhancers.yaml` on 14.3 only
@@ -53,9 +53,9 @@ the three kinds does not exist at all on the oldest covered major.
   `constants.typoscript`, `setup.typoscript` and `include_static_file.txt` from.
   `AbstractServiceProvider::configureSetCollector()` is the walk, at depth 1.
 - Site sets do not exist on 12.4: `typo3/sysext/core/Classes/Site/Set/` is not
-  in that checkout. The answer carries the kind where it is there, and it is
-  nothing on the oldest covered major. That needs no bound, because an extension
-  that ships no such directory gets an empty list either way.
+  in that checkout. The answer has the kind where it is there, and it is nothing
+  on the oldest covered major. That needs no bound, because an extension that
+  ships no such directory gets an empty list either way.
 - A form configuration registers two ways.
   `14.2/Feature-109412-FormYamlAutoDiscovery.rst` and
   `FormYamlCollectorConfigurator` collect
@@ -65,21 +65,21 @@ the three kinds does not exist at all on the oldest covered major.
   Before it, and still read in 14.3 with a deprecation, TypoScript registers a
   YAML file under `plugin.tx_form.settings.yamlConfigurations` or the `module.`
   one beside it. That is `Mvc/Configuration/ConfigurationManager.php:71`,
-  deprecated by `14.2/Deprecation-109412`. Both files carry
+  deprecated by `14.2/Deprecation-109412`. Both files have
   `persistenceManager.allowedExtensionPaths`, which is where the definitions
   are.
 
 ## Decided
 
-- The list is three kinds, and the answer carries each where its own mechanism
+- The list is three kinds, and the answer has each where its own mechanism
   exists rather than binds it to a version. The answer reads the extension's
   files; which version reads them is the installation's. The schema and the
   rendered answer say the two instead: `route-enhancers.yaml` from v14.1, the
   data structure argument and the form set from v14.2.
 - The FlexForm goes on the `contentElements` entry, per `R-ANS-014`. A bound
-  file whose identifier no entry carries lands in `unlistedFlexForms` rather
-  than drops. The two parsers disagree, and a registration this answer read and
-  then said nothing about is the silence `R-ANS-012` stands against.
+  file whose identifier no entry has lands in `unlistedFlexForms` rather than
+  drops. The two parsers disagree, and a registration this answer read and then
+  said nothing about is the silence `R-ANS-012` stands against.
 - The answer resolves `registerPlugin()`'s return value where a variable takes
   it, which extends `stringVariables()` from one shape to two. Declining it
   would leave every FlexForm bound the way core binds its own unreadable on the

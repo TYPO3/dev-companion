@@ -25,7 +25,7 @@ one. This is the asking.
 - Measured in this worktree on 2026-08-26. 17 of the 18 recorded pages were
   older than the last commit that touched `knowledge/` or `src/`, the oldest by
   two days.
-- The pages carry three different days already, because `tools:record` takes a
+- The pages show three different days already, because `tools:record` takes a
   list of tools and narrows to it.
 - The drift `ToolAnswersTest` can already see is the shape: it checks every
   recorded answer to the schema its tool declares (`D-DOC-012`). What no check
@@ -34,8 +34,8 @@ one. This is the asking.
 
 ## Decided
 
-- **The report reads two days, and calls nothing.** The day a page carries in
-  its own first sentence, against the day git says `knowledge/` or `src/` last
+- **The report reads two days, and calls nothing.** The day a page shows in its
+  own first sentence, against the day git says `knowledge/` or `src/` last
   moved. Both are readable in any checkout, so the report needs no installation,
   no host and no `.checkouts/`. That is what `D-DOC-016`'s third **Wrong if**
   asks of this command.

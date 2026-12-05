@@ -34,9 +34,9 @@ arrives at it with a base in hand it walked once and discharged.
   says to work through `references/base.md`. That is the sentence the review
   already discharged at its start, twenty turns and one exemption earlier.
 - **The sweep could not arrive, because the brief was never fetched.**
-  `TaskGuide::DEPRECATION_SWEEP` stands in the checklist of every brief whose
-  change type produces a change, which is what
-  [`D-GUI-013`](../guides/gui-013-the-brief-names-the-sweep-a-change-owes.md)
+  `TaskGuide::DEPRECATION_SWEEP` is in the checklist of every brief whose change
+  type produces a change, which is what
+  [`D-GUI-013`](../guides/gui-013-the-brief-names-the-sweep-a-change-needs.md)
   wrote on 2026-08-18. The session did not re-run `typo3_task_guide` with
   `changeType="bugfix"`, so the placement was never in front of it.
 - **The first report is already answered, and the re-run says so.** This entry
@@ -52,12 +52,12 @@ arrives at it with a base in hand it walked once and discharged.
   and `Prose::readWhole()`, and it was in both of the session's answers.
 - **What the session did instead of `typo3_script_lookup` is a boundary rather
   than a skip.** It read `Build/Scripts/runTests.sh` itself and reports that as
-  the better outcome. The file carries that `checkGruntClean` runs `git add *`,
+  the better outcome. The file has that `checkGruntClean` runs `git add *`,
   which would have staged an untracked file of the user's. A note about the
   script does not. That is a strength read as evidence about where a lookup's
   boundary runs —
   [`D-FBK-018`](../feedback/fbk-018-a-strength-is-evidence-about-a-boundary-not-about-a-decision.md).
-- The corpus carries the shape rather than this one report.
+- The corpus has the shape rather than this one report.
   `feedback/2026-08-24-140239` is another directory and another task shape that
   reports a page named to it and never read. `feedback/2026-08-24-133515` is a
   full core patch written with zero calls to this server. Both name the same
@@ -68,7 +68,7 @@ arrives at it with a base in hand it walked once and discharged.
 
 - **Step 2 of the ladder, delivery.** The order exists, it is correct, and it is
   in nothing the caller reads at the moment it has to run a second time. The
-  crossing paragraph is that moment and is already written; what it carries is a
+  crossing paragraph is that moment and is already written; what it has is a
   skill name where three call names would fit.
 - **What it names is the three the crossing changes the answer to.**
   `typo3_task_guide` with the change type the session is about to write,
@@ -96,10 +96,9 @@ arrives at it with a base in hand it walked once and discharged.
 
 ## Assumed
 
-- That a paragraph read at the crossing carries what it names. The session
-  reports that it invoked the skill out of this paragraph, so it read it at that
-  moment. What nothing measures is whether the session then makes a call named
-  in it.
+- That a paragraph read at the crossing has what it names. The session reports
+  that it invoked the skill out of this paragraph, so it read it at that moment.
+  What nothing measures is whether the session then makes a call named in it.
 - That three named calls stay three calls rather than become a list. A session
   skips a checklist as one, which is
   [`D-SKL-010`](skl-010-the-assessment-before-a-core-patch-reads-the-issue.md)'s
@@ -140,7 +139,7 @@ The first **Wrong if** fired on 2026-10-26
 A review of change 97164 crossed with the three calls named, made none of them,
 pushed patch set 2 publicly and reported no skipped step. What remains is the
 gate `D-SKL-049` waits on, which the maintainer answered on 2026-10-21 with the
-`Not reached:` form. So the review skill carries that form in its *Report*
-section, and the patch skill before it asks for the push. Refused: an id one
-call hands out and another demands, and a question in the commit message guide.
-Both need state between calls, which this server does not keep (`D-DIS-011`).
+`Not reached:` form. So the review skill has that form in its *Report* section,
+and the patch skill before it asks for the push. Refused: an id one call hands
+out and another demands, and a question in the commit message guide. Both need
+state between calls, which this server does not keep (`D-DIS-011`).

@@ -34,7 +34,7 @@ final class SourceTest extends TestCase
      */
     #[Decision('D-ANS-048')]
     #[Test]
-    public function theDescriptionACallerReadsCarriesThem(): void
+    public function theDescriptionACallerReadsHasThem(): void
     {
         foreach (Registry::definitions() as $definition) {
             self::assertStringEndsWith(

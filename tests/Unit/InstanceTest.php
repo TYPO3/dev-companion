@@ -321,7 +321,7 @@ final class InstanceTest extends TestCase
     public function aPackageInsideAnInstalledProjectIsNotTheProjectRoot(): void
     {
         // The walk looks for the installation whole before it looks for any
-        // declaration. So the project a session stands in stays the answer from
+        // declaration. So the project a session is in stays the answer from
         // inside one of its own packages. There the manifest declares a TYPO3
         // package type, and the environment, the sites and the document root
         // are one directory up — `D-DIS-019`.

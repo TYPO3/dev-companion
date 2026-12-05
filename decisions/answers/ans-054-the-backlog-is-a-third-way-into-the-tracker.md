@@ -24,7 +24,7 @@ number, or the words of a report. A triage has neither. No number finds the
 issue nobody has looked at since 2015, because nobody has it. No wording finds
 it either, because its wording is the one nobody thought of. This server could
 not answer that question, and it cost the caller a hand written Redmine URL.
-That is the shape `D-FBK-027` names as what earns a tool.
+That is the shape `D-FBK-027` names as what justifies a tool.
 
 ## Evidence
 
@@ -75,12 +75,12 @@ That is the shape `D-FBK-027` names as what earns a tool.
   them. That is the fallback at work as designed, and the answer says so rather
   than hides it.
 - Enumerating by age is a triage's entry point. If the question callers ask is
-  "what is worth a fix", age is a weak proxy and the order earns nothing.
+  "what is worth a fix", age is a weak proxy and the order gains nothing.
 
 ## Wrong if
 
 - Callers reach the enumeration and then ask the same thing again in other
-  words, which would say the filters do not carry the question.
+  words, which would say the filters do not have the question.
 - Reports call the category fallback wrong more often than callers use it. A
   word selects four areas where the caller meant one, in answers people act on.
 - Callers read the `total` as a promise that the rest is reachable, and page

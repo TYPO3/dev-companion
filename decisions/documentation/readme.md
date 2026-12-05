@@ -28,14 +28,14 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-DOC-048`][D-DOC-048] — A test declares the decision it checks · 2026-08-23
 - [`D-DOC-049`][D-DOC-049] — A requirement's tests are declared where the test is · 2026-08-23
 - [`D-DOC-050`][D-DOC-050] — What is written about a class is a lookup · 2026-08-23
-- [`D-DOC-051`][D-DOC-051] — A name carries one claim · 2026-08-23
+- [`D-DOC-051`][D-DOC-051] — A name makes one claim · 2026-08-23
 - [`D-DOC-052`][D-DOC-052] — A revoked entry names no test · 2026-08-23
 - [`D-DOC-053`][D-DOC-053] — What no test checks says why in the entry · 2026-08-23
 - [`D-DOC-054`][D-DOC-054] — A tested decision is read again when its behaviour moves · 2026-08-23
 - [`D-DOC-055`][D-DOC-055] — A revoked entry is one whose Wrong if fired · 2026-08-23
-- [`D-DOC-056`][D-DOC-056] — A subject this server owns is named affirmatively · 2026-08-23
-- [`D-DOC-057`][D-DOC-057] — The decision corpus carries no duplicate pair · 2026-08-23
-- [`D-DOC-038`][D-DOC-038] — A requirement carries the day it was judged · 2026-08-22
+- [`D-DOC-056`][D-DOC-056] — A subject this server covers is named affirmatively · 2026-08-23
+- [`D-DOC-057`][D-DOC-057] — The decision corpus has no duplicate pair · 2026-08-23
+- [`D-DOC-038`][D-DOC-038] — A requirement has the day it was judged · 2026-08-22
 - [`D-DOC-039`][D-DOC-039] — An open decision somebody has been back to is counted apart · 2026-08-22
 - [`D-DOC-040`][D-DOC-040] — A renamed tool is corrected where the name is a claim · 2026-08-22
 - [`D-DOC-042`][D-DOC-042] — A backticked name is a claim that the thing exists now · 2026-08-22
@@ -47,10 +47,10 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-DOC-033`][D-DOC-033] — The derived half of a tool page stays committed · 2026-08-14
 - [`D-DOC-032`][D-DOC-032] — A section heading is the label a contents list shows · 2026-08-13
 - [`D-DOC-024`][D-DOC-024] — The site's theme is a package this repository keeps none of · 2026-08-12
-- [`D-DOC-025`][D-DOC-025] — The documentation is four sections, and the bar carries those four · 2026-08-12
+- [`D-DOC-025`][D-DOC-025] — The documentation is four sections, and the bar shows those four · 2026-08-12
 - [`D-DOC-026`][D-DOC-026] — The site is the documentation, and the readme stays out of it · 2026-08-12
 - [`D-DOC-027`][D-DOC-027] — The renderer's configuration sits with the pages it renders · 2026-08-12
-- [`D-DOC-028`][D-DOC-028] — The renderer is a build tool this repository carries none of · 2026-08-12
+- [`D-DOC-028`][D-DOC-028] — The renderer is a build tool this repository has none of · 2026-08-12
 - [`D-DOC-029`][D-DOC-029] — The documentation is reStructuredText, and the rest of the corpus is not · 2026-08-12
 - [`D-DOC-030`][D-DOC-030] — The front page is a landing page, in the theme's marketing layout · 2026-08-12
 - [`D-DOC-031`][D-DOC-031] — A page is railed under a label and headed by a sentence · 2026-08-12
@@ -63,7 +63,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-DOC-011`][D-DOC-011] — A schema is written as the shape it validates · 2026-08-03
 - [`D-DOC-012`][D-DOC-012] — The second root is an installation this repository writes · 2026-08-03
 - [`D-DOC-013`][D-DOC-013] — A commit here is three keywords and a condensed subject · 2026-08-03
-- [`D-DOC-014`][D-DOC-014] — A record directory keeps its listing and the site carries its description · 2026-08-03
+- [`D-DOC-014`][D-DOC-014] — A record directory keeps its listing and the site has its description · 2026-08-03
 - [`D-DOC-003`][D-DOC-003] — A decision says what came back · 2026-08-02
 - [`D-DOC-004`][D-DOC-004] — A requirement is written in the same sections as a decision · 2026-08-02
 - [`D-DOC-005`][D-DOC-005] — A number is three digits so a group lists in order · 2026-08-02
@@ -95,14 +95,14 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-DOC-048]: doc-048-a-test-declares-the-decision-it-checks.md
 [D-DOC-049]: doc-049-a-requirements-tests-are-declared-where-the-test-is.md
 [D-DOC-050]: doc-050-what-is-written-about-a-class-is-a-lookup.md
-[D-DOC-051]: doc-051-a-name-carries-one-claim.md
+[D-DOC-051]: doc-051-a-name-makes-one-claim.md
 [D-DOC-052]: doc-052-a-revoked-entry-names-no-test.md
 [D-DOC-053]: doc-053-what-no-test-checks-says-why-in-the-entry.md
 [D-DOC-054]: doc-054-a-tested-decision-is-read-again-when-its-behaviour-moves.md
 [D-DOC-055]: doc-055-a-revoked-entry-is-one-whose-wrong-if-fired.md
-[D-DOC-056]: doc-056-a-subject-this-server-owns-is-named-affirmatively.md
-[D-DOC-057]: doc-057-the-decision-corpus-carries-no-duplicate-pair.md
-[D-DOC-038]: doc-038-a-requirement-carries-the-day-it-was-judged.md
+[D-DOC-056]: doc-056-a-subject-this-server-covers-is-named-affirmatively.md
+[D-DOC-057]: doc-057-the-decision-corpus-has-no-duplicate-pair.md
+[D-DOC-038]: doc-038-a-requirement-has-the-day-it-was-judged.md
 [D-DOC-039]: doc-039-an-open-decision-somebody-has-been-back-to-is-counted-apart.md
 [D-DOC-040]: doc-040-a-renamed-tool-is-corrected-where-the-name-is-a-claim.md
 [D-DOC-042]: doc-042-a-backticked-name-is-a-claim-that-the-thing-exists-now.md
@@ -114,10 +114,10 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-DOC-033]: doc-033-the-derived-half-of-a-tool-page-stays-committed.md
 [D-DOC-032]: doc-032-a-section-heading-is-the-label-a-contents-list-shows.md
 [D-DOC-024]: doc-024-the-sites-theme-is-a-package-this-repository-keeps-none-of.md
-[D-DOC-025]: doc-025-the-documentation-is-four-sections-and-the-bar-carries-those-four.md
+[D-DOC-025]: doc-025-the-documentation-is-four-sections-and-the-bar-shows-those-four.md
 [D-DOC-026]: doc-026-the-site-is-the-documentation-and-the-readme-stays-out-of-it.md
 [D-DOC-027]: doc-027-the-renderers-configuration-sits-with-the-pages-it-renders.md
-[D-DOC-028]: doc-028-the-renderer-is-a-build-tool-this-repository-carries-none-of.md
+[D-DOC-028]: doc-028-the-renderer-is-a-build-tool-this-repository-has-none-of.md
 [D-DOC-029]: doc-029-the-documentation-is-restructuredtext-and-the-rest-of-the-corpus-is-not.md
 [D-DOC-030]: doc-030-the-front-page-is-a-landing-page-in-the-themes-marketing-layout.md
 [D-DOC-031]: doc-031-a-page-is-railed-under-a-label-and-headed-by-a-sentence.md
@@ -130,7 +130,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-DOC-011]: doc-011-a-schema-is-written-as-the-shape-it-validates.md
 [D-DOC-012]: doc-012-the-second-root-is-an-installation-this-repository-writes.md
 [D-DOC-013]: doc-013-a-commit-here-is-three-keywords-and-a-condensed-subject.md
-[D-DOC-014]: doc-014-a-record-directory-keeps-its-listing-and-the-site-carries-its-description.md
+[D-DOC-014]: doc-014-a-record-directory-keeps-its-listing-and-the-site-has-its-description.md
 [D-DOC-003]: doc-003-a-decision-says-what-came-back.md
 [D-DOC-004]: doc-004-a-requirement-is-written-in-the-same-sections-as-a-decision.md
 [D-DOC-005]: doc-005-a-number-is-three-digits-so-a-group-lists-in-order.md

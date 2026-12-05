@@ -32,12 +32,12 @@ above it in the same stack refuted all four.
 
 ## Decided
 
-- The tool answer carries it, because that is where the session already was. A
-  shape that reads as an oversight is what the next change in the stack uses. A
+- The tool answer has it, because that is where the session already was. A shape
+  that reads as an oversight is what the next change in the stack uses. A
   reviewer reads the entries above before the report.
-- The review checklist carries the step rather than the skill body. The failure
-  is in what a finding owes, which is the checklist's subject, and the body
-  keeps its routing shape.
+- The review checklist has the step rather than the skill body. The failure is
+  in what a finding needs, which is the checklist's subject, and the body keeps
+  its routing shape.
 - **The reviewer rates the patch on its own.** That is the maintainer's wording
   on 2026-09-02, asked as one of two questions before the commit of the file. It
   is what the first draft got wrong. The chain says whether a shape is
@@ -55,8 +55,8 @@ above it in the same stack refuted all four.
 ## Assumed
 
 - That a reviewer who reads the chain entry reads the follow-up's file list as
-  well. The entry carries the number, the status and the subject, so the file
-  list is a second call this does not spend for them.
+  well. The entry has the number, the status and the subject, so the file list
+  is a second call this does not spend for them.
 
 ## Wrong if
 

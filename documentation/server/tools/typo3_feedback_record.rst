@@ -95,22 +95,21 @@ Answers with
     # wait for somebody to notice the file.
     todo: string
     # What the channel removed before it wrote the feedback, one entry per value,
-    # with the field it stood in and the shape it had. Empty where it removed
-    # nothing, which is the ordinary case. Each removal stands in the file as a
-    # [redacted: ...] marker, so the report says of itself that it differs from the
-    # text you gave.
+    # with the field it was in and the shape it had. Empty where it removed nothing,
+    # which is the ordinary case. Each removal is in the file as a [redacted: ...]
+    # marker, so the report says of itself that it differs from the text you gave.
     redacted: [string]
     # What the channel cut for length before it wrote the feedback, one entry per
     # field, with the field and how much of it went. Empty where it cut nothing,
-    # which is the ordinary case. A cut field stands in the file as a [cut: ...]
-    # marker where it stops, so the report says of itself that it is short. A cut
-    # subject stands as the ... its title ends in, because a listing shows a marker
-    # inside a title.
+    # which is the ordinary case. A cut field is in the file as a [cut: ...] marker
+    # where it stops, so the report says of itself that it is short. A cut subject
+    # stands as the ... its title ends in, because a listing shows a marker inside a
+    # title.
     cut: [string]
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
 Not answered

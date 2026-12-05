@@ -141,7 +141,7 @@ final class DecisionsTest extends TestCase
 
     /**
      * The fields are what a reader navigates an entry by, and they had drifted
-     * into thirteen spellings of four things before this. The order carries
+     * into thirteen spellings of four things before this. The order has
      * meaning too: the evidence comes before the decision on it, and everything
      * below **Wrong if** arrived later than the entry did.
      */
@@ -153,7 +153,7 @@ final class DecisionsTest extends TestCase
         foreach (Decisions::all() as $id => $decision) {
             $rank = -1;
             foreach ($decision['fields'] as $field) {
-                self::assertContains($field, $known, $id . ' carries a field nothing reads: ' . $field);
+                self::assertContains($field, $known, $id . ' has a field nothing reads: ' . $field);
                 self::assertGreaterThanOrEqual(
                     $rank,
                     Decisions::rank($field),
@@ -207,7 +207,7 @@ final class DecisionsTest extends TestCase
             );
 
             self::assertSame($written, count($decision['readings']), $id . ' records ' . $written . ' readings and reports ' . count($decision['readings']));
-            self::assertSame($dates[1], $decision['readings'], $id . ' reports readings the file does not carry');
+            self::assertSame($dates[1], $decision['readings'], $id . ' reports readings the file does not contain');
             $recorded += $written;
         }
 
@@ -223,7 +223,7 @@ final class DecisionsTest extends TestCase
     }
 
     /**
-     * What an entry that points at this code owes comes out as a report, never
+     * What an entry that points at this code still needs comes out as a report, never
      * as a failure.
      *
      * A test named in `coveredBy` is the one tie that works. It fails when the
@@ -332,7 +332,7 @@ final class DecisionsTest extends TestCase
     }
 
     /**
-     * The two ends are one source: the attribute stands in the test and
+     * The two ends are one source: the attribute is in the test and
      * `coveredBy` derives from it.
      *
      * Both stood by hand until 2026-08-23, and the corpus is what that costs.
@@ -395,7 +395,7 @@ final class DecisionsTest extends TestCase
 
     /**
      * `confirmed` and `revoked` are claims about a later read, and the line
-     * that carries it has to be in the file. The status names the **last** of
+     * that names it has to be in the file. The status names the **last** of
      * them rather than the only one. One run may confirm an entry and the next
      * revoke it, and what a reader relies on is the latest — `D-DOC-003`.
      */

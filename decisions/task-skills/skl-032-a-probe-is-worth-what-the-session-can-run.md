@@ -7,9 +7,9 @@ status: open
 
 # D-SKL-032 — A probe is worth what the session can run
 
-**The scratch-probe permission carried the review wherever the session could run
-a suite against the question. The same session asserted for hours wherever it
-had to look at the answer.**
+**The scratch-probe permission supported the review wherever the session could
+run a suite against the question. The same session asserted for hours wherever
+it had to look at the answer.**
 
 One debrief reported both, and they are one boundary rather than a success and
 four failures.
@@ -31,7 +31,7 @@ four failures.
   Whether a CSS feature is inside the browser baseline
   ([`D-KNW-066`](../knowledge/knw-066-the-browser-baseline-is-a-release-day.md)).
   Whether the component sits where it should on a scroll
-  ([`D-KNW-068`](../knowledge/knw-068-looking-at-a-backend-change-is-a-suite-the-core-already-carries.md)).
+  ([`D-KNW-068`](../knowledge/knw-068-looking-at-a-backend-change-is-a-suite-the-core-already-has.md)).
   How to reach the installation that has the content
   ([`D-KNW-069`](../knowledge/knw-069-a-browser-in-a-container-reaches-a-site-on-the-router.md)).
   A suite run and a read of its output answer none of them. The session shipped
@@ -55,7 +55,7 @@ four failures.
   the same sentence and does not follow from it.
 - Where a suite cannot answer, what the session needs is a route rather than a
   permission, and the three entries above are that route. Whether the review
-  skill should carry the look step as well as the run step is a question for the
+  skill should have the look step as well as the run step is a question for the
   run that has both. It is not a paragraph written from this read.
 
 ## Assumed

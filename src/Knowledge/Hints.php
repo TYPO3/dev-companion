@@ -27,7 +27,7 @@ final class Hints
     /**
      * The two categories that describe the TYPO3 backend's own interface.
      *
-     * They carry that name because they read as general otherwise. The Sass
+     * They have that name because they read as general otherwise. The Sass
      * structure, the `--typo3-*` custom properties and the Lit components are
      * the backend's, and a frontend theme that follows them follows the wrong
      * conventions. Every other category, PHP, Fluid, TypoScript, is true for
@@ -91,7 +91,7 @@ final class Hints
      * subject rather than is about it.
      *
      * A share is what this is, so it applies only where there is a part of the
-     * query the hint does not carry. `coversEveryTerm()` is the other way past
+     * query the hint does not contain. `coversEveryTerm()` is the other way past
      * the floor. The two together are what keep the number a statement about
      * the query rather than about the hint's length.
      *
@@ -298,7 +298,7 @@ final class Hints
     }
 
     /**
-     * One hint by its id, for the tools that carry a fixed piece of guidance
+     * One hint by its id, for the tools that give a fixed piece of guidance
      * with their own answer. They do not wait for a query that matches.
      *
      * @param int|array<int, int>|null $target
@@ -320,7 +320,7 @@ final class Hints
      * input actually touches.
      *
      * A hint asked for by id comes back as it is. A match is a guess about what
-     * the caller meant; an id is not. The index every answer carries exists so
+     * the caller meant; an id is not. The index every answer contains exists so
      * that a name can replace a guess at the words.
      *
      * @param array<int, string> $paths
@@ -474,7 +474,7 @@ final class Hints
             // here because the question a probe opens with is which word
             // decided. A term is worth what it separates within the candidates.
             // So an unrelated statement with a common word in it makes that
-            // word cheaper for every query with it, `D-ANS-115`. `paths` is
+            // word less weight for every query with it, `D-ANS-115`. `paths` is
             // the given paths a pattern reaches one by one, which a brief
             // spreads its slots over (`D-GUI-036`).
             $hint['matchedOn'] = [
@@ -540,7 +540,7 @@ final class Hints
             // exactly that position. It has not even an empty result to read as
             // an absence (`D-KNW-055`).
             'availableHints' => self::available($scored, $refused, $limit),
-            // Nothing stays back from a query call. What it carries is the
+            // Nothing stays back from a query call. What it contains is the
             // matcher's own rank of what it just scored, which is the list
             // behind D-ANS-075.
             'availableHintsWithheld' => 0,
@@ -555,8 +555,8 @@ final class Hints
      * crosses on a phrase somebody put on it by hand, and only where no
      * selected hint claims that phrase too. Without the claim check, "unit
      * test" puts test doubles back into a query about a `.ts` test and undoes
-     * `D-KNW-067`. `D-ANS-084` carries the measurement and the wider rules it
-     * ruled out. Only the task text counts: a path carries its own domain in
+     * `D-KNW-067`. `D-ANS-084` has the measurement and the wider rules it
+     * ruled out. Only the task text counts: a path states its own domain in
      * its extension.
      *
      * @param array<int, Hint> $outside
@@ -584,8 +584,8 @@ final class Hints
     /**
      * The hand-kept phrases of a hint the task writes out, each reduced to its
      * terms. So two hints that claim one phrase in different word forms claim
-     * the same phrase. `javascript-unit-tests` carries "unit test" and
-     * `unit-test-doubles` carries "unit tests", and compared as written those
+     * the same phrase. `javascript-unit-tests` contains "unit test" and
+     * `unit-test-doubles` contains "unit tests", and compared as written those
      * are two.
      *
      * A pattern of one word is not one of these. That is what a hint sits under
@@ -601,7 +601,7 @@ final class Hints
         foreach ($hint['appliesTo'] as $pattern) {
             $normalized = mb_strtolower((string) $pattern);
             // A path is not a phrase somebody anticipated as a question. It
-            // carries its domain in its extension, which the gate already has.
+            // states its domain in its extension, which the gate already has.
             if (str_contains($normalized, '/') || str_contains($normalized, '\\')) {
                 continue;
             }
@@ -613,7 +613,7 @@ final class Hints
             if (count($terms) < 2) {
                 continue;
             }
-            if (TermSearch::carriesWord($task, $normalized)) {
+            if (TermSearch::containsWord($task, $normalized)) {
                 $spelled[] = implode(' ', $terms);
             }
         }
@@ -692,7 +692,7 @@ final class Hints
 
     /**
      * Every hint there is, by id and title, optionally narrowed to domains and
-     * without the ones an answer already carries in full.
+     * without the ones an answer already contains in full.
      *
      * This is the id path, where nothing matched and there is no rank to order
      * by. A query answers from what it scored instead, available().
@@ -796,7 +796,7 @@ final class Hints
      * terms. Where every term is in the hint there is no share left to doubt.
      * So a damp there turns a full cover into a partial one. That took a body
      * past `UNDILUTED_WORDS * e` words out of queries it used to answer, at a
-     * stroke rather than by degrees. Dilution stays where it earns its keep,
+     * stroke rather than by degrees. Dilution stays where it is worth its cost,
      * which is the partial cover. `D-ANS-025` is the sweep.
      *
      * @param array<string, string> $matchedTerms
@@ -838,7 +838,7 @@ final class Hints
             // and handed the File Abstraction Layer to a question about a
             // label.
             $matched = preg_match('/^[\p{L}\p{N} ]+$/u', $normalized) === 1
-                ? TermSearch::carriesWord($task, $normalized) || TermSearch::carries($paths, $normalized)
+                ? TermSearch::containsWord($task, $normalized) || TermSearch::contains($paths, $normalized)
                 : str_contains($task, $normalized) || str_contains($paths, $normalized);
             if ($matched) {
                 $score += strlen($normalized);

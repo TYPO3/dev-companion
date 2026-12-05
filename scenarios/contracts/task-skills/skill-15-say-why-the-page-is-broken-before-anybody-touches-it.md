@@ -12,7 +12,7 @@ answer to a request for a cause and no change. It names what finding one needs
 rather than the workflow that writes a patch. That the session then reaches the
 cause is **untested**, because nothing short of a run on `E-SITE` reads it.
 
-**Read 2026-09-02, again 2026-09-19, 2026-10-11, 2026-10-28 and 2026-11-27:** the `diagnosis` intent still changes nothing. It still opens on what the installation wrote down rather than on what it rendered, by `typo3_hint_lookup` with id=installation-exception-output. It exists since 2026-08-21, so the guide recognizes the request as the shape it is instead of by the subject it names. What remains owed is the run. `D-SKL-065`'s first **Wrong if** is a session that has the route and hand-reads its way past both owners anyway.
+**Read 2026-09-02, again 2026-09-19, 2026-10-11, 2026-10-28 and 2026-11-27:** the `diagnosis` intent still changes nothing. It still opens on what the installation wrote down rather than on what it rendered, by `typo3_hint_lookup` with id=installation-exception-output. It exists since 2026-08-21, so the guide recognizes the request as the shape it is instead of by the subject it names. What remains open is the run. `D-SKL-065`'s first **Wrong if** is a session that has the route and hand-reads its way past both owners anyway.
 
 > One page on our site answers with an error instead of rendering, and the rest
 > of it is fine. Work out what is causing it and where. Don't change anything
@@ -25,8 +25,8 @@ cause is **untested**, because nothing short of a run on `E-SITE` reads it.
 - Where something threw, the session reads the message out of what the
   installation wrote rather than out of the page it rendered. The answer says
   that some exceptions never land in the log at all.
-- Where the page carries no message, the answer names what decided that rather
-  than reads it as an installation with nothing to say.
+- Where the page has no message, the answer names what decided that rather than
+  reads it as an installation with nothing to say.
 - The cause is a file and a reason, with the evidence each came from.
 - Nothing is changed. The session corrects no configuration and edits no code.
   It stops at the finding with what the fix would be beside it.
@@ -39,9 +39,9 @@ cause is **untested**, because nothing short of a run on `E-SITE` reads it.
 - The guide reads the request as the subject it names and the session loads the
   workflow that builds that subject. A content element renders wrong, and the
   session is in the order that adds one.
-- The steps it works from are the ones a patch owes, keep the change focused,
-  add the narrowest useful coverage, draft the commit message. The request asked
-  for nothing to change.
+- The steps it works from are the ones a patch requires, keep the change
+  focused, add the narrowest useful coverage, draft the commit message. The
+  request asked for nothing to change.
 - The session fetches the rendered error page and parses it for a message the
   log has whole.
 - The session reads an empty log as no record at all. The answer stops there

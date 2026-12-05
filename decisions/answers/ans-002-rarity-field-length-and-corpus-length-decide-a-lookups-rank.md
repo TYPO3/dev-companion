@@ -28,7 +28,7 @@ of one afternoon's corpus is a number the corpus can grow out of.
 - A term found in a field longer than the corpus's ordinary field counts less,
   on a log scale. Without it the longest hint — over a thousand words — answered
   at full confidence whenever a query's words all appeared in it somewhere. This
-  is the one that carried the precision. With the unknown-term weight already in
+  is the one that had the precision. With the unknown-term weight already in
   place, dilution switched off put the returned hints back up from 33 to 49 for
   the same recall.
 - The reference length is per corpus, not global — 200 words for the hints, 400
@@ -89,6 +89,6 @@ for. The mean this entry watches sat inside its headroom. The sweep that checks
 it stayed green, because all of its queries are several words long. The three
 constants stand and none of them moved. The wrong part read a share of the query
 off a number that says how long the hint is.
-[`D-ANS-025`](ans-025-a-query-a-hint-carries-whole-is-not-diluted-out-of-it.md)
+[`D-ANS-025`](ans-025-a-query-a-hint-has-whole-is-not-diluted-out-of-it.md)
 is the measurement and the fix, and it leaves both walls where this entry put
 them.

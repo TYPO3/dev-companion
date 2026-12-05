@@ -4,7 +4,7 @@ title: A project without skills is sent to the skill resources
 date: 2026-10-27
 status: open
 coveredBy:
-  - HintsTest::aBriefNamesTheSkillThatOwnsTheWork
+  - HintsTest::aBriefNamesTheSkillThatCoversTheWork
   - ScopeTest::theInstructionsFitWhatAClientKeeps
   - StdioServerTest::aProjectWithoutSkillsIsToldHowToGetThem
 ---
@@ -167,7 +167,7 @@ On 2026-10-27 the skill copies in thirteen projects went away. A Claude Code
 session in the core checkout then got neither a skill nor the URI
 (`feedback/archive/2026-10-28-031023-a-session-that-starts-before-the-server.md`).
 Claude Code still listed this server as connecting at the first prompt, which
-`claude -p` never shows. Instructions that do not arrive carry no sentence, so
+`claude -p` never shows. Instructions that do not arrive have no sentence, so
 the maintainer kept the skill files and `install` on 2026-10-28. This sentence
 stays as the fallback. And `Installer::absent()` read a record that named
 Antigravity only. That is a delivery gap this server can close, if it knows the

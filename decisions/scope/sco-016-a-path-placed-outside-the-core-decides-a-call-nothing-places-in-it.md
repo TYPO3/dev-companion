@@ -64,7 +64,7 @@ placed anything is the one the answer drops.
   task text. The second one settles `scope` as well, which is the field the
   answer contradicts itself with today.
 - **At `high`.** It is the shape a real session sent, it spans two tools, and
-  what it hands over is a command that cannot run.
+  what it gives is a command that cannot run.
 
 ## Assumed
 

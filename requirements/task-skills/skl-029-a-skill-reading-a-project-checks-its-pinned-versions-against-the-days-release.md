@@ -17,10 +17,10 @@ into somebody else's project. So the next release of this server does not
 correct a version written into it. A project that follows it stays pinned to
 whatever was current at publication.
 
-What comes of it is a finding with the raise on offer, not a raise carried out.
-The measure of the target is the lower bound the project declares. That is the
-PHP range the installed TYPO3 supports, the majors the extension says it runs
-on, the node the build needs. Where that bound rules the newest release out, the
+What comes of it is a finding with the raise on offer, not a raise made. The
+measure of the target is the lower bound the project declares. That is the PHP
+range the installed TYPO3 supports, the majors the extension says it runs on,
+the node the build needs. Where that bound rules the newest release out, the
 finding names the newest version the bound does allow. It does not name the
 newest that exists, and it does not drop the pin from the report. A raise that
 would move the bound itself is a different change and the skill asks for it. So

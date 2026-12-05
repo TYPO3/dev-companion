@@ -52,10 +52,9 @@ checkout sat relative to everything else.
 
 - ~~`REVIEW-02` in an extension repository shows a session that outruns the base
   again. That would mean the order works only where a checklist reinforces it.
-  The conformance skill carried it rather than the base.~~ Fired on 2026-08-02
-  in a self-reported call log rather than in a recorded run. The checklist is
-  what did not help. The maintainer declined the `REVIEW-02` that would settle
-  it.
+  The conformance skill had it rather than the base.~~ Fired on 2026-08-02 in a
+  self-reported call log rather than in a recorded run. The checklist is what
+  did not help. The maintainer declined the `REVIEW-02` that would settle it.
 - ~~Or the base grows. It bears the load because it is short enough for a read
   before the first call. Every sentence added to it is one the read can
   swallow.~~ Fired six times, from 496 words to 1531. What each growth bought is
@@ -80,24 +79,23 @@ The **Wrong if** got a second answer from a strength, and it lands in both
 halves. The session outran the base and read past one of its steps. A session
 whose own account is that the order fit perfectly named the workflow minus step
 3. Its tool log puts a glob and fifteen file reads ahead of the first hint
-lookup. The installed copy carried the step, which carries a date and settles
-that. Re-run, the call that step makes answers with the lookups the caller has
-just read and names no workflow at all. That is what a second session reported
-from the other side. One skipped step 3 and reported no loss, one ran it and
-reported no gain. So the question is what step 3 is for once a task skill is in
-place, and the two answers run opposite ways. This file says what the call is
-worth, or the tool names the workflow it claims to.
+lookup. The installed copy had the step, which has a date and settles that.
+Re-run, the call that step makes answers with the lookups the caller has just
+read and names no workflow at all. That is what a second session reported from
+the other side. One skipped step 3 and reported no loss, one ran it and reported
+no gain. So the question is what step 3 is for once a task skill is in place,
+and the two answers run opposite ways. This file says what the call is worth, or
+the tool names the workflow it claims to.
 
 ## Confirmed on 2026-08-02
 
 A second read of the same run came from the call log rather than from the
-strength beside it. The log is the stronger artifact. It carries numbers, and
-the session filed it while the account was still under way. It records the base
+strength beside it. The log is the stronger artifact. It has numbers, and the
+session filed it while the account was still under way. It records the base
 outrun at the one step the base exists for. Steps 1 and 2 in place, step 3 never
 run, then a glob and fifteen reads before the first lookup. That is worse than
 the **Wrong if** predicted, which expects the order to survive where a checklist
-reinforces it. The checklist here carried the rule a second time in its own
-words.
+reinforces it. The checklist here had the rule a second time in its own words.
 
 The evidence is a report rather than a transcript. What reproduces is the
 server's half, and step 3 is the one that would not have paid. The call matches
@@ -107,7 +105,7 @@ told to change nothing.
 ## Confirmed on 2026-08-02
 
 **Stopping is still right when the server is one process away, and the base does
-not learn the way round.** Three things settled it. The base cannot carry the
+not learn the way round.** Three things settled it. The base cannot have the
 route. Every published skill gets one file byte-for-byte, while the path to the
 binary is a property of the machine. What the hand-driven route produced is on
 record. The same session pasted a live encryption key into this repository,
@@ -119,7 +117,7 @@ and never says a callable tool is one step further on (`D-DIS-009`).
 
 The question got its other side, from a session that had no skill at all. It
 looked nothing up until the user demanded it, and the route through the server
-ends before the skill. The entry point was in the text it got, and it hands over
+ends before the skill. The entry point was in the text it got, and it gives
 nothing. Re-run, the guide answers with the two hints that session spent its
 evening on guesses at, and names seven tools, none of them a skill.
 
@@ -145,4 +143,4 @@ rests on, the deprecation sweep, and the precondition above the order. Then the
 changelog's own axes in place of a query set, and the end of the manual as where
 a PHP identifier goes. One is a strength from a model nothing here has measured,
 and one ran step 3 and reported no gain. Two of the fifteen published skills
-carry a recorded forward run, which is what the third **Wrong if** bears on.
+have a recorded forward run, which is what the third **Wrong if** bears on.

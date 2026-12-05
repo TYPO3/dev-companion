@@ -66,8 +66,8 @@ That gives three outcomes, and only one of them is a failure:
   and the real paths disagree. So this fails too, on the comparison rather than
   on the `symlink()` call.
 
-The message a failure carries names the extension and the strategy. So a test
-that asserts on it asserts on the word `symlink` rather than on a file name.
+The message of a failure names the extension and the strategy. So a test that
+asserts on it asserts on the word `symlink` rather than on a file name.
 
 ## What the Test Instance Pins
 

@@ -66,20 +66,20 @@ final class SkillTest extends TestCase
             'typo3_component_lookup',
             'typo3_rule_lookup',
             // The frame section, which reads what the site's content actually
-            // carries before deciding which of it a replacement owes.
+            // has before deciding which of it a replacement needs.
             'typo3_record_lookup',
             'typo3_commit_message_guide',
         ],
         // The worked example the core ships stands where the harness takes
         // shape, between the manual that describes one and the message the
-        // commit carries. It is the form of what the manual states that passes
+        // commit contains. It is the form of what the manual states that passes
         // today.
         'typo3-extension-testing' => [
             'typo3_documentation_lookup',
             'typo3_reference_list',
             'typo3_commit_message_guide',
         ],
-        // What the build's output owes the backend, in the order of the read.
+        // What the build's output must give the backend, in the order of the read.
         // The module contract the manual states, then the core surface the
         // output borrows. The class first, because its answer is per declared
         // major, the identifier after it, which answers for the installed one
@@ -142,7 +142,7 @@ final class SkillTest extends TestCase
         ],
         // The commit is the last of them because the audit half routes to
         // neither. What remains for this workflow to route to once the owners
-        // have their items is the message each commit carries — `D-SKL-016`.
+        // have their items is the message each commit contains — `D-SKL-016`.
         // The rule lookup stands after the two that answer a surface. What it
         // reads is a whole procedure, and only where the constraint the base
         // reported names a major the installation does not supply
@@ -169,7 +169,7 @@ final class SkillTest extends TestCase
         ],
         // The permalink check stands late because it is a validation. The page
         // comes from what the documentation lookup returned, and the check
-        // reads what it then carries as links before the commit.
+        // reads what it then contains as links before the commit.
         'typo3-extension-documentation' => [
             'typo3_documentation_lookup',
             'typo3_label_lookup',
@@ -231,7 +231,7 @@ final class SkillTest extends TestCase
      * `typo3-extension-patch-review` is not either, because it is pure
      * analysis. A commit line in a review's answer is what `R-GUI-006` exists
      * to keep out of one. Its own half of that fork is the one skill that
-     * carries both. `typo3-extension-health` reports before it changes
+     * has both. `typo3-extension-health` reports before it changes
      * anything, and the commit belongs to the second half.
      */
     private const COMMITTING_SKILLS = [
@@ -247,7 +247,7 @@ final class SkillTest extends TestCase
     ];
 
     /**
-     * The skills whose product is a report somebody carries elsewhere, read off
+     * The skills whose product is a report somebody takes elsewhere, read off
      * each body on 2026-08-14 — `D-SKL-042`. Each of the three specifies what
      * the report contains and in which order. The skill is what makes it long
      * enough for the form to matter.
@@ -333,7 +333,7 @@ final class SkillTest extends TestCase
             '/a trade-off, not a\s+defect\.\s+Name it with its cost/',
             $base,
         );
-        // And what the answer owes about its own evidence. Three recorded
+        // And what the answer must say about its own evidence. Three recorded
         // REVIEW-02 runs in two repositories ran not one project-owned command,
         // ten on offer in the first checkout and five in the second. They said
         // nothing about it. So findings read out of a CI file stood beside
@@ -363,8 +363,8 @@ final class SkillTest extends TestCase
             self::flat($base),
         );
 
-        // And which side carrying somebody else's patch onto current code falls
-        // on. It writes commits, so it produces a change. The session that read
+        // And on which side the move of somebody else's patch onto current code
+        // falls. It writes commits, so it produces a change. The session that read
         // it as borderline skipped the one step that would have said whether
         // the code it landed on had deprecated anything.
         self::assertStringContainsString(
@@ -377,7 +377,7 @@ final class SkillTest extends TestCase
             self::flat($base),
         );
         self::assertStringContainsString('Read several files with one call per file, and send the calls together.', self::flat($base));
-        // And what it owes to the commands the repository already declares. The
+        // And what it must say about the commands the repository already declares. The
         // same three runs had the order to change no files and read that as
         // permission to run nothing. Two of the checks on offer change nothing
         // by declaration and would have settled two of the findings.
@@ -432,7 +432,7 @@ final class SkillTest extends TestCase
 
         // The marking a task told not to change files reads before it runs
         // anything. The three words are the base's own, so this test checks that
-        // every command carries one of them. A fourth mark, or one under a new
+        // every command has one of them. A fourth mark, or one under a new
         // name, makes that sentence false in every published copy of the base.
         self::assertStringContainsString(
             'marks each command it lists **check**, **change** or **unknown**',
@@ -450,8 +450,8 @@ final class SkillTest extends TestCase
         // What step 1 ends with, and what the base says each entry is worth.
         // One typo3_rule_lookup by documentId, which is the only route to a
         // whole procedure where the client renders no resource list. An id that
-        // stopped resolving there names a procedure this server carries and
-        // cannot hand over.
+        // stopped resolving there names a procedure this server contains and
+        // cannot pass on.
         self::assertNotSame([], $project['guides'], 'step 1 ends without the procedures it says it ends with');
         foreach ($project['guides'] as $guide) {
             $document = Registry::call('typo3_rule_lookup', ['documentId' => $guide['id']])->data;
@@ -521,16 +521,16 @@ final class SkillTest extends TestCase
         // The other branch of the same sentence, quoted off the base rather
         // than off the class that prints it. The two have to be one sentence,
         // or the base sends the session to read something it cannot find.
-        $carried = Registry::call('typo3_task_guide', [
+        $complete = Registry::call('typo3_task_guide', [
             'task' => 'Fix a bug in the data handler',
             'paths' => ['typo3/sysext/core/Classes/DataHandling/DataHandler.php'],
             'changeType' => 'bugfix',
         ]);
-        self::assertSame([], $carried->data['omittedHints'], 'the paths this is measured on stopped carrying them all');
+        self::assertSame([], $complete->data['omittedHints'], 'the paths this is measured on stopped giving them all');
         $sentence = 'everything typo3_hint_lookup matches for these paths';
-        self::assertStringContainsString($sentence, $base, 'the base quotes no sentence for a brief that carried them all');
-        self::assertStringContainsString($sentence, $carried->text, 'a brief that carried them all does not say so');
-        self::assertStringNotContainsString($sentence, $brief->text, 'a brief that stopped short says it carried them all');
+        self::assertStringContainsString($sentence, $base, 'the base quotes no sentence for a brief that gave them all');
+        self::assertStringContainsString($sentence, $complete->text, 'a brief that gave them all does not say so');
+        self::assertStringNotContainsString($sentence, $brief->text, 'a brief that stopped short says it gave them all');
 
         // And the same signal as data, which the step points at since
         // `D-GUI-013`. Two sessions read `"omittedHints": []` beside that
@@ -675,7 +675,7 @@ final class SkillTest extends TestCase
     #[Test]
     public function theWorkflowStepRunsInEverySession(): void
     {
-        // The step carried a condition from 2026-08-04 to 2026-08-11. Skipped
+        // The step had a condition from 2026-08-04 to 2026-08-11. Skipped
         // where the guide's own answer had named this skill, because that
         // session has the brief already — `D-SKL-015`. Two sessions the
         // condition did not cover skipped it, `feedback/2026-08-04-055715` and
@@ -686,7 +686,7 @@ final class SkillTest extends TestCase
         $base = (string) file_get_contents(Paths::root() . '/skills/base.md');
 
         $step = strpos($base, '**`typo3_task_guide`**');
-        self::assertNotFalse($step, 'the base no longer carries the workflow step');
+        self::assertNotFalse($step, 'the base no longer has the workflow step');
         $unconditional = strpos($base, 'Run it in every session');
         self::assertNotFalse($unconditional, 'the base no longer says the workflow step is run');
         self::assertGreaterThan($step, $unconditional);
@@ -697,12 +697,12 @@ final class SkillTest extends TestCase
         );
         self::assertStringNotContainsString('Skip it only where', $base);
 
-        // The sweep's is the one condition the order carries, because the files
+        // The sweep's is the one condition the order has, because the files
         // the session has answer whether it is empty.
         self::assertSame(
             1,
             substr_count(self::flat($base), 'only where'),
-            'the order carries a condition on a step other than the sweep',
+            'the order has a condition on a step other than the sweep',
         );
 
         // The broad read, rejected in `D-SKL-015` and not revived by the
@@ -758,7 +758,7 @@ final class SkillTest extends TestCase
                 $name . ' names the commit guide without the workflow it commits in',
             );
             // A skill that says which workflow the argument defaults to says
-            // what the schema declares. Two skills carried the opposite after
+            // what the schema declares. Two skills had the opposite after
             // the default turned in 0375c329. A core patch reached through them
             // omitted the argument and met project rules.
             self::assertDoesNotMatchRegularExpression(
@@ -771,7 +771,7 @@ final class SkillTest extends TestCase
         // The other side, and the one that would make this wrong. A review
         // changes nothing and commits nothing. So a commit line in it is the
         // patch checklist `R-GUI-006` exists to keep out of a review's answer.
-        // `typo3-core-patch-review` reads the message a patch already carries,
+        // `typo3-core-patch-review` reads the message a patch already contains,
         // which is why it names the guide at all, and it reads it against the
         // core's rules.
         $review = (string) file_get_contents(
@@ -832,12 +832,12 @@ final class SkillTest extends TestCase
         // sitepackage on 2026-07-31 with the query set this step used to
         // prescribe and both got nothing. Re-run on 2026-08-02, type:
         // deprecation with version 14 and no query returns all 75. tag:
-        // ext:form returns the 6 that carry #109412, which the words missed at
+        // ext:form returns the 6 that name #109412, which the words missed at
         // 39th place, past the default limit of 20. What bounds the sweep is
         // those two axes and not the tag. The session that composed it out of
         // one call per tag paid eleven of them to reach 72 of those 75. That
         // cost 1.7 times the payload of the one call that lists the major
-        // (`feedback/2026-08-19-094403`, `D-ANS-093`). So `limit` carries the
+        // (`feedback/2026-08-19-094403`, `D-ANS-093`). So `limit` gives the
         // largest covered set, 128, and the tags come off the entries the one
         // answer returns.
         $base = (string) file_get_contents(Paths::root() . '/skills/base.md');
@@ -878,7 +878,7 @@ final class SkillTest extends TestCase
         self::assertStringContainsString('Check in the checkout whether the code calls each identifier that comes back', self::flat($base));
         self::assertStringContainsString('`FullyScanned` / `PartiallyScanned`', self::flat($base));
 
-        // Written once. The conformance skill carried the weaker copy, the
+        // Written once. The conformance skill had the weaker copy, the
         // sweep "when an upgrade or a deprecated API is in scope". That is the
         // escape hatch that run took. Nothing had put a deprecated API in
         // scope, so nothing swept.
@@ -907,7 +907,7 @@ final class SkillTest extends TestCase
         // At one call per declared major with that major whole, which is the
         // largest answer the order asks for. That makes this step the expensive
         // one to leave prescribed and unrun. It is the one condition the order
-        // carries since step 3's came off, and it survives for the reason that
+        // has since step 3's came off, and it survives for the reason that
         // one did not. What a change touches is in front of the session, and
         // how the skill came to load is not (`D-SKL-034`) — `D-SKL-015`.
         $base = (string) file_get_contents(Paths::root() . '/skills/base.md');
@@ -966,7 +966,7 @@ final class SkillTest extends TestCase
             self::flat($base),
         );
         // The property's own boundary, which the enumeration never had to
-        // carry. A review asked to make the change is a workflow that produces
+        // contain. A review asked to make the change is a workflow that produces
         // one, and it reaches this step with files in hand.
         self::assertStringContainsString(
             'This exemption ends as soon as the work produces a change',
@@ -1003,7 +1003,7 @@ final class SkillTest extends TestCase
         foreach (array_keys(self::REVIEW_REPORTS) as $name) {
             $reference = (string) file_get_contents(Paths::root() . '/skills/' . $name . '/references/report.md');
             if (preg_match_all('/```markdown\n(.*?)\n```/s', $reference, $blocks) !== 2) {
-                self::fail($name . ' carries no filled example beside its skeleton');
+                self::fail($name . ' has no filled example beside its skeleton');
             }
             [$skeleton, $example] = $blocks[1];
 
@@ -1027,7 +1027,7 @@ final class SkillTest extends TestCase
 
     /**
      * Two reviews compare only where they share a skeleton. The three review
-     * skills write the same sections in the same order, and a finding carries
+     * skills write the same sections in the same order, and a finding has
      * the same fields. What differs is the head, the severity bands and one
      * field — `D-SKL-100`.
      */
@@ -1050,7 +1050,7 @@ final class SkillTest extends TestCase
             // a summary around the fence: the gate this entry's Wrong if asks for.
             foreach ([
                 'A head field contains its value alone.',
-                'A finding carries every field, in the order the skeleton gives.',
+                'A finding has every field, in the order the skeleton gives.',
                 'An entry under **Checked and correct**, **Open** and **Dropped** is one line: the claim, an em dash and its source.',
                 'A **Status** cell contains one of its words alone.',
                 'A **Rule** line ends on the call that returned the rule, as the trace records it',
@@ -1069,7 +1069,7 @@ final class SkillTest extends TestCase
                 );
             }
             if (preg_match('/```markdown\n(.*?)\n```/s', $reference, $match) !== 1) {
-                self::fail($name . ' carries no skeleton in its report reference');
+                self::fail($name . ' has no skeleton in its report reference');
             }
             $skeleton = $match[1];
 
@@ -1133,7 +1133,7 @@ final class SkillTest extends TestCase
     {
         $report = (string) file_get_contents(Paths::root() . '/skills/typo3-extension-health/references/report.md');
         if (preg_match('/^\| Package .*$/m', $report, $row) !== 1) {
-            self::fail('the audit carries no package table');
+            self::fail('the audit has no package table');
         }
 
         self::assertSame(['Package', 'Key', 'Kind', 'TYPO3', 'PHP'], array_map(trim(...), explode('|', trim($row[0], '| '))));
@@ -1213,7 +1213,7 @@ final class SkillTest extends TestCase
     /**
      * Both agents of 2026-10-28 that pasted a design repaired the second
      * document once somebody named it, and one met the count by switching the
-     * page object's head off. So the check carries its direction.
+     * page object's head off. So the check has its direction.
      */
     #[Test]
     public function theSitepackageSkillConvertsADesignAndCountsTheDocument(): void
@@ -1291,7 +1291,7 @@ final class SkillTest extends TestCase
 
         // And what it covers is every step, not the one exemption it stood
         // under. Step 2 has nothing to call where step 1 reported no extension,
-        // and a brief that carried everything the lookup matched discharges
+        // and a brief that contained everything the lookup matched discharges
         // step 4.
         self::assertStringContainsString(
             'The reason is an earlier answer that already covered it, a condition that made it empty, or an exemption',
@@ -1309,14 +1309,14 @@ final class SkillTest extends TestCase
 
         // Three sessions read that sentence and reported no skipped step, one
         // of them because the base is long, one after a public push. So the
-        // skills whose report they wrote carry the form at the place the
+        // skills whose report they wrote contain the form at the place the
         // report is written, and the patch skill before it asks for the push.
         $skills = ['typo3-core-issue-triage', 'typo3-core-patch-checkout', 'typo3-core-patch-review', 'typo3-core-patch-development'];
         foreach ($skills as $skill) {
             self::assertStringContainsString(
                 '`Not reached: <step> — <why>`',
                 self::flat((string) file_get_contents(Paths::root() . '/skills/' . $skill . '/SKILL.md')),
-                $skill . ' writes a report and carries no form for the steps it did not reach',
+                $skill . ' writes a report and has no form for the steps it did not reach',
             );
         }
     }
@@ -1324,7 +1324,7 @@ final class SkillTest extends TestCase
     /**
      * The order closes on what it did not reach and opened on nothing, so what
      * the four calls established stayed unwritten until the answer was. One
-     * skill carried the block for its own audit and every other body had no
+     * skill had the block for its own audit and every other body had no
      * are true on it — `D-SKL-089`.
      */
     #[Requirement('R-SKL-005')]
@@ -1366,7 +1366,7 @@ final class SkillTest extends TestCase
         self::assertNotFalse($named, 'the base never asks which files a change will touch');
 
         // After the reading and before the report: the moment the work turns
-        // from reading to writing is the only place it is still cheap.
+        // from reading to writing is the only place it is still simple.
         self::assertGreaterThan((int) strpos($base, '**Then** read the checkout'), $named);
         self::assertLessThan((int) strpos($base, 'names every step of this order it did not reach'), $named);
 
@@ -1380,7 +1380,7 @@ final class SkillTest extends TestCase
     public function theChangelogsSilenceIsNotAnAnswerAboutWhatStillWorks(): void
     {
         // Two findings of one bootstrap_package review ended in "I had to read
-        // installed vendor core". Both carried a "does this still work in 14"
+        // installed vendor core". Both had a "does this still work in 14"
         // question, both asked the changelog, and both read an empty result as
         // the answer. typo3_documentation_lookup at targetVersion 14 with the
         // query "backend layout" returns the two pages that settle one of them,
@@ -1418,7 +1418,7 @@ final class SkillTest extends TestCase
         // ViewHelper state` at `targetVersion: "14"` returns the ViewHelper
         // reference page first, with the deprecation whole.
         // `addInlineLanguageLabelFile` and `inline language labels` return the
-        // label reference and TCA pages that carry "label" and "add" in their
+        // label reference and TCA pages that contain "label" and "add" in their
         // titles and name the method nowhere. The tool's own header says why,
         // and the identifier route is the one that answers.
         // `typo3_changelog_lookup` with `addInlineLanguageLabelFile` returns
@@ -1441,7 +1441,7 @@ final class SkillTest extends TestCase
             $identifier,
             'the identifier route is offered after the reading it exists to save',
         );
-        // The limit that carries the second half now stands where the read it
+        // The limit that has the second half now sits where the read it
         // limits has its order rather than here, where nobody reads the core.
         // That is the section below, which `D-SKL-004` earned.
         self::assertStringContainsString(
@@ -1449,7 +1449,7 @@ final class SkillTest extends TestCase
             self::flat($base),
         );
 
-        // Written once. The conformance skill's own entry carried the narrower
+        // Written once. The conformance skill's own entry had the narrower
         // condition the failed session read past, that an official API or
         // configuration detail decides the finding. A session with a behaviour
         // question does not match itself against that.
@@ -1467,7 +1467,7 @@ final class SkillTest extends TestCase
             self::flat($skill),
         );
         self::assertStringNotContainsString('A changelog records change events', $skill);
-        // The bound on the same route stands in the same one place. The
+        // The bound on the same route is in the same one place. The
         // conformance skill defers to the base for why the changelog cannot
         // answer, and the upgrade skill starts from the same sweep. So a copy
         // here is the second hand-written order `D-SKL-001` exists to prevent.
@@ -1487,7 +1487,7 @@ final class SkillTest extends TestCase
         // changed the markup until the user corrected it, while the installed
         // source sat in the checkout. `IfViewHelper` ships in
         // `typo3fluid/fluid` rather than in `typo3/cms-fluid`, and its docblock
-        // carries `<f:then>` in every `f:else` example it gives (`D-SKL-004`).
+        // contains `<f:then>` in every `f:else` example it gives (`D-SKL-004`).
         // The read has a bound rather than a licence. `D-ANS-010` refused the
         // installed core as a substitute for the manual, so what the step
         // settles is this installation and the answer says so. "Read the source
@@ -1518,7 +1518,7 @@ final class SkillTest extends TestCase
         // those words rather than left behind a prohibition.
         self::assertStringContainsString('Read them instead of changing the code until it works', self::flat($base));
 
-        // `D-ANS-010`'s boundary, carried in the sentence that orders the
+        // `D-ANS-010`'s boundary, given in the sentence that orders the
         // reading: one installation's implementation is not what TYPO3
         // supports.
         self::assertStringContainsString(
@@ -1617,7 +1617,7 @@ final class SkillTest extends TestCase
             $base,
         );
 
-        // Written once. The audit skill carried the same sentence in the same
+        // Written once. The audit skill had the same sentence in the same
         // words, and that is the copy the run read. So what it states is what
         // an audit adds, which is the call per surface in scope.
         $skill = self::flat((string) file_get_contents(
@@ -1675,7 +1675,7 @@ final class SkillTest extends TestCase
         );
         self::assertStringContainsString('- <candidate> — unverified: <the class you did not read>', $report);
         // The sinks themselves are a tool's to answer, so the checklist asks
-        // rather than carrying a list that goes stale in a published copy.
+        // rather than keep a list that goes stale in a published copy.
         self::assertStringContainsString('`typo3_hint_lookup` for the sinks', $checklist);
     }
 
@@ -1684,11 +1684,11 @@ final class SkillTest extends TestCase
     #[Test]
     public function aReviewReportsWhatItDroppedAndWhatDroppedIt(): void
     {
-        // What a review let go is the half nothing recorded. A candidate
+        // What a review dropped is the half nothing recorded. A candidate
         // dropped in silence and a surface nobody opened leave the same trace
         // in the report. The conformance checklist already states the bar for
         // one subject: a security verdict needs a disproof before a dismissal.
-        // What makes it a bar is not the subject but who pays when it is wrong,
+        // What makes it a bar is not the subject but who bears the cost when it is wrong,
         // which is the reader either way (`D-SKL-007`).
         $checklist = (string) preg_replace('/\s+/', ' ', (string) file_get_contents(
             Paths::root() . '/skills/typo3-core-patch-review/references/checklist.md',
@@ -1701,7 +1701,7 @@ final class SkillTest extends TestCase
         self::assertStringContainsString('only where something concretely disproves it', $checklist);
         self::assertStringContainsString('neither establish nor disprove as open', $checklist);
         // The two dismissals that go wrong: the docblock read in place of the
-        // implementation, and "unlikely" standing in for "impossible".
+        // implementation, and "unlikely" in place of "impossible".
         self::assertStringContainsString('Read the implementation it describes', $checklist);
         self::assertStringContainsString('Unlikely is not disproved', $checklist);
 
@@ -1736,7 +1736,7 @@ final class SkillTest extends TestCase
             $audit,
         );
         // The bar came into the checklist for a security verdict alone, and what
-        // makes it a bar is who pays for a wrong dismissal.
+        // makes it a bar is who bears the cost of a wrong dismissal.
         self::assertStringContainsString('But the bar applies on every surface here', $audit);
 
         $auditSkill = (string) preg_replace('/\s+/', ' ', (string) file_get_contents(
@@ -1775,7 +1775,7 @@ final class SkillTest extends TestCase
                 $name . ' states the form without what makes it the form',
             );
             // The Claude Code terminal copies a rendered answer as rendered
-            // text, so markdown alone is a form the session does not hand over.
+            // text, so markdown alone is a form the session does not pass on.
             self::assertStringContainsString(
                 'in one fenced `markdown` block, with a fence of four backticks',
                 $skill,
@@ -1922,7 +1922,7 @@ final class SkillTest extends TestCase
     public function aProbeIsPutBackToTheStateItFound(): void
     {
         // `feedback/2026-08-24-100329` followed the restore literally while the
-        // probed file also carried the change the session had just got the
+        // probed file also contained the change the session had just got the
         // request for. `git checkout --` took both, because the index had the
         // patch set. Re-run in a scratch repository on 2026-08-24. Unstaged
         // work plus a probe restores to the commit, and the same work staged
@@ -1997,7 +1997,7 @@ final class SkillTest extends TestCase
         // And the second bound, without which a major still collecting entries
         // answers with a page of the default. Read in `.checkouts/14.3` on
         // 2026-08-21. 14.0 through 14.3.x contain 99 breaking and 36 important
-        // entries. One answer carries them since the cap moved to 200
+        // entries. One answer contains them since the cap moved to 200
         // (`D-ANS-093`), and the default of 20 does not.
         self::assertStringContainsString('has more entries of a type than the default answer returns, so raise', $skill);
         self::assertStringContainsString('so raise `limit` there', $skill);
@@ -2048,7 +2048,7 @@ final class SkillTest extends TestCase
         // after the lookups reaches. "is this idiom established in core"
         // reaches nothing, because it is a sweep for call sites with no class
         // to start at. A reviewer asks it of every alternative it proposes,
-        // which is the count that feedback carries. The boundary was already
+        // which is the count that feedback contains. The boundary was already
         // written, in `knowledge/server-scope.json`, where `typo3_server_scope`
         // alone returns it and no review order calls it (`D-SKL-004`). Read in
         // `.checkouts/main` on 2026-08-03 rather than from memory. The lazy
@@ -2057,7 +2057,7 @@ final class SkillTest extends TestCase
         // `form/Classes/EventListener/DataStructureIdentifierListener.php:68`
         // and
         // `form/Classes/Domain/Configuration/PersistenceConfigurationService.php:41`.
-        // `knowledge/hints/di.json` carries the plain attribute and nothing
+        // `knowledge/hints/di.json` contains the plain attribute and nothing
         // about the lazy form. So no lookup here answered it and the checkout
         // did.
         $skill = (string) preg_replace('/\s+/', ' ', (string) file_get_contents(
@@ -2093,10 +2093,10 @@ final class SkillTest extends TestCase
 
     #[Decision('D-SKL-043')]
     #[Test]
-    public function aRuleQueryCarriesTwoSubjectsAndAThirdIsACallOfItsOwn(): void
+    public function aRuleQueryHasTwoSubjectsAndAThirdIsACallOfItsOwn(): void
     {
         // The bound is the count, measured over every combination of headings
-        // the prose corpus carries. Two subjects emptied none of 234 queries, a
+        // the prose corpus contains. Two subjects emptied none of 234 queries, a
         // third emptied 123 of 516 and a fourth 377 of 830. A review read
         // "Length is the limit rather than the count" as permission, asked four
         // subjects at once and got nothing — `D-SKL-043`, `D-SKL-011`.
@@ -2133,7 +2133,7 @@ final class SkillTest extends TestCase
         // Both tools existed and no skill routed to either. The third recorded
         // REVIEW-03 run reviewed change 95070 with no call for it. The issue it
         // resolves has the title "Avoid calling ImageService methods - part 2",
-        // carries no description, and its part 1 is already in origin/main. So
+        // has no description, and its part 1 is already in origin/main. So
         // the run judged a series as a patch that stands alone. Its own report
         // closed with the word that it had not fetched the issue (`D-SKL-008`).
         $skill = (string) preg_replace('/\s+/', ' ', (string) file_get_contents(
@@ -2143,7 +2143,7 @@ final class SkillTest extends TestCase
         self::assertStringContainsString('## 2. What the project already says about this patch', $skill);
         self::assertStringContainsString('`typo3_forge_lookup` with the issue number', $skill);
         // The call moved into the step that establishes the patch when the
-        // answer began to carry the paths and the message (`D-ANS-112`). So
+        // answer began to contain the paths and the message (`D-ANS-112`). So
         // this test checks the handle rather than the sentence around it.
         self::assertStringContainsString('`typo3_gerrit_lookup` with the `Change-Id`', $skill);
         // The issue is where a series announces itself, which is what makes the
@@ -2186,15 +2186,15 @@ final class SkillTest extends TestCase
      * A triage looks for the test the core already wrote and switched off.
      *
      * `D-KNW-064` priced the tool this could have been and did not build it. A
-     * core checkout carries nine such assertions, in four files of one
-     * subsystem, which is one grep rather than an index. What the skill owes
+     * core checkout contains nine such assertions, in four files of one
+     * subsystem, which is one grep rather than an index. What the skill must do
      * instead is the step and the pattern. And the warning that
      * `markTestSkipped` is mostly the machine. Fifty of those against two about
      * a defect is a ratio that sends a session to the wrong fifty.
      */
     #[Decision('D-KNW-064')]
     #[Test]
-    public function aTriageLooksForTheAssertionTheSuiteAlreadyCarries(): void
+    public function aTriageLooksForTheAssertionTheSuiteAlreadyContains(): void
     {
         $skill = self::flat((string) file_get_contents(
             Paths::root() . '/skills/typo3-core-issue-triage/SKILL.md',
@@ -2222,14 +2222,14 @@ final class SkillTest extends TestCase
      *
      * The session that reported it had worked the procedure out and would have
      * worked it out again. What makes it a step rather than a note is that the
-     * trigger is in the answer now. A relation carries its subject and
+     * trigger is in the answer now. A relation has its subject and
      * `reviews` names the changes the journal mentions, so a
      * merged-then-reverted history shows before the checkout opens
      * (`R-ANS-029`).
      */
     #[Decision('D-SKL-028')]
     #[Test]
-    public function aTriageSaysWhatThePreviousAttemptCostBeforeItHandsOver(): void
+    public function aTriageSaysWhatThePreviousAttemptCostBeforeItPassesOn(): void
     {
         $skill = self::flat((string) file_get_contents(
             Paths::root() . '/skills/typo3-core-issue-triage/SKILL.md',
@@ -2247,14 +2247,14 @@ final class SkillTest extends TestCase
             $attempt,
         );
         // The trigger, read off the answer rather than out of the reading. It
-        // stands in the step that names the reference (`D-SKL-112`).
+        // is in the step that names the reference (`D-SKL-112`).
         self::assertStringContainsString('A relation marked `precedes` or `duplicates` comes with its subject', $skill);
         self::assertStringContainsString('`reviews` names every change the journal mentions', $skill);
         // And the boundary, because the step feeds the handoff and a skill
         // that starts designing here has taken the next one's work.
         self::assertStringContainsString('It is not a design and not a patch', $attempt);
         // What leads to the attempt. A second lookup of a change the issue
-        // answer already carried returns its state a second time. It never
+        // answer already gave returns its state a second time. It never
         // returns the diff the step says it is after. So the step routes to the
         // page the fetch is on instead (`D-SKL-028`).
         self::assertStringContainsString(
@@ -2285,7 +2285,7 @@ final class SkillTest extends TestCase
      * without a word, followed by a result that reads as evidence. So it stands
      * as one test. `2026-08-08-224426` credits `references/base.md` for two of
      * them. The installed copy is byte-identical to `skills/base.md` and
-     * carries neither, which is why the search for them is here.
+     * has neither, which is why the search for them is here.
      */
     #[Test]
     public function aTriageIsLimitedToWhatItsMeasurementsActuallyMeasured(): void
@@ -2305,10 +2305,10 @@ final class SkillTest extends TestCase
     }
 
     /**
-     * A triage that ends an issue hands over the comment that closes it.
+     * A triage that ends an issue gives the comment that closes it.
      *
      * What the words state came off the tracker and the core's own contribution
-     * guide on 2026-08-24, not from memory. Forge's status list carries no
+     * guide on 2026-08-24, not from memory. Forge's status list has no
      * resolution field and three statuses that close: Resolved, Closed and
      * Rejected. The guide ties Resolved to a patch merged under the issue's own
      * number and Closed to a report that no longer reproduces. `Resolves:`
@@ -2321,7 +2321,7 @@ final class SkillTest extends TestCase
      */
     #[Decision('D-SKL-073')]
     #[Test]
-    public function aVerdictThatEndsTheIssueCarriesTheCommentThatClosesIt(): void
+    public function aVerdictThatEndsTheIssueHasTheCommentThatClosesIt(): void
     {
         $skill = self::flat((string) file_get_contents(
             Paths::root() . '/skills/typo3-core-issue-triage/SKILL.md',
@@ -2343,7 +2343,7 @@ final class SkillTest extends TestCase
         ));
 
         self::assertStringContainsString('# The comment that closes it', $checklist);
-        // The three that owe it, and the three that do not. A close written for
+        // The three that need it, and the three that do not. A close written for
         // a verdict that should have asked the reporter a question is the trap
         // this deliverable brings with it.
         self::assertStringContainsString(
@@ -2357,7 +2357,7 @@ final class SkillTest extends TestCase
             'the verdict that withholds the answer is offered a closing comment',
         );
 
-        // What the comment carries that the status cannot, and where the release
+        // What the comment contains what the status cannot, and where the release
         // it names comes from.
         self::assertStringContainsString('Forge has no resolution field', $checklist);
         self::assertStringContainsString('`git tag --contains <commit>`', $checklist);
@@ -2381,7 +2381,7 @@ final class SkillTest extends TestCase
     }
 
     /**
-     * `R-SKL-020`. Both core workflows end in public and neither carried a
+     * `R-SKL-020`. Both core workflows end in public and neither had a
      * branch for the case where the finding is a security defect. The failure
      * is not that the session judges wrong, it is that nothing asks the
      * question. So the step meant to report the finding discloses it.
@@ -2390,7 +2390,7 @@ final class SkillTest extends TestCase
      * `SECURITY.md` is identical on all four branches apart from its
      * supported-version matrix. It names one address for a core defect and an
      * extension defect alike. That address is what a published skill may not
-     * carry, because a contact route is the fact that moves.
+     * contain, because a contact route is the fact that moves.
      */
     #[Requirement('R-SKL-020')]
     #[Test]
@@ -2422,19 +2422,19 @@ final class SkillTest extends TestCase
             self::assertStringContainsString(
                 '`documentId="any/security/reporting-a-vulnerability"`',
                 $skill,
-                $name . ' names no procedure for the report it hands over to',
+                $name . ' names no procedure for the report it passes on to',
             );
             self::assertStringNotContainsString(
                 'security@',
                 $skill,
-                $name . ' carries the contact route the lookup owns',
+                $name . ' has the contact route the lookup covers',
             );
         }
 
         self::assertContains(
             'any/security/reporting-a-vulnerability',
             array_column(Documents::documents(), 'id'),
-            'both skills route to a procedure this server does not carry',
+            'both skills route to a procedure this server does not contain',
         );
 
         // The triage judges, so the question is one of its verdicts rather than
@@ -2471,7 +2471,7 @@ final class SkillTest extends TestCase
         // (`feedback/2026-08-02-145128`). Measured again through this branch's
         // server on 2026-08-03. `typo3_forge_lookup` with issue 105403 answers
         // `Under Review` at `next-patchlevel` against the "closing as lack of
-        // feedback" the notes carry. Its relations name #99203, whose entry is
+        // feedback" the notes contain. Its relations name #99203, whose entry is
         // what gave the resource ViewHelper its cache-bust argument. The route
         // the feedback took to that fact was a Forge search on the feature's
         // words. A `typo3_changelog_lookup` for it misses, because the entry's
@@ -2481,7 +2481,7 @@ final class SkillTest extends TestCase
         ));
 
         self::assertStringContainsString('`typo3_forge_lookup` with the issue number', $skill);
-        // What the description does not carry, which is the reason the call is
+        // What the description does not contain, which is the reason the call is
         // here rather than a reading of the report.
         self::assertStringContainsString('status and target version as they stand today', $skill);
         self::assertStringContainsString('**relations**. They link directly to the change that introduced', $skill);
@@ -2503,7 +2503,7 @@ final class SkillTest extends TestCase
         );
 
         // The three rungs. Each one changed what the session that filed it
-        // concluded, and the order the skill had before carries none.
+        // concluded, and the order the skill had before has none.
         self::assertStringContainsString('check that blocker against what the branch has today', $skill);
         self::assertStringContainsString(
             'The argument for a bugfix is an inconsistency inside one version',
@@ -2518,7 +2518,7 @@ final class SkillTest extends TestCase
     /**
      * The scope half of the same assessment. `R-SKL-016` has the notes read for
      * the status, the relations and the maintainer's reason. The list of what
-     * the issue requires is the fourth thing they carry (`D-SKL-075`).
+     * the issue requires is the fourth thing they contain (`D-SKL-075`).
      */
     #[Requirement('R-SKL-027')]
     #[Decision('D-SKL-075')]
@@ -2609,7 +2609,7 @@ final class SkillTest extends TestCase
      */
     #[Decision('D-SKL-098')]
     #[Test]
-    public function aFinalReviewAfterAnEarlierOneIsOwedWholeWithoutAReload(): void
+    public function aFinalReviewAfterAnEarlierOneNeedsWholeWithoutAReload(): void
     {
         $skill = self::flat((string) file_get_contents(
             Paths::root() . '/skills/typo3-core-patch-development/SKILL.md',
@@ -2624,18 +2624,18 @@ final class SkillTest extends TestCase
 
     /**
      * The same section read for the other direction. `R-SKL-027` covers the
-     * patch to the list its issue already carries. This one is for the list the
+     * patch to the list its issue already contains. This one is for the list the
      * request grows once the patch is under way (`D-SKL-079`).
      */
     #[Requirement('R-SKL-028')]
     #[Decision('D-SKL-079')]
     #[Test]
-    public function aWidenedRequestReEstablishesWhatThePatchIsAndWhatItOwes(): void
+    public function aWidenedRequestReEstablishesWhatThePatchIsAndWhatItNeeds(): void
     {
         // Forge #93177 with this skill active. A task that grew eight times,
         // four fresh derivations of its own scope, and two rounds of
         // client-side work plus a changelog entry thrown away. Both rules that
-        // would have carried it are here and both stand for the assessment
+        // would have contained it are here and both count for the assessment
         // (`feedback/2026-08-24-225243`).
         $skill = self::flat((string) file_get_contents(
             Paths::root() . '/skills/typo3-core-patch-development/SKILL.md',
@@ -2701,7 +2701,7 @@ final class SkillTest extends TestCase
 
         self::assertStringContainsString('A review ends each point in one of three ways', $checklist);
         self::assertStringContainsString('each one names its source', $checklist);
-        // Unassessed is the cheaper honest answer and costs the same line,
+        // Unassessed is the simpler honest answer and costs the same line,
         // which is what keeps a fabricated answer away from the demand.
         self::assertStringContainsString('Where you did not read a surface, mark it unassessed', $checklist);
         // The clean verdict in the rubric stands under the same bar as a
@@ -2719,7 +2719,7 @@ final class SkillTest extends TestCase
     {
         // The surface had a name for two things and a list of one. Every item
         // under **Documentation and changelog** was the changelog's. So a
-        // session that disposed of it found no manual in it and no lookup with
+        // session that dealt with it found no manual in it and no lookup with
         // one. It shipped the claim that a stdWrap property's page lives
         // outside the repository as the reason nothing was due. The page is one
         // call away (`D-SKL-030`).
@@ -2746,8 +2746,8 @@ final class SkillTest extends TestCase
             'A review said the text lived elsewhere and concluded that the patch needed no documentation change',
             $skill,
         );
-        // The obligation itself stays with the document that owns it, so the
-        // skill routes to it instead of restating what a patch owes a manual.
+        // The obligation itself stays with the document that covers it, so the
+        // skill routes to it instead of restating what a patch must give a manual.
         self::assertStringContainsString('`typo3_rule_lookup` asked for `documentation`', $skill);
     }
 
@@ -2836,7 +2836,7 @@ final class SkillTest extends TestCase
         // in the other. The step already said the comments can be product
         // judgement and the session read it. So the addition stands the way
         // `D-SKL-009` covers a rule that gets read and not followed. An act with
-        // an object, which produces something the assessment carries.
+        // an object, which produces something the assessment contains.
         $skill = (string) preg_replace('/\s+/', ' ', (string) file_get_contents(
             Paths::root() . '/skills/typo3-core-patch-development/SKILL.md',
         ));
@@ -2950,7 +2950,7 @@ final class SkillTest extends TestCase
             // The assertions that run over the directory rather than over one
             // named skill are exactly the ones that contain a later skill. Its
             // author never sees them. That is why they are the ones the page
-            // has to carry.
+            // has to contain.
             if (!str_contains($body, 'self::skills()') && !str_contains($body, 'self::ROUTING_SKILLS')) {
                 continue;
             }
@@ -2999,7 +2999,7 @@ final class SkillTest extends TestCase
      *
      * It comes out of parsed front matter rather than a match in the file,
      * because a field a reader cannot parse says nothing to anybody. Three
-     * descriptions carried an unquoted `: ` and broke the whole block for every
+     * descriptions contained an unquoted `: ` and broke the whole block for every
      * reader but this repository's own patterns.
      */
     #[Test]
@@ -3027,13 +3027,13 @@ final class SkillTest extends TestCase
             self::assertStringContainsString(
                 'references/base.md',
                 $compatibility,
-                $name . ' leaves out the file a copied tree does not carry',
+                $name . ' leaves out the file a copied tree does not contain',
             );
         }
     }
 
     /**
-     * The front matter carries the standard's fields and nothing else.
+     * The front matter contains the standard's fields and nothing else.
      *
      * `ALLOWED_FIELDS` in the reference validator is exactly `name`,
      * `description`, `license`, `compatibility`, `metadata` and
@@ -3056,7 +3056,7 @@ final class SkillTest extends TestCase
             self::assertSame(
                 [],
                 array_diff(array_keys($matter), $defined),
-                $name . ' carries a field the standard does not define',
+                $name . ' has a field the standard does not define',
             );
 
             // The one field the standard leaves open is a map of strings, so a
@@ -3109,12 +3109,13 @@ final class SkillTest extends TestCase
     /**
      * `skills/base.md` is the shared start of a task, and nothing is the shared
      * end. What is true wherever a workflow closes, the stop at a vulnerability,
-     * the form of a report, stands in each body that needs it. Two copies are
-     * cheaper than every other skill that pays for a rule that is true for two. A
-     * third is where that is no longer true and the paragraph gets a home —
+     * the form of a report, is in each body that needs it. Two copies are
+     * less work than every other skill that spends words on a rule that is true
+     * for two. A third is where that is no longer true and the paragraph gets
+     * a home —
      * `D-SKL-088`.
      *
-     * The pointer at the base stays out, because every skill carries it by
+     * The pointer at the base stays out, because every skill has it by
      * contract.
      */
     #[Decision('D-SKL-088')]
@@ -3136,7 +3137,7 @@ final class SkillTest extends TestCase
             self::assertLessThan(
                 3,
                 count($names),
-                'the same paragraph stands in ' . implode(', ', $names) . ': ' . substr($paragraph, 0, 80),
+                'the same paragraph is in ' . implode(', ', $names) . ': ' . substr($paragraph, 0, 80),
             );
         }
     }
@@ -3144,7 +3145,7 @@ final class SkillTest extends TestCase
     /**
      * A skill exists for its readers as soon as its directory does.
      *
-     * `Installer` carried a list of the published names once, and a declaration
+     * `Installer` had a list of the published names once, and a declaration
      * in each file containing one back after that. Both are a second place one
      * fact lives, and both disagree in the direction nobody notices. A workflow
      * nobody can load, or one out in public while it reads as unfinished. This
@@ -3154,7 +3155,7 @@ final class SkillTest extends TestCase
      * The review reads the stack before it calls a shape a defect.
      *
      * The change above one change refuted four structural findings on it, and
-     * the checklist is where a finding meets what it owes — `D-SKL-090`. The
+     * the checklist is where a finding meets what it must do — `D-SKL-090`. The
      * patch is still rated on its own, which is the half the first draft of
      * this got wrong.
      */
@@ -3185,12 +3186,12 @@ final class SkillTest extends TestCase
      * read as somebody else's work. The body that covers it never loads. This
      * is the one collision with a measurement. The shape it stands for is in
      * the author contract rather than assertable over the directory. Which
-     * sides a skill owns is not in the file.
+     * sides a skill covers is not in the file.
      */
     #[Decision('D-SKL-024')]
     #[Requirement('R-SKL-010')]
     #[Test]
-    public function aBackendPreviewTaskMatchesTheSkillThatOwnsTheElement(): void
+    public function aBackendPreviewTaskMatchesTheSkillThatCoversTheElement(): void
     {
         // A session in `site-new` wrote a custom backend preview for a content
         // element on 2026-08-01. It activated no skill and called no tool, and
@@ -3208,7 +3209,7 @@ final class SkillTest extends TestCase
         self::assertStringContainsString('page module', $element);
 
         // And the other half of the collision: the module skill claimed the
-        // whole backend and owns one room of it.
+        // whole backend and covers one room of it.
         $module = self::description('typo3-backend-module-development');
         self::assertStringNotContainsString('other TYPO3 backend UI work', $module);
         self::assertStringContainsString('is not a module', $module);
@@ -3235,7 +3236,7 @@ final class SkillTest extends TestCase
      */
     #[Decision('D-SKL-024')]
     #[Test]
-    public function aWorktreeTaskMatchesTheSkillThatOwnsTheCheckout(): void
+    public function aWorktreeTaskMatchesTheSkillThatCoversTheCheckout(): void
     {
         $checkout = self::description('typo3-core-patch-checkout');
         self::assertStringContainsString('git worktree beside it', $checkout);
@@ -3271,11 +3272,11 @@ final class SkillTest extends TestCase
         self::assertStringContainsString('## Your own chain, with its content unchanged', $body);
         self::assertStringContainsString('three steps fall away: the ask, the comment on the change, and the stop', $body);
         // The two a session skipped although the base and the development
-        // skill owe them: the sweep and the checks on the new base.
+        // skill must give them: the sweep and the checks on the new base.
         self::assertStringContainsString('**The deprecation sweep** of the base order', $body);
         self::assertStringContainsString('**The checks on the new base.**', $body);
 
-        // The owner rule is true for one change as for a chain, so it stands in
+        // The owner rule is true for one change as for a chain, so it is in
         // the checklist, per stop rule.
         $checklist = self::flat((string) file_get_contents(
             Paths::root() . '/skills/typo3-core-patch-checkout/references/checklist.md',
@@ -3294,7 +3295,7 @@ final class SkillTest extends TestCase
      *
      * The four stand together because they were one gap seen from four places.
      * The way in, the precondition that read the local work as an obstacle, the
-     * file rule the carry needs. And the end the mandatory undo allowed for
+     * file rule the cherry-pick needs. And the end the mandatory undo allowed for
      * nowhere. A route whose checklist still forbids it is the same
      * contradiction in a longer file.
      */
@@ -3330,7 +3331,7 @@ final class SkillTest extends TestCase
     /**
      * The same mechanism a third time, and the premise rather than a step
      * clause — `D-SKL-061`. So this test checks both halves too: the premise a defect
-     * inside a declared range meets, and the step the body owes it once it did.
+     * inside a declared range meets, and the step the body must give it once it did.
      */
     #[Requirement('R-SKL-007')]
     #[Decision('D-SKL-061')]
@@ -3362,7 +3363,7 @@ final class SkillTest extends TestCase
      */
     #[Decision('D-SKL-076')]
     #[Test]
-    public function aBacklogSearchMatchesTheSkillThatOwnsTheCandidates(): void
+    public function aBacklogSearchMatchesTheSkillThatCoversTheCandidates(): void
     {
         $triage = self::description('typo3-core-issue-triage');
         self::assertStringContainsString('backlog', $triage);
@@ -3397,7 +3398,7 @@ final class SkillTest extends TestCase
      * The same request in the words a contributor uses for the tracker, which
      * has two gates to clear rather than one.
      *
-     * `Scope::CORE_WORK` carried the word with a space at the end, so "from
+     * `Scope::CORE_WORK` contained the word with a space at the end, so "from
      * Forge," was no core work at all. The needle was a weak one, which names
      * no skill (`D-SKL-023`). What routes it is work taken off the tracker
      * rather than a name for it. Bare `forge` in `match` reads an issue
@@ -3461,7 +3462,7 @@ final class SkillTest extends TestCase
         }
 
         // And the answer claims nothing outside the core, where which workflow
-        // owns a change to a package depends on what the package is.
+        // answers for a change to a package depends on what the package is.
         self::assertSame([], Registry::call('typo3_task_guide', [
             'task' => 'add the missing language parameter to getMovedRecordsFromPages',
             'changeType' => 'bugfix',
@@ -3473,14 +3474,14 @@ final class SkillTest extends TestCase
      * The same request when it says what it is going to do with the issue.
      *
      * "Please find 1 old forge issue and fix it" reached neither skill. The
-     * needles that carry the tracker were weak. The one brief on that list that
+     * needles that name the tracker were weak. The one brief on that list that
      * did match, `D-SKL-078`'s own worked example, came back as work that
-     * changes nothing. It dropped the six items a patch owes, the commit
+     * changes nothing. It dropped the six items a patch needs, the commit
      * message among them (`D-SKL-081`).
      */
     #[Decision('D-SKL-081')]
     #[Test]
-    public function aBriefThatTriagesAndThenFixesCarriesBothWorkflows(): void
+    public function aBriefThatTriagesAndThenFixesHasBothWorkflows(): void
     {
         $spanning = Registry::call('typo3_task_guide', [
             'task' => 'please find 1 old forge issue and fix it',
@@ -3493,7 +3494,7 @@ final class SkillTest extends TestCase
             $spanning->data['skills'],
         );
 
-        // The preposition is the caller's and the needle list carries four of
+        // The preposition is the caller's and the needle list contains four of
         // them now. `feedback/2026-08-27-145332` wrote "in forge" and reached
         // the patch skill alone, having triaged seven issues by hand.
         self::assertSame(
@@ -3512,8 +3513,8 @@ final class SkillTest extends TestCase
         foreach ([
             'Keep the patch focused on the stated task.',
             'Add or update the narrowest useful test coverage.',
-        ] as $owed) {
-            self::assertContains($owed, $spanning->data['checklist'], 'the brief dropped what the change owes');
+        ] as $expected) {
+            self::assertContains($expected, $spanning->data['checklist'], 'the brief dropped what the change needs');
         }
         self::assertStringContainsString(
             'Write the commit message with typo3_commit_message_guide',
@@ -3568,7 +3569,7 @@ final class SkillTest extends TestCase
         // where it goes — which is what the refusal did.
         self::assertStringContainsString('typo3-core-patch-development', $triage);
 
-        // The body owes the same crossing at the moment it happens, or the
+        // The body must give the same crossing at the moment it happens, or the
         // description promises a handover the file does not perform.
         $body = self::flat((string) file_get_contents(
             Paths::root() . '/skills/typo3-core-issue-triage/SKILL.md',
@@ -3610,7 +3611,7 @@ final class SkillTest extends TestCase
         ])->data;
 
         $checklist = implode("\n", $bugfix['checklist']);
-        self::assertStringContainsString('A bugfix owes a changelog entry only where', $checklist);
+        self::assertStringContainsString('A bugfix needs a changelog entry only where', $checklist);
         self::assertStringContainsString('core/contribution/changelog', $checklist);
         self::assertContains('typo3_commit_message_guide', array_column($bugfix['nextTools'], 'tool'));
 
@@ -3681,7 +3682,7 @@ final class SkillTest extends TestCase
                 }
             }
         }
-        self::assertNotSame([], $named, 'no task routes to the skill that owns it');
+        self::assertNotSame([], $named, 'no task routes to the skill that covers it');
 
         foreach ($named as [$intent, $skill]) {
             self::assertContains(
@@ -3699,7 +3700,7 @@ final class SkillTest extends TestCase
      * (`D-SKL-038`). `typo3_feedback_record` names one as the example a session
      * reports a skill by. Both are prose in a class, and a skill under a new
      * name leaves them to point at nothing. Read off the source rather than off
-     * a rendered answer. The answers that carry them are a review server away,
+     * a rendered answer. The answers that contain them are a review server away,
      * and an offline suite would scan nothing.
      */
     #[Test]
@@ -3735,14 +3736,14 @@ final class SkillTest extends TestCase
      * The call that showed the hole, with the session's own arguments.
      *
      * Two things had to be true for it to answer `typo3-extension-health`. No
-     * intent named `typo3-core-issue-triage`, and the task carried none of the
+     * intent named `typo3-core-issue-triage`, and the task contained none of the
      * markers that say core. So every intent that did match answered with its
      * extension side (`D-SKL-023`). The task names the core as a tracker rather
      * than as a patch, which is what work ending before a patch does.
      */
     #[Requirement('R-SKL-019')]
     #[Test]
-    public function aCoreTriageReachesTheSkillThatOwnsItWithoutNamingAPath(): void
+    public function aCoreTriageReachesTheSkillThatCoversItWithoutNamingAPath(): void
     {
         $answer = Registry::call('typo3_task_guide', [
             'task' => 'Triage an old open core bug report: establish whether it still reproduces against this checkout',
@@ -3889,7 +3890,7 @@ final class SkillTest extends TestCase
 
     #[Decision('D-SKL-052')]
     #[Test]
-    public function noSkillKeepsASecondCopyOfWhatAToolOwns(): void
+    public function noSkillKeepsASecondCopyOfWhatAToolCovers(): void
     {
         foreach (self::skills() as $name => $skill) {
             self::assertStringContainsString('Keep this skill as routing', self::flat($skill), $name);
@@ -3897,7 +3898,7 @@ final class SkillTest extends TestCase
             // fact nobody can ask again when the installation is a different
             // one. No answer says it came from here.
             self::assertDoesNotMatchRegularExpression('/TYPO3 v?\d+/', $skill, $name);
-            self::assertStringNotContainsString('<core:', $skill, $name . ' carries backend markup');
+            self::assertStringNotContainsString('<core:', $skill, $name . ' contains backend markup');
             // The other two kinds a body can stand under — D-SKL-052. An
             // environment variable is what a session that has just looked the
             // set up writes in beside the hint that names them. A package name
@@ -3906,12 +3907,12 @@ final class SkillTest extends TestCase
             self::assertDoesNotMatchRegularExpression(
                 '/TYPO3_[A-Z_]+/',
                 $skill,
-                $name . ' names an environment variable rather than the hint that owns the set',
+                $name . ' names an environment variable rather than the hint that covers the set',
             );
             self::assertDoesNotMatchRegularExpression(
                 '#\btypo3/[a-z0-9-]+#',
                 $skill,
-                $name . ' names a package every task then carries',
+                $name . ' names a package every task then contains',
             );
         }
     }
@@ -3943,7 +3944,7 @@ final class SkillTest extends TestCase
     }
 
     /**
-     * A skill names the tool that owns each fact, in the order the work needs
+     * A skill names the tool that answers each fact, in the order the work needs
      * them. It does not restate what the tool answers — `D-SKL-046`,
      * `D-SKL-055`, `D-SKL-021`.
      */
@@ -3980,7 +3981,7 @@ final class SkillTest extends TestCase
      * what the orientation would add. `ROUTING_SKILLS` went on to name the
      * tool, and the very sentence that tells the caller to skip it satisfied
      * it. What separates the two is the construct and not the prose around it.
-     * A discharge names what answers instead, in the words `DISCHARGE` carries,
+     * A discharge names what answers instead, in the words `DISCHARGE` contains,
      * the active form since `D-DOC-070`, "X discharges `Y`". A route is any
      * other mention — `D-SKL-055`.
      */
@@ -4020,8 +4021,8 @@ final class SkillTest extends TestCase
 
     /**
      * Judgment is what a checklist is for, and it is also the thing a skill
-     * grows a body around. The ones that carry it keep it beside them rather
-     * than in the instruction every session pays for.
+     * grows a body around. The ones that contain it keep it beside them rather
+     * than in the instruction every session reads.
      *
      * The ones without one are construction, and each hands what it would
      * otherwise judge to the evidence or to the checklist one directory away.
@@ -4118,7 +4119,7 @@ final class SkillTest extends TestCase
         // the suite a repository does not have yet.
         self::assertStringContainsString('in an installation that already contains the content', $skill);
         self::assertStringContainsString('a repository that has no browser suite yet', $skill);
-        // Only the second crosses a boundary, and the skill that owns the
+        // Only the second crosses a boundary, and the skill that covers the
         // infrastructure stands named where the cross is — `R-SKL-003`.
         self::assertStringContainsString('`typo3-extension-testing` establishes that suite', $skill);
 
@@ -4211,7 +4212,7 @@ final class SkillTest extends TestCase
 
         // The expectation names its tools, or "establish static analysis" is
         // advice the reader still has to source. They sit in the reference
-        // rather than in the skill. A name every session carries is a name
+        // rather than in the skill. A name every session contains is a name
         // nobody can ask again, and a task that needs this list reads it once.
         foreach (['phpstan/phpstan', 'php-cs-fixer', 'typo3/coding-standards', 'phplint', 'typoscript-lint', 'composer validate', 'eslint', 'stylelint'] as $tool) {
             self::assertStringContainsString($tool, $guidance, $tool . ' is not named where a project without a check starts');
@@ -4219,7 +4220,7 @@ final class SkillTest extends TestCase
         // A package name in a published skill is the one thing no release of
         // this server corrects. The analyser extension for TYPO3 is where that
         // bites. The core runs phpstan on itself without one, because
-        // makeInstance() carries the @template annotation that used to be the
+        // makeInstance() has the @template annotation that used to be the
         // extension's job. Checked on 12.4, 13.4, 14.3 and main.
         self::assertStringNotContainsString('saschaegerer', $guidance);
         self::assertStringContainsString('still maintained before you add', $guidance);
@@ -4372,10 +4373,10 @@ final class SkillTest extends TestCase
      * session read them. The two projects are the two shapes this test checks the
      * skill to. One repository had no installation and had to produce one, the
      * other declared its own environment and had to boot it. A skill that
-     * carries only the first sends the second back to the patch workflow.
+     * has only the first sends the second back to the patch workflow.
      *
      * A third declared an environment and no procedure at all. So the fork asks
-     * which procedure the repository declares, and what the last section owes
+     * which procedure the repository declares, and what the last section must give
      * follows what the install left the repository with. Both discriminants are
      * words and nothing else, which is why this test checks them — `D-SKL-056`,
      * `D-KNW-105`.
@@ -4432,7 +4433,7 @@ final class SkillTest extends TestCase
         // Stated in the fork and not in a section of its own, which is what the
         // file's size is paid with — `D-SKL-052`.
         $third = strpos($flat, 'One that declares an environment and no procedure is both');
-        self::assertNotFalse($third, 'the fork carries no shape for a repository that declares only an environment');
+        self::assertNotFalse($third, 'the fork has no shape for a repository that declares only an environment');
         self::assertLessThan(
             (int) strpos($flat, '## 3. Boot what the repository declares'),
             $third,
@@ -4458,8 +4459,8 @@ final class SkillTest extends TestCase
 
         // The environment that generates settings knows only the services it
         // provides itself, which is the collision `162858` paid a debugging
-        // cycle for. The hint owns the boundary; this owns the case.
-        // The case is rare, so it stands in a reference the create branch
+        // cycle for. The hint covers the boundary; this covers the case.
+        // The case is rare, so it is in a reference the create branch
         // names with its trigger — `D-SKL-112`.
         self::assertStringContainsString('id=project-configuration-files', $skill);
         self::assertStringContainsString('[references/generated-settings.md](references/generated-settings.md)', $skill);
@@ -4471,9 +4472,9 @@ final class SkillTest extends TestCase
         );
 
         // Step 1 names the two sources that answer before anything exists, and
-        // neither is the installation. The hint that owns the installer keys,
+        // neither is the installation. The hint that covers the installer keys,
         // and Composer for its own plugin allowance. What it named before was
-        // the manual, which carries none of the keys at 14.3. And the installer
+        // the manual, which has none of the keys at 14.3. And the installer
         // package the manifest under construction pulls in — D-SKL-047.
         self::assertMatchesRegularExpression(
             '/`id=extension-repository-installation` for \w/',
@@ -4485,7 +4486,7 @@ final class SkillTest extends TestCase
         self::assertStringContainsString('the installation itself answers nothing at this step', $flat);
 
         // Step 2 is where the interpreter gets its decision and nothing later
-        // asks again. So the step that declares the container carries the
+        // asks again. So the step that declares the container contains the
         // lookup rather than leaves the number to whatever the machine has —
         // `R-KNW-072`.
         self::assertMatchesRegularExpression(
@@ -4497,7 +4498,7 @@ final class SkillTest extends TestCase
 
         // Step 5 names two ids, and `211118` fetched one. The shared clause
         // described only the first, so the step read as discharged once that
-        // answer landed. Each id carries what it alone answers — D-SKL-044.
+        // answer landed. Each id contains what it alone answers — D-SKL-044.
         foreach (['project-configuration-files', 'project-build-and-scripts'] as $hint) {
             self::assertMatchesRegularExpression(
                 '/`id=' . preg_quote($hint, '/') . '` for \w/',
@@ -4552,7 +4553,7 @@ final class SkillTest extends TestCase
         self::assertNotNull(Hints::byId('installation-exception-output'));
         self::assertStringContainsString('the codes it shows and never writes at all', $flat);
 
-        // What the last section owes comes off the repository and not off the
+        // What the last section must give comes off the repository and not off the
         // session. `070448` authored every step and committed nothing. So the
         // re-run would have destroyed the installation it had just built, and
         // the message had no subject — `D-SKL-056`.
@@ -4610,7 +4611,7 @@ final class SkillTest extends TestCase
     }
 
     /**
-     * The step that runs a declared clone up names the document that carries
+     * The step that runs a declared clone up names the document that contains
      * the run, in the form `D-SKL-045` set. The id, and what it alone answers.
      *
      * `070538` read the guides list and found no installation entry among the
@@ -4620,7 +4621,7 @@ final class SkillTest extends TestCase
      */
     #[Decision('D-KNW-095')]
     #[Test]
-    public function theBootStepNamesTheGuideThatCarriesTheRun(): void
+    public function theBootStepNamesTheGuideThatContainsTheRun(): void
     {
         $skill = self::flat((string) file_get_contents(
             Paths::root() . '/skills/typo3-development-installation/SKILL.md',
@@ -4642,7 +4643,7 @@ final class SkillTest extends TestCase
      * 14.3.6 installation ran the console's own help instead
      * (`feedback/2026-08-18-070611`). `--distribution` came back marked as
      * disabled, which is a fact about that installation and no version-bound
-     * page carries it — `D-SKL-057` has the source line. This test checks both
+     * page contains it — `D-SKL-057` has the source line. This test checks both
      * halves, because a step routed back to one source is what that entry
      * split.
      *
@@ -4874,7 +4875,7 @@ final class SkillTest extends TestCase
         );
 
         // SKILL-11 asks that the reader can price the rest before asking for
-        // it, so the unrequested row carries what a review of it would read.
+        // it, so the unrequested row contains what a review of it would read.
         self::assertStringContainsString(
             'That line says what a review of the surface would read',
             self::flat($skill),
@@ -4909,13 +4910,13 @@ final class SkillTest extends TestCase
     /**
      * `R-SKL-025`. A v14 release audit mapped 23 open pull requests against its
      * 17 items and told the maintainer that nobody had touched item 2. Thirteen
-     * branches had gone up without a pull request, and one of them carried item
+     * branches had gone up without a pull request, and one of them contained item
      * 2 already fixed. The list is the thing that gets agreed, so the answer
      * sits on the item and before the item shows.
      */
     #[Requirement('R-SKL-025')]
     #[Test]
-    public function anAuditsListSaysWhatTheRepositoryAlreadyCarriesUnmerged(): void
+    public function anAuditsListSaysWhatTheRepositoryAlreadyContainsUnmerged(): void
     {
         $skill = (string) file_get_contents(
             Paths::root() . '/skills/typo3-extension-health/SKILL.md',
@@ -4939,7 +4940,7 @@ final class SkillTest extends TestCase
             self::assertStringContainsString($state, $skill, 'the item cannot come back ' . $state);
         }
 
-        // The method, measured on 2026-08-21 against a fixture carrying a
+        // The method, measured on 2026-08-21 against a fixture with a
         // squash-merged, a rebase-merged and a partly landed branch. Only the
         // empty answer settles anything. A branch whose fix landed and whose
         // files the base edited afterwards diffs exactly like an open one. That
@@ -4954,7 +4955,7 @@ final class SkillTest extends TestCase
             $flat,
         );
 
-        // The forge half is no assumption, and the git half does not stand in
+        // The forge half is no assumption, and the git half does not rest on
         // for it. A pull request from a fork is in no branch listing.
         self::assertStringContainsString('reachable only through the forge', $flat);
         self::assertStringContainsString('Assume none of the three', $flat);
@@ -5054,7 +5055,7 @@ final class SkillTest extends TestCase
      * ownership. A session read each and then did the successor's work itself
      * (`D-SKL-022`). A skill closed on an imperative that named three
      * successors and none of the three fired (`D-SKL-053`), so the imperative
-     * is not the property. What the two crossings that fired carry beside it is
+     * is not the property. What the two crossings that fired contain beside it is
      * the moment, and every crossing here stands at the point it happens. That
      * the moment is the right one is a read of the workflow rather than a
      * property of a file.
@@ -5063,7 +5064,7 @@ final class SkillTest extends TestCase
     #[Requirement('R-SKL-018')]
     #[Decision('D-SKL-053')]
     #[Test]
-    public function aSkillThatHandsOverSaysToInvokeTheSuccessor(): void
+    public function aSkillThatPassesOnSaysToInvokeTheSuccessor(): void
     {
         $crossings = [
             'typo3-core-issue-triage' => ['typo3-core-patch-development'],
@@ -5078,9 +5079,9 @@ final class SkillTest extends TestCase
             // containing these two skills and opened it for none of them.
             'typo3-core-patch-development' => ['typo3-core-patch-review', 'typo3-core-patch-checkout'],
             // The way back out of the fourth way in — `D-KNW-129`. The workflow
-            // that owns the amend pushes a patch set carried onto somebody
+            // that amends pushes a patch set moved onto somebody
             // else's change. The checkout skill had no crossing at all until
-            // the case it hands over existed.
+            // the case it passes on existed.
             'typo3-core-patch-checkout' => ['typo3-core-patch-development'],
             // The fourth is the one the count decides. A table an editor
             // maintains at four figures is a module rather than a record list,
@@ -5148,7 +5149,7 @@ final class SkillTest extends TestCase
             self::assertMatchesRegularExpression(
                 '/[Ii]nvoke the (skill|workflow) that (owns|covers)/',
                 self::flat((string) file_get_contents(Paths::root() . '/skills/' . $name . '/SKILL.md')),
-                $name . ' hands over to an owner it decides per case and does not say to invoke it',
+                $name . ' passes on to an owner it decides per case and does not say to invoke it',
             );
         }
 
@@ -5156,7 +5157,7 @@ final class SkillTest extends TestCase
         // contain. The last paragraph is where a session leaves a workflow. A
         // crossing that stands only there is the sentence three sessions read
         // and did not act on. The ownership paragraph stays — it is what tells
-        // a reader where the boundary is — and it carries no instruction. Both
+        // a reader where the boundary is — and it gives no instruction. Both
         // verbs, because a read for one had the crossing where its author
         // happened to pick that word. `typo3-development-installation` closed
         // on "activate it" and passed this until `074245` reported the
@@ -5192,7 +5193,7 @@ final class SkillTest extends TestCase
      *
      * Three, and each with the argument the review has just established. The
      * successor's own step 1 already says to work through the base, and what
-     * that sentence cannot carry is which arguments changed at the crossing.
+     * that sentence cannot contain is which arguments changed at the crossing.
      */
     #[Decision('D-SKL-072')]
     #[Test]
@@ -5240,7 +5241,7 @@ final class SkillTest extends TestCase
      * So the act stands named beside it. The first edit to a file meant to
      * survive is observable from inside the session, where a sentence to
      * recognise is not. The probe is what that act is not. The boundary between
-     * them stands in the verification section, which the crossing points at
+     * them is in the verification section, which the crossing points at
      * rather than copies.
      */
     #[Decision('D-SKL-077')]
@@ -5263,7 +5264,7 @@ final class SkillTest extends TestCase
             'the crossing names the act without telling a scratch probe from it',
         );
 
-        // Pointed at, not copied: what a probe owes is the verification
+        // Pointed at, not copied: what a probe must do is the verification
         // section's, and a second copy of it here is the one that goes stale.
         self::assertStringContainsString(
             'you verify the restoration rather than assume it',
@@ -5420,7 +5421,7 @@ final class SkillTest extends TestCase
         self::assertStringContainsString('references/base.md', $readme);
 
         // And what the sentence rests on: the file it says is missing is one
-        // the installer writes rather than one the directory carries.
+        // the installer writes rather than one the directory contains.
         self::assertFileDoesNotExist(Paths::root() . '/skills/typo3-core-patch-review/references/base.md');
         self::assertFileExists(Paths::root() . '/skills/base.md');
     }

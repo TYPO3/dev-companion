@@ -10,7 +10,7 @@ coveredBy:
 
 # D-GUI-017 — An issue the caller passed is written in either workflow
 
-**`Resolves:` and `Related:` carry the issues a call passed in either workflow,
+**`Resolves:` and `Related:` name the issues a call passed in either workflow,
 and the wording says so.**
 
 `D-GUI-010` measured the disagreement. A `project` call with `issue` returns a
@@ -22,7 +22,7 @@ committed without one.
 ## Evidence
 
 - The trailer names are not the core's. `typo3/testing-framework` lives on
-  GitHub with its issues there, and its history carries 74 `Resolves:` and 24
+  GitHub with its issues there, and its history has 74 `Resolves:` and 24
   `Related:` lines. `Resolves: #732` is in the newest of them, beside 9 `Fixes:`
   and 4 `Closes:`. Counted on 2026-08-21 in `.checkouts/testing-framework/main`.
 - `Resolves: #348` is GitHub's own close form. GitHub documents `close`, `fix`

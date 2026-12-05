@@ -30,7 +30,7 @@ the two tools take one artefact apart along one line.
 - `std:doc` is the one that does not. `t3coreapi:ApiOverview/Assets/Index` is
   404, and so are `t3coreapi:404` and `t3coreapi:Index`, which are the only two
   single-segment page names of that manual no other role shadows. 971 of the 975
-  page names carry a `/`.
+  page names have a `/`.
 - The route is case-insensitive on both halves.
   `T3COREAPI:OPCACHE-SAVE-COMMENTS` and `t3coreapi:OpCache-Save-Comments` answer
   307 with the same URI as the lowercase spelling. `t3coreapi:About` looks like
@@ -40,7 +40,7 @@ the two tools take one artefact apart along one line.
   `columns-onchange` is the `std:confval` the TCA reference declares, and
   `confval-columns-onchange` is a `std:label` of the same anchor. Each is a line
   of the inventory rather than a prefix somebody strips.
-- One name may carry more than one role at one target.
+- One name may have more than one role at one target.
   `typo3-cms-core-page-assetcollector` is `std:label` and `php:class` on
   `ApiOverview/Assets/Index.html`, which is one identifier and not two.
 - No URI in the three inventories read abbreviates itself with `$`, which
@@ -55,9 +55,9 @@ the two tools take one artefact apart along one line.
 - The `$` abbreviation stays as it is, on the same grounds `D-ANS-065` left it
   alone. Nothing in the corpus uses it, and a branch nothing takes is one
   nothing checks either.
-- An answer carries the roles rather than hides them. A name's registered role
-  says whether a link to it lands on a section, on a configuration value or on
-  API. A caller who chooses between two spellings has nothing else to choose on.
+- An answer has the roles rather than hides them. A name's registered role says
+  whether a link to it lands on a section, on a configuration value or on API. A
+  caller who chooses between two spellings has nothing else to choose on.
 - Where a target has a `std:confval`, that name is the one the answer prefers.
   The manual declares it and Sphinx generates the rest from its anchor.
 - The match ignores case, because the route does.

@@ -11,8 +11,8 @@ coveredBy:
 
 **The reads and the research a todo needs stand as a procedure page.**
 
-`bin/cli todo:next` prints the pointer to it with every todo it hands over
-rather than leaves it to a lookup.
+`bin/cli todo:next` prints the pointer to it with every todo it gives rather
+than leaves it to a lookup.
 
 Everything about the order of the work stood written and nothing about the work
 on one piece of it did. A session that gets one todo, printed as an imperative
@@ -50,11 +50,11 @@ recall.
   person asked can be out of answers too, and a session that has only "decide
   it" on the table will decide it. So the todo keeps its file, gains the
   question in the words it went out in and what the reads already established,
-  and moves last. Last rather than down, because `next` hands over the first
-  queued todo and has no notion of blocked. One left in place goes to every
-  session after this one, which is a queue that does not move at all. Nothing
-  new checks either half. It is the rule that already exists, a change of order
-  stands written before the work, applied to a todo that never started.
+  and moves last. Last rather than down, because `next` gives the first queued
+  todo and has no notion of blocked. One left in place goes to every session
+  after this one, which is a queue that does not move at all. Nothing new checks
+  either half. It is the rule that already exists, a change of order stands
+  written before the work, applied to a todo that never started.
 
 ## Assumed
 
@@ -92,5 +92,5 @@ recall.
 
 The second **Decided** is narrower now. A todo that no answer here can unblock
 leaves the queue instead of goes last, and says what it waits on. Going last
-stays what a merely unasked question earns. See
+stays what a merely unasked question needs. See
 [`D-FBK-009`](fbk-009-a-todo-nobody-can-start-waits-where-it-says-why.md).

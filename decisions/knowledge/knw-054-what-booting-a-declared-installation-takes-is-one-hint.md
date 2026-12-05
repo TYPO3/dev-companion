@@ -38,12 +38,11 @@ of `feedback/2026-08-03-154508` was open behind that.
   `InstallUtility::updateDatabase()` on 12.4,
   `PackageActivationService::updateDatabase()` on 13.4, `PackageSetup` on 14.3
   and main, the same four actions in each. `hash`, `pages` and `rootline`
-  default to `Typo3DatabaseBackend`, so a dump carries them, and `cache:flush`
-  takes `--group system|pages|di` with `all` as the default.
-  `backend:user:create` reads the six `TYPO3_BE_USER_*` variables where the
-  option is absent and forces the password question even under
-  `--no-interaction`. It refuses a username that exists with exception
-  1670797516, deleted rows counted.
+  default to `Typo3DatabaseBackend`, so a dump has them, and `cache:flush` takes
+  `--group system|pages|di` with `all` as the default. `backend:user:create`
+  reads the six `TYPO3_BE_USER_*` variables where the option is absent and
+  forces the password question even under `--no-interaction`. It refuses a
+  username that exists with exception 1670797516, deleted rows counted.
   `SiteMatcher::getRouteCollectionForAllSites()` puts the base's host, scheme
   and port on the route, so a request on another host resolves to a `NullSite`.
   `VerifyHostHeader` throws 1396795884 above it. `LocalDriver` resolves
@@ -60,10 +59,10 @@ of `feedback/2026-08-03-154508` was open behind that.
 ## Decided
 
 - **One hint rather than a statement added to each of the five.** The subject is
-  a sequence. What the schema owes the code decides whether the cache flush is
-  worth anything, and the user step is what opens the site afterwards. Spread
-  over the install hints, a boot query would have to reach all five to get an
-  order, and it reaches none of them.
+  a sequence. What the schema requires of the code decides whether the cache
+  flush is worth anything, and the user step is what opens the site afterwards.
+  Spread over the install hints, a boot query would have to reach all five to
+  get an order, and it reaches none of them.
 - **Filed in `project.json`, with `scope: project`.** The repository that
   contains an installation is that file's subject, and
   `project-configuration-files` and `project-build-and-scripts` are the two

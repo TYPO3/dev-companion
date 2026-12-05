@@ -42,7 +42,7 @@ and used the console six, and was right to.
   the caller composed. That would be the first thing this server does that is
   neither a read nor the caller's own console.
 - That half goes to the maintainer rather than gets built or dropped quietly.
-  One session, one task shape: the corpus does not carry the weight to decide it
+  One session, one task shape: the corpus does not have the weight to decide it
   either way. `D-FBK-027`'s measure, what it takes off the caller, is six
   console runs in one session against a capability nothing else here has.
 

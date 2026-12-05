@@ -282,7 +282,7 @@ final class ScopeTest extends TestCase
 
     /**
      * Call 9 of the REVIEW-01 run of 2026-10-28, with its arguments. The word
-     * "sitepackage" in the task took the two project paths that carry no
+     * "sitepackage" in the task took the two project paths that have no
      * marker of their own — `D-SCO-017`.
      */
     #[Requirement('R-SCO-001')]
@@ -567,7 +567,7 @@ final class ScopeTest extends TestCase
         // client receives may rest on that.
         self::assertStringNotContainsString('typo3://', Coverage::instructions());
 
-        // Both names carry the entry, so taking either away drops it rather
+        // Both names have the entry, so taking either away drops it rather
         // than leaving half a route.
         putenv(ExcludedTools::VARIABLE . '=typo3_project_describe');
         self::assertStringNotContainsString('the whole procedure, not one fact', Coverage::instructions());
@@ -576,7 +576,7 @@ final class ScopeTest extends TestCase
     /**
      * A caller with two names that both take its question has the descriptions
      * and nothing else. The initialize index is six entries against a fixed
-     * budget and carries almost none of these tools.
+     * budget and has almost none of these tools.
      *
      * Which two are such a pair is a read rather than a property of the
      * declarations; `D-ANS-072` says what the measurement found against a
@@ -601,7 +601,7 @@ final class ScopeTest extends TestCase
     {
         // Both names read as "how does this codebase do X", and the session
         // that could not choose grepped its checkout instead. That is the pair
-        // behind `D-ANS-072`, and it carries most of the corpus.
+        // behind `D-ANS-072`, and it has most of the corpus.
         yield 'the convention lookup names the procedure lookup' => ['typo3_hint_lookup', 'typo3_rule_lookup'];
         yield 'the procedure lookup names the convention lookup' => ['typo3_rule_lookup', 'typo3_hint_lookup'];
 
@@ -807,7 +807,7 @@ final class ScopeTest extends TestCase
         self::assertStringNotContainsString($core, implode("\n", array_column($suites->data['suites'], 'command')));
 
         // The conventions transfer to both, the commands to one: a hint
-        // returned for the extension path carries no core check.
+        // returned for the extension path has no core check.
         $hints = Registry::call('typo3_hint_lookup', [
             'task' => 'fix the query that reads the events',
             'paths' => [$extension, $core],
@@ -882,7 +882,7 @@ final class ScopeTest extends TestCase
      * `typo3/sysext/` in the touched paths, and nothing else — the one signal
      * `D-AUD-001` names as the thing that would make the combining unnecessary.
      *
-     * Two-valued, because that is the whole of the claim: a path carries the
+     * Two-valued, because that is the whole of the claim: a path has the
      * marker or it does not. There is no third answer to be had from it, which
      * is the first of the two things the table below measures.
      */
@@ -1048,7 +1048,7 @@ final class ScopeTest extends TestCase
      * the same thing for the same reason, before there is a file to name at
      * all.
      *
-     * Two signals carry the rows. `Build/Scripts/` and `Build/Sources/` are the
+     * Two signals mark the rows. `Build/Scripts/` and `Build/Sources/` are the
      * core's layout where the manifest allows it to be the core. Every other
      * row is the installation, twice through a path it knows as a system
      * extension key, otherwise through the kind of checkout it is. So this is
@@ -1148,7 +1148,7 @@ final class ScopeTest extends TestCase
      * ordering — the installation is the weakest evidence there is, and the
      * text says nothing about where this patch goes.
      *
-     * What keeps it cheap is that nothing is withheld. Both Gerrit steps arrive
+     * What keeps it small is that nothing is withheld. Both Gerrit steps arrive
      * whole, each with a condition the contributor answers with no lookup. So
      * the cost is a prefix rather than a lookup.
      */
@@ -1183,7 +1183,7 @@ final class ScopeTest extends TestCase
     }
 
     /**
-     * The other half of what keeps it cheap: the condition is not something the
+     * The other half of what keeps it small: the condition is not something the
      * reader has to live with. Where nothing placed the work at all the brief
      * names the question it could not answer. A named path is what turns the
      * same words into a stated submission, which
@@ -1634,7 +1634,7 @@ final class ScopeTest extends TestCase
         // One session invented forty label keys and never called
         // typo3_label_lookup. The pointer was in the routing table and in the
         // hint, both read once, and the moment of need was hours later. The
-        // brief is what a caller comes back to, so it carries them.
+        // brief is what a caller comes back to, so it states them.
         $labels = Registry::call('typo3_task_guide', [
             'task' => 'Write the XLF language files for the sitepackage backend labels',
             'targetVersion' => '14',
@@ -1649,7 +1649,7 @@ final class ScopeTest extends TestCase
     }
 
     /**
-     * The brief carries the count where the count decides something.
+     * The brief gives the count where the count decides something.
      *
      * The tool shipped on 2026-09-01 named in `server-scope.json` and in no
      * intent. So `typo3_task_guide` routed to it from nothing, the two
@@ -1756,7 +1756,7 @@ final class ScopeTest extends TestCase
         self::assertSame([], $result->data['checks']);
         self::assertSame([], $result->data['testSuites']);
 
-        // What the answer used to hand over is four suites of a script the
+        // What the answer used to give is four suites of a script the
         // caller's repository does not have.
         $suites = Registry::call('typo3_test_run_guide', ['query' => 'the parser tests', 'paths' => $paths]);
         self::assertSame([], $suites->data['suites']);
@@ -1808,7 +1808,7 @@ final class ScopeTest extends TestCase
             array_column($result->data['nextTools'], 'tool'),
             'the suites it answers with are core commands, so it has nothing for these paths'
         );
-        // The rendered rules carry a route of their own, so the case reads the
+        // The rendered rules have a route of their own, so the case reads the
         // whole answer rather than the list.
         self::assertStringNotContainsString('typo3_test_run_guide', $result->text);
     }
@@ -1818,7 +1818,7 @@ final class ScopeTest extends TestCase
     #[Test]
     public function aRuleSectionOutsideTheCoreSaysWhereAConventionIsBound(): void
     {
-        // Every rendered section opens with what carries a range where it is
+        // Every rendered section opens with what has a range where it is
         // not the section's own. Half of that line was a core command.
         $result = Registry::call('typo3_rule_lookup', [
             'query' => 'how do I write tests for my site package extension',
@@ -1836,7 +1836,7 @@ final class ScopeTest extends TestCase
     {
         // The core workflow demands a Forge issue and a Releases: trailer, and
         // the deprecation intent routed it by name. A drop of that line has to
-        // leave the tool behind rather than take it. What carries the caller is
+        // leave the tool behind rather than take it. What guides the caller is
         // the generic candidate for the same tool, in the project words.
         $result = Registry::call('typo3_task_guide', [
             'task' => 'Deprecate the old renderer method and keep a fallback',
@@ -1895,7 +1895,7 @@ final class ScopeTest extends TestCase
     }
 
     /**
-     * `D-KNW-008`: routes cross the tool row. So the tool that owns a cell
+     * `D-KNW-008`: routes cross the tool row. So the tool that answers for a cell
      * names the ids of the others when the caller is not in its column.
      * `phpstan` and `cgl` are suites of this guide, which makes static analysis
      * one of the things an extension arrives here to ask for. Until this
@@ -1917,7 +1917,7 @@ final class ScopeTest extends TestCase
         self::assertStringContainsString('id=project-extension-tests', $result->text);
         self::assertStringContainsString('id=browser-tests', $result->text);
 
-        // And the id it hands over is one the corpus has, which is the half a
+        // And the id it gives is one the corpus has, which is the half a
         // sentence in this file cannot state for itself.
         self::assertNotNull(Hints::byId('extension-static-analysis'));
     }
@@ -1995,7 +1995,7 @@ final class ScopeTest extends TestCase
      * here at 0.508. The four sections `R-KNW-057` added about the Gerrit push
      * took it to 0.462 with no touch of the section it depends on. Coverage is
      * a share of the query's weight, and a term weighs by how few sections
-     * carry it. So anything added anywhere moves it — `D-ANS-040`.
+     * contain it. So anything added anywhere moves it — `D-ANS-040`.
      */
     #[Decision('D-ANS-040')]
     #[Test]
@@ -2071,7 +2071,7 @@ final class ScopeTest extends TestCase
     }
 
     /**
-     * The same obligation for the second resource family, and it carries more
+     * The same obligation for the second resource family, and it has more
      * here than it does for a document. What a skill is worth outside the core
      * comes off the coverage and nowhere else. So a published skill no topic
      * names goes out as core-only, to every extension author who picks it.
@@ -2260,7 +2260,7 @@ final class ScopeTest extends TestCase
 
     #[Requirement('R-ANS-002')]
     #[Test]
-    public function anUnanswerableLookupCarriesItsReasonInTheData(): void
+    public function anUnanswerableLookupGivesItsReasonInTheData(): void
     {
         Instance::discoverFrom(null);
         Typo3Cli::forget();

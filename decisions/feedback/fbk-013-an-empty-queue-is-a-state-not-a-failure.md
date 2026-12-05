@@ -64,19 +64,19 @@ finished the last todo. That is the one session that had done nothing wrong.
 - That fixtures in the real `todo/` are right. It is what `TodoTest` has done
   since claims existed. The properties under test, the order `todo:next` reads,
   a claim, a release, are properties of that directory. A temporary root is not
-  cheap here. `Paths::root()` comes from where the autoloader physically sits,
+  simple here. `Paths::root()` comes from where the autoloader physically sits,
   which is the same thing that made a shared `vendor/` impossible under
   `D-FBK-010`.
-- That the queue refills. An empty one hands over a sighting whose whole output
-  is new entries. 67 feedback awaited a judgement on this entry's day, so the
+- That the queue refills. An empty one gives a sighting whose whole output is
+  new entries. 67 feedback awaited a judgement on this entry's day, so the
   mechanism had plenty to work with. Nothing has yet run a session where it
   produced nothing.
 
 ## Wrong if
 
-- A fixture outlives its run and goes out as real work. It carries a marker and
-  an `#[After]` removes it, but a fatal error is not an `#[After]`. To
-  everything that reads `todo/` the file is an ordinary queued todo.
+- A fixture outlives its run and goes out as real work. It has a marker and an
+  `#[After]` removes it, but a fatal error is not an `#[After]`. To everything
+  that reads `todo/` the file is an ordinary queued todo.
 - The queue stays empty and nobody notices. Nothing fails on it now by design,
   and what says so instead are three commands a session has to run. That is
   exactly the argument the sighting-before-the-queue order lost under

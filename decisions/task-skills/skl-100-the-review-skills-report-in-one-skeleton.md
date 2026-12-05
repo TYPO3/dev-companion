@@ -33,12 +33,12 @@ and the fields of a finding.**
 
 ## Decided
 
-- **One skeleton, three files.** Each review skill carries
-  `references/report.md`, which the server already serves as a `typo3://skill`
-  reference. The *Report* section links it and keeps the reason for the order.
+- **One skeleton, three files.** Each review skill has `references/report.md`,
+  which the server already serves as a `typo3://skill` reference. The *Report*
+  section links it and keeps the reason for the order.
 - **The same in all three:** a head as a `Field | Value` table that ends on the
   verdict, then the severity headings. Then come *Checked and correct*, *Open*,
-  *Dropped*, *Verification*, *Surfaces* and *Not reached*. A finding carries
+  *Dropped*, *Verification*, *Surfaces* and *Not reached*. A finding has
   *Where*, *Observed*, *Rule*, *Consequence*, *Remediation* and *Evidence*.
 - **Each skill's own:** the fields of the head, the severity headings and one
   field of a finding. The patch reviews ask *Introduced*, and the audit asks
@@ -88,7 +88,7 @@ per head row and the audit's `Key`, `Checkout` and package rows followed. The
 fourth runs, against `49b0adbc`, each cited a rule known by its id alone, so the
 Rule clause says a name is no source. `REVIEW-02` still wrote a paragraph after
 the fence. So the maintainer chose the filled example on 2026-11-06, and each
-`report.md` carries one after its skeleton. The fifth `REVIEW-01` and
-`REVIEW-03` runs cited line numbers out of one output of several files. So a
-sixth rule ties a `<path>:<line>` to a read of that one file. `skills/base.md`
-says to read each file with a call of its own.
+`report.md` has one after its skeleton. The fifth `REVIEW-01` and `REVIEW-03`
+runs cited line numbers out of one output of several files. So a sixth rule ties
+a `<path>:<line>` to a read of that one file. `skills/base.md` says to read each
+file with a call of its own.

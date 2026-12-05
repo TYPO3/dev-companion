@@ -67,9 +67,9 @@ overwrite.
   untouched, and whether the database survives. Which checks are worth a second
   run there and which are version-independent, and what stays behind afterwards.
   Outside, unchanged: the developer's own installation and its upgrade, which
-  `installation-upgrade` carries. The API question, which `D-VER-007`'s page
+  `installation-upgrade` covers. The API question, which `D-VER-007`'s page
   settles by a read. The matrix declaration in CI, which
-  `typo3-extension-testing` owns.
+  `typo3-extension-testing` covers.
 - **The fallback half has an answer, trimmed rather than built twice.** The
   report asks that where the second major cannot run, the static argument
   declares itself unproven and says what it covers.
@@ -80,11 +80,11 @@ overwrite.
   for. A second clause for it would be one policy in two places.
 - **`typo3_project_describe` does not grow a read of CI.** The report asks it to
   report the workflow matrix beside `coreConstraint`, so a caller sees at once
-  whether anything covers a claimed major. What earns a tool is the round trips
-  it takes off the caller (`D-FBK-027`). `.github/workflows/` is a fact the
-  caller reads once from its own checkout with nothing in the way. `AGENTS.md`
-  names that as what does not earn one. The page tells the session to read it,
-  as its first question rather than a later one.
+  whether anything covers a claimed major. What justifies a tool is the round
+  trips it takes off the caller (`D-FBK-027`). `.github/workflows/` is a fact
+  the caller reads once from its own checkout with nothing in the way.
+  `AGENTS.md` names that as what does not justify one. The page tells the
+  session to read it, as its first question rather than a later one.
 - **Priority `normal`, set by arrival rather than by weight.** Two sessions from
   one checkout reached this within three hours and one of them shipped an
   unproven half, which is not `low`. One repository and one session series are
@@ -121,11 +121,11 @@ overwrite.
 
 ## Confirmed on `2026-08-18`
 
-Carried out rather than recalled, in an `E-SITE` on 14.3. The other major
-resolved in a Composer root of its own with the package symlinked in. Both
-suites ran there, and the installation was byte-identical afterwards. The first
-assumption is true with one correction. A root of its own rather than a second
-installation. That is enough to run a suite and is why a claim about a render
-still costs more. The second is wrong. The database is the cheap half, and what
-the run turned up instead is that the two roots resolve differently. The second
-inherits no `config.platform.php`. The third **Wrong if** stands unmeasured.
+Done rather than recalled, in an `E-SITE` on 14.3. The other major resolved in a
+Composer root of its own with the package symlinked in. Both suites ran there,
+and the installation was byte-identical afterwards. The first assumption is true
+with one correction. A root of its own rather than a second installation. That
+is enough to run a suite and is why a claim about a render still costs more. The
+second is wrong. The database is the half that costs least, and what the run
+turned up instead is that the two roots resolve differently. The second inherits
+no `config.platform.php`. The third **Wrong if** stands unmeasured.

@@ -15,8 +15,8 @@ testedBy:
 the answer says which of the two it used.**
 
 Every layout-specific discovery failure is then a one-line fix for the user
-instead of five tools that go quiet in silence. The answer reports a stated
-setting it cannot use, and never replaces it with a discovered one in silence.
+instead of five tools that fail in silence. The answer reports a stated setting
+it cannot use, and never replaces it with a discovered one in silence.
 
 ## From
 

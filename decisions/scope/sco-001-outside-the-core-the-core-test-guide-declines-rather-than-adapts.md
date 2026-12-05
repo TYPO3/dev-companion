@@ -29,7 +29,7 @@ whether it should adapt its answer to the checkout it finds itself in.
 
 The entry assumed that nothing in `knowledge/` described how an extension runs
 its tests. So anything the guide offered instead would have been an invention.
-`project-extension-tests` now carries that harness, verified against the
+`project-extension-tests` now has that harness, verified against the
 `typo3/testing-framework` tags that match. The `typo3_test_run_guide` still
 declines because its answer shape is a core suite invocation. The
 `typo3-extension-testing` skill takes the other branch: it verifies the
@@ -45,5 +45,5 @@ payload entry by entry.
 guide from a site package and asserts that no suite and no `CI=true` come back.
 Its own comment gives the reason above: every suite here is a
 `Build/Scripts/runTests.sh` invocation and looks copy-pasteable where the script
-is not. The decline names what it hands over instead: `project-extension-tests`,
+is not. The decline names what it gives instead: `project-extension-tests`,
 `browser-tests` and `extension-static-analysis`.

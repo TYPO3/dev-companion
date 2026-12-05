@@ -14,7 +14,7 @@ coveredBy:
 **`typo3_rule_lookup` returns the whole document where every section it matched
 is in one, instead of the excerpts and an offer to fetch it.**
 
-The server carries two attempts to tell a session what a cut left of a page.
+The server has two attempts to tell a session what a cut left of a page.
 [`D-ANS-070`](ans-070-a-document-is-handed-over-by-the-call-that-reads-it.md)
 records that both were in the session that then searched the same page twice.
 What goes here is the round trip rather than the sentence about it.
@@ -30,7 +30,7 @@ What goes here is the round trip rather than the sentence about it.
   [`D-FBK-020`](../feedback/fbk-020-a-session-is-charged-per-call-so-the-calls-are-what-is-budgeted.md)
   measured 718 million cached input tokens read back over 5414 calls against 5.9
   million written out. Two calls at 6286 bytes is the expensive shape and one at
-  11742 is the cheap one.
+  11742 is the less costly one.
 - **How often it fires.** The corpus declares 56 topics as its own subjects,
   every `##` heading of every document, which is what `Documents::topics()`
   answers with. 17 reach exactly one document and 39 reach several. So roughly a
@@ -52,10 +52,10 @@ What goes here is the round trip rather than the sentence about it.
 - **The page as written**, front matter and sections outside the target
   included. That is what `documentId` already returns, and for the reason stated
   there. A section left out for a major it is not true on is a hole in a page.
-  Every bound section carries its own range under its heading. One behaviour,
-  not two.
+  Every bound section has its own range under its heading. One behaviour, not
+  two.
 - **`matchedHeadings` joins the answer; `matches` keeps its shape.** The caller
-  still learns what the query hit, and `matches` carries the one record for the
+  still learns what the query hit, and `matches` has the one record for the
   page. That is the shape the `documentId` path already answers in, and one
   place now builds it for both.
 - **`typo3_rule_lookup` alone.** `typo3_script_lookup` and `typo3_task_guide`
@@ -86,8 +86,8 @@ What goes here is the round trip rather than the sentence about it.
 - A session gets a page whole and searches into it a second time anyway. Then
   the cut never caused the round trip.
 - A caller on an LTS acts on a section of a handed-over page that is true on
-  main alone. Then the page as written is wrong for a search that carried a
-  target, whatever it is right for on `documentId`.
+  main alone. Then the page as written is wrong for a search that had a target,
+  whatever it is right for on `documentId`.
 - A document grows to where the page is no longer an answer. Then the
   concentrated case needs the ceiling the section cut already has.
 
@@ -95,7 +95,7 @@ What goes here is the round trip rather than the sentence about it.
 
 The mechanism stays as it was, and which recorded call demonstrates it moved
 when the corpus gained a document. A term's weight comes from the sections in
-front of the query. So eight more of them carried two sections of the first call
+front of the query. So eight more of them had two sections of the first call
 over the coverage floor. The first call is the cut now and the second is the
 page, and the round trip is still saved.
 

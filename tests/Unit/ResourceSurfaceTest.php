@@ -104,7 +104,7 @@ final class ResourceSurfaceTest extends TestCase
             // Everything outside the core used to be one case and is now
             // several. A document may are true everywhere, or answer for a package
             // or for the repository around an installation and for neither of
-            // the others. All of them still owe the card the same thing, which
+            // the others. All of them still give the card the same sentence, which
             // is a sentence that names who the answers oblige.
             self::assertMatchesRegularExpression(
                 '/(Applies to|Answers for) /',
@@ -187,14 +187,14 @@ final class ResourceSurfaceTest extends TestCase
     }
 
     /**
-     * What a workflow hands over at a step is addressable and stays out of the
-     * list a picker sorts. A checklist on offer beside the workflow that owns
+     * What a workflow gives at a step is addressable and stays out of the
+     * list a picker sorts. A checklist on offer beside the workflow that has
      * it is an entry nobody can choose between. The reader reads it at the step
      * that sends them to it. That is what the priority under all of them says
      * for the client that does sort templates.
      */
     #[Test]
-    public function whatASkillHandsOverAtAStepIsOfferedAsATemplate(): void
+    public function whatASkillGivesAtAStepIsOfferedAsATemplate(): void
     {
         $template = Factory::skillReferences();
         self::assertNotNull($template->description, 'the reference template says nothing about what it answers');

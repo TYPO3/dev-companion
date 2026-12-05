@@ -16,7 +16,7 @@ coveredBy:
 the answer composes.**
 
 One file for the core harness, one hint per audience, one document for the
-scripts. A tool that owns one of them names the others.
+scripts. A tool that covers one of them names the others.
 
 The scatter is real: `test-suite-hints.json`, `core-tests`,
 `project-extension-tests`, `browser-tests`, `extension-static-analysis` and
@@ -47,26 +47,26 @@ question was whether it should become a dimension across the audience one.
   `browser-tests`.
 - The one that misses — "Set up tests for our site package extension" — comes
   back with `sitepackage-layout` and `sitepackage-initial-content`. That is the
-  rank: "site package" is the sharper term in a corpus where two hints carry its
+  rank: "site package" is the sharper term in a corpus where two hints have its
   name. A storage dimension does not change which term wins.
 - The rot the axis stood against already has a mechanism, and three of them. A
-  statement carries `since` and `until`, and `TestSuiteHints` filters the suites
-  by the target major. `src/Upkeep/TestingFramework.php` pins one
+  statement has `since` and `until`, and `TestSuiteHints` filters the suites by
+  the target major. `src/Upkeep/TestingFramework.php` pins one
   `typo3/testing-framework` release line per covered major, and
   `bin/cli catalog:check` reads it back.
 - Since `D-KNW-007` the cells say which column they are. `core-tests` declares
-  `core` and carries a convention label when it reaches an extension answer,
+  `core` and has a convention label when it reaches an extension answer,
   `project-extension-tests` declares `extension`.
 
 ## Decided
 
 - No tooling dimension. What it would add over the current shape is a second
   place to say what `scope`, `since`/`until` and the ids already say. Every cell
-  would have to carry its own versions, the expensive half, for a cross the
+  would have to have its own versions, the expensive half, for a cross the
   answers already make.
-- The route crosses the row rather than the structure. A tool that owns one cell
-  names the ids of the others when the caller is not in its column. That is what
-  `typo3_test_run_guide` does, and it is what a new cell has to do.
+- The route crosses the row rather than the structure. A tool that covers one
+  cell names the ids of the others when the caller is not in its column. That is
+  what `typo3_test_run_guide` does, and it is what a new cell has to do.
 - The rank miss is a match question and sits in the queue as one.
 
 ## Assumed

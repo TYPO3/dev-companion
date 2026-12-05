@@ -5,10 +5,10 @@
 
 *Compose a task checklist*
 
-Answers what one change owes, which a repository's own conventions file cannot.
+Answers what one change needs, which a repository's own conventions file cannot.
 That file states its rules once for every task. This narrows them to the kind of
 change, the paths and the TYPO3 majors in front of you. It goes down to whether
-this fix owes a changelog entry. Where such a rule stays general it names the
+this fix needs a changelog entry. Where such a rule stays general it names the
 call that settles it, the branches a Releases: trailer takes among them. The
 answer is a task checklist with the hints and core checks that match. Not only
 for work that ends in a patch. Whether an open bug report is still true is
@@ -16,12 +16,12 @@ changeType "triage", and a review of a body of code is "audit". An audit of a
 project or an extension comes back with the surfaces to write down before the
 first read. A boot of an installation is "operations", and the cause of a defect
 before anybody changes it is "diagnosis". All four get a brief of their own
-rather than the steps a patch owes. Built from bundled conventions only: it does
-not read your checkout, so it also names what you have to establish there
+rather than the steps a patch needs. Built from bundled conventions only: it
+does not read your checkout, so it also names what you have to establish there
 yourself. It routes to the lookups that fit the task. It names the task skill
 that covers the work where a published one does. It names the guide that writes
-the work up where this server carries one. The hints for a set of paths without
-the checklist around them are typo3_hint_lookup, and a procedure read whole is
+the work up where this server has one. The hints for a set of paths without the
+checklist around them are typo3_hint_lookup, and a procedure read whole is
 typo3_rule_lookup. Work that reads as a project or third-party extension gets
 what transfers only. The answer leaves out the core checks, checklist items and
 steps that name something only the core repository has. Answers from: knowledge.
@@ -56,7 +56,7 @@ Takes
     # One of: bugfix, feature, cleanup, test, documentation, deprecation, audit,
     # triage, operations, diagnosis, unknown. What kind of change the task is. Four
     # of them write no file and get a brief of their own instead of the steps a
-    # patch owes. audit asks for what a review of a body of code needs. triage asks
+    # patch needs. audit asks for what a review of a body of code needs. triage asks
     # for what a decision on an open bug report needs. That is whether it still
     # happens, what a previous attempt cost, and what a maintainer needs before it
     # can move. operations asks for what a run of an installation needs. That is the
@@ -138,11 +138,11 @@ Answers with
     # What the caller does with staleSkills, stated beside them: the command that
     # updates them, or which copy a report names. Empty where staleSkills is.
     staleSkillsOwed: string
-    # The whole procedures that write this work up or that it owes. They are the
+    # The whole procedures that write this work up or that it needs. They are the
     # corpus typo3_project_describe lists at orientation and this server serves as
-    # typo3://guides resources. Owes is the second half and the one a task text
-    # never asks for. A change that ends in a backend UI owes the browser check
-    # whether or not it says so. Named rather than carried: a brief is one call
+    # typo3://guides resources. Needs is the second half and the one a task text
+    # never asks for. A change that ends in a backend UI needs the browser check
+    # whether or not it says so. Named rather than quoted: a brief is one call
     # inside a procedure, and the page is one typo3_rule_lookup call by documentId.
     # Empty means no page here writes up what the brief recognized. It does not say
     # that none of them is worth a read; the whole list is in that orientation call.
@@ -163,25 +163,25 @@ Answers with
     # The surfaces a review of a project or an extension writes into its reply
     # before the first read, and closes on with each marked assessed, unassessed,
     # not requested or not applicable. Empty for every other brief, and for a review
-    # of the core, whose skill carries surfaces of its own.
+    # of the core, whose skill lists surfaces of its own.
     surfaces:
       - surface: string
         # The hint ids typo3_hint_lookup answers this surface by where the checkout
         # has no paths for it.
         hints: [string]
-        # The call this surface owes before anybody judges it, for the task item
+        # The call this surface needs before anybody judges it, for the task item
         # that names the surface.
         lookup: string
     # What the caller does with surfaces, stated beside them. Empty where surfaces
     # is.
     surfacesOwed: string
-    # What typo3_hint_lookup answers for these paths, quoted whole and carried here
-    # — the strongest few per group of paths, not everything it is true on them.
-    # The hint a recognized kind of work names first opens the list, fetched by id
-    # where the paths do not reach it. A hint that declares a different kind of
-    # repository from the paths given ranks below the ones that bind them. A rule
-    # taken from one of these belongs to that lookup. So a report that cites it
-    # names typo3_hint_lookup, and a caller who needs more of the subject calls it
+    # What typo3_hint_lookup answers for these paths, quoted whole here — the
+    # strongest few per group of paths, not everything it is true on them. The hint
+    # a recognized kind of work names first opens the list, fetched by id where the
+    # paths do not reach it. A hint that declares a different kind of repository
+    # from the paths given ranks below the ones that bind them. A rule taken from
+    # one of these belongs to that lookup. So a report that cites it names
+    # typo3_hint_lookup, and a caller who needs more of the subject calls it
     # directly. omittedHints names what the brief left out.
     hints:
       - id: string
@@ -226,16 +226,16 @@ Answers with
     # What typo3_hint_lookup also returns for these paths and this brief did not
     # name, named rather than counted. A hint declared for another kind of
     # repository is here for that reason rather than for a weak match. Empty means
-    # what it carries is everything that matched. A subject listed here and not in
-    # hints is one the brief did not reach. It is the gap the pointer to that lookup
-    # stands for.
+    # what hints contains is everything that matched. A subject listed here and not
+    # in hints is one the brief did not reach. It is the gap the pointer to that
+    # lookup stands for.
     omittedHints:
       - # Pass this as id to ask for the hint outright.
         id: string
         title: string
         # PHP, TypeScript, JavaScript, CSS, or General.
         category: string
-        # The call this hint still owes, one per id.
+        # The call this hint still needs, one per id.
         lookup: string
     # What the caller does with omittedHints, stated beside them: the lookup of each
     # entry. Empty where omittedHints is.
@@ -279,7 +279,7 @@ Answers with
         checks: [string]
     # The suites of those same domains that rank strongest against the task text, 4
     # at most. A selection to pick a targeted run from rather than a list to run.
-    # What the task owes in any case is checks above, and neither list contains the
+    # What the task needs in any case is checks above, and neither list contains the
     # other. typo3_test_run_guide called with these paths returns the whole list
     # these come out of.
     testSuites:  # optional
@@ -314,14 +314,14 @@ Answers with
         # dispatcher, a listing and a suite that serves an instance to look at.
         # False too for a suite that asks git for its files, where the checkout this
         # server reads is a git worktree: it reads nothing there and reports
-        # SUCCESS. A report of what ran and what did not owes those no line.
+        # SUCCESS. A report of what ran and what did not needs no line for those.
         verifies: boolean
         # The TYPO3 majors whose runTests.sh has this suite, where that is not all
         # of them. Null means every covered version.
         versions: string or null
     # What a suite can take with it, and what to do before you start one. Present
-    # where testSuites is, because this is the answer that hands over the command;
-    # empty where no suite matched. typo3_test_run_guide carries the same sentence.
+    # where testSuites is, because this is the answer that gives the command; empty
+    # where no suite matched. typo3_test_run_guide states the same sentence.
     beforeYouRun: string
     checklist: [string]
     # What this server cannot see and the agent has to establish itself.
@@ -335,7 +335,7 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
 Answered
@@ -344,7 +344,7 @@ Answered
 Derived by ``bin/cli tools:index``, and ``bin/cli tools:check`` checks it, the
 same as everything above this heading. This tool reads nothing an installation
 contains. What reaches its answer is the bundled knowledge and which TYPO3
-major the caller is on. So what comes back stands in a file rather than in a
+major the caller is on. So what comes back is in a file rather than in a
 recording from one machine's checkout. Answered against the core checkout this
 repository writes below .fixtures/, which declares TYPO3 14.3.0.
 
@@ -375,9 +375,9 @@ Called with:
             Paths:
             - typo3/sysext/core/Classes/Utility/GeneralUtility.php
             Recognized as: Deprecation
-            Owned by: typo3-core-patch-development. Load it where this project has it installed, and read typo3://skill/typo3-core-patch-development/SKILL.md where it has none — the skill carries the working order for this kind of work, and this brief is one call inside it.
+            Owned by: typo3-core-patch-development. Load it where this project has it installed, and read typo3://skill/typo3-core-patch-development/SKILL.md where it has none — the skill gives the working order for this kind of work, and this brief is one call inside it.
             Written up in the pages below, each one typo3_rule_lookup call with that documentId, no resource list needed — the procedure for this kind of work, which this brief does not repeat. Read the one whose sentence names the work you are about to do:
-            - any/writing/the-prose-a-patch-carries (any) — The Prose a Patch Carries. Before you write the comments and docblocks of a patch somebody else reviews, and again before you hand the patch over. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.
+            - any/writing/the-prose-a-patch-carries (any) — The Prose a Patch Contains. Before you write the comments and docblocks of a patch somebody else reviews, and again before you submit the patch. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.
 
             Hints:
             The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide.
@@ -396,12 +396,12 @@ Called with:
             - Whether an API is deprecated is a property of the branch you work on, not of TYPO3 as a whole. Where you work in an installation the server reads that branch: typo3_project_describe names the TYPO3 version installed there, and typo3_changelog_lookup answers from the changelog its core package ships.
             - Read the declaration itself: an @deprecated annotation together with a trigger_error(..., E_USER_DEPRECATED) call is what marks one. The core marks nothing with PHP's #[\Deprecated] attribute, so finding none says nothing about what is deprecated.
             - The trigger does not have to sit in the declaring body, so a file without one settles nothing. A method, a property or a class can raise from its caller, from the __get() and __call() of PublicPropertyDeprecationTrait and PublicMethodDeprecationTrait where the member was made protected and listed there, or from whatever resolves the class.
-            - A class constant and an enum case are where the docblock stands alone: nothing runs when one is read, so no trigger_error can be attached to it anywhere. Such a deprecation raises nothing — no deprecation log entry, nothing for a test suite running with failOnDeprecation — and the call site turns into a fatal error in the major that removes it. What finds it is the extension scanner, through the ClassConstantMatcher entry the deprecating patch owes it, rather than anything at runtime.
+            - A class constant and an enum case are where the docblock stands alone: nothing runs when one is read, so no trigger_error can be attached to it anywhere. Such a deprecation raises nothing — no deprecation log entry, nothing for a test suite running with failOnDeprecation — and the call site turns into a fatal error in the major that removes it. What finds it is the extension scanner, through the ClassConstantMatcher entry the deprecating patch must add for it, rather than anything at runtime.
             - What a branch deprecated is recorded in typo3/sysext/core/Documentation/Changelog/<version>/Deprecation-<issue>-<Title>.rst and in the matchers below typo3/sysext/install/Configuration/ExtensionScanner/Php/. Take the migration path from there instead of assuming a replacement.
             - An entry's Impact section is prose and can promise a deprecation warning the code does not raise. What is raised is a property of the declaration, so read that for the severity rather than the entry.
             - A deprecated API keeps working until the next major release, so an existing call site is not automatically a defect. New code uses the replacement the changelog names.
             - Authoring a deprecation and finding out what a version deprecated are two directions through the same files. From the reading side: the changelog directory and the extension scanner matchers ship with the core and install packages of any installation, the Extension Scanner in the Install Tool runs the matchers over an extension, and `typo3 upgrade:list` and `typo3 upgrade:run` are the console side of the migrations.
-            - @internal on a class or on a member says it is not public API, and both are read: a public class can carry an internal method. It is an input to whether a removal is breaking and never the answer on its own.
+            - @internal on a class or on a member says it is not public API, and both are read: a public class can have an internal method. It is an input to whether a removal is breaking and never the answer on its own.
             - What settles it is whether anything outside the core calls it. The core has removed @internal members both as a breaking change and as an Important note, and what separates the two is the call sites rather than the marker: a Breaking entry names them in its Affected installations section, and the extension scanner matchers are where they are looked for. Writing that section is the test of whether there is one. Where there is none, the removal is an ordinary [TASK] with no marker, no changelog entry and no matcher.
             - An absent annotation is not a statement that something is public API. Read the changelog for the subsystem and the extension scanner matchers before concluding either way.
 
@@ -413,13 +413,13 @@ Called with:
             - The core settles a changed constructor on who calls it. A service that only the container builds changes its dependencies in a [TASK] with no changelog entry. A class that code constructs by hand, or a base built to extend, gets a Breaking entry.
             - Nothing in a core checkout reports it. No core class has to override the method, so the unit, functional, coding-guidelines and static-analysis runs are all green on the change.
             - The core files such a change as breaking on the possibility of an override rather than on a demonstrated one. Its changelog entries name the affected installations as the extensions extending the method, and one that calls that set very unlikely files it as breaking anyway.
-            - The exception is a member the core has taken out of its public API with @internal, which takes an Important entry instead of a Breaking one. An entry is still owed; only its type changes, and that is what lets such a change reach a release line.
-            - So the target branch is decided here rather than at commit-message time. A maintained release line carries no breaking change, no deprecation and no feature, which leaves Important the only one of the four it takes — a fix owed to one cannot carry the signature change at all.
-            - Add rather than widen where the change has to reach a release line: a method of its own, or the state handed over on something the callee already receives — the core puts the calling ContentObjectRenderer on the request as the currentContentObject attribute instead of into a signature. Declaring the class or the method final first is no cheaper, because that is itself a breaking change with an entry of its own.
+            - The exception is a member the core has taken out of its public API with @internal, which takes an Important entry instead of a Breaking one. The change still needs an entry; only its type changes, and that is what lets such a change reach a release line.
+            - So the target branch is decided here rather than at commit-message time. A maintained release line accepts no breaking change, no deprecation and no feature, which leaves Important the only one of the four it takes — a fix for one cannot include the signature change at all.
+            - Add rather than widen where the change has to reach a release line: a method of its own, or the state passed on something the callee already receives — the core puts the calling ContentObjectRenderer on the request as the currentContentObject attribute instead of into a signature. Declaring the class or the method final first saves nothing, because that is itself a breaking change with an entry of its own.
             - Which entries decide each of those, and what the extension scanner can and cannot find, is typo3_rule_lookup(query "breaking change").
             - A change that moves no member at all is settled the other way round, on what it renders: typo3_hint_lookup with the id breaking-without-a-moved-member.
             - A shipped TypeScript module has no compile-time consumer: no .d.ts stands below typo3/sysext and Build/tsconfig.json emits none, so a changed member type breaks no build outside the core. What a consumer reaches is the built JavaScript below Resources/Public/JavaScript, where protected is a word the build dropped, so the surface is every export and every member a module outside the core can call.
-            - A moved or renamed export of a shipped module gets a Deprecation changelog entry with the :js: role and a deprecation notice in the browser console, as the core wrote when it moved markFieldAsChanged() out of @typo3/backend/form-engine-validation. A module marked @internal in its TypeScript owes none.
+            - A moved or renamed export of a shipped module gets a Deprecation changelog entry with the :js: role and a deprecation notice in the browser console, as the core wrote when it moved markFieldAsChanged() out of @typo3/backend/form-engine-validation. A module marked @internal in its TypeScript needs none.
 
             ## Events and Extension Points
             Hints:
@@ -431,7 +431,7 @@ Called with:
 
             Rules that apply to this task:
 
-            A section carries the range it is true for where it has one. What is bound elsewhere: call typo3_hint_lookup with targetVersion for a convention, and typo3_test_run_guide with targetVersion for a runTests.sh command.
+            A section states the range it is true for where it has one. What is bound elsewhere: call typo3_hint_lookup with targetVersion for a convention, and typo3_test_run_guide with targetVersion for a runTests.sh command.
 
             ## Deprecations
             Source: TYPO3 Core Commit Message Rules (typo3://guides/core/contribution/commit-messages) — matches 100% of the query terms
@@ -467,16 +467,16 @@ Called with:
               method matchers are a weak match on the method name where code uses it. They
               do not resolve the class, so they cannot see visibility, and a protected
               method goes with a public one. `RendererRegistry->getRendererInstances` went
-              from public to protected in `Breaking-110277`, and it stands in
+              from public to protected in `Breaking-110277`, and it is in
               `MethodCallMatcher.php`. The list above has no row for a protected method
-              because it needs none. That absence says nothing about whether the change owes
-              an entry.
-            - The fully qualified name with `->` or `::` keys an entry. The entry carries
+              because it needs none. That absence says nothing about whether the change
+              needs an entry.
+            - The fully qualified name with `->` or `::` keys an entry. The entry has
               `restFiles`, which names the changelog file that removed the member. The
               method matchers add `numberOfMandatoryArguments` and
               `maximumNumberOfArguments`. A member deprecated before its removal lists both
               changelog files.
-            - Every Breaking and Deprecation entry carries exactly one of `NotScanned`,
+            - Every Breaking and Deprecation entry has exactly one of `NotScanned`,
               `PartiallyScanned` and `FullyScanned` in its `.. index::` line. The tag is a
               claim about the scanner, and the matchers must make it true. `FullyScanned`
               says the scanner finds every item the changelog entry names. The scanner reads
@@ -487,8 +487,8 @@ Called with:
               missing entry surfaces when somebody audits the matcher files against the
               changelog.
 
-            Each excerpt above is one section of a longer document, and each page below carries the `##` headings that are not above. Where the task is the whole procedure rather than the fact you searched for, read the page — typo3_rule_lookup with documentId, which needs no resource list:
-            - core/contribution/commit-messages — TYPO3 Core Commit Message Rules: 11 of its 13 headings are not above — Who Reads It, Summary Line, Work in Progress, Body, The Longest Line The Hook Accepts, Relationships, Release Targets, The Trailers A Core Commit Carries, What The Commit Hook Writes, Changed Signatures, The Changelog Entry a Message Announces.
+            Each excerpt above is one section of a longer document, and each page below lists the `##` headings that are not above. Where the task is the whole procedure rather than the fact you searched for, read the page — typo3_rule_lookup with documentId, which needs no resource list:
+            - core/contribution/commit-messages — TYPO3 Core Commit Message Rules: 11 of its 13 headings are not above — Who Reads It, Summary Line, Work in Progress, Body, The Longest Line The Hook Accepts, Relationships, Release Targets, The Trailers A Core Commit Has, What The Commit Hook Writes, Changed Signatures, The Changelog Entry a Message Announces.
 
             Relevant TYPO3 core checks — the list to run, whatever this task turns out to be:
             - `CI=true ./Build/Scripts/runTests.sh -s unit`
@@ -498,16 +498,16 @@ Called with:
             - `CI=true ./Build/Scripts/runTests.sh -s checkExtensionScannerRst`
 
             Suites that match this task, strongest first. Each is one to decide about rather than one the list above left out, and typo3_test_run_guide contains the rest for these paths.
-            Before running one: Copy untracked work aside before starting a suite, and a new test file with its fixtures under a `Tests/` directory is exactly that. `runs: unknown` is what most suites carry, and it means nothing here reads what the core's own test code writes into the checkout the container mounts. One session lost four such files during a run and got them back only from a copy it had made on a hunch. Committing is the other way out and is not available to a session working the core's own rules, which is why the copy leads. The script itself removes files only in `-s clean`, `-s cleanBuild`, `-s cleanCache`, `-s cleanRenderedDocumentation` and `-s cleanTests`, so a file missing after any other suite did not go by `runTests.sh`.
+            Before running one: Copy untracked work aside before starting a suite, and a new test file with its fixtures under a `Tests/` directory is exactly that. Most suites state `runs: unknown`, and it means nothing here reads what the core's own test code writes into the checkout the container mounts. One session lost four such files during a run and got them back only from a copy it had made on a hunch. Committing is the other way out and is not available to a session working the core's own rules, which is why the copy leads. The script itself removes files only in `-s clean`, `-s cleanBuild`, `-s cleanCache`, `-s cleanRenderedDocumentation` and `-s cleanTests`, so a file missing after any other suite did not go by `runTests.sh`.
             ## checkIntegrityPhp
             `CI=true ./Build/Scripts/runTests.sh -s checkIntegrityPhp`
             Run it on any patch that writes PHP, test fixtures included — the core's own pre-merge pipeline runs it, so what it reports fails review before a person reads the patch. The one it reports most is the exception code: every throw needs a unique ten-digit integer, and undefined, duplicate and malformed ones each come back with the file and the line.
 
             Suggested checklist:
-            - A change is judged by what the editor and the visitor get once it is in place — that is what they are owed. Where that outcome is wrong, the outcome is the defect, and the error it throws is the symptom.
+            - A change is judged by what the editor and the visitor get once it is in place — that is what they must get. Where that outcome is wrong, the outcome is the defect, and the error it throws is the symptom.
             - Confirm the target TYPO3 core branch and issue context.
             - Inspect nearby code, tests, and established subsystem conventions.
-            - Sweep the deprecations before writing: typo3_changelog_lookup with type "deprecation" and the query omitted, at TYPO3 v14. Only a change touching no TYPO3 API skips it, a CI file being the shape of one, and how small the diff is decides nothing. One call per tag: the ext: tag of each system extension this package calls into, and TCA, Fluid, Backend or Frontend for the kinds of file it ships. Every call also returns the tags that major carries, so the second onwards is read off the first.
+            - Sweep the deprecations before writing: typo3_changelog_lookup with type "deprecation" and the query omitted, at TYPO3 v14. Only a change touching no TYPO3 API skips it, a CI file being the shape of one, and how small the diff is decides nothing. One call per tag: the ext: tag of each system extension this package calls into, and TCA, Fluid, Backend or Frontend for the kinds of file it ships. Every call also returns the tags that major has, so the second onwards is read off the first.
             - Keep the patch focused on the stated task.
             - Add or update the narrowest useful test coverage.
             - Run targeted tests first; broaden to CGL, functional, or npm checks when relevant.
@@ -516,11 +516,11 @@ Called with:
             - Keep the member working and open its body with trigger_error('<Class>-><member>() is deprecated since TYPO3 v<the version this lands in> and will be removed in TYPO3 v<the next major>. <migration>', E_USER_DEPRECATED). The docblock and the message say the same three things, and the removal is a patch of its own in that major.
             - Migrate every caller of the deprecated API in the same patch, and confirm none is left behind.
             - Add a changelog file below typo3/sysext/core/Documentation/Changelog/<the minor this is released in>/ named Deprecation-<issue>-<UpperCamelCaseDescription>.rst. That directory's Index.rst pulls in every Deprecation-* file by glob, so naming the file correctly is the whole of including it and no index needs editing. Which directory a backport's file goes into is settled by typo3_rule_lookup with documentId=core/contribution/changelog rather than by this item.
-            - Open the changelog file with .. include:: /Includes.rst.txt and a unique .. _deprecation-<issue>-<unix timestamp>: anchor directly above the 'Deprecation: #<issue> - <title>' headline, with See :issue:`<issue>` under it. Then Description, Impact, Affected installations and Migration — the last two are what this type owes over a feature entry.
-            - End the changelog file with .. index:: carrying at least one subject tag and exactly one of FullyScanned, PartiallyScanned or NotScanned. Build/Scripts/validateRstFiles.php rejects a Deprecation file without the scanner tag, so add the tag rather than weighing whether to.
+            - Open the changelog file with .. include:: /Includes.rst.txt and a unique .. _deprecation-<issue>-<unix timestamp>: anchor directly above the 'Deprecation: #<issue> - <title>' headline, with See :issue:`<issue>` under it. Then Description, Impact, Affected installations and Migration — the last two are what this type needs beyond a feature entry.
+            - End the changelog file with an .. index:: directive that names at least one subject tag and exactly one of FullyScanned, PartiallyScanned or NotScanned. Build/Scripts/validateRstFiles.php rejects a Deprecation file without the scanner tag, so add the tag rather than weighing whether to.
             - Back a FullyScanned or PartiallyScanned tag with an extension scanner matcher: an entry below typo3/sysext/install/Configuration/ExtensionScanner/Php/, keyed by the deprecated symbol and naming the changelog file in its restFiles. NotScanned is for what no matcher can find, not for what nobody wrote.
             - Use [TASK] or [FEATURE] as the commit keyword. A deprecation must never use the [!!!] breaking prefix.
-            - Write the commit message with typo3_commit_message_guide and workflow="core": summarize the changed behavior, the affected area and the commands you ran, and it hands back a draft that carries the keyword, the trailers and the wrapping.
+            - Write the commit message with typo3_commit_message_guide and workflow="core": summarize the changed behavior, the affected area and the commands you ran, and it returns a draft that has the keyword, the trailers and the wrapping.
 
             Establish in your checkout — this server cannot see it:
             - Which files the task actually touches
@@ -579,14 +579,14 @@ Called with:
                 "skills": [
                     "typo3-core-patch-development"
                 ],
-                "skillsOwed": "Owned by: typo3-core-patch-development. Load it where this project has it installed, and read typo3://skill/typo3-core-patch-development/SKILL.md where it has none — the skill carries the working order for this kind of work, and this brief is one call inside it.",
+                "skillsOwed": "Owned by: typo3-core-patch-development. Load it where this project has it installed, and read typo3://skill/typo3-core-patch-development/SKILL.md where it has none — the skill gives the working order for this kind of work, and this brief is one call inside it.",
                 "staleSkills": [],
                 "staleSkillsOwed": "",
                 "guides": [
                     {
                         "id": "any/writing/the-prose-a-patch-carries",
-                        "title": "The Prose a Patch Carries",
-                        "when": "Before you write the comments and docblocks of a patch somebody else reviews, and again before you hand the patch over. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.",
+                        "title": "The Prose a Patch Contains",
+                        "when": "Before you write the comments and docblocks of a patch somebody else reviews, and again before you submit the patch. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.",
                         "scope": "any",
                         "tool": "typo3_rule_lookup"
                     }
@@ -651,7 +651,7 @@ Called with:
                                 "scope": null
                             },
                             {
-                                "text": "A class constant and an enum case are where the docblock stands alone: nothing runs when one is read, so no trigger_error can be attached to it anywhere. Such a deprecation raises nothing — no deprecation log entry, nothing for a test suite running with failOnDeprecation — and the call site turns into a fatal error in the major that removes it. What finds it is the extension scanner, through the ClassConstantMatcher entry the deprecating patch owes it, rather than anything at runtime.",
+                                "text": "A class constant and an enum case are where the docblock stands alone: nothing runs when one is read, so no trigger_error can be attached to it anywhere. Such a deprecation raises nothing — no deprecation log entry, nothing for a test suite running with failOnDeprecation — and the call site turns into a fatal error in the major that removes it. What finds it is the extension scanner, through the ClassConstantMatcher entry the deprecating patch must add for it, rather than anything at runtime.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
@@ -686,7 +686,7 @@ Called with:
                                 "scope": null
                             },
                             {
-                                "text": "@internal on a class or on a member says it is not public API, and both are read: a public class can carry an internal method. It is an input to whether a removal is breaking and never the answer on its own.",
+                                "text": "@internal on a class or on a member says it is not public API, and both are read: a public class can have an internal method. It is an input to whether a removal is breaking and never the answer on its own.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
@@ -757,21 +757,21 @@ Called with:
                                 "scope": "core"
                             },
                             {
-                                "text": "The exception is a member the core has taken out of its public API with @internal, which takes an Important entry instead of a Breaking one. An entry is still owed; only its type changes, and that is what lets such a change reach a release line.",
+                                "text": "The exception is a member the core has taken out of its public API with @internal, which takes an Important entry instead of a Breaking one. The change still needs an entry; only its type changes, and that is what lets such a change reach a release line.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
                                 "scope": "core"
                             },
                             {
-                                "text": "So the target branch is decided here rather than at commit-message time. A maintained release line carries no breaking change, no deprecation and no feature, which leaves Important the only one of the four it takes — a fix owed to one cannot carry the signature change at all.",
+                                "text": "So the target branch is decided here rather than at commit-message time. A maintained release line accepts no breaking change, no deprecation and no feature, which leaves Important the only one of the four it takes — a fix for one cannot include the signature change at all.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
                                 "scope": "core"
                             },
                             {
-                                "text": "Add rather than widen where the change has to reach a release line: a method of its own, or the state handed over on something the callee already receives — the core puts the calling ContentObjectRenderer on the request as the currentContentObject attribute instead of into a signature. Declaring the class or the method final first is no cheaper, because that is itself a breaking change with an entry of its own.",
+                                "text": "Add rather than widen where the change has to reach a release line: a method of its own, or the state passed on something the callee already receives — the core puts the calling ContentObjectRenderer on the request as the currentContentObject attribute instead of into a signature. Declaring the class or the method final first saves nothing, because that is itself a breaking change with an entry of its own.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
@@ -799,7 +799,7 @@ Called with:
                                 "scope": null
                             },
                             {
-                                "text": "A moved or renamed export of a shipped module gets a Deprecation changelog entry with the :js: role and a deprecation notice in the browser console, as the core wrote when it moved markFieldAsChanged() out of @typo3/backend/form-engine-validation. A module marked @internal in its TypeScript owes none.",
+                                "text": "A moved or renamed export of a shipped module gets a Deprecation changelog entry with the :js: role and a deprecation notice in the browser console, as the core wrote when it moved markFieldAsChanged() out of @typo3/backend/form-engine-validation. A module marked @internal in its TypeScript needs none.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
@@ -871,7 +871,7 @@ Called with:
                         "title": "TYPO3 Core Commit Message Rules",
                         "uri": "typo3://guides/core/contribution/commit-messages",
                         "heading": "Breaking Changes",
-                        "body": "- A breaking change must use `[!!!]` before the keyword.\n- A breaking change must have a changelog RST file.\n- A breaking change should usually target `main`.\n- A removed or narrowed PHP API gets an extension scanner matcher entry in the\n  same patch, below `typo3/sysext/install/Configuration/ExtensionScanner/Php/`.\n  How code writes the removed member where it uses it decides the file:\n  - `MethodCallMatcher.php` — an instance method.\n  - `MethodCallStaticMatcher.php` — a static method.\n  - `PropertyPublicMatcher.php` — a removed public property.\n  - `PropertyProtectedMatcher.php` — a public property that became protected.\n  - `ClassNameMatcher.php` — a whole class or interface.\n- Visibility decides the matcher file for a property, never for a method. The\n  method matchers are a weak match on the method name where code uses it. They\n  do not resolve the class, so they cannot see visibility, and a protected\n  method goes with a public one. `RendererRegistry->getRendererInstances` went\n  from public to protected in `Breaking-110277`, and it stands in\n  `MethodCallMatcher.php`. The list above has no row for a protected method\n  because it needs none. That absence says nothing about whether the change owes\n  an entry.\n- The fully qualified name with `->` or `::` keys an entry. The entry carries\n  `restFiles`, which names the changelog file that removed the member. The\n  method matchers add `numberOfMandatoryArguments` and\n  `maximumNumberOfArguments`. A member deprecated before its removal lists both\n  changelog files.\n- Every Breaking and Deprecation entry carries exactly one of `NotScanned`,\n  `PartiallyScanned` and `FullyScanned` in its `.. index::` line. The tag is a\n  claim about the scanner, and the matchers must make it true. `FullyScanned`\n  says the scanner finds every item the changelog entry names. The scanner reads\n  PHP. So what an entry changes in TypoScript, TCA, YAML or JavaScript leaves it\n  partially scanned.\n- `./Build/Scripts/runTests.sh -s checkExtensionScannerRst` checks that the\n  changelog files the matchers name exist. Nothing checks the other direction. A\n  missing entry surfaces when somebody audits the matcher files against the\n  changelog.",
+                        "body": "- A breaking change must use `[!!!]` before the keyword.\n- A breaking change must have a changelog RST file.\n- A breaking change should usually target `main`.\n- A removed or narrowed PHP API gets an extension scanner matcher entry in the\n  same patch, below `typo3/sysext/install/Configuration/ExtensionScanner/Php/`.\n  How code writes the removed member where it uses it decides the file:\n  - `MethodCallMatcher.php` — an instance method.\n  - `MethodCallStaticMatcher.php` — a static method.\n  - `PropertyPublicMatcher.php` — a removed public property.\n  - `PropertyProtectedMatcher.php` — a public property that became protected.\n  - `ClassNameMatcher.php` — a whole class or interface.\n- Visibility decides the matcher file for a property, never for a method. The\n  method matchers are a weak match on the method name where code uses it. They\n  do not resolve the class, so they cannot see visibility, and a protected\n  method goes with a public one. `RendererRegistry->getRendererInstances` went\n  from public to protected in `Breaking-110277`, and it is in\n  `MethodCallMatcher.php`. The list above has no row for a protected method\n  because it needs none. That absence says nothing about whether the change\n  needs an entry.\n- The fully qualified name with `->` or `::` keys an entry. The entry has\n  `restFiles`, which names the changelog file that removed the member. The\n  method matchers add `numberOfMandatoryArguments` and\n  `maximumNumberOfArguments`. A member deprecated before its removal lists both\n  changelog files.\n- Every Breaking and Deprecation entry has exactly one of `NotScanned`,\n  `PartiallyScanned` and `FullyScanned` in its `.. index::` line. The tag is a\n  claim about the scanner, and the matchers must make it true. `FullyScanned`\n  says the scanner finds every item the changelog entry names. The scanner reads\n  PHP. So what an entry changes in TypoScript, TCA, YAML or JavaScript leaves it\n  partially scanned.\n- `./Build/Scripts/runTests.sh -s checkExtensionScannerRst` checks that the\n  changelog files the matchers name exist. Nothing checks the other direction. A\n  missing entry surfaces when somebody audits the matcher files against the\n  changelog.",
                         "versions": "",
                         "coverage": 1,
                         "score": 21,
@@ -903,12 +903,12 @@ Called with:
                         "versions": "TYPO3 v13 and newer"
                     }
                 ],
-                "beforeYouRun": "Copy untracked work aside before starting a suite, and a new test file with its fixtures under a `Tests/` directory is exactly that. `runs: unknown` is what most suites carry, and it means nothing here reads what the core's own test code writes into the checkout the container mounts. One session lost four such files during a run and got them back only from a copy it had made on a hunch. Committing is the other way out and is not available to a session working the core's own rules, which is why the copy leads. The script itself removes files only in `-s clean`, `-s cleanBuild`, `-s cleanCache`, `-s cleanRenderedDocumentation` and `-s cleanTests`, so a file missing after any other suite did not go by `runTests.sh`.",
+                "beforeYouRun": "Copy untracked work aside before starting a suite, and a new test file with its fixtures under a `Tests/` directory is exactly that. Most suites state `runs: unknown`, and it means nothing here reads what the core's own test code writes into the checkout the container mounts. One session lost four such files during a run and got them back only from a copy it had made on a hunch. Committing is the other way out and is not available to a session working the core's own rules, which is why the copy leads. The script itself removes files only in `-s clean`, `-s cleanBuild`, `-s cleanCache`, `-s cleanRenderedDocumentation` and `-s cleanTests`, so a file missing after any other suite did not go by `runTests.sh`.",
                 "checklist": [
-                    "A change is judged by what the editor and the visitor get once it is in place — that is what they are owed. Where that outcome is wrong, the outcome is the defect, and the error it throws is the symptom.",
+                    "A change is judged by what the editor and the visitor get once it is in place — that is what they must get. Where that outcome is wrong, the outcome is the defect, and the error it throws is the symptom.",
                     "Confirm the target TYPO3 core branch and issue context.",
                     "Inspect nearby code, tests, and established subsystem conventions.",
-                    "Sweep the deprecations before writing: typo3_changelog_lookup with type \"deprecation\" and the query omitted, at TYPO3 v14. Only a change touching no TYPO3 API skips it, a CI file being the shape of one, and how small the diff is decides nothing. One call per tag: the ext: tag of each system extension this package calls into, and TCA, Fluid, Backend or Frontend for the kinds of file it ships. Every call also returns the tags that major carries, so the second onwards is read off the first.",
+                    "Sweep the deprecations before writing: typo3_changelog_lookup with type \"deprecation\" and the query omitted, at TYPO3 v14. Only a change touching no TYPO3 API skips it, a CI file being the shape of one, and how small the diff is decides nothing. One call per tag: the ext: tag of each system extension this package calls into, and TCA, Fluid, Backend or Frontend for the kinds of file it ships. Every call also returns the tags that major has, so the second onwards is read off the first.",
                     "Keep the patch focused on the stated task.",
                     "Add or update the narrowest useful test coverage.",
                     "Run targeted tests first; broaden to CGL, functional, or npm checks when relevant.",
@@ -917,11 +917,11 @@ Called with:
                     "Keep the member working and open its body with trigger_error('<Class>-><member>() is deprecated since TYPO3 v<the version this lands in> and will be removed in TYPO3 v<the next major>. <migration>', E_USER_DEPRECATED). The docblock and the message say the same three things, and the removal is a patch of its own in that major.",
                     "Migrate every caller of the deprecated API in the same patch, and confirm none is left behind.",
                     "Add a changelog file below typo3/sysext/core/Documentation/Changelog/<the minor this is released in>/ named Deprecation-<issue>-<UpperCamelCaseDescription>.rst. That directory's Index.rst pulls in every Deprecation-* file by glob, so naming the file correctly is the whole of including it and no index needs editing. Which directory a backport's file goes into is settled by typo3_rule_lookup with documentId=core/contribution/changelog rather than by this item.",
-                    "Open the changelog file with .. include:: /Includes.rst.txt and a unique .. _deprecation-<issue>-<unix timestamp>: anchor directly above the 'Deprecation: #<issue> - <title>' headline, with See :issue:`<issue>` under it. Then Description, Impact, Affected installations and Migration — the last two are what this type owes over a feature entry.",
-                    "End the changelog file with .. index:: carrying at least one subject tag and exactly one of FullyScanned, PartiallyScanned or NotScanned. Build/Scripts/validateRstFiles.php rejects a Deprecation file without the scanner tag, so add the tag rather than weighing whether to.",
+                    "Open the changelog file with .. include:: /Includes.rst.txt and a unique .. _deprecation-<issue>-<unix timestamp>: anchor directly above the 'Deprecation: #<issue> - <title>' headline, with See :issue:`<issue>` under it. Then Description, Impact, Affected installations and Migration — the last two are what this type needs beyond a feature entry.",
+                    "End the changelog file with an .. index:: directive that names at least one subject tag and exactly one of FullyScanned, PartiallyScanned or NotScanned. Build/Scripts/validateRstFiles.php rejects a Deprecation file without the scanner tag, so add the tag rather than weighing whether to.",
                     "Back a FullyScanned or PartiallyScanned tag with an extension scanner matcher: an entry below typo3/sysext/install/Configuration/ExtensionScanner/Php/, keyed by the deprecated symbol and naming the changelog file in its restFiles. NotScanned is for what no matcher can find, not for what nobody wrote.",
                     "Use [TASK] or [FEATURE] as the commit keyword. A deprecation must never use the [!!!] breaking prefix.",
-                    "Write the commit message with typo3_commit_message_guide and workflow=\"core\": summarize the changed behavior, the affected area and the commands you ran, and it hands back a draft that carries the keyword, the trailers and the wrapping."
+                    "Write the commit message with typo3_commit_message_guide and workflow=\"core\": summarize the changed behavior, the affected area and the commands you ran, and it returns a draft that has the keyword, the trailers and the wrapping."
                 ],
                 "checkoutDiscovery": [
                     {
@@ -976,7 +976,7 @@ Called with:
                     }
                 ],
                 "owed": [
-                    "A section carries the range it is true for where it has one. What is bound elsewhere: call typo3_hint_lookup with targetVersion for a convention, and typo3_test_run_guide with targetVersion for a runTests.sh command.",
+                    "A section states the range it is true for where it has one. What is bound elsewhere: call typo3_hint_lookup with targetVersion for a convention, and typo3_test_run_guide with targetVersion for a runTests.sh command.",
                     "Where the task is the whole procedure rather than the fact you searched for, read the page — typo3_rule_lookup with documentId, which needs no resource list.",
                     "Suites that match this task, strongest first. Each is one to decide about rather than one the list above left out, and typo3_test_run_guide contains the rest for these paths."
                 ]
@@ -1005,7 +1005,7 @@ Called with:
             Recognized as: Backend UI markup
             Written up in the pages below, each one typo3_rule_lookup call with that documentId, no resource list needed — the procedure for this kind of work, which this brief does not repeat. Read the one whose sentence names the work you are about to do:
             - any/testing/browser-check (any) — Looking at a Change in a Real Browser. When you have to see a defect rather than assert it — a position, a stacking order, something that appears only while the page scrolls — and when a screenshot or a browser session has to run against an installation that already has the content.
-            - any/writing/the-prose-a-patch-carries (any) — The Prose a Patch Carries. Before you write the comments and docblocks of a patch somebody else reviews, and again before you hand the patch over. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.
+            - any/writing/the-prose-a-patch-carries (any) — The Prose a Patch Contains. Before you write the comments and docblocks of a patch somebody else reviews, and again before you submit the patch. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.
 
             Hints:
             The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide.
@@ -1021,13 +1021,13 @@ Called with:
             - The core settles a changed constructor on who calls it. A service that only the container builds changes its dependencies in a [TASK] with no changelog entry. A class that code constructs by hand, or a base built to extend, gets a Breaking entry.
             - Nothing in a core checkout reports it. No core class has to override the method, so the unit, functional, coding-guidelines and static-analysis runs are all green on the change.
             - The core files such a change as breaking on the possibility of an override rather than on a demonstrated one. Its changelog entries name the affected installations as the extensions extending the method, and one that calls that set very unlikely files it as breaking anyway.
-            - The exception is a member the core has taken out of its public API with @internal, which takes an Important entry instead of a Breaking one. An entry is still owed; only its type changes, and that is what lets such a change reach a release line.
-            - So the target branch is decided here rather than at commit-message time. A maintained release line carries no breaking change, no deprecation and no feature, which leaves Important the only one of the four it takes — a fix owed to one cannot carry the signature change at all.
-            - Add rather than widen where the change has to reach a release line: a method of its own, or the state handed over on something the callee already receives — the core puts the calling ContentObjectRenderer on the request as the currentContentObject attribute instead of into a signature. Declaring the class or the method final first is no cheaper, because that is itself a breaking change with an entry of its own.
+            - The exception is a member the core has taken out of its public API with @internal, which takes an Important entry instead of a Breaking one. The change still needs an entry; only its type changes, and that is what lets such a change reach a release line.
+            - So the target branch is decided here rather than at commit-message time. A maintained release line accepts no breaking change, no deprecation and no feature, which leaves Important the only one of the four it takes — a fix for one cannot include the signature change at all.
+            - Add rather than widen where the change has to reach a release line: a method of its own, or the state passed on something the callee already receives — the core puts the calling ContentObjectRenderer on the request as the currentContentObject attribute instead of into a signature. Declaring the class or the method final first saves nothing, because that is itself a breaking change with an entry of its own.
             - Which entries decide each of those, and what the extension scanner can and cannot find, is typo3_rule_lookup(query "breaking change").
             - A change that moves no member at all is settled the other way round, on what it renders: typo3_hint_lookup with the id breaking-without-a-moved-member.
             - A shipped TypeScript module has no compile-time consumer: no .d.ts stands below typo3/sysext and Build/tsconfig.json emits none, so a changed member type breaks no build outside the core. What a consumer reaches is the built JavaScript below Resources/Public/JavaScript, where protected is a word the build dropped, so the surface is every export and every member a module outside the core can call.
-            - A moved or renamed export of a shipped module gets a Deprecation changelog entry with the :js: role and a deprecation notice in the browser console, as the core wrote when it moved markFieldAsChanged() out of @typo3/backend/form-engine-validation. A module marked @internal in its TypeScript owes none.
+            - A moved or renamed export of a shipped module gets a Deprecation changelog entry with the :js: role and a deprecation notice in the browser console, as the core wrote when it moved markFieldAsChanged() out of @typo3/backend/form-engine-validation. A module marked @internal in its TypeScript needs none.
 
             Relevant TYPO3 core checks — the list to run, whatever this task turns out to be:
             - `CI=true ./Build/Scripts/runTests.sh -s unit`
@@ -1037,30 +1037,30 @@ Called with:
             - `CI=true ./Build/Scripts/runTests.sh -s build`
 
             Suites that match this task, strongest first. Each is one to decide about rather than one the list above left out, and typo3_test_run_guide contains the rest for these paths.
-            Before running one: Copy untracked work aside before starting a suite, and a new test file with its fixtures under a `Tests/` directory is exactly that. `runs: unknown` is what most suites carry, and it means nothing here reads what the core's own test code writes into the checkout the container mounts. One session lost four such files during a run and got them back only from a copy it had made on a hunch. Committing is the other way out and is not available to a session working the core's own rules, which is why the copy leads. The script itself removes files only in `-s clean`, `-s cleanBuild`, `-s cleanCache`, `-s cleanRenderedDocumentation` and `-s cleanTests`, so a file missing after any other suite did not go by `runTests.sh`.
+            Before running one: Copy untracked work aside before starting a suite, and a new test file with its fixtures under a `Tests/` directory is exactly that. Most suites state `runs: unknown`, and it means nothing here reads what the core's own test code writes into the checkout the container mounts. One session lost four such files during a run and got them back only from a copy it had made on a hunch. Committing is the other way out and is not available to a session working the core's own rules, which is why the copy leads. The script itself removes files only in `-s clean`, `-s cleanBuild`, `-s cleanCache`, `-s cleanRenderedDocumentation` and `-s cleanTests`, so a file missing after any other suite did not go by `runTests.sh`.
             ## listExceptionCodes
             `CI=true ./Build/Scripts/runTests.sh -s listExceptionCodes`
             Use it to see which codes are taken. It confirms nothing: a missing or duplicated code leaves this suite green, and checkIntegrityPhp is what reports one.
             ## cglGit
             `CI=true ./Build/Scripts/runTests.sh -s cglGit`
             Targeted: `CI=true ./Build/Scripts/runTests.sh -s cgl -n`
-            Use for a focused pre-review check after creating a commit, from a normal checkout only. It is `Build/Scripts/cglFixMyCommit.sh` in the container, so running that script directly buys nothing and puts it on the host's PHP rather than on the one the branch pins. Its file list comes from git inside the container, and a git worktree keeps its gitdir outside the mounted directory: git fails, the list is empty, and the suite reports SUCCESS having read nothing. Use `cgl -n` where the checkout may be a worktree — it asks git nothing.
+            Use for a focused pre-review check after creating a commit, from a normal checkout only. It is `Build/Scripts/cglFixMyCommit.sh` in the container, so running that script directly gains nothing and puts it on the host's PHP rather than on the one the branch pins. Its file list comes from git inside the container, and a git worktree keeps its gitdir outside the mounted directory: git fails, the list is empty, and the suite reports SUCCESS having read nothing. Use `cgl -n` where the checkout may be a worktree — it asks git nothing.
             ## cglHeaderGit
             `CI=true ./Build/Scripts/runTests.sh -s cglHeaderGit`
             Targeted: `CI=true ./Build/Scripts/runTests.sh -s cglHeader -n`
             Use for a focused header check after creating a commit, from a normal checkout only. It is `Build/Scripts/cglFixMyCommitFileHeader.sh` in the container, and its file list comes from git inside the container: a git worktree keeps its gitdir outside the mounted directory, git fails, the list is empty, and the suite reports SUCCESS having read nothing. Use `cglHeader -n` where the checkout may be a worktree — it asks git nothing.
 
             Suggested checklist:
-            - A change is judged by what the editor and the visitor get once it is in place — that is what they are owed. Where that outcome is wrong, the outcome is the defect, and the error it throws is the symptom.
+            - A change is judged by what the editor and the visitor get once it is in place — that is what they must get. Where that outcome is wrong, the outcome is the defect, and the error it throws is the symptom.
             - Confirm the target TYPO3 core branch and issue context.
             - Inspect nearby code, tests, and established subsystem conventions.
-            - Sweep the deprecations before writing: typo3_changelog_lookup with type "deprecation" and the query omitted, at TYPO3 v14. Only a change touching no TYPO3 API skips it, a CI file being the shape of one, and how small the diff is decides nothing. One call per tag: the ext: tag of each system extension this package calls into, and TCA, Fluid, Backend or Frontend for the kinds of file it ships. Every call also returns the tags that major carries, so the second onwards is read off the first.
+            - Sweep the deprecations before writing: typo3_changelog_lookup with type "deprecation" and the query omitted, at TYPO3 v14. Only a change touching no TYPO3 API skips it, a CI file being the shape of one, and how small the diff is decides nothing. One call per tag: the ext: tag of each system extension this package calls into, and TCA, Fluid, Backend or Frontend for the kinds of file it ships. Every call also returns the tags that major has, so the second onwards is read off the first.
             - Keep the patch focused on the stated task.
             - Add or update the narrowest useful test coverage.
             - Run targeted tests first; broaden to CGL, functional, or npm checks when relevant.
             - Use the existing backend component classes and their documented markup instead of new ad-hoc classes.
             - Check the styleguide demo of the component for the canonical structure.
-            - Write the commit message with typo3_commit_message_guide and workflow="core": summarize the changed behavior, the affected area and the commands you ran, and it hands back a draft that carries the keyword, the trailers and the wrapping.
+            - Write the commit message with typo3_commit_message_guide and workflow="core": summarize the changed behavior, the affected area and the commands you ran, and it returns a draft that has the keyword, the trailers and the wrapping.
 
             Establish in your checkout — this server cannot see it:
             - Which files the task actually touches
@@ -1124,8 +1124,8 @@ Called with:
                     },
                     {
                         "id": "any/writing/the-prose-a-patch-carries",
-                        "title": "The Prose a Patch Carries",
-                        "when": "Before you write the comments and docblocks of a patch somebody else reviews, and again before you hand the patch over. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.",
+                        "title": "The Prose a Patch Contains",
+                        "when": "Before you write the comments and docblocks of a patch somebody else reviews, and again before you submit the patch. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.",
                         "scope": "any",
                         "tool": "typo3_rule_lookup"
                     }
@@ -1182,21 +1182,21 @@ Called with:
                                 "scope": "core"
                             },
                             {
-                                "text": "The exception is a member the core has taken out of its public API with @internal, which takes an Important entry instead of a Breaking one. An entry is still owed; only its type changes, and that is what lets such a change reach a release line.",
+                                "text": "The exception is a member the core has taken out of its public API with @internal, which takes an Important entry instead of a Breaking one. The change still needs an entry; only its type changes, and that is what lets such a change reach a release line.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
                                 "scope": "core"
                             },
                             {
-                                "text": "So the target branch is decided here rather than at commit-message time. A maintained release line carries no breaking change, no deprecation and no feature, which leaves Important the only one of the four it takes — a fix owed to one cannot carry the signature change at all.",
+                                "text": "So the target branch is decided here rather than at commit-message time. A maintained release line accepts no breaking change, no deprecation and no feature, which leaves Important the only one of the four it takes — a fix for one cannot include the signature change at all.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
                                 "scope": "core"
                             },
                             {
-                                "text": "Add rather than widen where the change has to reach a release line: a method of its own, or the state handed over on something the callee already receives — the core puts the calling ContentObjectRenderer on the request as the currentContentObject attribute instead of into a signature. Declaring the class or the method final first is no cheaper, because that is itself a breaking change with an entry of its own.",
+                                "text": "Add rather than widen where the change has to reach a release line: a method of its own, or the state passed on something the callee already receives — the core puts the calling ContentObjectRenderer on the request as the currentContentObject attribute instead of into a signature. Declaring the class or the method final first saves nothing, because that is itself a breaking change with an entry of its own.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
@@ -1224,7 +1224,7 @@ Called with:
                                 "scope": null
                             },
                             {
-                                "text": "A moved or renamed export of a shipped module gets a Deprecation changelog entry with the :js: role and a deprecation notice in the browser console, as the core wrote when it moved markFieldAsChanged() out of @typo3/backend/form-engine-validation. A module marked @internal in its TypeScript owes none.",
+                                "text": "A moved or renamed export of a shipped module gets a Deprecation changelog entry with the :js: role and a deprecation notice in the browser console, as the core wrote when it moved markFieldAsChanged() out of @typo3/backend/form-engine-validation. A module marked @internal in its TypeScript needs none.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
@@ -1267,7 +1267,7 @@ Called with:
                         "runs": "change",
                         "targeted": "CI=true ./Build/Scripts/runTests.sh -s cgl -n",
                         "description": "Checks and fixes coding guideline issues in the latest committed patch.",
-                        "whenToUse": "Use for a focused pre-review check after creating a commit, from a normal checkout only. It is `Build/Scripts/cglFixMyCommit.sh` in the container, so running that script directly buys nothing and puts it on the host's PHP rather than on the one the branch pins. Its file list comes from git inside the container, and a git worktree keeps its gitdir outside the mounted directory: git fails, the list is empty, and the suite reports SUCCESS having read nothing. Use `cgl -n` where the checkout may be a worktree — it asks git nothing.",
+                        "whenToUse": "Use for a focused pre-review check after creating a commit, from a normal checkout only. It is `Build/Scripts/cglFixMyCommit.sh` in the container, so running that script directly gains nothing and puts it on the host's PHP rather than on the one the branch pins. Its file list comes from git inside the container, and a git worktree keeps its gitdir outside the mounted directory: git fails, the list is empty, and the suite reports SUCCESS having read nothing. Use `cgl -n` where the checkout may be a worktree — it asks git nothing.",
                         "domains": [
                             "php"
                         ],
@@ -1290,18 +1290,18 @@ Called with:
                         "versions": ""
                     }
                 ],
-                "beforeYouRun": "Copy untracked work aside before starting a suite, and a new test file with its fixtures under a `Tests/` directory is exactly that. `runs: unknown` is what most suites carry, and it means nothing here reads what the core's own test code writes into the checkout the container mounts. One session lost four such files during a run and got them back only from a copy it had made on a hunch. Committing is the other way out and is not available to a session working the core's own rules, which is why the copy leads. The script itself removes files only in `-s clean`, `-s cleanBuild`, `-s cleanCache`, `-s cleanRenderedDocumentation` and `-s cleanTests`, so a file missing after any other suite did not go by `runTests.sh`.",
+                "beforeYouRun": "Copy untracked work aside before starting a suite, and a new test file with its fixtures under a `Tests/` directory is exactly that. Most suites state `runs: unknown`, and it means nothing here reads what the core's own test code writes into the checkout the container mounts. One session lost four such files during a run and got them back only from a copy it had made on a hunch. Committing is the other way out and is not available to a session working the core's own rules, which is why the copy leads. The script itself removes files only in `-s clean`, `-s cleanBuild`, `-s cleanCache`, `-s cleanRenderedDocumentation` and `-s cleanTests`, so a file missing after any other suite did not go by `runTests.sh`.",
                 "checklist": [
-                    "A change is judged by what the editor and the visitor get once it is in place — that is what they are owed. Where that outcome is wrong, the outcome is the defect, and the error it throws is the symptom.",
+                    "A change is judged by what the editor and the visitor get once it is in place — that is what they must get. Where that outcome is wrong, the outcome is the defect, and the error it throws is the symptom.",
                     "Confirm the target TYPO3 core branch and issue context.",
                     "Inspect nearby code, tests, and established subsystem conventions.",
-                    "Sweep the deprecations before writing: typo3_changelog_lookup with type \"deprecation\" and the query omitted, at TYPO3 v14. Only a change touching no TYPO3 API skips it, a CI file being the shape of one, and how small the diff is decides nothing. One call per tag: the ext: tag of each system extension this package calls into, and TCA, Fluid, Backend or Frontend for the kinds of file it ships. Every call also returns the tags that major carries, so the second onwards is read off the first.",
+                    "Sweep the deprecations before writing: typo3_changelog_lookup with type \"deprecation\" and the query omitted, at TYPO3 v14. Only a change touching no TYPO3 API skips it, a CI file being the shape of one, and how small the diff is decides nothing. One call per tag: the ext: tag of each system extension this package calls into, and TCA, Fluid, Backend or Frontend for the kinds of file it ships. Every call also returns the tags that major has, so the second onwards is read off the first.",
                     "Keep the patch focused on the stated task.",
                     "Add or update the narrowest useful test coverage.",
                     "Run targeted tests first; broaden to CGL, functional, or npm checks when relevant.",
                     "Use the existing backend component classes and their documented markup instead of new ad-hoc classes.",
                     "Check the styleguide demo of the component for the canonical structure.",
-                    "Write the commit message with typo3_commit_message_guide and workflow=\"core\": summarize the changed behavior, the affected area and the commands you ran, and it hands back a draft that carries the keyword, the trailers and the wrapping."
+                    "Write the commit message with typo3_commit_message_guide and workflow=\"core\": summarize the changed behavior, the affected area and the commands you ran, and it returns a draft that has the keyword, the trailers and the wrapping."
                 ],
                 "checkoutDiscovery": [
                     {
@@ -1388,7 +1388,7 @@ Called with:
 
             Of the paths given, packages/acme_events/Classes/Domain/Repository/EventRepository.php is outside the TYPO3 core — a project or third-party extension. What follows is split accordingly: what only the core repository has is left out of the half that is about it. The checks below, the changelog and the submission route belong to the core repository, so they are steps for the paths that are in it and for none of the others.
 
-            Owed after this brief, and not carried below: events-extension-points. Each is the one typo3_hint_lookup call by id its entry names as lookup, and an id left out of a batch is still owed. A subject named here and not below is one this brief did not reach.
+            Still due after this brief, and not quoted below: events-extension-points. Each is the one typo3_hint_lookup call by id its entry names as lookup, and an id left out of a batch is still due. A subject named here and not below is one this brief did not reach.
             - typo3_hint_lookup with id "events-extension-points" — Events and Extension Points
 
             Task: Fix the query that reads the events
@@ -1399,9 +1399,9 @@ Called with:
             - typo3/sysext/core/Classes/Database/Query/QueryBuilder.php
             Recognized as: Writing the change
             Possibly also: Registering an event listener, only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this. Its checklist items are marked as conditional below and its checks are listed separately.
-            Owned by: typo3-core-patch-development. Load it where this project has it installed, and read typo3://skill/typo3-core-patch-development/SKILL.md where it has none — the skill carries the working order for this kind of work, and this brief is one call inside it.
+            Owned by: typo3-core-patch-development. Load it where this project has it installed, and read typo3://skill/typo3-core-patch-development/SKILL.md where it has none — the skill gives the working order for this kind of work, and this brief is one call inside it.
             Written up in the pages below, each one typo3_rule_lookup call with that documentId, no resource list needed — the procedure for this kind of work, which this brief does not repeat. Read the one whose sentence names the work you are about to do:
-            - any/writing/the-prose-a-patch-carries (any) — The Prose a Patch Carries. Before you write the comments and docblocks of a patch somebody else reviews, and again before you hand the patch over. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.
+            - any/writing/the-prose-a-patch-carries (any) — The Prose a Patch Contains. Before you write the comments and docblocks of a patch somebody else reviews, and again before you submit the patch. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.
 
             Hints:
             The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide.
@@ -1413,7 +1413,7 @@ Called with:
 
             ## Reading Records, and What Is Hidden From the Query
             Hints:
-            - A QueryBuilder from ConnectionPool::getQueryBuilderForTable() already carries a DefaultRestrictionContainer: DeletedRestriction, HiddenRestriction, StartTimeRestriction and EndTimeRestriction. A plain select therefore hides disabled and time-restricted rows without saying so, which is what a record that is in the database and not in the result usually is.
+            - A QueryBuilder from ConnectionPool::getQueryBuilderForTable() already has a DefaultRestrictionContainer: DeletedRestriction, HiddenRestriction, StartTimeRestriction and EndTimeRestriction. A plain select therefore hides disabled and time-restricted rows without saying so, which is what a record that is in the database and not in the result usually is.
             - Taking them off is deliberate and partial: getRestrictions()->removeAll() drops all four, and the ordinary form adds DeletedRestriction back, because a deleted row is not a row. BackendUtility::getRecord() is the worked example — removeAll(), then DeletedRestriction unless the caller asked for it too.
             - The frontend uses FrontendRestrictionContainer instead, which PageRepository sets with the current Context: the same four plus WorkspaceRestriction and FrontendGroupRestriction. Access groups and workspaces are conditions there and nowhere else.
             - Outside the frontend a query returns the live record, and the workspace version is put on top of it afterwards: PageRepository::versionOL($table, $row) overlays it in place. It is a step after the query, not a condition in it.
@@ -1442,7 +1442,7 @@ Called with:
             - `CI=true ./Build/Scripts/runTests.sh -s checkIntegrityPhp`
 
             Suites that match this task, strongest first. Each is one to decide about rather than one the list above left out, and typo3_test_run_guide contains the rest for these paths.
-            Before running one: Copy untracked work aside before starting a suite, and a new test file with its fixtures under a `Tests/` directory is exactly that. `runs: unknown` is what most suites carry, and it means nothing here reads what the core's own test code writes into the checkout the container mounts. One session lost four such files during a run and got them back only from a copy it had made on a hunch. Committing is the other way out and is not available to a session working the core's own rules, which is why the copy leads. The script itself removes files only in `-s clean`, `-s cleanBuild`, `-s cleanCache`, `-s cleanRenderedDocumentation` and `-s cleanTests`, so a file missing after any other suite did not go by `runTests.sh`.
+            Before running one: Copy untracked work aside before starting a suite, and a new test file with its fixtures under a `Tests/` directory is exactly that. Most suites state `runs: unknown`, and it means nothing here reads what the core's own test code writes into the checkout the container mounts. One session lost four such files during a run and got them back only from a copy it had made on a hunch. Committing is the other way out and is not available to a session working the core's own rules, which is why the copy leads. The script itself removes files only in `-s clean`, `-s cleanBuild`, `-s cleanCache`, `-s cleanRenderedDocumentation` and `-s cleanTests`, so a file missing after any other suite did not go by `runTests.sh`.
             ## checkIntegrityPhp
             `CI=true ./Build/Scripts/runTests.sh -s checkIntegrityPhp`
             Run it on any patch that writes PHP, test fixtures included — the core's own pre-merge pipeline runs it, so what it reports fails review before a person reads the patch. The one it reports most is the exception code: every throw needs a unique ten-digit integer, and undefined, duplicate and malformed ones each come back with the file and the line.
@@ -1452,27 +1452,27 @@ Called with:
             ## cglGit
             `CI=true ./Build/Scripts/runTests.sh -s cglGit`
             Targeted: `CI=true ./Build/Scripts/runTests.sh -s cgl -n`
-            Use for a focused pre-review check after creating a commit, from a normal checkout only. It is `Build/Scripts/cglFixMyCommit.sh` in the container, so running that script directly buys nothing and puts it on the host's PHP rather than on the one the branch pins. Its file list comes from git inside the container, and a git worktree keeps its gitdir outside the mounted directory: git fails, the list is empty, and the suite reports SUCCESS having read nothing. Use `cgl -n` where the checkout may be a worktree — it asks git nothing.
+            Use for a focused pre-review check after creating a commit, from a normal checkout only. It is `Build/Scripts/cglFixMyCommit.sh` in the container, so running that script directly gains nothing and puts it on the host's PHP rather than on the one the branch pins. Its file list comes from git inside the container, and a git worktree keeps its gitdir outside the mounted directory: git fails, the list is empty, and the suite reports SUCCESS having read nothing. Use `cgl -n` where the checkout may be a worktree — it asks git nothing.
             ## checkExtensionScannerRst
             `CI=true ./Build/Scripts/runTests.sh -s checkExtensionScannerRst`
             Use when a deprecation or breaking change adds extension scanner matchers.
 
             Suggested checklist:
-            - A change is judged by what the editor and the visitor get once it is in place — that is what they are owed. Where that outcome is wrong, the outcome is the defect, and the error it throws is the symptom.
+            - A change is judged by what the editor and the visitor get once it is in place — that is what they must get. Where that outcome is wrong, the outcome is the defect, and the error it throws is the symptom.
             - Confirm the target TYPO3 core branch and issue context.
             - Inspect nearby code, tests, and established subsystem conventions.
-            - Sweep the deprecations before writing: typo3_changelog_lookup with type "deprecation" and the query omitted, at TYPO3 v14. Only a change touching no TYPO3 API skips it, a CI file being the shape of one, and how small the diff is decides nothing. One call per tag: the ext: tag of each system extension this package calls into, and TCA, Fluid, Backend or Frontend for the kinds of file it ships. Every call also returns the tags that major carries, so the second onwards is read off the first.
+            - Sweep the deprecations before writing: typo3_changelog_lookup with type "deprecation" and the query omitted, at TYPO3 v14. Only a change touching no TYPO3 API skips it, a CI file being the shape of one, and how small the diff is decides nothing. One call per tag: the ext: tag of each system extension this package calls into, and TCA, Fluid, Backend or Frontend for the kinds of file it ships. Every call also returns the tags that major has, so the second onwards is read off the first.
             - Keep the patch focused on the stated task.
             - Add or update the narrowest useful test coverage.
             - Run targeted tests first; broaden to CGL, functional, or npm checks when relevant.
             - Reproduce the bug first, ideally with a failing test that the fix turns green.
             - Settle which release branches the fix goes to with typo3_commit_message_guide, which names the lines a change of this type takes and says what claiming an older one costs. Whether the defect is on them is your reading, and a checkout containing one branch cannot make it.
-            - A bugfix owes a changelog entry only where it changes what an installation renders, is configured by, or has documented, and then it is an Important below typo3/sysext/core/Documentation/Changelog/. Write it into the <lts>.x directory of the oldest branch the Releases: trailer names, and into both .x directories where two maintained lines take the change. The whole rule is one typo3_rule_lookup call with documentId "core/contribution/changelog".
+            - A bugfix needs a changelog entry only where it changes what an installation renders, is configured by, or has documented, and then it is an Important below typo3/sysext/core/Documentation/Changelog/. Write it into the <lts>.x directory of the oldest branch the Releases: trailer names, and into both .x directories where two maintained lines take the change. The whole rule is one typo3_rule_lookup call with documentId "core/contribution/changelog".
             - Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: find the event that is really dispatched before writing a listener for it. An event class that reads plausibly and is dispatched nowhere is a listener that never runs and throws nothing, which is the failure this task shape has instead of an error.
-            - Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: how a listener is registered is bound to the TYPO3 line and is not stated here: typo3_hint_lookup with id=events-extension-points carries both mechanisms with the versions each applies to, and a package serving two majors gets both from it.
+            - Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: how a listener is registered is bound to the TYPO3 line and is not stated here: typo3_hint_lookup with id=events-extension-points gives both mechanisms with the versions each applies to, and a package serving two majors gets both from it.
             - Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: say what happens when another listener has already run. Ordering is declared or it is not there, and a listener that quietly assumes it goes first is correct until somebody installs a second extension.
             - Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: a hook is not the fallback. Where a subsystem still has hook-based extension points that is a fact about that subsystem — ask its own hint with the intent, and take the narrower event where there is one.
-            - Write the commit message with typo3_commit_message_guide and workflow="core": summarize the changed behavior, the affected area and the commands you ran, and it hands back a draft that carries the keyword, the trailers and the wrapping.
+            - Write the commit message with typo3_commit_message_guide and workflow="core": summarize the changed behavior, the affected area and the commands you ran, and it returns a draft that has the keyword, the trailers and the wrapping.
 
             Establish in your checkout — this server cannot see it:
             - Which files the task actually touches
@@ -1489,7 +1489,7 @@ Called with:
               Identify the XLF resource already used at the consuming code, then ask typo3_label_lookup with that resource. It applies the installation's resource overrides, but a match from another module or package is not reusable in this context. Where the console cannot be reached it reads the installed package's XLF file instead and says so; only where there is no installation at all is there nothing to ask.
 
             Next lookups for this task:
-            - typo3_hint_lookup — with id=events-extension-points, for the registration each covered line has and what an event class owes its listeners
+            - typo3_hint_lookup — with id=events-extension-points, for the registration each covered line has and what an event class must give its listeners
             - typo3_extension_describe — for what the extension dispatching the event already registers
             - typo3_changelog_lookup — for what 14 changed about this area — the first stop when you have not built on it recently, not only a lookup after the fact
             - typo3_test_run_guide — for the targeted runTests.sh invocation — it lists every suite these domains contain, of which the testSuites above are the strongest few
@@ -1543,14 +1543,14 @@ Called with:
                 "skills": [
                     "typo3-core-patch-development"
                 ],
-                "skillsOwed": "Owned by: typo3-core-patch-development. Load it where this project has it installed, and read typo3://skill/typo3-core-patch-development/SKILL.md where it has none — the skill carries the working order for this kind of work, and this brief is one call inside it.",
+                "skillsOwed": "Owned by: typo3-core-patch-development. Load it where this project has it installed, and read typo3://skill/typo3-core-patch-development/SKILL.md where it has none — the skill gives the working order for this kind of work, and this brief is one call inside it.",
                 "staleSkills": [],
                 "staleSkillsOwed": "",
                 "guides": [
                     {
                         "id": "any/writing/the-prose-a-patch-carries",
-                        "title": "The Prose a Patch Carries",
-                        "when": "Before you write the comments and docblocks of a patch somebody else reviews, and again before you hand the patch over. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.",
+                        "title": "The Prose a Patch Contains",
+                        "when": "Before you write the comments and docblocks of a patch somebody else reviews, and again before you submit the patch. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.",
                         "scope": "any",
                         "tool": "typo3_rule_lookup"
                     }
@@ -1565,7 +1565,7 @@ Called with:
                         "scope": null,
                         "hints": [
                             {
-                                "text": "A QueryBuilder from ConnectionPool::getQueryBuilderForTable() already carries a DefaultRestrictionContainer: DeletedRestriction, HiddenRestriction, StartTimeRestriction and EndTimeRestriction. A plain select therefore hides disabled and time-restricted rows without saying so, which is what a record that is in the database and not in the result usually is.",
+                                "text": "A QueryBuilder from ConnectionPool::getQueryBuilderForTable() already has a DefaultRestrictionContainer: DeletedRestriction, HiddenRestriction, StartTimeRestriction and EndTimeRestriction. A plain select therefore hides disabled and time-restricted rows without saying so, which is what a record that is in the database and not in the result usually is.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
@@ -1676,7 +1676,7 @@ Called with:
                         "lookup": "typo3_hint_lookup with id \"events-extension-points\""
                     }
                 ],
-                "omittedHintsOwed": "Owed after this brief, and not carried below: events-extension-points. Each is the one typo3_hint_lookup call by id its entry names as lookup, and an id left out of a batch is still owed. A subject named here and not below is one this brief did not reach.",
+                "omittedHintsOwed": "Still due after this brief, and not quoted below: events-extension-points. Each is the one typo3_hint_lookup call by id its entry names as lookup, and an id left out of a batch is still due. A subject named here and not below is one this brief did not reach.",
                 "rules": [],
                 "checks": [
                     "CI=true ./Build/Scripts/runTests.sh -s unit",
@@ -1723,7 +1723,7 @@ Called with:
                         "runs": "change",
                         "targeted": "CI=true ./Build/Scripts/runTests.sh -s cgl -n",
                         "description": "Checks and fixes coding guideline issues in the latest committed patch.",
-                        "whenToUse": "Use for a focused pre-review check after creating a commit, from a normal checkout only. It is `Build/Scripts/cglFixMyCommit.sh` in the container, so running that script directly buys nothing and puts it on the host's PHP rather than on the one the branch pins. Its file list comes from git inside the container, and a git worktree keeps its gitdir outside the mounted directory: git fails, the list is empty, and the suite reports SUCCESS having read nothing. Use `cgl -n` where the checkout may be a worktree — it asks git nothing.",
+                        "whenToUse": "Use for a focused pre-review check after creating a commit, from a normal checkout only. It is `Build/Scripts/cglFixMyCommit.sh` in the container, so running that script directly gains nothing and puts it on the host's PHP rather than on the one the branch pins. Its file list comes from git inside the container, and a git worktree keeps its gitdir outside the mounted directory: git fails, the list is empty, and the suite reports SUCCESS having read nothing. Use `cgl -n` where the checkout may be a worktree — it asks git nothing.",
                         "domains": [
                             "php"
                         ],
@@ -1747,23 +1747,23 @@ Called with:
                         "versions": ""
                     }
                 ],
-                "beforeYouRun": "Copy untracked work aside before starting a suite, and a new test file with its fixtures under a `Tests/` directory is exactly that. `runs: unknown` is what most suites carry, and it means nothing here reads what the core's own test code writes into the checkout the container mounts. One session lost four such files during a run and got them back only from a copy it had made on a hunch. Committing is the other way out and is not available to a session working the core's own rules, which is why the copy leads. The script itself removes files only in `-s clean`, `-s cleanBuild`, `-s cleanCache`, `-s cleanRenderedDocumentation` and `-s cleanTests`, so a file missing after any other suite did not go by `runTests.sh`.",
+                "beforeYouRun": "Copy untracked work aside before starting a suite, and a new test file with its fixtures under a `Tests/` directory is exactly that. Most suites state `runs: unknown`, and it means nothing here reads what the core's own test code writes into the checkout the container mounts. One session lost four such files during a run and got them back only from a copy it had made on a hunch. Committing is the other way out and is not available to a session working the core's own rules, which is why the copy leads. The script itself removes files only in `-s clean`, `-s cleanBuild`, `-s cleanCache`, `-s cleanRenderedDocumentation` and `-s cleanTests`, so a file missing after any other suite did not go by `runTests.sh`.",
                 "checklist": [
-                    "A change is judged by what the editor and the visitor get once it is in place — that is what they are owed. Where that outcome is wrong, the outcome is the defect, and the error it throws is the symptom.",
+                    "A change is judged by what the editor and the visitor get once it is in place — that is what they must get. Where that outcome is wrong, the outcome is the defect, and the error it throws is the symptom.",
                     "Confirm the target TYPO3 core branch and issue context.",
                     "Inspect nearby code, tests, and established subsystem conventions.",
-                    "Sweep the deprecations before writing: typo3_changelog_lookup with type \"deprecation\" and the query omitted, at TYPO3 v14. Only a change touching no TYPO3 API skips it, a CI file being the shape of one, and how small the diff is decides nothing. One call per tag: the ext: tag of each system extension this package calls into, and TCA, Fluid, Backend or Frontend for the kinds of file it ships. Every call also returns the tags that major carries, so the second onwards is read off the first.",
+                    "Sweep the deprecations before writing: typo3_changelog_lookup with type \"deprecation\" and the query omitted, at TYPO3 v14. Only a change touching no TYPO3 API skips it, a CI file being the shape of one, and how small the diff is decides nothing. One call per tag: the ext: tag of each system extension this package calls into, and TCA, Fluid, Backend or Frontend for the kinds of file it ships. Every call also returns the tags that major has, so the second onwards is read off the first.",
                     "Keep the patch focused on the stated task.",
                     "Add or update the narrowest useful test coverage.",
                     "Run targeted tests first; broaden to CGL, functional, or npm checks when relevant.",
                     "Reproduce the bug first, ideally with a failing test that the fix turns green.",
                     "Settle which release branches the fix goes to with typo3_commit_message_guide, which names the lines a change of this type takes and says what claiming an older one costs. Whether the defect is on them is your reading, and a checkout containing one branch cannot make it.",
-                    "A bugfix owes a changelog entry only where it changes what an installation renders, is configured by, or has documented, and then it is an Important below typo3/sysext/core/Documentation/Changelog/. Write it into the <lts>.x directory of the oldest branch the Releases: trailer names, and into both .x directories where two maintained lines take the change. The whole rule is one typo3_rule_lookup call with documentId \"core/contribution/changelog\".",
+                    "A bugfix needs a changelog entry only where it changes what an installation renders, is configured by, or has documented, and then it is an Important below typo3/sysext/core/Documentation/Changelog/. Write it into the <lts>.x directory of the oldest branch the Releases: trailer names, and into both .x directories where two maintained lines take the change. The whole rule is one typo3_rule_lookup call with documentId \"core/contribution/changelog\".",
                     "Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: find the event that is really dispatched before writing a listener for it. An event class that reads plausibly and is dispatched nowhere is a listener that never runs and throws nothing, which is the failure this task shape has instead of an error.",
-                    "Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: how a listener is registered is bound to the TYPO3 line and is not stated here: typo3_hint_lookup with id=events-extension-points carries both mechanisms with the versions each applies to, and a package serving two majors gets both from it.",
+                    "Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: how a listener is registered is bound to the TYPO3 line and is not stated here: typo3_hint_lookup with id=events-extension-points gives both mechanisms with the versions each applies to, and a package serving two majors gets both from it.",
                     "Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: say what happens when another listener has already run. Ordering is declared or it is not there, and a listener that quietly assumes it goes first is correct until somebody installs a second extension.",
                     "Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: a hook is not the fallback. Where a subsystem still has hook-based extension points that is a fact about that subsystem — ask its own hint with the intent, and take the narrower event where there is one.",
-                    "Write the commit message with typo3_commit_message_guide and workflow=\"core\": summarize the changed behavior, the affected area and the commands you ran, and it hands back a draft that carries the keyword, the trailers and the wrapping."
+                    "Write the commit message with typo3_commit_message_guide and workflow=\"core\": summarize the changed behavior, the affected area and the commands you ran, and it returns a draft that has the keyword, the trailers and the wrapping."
                 ],
                 "checkoutDiscovery": [
                     {
@@ -1794,7 +1794,7 @@ Called with:
                 "nextTools": [
                     {
                         "tool": "typo3_hint_lookup",
-                        "when": "with id=events-extension-points, for the registration each covered line has and what an event class owes its listeners"
+                        "when": "with id=events-extension-points, for the registration each covered line has and what an event class must give its listeners"
                     },
                     {
                         "tool": "typo3_extension_describe",

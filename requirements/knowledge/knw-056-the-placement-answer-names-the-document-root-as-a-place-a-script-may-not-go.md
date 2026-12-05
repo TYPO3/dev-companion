@@ -16,7 +16,7 @@ Which directory that is belongs in the same answer, and so does the project root
 above it. Where such a script goes already had an answer. The only place it
 named as wrong was `var/`, for the one reason that `var/` is in the ignore list.
 That leaves the directory a session reaches for unmentioned, and the reason it
-gives does not carry. A file in the document root is not in the ignore list; the
+gives does not apply. A file in the document root is not in the ignore list; the
 server serves it.
 
 The directory's name is half of it. `extra.typo3/cms.web-dir` in the root

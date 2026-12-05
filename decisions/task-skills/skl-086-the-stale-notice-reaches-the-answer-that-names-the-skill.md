@@ -36,27 +36,27 @@ past.
   name is not a promise that the project has the skill. That is the sentence
   closest to this and it stops one step short.
 - **What the check compares already exists.** `Installer::digest()` hashes the
-  base and every published skill file, and the record in the project carries it.
-  So the staleness is a comparison rather than a date somebody maintains.
+  base and every published skill file, and the record in the project has it. So
+  the staleness is a comparison rather than a date somebody maintains.
 - **A published skill says nothing about its own provenance.**
   `Installer::publishSkill()` copies the directory and writes the base into it,
   and no line of the copy names its source.
 
 ## Decided
 
-- **The brief carries it**, because a call this server cannot see loads a skill.
-  The answer that names the skill is the last moment it controls, and the
-  initialize block is the first. Both stay. The one reaches a session before it
-  has a task, the other one that has just got a workflow.
+- **The brief has it**, because a call this server cannot see loads a skill. The
+  answer that names the skill is the last moment it controls, and the initialize
+  block is the first. Both stay. The one reaches a session before it has a task,
+  the other one that has just got a workflow.
 - **A field beside `skills` rather than objects in it.** `skills` is a list of
   strings a caller reads today, and `AGENTS.md` asks for added fields rather
   than renamed ones.
-- **The digest is what a published copy carries**, where anything goes into it.
-  It is what `outdated()` compares, so a session that quotes it says the one
-  thing a reader can check. A date or a release number would be a second thing
-  to keep true, and this package publishes no release number.
+- **The digest is what a published copy has**, where anything goes into it. It
+  is what `outdated()` compares, so a session that quotes it says the one thing
+  a reader can check. A date or a release number would be a second thing to keep
+  true, and this package publishes no release number.
 - **Queued rather than made here.** The first half is a declared schema and the
-  second is what every published skill file carries. Those are the two things
+  second is what every published skill file has. Those are the two things
   `documentation/records/judging.rst` keeps off the spot.
 - **At `normal`.** One session, and the cost it reports is a report a maintainer
   cannot check rather than work that was lost.

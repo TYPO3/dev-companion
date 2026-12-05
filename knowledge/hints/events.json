@@ -22,7 +22,7 @@
         "since": 13
       },
       {
-        "text": "Without the attribute, a listener is registered with an event.listener tag in Configuration/Services.yaml, carrying an identifier and the method; the event itself is taken from that method's parameter type. That is the only mechanism there, and every core listener uses it.",
+        "text": "Without the attribute, a listener is registered with an event.listener tag in Configuration/Services.yaml, with an identifier and the method; the event itself is taken from that method's parameter type. That is the only mechanism there, and every core listener uses it.",
         "until": 12
       },
       "Event classes live in Classes/Event/ of the extension that dispatches them, are final, and are readonly where the payload is immutable. A listener that may change the outcome gets setters on the event instead of a return value.",

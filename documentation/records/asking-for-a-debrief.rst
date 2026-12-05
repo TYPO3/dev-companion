@@ -64,7 +64,7 @@ in front of it. The skill that never activated, the tool it passed over and the
 question it never asked leave nothing behind. A list that asks only what
 happened confirms the surface the server already has.
 
-`D-AUD-003 <../../decisions/audience/aud-003-the-instructions-carry-the-entry-point-because-the-tool-descriptions-never-arrive.md>`_
+`D-AUD-003 <../../decisions/audience/aud-003-the-instructions-state-the-entry-point-because-the-tool-descriptions-never-arrive.md>`_
 records a ``REVIEW-01`` session that never activated the skill. The body of that
 skill would have met both criteria the run failed. The session made every call
 through Bash instead.

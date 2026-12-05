@@ -87,7 +87,7 @@ final class FluidNamespaceList extends ReadOnlyTool
                     is_array($read) ? (string) $read['unavailable'] : Typo3Runtime::reason(),
                 );
             }
-            // Every covered version below 14 carries the key in its own
+            // Every covered version below 14 has the key in its own
             // DefaultConfiguration. So an absent one is a read that went wrong
             // rather than an installation without namespaces. An answer of none
             // would tell a template author to declare `f:` per template. That

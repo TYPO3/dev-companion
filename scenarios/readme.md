@@ -18,7 +18,7 @@ difference:
 Both use a prompt a user could type and criteria a person can judge. Neither
 prompt names a tool or this server.
 
-One case is one file, and it carries its own prompt and its own criteria. That
+One case is one file, and it contains its own prompt and its own criteria. That
 is the unit a session reads, runs, and edits both kinds in. A file that has
 several prompts is a file where nobody can tell which criteria the judgment
 covered.
@@ -80,11 +80,11 @@ The development line is `bin/cli environment:create E-SITE main`, built from the
 base distribution's `dev-main` on PHP 8.5 because no release of either covers
 it.
 
-Each of them carries one extension of the project's own, `acme_events`, with a
-table and rows in it. A base distribution registers nothing this project owns,
-and half of what this server answers is about what it does. The rows of a table
-that belongs to one of them could go nowhere
-([`D-EVI-010`](../decisions/evidence/evi-010-a-made-installation-carries-an-extension-of-the-projects-own.md)).
+Each of them has one extension of the project's own, `acme_events`, with a table
+and rows in it. A base distribution registers nothing that belongs to this
+project, and half of what this server answers is about what it does. The rows of
+a table that belongs to one of them could go nowhere
+([`D-EVI-010`](../decisions/evidence/evi-010-a-made-installation-has-an-extension-of-the-projects-own.md)).
 
 `E-EXT` is not made here: what a case needs from an extension repository is real
 infrastructure at a real revision, which no scaffold produces. `E-CORE` is

@@ -12,7 +12,7 @@ use TYPO3\DevCompanion\Result\ToolResult;
 /**
  * The official, versioned TYPO3 manuals at docs.typo3.org, searched for what a
  * page says. Where a link points in them is `typo3_permalink_lookup`, which
- * reads the same inventories for the names the pages carry.
+ * reads the same inventories for the names the pages contain.
  */
 final class DocumentationLookup extends ReadOnlyTool
 {
@@ -20,7 +20,7 @@ final class DocumentationLookup extends ReadOnlyTool
     protected const OPEN_WORLD = true;
 
     /**
-     * The share of a query a result carries before the answer warns about it.
+     * The share of a query a result covers before the answer warns about it.
      * It is the value `Documents::search()` drops a section below, so the two
      * corpora this server matches prose against say "half the query" in one
      * number.
@@ -49,7 +49,7 @@ final class DocumentationLookup extends ReadOnlyTool
 
     public static function description(): string
     {
-        return 'Search or read the official live TYPO3 documentation for a covered TYPO3 line. It searches four manuals: TYPO3 Explained, TypoScript Explained, the TCA Reference and the Fluid ViewHelper Reference. It matches the page title, the heading, the path and the names each declares. Search with several short English queries; every result carries a canonical URL, with the anchor of the heading where one answered. Pass one of those URLs back as page with the same targetVersion to receive that page as text, headings and code examples included. A query that names a Fluid tag such as f:if gets its answer from the ViewHelper reference alone. Ask without the prefix for the other manuals\' Fluid chapters. This reaches docs.typo3.org, unlike the bundled convention lookups.';
+        return 'Search or read the official live TYPO3 documentation for a covered TYPO3 line. It searches four manuals: TYPO3 Explained, TypoScript Explained, the TCA Reference and the Fluid ViewHelper Reference. It matches the page title, the heading, the path and the names each declares. Search with several short English queries; every result has a canonical URL, with the anchor of the heading where one answered. Pass one of those URLs back as page with the same targetVersion to receive that page as text, headings and code examples included. A query that names a Fluid tag such as f:if gets its answer from the ViewHelper reference alone. Ask without the prefix for the other manuals\' Fluid chapters. This reaches docs.typo3.org, unlike the bundled convention lookups.';
     }
 
 
@@ -62,12 +62,12 @@ final class DocumentationLookup extends ReadOnlyTool
                     'type' => 'array',
                     'items' => ['type' => 'string', 'minLength' => 1],
                     'minItems' => 1,
-                    'description' => 'Short search queries in English. Pass alternatives separately, for example ["page title event", "page title provider"]. A call carries queries or page, never both.',
+                    'description' => 'Short search queries in English. Pass alternatives separately, for example ["page title event", "page title provider"]. A call passes queries or page, never both.',
                 ],
                 'page' => [
                     'type' => 'string',
                     'minLength' => 1,
-                    'description' => 'Canonical page URL returned by an earlier search, read as text. Pass it with the same targetVersion. A call carries queries or page, never both.',
+                    'description' => 'Canonical page URL returned by an earlier search, read as text. Pass it with the same targetVersion. A call passes queries or page, never both.',
                 ],
                 'targetVersion' => ['type' => 'string', 'minLength' => 1, 'description' => 'Covered TYPO3 version whose official manual must answer, for example "13.4" or "14". There is no fallback to another release.'],
                 'limit' => ['type' => 'integer', 'minimum' => 1, 'maximum' => 10, 'default' => 6, 'description' => 'How many pages come back per query.'],
@@ -101,13 +101,13 @@ final class DocumentationLookup extends ReadOnlyTool
                 'document' => Schema::string('Official document identifier.'),
                 'documentTitle' => Schema::string(),
                 'documentVersion' => Schema::string(),
-                'section' => Schema::string('The heading that answered, where the question reached the page through one; then the URL carries its anchor. Otherwise the page title.'),
+                'section' => Schema::string('The heading that answered, where the question reached the page through one; then the URL has its anchor. Otherwise the page title.'),
                 'excerpt' => Schema::string('Short route into the source, empty only when the tool could not read the result page after its index matched.'),
                 'content' => Schema::string('The selected page as text in page mode; empty in search mode.'),
                 'coverage' => Schema::nullable([
                     'type' => 'number',
-                    'description' => 'Share of the query\'s weight this page carries, 0 to 1, for the query it '
-                        . 'answers. Below 0.5 the page carries some words of the question and not its subject, '
+                    'description' => 'Share of the query\'s weight this page covers, 0 to 1, for the query it '
+                        . 'answers. Below 0.5 the page contains some words of the question and not its subject, '
                         . 'and the answer says so above the results. The page comes back anyway. Over a table of '
                         . 'contents the page that answers a three-word question covers about a third of it. Null in '
                         . 'page mode, where the call searched for nothing.',
@@ -228,13 +228,13 @@ final class DocumentationLookup extends ReadOnlyTool
             // The share is on every result; this is the sentence, because a
             // number in a payload is not a warning. The answer that reads as
             // "the manual has nothing on this" is the one of six results. Each
-            // of them carries one word of the question (`D-ANS-051`).
+            // of them contains one word of the question (`D-ANS-051`).
             if ($covered !== [] && max($covered) < self::COVERS_THE_QUESTION) {
                 $lines[] = sprintf(
-                    'Nothing found covers half of a query asked: the best carries %d%% of its weight.',
+                    'Nothing found covers half of a query asked: the best covers %d%% of its weight.',
                     (int) round(max($covered) * 100),
                 );
-                $lines[] = 'These pages carry words of the question rather than its subject; ask again with the subject alone.';
+                $lines[] = 'These pages contain words of the question rather than its subject; ask again with the subject alone.';
             }
             foreach ($answer['results'] as $result) {
                 $lines[] = '';
@@ -267,7 +267,7 @@ final class DocumentationLookup extends ReadOnlyTool
      * it, `override` is where the manual does. A session settled Forge #81619
      * with that reduction itself and said so, the feedback of 2026-08-05.
      *
-     * Only on a miss. A hit needs no advice, and a query that carries no
+     * Only on a miss. A hit needs no advice, and a query that contains no
      * identifier gets nothing rather than a guess dressed as one.
      *
      * @param array<int, string> $queries
@@ -293,7 +293,7 @@ final class DocumentationLookup extends ReadOnlyTool
             // word derived from it. A split on humps as well would turn
             // `getByTag` into "tag" and a ViewHelper into "decode". That is a
             // suggestion nothing supports, in the voice of a read. The
-            // underscore is the one join that carries a TYPO3 convention.
+            // underscore is the one join that marks a TYPO3 convention.
             // `stdWrap_override` is the method behind the `override` property,
             // and the manual titles the property. The underscore has to join a
             // method-shaped name to mean this. `stdWrap_override` is one,

@@ -15,14 +15,14 @@ coveredBy:
 **A record's enable fields are under `_system` and nowhere else, so
 `$row['hidden']` on such a row is absent rather than false.**
 
-`record-system-properties` carries it beside `persistence-reading` rather than
+`record-system-properties` has it beside `persistence-reading` rather than
 inside it. One hint is one question. The two questions are which rows a query
 returns and what the object built from one of them looks like.
 
 ## Evidence
 
 - The reading is
-  [`D-KNW-074`](knw-074-the-shape-a-record-sourced-row-has-is-a-subject-this-server-owns.md)'s
+  [`D-KNW-074`](knw-074-the-shape-a-record-sourced-row-has-is-a-subject-this-server-covers.md)'s
   **Confirmed on**, taken across `.checkouts/13.4`, `14.3` and `main` on the
   same day. It settled three things. `SystemProperties` is the same file on all
   three, and `pages` is an exception from 14. The property access answers on one
@@ -48,14 +48,14 @@ returns and what the object built from one of them looks like.
   be told where it is not true.
 - The domains are `php` alone. What a Fluid template gets when a controller
   assigns a record to it is
-  [`D-KNW-075`](knw-075-how-fluid-resolves-an-object-path-is-a-subject-this-server-owns.md)'s
+  [`D-KNW-075`](knw-075-how-fluid-resolves-an-object-path-is-a-subject-this-server-covers.md)'s
   question. A claim on it here would answer a template question from a read of
   the PHP objects.
-- `appliesTo` carries the class and accessor names and the moved field names,
-  and not the bare `hidden`. A session that has the bug arrives with
-  `starttime`, `endtime`, `crdate`, `tstamp` or `fe_group` and reaches it. The
-  one word every question about a disabled record carries would take queries
-  `persistence-reading` and `frontend-access-restriction` answer.
+- `appliesTo` has the class and accessor names and the moved field names, and
+  not the bare `hidden`. A session that has the bug arrives with `starttime`,
+  `endtime`, `crdate`, `tstamp` or `fe_group` and reaches it. The one word every
+  question about a disabled record has would take queries `persistence-reading`
+  and `frontend-access-restriction` answer.
 - `persistence-reading` gains one sentence pointing here, bound `since: 13`. It
   is where the session that reported landed, and it ends exactly where this
   begins.
@@ -68,10 +68,10 @@ returns and what the object built from one of them looks like.
 - That `_system` stays one level deep. `language` and `version` are objects
   inside an array that is otherwise scalars. A caller who serialises the row
   learns that they are objects rather than what to do about it.
-- That the two shapes are worth naming as two. The core carries no worked
-  example of code that consumes both, since `RecordIdentityRenderer` is in no
-  checkout. So the hint states the correction as what follows from the shapes
-  rather than as what the core does.
+- That the two shapes are worth naming as two. The core has no worked example of
+  code that consumes both, since `RecordIdentityRenderer` is in no checkout. So
+  the hint states the correction as what follows from the shapes rather than as
+  what the core does.
 
 ## Wrong if
 

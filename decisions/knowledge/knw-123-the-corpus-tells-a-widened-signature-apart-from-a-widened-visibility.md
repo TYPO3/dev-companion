@@ -11,7 +11,7 @@ coveredBy:
 # D-KNW-123 — The corpus tells a widened signature apart from a widened visibility
 
 **The third breaking move is a changed signature alone, and a member promoted
-from protected to public owes nothing the core files as breaking.**
+from protected to public needs nothing the core files as breaking.**
 
 `breaking-not-assessed` says "a removed, narrowed or widened public or protected
 member makes the change breaking" and glosses a wider member for parameters
@@ -33,7 +33,7 @@ unsubmittable.
   parameter is one". It names the parameter and never the visibility. The check
   compresses that into a bare "widened … member", and the reporting session read
   the compression rather than the gloss behind it.
-- Nothing states what a wider visibility does owe.
+- Nothing states what a wider visibility does need.
   `bin/cli hints:probe "widening a protected member to public in a core patch"`
   matches nothing and returns 105 hints as the index. The same probe worded as a
   breaking change reaches `deprecated-apis` and
@@ -45,8 +45,8 @@ unsubmittable.
   looked for a diff that drops a `protected function` and adds the same name as
   `public function`: 17 commits. The five that promote visibility and nothing
   else — `343e93a978`, `309bbf5e7a`, `a4ad6ad408`, `341826fc3c`, `f083c99e4a` —
-  carry no file below `Documentation/Changelog/` at all. The three with `[!!!]`
-  carry one for a different move in the same patch. `5d637429cf` introduces the
+  have no file below `Documentation/Changelog/` at all. The three with `[!!!]`
+  have one for a different move in the same patch. `5d637429cf` introduces the
   System Resource API, `c698eab881` a new interface, `16c2bf661e` native types
   across FAL.
 - Three of them reach a maintained line, which a breaking change cannot.
@@ -63,8 +63,7 @@ unsubmittable.
   on 2026-08-09** reads the core on a *changed parameter* — `Breaking-101133`,
   `Breaking-107777`, `Important-107342` — and on PHP's own override rule. The
   word "widened" entered `breaking-not-assessed` from that read, where it meant
-  the parameter. It carries the visibility with it in a way nobody read it
-  against.
+  the parameter. It has the visibility with it in a way nobody read it against.
 - The hazard the check reaches for is real and is a different claim. The session
   verified that a subclass which overrides with the narrower visibility fatals
   with "Access level … must be public". `PageRenderer` is neither final nor
@@ -88,7 +87,7 @@ unsubmittable.
   unsubmittable, and the session that caught it paid a 1405-commit sweep to do
   so.
 - Not `high`. Nothing blocks, and the reviewer's own read came out right.
-- The sweep is not owed again. `D-FBK-052` is why it is here rather than in the
+- The sweep needs no repeat. `D-FBK-052` is why it is here rather than in the
   card. This run read the checkout and has the evidence, and a queued read would
   send the next session to the same 1515 commits.
 - The feedback's second half folds into the same wording rather than comes off.
@@ -119,7 +118,7 @@ unsubmittable.
 - The corrected wording lands and a reviewer still calls a widened visibility
   breaking. The lever is then where the statement sits rather than what it says,
   and the review checklist is the half that has to move.
-- A widened visibility turns out to owe an `Important` entry the way an
+- A widened visibility turns out to need an `Important` entry the way an
   `@internal` signature change does. The correction is then a type rather than a
   removal, and this entry has answered half of it.
 - The same sentence is misread from writing a patch rather than from reviewing
@@ -132,8 +131,8 @@ unsubmittable.
 patch rather than reviewing one.** `feedback/2026-08-27-145413` added an
 optional `?int $language` to a protected method and read the corrected sentence
 correctly: a widened signature is in scope. What it had no branch for is that
-`TYPO3\CMS\Workspaces\Service\WorkspaceService` carries `@internal` on the
-class. The session settled that with `sed` over the docblock and calls it "the
+`TYPO3\CMS\Workspaces\Service\WorkspaceService` has `@internal` on the class.
+The session settled that with `sed` over the docblock and calls it "the
 highest-leverage fact in the session". It concluded no `[!!!]`, no Breaking
 entry and no changelog entry at all.
 
@@ -141,7 +140,7 @@ The last of those three is wrong by this repository's own corpus, which is what
 makes it a delivery failure rather than a preference. `## Changed Signatures` of
 the commit-message document says a member marked `@internal` takes an
 `Important` instead. It names `Important-107342` as the precedent that reached
-`13.4.x` on that ground, and says an entry is still owed with only its type
+`13.4.x` on that ground, and says an entry is still needed with only its type
 changed. `typo3_rule_lookup(query "breaking change")` returns that section
 second, re-run on 2026-08-27, and the check already named that call.
 
@@ -156,8 +155,8 @@ for one. That is what both sessions demonstrate from opposite routes.
 tool that answers a core class's API classification: `@internal`, `@deprecated`,
 the scanner configuration, `final`. The session got the fact from one `sed` in
 the checkout it already stood in. That is the case `D-FBK-027` and `AGENTS.md`
-name as one that earns no tool. What earns one is round trips, and this is a
-local read of a docblock. Its third point needs nothing either.
+name as one that justifies no tool. What justifies one is round trips, and this
+is a local read of a docblock. Its third point needs nothing either.
 `typo3_component_lookup` answers backend components and not PHP API
 classification, checked on 2026-08-27, so the description that steered the
 session away from it was right.

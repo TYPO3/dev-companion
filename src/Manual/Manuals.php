@@ -111,7 +111,7 @@ final class Manuals
      * So a question about `inline`, `foreign_field` or a column type reached
      * two manuals that describe everything around TCA and never TCA itself. No
      * manual above documents a ViewHelper either, so `f:if` got whatever prose
-     * carries the word rather than `Global/If.html` (`D-ANS-023`).
+     * contains the word rather than `Global/If.html` (`D-ANS-023`).
      *
      * @return array<string, array{title: string, collection: string}>
      */
@@ -135,7 +135,7 @@ final class Manuals
      * too: `T3COREAPI:OPCACHE-SAVE-COMMENTS` resolves on the host exactly as
      * its lowercase form does.
      *
-     * A derived entry carries the package name as its title. What a package's
+     * A derived entry has the package name as its title. What a package's
      * manual calls itself is in the inventory this is about to read, and there
      * is no second place to keep it.
      *

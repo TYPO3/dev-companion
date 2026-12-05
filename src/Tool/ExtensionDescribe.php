@@ -61,7 +61,7 @@ final class ExtensionDescribe extends ReadOnlyTool
 
     /**
      * The call a listed binding raises, said once and rendered wherever one
-     * stands in the list, `D-ANS-129`.
+     * is in the list, `D-ANS-129`.
      */
     private const FLEX_FORM_CALL = 'typo3_flexform_lookup resolves one of those structures to the fields it contains '
         . 'and the names a template and a settings array read them by: the table, the type=flex column the binding '
@@ -89,7 +89,7 @@ final class ExtensionDescribe extends ReadOnlyTool
 
     public static function description(): string
     {
-        return 'Describe what one installed extension registers. That is the tables its TCA defines and extends. The content elements it adds to tt_content, with the template each renders through and the FlexForm each binds. Its backend modules and routes, and its icons. Its site sets and the files each carries. Its form configurations and the form definitions they store. Its service tags, middlewares, Fluid roots and global Fluid namespaces. The shape of its Classes/ directory. The files it ships that the core no longer reads, with what each costs; four predicates, so not an upgrade check. And beside all that its manual, README, test layers and XLF files. Tables, content elements and icons come from the booted installation where there is one. Everything else comes from its own files and never executes, so it answers on a fresh clone and for a third-party extension too. Call it with a key typo3_project_describe lists. A key the installation does not have gets the keys it does have as its answer, and no installation at all gets unsupported. It answers what the extension registers and never what editors store through it. How many rows one of its tables contains, on which page and what they are is typo3_record_lookup.';
+        return 'Describe what one installed extension registers. That is the tables its TCA defines and extends. The content elements it adds to tt_content, with the template each renders through and the FlexForm each binds. Its backend modules and routes, and its icons. Its site sets and the files each contains. Its form configurations and the form definitions they store. Its service tags, middlewares, Fluid roots and global Fluid namespaces. The shape of its Classes/ directory. The files it ships that the core no longer reads, with what each costs; four predicates, so not an upgrade check. And beside all that its manual, README, test layers and XLF files. Tables, content elements and icons come from the booted installation where there is one. Everything else comes from its own files and never executes, so it answers on a fresh clone and for a third-party extension too. Call it with a key typo3_project_describe lists. A key the installation does not have gets the keys it does have as its answer, and no installation at all gets unsupported. It answers what the extension registers and never what editors store through it. How many rows one of its tables contains, on which page and what they are is typo3_record_lookup.';
     }
 
     public static function inputSchema(): array
@@ -115,7 +115,7 @@ final class ExtensionDescribe extends ReadOnlyTool
                 'package' => Schema::string(),
                 'constraint' => Schema::string(),
             ], ['package', 'constraint']), 'What it requires, which is where a version conflict during an upgrade comes from.'),
-            'tcaTables' => Schema::listOf(Schema::string(), 'Tables its Configuration/TCA/ defines. Where the booted installation answered, the EXT: reference each entry carries attributes it to this extension. So a table added by a PHP call is among them. Otherwise by file name. typo3_schema_lookup takes one of these names and answers what columns the core derives for it.'),
+            'tcaTables' => Schema::listOf(Schema::string(), 'Tables its Configuration/TCA/ defines. Where the booted installation answered, the EXT: reference each entry has attributes it to this extension. So a table added by a PHP call is among them. Otherwise by file name. typo3_schema_lookup takes one of these names and answers what columns the core derives for it.'),
             'tcaOverrides' => Schema::listOf(Schema::string(), 'Tables it extends below Configuration/TCA/Overrides/. typo3_schema_lookup answers these the same way.'),
             'contentElements' => Schema::listOf(Schema::object([
                 'identifier' => Schema::string('The CType value, read from an addTcaSelectItem(), addRecordType() or registerPlugin() call in one of those override files. An identifier assembled at runtime or taken from a constant is not among them.'),
@@ -123,26 +123,26 @@ final class ExtensionDescribe extends ReadOnlyTool
                 'templateName' => Schema::nullableString('The Fluid template it renders through, from tt_content.<identifier>.templateName in this extension\'s TypoScript. Null where its TypoScript does not set one — another extension or the site configuration may. On a plugin, one set here replaces the Generic wrapper configurePlugin() generates and does not name the plugin\'s template, and null is the normal case.'),
                 'source' => Schema::nullableString('The TypoScript file that set it, relative to the extension.'),
                 'pluginSettings' => Schema::nullableString('On a plugin: the TypoScript file of this extension that configures plugin.tx_<identifier>, which is where its templateRootPaths and settings are. Null where its TypoScript configures nothing there, and on anything that is not a plugin.'),
-                'flexForm' => Schema::nullableString('The FlexForm data structure it binds, as the call declares it. That is a FILE:EXT: reference, or "inline" where the XML stands in the override file itself. Null where it binds none, which is a different element to review than one that does.'),
-            ], ['identifier', 'kind', 'templateName', 'source', 'pluginSettings', 'flexForm']), 'The content elements it adds to tt_content, where each renders, and what it configures through. Where the booted installation answered, the identifiers are what it registered, attributed to this extension by the EXT: reference each carries. So an element whose identifier came out of a variable is among them. Otherwise they come from the override files, as identifier says.'),
+                'flexForm' => Schema::nullableString('The FlexForm data structure it binds, as the call declares it. That is a FILE:EXT: reference, or "inline" where the XML is in the override file itself. Null where it binds none, which is a different element to review than one that does.'),
+            ], ['identifier', 'kind', 'templateName', 'source', 'pluginSettings', 'flexForm']), 'The content elements it adds to tt_content, where each renders, and what it configures through. Where the booted installation answered, the identifiers are what it registered, attributed to this extension by the EXT: reference each has. So an element whose identifier came out of a variable is among them. Otherwise they come from the override files, as identifier says.'),
             'renderedContentTypes' => Schema::listOf(Schema::object([
                 'identifier' => Schema::string('The CType this extension renders, from a tt_content.<identifier> assignment in its own TypoScript.'),
                 'templateName' => Schema::nullableString('The Fluid template it renders through, where the same TypoScript sets one. Null where the definition only copies lib.contentElement and leaves the name to what it copied.'),
                 'source' => Schema::string('The TypoScript file that set it, relative to the extension.'),
                 'registeredBy' => Schema::nullableString('The extension whose TCA registers that CType, read off the EXT: reference in its label. Null where no installation answered. On a booted one, null is a definition for an element nothing registers: an editor cannot select it and the file is dead.'),
             ], ['identifier', 'templateName', 'source', 'registeredBy']), 'Content types this extension renders and does not register, which is what a package that takes the render frame over from fluid_styled_content ends up with. The deletion of one of these definitions leaves an element editors can still select with nothing to render it. No other field of this answer names it. Empty where the extension renders only what it registers.'),
-            'pluginFrame' => Schema::nullableString('The Generic template this extension ships, relative to it, or null where it ships none. ExtensionUtility::configurePlugin() renders every Extbase plugin registered as a content type through templateName = Generic, so a package that defines lib.contentElement itself owes this file. Nothing in the package points at it, which makes it the one a cleanup deletes as unused first. Its deletion empties every plugin on the site.'),
+            'pluginFrame' => Schema::nullableString('The Generic template this extension ships, relative to it, or null where it ships none. ExtensionUtility::configurePlugin() renders every Extbase plugin registered as a content type through templateName = Generic, so a package that defines lib.contentElement itself must ship this file. Nothing in the package points at it, which makes it the one a cleanup deletes as unused first. Its deletion empties every plugin on the site.'),
             'unlistedFlexForms' => Schema::listOf(Schema::object([
                 'identifier' => Schema::string('The content type the bound structure names.'),
                 'flexForm' => Schema::string('The data structure, as above.'),
-            ], ['identifier', 'flexForm']), 'FlexForm bindings read from the override files whose content type none of the contentElements entries above carries. typo3_flexform_lookup resolves one to its fields. Usually empty. An entry here is a registration this answer read and could not attribute. The identifier is real and the bound structure is real, and the tool did not establish whatever else registers that element.'),
+            ], ['identifier', 'flexForm']), 'FlexForm bindings read from the override files whose content type none of the contentElements entries above names. typo3_flexform_lookup resolves one to its fields. Usually empty. An entry here is a registration this answer read and could not attribute. The identifier is real and the bound structure is real, and the tool did not establish whatever else registers that element.'),
             'backendModules' => Schema::listOf(Schema::string(), 'Module identifiers from Configuration/Backend/Modules.php.'),
             'backendRoutes' => Schema::listOf(Schema::string(), 'Route names from Configuration/Backend/Routes.php and AjaxRoutes.php.'),
             'icons' => Schema::listOf(Schema::string(), 'Identifiers from Configuration/Icons.php. Where the booted installation answered, every icon it registered below this extension\'s EXT: reference, a list built in a loop included. typo3_icon_lookup searches every package at once.'),
             'siteSets' => Schema::listOf(Schema::object([
                 'name' => Schema::string('The composer-style set name a site depends on.'),
                 'path' => Schema::string('Relative to the extension.'),
-                'files' => Schema::listOf(Schema::string(), 'Which of the files core reads a set directory for are in it: settings.definitions.yaml, settings.yaml, route-enhancers.yaml, labels.xlf, page.tsconfig, constants.typoscript, setup.typoscript and include_static_file.txt. config.yaml is not among them, because it is what makes the directory a set. The core reads route-enhancers.yaml from v14.1; on v13 it loads a set that carries one and ignores that file. The last four are the defaults a set gets where its config.yaml declares no typoscript, pagets or labels path of its own. One that declares them reads from there instead, and this list does not say so.'),
+                'files' => Schema::listOf(Schema::string(), 'Which of the files core reads a set directory for are in it: settings.definitions.yaml, settings.yaml, route-enhancers.yaml, labels.xlf, page.tsconfig, constants.typoscript, setup.typoscript and include_static_file.txt. config.yaml is not among them, because it is what makes the directory a set. The core reads route-enhancers.yaml from v14.1; on v13 it loads a set that contains one and ignores that file. The last four are the defaults a set gets where its config.yaml declares no typoscript, pagets or labels path of its own. One that declares them reads from there instead, and this list does not say so.'),
             ], ['name', 'path', 'files'])),
             'formConfigurations' => Schema::listOf(Schema::object([
                 'path' => Schema::string('The YAML file, relative to the extension.'),
@@ -152,7 +152,7 @@ final class ExtensionDescribe extends ReadOnlyTool
                 'formDefinitions' => Schema::listOf(Schema::string(), 'The .form.yaml files below those of the storage paths that are inside this extension, relative to it.'),
             ], ['path', 'name', 'registeredBy', 'storagePaths', 'formDefinitions']), 'The form configurations it registers, both ways in. Empty where it registers none. An extension that ships a .form.yaml and registers no storage for it has a form nothing loads, which is what you read this list for.'),
             'middlewares' => Schema::listOf(Schema::string(), 'Middleware identifiers from Configuration/RequestMiddlewares.php, across the request scopes.'),
-            'serviceTags' => Schema::listOf(Schema::string(), 'Tags its Services.yaml carries, such as data.processor, event.listener or console.command.'),
+            'serviceTags' => Schema::listOf(Schema::string(), 'Tags its Services.yaml contains, such as data.processor, event.listener or console.command.'),
             'fluidRoots' => Schema::listOf(Schema::string(), 'Which of Resources/Private/Templates, Partials and Layouts exist.'),
             'fluidNamespaces' => Schema::listOf(Schema::string(), 'Prefixes it registers globally in Configuration/Fluid/Namespaces.php.'),
             'typoScript' => Schema::listOf(Schema::string(), 'Files below Configuration/TypoScript/.'),
@@ -167,7 +167,7 @@ final class ExtensionDescribe extends ReadOnlyTool
             'files' => Schema::listOf(Schema::string(), 'Registration files it ships, from ext_localconf.php to Initialisation/data.t3d.'),
             'deprecatedFilesOwed' => Schema::string('Where deprecatedFiles lists one, what this check is not and the call that answers the rest. Empty where deprecatedFiles is.'),
             'deprecatedFiles' => Schema::listOf(Schema::deprecatedFile(), 'The files this extension ships that the core no longer reads, or stops to read, each with what the shipped file costs. The check reads four predicates, each a file and what stands beside it. ext_tables.php. ext_emconf.php beside a composer.json that declares neither providesPackages nor a version. ext_icon.svg/.png/.gif where no Resources/Public/Icons/Extension.* stands for the core to read first. An ext_typoscript_*.txt with no .typoscript file of the same name beside it. The check reads each from the extension\'s own tree, which is where every one of these predicates lives. So no changelog sweep over what its code calls reaches any of them. An empty list says none of the four is true here, not that the extension is ready for the next major. The check reads nothing else here for a deprecation, and typo3_changelog_lookup answers that question.'),
-            'notReadStatically' => Schema::listOf(Schema::string(), 'Declaration files that are there but whose entries do not stand in their own text. Each assembles its list while it runs, so the lists above lack what it registers rather than say it is absent. The booted installation is what answers for them. An empty list says each declaration file that exists stood in its own text, not that the tool read everything the extension ships. ext_localconf.php and ext_tables.php register at run time, and nothing here reads them.'),
+            'notReadStatically' => Schema::listOf(Schema::string(), 'Declaration files that are there but whose entries are not in their own text. Each assembles its list while it runs, so the lists above lack what it registers rather than say it is absent. The booted installation is what answers for them. An empty list says each existing declaration file had its entries in its own text, not that the tool read everything the extension ships. ext_localconf.php and ext_tables.php register at run time, and nothing here reads them.'),
             'artifacts' => Schema::object([
                 'manual' => Schema::nullableString('Its manual entry point, "Documentation/" where the directory exists without one, null where the extension ships no manual at all.'),
                 'readme' => Schema::nullableString('The README it ships, null where there is none.'),
@@ -199,7 +199,7 @@ final class ExtensionDescribe extends ReadOnlyTool
             $extension['path'],
             $extension['description'] === null ? '' : "\n" . $extension['description'],
         )];
-        $owed = [];
+        $due = [];
         $caveat = self::catalogCaveat($extension['key']);
         if ($caveat !== null) {
             $lines[] = $caveat;
@@ -229,7 +229,7 @@ final class ExtensionDescribe extends ReadOnlyTool
         // columns through `SHOW COLUMNS`, and called neither tool all day,
         // `D-ANS-129`.
         if ($extension['tcaTables'] !== [] || $extension['tcaOverrides'] !== []) {
-            $lines[] = $owed[] = 'typo3_schema_lookup with one of those table names answers what columns the core derives '
+            $lines[] = $due[] = 'typo3_schema_lookup with one of those table names answers what columns the core derives '
                 . 'for it, with the type, the default and the length of each. That is the resolved schema rather '
                 . 'than what the TCA file declares, and two tables generated from one TCA do not have to agree on '
                 . 'the order they come back in.';
@@ -292,7 +292,7 @@ final class ExtensionDescribe extends ReadOnlyTool
                 . 'same files, from addPiFlexFormValue(), from the data structure argument addPlugin() and '
                 . 'registerPlugin() take since v14.2, and from a columnsOverrides assignment on pi_flexform.';
             if (array_filter(array_column($extension['contentElements'], 'flexForm')) !== []) {
-                $lines[] = $owed[] = self::FLEX_FORM_CALL;
+                $lines[] = $due[] = self::FLEX_FORM_CALL;
             }
             if (in_array('plugin', array_column($extension['contentElements'], 'kind'), true)) {
                 $lines[] = 'A plugin renders through the Extbase dispatcher: configurePlugin() generates '
@@ -322,7 +322,7 @@ final class ExtensionDescribe extends ReadOnlyTool
             $lines[] = '';
             $lines[] = 'It ships the Generic template every Extbase plugin renders through: '
                 . $extension['pluginFrame'] . '. configurePlugin() writes templateName = Generic for every plugin '
-                . 'registered as a content type, so this one file carries every plugin on the site that resolves '
+                . 'registered as a content type, so this one file renders every plugin on the site that resolves '
                 . 'through this extension\'s template root — EXT:form\'s content element included. Nothing points '
                 . 'at it, so it reads as unused.';
         }
@@ -335,7 +335,7 @@ final class ExtensionDescribe extends ReadOnlyTool
             }
             $lines[] = 'Each identifier is registered by a call this answer does not read, so the element is real '
                 . 'and what else it registers was not established. It is not a stray file.';
-            $lines[] = $owed[] = self::FLEX_FORM_CALL;
+            $lines[] = $due[] = self::FLEX_FORM_CALL;
         }
 
         if ($extension['siteSets'] !== []) {
@@ -346,7 +346,7 @@ final class ExtensionDescribe extends ReadOnlyTool
                     . ($set['files'] === [] ? 'config.yaml alone' : 'beside config.yaml: ' . implode(', ', $set['files']));
             }
             $lines[] = 'Those are the file names core reads a set directory for, and a name it does not read is not '
-                . 'listed. route-enhancers.yaml is read from v14.1, so a set carrying one on v13 has it ignored. '
+                . 'listed. route-enhancers.yaml is read from v14.1, so a set with one on v13 has it ignored. '
                 . 'A config.yaml that declares a typoscript, pagets or labels path of its own reads from there '
                 . 'instead of from the last of these, which this list does not say.';
         }
@@ -369,7 +369,7 @@ final class ExtensionDescribe extends ReadOnlyTool
                         : ': ' . implode(', ', $configuration['formDefinitions']),
                 );
             }
-            $lines[] = 'A form set is the directory below Configuration/Form/ that carries a config.yaml, collected '
+            $lines[] = 'A form set is the directory below Configuration/Form/ that contains a config.yaml, collected '
                 . 'from every active extension since v14.2 and registered nowhere. Definitions are the .form.yaml '
                 . 'files below the storage paths that are inside this extension; a storage configured as a file '
                 . 'mount contains records instead and is in no answer read from files.';
@@ -431,7 +431,7 @@ final class ExtensionDescribe extends ReadOnlyTool
                         : 'translated into ' . implode(', ', $file['translations']),
                 );
             }
-            $lines[] = $owed[] = 'The source language is what each file declares, not what it should declare — '
+            $lines[] = $due[] = 'The source language is what each file declares, not what it should declare — '
                 . 'typo3_hint_lookup states that rule.';
         }
 
@@ -451,12 +451,12 @@ final class ExtensionDescribe extends ReadOnlyTool
             $absent[] = 'README';
         }
         if ($absent !== []) {
-            $lines[] = $owed[] = 'It ships no ' . implode(' and no ', $absent)
+            $lines[] = $due[] = 'It ships no ' . implode(' and no ', $absent)
                 . ': `typo3-extension-documentation` is the workflow that writes '
                 . (count($absent) === 1 ? 'one' : 'them') . '.';
         }
         if ($artifacts['tests'] === []) {
-            $lines[] = $owed[] = 'It ships no test: `typo3-extension-testing` is the workflow that sets the first one up.';
+            $lines[] = $due[] = 'It ships no test: `typo3-extension-testing` is the workflow that sets the first one up.';
         }
 
         $lines[] = '';
@@ -465,7 +465,7 @@ final class ExtensionDescribe extends ReadOnlyTool
         // with a clause bolted on.
         $lines[] = Extension::answeredBy() === 'installation'
             ? 'The tables, content elements and icons are what the booted installation has, attributed to this '
-                . 'extension by the EXT: reference each entry carries; everything else is read from its files. '
+                . 'extension by the EXT: reference each entry has; everything else is read from its files. '
                 . 'What a hook or an event listener changes at request time is in neither.'
             : 'Read from the files, so this is what the extension declares — not what it does at runtime. '
                 . 'A table or an icon list built in a loop, and anything a hook or an event listener changes, '
@@ -497,7 +497,7 @@ final class ExtensionDescribe extends ReadOnlyTool
             'catalogCaveat' => $caveat,
             'deprecatedFilesOwed' => $extension['deprecatedFiles'] === [] ? '' : self::DEPRECATED_FILES_OWED,
             'answeredBy' => Extension::answeredBy(),
-        ], array_values(array_unique($owed)));
+        ], array_values(array_unique($due)));
     }
 
     /**

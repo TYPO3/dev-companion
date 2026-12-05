@@ -27,7 +27,7 @@ half stood open. So a task about one TCA field still had its brief opened with
 - It costs the other two. `SKILL-04`'s prompt names no half at all and loses
   both domains. «The content element renders nothing on the page» no longer
   reaches `frontend-page-rendering`, the one Fluid hint either of them gets.
-  `SITE-05` stays the same either way, because "site package" carries the two
+  `SITE-05` stays the same either way, because "site package" has the two
   domains on its own.
 - The gate that separates them exists: `namesOnlyTheBackend()`, written for the
   hint half of `D-KNW-001`. Under it the three backend-only prompts drop to

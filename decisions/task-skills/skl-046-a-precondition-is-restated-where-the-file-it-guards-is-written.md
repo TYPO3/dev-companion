@@ -22,7 +22,7 @@ rule stood.
 
 - `feedback/2026-08-17-210001` reports one build session — a sitepackage and a
   distribution extension — against the three preconditions the `instructions`
-  carry. The session called `typo3_icon_lookup` three times, and one call caught
+  have. The session called `typo3_icon_lookup` three times, and one call caught
   three unregistered identifiers out of twelve proposed, before any of them
   reached a TCA file. It never called `typo3_component_lookup`. It wrote four
   backend design tokens into a preview stylesheet from memory, each behind a CSS
@@ -36,8 +36,8 @@ rule stood.
   evidence step routed documentation, labels and icons and not that.
 - The icon and label preconditions were both in that skill, in one bullet. The
   icon rule fired and the label rule did not. So a rule stated again where the
-  task passes is what carried the icon call, and is not on its own what carries
-  a call.
+  task passes is what produced the icon call, and is not on its own what makes a
+  call.
 - The session states what it did instead. It read *reuse is scoped to the XLF
   resource used at the consuming code* as a statement that a new extension has
   nothing to ask about. That scope is the whole of what either channel says
@@ -51,9 +51,9 @@ rule stood.
   checkout they are 1830 characters of the 2048 `D-ANS-004` fixed as the budget.
   The exclusion prefix and the installer notice both go in front of them and are
   the caller's size rather than ours.
-- The `routing` block already carries all three preconditions, and it sits
-  behind `typo3_server_scope`. That is `D-AUD-003`'s own finding, that a session
-  has to call a tool to learn that it should call tools.
+- The `routing` block already has all three preconditions, and it sits behind
+  `typo3_server_scope`. That is `D-AUD-003`'s own finding, that a session has to
+  call a tool to learn that it should call tools.
 - `feedback/2026-08-17-212218`, from the same session and still unjudged,
   reports the same shape from another symptom. A prescription phrased as a
   section in the middle of a document supplies a caller no reason to stop. A
@@ -63,7 +63,7 @@ rule stood.
 
 - **Step 2, delivery, closed on the spot** for the component half. The rule
   exists and the workflow that writes backend preview markup and CSS did not
-  carry it. The bullet is placement, and its wording is the sibling skill's
+  have it. The bullet is placement, and its wording is the sibling skill's
   because the two guard the same surface. `ROUTING_SKILLS` records it, which is
   what keeps it.
 - **Step 4, wording** for the label half. The rule arrived in the same bullet as
@@ -88,8 +88,8 @@ rule stood.
   evidence for it, and it sat in the same list as the label rule that did not
   fire.
 - That the backend preview is the only surface in this workflow the component
-  lookup owns. A content element's frontend markup is the project's own and the
-  catalog says nothing about it.
+  lookup covers. A content element's frontend markup is the project's own and
+  the catalog says nothing about it.
 - That the two skills now routing the lookup are the two that consume the
   component contract. `typo3_component_lookup` appears in no other skill. The
   two core-patch workflows name backend markup as a layer that decides which
@@ -104,10 +104,10 @@ rule stood.
   is a step where the session writes the stylesheet.
 - A session calls the component lookup for a backend preview and gets nothing it
   can use. Then the placement was right and the curated catalog is what does not
-  carry the surface. That is a catalog question and not a skill one.
+  have the surface. That is a catalog question and not a skill one.
 - A session follows the label bullet and a copied reference still goes
   unchecked. Then the trigger is the act of the copy rather than the wording. It
   belongs where the session writes the TCA rather than in the evidence step.
 - A third published skill turns out to write backend markup without routing the
   lookup. Then this is not per-skill placement but something `skills/base.md`
-  owes every workflow, and it stands once there instead.
+  must give every workflow, and it stands once there instead.

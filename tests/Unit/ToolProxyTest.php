@@ -95,7 +95,7 @@ final class ToolProxyTest extends TestCase
     public function theGuidesLeaveTheProjectAnswer(): void
     {
         $line = (string) json_encode(['jsonrpc' => '2.0', 'id' => 3, 'result' => [
-            'content' => [['type' => 'text', 'text' => "Sites\nWhole procedures this server carries\n- any/one (any) — One.\nLast"]],
+            'content' => [['type' => 'text', 'text' => "Sites\nWhole procedures this server has\n- any/one (any) — One.\nLast"]],
             'structuredContent' => ['guides' => [['id' => 'any/one', 'title' => 'One', 'when' => 'Now']]],
         ]]);
 

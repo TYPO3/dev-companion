@@ -24,9 +24,9 @@ alone.
   for a second check of them. So the name of the next owner has evidence. What
   no run shows is the activation itself. A review stops at findings by design,
   so `REVIEW-01` cannot produce it however often it runs. Re-read on 2026-07-31,
-  the skill still carries the transition in the order the test asserts.
+  the skill still has the transition in the order the test asserts.
   Implementation verified, workflow stopped, documentation skill activated,
-  extension scope carried across.
+  extension scope kept across.
 
 ## Decided
 
@@ -41,7 +41,7 @@ alone.
 ## Assumed
 
 - That the words decide the behavior. An assertion on the order of four
-  sentences in `SKILL.md` stands in for what an agent does with them. That is a
+  sentences in `SKILL.md` replaces what an agent does with them. That is a
   proxy, and it is the only one available.
 
 ## Wrong if
@@ -57,7 +57,7 @@ alone.
 The **Wrong if** has not happened and nothing that ran could have produced it.
 Of the sessions in the four checkouts since the words landed, not one edited a
 file. The single activation of the skill predates the words by 75 minutes. What
-that settles is that the read is cheap where there is something to read. The
+that settles is that the read costs little where there is something to read. The
 failing shape is a `Skill` call and an `Edit` path with nothing between them.
 What is absent is a run. A review neither edits nor reaches this skill, so what
 would produce it is the contract case `SKILL-07`.

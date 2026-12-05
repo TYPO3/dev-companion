@@ -35,7 +35,7 @@ component and system-extension catalogs.
 - An entry's path still exists while what is inside moved.
   `Build/tests/playwright/e2e` survives a rewrite that puts the fixtures
   somewhere else. Then the check has to descend into the entry. The honest form
-  names the two or three files that carry the shape rather than the directory.
+  names the two or three files that show the shape rather than the directory.
 
 ## Revoked on 2026-08-01
 
@@ -44,7 +44,7 @@ On the entry this named, and it had already happened. 13.4 has
 accessibility scan a Playwright project of its own beside it. The layout the
 entry describes, one directory per module with the scan among them, arrived in
 14.3. Existence passed the entry on v13 and reported nothing. The entry now
-names the four files that carry its sentence:
+names the four files that show its sentence:
 `e2e/accessibility/modules.spec.ts`, `fixtures/backend-page.ts`,
 `helper/login.setup.ts` and `Build/playwright.config.ts`. `catalog:check` reads
 those as well as the path. The derived range moved to v14, and a v13 caller gets

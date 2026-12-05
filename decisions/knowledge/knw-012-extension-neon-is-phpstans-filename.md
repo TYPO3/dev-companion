@@ -53,8 +53,8 @@ phpstan-phpunit include an extension's configuration actually has.
   needed" the feedback would delete the one include the package actually has.
   That is the correction this entry exists to refuse.
 - Recorded here rather than in the hint. It is about how a claim that names a
-  filename settles, against the package that owns the name. It is not about what
-  an extension's configuration contains.
+  filename settles, against the package that covers the name. It is not about
+  what an extension's configuration contains.
 
 ## Assumed
 

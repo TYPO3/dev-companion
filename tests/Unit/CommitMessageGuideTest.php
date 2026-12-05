@@ -27,7 +27,7 @@ final class CommitMessageGuideTest extends TestCase
         ]);
 
         $codes = array_column($result->data['checks'], 'code');
-        self::assertContains('missing-keyword', $codes, 'the subject carries no keyword');
+        self::assertContains('missing-keyword', $codes, 'the subject has no keyword');
         self::assertContains('body-lines-reflowed', $codes);
         self::assertNotContains('no-issues-found', $codes);
     }
@@ -69,7 +69,7 @@ final class CommitMessageGuideTest extends TestCase
 
         self::assertSame('project', $result->data['workflow']);
         self::assertStringContainsString("\nResolves: #348", $result->data['message']);
-        self::assertStringContainsString('Resolves: and Related: lines carry the issues this call passed', $result->text);
+        self::assertStringContainsString('Resolves: and Related: lines name the issues this call passed', $result->text);
     }
 
     /**
@@ -134,7 +134,7 @@ final class CommitMessageGuideTest extends TestCase
     /** The check that fired says it, so the answer states the boundary once. */
     #[Decision('D-GUI-020')]
     #[Test]
-    public function theOverlongLineCheckCarriesTheBoundaryItself(): void
+    public function theOverlongLineCheckNamesTheBoundaryItself(): void
     {
         $result = CommitMessageGuide::answer([
             'keyword' => 'TASK',
@@ -190,11 +190,11 @@ final class CommitMessageGuideTest extends TestCase
     /**
      * The draft is the last act of a piece of work, and the session that reads
      * it under momentum asked for nothing else. So the answer names the call
-     * that owns the rest of the work, for the workflow of the call.
+     * that has the rest of the work, for the workflow of the call.
      */
     #[Decision('D-ANS-117')]
     #[Test]
-    public function theDraftNamesTheGuideThatOwnsTheWorkflowItWasAskedWith(): void
+    public function theDraftNamesTheGuideThatCoversTheWorkflowItWasAskedWith(): void
     {
         $call = [
             'keyword' => 'BUGFIX',
@@ -223,7 +223,7 @@ final class CommitMessageGuideTest extends TestCase
 
     /**
      * A client that renders structuredContent and drops the text block reads
-     * every pointer this answer carries — `R-ANS-002`.
+     * every pointer this answer has — `R-ANS-002`.
      */
     #[Requirement('R-ANS-002')]
     #[Test]

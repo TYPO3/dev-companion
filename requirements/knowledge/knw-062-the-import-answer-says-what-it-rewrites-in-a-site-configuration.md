@@ -18,6 +18,6 @@ applies to. The two routes differ in exactly that.
 ## From
 
 A session that seeded a TYPO3 14.3 installation from a distribution package. The
-frontend answered 404 at the project root. The corpus carried two sentences that
-read as coverage of the case and pointed the other way
+frontend answered 404 at the project root. The corpus contained two sentences
+that read as coverage of the case and pointed the other way
 (`feedback/2026-08-03-162836`, 2026-08-03).

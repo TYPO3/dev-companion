@@ -56,7 +56,7 @@ final class InstallerAgentSupportTest extends TestCase
                     $directory . '/' . $paths['skills']
                     . '/typo3-backend-module-development/SKILL.md',
                 );
-                // No file the project owns ignores what this package writes. So
+                // No file the project has ignores what this package writes. So
                 // an install into a project that has no .gitignore leaves it
                 // without one.
                 self::assertFileDoesNotExist($directory . '/.gitignore');

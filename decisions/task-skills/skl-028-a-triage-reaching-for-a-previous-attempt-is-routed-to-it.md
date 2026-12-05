@@ -4,18 +4,18 @@ title: 'A triage reaching for a previous attempt is routed to it'
 date: 2026-08-09
 status: open
 coveredBy:
-  - SkillTest::aTriageSaysWhatThePreviousAttemptCostBeforeItHandsOver
+  - SkillTest::aTriageSaysWhatThePreviousAttemptCostBeforeItPassesOn
 ---
 
 # D-SKL-028 — A triage reaching for a previous attempt is routed to it
 
 **A triage that reaches for a previous attempt routes to the patch itself, not
-to a second lookup of a change the issue answer carries.**
+to a second lookup of a change the issue answer has.**
 
 `typo3-core-issue-triage` numbers its steps in one run. Step 7 asks for
-`typo3_gerrit_lookup` with the change numbers `reviews` carries, after step 4
-has asked it with the issue number. What step 7 says it is for is the attempt's
-code, the cheapest description of what a fix looks like. That is the one thing
+`typo3_gerrit_lookup` with the change numbers `reviews` has, after step 4 has
+asked it with the issue number. What step 7 says it is for is the attempt's
+code, the shortest description of what a fix looks like. That is the one thing
 neither call returns.
 
 ## Evidence
@@ -31,7 +31,7 @@ neither call returns.
 - The change form still answers what the issue form cannot.
   `Gerrit::changesForIssue()` hands back only a change whose commit message
   names the issue, and drops the one whose own number is the issue number
-  (`D-ANS-055`). A `reviews` entry the issue answer did not carry is exactly the
+  (`D-ANS-055`). A `reviews` entry the issue answer did not have is exactly the
   entry worth naming.
 - What settled the triage was the diff. The session that reported fetched
   `refs/changes/19/53819/3` and read it. The 2017 proposal reinterpreted `width`
@@ -42,18 +42,17 @@ neither call returns.
   task, a review of change 95179 in a checkout. So two sessions built one string
   every input to which was in the answer.
 - The string stands here and no triage passes it.
-  `knowledge/documents/core/contribution/gerrit-workflow.md` carries the ref
-  form, the sharded path and the remote asymmetry, and
-  `typo3-core-patch-checkout` step 3 is the only skill that routes to it
-  (`D-SKL-021`).
+  `knowledge/documents/core/contribution/gerrit-workflow.md` has the ref form,
+  the sharded path and the remote asymmetry, and `typo3-core-patch-checkout`
+  step 3 is the only skill that routes to it (`D-SKL-021`).
 
 ## Decided
 
 - Step 7 no longer asks for a change the issue search already answered for. It
-  names the case where the change form buys something: a `reviews` entry the
-  step 4 answer does not carry.
+  names the case where the change form gives something: a `reviews` entry the
+  step 4 answer does not have.
 - The step routes to `typo3://guides/core/contribution/gerrit-workflow` for the
-  fetch, which is where the ref form lives. The skill carries no ref form of its
+  fetch, which is where the ref form lives. The skill has no ref form of its
   own. `D-SKL-021` settled that, because a ref in a file installed in somebody
   else's project is a fact no release here corrects.
 - It is a routing line and not a handoff to `typo3-core-patch-checkout`. That
@@ -74,9 +73,9 @@ neither call returns.
 - The review bot posts on a Forge issue because the commit message names it, so
   a `reviews` entry is ordinarily one `message:<issue>` finds. The entry the
   change form stays for is the exception rather than the rule.
-- A session at step 7 can fetch. The triage stands in a core checkout by then,
-  and the fetch is against the review server rather than the remote that
-  checkout fetches from.
+- A session at step 7 can fetch. The triage is in a core checkout by then, and
+  the fetch is against the review server rather than the remote that checkout
+  fetches from.
 
 ## Wrong if
 
@@ -85,7 +84,7 @@ neither call returns.
   after all.
 - A triage misses an attempt because the step no longer enumerates `reviews`.
   That shows as a verdict that names no previous patch on an issue whose journal
-  carries one.
+  has one.
 - Sessions that reach that step start to rebase or push the patch set they
   fetched. That would say the routing merged two workflows rather than named a
   page.

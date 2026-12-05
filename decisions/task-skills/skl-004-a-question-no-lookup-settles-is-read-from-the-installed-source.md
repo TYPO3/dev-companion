@@ -26,8 +26,8 @@ order. Nothing here states that boundary.
   query of the `003448` sibling reaches `fluid-templates` at
   `appliesTo(16) + text(132)`. That query is *f:if with f:else but no explicit
   f:then swallows the inline then-branch / f:link.typolink output*. That entry
-  now carries the branch rule with the markup that works as its example.
-  [`D-KNW-016`](../knowledge/knw-016-what-an-f-else-does-to-the-branch-beside-it-is-a-subject-this-server-owns.md)
+  now has the branch rule with the markup that works as its example.
+  [`D-KNW-016`](../knowledge/knw-016-what-an-f-else-does-to-the-branch-beside-it-is-a-subject-this-server-covers.md)
   wrote the statement and
   [`D-KNW-024`](../knowledge/knw-024-the-fluid-namespace-prefix-is-what-a-template-question-is-written-in.md)
   is what makes a query written in Fluid tags reach it. `003448` is archived. So
@@ -73,13 +73,13 @@ order. Nothing here states that boundary.
   [judging.md](../../documentation/records/judging.rst) puts that on the
   reviewed side. `D-ANS-010` queued its own skill half for the same reason.
 - The feedback is **trimmed**. The archived sibling answers its example and it
-  stays out of the card. What the card carries is the step after the lookups,
-  which is the half no entry states.
+  stays out of the card. What the card has is the step after the lookups, which
+  is the half no entry states.
 - **Not the feedback's own wording.** "Read the source before guessing" as it
   proposes would break `D-ANS-010`'s boundary. The installed source says what
   this one installation does, and never what TYPO3 supports. A sentence that
-  does not carry that distinction licenses exactly the reconstruction
-  `D-ANS-010` refused, and the two entries would then say different things.
+  does not have that distinction licenses exactly the reconstruction `D-ANS-010`
+  refused, and the two entries would then say different things.
 - This entry names the other lever and does not take it. That is a tool that
   resolves behaviour out of the installed source, which is what `D-ANS-010`'s
   first **Wrong if** reserves. This feedback does not establish it. The
@@ -88,7 +88,7 @@ order. Nothing here states that boundary.
 
 ## Assumed
 
-- That `skills/base.md` can carry another sentence at all.
+- That `skills/base.md` can have another sentence at all.
   [`D-SKL-001`](skl-001-the-order-a-task-starts-in-is-one-file.md) watches its
   growth, 496 words on its first day, 960 after the sweep, 1099 now. Every
   sentence added is one the read can swallow. Where the sentence displaces
@@ -105,7 +105,7 @@ order. Nothing here states that boundary.
   that it reconstructed the behaviour by trial and error. Then the named step is
   not the lever and the tool `D-ANS-010` reserves is what the session lacked.
 - A feedback reports the opposite cost once it lands. A session read the
-  installed core early because the base named it. It carried what one version
+  installed core early because the base named it. It had what one version
   implements into an answer as though it were what TYPO3 supports. Then the
   distinction did not survive the wording.
 - The same task shape files again with a skill active and the Fluid statement in
@@ -116,7 +116,7 @@ order. Nothing here states that boundary.
 
 The step landed as a section of its own after "**Then** read the checkout". It
 says what answers the question, what the read replaces and what a session may
-not carry it into. Step 5 was the other candidate and is where nobody would have
+not bring it into. Step 5 was the other candidate and is where nobody would have
 found the read. Its paragraph asks what still works in a version, and the
 session had a question about what an unaltered ViewHelper does. What step 5 gave
 up instead is the review-only sentence and the limit that stood beside it. Both
@@ -136,8 +136,8 @@ It is a sweep for call sites with no class to start at, and a reviewer asks it
 of every alternative it proposes. The scope states that boundary and only one
 tool returns it, which this session never called. So what remains is step 2
 rather than 1a. The sentence exists and does not pass where the task does. The
-review skill already carries it one subject over, which makes the placement a
-choice between two files rather than a wording nobody has.
+review skill already has it one subject over, which makes the placement a choice
+between two files rather than a wording nobody has.
 
 ## Since then
 
@@ -148,7 +148,7 @@ home at step 4. The bar is the reviewer's too. So the base does not grow, and
 the bullet says what the base's own step cannot reach. That step starts at a
 class, and this question has none.
 
-Both halves come from a read rather than from recall. The checkout carries five
-occurrences of the attribute and the hints carry the plain form alone. That
+Both halves come from a read rather than from recall. The checkout has five
+occurrences of the attribute and the hints have the plain form alone. That
 settles the feedback's open doubt with it. The manual does not answer its first
 question either, which is this boundary from the other side.

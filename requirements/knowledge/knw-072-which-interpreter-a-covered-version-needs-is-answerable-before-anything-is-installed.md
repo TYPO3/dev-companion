@@ -4,7 +4,7 @@ title: 'Which interpreter a covered version needs is answerable before anything 
 status: tested
 restsOn: [D-KNW-086, D-KNW-091]
 testedBy:
-  - HintsTest::eachCoveredLineCarriesItsOwnFloorAndTestedRange
+  - HintsTest::eachCoveredLineHasItsOwnFloorAndTestedRange
   - HintsTest::whichInterpreterAVersionNeedsIsAnsweredFirst
   - SkillTest::anInstallationIsBuiltInDependencyOrder
 ---
@@ -21,7 +21,7 @@ longer looks like a decision. So the answer belongs in the corpus, bound per
 line, and the workflow step that declares the container is where the session
 fetches it.
 
-The answer owes three numbers and they are three claims. The constraint
+The answer gives three numbers and they are three claims. The constraint
 `typo3/cms-core` declares is the requirement, and nothing else is.
 `config.platform.php` is what the core repository resolves against, which is a
 property a project has only if it sets the key. The `-p` option of

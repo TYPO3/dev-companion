@@ -14,13 +14,13 @@ use TYPO3\DevCompanion\Tool\Source;
  * server-level page that defines their answer sources.
  *
  * A surface written out a second time by hand stops to describe the answer at
- * the first change nobody carried across. So this renders it from
+ * the first change nobody copied across. So this renders it from
  * Registry::definitions() and `tools:check` fails where a page has gone stale.
  *
  * The rest of a page is `ToolAnswers`', under the page's `## Answered` heading,
  * and it is one of two things. What a filled answer looks like usually needs an
  * installation to call, so it comes from a record and no check reads it. Each
- * of the two commands carries the other's half over untouched, which is what
+ * of the two commands keeps the other's half untouched, which is what
  * lets one file contain both. Where a tool's answers read nothing an installation
  * contains, that half derives here instead and falls inside the same check as
  * the fields above it. `ToolCalls::derived()` is the set and what measured it.
@@ -137,12 +137,12 @@ final class ToolSurface
     /**
      * Every page as it would come out now, keyed by its file.
      *
-     * The recorded half carries over as it stands. It came out of an
+     * The recorded half stays as it is. It came out of an
      * installation on a day, and nothing here can derive it again. A
      * regeneration that dropped it would make `tools:index` delete evidence.
      *
      * The derived half is the other case and comes from here rather than
-     * carries over. Eight tools read nothing an installation contains, so their
+     * stays. Eight tools read nothing an installation contains, so their
      * answers follow from the registry and `knowledge/` the way the fields
      * above them do. That is what puts them inside what `tools:check` checks —
      * `ToolCalls::derived()` is the set and why.
@@ -240,7 +240,7 @@ final class ToolSurface
 
         // The rail of this section is the listing rather than a second list
         // beside it, so a new tool reaches the menu because it is in the
-        // registry and by nothing else. The server index carries the sources
+        // registry and by nothing else. The server index has the sources
         // page, because it defines a server-wide boundary rather than a tool.
         $pages = array_map(
             static fn(array $definition): string => $definition['name'],
@@ -301,9 +301,9 @@ final class ToolSurface
             '',
             ...Rst::facts(['Answers from' => self::answerSources($definition['answersFrom'])] + self::annotations($definition['annotations'])),
             ...Rst::heading('Takes', 1),
-            ...self::schema($definition['inputSchema'], 'The call carries exactly one of these sets of arguments'),
+            ...self::schema($definition['inputSchema'], 'The call has exactly one of these sets of arguments'),
             ...Rst::heading('Answers with', 1),
-            ...self::schema($definition['outputSchema'] ?? [], 'The answer carries exactly one of these sets of fields'),
+            ...self::schema($definition['outputSchema'] ?? [], 'The answer has exactly one of these sets of fields'),
             ...self::unrecorded($definition['name']),
         ];
 
@@ -351,7 +351,7 @@ final class ToolSurface
      * A reader who has not met the word cannot tell `packages` from
      * `installation`. The difference is the whole point of the line: one
      * answers with the containers down and the other does not. So the page
-     * carries the names and the page behind them carries the meanings, written
+     * has the names and the page behind them has the meanings, written
      * once from the enum.
      *
      * @param array<int, string> $sources
@@ -365,7 +365,7 @@ final class ToolSurface
     }
 
     /**
-     * The label one source's section carries, written once for the page that
+     * The label one source's section has, written once for the page that
      * defines it and the pages that point at it.
      *
      * A reference is global in reStructuredText, so the name has to say which

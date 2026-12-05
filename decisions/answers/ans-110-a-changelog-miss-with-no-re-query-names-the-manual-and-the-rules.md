@@ -25,18 +25,18 @@ the session.
   `limit: 25` returns three lines: the miss, the two per-word counts, and what
   the installation ships. Neither half names a tool.
 - The branch is most of the short queries rather than an edge of them.
-  `Subsets::largestReaching` skips a carried set of one and one the size of the
-  query. So no entry can produce a subset from two words at all. Every two-word
-  miss lands here, whatever the changelog contains.
+  `Subsets::largestReaching` skips a set of one and one the size of the query.
+  So no entry can produce a subset from two words at all. Every two-word miss
+  lands here, whatever the changelog contains.
 - The manual does not answer the reported question. `typo3_documentation_lookup`
   at `targetVersion: "14"` with
   `["changelog entry visibility", "method visibility protected public"]` returns
   the Backend entry point page at 44% of the query's weight. It says so itself:
-  "These pages carry words of the question rather than its subject."
+  "These pages have words of the question rather than its subject."
 - The rules do answer it. `typo3_rule_lookup` with
   `documentId: "core/contribution/changelog"` returns the document whole, 5990
   characters. It opens on `Which Change Owes a Changelog File`, which change
-  types owe an entry and which owe none.
+  types need an entry and which need none.
 - The two shapes are not told apart by anything the answer contains. Both words
   of the reported query exist in the corpus: "visibility" reaches 8 entries,
   "public" 34. A subject query that misses reaches the same branch, because a
@@ -62,8 +62,8 @@ the session.
   printed the counts and ended there.
 - **Text and no field.** Text meets `R-ANS-018` in both of its places, and what
   `D-ANS-043` put into the data half is what the call computed. This sentence is
-  the same on every miss of this branch, so a field carries nothing a caller
-  could branch on.
+  the same on every miss of this branch, so a field has nothing a caller could
+  branch on.
 
 ## Assumed
 
@@ -82,6 +82,6 @@ the session.
   installation. Then the wording that selects itself is not enough and the
   clause belongs behind a core checkout rather than beside the manual.
 - A subset turns out to reach a two-word miss after all, because `Subsets` no
-  longer skips the full-size carried set. Then this branch is an edge rather
-  than most of the short queries, and misses that had a re-query all along pay
-  for the sentence.
+  longer skips the full-size set. Then this branch is an edge rather than most
+  of the short queries. Misses that had a re-query all along then spend tokens
+  on the sentence.

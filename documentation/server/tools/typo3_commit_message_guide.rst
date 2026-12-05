@@ -7,8 +7,8 @@
 
 Draft and check a TYPO3 commit message. A person who wants to know what the
 commit did reads the message. So write it in plain English and only as long as
-that answer needs; the diff carries the detail. Every message has a body of one
-or two sentences: the decision behind the change, and what matters that the diff
+that answer needs; the diff has the detail. Every message has a body of one or
+two sentences: the decision behind the change, and what matters that the diff
 does not show. Either assemble one from parts (keyword plus summary) or pass a
 message you have to check and correct it. The returned draft is ready to commit.
 Its body wraps at 72 characters, and at 71 for workflow="core". That is one
@@ -20,7 +20,7 @@ or a changelog. The draft still writes the issues you pass as Resolves: and
 Related: trailers there. That is the form a TYPO3 repository on GitHub links a
 commit to what it closes by. Pass workflow="core" for a patch against the TYPO3
 core, which requires the Forge issue and the Releases: trailer. Where the call
-carries none, the answer names the branches for that trailer. That is the lines
+passes none, the answer names the branches for that trailer. That is the lines
 that take a patch today, and the ones a change of this shape goes to. A change
 still in work says so with workInProgress or with [WIP] in its own subject. The
 Forge issue is no error there, since the merge is what requires the trailer. A
@@ -46,7 +46,7 @@ Takes
     # keeps unknown trailers such as Change-Id, so an amended patch set stays valid.
     # The exception is workflow="core", which takes Co-Authored-By, Assisted-by,
     # Generated-by and an agent's own session trailer off the draft and reports each
-    # as an error: a core commit message carries none of them. A Signed-off-by line
+    # as an error: a core commit message contains none of them. A Signed-off-by line
     # stays on the draft, and a core message without one is no error.
     message: string  # optional
     # One of: core, project. Which rules to apply. "project", the default, is any
@@ -67,12 +67,12 @@ Takes
     # issue number for a core patch, the number in your own tracker otherwise. The
     # draft writes it as a Resolves: trailer in either workflow. For more than one,
     # write the message out and pass it as message, which keeps every trailer it
-    # carries.
+    # contains.
     issue: string  # optional
     # Issues this commit relates to and does not resolve, read as issue is and
     # written as Related: trailers.
     relatedIssues: [string]  # optional
-    # Target releases, for example main or 13.4. Left out, the draft carries a
+    # Target releases, for example main or 13.4. Left out, the draft contains a
     # RELEASE_TARGET placeholder and the checks name the lines that take a patch
     # today. The tool guesses no release branch. It compares each one you pass with
     # those lines. A branch out of regular support is an error, since ELTS releases
@@ -115,11 +115,11 @@ Answers with
     # One of: core, project. Which rules the draft follows and the checks read it
     # against. "core" adds the Forge issue and the Releases: trailer and demands
     # them. "project" applies the subject and body rules and writes only the
-    # trailers the call carried.
+    # trailers the call passed.
     workflow: string
     # The workflow this commit is one step of, named as the call that answers it. A
     # message is the last act of a piece of work rather than the whole of it. What
-    # the work owes beside the message is not in this answer.
+    # the work needs beside the message is not in this answer.
     nextTools:
       - tool: string
         # What to pass and why this call is the next one.
@@ -127,7 +127,7 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
 Answered
@@ -136,7 +136,7 @@ Answered
 Derived by ``bin/cli tools:index``, and ``bin/cli tools:check`` checks it, the
 same as everything above this heading. This tool reads nothing an installation
 contains. What reaches its answer is the bundled knowledge and which TYPO3
-major the caller is on. So what comes back stands in a file rather than in a
+major the caller is on. So what comes back is in a file rather than in a
 recording from one machine's checkout. Answered against the core checkout this
 repository writes below .fixtures/, which declares TYPO3 14.3.0.
 
@@ -172,7 +172,7 @@ Called with:
             Checks:
             - INFO: No commit message readiness issues found by the local checks.
 
-            Checked without the core workflow: keyword, 52/72 limits and wrapping apply, no Forge issue and no Releases: trailer are demanded, and the Resolves: and Related: lines carry the issues this call passed. workflow="core" for a patch against the TYPO3 core.
+            Checked without the core workflow: keyword, 52/72 limits and wrapping apply, no Forge issue and no Releases: trailer are demanded, and the Resolves: and Related: lines name the issues this call passed. workflow="core" for a patch against the TYPO3 core.
 
             typo3_task_guide — with the paths this commit touches. This commit is one step of work in your own repository, and the brief names the core conventions that transfer to it and the hints for those paths.
 
@@ -229,7 +229,7 @@ Called with:
             Checks:
             - INFO: No commit message readiness issues found by the local checks.
 
-            Checked without the core workflow: keyword, 52/72 limits and wrapping apply, no Forge issue and no Releases: trailer are demanded, and the Resolves: and Related: lines carry the issues this call passed. workflow="core" for a patch against the TYPO3 core.
+            Checked without the core workflow: keyword, 52/72 limits and wrapping apply, no Forge issue and no Releases: trailer are demanded, and the Resolves: and Related: lines name the issues this call passed. workflow="core" for a patch against the TYPO3 core.
 
             typo3_task_guide — with the paths this commit touches. This commit is one step of work in your own repository, and the brief names the core conventions that transfer to it and the hints for those paths.
 

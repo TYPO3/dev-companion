@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace TYPO3\DevCompanion\Upkeep;
 
 /**
- * The extension a made `E-SITE` carries as the project's own.
+ * The extension a made `E-SITE` contains as the project's own.
  *
  * TYPO3's base distribution installs no package of its own, so an installation
  * made here answers every question about what this project registers with
@@ -13,7 +13,7 @@ namespace TYPO3\DevCompanion\Upkeep;
  * `D-EVI-010` is why it stands here rather than with whoever runs a case.
  *
  * It goes below `packages/`, where the distribution's own path repository
- * already looks. It carries one table with a label column and the two states a
+ * already looks. It has one table with a label column and the two states a
  * count separates. It has rows enough that the answer says where an editor
  * edits the records. The `EXT:` reference in the ctrl title is what
  * `Typo3Runtime::extensionIn` attributes the table by.
@@ -100,7 +100,7 @@ final class SiteExtension
         return self::json([
             'name' => self::PACKAGE,
             'type' => 'typo3-cms-extension',
-            'description' => 'The extension of the project the E-SITE environment carries.',
+            'description' => 'The extension of the project the E-SITE environment contains.',
             'license' => 'GPL-2.0-or-later',
             'version' => '1.0.0',
             'require' => ['typo3/cms-core' => '*'],
@@ -249,7 +249,7 @@ final class SiteExtension
                         'deleted' => \$state === 'deleted' ? 1 : 0,
                         'title' => sprintf('%s event %03d', ucfirst(\$state), \$number),
                         'venue' => ['Main hall', 'Side room', 'Courtyard'][\$written % 3],
-                        // One a day from today, so the column carries a spread
+                        // One a day from today, so the column has a spread
                         // rather than one value repeated.
                         'starts' => \$now + \$written * 86400,
                     ]);

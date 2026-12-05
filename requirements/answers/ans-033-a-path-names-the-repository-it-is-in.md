@@ -10,7 +10,7 @@ testedBy:
 
 # R-ANS-033 — A path names the repository it is in
 
-**A brief with paths in one repository does not carry a hint declared for
+**A brief with paths in one repository does not include a hint declared for
 another in place of a hint that binds work there.**
 
 A caller that names a path has said which repository the work is in, and the
@@ -22,16 +22,16 @@ block.
 ## From
 
 `feedback/2026-08-24-100427`, a core patch review on 2026-08-24. Two `core`
-paths, four hints carried, two of them declared `extension` and `project`, and
+paths, four hints included, two of them declared `extension` and `project`, and
 the two `core` hints the paths name left in `omittedHints`. A session measured
 the mirror the same day and it is worse. `feedback/2026-08-24-140340` reports
-the same shape from the extension side in another checkout. `D-ANS-097` carries
+the same shape from the extension side in another checkout. `D-ANS-097` records
 both readings.
 
 ## Tested by
 
 - `HintsTest::aCoreBriefSpendsItsSlotsOnTheCoreHints`, the call the demand came
-  from. Every hint the brief carries for the two core paths declares `core` or
+  from. Every hint the brief includes for the two core paths declares `core` or
   declares nothing, and `omittedHints` names the two it moved down.
 - `HintsTest::anExtensionBriefSpendsItsSlotsOnTheExtensionHints`, the mirror,
   and the half a scope assertion cannot state. The hints the brief contains and

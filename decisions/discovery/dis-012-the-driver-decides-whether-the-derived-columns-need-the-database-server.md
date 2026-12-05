@@ -37,7 +37,7 @@ database out of reach entirely.
   `pdo_sqlite` — `DatabaseCheck` on 12.4 and on 14.3, with no mssql among them.
 - Measured on 2026-08-04 against `.environments/e-site-14.3`: `pdo_sqlite`, no
   `serverVersion`, and a database file at a path inside the DDEV container.
-  Driven through this machine's PHP 8.3.23, whose PDO carries `mysql` alone,
+  Driven through this machine's PHP 8.3.23, whose PDO has `mysql` alone,
   `typo3_schema_lookup` answered `pages` with its 69 derived columns. There was
   no driver on that host to open a database with.
 
@@ -79,7 +79,7 @@ database out of reach entirely.
   `serverVersion` loses it too. Then the provider is not what decides this and
   the split above is one condition short.
 - TYPO3 gains a driver none of this covers; mssql was an assumption once and is
-  in neither branch. Then these four no longer say which installations pay.
+  in neither branch. Then these four no longer say which installations need it.
 
 ## Since then
 
@@ -88,9 +88,9 @@ SQLite driver returns its platform and never asks the version provider, in both
 DBAL versions the environments install. No covered branch overrides
 `getDatabasePlatform()`, so Doctrine's path is the whole of it. The driver list
 reads more precisely than the third bullet. The check map is what "has a check
-for" means. The wider map beside it carries a removal mark with no check
-registered for any of its three. The second bullet is the one no environment
-here can produce, since every one is `pdo_sqlite`.
+for" means. The wider map beside it has a removal mark with no check registered
+for any of its three. The second bullet is the one no environment here can
+produce, since every one is `pdo_sqlite`.
 
 On 2026-09-20 the `unavailable` it decided on reached the caller through
 `SchemaLookup` alone, and `RecordLookup` read the same topic as a table with no

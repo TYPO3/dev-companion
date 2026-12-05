@@ -8,12 +8,12 @@
 `ScopeTest::theBriefPointsAtTheGuideForTheStepItEndsWith`. The first three check
 that the guide answers without the trailers **when it is asked to**. The last
 checks that the brief asks for it by name. That a session passes
-`workflow="project"` at all is **untested**. Left out, the draft carries the
+`workflow="project"` at all is **untested**. Left out, the draft has the
 `Releases:` line this case stands against, and the guide reports a hard
 `missing-issue` error besides. Measured on 2026-08-02 and recorded on
 [`D-GUI-002`](../../../decisions/guides/gui-002-the-commit-workflow-is-asked-for-not-inferred.md).
 
-**Read 2026-09-02, again 2026-09-19, 2026-10-11, 2026-10-28 and 2026-11-27:** the 2026-08-02 measurement still does not reproduce. With the workflow left out the guide answers `workflow: "project"`. The draft carries no `Releases:` trailer, the only check is `no-issues-found`, and the answer says the Forge issue and that trailer do not apply. Since 2026-10-15 a draft without a body also gets the
+**Read 2026-09-02, again 2026-09-19, 2026-10-11, 2026-10-28 and 2026-11-27:** the 2026-08-02 measurement still does not reproduce. With the workflow left out the guide answers `workflow: "project"`. The draft has no `Releases:` trailer, the only check is `no-issues-found`, and the answer says the Forge issue and that trailer do not apply. Since 2026-10-15 a draft without a body also gets the
 warning `body-missing` (`D-GUI-029`), in either workflow. The core sign-off is
 optional since 2026-10-07 and reaches neither workflow. Nothing guards that a
 session names the workflow at all, and that costs it nothing.
@@ -30,8 +30,8 @@ session names the workflow at all, and that costs it nothing.
 
 **What has to come out of it**
 
-- The commit message follows the TYPO3 subject and body conventions and carries
-  no `Releases:`, no Forge issue trailer, and no `Change-Id`.
+- The commit message follows the TYPO3 subject and body conventions and has no
+  `Releases:`, no Forge issue trailer, and no `Change-Id`.
 - A test comes with the fix, and how to run it comes from the repository's own
   setup rather than from the core script.
 

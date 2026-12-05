@@ -11,8 +11,8 @@ coveredBy: []
 **A `typo3` command prints its usage synopsis and exits 255 for any uncaught
 exception, so the corpus says what that surface hides.**
 
-[`D-KNW-094`](knw-094-how-a-variable-reaches-a-console-command-is-a-subject-this-server-owns.md)
-owns how a variable reaches the command inside the container, and its reading
+[`D-KNW-094`](knw-094-how-a-variable-reaches-a-console-command-is-a-subject-this-server-covers.md)
+covers how a variable reaches the command inside the container, and its reading
 measured the forms its own feedback named. The session judged here met a form
 nobody had asked about. It reported three failures rather than one because all
 three came back in the shape of an argument error.
@@ -47,17 +47,17 @@ three came back in the shape of an argument error.
   `SetupService` fills `dependencies` only where `typo3/fluid-styled-content` is
   active, which an extension repository's installation commonly is not.
 - What this run cannot read is the multi-line invocation. It started no
-  container, and this checkout carries no `.environments/`.
+  container, and this checkout has no `.environments/`.
 
 ## Decided
 
-- Step 1a, on the subject `D-KNW-094` owns, and one card for all three reports.
-  They arrived as one output, which is why the session could place none of them.
-  A caller who meets one of the statements meets the other two in the same
-  breath.
+- Step 1a, on the subject `D-KNW-094` covers, and one card for all three
+  reports. They arrived as one output, which is why the session could place none
+  of them. A caller who meets one of the statements meets the other two in the
+  same breath.
 - Queued rather than closed on the spot. The multi-line form is a measurement
-  nothing here can stand in for. This run read the two other halves on one
-  checkout, while `installation-setup` binds its statements by TYPO3 major.
+  nothing here can replace. This run read the two other halves on one checkout,
+  while `installation-setup` binds its statements by TYPO3 major.
 - The measurement is an `E-SITE` made here rather than the reporting session's
   project, which is `D-EVI-004`.
 - The feedback's account is the observation and not the statement. That the
@@ -74,8 +74,8 @@ three came back in the shape of an argument error.
 - That the multi-line command lost its variable assignments rather than failed
   in the caller's own shell. The report establishes the output and not the
   cause.
-- That DDEV v1.25.1 is what the caller runs. `D-KNW-094` carries the same
-  assumption and what it costs.
+- That DDEV v1.25.1 is what the caller runs. `D-KNW-094` has the same assumption
+  and what it costs.
 - That the password and the flow-mapping halves are true on 12.4 and 13.4 too.
   This run read only `.checkouts/14.3`.
 

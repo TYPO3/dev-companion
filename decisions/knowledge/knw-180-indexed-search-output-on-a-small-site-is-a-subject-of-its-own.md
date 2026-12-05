@@ -25,7 +25,7 @@ part.**
   `.checkouts/13.4`, `14.3` and `main`. `SearchController` builds a pagination
   object for every result set there. `Templates/Search/Search` renders that
   partial twice in all three.
-- `PaginationInterface::getLastPageNumber()` stands in all four checkouts.
+- `PaginationInterface::getLastPageNumber()` exists in all four checkouts.
 - `.checkouts/12.4` has no Pagination partial. Its `PageBrowsingViewHelper`
   returns an empty string where the page count is 1. That is the `since: 13`
   boundary.

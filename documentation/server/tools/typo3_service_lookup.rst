@@ -7,10 +7,10 @@
 
 Find what the dependency injection container of the TYPO3 installation you work
 in assembles. That is which class stands behind a service id or an interface,
-whether it is public, shared and autowired, and the tags it carries. It is what
-each of its constructor arguments gets: the service id that lands there, per
-position and after autowiring. Search by a part of the id or the class, or ask
-for one exact tag to enumerate what registers into an extension point. That is
+whether it is public, shared and autowired, and the tags it has. It is what each
+of its constructor arguments gets: the service id that lands there, per position
+and after autowiring. Search by a part of the id or the class, or ask for one
+exact tag to enumerate what registers into an extension point. That is
 event.listener, fluid.viewhelper, typo3.singleton, and the tags a package
 declares itself. It answers what this installation resolved rather than what a
 Services.yaml says. So a decoration, an override or an alias shows up as the
@@ -49,7 +49,7 @@ Answers with
     # The tag asked for, null where none was.
     tag: string or null
     # Services that match before the limit. Zero is an answer: nothing this
-    # installation assembles carries that id, class or tag.
+    # installation assembles has that id, class or tag.
     matchCount: integer  # optional
     # One of: installation. installation: its assembled runtime state answered.
     answeredBy: string  # optional
@@ -84,7 +84,7 @@ Answers with
         # True where the boot sets the instance into the container rather than the
         # container builds it.
         synthetic: boolean
-        # The tags it carries, which is what an extension point enumerates by.
+        # The tags it has, which is what an extension point enumerates by.
         tags: [string]
         # What the constructor gets, after autowiring. Empty where it takes nothing.
         arguments:
@@ -105,7 +105,7 @@ Answers with
       # What stopped it, in the words the attempt produced.
       reason: string
       # One of: installed, not-installed, undeclared. The state of the repository
-      # the caller stands in, which the cause does not say. installed: packages sit
+      # the caller works in, which the cause does not say. installed: packages sit
       # below the root the discovery found, so the caller lacks no install.
       # not-installed: the repository declares TYPO3 and has no packages below it
       # yet, so this call answers once composer install has run. undeclared: nothing
@@ -132,10 +132,10 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
-The answer carries exactly one of these sets of fields:
+The answer has exactly one of these sets of fields:
 
 - ``query``, ``tag``, ``matchCount``, ``answeredBy``, ``definitionCount``,
   ``aliasCount``, ``compilationFailure``, ``services``
@@ -145,14 +145,14 @@ Answered
 --------
 
 Recorded on 2026-12-05 by ``bin/cli tools:record``. Of two working directories,
-because what this server answers depends on the one a client stands in. Neither
+because what this server answers depends on the one a client is in. Neither
 fills the whole surface. Answered against core-checkout, TYPO3 14.3.11-dev, the
 14.3 core checkout below .checkouts/. Its console is out of reach:
 <installation> has no TYPO3 console — none of bin/typo3, vendor/bin/typo3
 exists. Its dependencies are not installed — vendor/autoload.php is not there
 either, and composer install writes both. Answered against composer-project,
 TYPO3 14.3.0, the installation this repository writes below .fixtures/. Its
-console answers. The tools that declare ``answeredBy`` carry an answer from
+console answers. The tools that declare ``answeredBy`` give an answer from
 each, under a heading that names which. Every other answer comes from the first
 alone, because nothing in it would differ. Nothing checks what is below this
 heading; everything above it is derived from the class that answers the call,

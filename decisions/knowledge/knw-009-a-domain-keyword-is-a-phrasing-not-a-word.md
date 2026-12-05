@@ -15,23 +15,23 @@ coveredBy:
 The five are `test coverage`, `test suite`, `set up tests`, `write tests` and
 `automated test` — what somebody with no suite yet says.
 
-`Domains::KEYWORDS[PHP]` carried `unit test` and `functional test` and nothing
-else. So a question about tests that had not yet reached a harness, "set up
-tests for our site package extension", was Fluid and TypoScript work. Every hint
-in `php.json` fell to the filter before any score.
+`Domains::KEYWORDS[PHP]` had `unit test` and `functional test` and nothing else.
+So a question about tests that had not yet reached a harness, "set up tests for
+our site package extension", was Fluid and TypoScript work. Every hint in
+`php.json` fell to the filter before any score.
 
 ## Evidence
 
 - Measured over the 105 texts this repository has to hand: 40 scenario prompts
-  and 65 hint titles. Nine carry the word "test" and two of them would change
+  and 65 hint titles. Nine have the word "test" and two of them would change
   domain by it — `SKILL-01` and `SKILL-04`.
 - The bare word came first in the trial and is worse than the gap. `SKILL-04`
   does not move. `SKILL-01`, "Review our site package's test coverage", went
   from `sitepackage-layout` to `sitepackage-initial-content` ahead of it, and
   reached no test hint either way. Term weights come from the candidates
   (`R-ANS-007`), so a wider candidate set reweighs every term in it. A keyword
-  that only widens buys a different wrong answer.
-- The phrases do move it, once `project-extension-tests` also carries
+  that only widens gives a different wrong answer.
+- The phrases do move it, once `project-extension-tests` also has
   `test coverage` in its `appliesTo`. `SKILL-01` leads with that hint, and so
   does the query this started from, with or without a path.
 - What none of them moves: "test the frontend rendering of the page", "browser
@@ -44,8 +44,8 @@ in `php.json` fell to the filter before any score.
   category a candidate; what wins inside it is the hint's own `appliesTo`. A
   move of one without the other trades a miss for a wrong hit.
 - No bare `test`. `Text::containsWord()` matches at a word boundary as a prefix,
-  so `test` would also carry "testing" and "tests". The reach is not the
-  problem, the reweigh is.
+  so `test` would also have "testing" and "tests". The reach is not the problem,
+  the reweigh is.
 
 ## Assumed
 
@@ -71,8 +71,7 @@ a recommendation to use a package no covered line ships, where the corpus
 already had the answer.
 
 The hint half is the second place it did not reach, and that one is inside the
-domain. The harness hint carries ten test phrases and says nothing about a
-supported range, while the hint with the range carries no test phrase.
-`D-KNW-013` settles both with a reworded sentence and two new patterns that name
-a version rather than a test. The bare word had a second measure and a second
-rejection.
+domain. The harness hint has ten test phrases and says nothing about a supported
+range, while the hint with the range has no test phrase. `D-KNW-013` settles
+both with a reworded sentence and two new patterns that name a version rather
+than a test. The bare word had a second measure and a second rejection.

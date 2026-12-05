@@ -275,9 +275,9 @@ commit your work was on. Say which files came from which side. The author will
 read the diff between two patch sets. That diff shows what moved and never why.
 
 **When the result is ready, invoke `typo3-core-patch-development`.** That skill
-covers the push, the amend, the message and what becomes public. Hand over the
+covers the push, the amend, the message and what becomes public. Pass it the
 change number, the patch set the branch started at, and the result's branch.
-Hand over every decision you took for the author too. The comment on the change
+Pass it every decision you took for the author too. The comment on the change
 must name those decisions.
 
 ## When a rule stops the work
@@ -295,9 +295,9 @@ rebases the patch later starts from that report.
 
 - **A judgement of the patch** is `typo3-core-patch-review`. It starts from the
   working copy this skill leaves the patch in, before the clean-up. That is the
-  worktree, the checkout or the review branch. Hand over which commit the
-  findings will be about.
+  worktree, the checkout or the review branch. Pass it the commit the findings
+  will be about.
 
 - **A new patch set on the review server** is `typo3-core-patch-development`.
-  Hand over the change number and the patch set you fetched. Hand over whether
-  you had to rebase it to apply, and every decision you took for the author.
+  Pass it the change number and the patch set you fetched. Tell it whether you
+  had to rebase it to apply, and every decision you took for the author.

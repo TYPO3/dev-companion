@@ -37,7 +37,7 @@ at two task shapes. The client lists the tools by name and defers their schemas.
   session precisely. The whole `routing` block sits behind `typo3_server_scope`,
   which is a call, which a session that calls nothing never makes.
 - The channel was already established.
-  [`D-AUD-003`](aud-003-the-instructions-carry-the-entry-point-because-the-tool-descriptions-never-arrive.md)
+  [`D-AUD-003`](aud-003-the-instructions-state-the-entry-point-because-the-tool-descriptions-never-arrive.md)
   put the entry point in the `instructions` because under deferral the
   descriptions are not a channel at all.
   [`D-SKL-060`](../task-skills/skl-060-a-skill-names-a-tool-at-the-step-that-needs-it.md)
@@ -59,7 +59,7 @@ at two task shapes. The client lists the tools by name and defers their schemas.
 - The three `Before …, call …` sentences become an index, and the index gains
   `typo3_changelog_lookup`. The stored text came out three characters shorter
   than it went in, and the worst case measures 2035.
-- What paid for the entry. The repeated frame the three sentences carried,
+- What justified the entry. The repeated frame the three sentences contained,
   `against the installation` on the icon line, and `the range it does`. Also
   `its knowledge is English and`, where the rule and the mitigation both stay. A
   displacement rather than an addition is what `R-ANS-013` asks of the next line
@@ -72,8 +72,8 @@ at two task shapes. The client lists the tools by name and defers their schemas.
 - No line says anything about a client. An index is worth as much to a client
   that shows descriptions. A sentence about schema deferral in a file every
   client reads is the objection `D-SKL-060` raised against the fetch line.
-- The commit that carries this archives both feedback. No lookup about TYPO3 ran
-  and no contract moved, which is what
+- The commit that contains this archives both feedback. No lookup about TYPO3
+  ran and no contract moved, which is what
   [judging.rst](../../documentation/records/judging.rst) asks before a feedback
   closes on the spot. The fetch line in the skills is a different lever, and
   `feedback/2026-08-18-074627` stays open on `D-SKL-060`'s question.
@@ -99,7 +99,7 @@ at two task shapes. The client lists the tools by name and defers their schemas.
 - A session reaches for a tool the index names and reports that the answer does
   not fit the question. Then the line sold a tool it should not have, and
   compression is what did it.
-- An entry earns its place and nothing remains to displace for it. Then the
+- An entry justifies its place and nothing remains to displace for it. Then the
   budget is the question rather than the wording, which is `D-ANS-004`'s **Wrong
   if** and not this one.
 
@@ -114,12 +114,12 @@ The first **Wrong if** fired twice, and neither is an absent index. One session
 had decided this server could not help and called nothing. An index answers a
 session on the search for a tool, not one that gave up the search. What that
 session asks for instead is the boundary. The other read the entry and made no
-call. The checkout's own `AGENTS.md` carries the commit rules, and a tool named
-for the same question read as redundant. The entry names the branches now.
+call. The checkout's own `AGENTS.md` has the commit rules, and a tool named for
+the same question read as redundant. The entry names the branches now.
 
 Every lever left is instruction-block characters that do not exist, twenty free
 in the longest assembly. So what goes up is the budget itself, which `D-ANS-004`
-measured on one client and `todo/waiting/T-260819-dcaf.md` carries.
+measured on one client and `todo/waiting/T-260819-dcaf.md` has.
 
 
 ## Since then

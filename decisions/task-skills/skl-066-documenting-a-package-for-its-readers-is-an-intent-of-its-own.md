@@ -30,7 +30,7 @@ the right workflow behind four items about
 - **And the case that did reach it got the core's checklist.** `SKILL-03`,
   "Review and improve our site package's documentation for integrators and
   editors", confirmed `changelog`. Its four items name the changelog directory,
-  the four entry types and the skeleton a type owes. The skill behind it was
+  the four entry types and the skeleton a type needs. The skill behind it was
   right and everything the brief stated about the work was the core's.
 - **The intent already said so in its own title.** "Changelog or ReST
   documentation" is two kinds of work under one checklist, and only the first of
@@ -45,12 +45,11 @@ the right workflow behind four items about
 
 ## Decided
 
-- **A row of its own rather than a wider `changelog`.** One intent carries one
-  checklist, and the two checklists share no item. An entry a release carries is
-  a file with a fixed skeleton in a fixed directory. A manual is a surface
-  chosen for a reader. Wider needles would have handed the first to whoever
-  asked for the second, which is the cost `D-SKL-051` measures a wider net
-  against.
+- **A row of its own rather than a wider `changelog`.** One intent has one
+  checklist, and the two checklists share no item. An entry a release has is a
+  file with a fixed skeleton in a fixed directory. A manual is a surface chosen
+  for a reader. Wider needles would have handed the first to whoever asked for
+  the second, which is the cost `D-SKL-051` measures a wider net against.
 - **The skill's age answers the third warning in `D-SKL-013`, since the skill is
   older than the row.** What it warns against is a name invented to fill the
   table. `typo3-extension-documentation` is out, describes this work in its own
@@ -71,9 +70,9 @@ the right workflow behind four items about
 ## Assumed
 
 - That a caller writing about a manual writes one of these eight words. The two
-  measured prompts carry `documentation` and `document the`. The other six are
-  the same word in the forms a request takes, and no filed session carries this
-  task shape in its own words.
+  measured prompts have `documentation` and `document the`. The other six are
+  the same word in the forms a request takes, and no filed session has this task
+  shape in its own words.
 - That the checklist is what a documentation task lacks. It states what the
   skill's own checklist reference states first, the surface, the audience split,
   the public boundary. It does so for the caller that arrives without the skill,

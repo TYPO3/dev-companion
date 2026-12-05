@@ -36,10 +36,10 @@ live encryption key of the site it had just audited into this repository.
 - The suggestion half is already delivered. It asks for a more prominent
   advertisement of the tool, and for the conformance skill in particular. That
   skill already names it. `skills/typo3-extension-conformance/SKILL.md` under
-  the lookup that owns a surface's runtime facts, `skills/base.md` in "Two kinds
-  of lookup". And `knowledge/server-scope.json` in the routing entry "Needing a
-  configuration value as it really is at runtime". Step 2 of the ladder,
-  delivery, is where this one stops.
+  the lookup that covers a surface's runtime facts, `skills/base.md` in "Two
+  kinds of lookup". And `knowledge/server-scope.json` in the routing entry
+  "Needing a configuration value as it really is at runtime". Step 2 of the
+  ladder, delivery, is where this one stops.
 - What actually cost that session the calls is a different report. The same
   audit, at the same minute, filed
   `feedback/2026-07-31-185900-during-an-audit-of-the-printworks-3d-site.md`. No
@@ -66,14 +66,14 @@ live encryption key of the site it had just audited into this repository.
 - The secret goes to the queue as work of its own rather than closes on the
   spot. It changes a tool's declared schema and description, which a judgement
   run does not improvise.
-  [`R-FBK-011`](../../requirements/feedback/fbk-011-a-recorded-feedback-carries-no-secret-out-of-the-installation.md)
-  says what must be true and a todo carries the next step.
+  [`R-FBK-011`](../../requirements/feedback/fbk-011-a-recorded-feedback-takes-no-secret-out-of-the-installation.md)
+  says what must be true and a todo has the next step.
 - What the guard is stays open. Wording on the fields, a refusal in
   `Channel::record()`, a redaction pass, or the wording alone. A judgement run
   has established the gap, not the fix.
 - The recorded file was not rewritten. Editing the key out would leave every
-  commit that carries it untouched and would alter a session's report, which the
-  archive exists to keep. Rotating the key belongs to whoever owns that site,
+  commit that keeps it untouched and would alter a session's report, which the
+  archive exists to keep. Rotating the key belongs to whoever covers that site,
   and it is not an action this repository takes on its own.
 
 ## Assumed
@@ -90,7 +90,7 @@ live encryption key of the site it had just audited into this repository.
 
 ## Wrong if
 
-- A second recorded feedback carries a value out of an installation. Then the
+- A second recorded feedback takes a value out of an installation. Then the
   sentence is not enough, and the channel has to refuse or redact rather than
   ask.
 - A session works around the wording with the value in `query`, which is the
@@ -106,13 +106,13 @@ live encryption key of the site it had just audited into this repository.
 
 ## Since then
 
-**The guard arrived before the first Wrong if fired**, in the commit that
-carries this paragraph. The absent wait is the whole of what changed. What this
-entry doubted is that a field description reaches a session at call time. The
-session that pasted the key was in the middle of its proof that the tool returns
-the live value. So a sentence that asks it not to would have stood against its
-own work. The trade is not symmetric either: a wait means a wait for a second
-live credential in a repository on a remote.
+**The guard arrived before the first Wrong if fired**, in the commit that has
+this paragraph. The absent wait is the whole of what changed. What this entry
+doubted is that a field description reaches a session at call time. The session
+that pasted the key was in the middle of its proof that the tool returns the
+live value. So a sentence that asks it not to would have stood against its own
+work. The trade is not symmetric either: a wait means a wait for a second live
+credential in a repository on a remote.
 
 One line of the evidence was wrong: the key stood once rather than twice. Every
 threshold ran over the whole corpus first, because the cost of this guard is a

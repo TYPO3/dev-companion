@@ -4,13 +4,13 @@ title: A description names the task and leaves the steps to the body
 date: 2026-08-08
 status: confirmed
 coveredBy:
-  - SkillTest::aBackendPreviewTaskMatchesTheSkillThatOwnsTheElement
-  - SkillTest::aWorktreeTaskMatchesTheSkillThatOwnsTheCheckout
+  - SkillTest::aBackendPreviewTaskMatchesTheSkillThatCoversTheElement
+  - SkillTest::aWorktreeTaskMatchesTheSkillThatCoversTheCheckout
 ---
 
 # D-SKL-024 — A description names the task and leaves the steps to the body
 
-**A skill's description names the task, the sides it owns and where it stops,
+**A skill's description names the task, the sides it covers and where it stops,
 and the ordered steps stay in the body.**
 
 The description is the only part a client reads before it chooses the skill. So
@@ -24,17 +24,17 @@ as the workflow itself.
   flow specified two. Their account is that the agent followed the summary
   instead of the body. Nothing here has a measure of that kind.
 - A read of all twelve descriptions on 2026-08-08 for that shape found six that
-  carry it. Four are the core workflows, each of which opens with an em-dash
+  have it. Four are the core workflows, each of which opens with an em-dash
   clause that is the body's own order. Triage's "find the candidates, read what
   the report claims, establish against the checkout" is three of its sections.
   Patch development's clause is all six of its sections. That is "assess the
   issue, reproduce it, make the change, cover it, write the changelog entry, run
   the checks, push it". Checkout's clause is its five in the order it states
   them. That is "find the change, fetch the patch set, put it on the branch it
-  targets, rebase, restore". Patch checkout carried a second one, "It stops
-  rather than improvises". That is what its "Stopping is the normal ending"
-  section and `references/checklist.md` own. Patch review's clause is the
-  checklist rather than the order.
+  targets, rebase, restore". Patch checkout had a second one, "It stops rather
+  than improvises". That is what its "Stopping is the normal ending" section and
+  `references/checklist.md` own. Patch review's clause is the checklist rather
+  than the order.
 - The other two are one method clause each. The module skill's "where the
   implementation must match the active installation and TYPO3 version". And the
   installation skill's "so the package can actually be run, opened in a browser
@@ -79,7 +79,7 @@ as the workflow itself.
   shortcut, and the 770 characters bought listing budget alone.
 - A task that names one of the cut steps no longer matches its skill, "reproduce
   this core bug against main", "click through the installed site". That would
-  say the clause carried the activation rather than summarised the body.
+  say the clause had the activation rather than summarised the body.
 
 ## Confirmed on 2026-08-09
 
@@ -93,7 +93,7 @@ the body, it **narrows what the description names**. Every verb after the fetch
 moves the branch the session stands on. So a worktree review read as actively
 not its case, which is a stronger failure than a skim. The clause went, came
 back in a budget trim the same day, and went again.
-`SkillTest::aWorktreeTaskMatchesTheSkillThatOwnsTheCheckout` checks both halves
+`SkillTest::aWorktreeTaskMatchesTheSkillThatCoversTheCheckout` checks both halves
 so the next trim cannot make the trade unseen.
 
 ## Since then

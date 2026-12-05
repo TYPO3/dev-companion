@@ -6,7 +6,7 @@ status: open
 restsOn: [D-DOC-043, D-DOC-045]
 coveredBy:
   - DecisionsTest::everyEntrySaysWhatItsTestsDeclare
-  - EntriesTest::aGeneratedListReplacesTheValueTheKeyAlreadyCarried
+  - EntriesTest::aGeneratedListReplacesTheValueTheKeyAlreadyHad
   - EntriesTest::anEntryNoTestNamesKeepsTheWordsItSaidSoIn
 ---
 

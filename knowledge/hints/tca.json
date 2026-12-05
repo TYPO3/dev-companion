@@ -45,7 +45,7 @@
     "hints": [
       "A palette on a core table is core's string and not the extension's. Add to it from Configuration/TCA/Overrides/ with ExtensionManagementUtility::addFieldsToPalette('tt_content', 'frames', 'my_field'), never by concatenating onto $GLOBALS['TCA']['tt_content']['palettes']['frames']['showitem']: the concatenation depends on the shape core happened to write — a trailing comma, line breaks, a label suffix per item — and core rewrites that shape between majors.",
       "Where the string ends in no comma the appended item fuses with core's last one into an item naming no column, and PaletteAndSingleContainer skips an item naming no column without logging. So the core field at the end of the palette and the appended --linebreak-- both leave the backend form, no error is raised, and the stored rows are untouched. A field missing from a form after an override is that, a palette name core has changed, or a column the extension never declared with addTCAcolumns().",
-      "addFieldsToPalette() takes that shape apart itself. It trims the trailing comma and the whitespace off the existing string before joining, and drops from the insertion every field the palette already carries, so a second call adds the field once; --linebreak-- is exempt from that deduplication, so two overrides adding one each leave two line breaks. The fourth argument positions the insertion as before:<field>, after:<field> or replace:<field>, and where the palette carries no such field it is appended instead of refused. A palette that does not exist is created rather than refused too, and a palette no type's showitem names renders nowhere.",
+      "addFieldsToPalette() takes that shape apart itself. It trims the trailing comma and the whitespace off the existing string before joining, and drops from the insertion every field the palette already contains, so a second call adds the field once; --linebreak-- is exempt from that deduplication, so two overrides adding one each leave two line breaks. The fourth argument positions the insertion as before:<field>, after:<field> or replace:<field>, and where the palette has no such field it is appended instead of refused. A palette that does not exist is created rather than refused too, and a palette no type's showitem names renders nowhere.",
       {
         "text": "The core's own showitem strings were rewritten on this branch: an item label is a short form reference where it was kept at all — starttime;core.db.general:starttime rather than an LLL:EXT: path — and tt_content's palettes lost their labels, their line breaks and the trailing comma two of them ended with. Extension code that appends to one of those strings, or matches a pattern in it, breaks on the upgrade to this branch and reports nothing. typo3_changelog_lookup with query \"showitem\" returns the breaking entry that lists what was replaced.",
         "since": 14
@@ -54,7 +54,7 @@
         "text": "Appending to one of those strings works on this branch, which is what makes it the thing that breaks on the upgrade: core rewrites its own palette strings on the next major, and the field that disappears takes a core field with it.",
         "until": 13
       },
-      "Writing the palettes and the showitem of a table of your own is the other direction, where no override applies and the whole string is yours: tca-showitem carries the grammar and the item that is skipped without a word."
+      "Writing the palettes and the showitem of a table of your own is the other direction, where no override applies and the whole string is yours: tca-showitem gives the grammar and the item that is skipped without a word."
     ]
   },
   {
@@ -85,7 +85,7 @@
         "text": "A label written without the LLL: prefix — core.form.tabs:appearance — that resolves to nothing renders as the reference string itself rather than as an empty tab.",
         "since": 14
       },
-      "This is the type's own form, where the whole string is yours. Appending to a palette a core table owns is the other direction and has rules of its own: tca-core-palette."
+      "This is the type's own form, where the whole string is yours. Appending to a palette of a core table is the other direction and has rules of its own: tca-core-palette."
     ]
   },
   {
@@ -139,7 +139,7 @@
     ],
     "hints": [
       {
-        "text": "A sub-schema contains the columns that record type's showitem names and nothing else. TcaSchemaBuilder::findRelevantFieldsForSubSchema() walks the showitem string, unpacks each --palette-- into the columns its palette names, drops --div-- tabs, and takes only what the columns section also declares. So a column that exists on the table and stands in no type's showitem is in the table schema and in no sub-schema, and code that resolves a field through the sub-schema stops seeing it.",
+        "text": "A sub-schema contains the columns that record type's showitem names and nothing else. TcaSchemaBuilder::findRelevantFieldsForSubSchema() walks the showitem string, unpacks each --palette-- into the columns its palette names, drops --div-- tabs, and takes only what the columns section also declares. So a column that exists on the table and is in no type's showitem is in the table schema and in no sub-schema, and code that resolves a field through the sub-schema stops seeing it.",
         "since": 13
       },
       {
@@ -213,7 +213,7 @@
         "since": 13
       },
       {
-        "text": "Which value counts as empty depends on the column: for a non-nullable field it is the native literal where a dbType is set and 0 otherwise. A nullable native column additionally reads the legacy '0000-00-00' literal back as null, because rows written before it was nullable still carry it.",
+        "text": "Which value counts as empty depends on the column: for a non-nullable field it is the native literal where a dbType is set and 0 otherwise. A nullable native column additionally reads the legacy '0000-00-00' literal back as null, because rows written before it was nullable still contain it.",
         "since": 13
       },
       {
@@ -257,7 +257,7 @@
     "hints": [
       "foreign_field is what makes the relation a child table rather than a list of uids: it names the column in the child that contains the parent uid, and the relation is read by querying the child for it. Without foreign_field and without MM the parent column stores a comma-separated list of child uids instead, and each child stays an ordinary record of its table with a lifecycle of its own.",
       "foreign_table_field names the column in the child that contains the parent table name, and it is what lets one child table serve more than one parent table. It is written on save and added to the read query, so two parent tables sharing a child table without it read each other's rows wherever their uids collide.",
-      "foreign_sortby is one of four things that can order the children and it is not the required one. The read resolves foreign_sortby, then foreign_default_sortby, then the child's ctrl sortby, then its ctrl default_sortby; the write consults foreign_sortby and the child's ctrl sortby and nothing else. So a child with a ctrl sortby is ordered and re-ordered with no foreign_sortby at all, while a child carrying only a default_sortby reads in that order and the editor's drag persists nowhere.",
+      "foreign_sortby is one of four things that can order the children and it is not the required one. The read resolves foreign_sortby, then foreign_default_sortby, then the child's ctrl sortby, then its ctrl default_sortby; the write consults foreign_sortby and the child's ctrl sortby and nothing else. So a child with a ctrl sortby is ordered and re-ordered with no foreign_sortby at all, while a child with only a default_sortby reads in that order and the editor's drag persists nowhere.",
       "The child rows sit on a page, and that page's type decides whether the table may be there. A folder takes any table; a standard page takes pages, sys_category, sys_file_reference and sys_file_collection, plus whatever the installed extensions have added to that list. security.ignorePageTypeRestriction in the child's own ctrl is how a table joins it, and without it DataHandler refuses the record and the new-record wizard does not offer the table.",
       {
         "text": "ExtensionManagementUtility::allowTableOnStandardPages() reaches the same list and is deprecated here, raising E_USER_DEPRECATED on every call. The ctrl key is what the next major reads.",

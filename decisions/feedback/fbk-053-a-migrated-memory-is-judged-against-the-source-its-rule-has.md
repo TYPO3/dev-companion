@@ -53,9 +53,9 @@ source in the core settles, and what only the maintainer can.
   is what will verify the statement and what binds it. A core check for the
   first two, a package the core does not run for `empty()`, and nothing but the
   practice for the general three.
-- **A card whose subject the corpus already carries goes to the archive**, and
-  the commit names the hint and the probe that reached it. Four of the fourteen,
-  and none of them needed a read of TYPO3.
+- **A card whose subject the corpus already has goes to the archive**, and the
+  commit names the hint and the probe that reached it. Four of the fourteen, and
+  none of them needed a read of TYPO3.
 - **The sign-off half gets an answer rather than a second look.** `R-KNW-075`
   reserves that change for the maintainer, who confirmed on 2026-09-01 that the
   rule stands and the memory predates it.

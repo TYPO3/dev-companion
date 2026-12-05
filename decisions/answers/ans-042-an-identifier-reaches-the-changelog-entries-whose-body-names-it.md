@@ -12,7 +12,7 @@ coveredBy:
 
 # D-ANS-042 — An identifier reaches the changelog entries whose body names it
 
-**`typo3_changelog_lookup` reads the entry bodies where the file names carried
+**`typo3_changelog_lookup` reads the entry bodies where the file names had
 nothing of the query. A class, method or constant a body writes reaches that
 entry whole.**
 
@@ -37,7 +37,7 @@ is the half of `D-ANS-030` the title alone does not answer.
   `preview`, `placeholder`, `request`, `true`, `false`, `null`, `this`, `and`,
   `default`, `content` or `event` is in it.
 - What the read costs: 39 ms warm to open all 3793 entries and 29 ms to take the
-  identifiers out of them. Through the tool, the miss with no filter that pays
+  identifiers out of them. Through the tool, the miss with no filter that spends
   it is 112 ms against the 44 ms a query the names answer costs. Narrowed to
   `13` it is 20 ms.
 - What the tool answers with it. `getTemporaryImageWithText` returns the three
@@ -48,7 +48,7 @@ is the half of `D-ANS-030` the title alone does not answer.
 ## Decided
 
 - **The names answer, and the tool reads the bodies only where they answered
-  nothing.** A call that hits pays no read, and nothing that matched before
+  nothing.** A call that hits costs no read, and nothing that matched before
   misses now. The order keeps out the first **Wrong if** of `D-ANS-030`: the
   entries named after one class answer the query for it.
 - **An identifier is a word an inline literal writes with a hump or an
@@ -63,7 +63,7 @@ is the half of `D-ANS-030` the title alone does not answer.
   `\TYPO3\CMS\Core\Imaging\GraphicalFunctions->getTemporaryImageWithText()` is
   what the query is about. Rejected: containment, which is how `image` would
   reach every entry that names `imageCreateFromFile`.
-- **The answer says which of the two carried the query**, in the text and as
+- **The answer says which of the two had the query**, in the text and as
   `matchedIn`. A body match names the identifier and is not about it.
 - Left alone: the miss advice. The per-term counts and the largest subsets that
   reach still run over the names. So a miss that mixes an identifier with a word
@@ -78,18 +78,18 @@ is the half of `D-ANS-030` the title alone does not answer.
   its name. Nothing measured here says how much of the index is a class an entry
   merely mentions, and `E_USER_DEPRECATED` reaches 329 entries.
 - That the read stays affordable as the changelog grows. It is per file and on a
-  miss, so an unfiltered miss pays it whole.
+  miss, so an unfiltered miss costs it whole.
 
 ## Wrong if
 
 - A query that names an identifier comes back with entries about another
-  subject. The order keeps that out for a name some entry carries in its file
-  name and not for one no entry does. `E_USER_DEPRECATED` answers with 329
-  entries, and almost none of them is about it.
-- The read shows up as latency where a miss used to be cheap. The unfiltered
-  miss is 94 ms here, against the 48 ms the names alone cost.
+  subject. The order keeps that out for a name some entry has in its file name
+  and not for one no entry does. `E_USER_DEPRECATED` answers with 329 entries,
+  and almost none of them is about it.
+- The read shows up as latency where a miss used to be fast. The unfiltered miss
+  is 94 ms here, against the 48 ms the names alone cost.
 - A caller types a method spelled as one lowercase word, `crop`, `scale`,
-  `output`, and reaches nothing. The index carries no word without a hump.
+  `output`, and reaches nothing. The index has no word without a hump.
 - A caller reads a body match as an entry about the identifier, although the
   sentence beside it says that it is not.
 

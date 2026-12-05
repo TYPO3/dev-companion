@@ -26,9 +26,9 @@ the shape of the saving. So somebody who weighs an install guesses at one.
   strongest of the four tasks. At that point it is one percent the other way.
   Four tasks won and four lost.
 - The one effect that is not a coin toss is the spread. On the widest task the
-  runs without the server ranged 37-fold from cheapest to dearest and the runs
-  with it 1.4-fold. That is a ceiling, and a ceiling is what a person who pays
-  per session buys.
+  runs without the server ranged 37-fold from lowest cost to highest cost and
+  the runs with it 1.4-fold. That is a ceiling, and a ceiling is what a person
+  who is charged per session gets.
 - Code-change tasks went the other way: 2.8 times the cost, four times the input
   tokens, twelve turns against nine. The two distributions do not overlap. All
   three tasks were changes inside an existing extension. That is the shape that
@@ -45,9 +45,9 @@ the shape of the saving. So somebody who weighs an install guesses at one.
 - The measurement does not go into `knowledge/` and no tool answers from it. It
   is a fact about this server rather than about TYPO3, and the corpus is for the
   second kind.
-- Nothing here claims the server makes a session cheaper. Where the median moved
-  it moved by less than the choice of task. To say otherwise would be a promise
-  the next reader measures and finds false.
+- Nothing here claims the server makes a session cost less. Where the median
+  moved it moved by less than the choice of task. To say otherwise would be a
+  promise the next reader measures and finds false.
 
 ## Assumed
 
@@ -73,7 +73,7 @@ the shape of the saving. So somebody who weighs an install guesses at one.
 ## Since then
 
 The sentence is in `documentation/readme.rst` and says all three halves this
-decided. "What it buys a session is a ceiling rather than a lower average: a
+decided. "What it gives a session is a ceiling rather than a lower average: a
 lookup that would otherwise take a handful of turns and cost whatever the search
 happens to cost arrives in one call, at a price that varies little. It is not a
 discount, and nothing here has been measured for whether it makes an agent more

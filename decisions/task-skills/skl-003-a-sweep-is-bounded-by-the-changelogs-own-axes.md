@@ -9,7 +9,7 @@ coveredBy:
 
 # D-SKL-003 — A sweep is bounded by the changelog's own axes
 
-**The version, the type and the tag the changelog itself carries bound the
+**The version, the type and the tag the changelog itself has bound the
 deprecation sweep, never a query set derived from what the extension ships.**
 
 `skills/base.md` step 5 prescribes that query set. The words come from the
@@ -21,13 +21,13 @@ returns nothing and the silence reads as a clean bill for the next major.
 
 - `feedback/2026-07-31-194459` reports that the sweep produced nothing "because
   the changelog tool could not match the queries". `feedback/2026-07-31-194819`,
-  a different model in the same project on the same day, carries the queries.
+  a different model in the same project on the same day, has the queries.
   `form set yaml registration deprecated` and
   `form sets discover yaml configuration`, both empty.
 - Re-run on 2026-08-02 from `/home/benji/projects/site-new` through
   `bin/typo3-dev-companion`, against TYPO3 14.3. The first query still returns
   nothing, and the per-word reach line says why. "form" reaches 63 entries,
-  "deprecated" 87, "yaml" 2, and no entry carries all five.
+  "deprecated" 87, "yaml" 2, and no entry has all five.
 - The same call bounded by the changelog's own axes answers it.
   `type: deprecation` with `version: 14` and no query at all returns 75 entries.
   With `tag: ext:form` it returns 6, among them
@@ -62,7 +62,7 @@ returns nothing and the silence reads as a clean bill for the next major.
 - **This entry rejects the feedback's suggestion, on the evidence above.**
   Architecture hints are not sufficient evidence for an empty sweep. What makes
   the substitution attractive is that the hints come filtered to the target
-  version and carry predecessor statements. So they read like a version answer.
+  version and have predecessor statements. So they read like a version answer.
   What they state is where a convention applies, and a deprecation nothing in
   the corpus describes is not in them.
 - The overlap the feedback names is real and is not a licence. Both lookups
@@ -90,8 +90,8 @@ returns nothing and the silence reads as a clean bill for the next major.
   the fix traded a silent miss for a false positive.
 - A later feedback reports the enumeration as unusable at the caller's end. Too
   many entries to verify against the checkout, at every major the package
-  declares. Then the bound is a filter this server owes rather than one the
-  caller composes, and `D-ANS-006`'s read of the tag needs a second look.
+  declares. Then the bound is a filter this server must provide rather than one
+  the caller composes. `D-ANS-006`'s read of the tag then needs a second look.
 - The wording lands and the same "the sweep returned nothing" ending recurs.
   Then the query shape was not what cost it, and the base is not where the
   answer lives.
@@ -100,14 +100,14 @@ returns nothing and the silence reads as a clean bill for the next major.
 
 The step names three axes and no query: the type, each declared major, and a tag
 per call. The changelog itself settled which tags a sitepackage names. Every
-deprecation of the three majors carries at least one tag and one per major
-carries no `ext:` tag. So a sweep composed of tags leaves one entry outside
-itself, which the annotations source covers. `ext:` alone is a weak bound for a
-sitepackage, which is why the surface tags stand beside it. The package both
-feedback swept reaches further through what it renders through than through what
-it requires. The tag is also what keeps the sweep readable, since the cap cannot
-return one major whole. The step lists no tags on purpose. One call with any tag
-returns the vocabulary.
+deprecation of the three majors has at least one tag and one per major has no
+`ext:` tag. So a sweep composed of tags leaves one entry outside itself, which
+the annotations source covers. `ext:` alone is a weak bound for a sitepackage,
+which is why the surface tags stand beside it. The package both feedback swept
+reaches further through what it renders through than through what it requires.
+The tag is also what keeps the sweep readable, since the cap cannot return one
+major whole. The step lists no tags on purpose. One call with any tag returns
+the vocabulary.
 
 ## Since then
 

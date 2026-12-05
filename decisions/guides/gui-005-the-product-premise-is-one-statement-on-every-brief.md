@@ -32,9 +32,9 @@ assessment wrong.
   back as the index.
 - The mechanisms it explains have a place or a card, each once. Cache busting is
   `fluid-resource-uris` in `knowledge/hints/fluid.json`, which states that the
-  publisher applies it and that every resource URI carries one since 14. Cache
+  publisher applies it and that every resource URI has one since 14. Cache
   invalidation is `todo/open/2026-08-02-211403` on
-  [`D-KNW-027`](../knowledge/knw-027-which-caches-a-change-invalidates-is-a-subject-this-server-owns.md).
+  [`D-KNW-027`](../knowledge/knw-027-which-caches-a-change-invalidates-is-a-subject-this-server-covers.md).
   The rendered preview is `todo/open/2026-08-02-200948` on
   [`D-KNW-017`](../knowledge/knw-017-a-verification-question-is-routed-to-the-layer-that-verifies-it.md).
 - The checklist had nothing of this kind. Five items: confirm the branch,
@@ -68,7 +68,7 @@ assessment wrong.
   ([`D-ANS-004`](../answers/ans-004-the-instruction-budget-is-2048-characters-on-one-clients-evidence.md)),
   and a base skill whose length
   [`D-SKL-001`](../task-skills/skl-001-the-order-a-task-starts-in-is-one-file.md)
-  watches. Neither cost is due for a statement the tool at step 3 can carry.
+  watches. Neither cost is due for a statement the tool at step 3 can give.
 - Two of the feedback's three concrete clauses stay out, and the feedback goes
   to the archive with that said rather than trimmed to them. That an editor does
   not tell a FAL image from a package resource is what `fluid-resource-uris`
@@ -78,12 +78,12 @@ assessment wrong.
   statement this entry exists to refuse.
 - It stands as a statement about TYPO3 and not as a rule about how a session
   conducts itself, which is the boundary `D-FBK-024` draws. The claim is what
-  the product owes an editor and a visitor. When to stop and ask the user is the
-  question that entry leaves open.
+  the product must give an editor and a visitor. When to stop and ask the user
+  is the question that entry leaves open.
 
 ## Assumed
 
-- That the premise carries the three mechanisms rather than needs them beside
+- That the premise contains the three mechanisms rather than needs them beside
   it. The session that reported had the facts and drew the wrong conclusion,
   which is what says the gap was the premise. Nothing has measured a session
   that has the premise and no mechanism.

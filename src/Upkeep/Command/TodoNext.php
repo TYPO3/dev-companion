@@ -26,7 +26,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  * starts with a summary of them. `bin/cli todo:list` is where the overview
  * lives, for whoever wants it.
  *
- * Whether a todo is due is two questions. Has the clock come round — cheap, and
+ * Whether a todo is due is two questions. Has the clock come round — fast, and
  * answered by the cadence. And is there anything to do, which is expensive, and
  * the todo's own `run:` command answers it. A command this repository provides
  * exits nonzero when it found work. So the feedback stop as the next thing the
@@ -64,7 +64,7 @@ final class TodoNext
         bool $worktree = false,
     ): int {
         // A worktree on a claim has one todo and it is not the front of the
-        // queue. Asked there, this command would hand over work somebody else
+        // queue. Asked there, this command would give out work somebody else
         // already does, and nothing about the answer would look wrong. That is
         // why the branch comes first.
         $claim = Todo::claimed();
@@ -78,7 +78,7 @@ final class TodoNext
         // belongs to somebody else, and the check above cannot tell the two
         // apart: a worktree on the wrong branch and the main checkout on `main`
         // are both on no claim. The flag is the same refusal for the case git
-        // cannot see: a session started as one of several that stands in the
+        // cannot see: a session started as one of several that is in the
         // main checkout. That one is not a worktree at all, so every check
         // below it passes and the queue it then gets is real work that belongs
         // to somebody else. The prompt says the session is one of several,
@@ -164,7 +164,7 @@ final class TodoNext
     {
         if ($declared && !Todo::linked()) {
             Cli::errors($output)->writeln(sprintf(
-                "This session was started as one of several, and it is not standing in a worktree:\n"
+                "This session was started as one of several, and it does not run in a worktree:\n"
                 . "this is the checkout the worktrees are cut from, which is where somebody else is\n"
                 . "working right now.\n"
                 . "\n"
@@ -222,7 +222,7 @@ final class TodoNext
             $meta[] = $after . ' more after it — `bin/cli todo:list`';
         }
         // What somebody else has in hand stands here because this command
-        // otherwise reads like the one it was before: it hands over the first
+        // otherwise reads like the one it was before: it gives out the first
         // queued todo, and a session that does not know it is one of several
         // reads that as "nothing else happens". Its own claim is not one of
         // them: a session that counts itself among the others would read one
@@ -234,7 +234,7 @@ final class TodoNext
         // What waits stands as a count and nothing else. A blocked todo is
         // addressed to whoever can answer it, and if no output ever mentions
         // one it is a file nobody opens again; the paragraph still belongs to
-        // the one todo this command exists to hand over.
+        // the one todo this command exists to give out.
         $waiting = count(Todo::waiting());
         if ($waiting > 0) {
             $meta[] = $waiting . ' waiting on an answer';
@@ -260,7 +260,7 @@ final class TodoNext
             // The three rules a session on one of several claims cannot read
             // anywhere in time. They print with the claim rather than in the
             // prompt because two of them name the branch. The branch is the one
-            // thing the prompt may not carry: what a person fills in per
+            // thing the prompt may not contain: what a person fills in per
             // session is what gets filled in wrong.
             $branch !== '' => sprintf(
                 "Commit it on the branch it was claimed for, never on `main` — this file included:\n"

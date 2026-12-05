@@ -4,7 +4,7 @@
 **Tested by:**
 `SkillTest::everySkillRoutesThroughTheOwnersOfItsOwnFactsInOrder`,
 `SkillTest::everySkillSaysWhatItCovers`,
-`SkillTest::noSkillKeepsASecondCopyOfWhatAToolOwns`,
+`SkillTest::noSkillKeepsASecondCopyOfWhatAToolCovers`,
 `ScenariosTest::aCasesOwnPromptConfirmsTheIntentItIsWrittenAbout`
 
 **Read 2026-08-19:** the prompt confirmed `changelog`, so the right skill

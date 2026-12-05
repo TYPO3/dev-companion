@@ -31,7 +31,7 @@ installed yet.**
   reaches `project-extension-tests` and `installation-upgrade`, neither on the
   subject. A probe for create-project against a classic installation reaches
   `sitepackage-initial-content` alone.
-- `typo3_server_scope` carries the lines and their status from
+- `typo3_server_scope` has the lines and their status from
   `knowledge/versions.json`. The Claude run with this server knew 14.3 is
   stable, so the fact arrived where a session asked the scope. It still advised
   13, for the extensions a project needed none of.
@@ -87,4 +87,4 @@ The opencode client of the 2026-10-28 comparison ran the same task again on
 named this server as the warrant. The project requires no third-party extension
 on either run, so the first **Wrong if** had its case and did not fire. One run
 of one client settles the **Wrong if** rather than measures the wording.
-`SITE-11` carries the run.
+`SITE-11` has the run.

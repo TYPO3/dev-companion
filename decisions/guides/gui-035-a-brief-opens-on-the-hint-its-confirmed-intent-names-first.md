@@ -9,17 +9,17 @@ coveredBy:
 
 # D-GUI-035 — A brief opens on the hint its confirmed intent names first
 
-**A brief carries the first hint each confirmed intent names as `id=<hint>`
+**A brief contains the first hint each confirmed intent names as `id=<hint>`
 ahead of the hints the matcher ranked.**
 
 ## Evidence
 
 - The contract reading of 2026-10-28 called `typo3_task_guide` with the prompts
-  of `EXT-08` and `SITE-09`. The `EXT-08` brief carried `backend-modules` and
+  of `EXT-08` and `SITE-09`. The `EXT-08` brief contained `backend-modules` and
   listed `events-extension-points` only as omitted, on a task about a mail
-  listener. The `SITE-09` brief carried `sitepackage-layout` and `site-sets` and
-  omitted `site-set-settings`, the subject of the case. Both checklists named
-  the right id.
+  listener. The `SITE-09` brief contained `sitepackage-layout` and `site-sets`
+  and omitted `site-set-settings`, the subject of the case. Both checklists
+  named the right id.
 - The matcher ranks on the words of the task, and those name the subject of the
   work: a mail, a footer. The intent is what recognized the work, and its
   checklist names the hint for it.
@@ -32,7 +32,7 @@ ahead of the hints the matcher ranked.**
   caller's own path reached.
 - A weak intent lifts nothing. Its condition says the work may not be there.
 - A lead hint the paths do not reach comes in by id. A lead an earlier group of
-  paths already carries does not come in a second time.
+  paths already contains does not come in a second time.
 - The tier `D-ANS-097` set still applies after the lift. A lead declared for
   another repository moves below the hints that bind.
 
@@ -40,7 +40,8 @@ ahead of the hints the matcher ranked.**
 
 - That an intent names its subject first. `content-element` names `extbase`
   first, because its first item is the decision whether the element needs
-  Extbase. That brief now carries `extbase` in place of `sitepackage-templates`.
+  Extbase. That brief now contains `extbase` in place of
+  `sitepackage-templates`.
 
 ## Wrong if
 

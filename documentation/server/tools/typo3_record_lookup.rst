@@ -53,14 +53,14 @@ Takes
     # question is how much is in there rather than what.
     count: boolean  # optional
     # One column to count per distinct value of, for example "CType",
-    # "header_layout" or "status". The answer then carries one line per value with
-    # how many rows carry it. That is the distribution a call per value asks
-    # thirteen times for. It also carries the column's TCA default and the uid and
-    # pid of the rows that depart from it, capped. That says whether a value is the
-    # site's convention or its one exception. Combines with where, which narrows the
-    # count. A column the table does not have gets an answer that says so.
+    # "header_layout" or "status". The answer then gives one line per value with how
+    # many rows have it. That is the distribution a call per value asks thirteen
+    # times for. It also gives the column's TCA default and the uid and pid of the
+    # rows that depart from it, capped. That says whether a value is the site's
+    # convention or its one exception. Combines with where, which narrows the count.
+    # A column the table does not have gets an answer that says so.
     groupBy: string  # optional
-    # Columns each row carries beside the ones it always has: ["CType",
+    # Columns each row returns beside the ones it always has: ["CType",
     # "frame_class", "header_layout"]. Name as many as the question needs, and
     # typo3_schema_lookup lists what the table has. A column the table does not have
     # gets an answer that says so rather than an empty value.
@@ -84,7 +84,7 @@ Answers with
     matchCount: integer  # optional
     # One of: installation. installation: its assembled runtime state answered.
     answeredBy: string  # optional
-    # The filter the read ran under, echoed so a count reported onwards carries what
+    # The filter the read ran under, echoed so a count reported onwards states what
     # it counted. A list rather than a map keyed by column, because an empty map is
     # [] in JSON and a schema that says object refuses it. A client reads one shape
     # either way. Empty where the read covered the whole table.
@@ -105,8 +105,7 @@ Answers with
       deleted: integer
     # One entry per distinct value of the grouped column, the fullest first. A value
     # with no rows is not here: the distribution is what the table contains, and you
-    # read a status nothing carries off its absence. Empty where groupBy was not
-    # passed.
+    # read a status no row has off its absence. Empty where groupBy was not passed.
     groups:  # optional
       - # The value of the grouped column, as the database stores it. Null is a row
         # that has none, which on a select column is the empty string rather than
@@ -124,14 +123,14 @@ Answers with
     groupDefault: string or number or boolean or null  # optional
     # The rows whose grouped column is not the TCA default, by uid, capped at one
     # page of the record list. This is the half of a distribution that decides
-    # something. A value one row in a hundred carries is what a cleanup drops and
-    # then breaks. Empty where groupBy was not passed, where the column declares no
-    # default, and where every row carries it.
+    # something. A value one row in a hundred has is what a cleanup drops and then
+    # breaks. Empty where groupBy was not passed, where the column declares no
+    # default, and where every row has it.
     departing:  # optional
       - # What the backend edits the row by.
         uid: integer
         pid: integer
-        # What that row carries instead of the default.
+        # What that row has instead of the default.
         value: string or number or boolean or null
     # One entry per page that contains a matched row, the fullest first. Empty where
     # the call read no table.
@@ -146,7 +145,7 @@ Answers with
     # The rows read, ordered by uid. Empty where count is true, where the call named
     # no table, and where nothing matched.
     records:  # optional
-      - # What the backend edits the record by, and what a URL into it carries.
+      - # What the backend edits the record by, and what a URL into it contains.
         uid: integer
         pid: integer
         # The column the table names as its label in ctrl. Empty where it names
@@ -172,7 +171,7 @@ Answers with
         # The extension whose TCA registers it, read from the EXT: reference in its
         # ctrl title. Empty where the title names none.
         extension: string
-    # What made the read. Every answer that carries a number or a row says it. A
+    # What made the read. Every answer that returns a number or a row says it. A
     # reader takes what you report onwards as a backend user's view of the table
     # unless it says otherwise.
     readWith: string  # optional
@@ -188,7 +187,7 @@ Answers with
       # What stopped it, in the words the attempt produced.
       reason: string
       # One of: installed, not-installed, undeclared. The state of the repository
-      # the caller stands in, which the cause does not say. installed: packages sit
+      # the caller works in, which the cause does not say. installed: packages sit
       # below the root the discovery found, so the caller lacks no install.
       # not-installed: the repository declares TYPO3 and has no packages below it
       # yet, so this call answers once composer install has run. undeclared: nothing
@@ -215,10 +214,10 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
-The answer carries exactly one of these sets of fields:
+The answer has exactly one of these sets of fields:
 
 - ``table``, ``matchCount``, ``answeredBy``, ``where``, ``counts``, ``groups``,
   ``groupDefault``, ``departing``, ``pages``, ``records``, ``countable``,
@@ -229,14 +228,14 @@ Answered
 --------
 
 Recorded on 2026-12-05 by ``bin/cli tools:record``. Of two working directories,
-because what this server answers depends on the one a client stands in. Neither
+because what this server answers depends on the one a client is in. Neither
 fills the whole surface. Answered against core-checkout, TYPO3 14.3.11-dev, the
 14.3 core checkout below .checkouts/. Its console is out of reach:
 <installation> has no TYPO3 console — none of bin/typo3, vendor/bin/typo3
 exists. Its dependencies are not installed — vendor/autoload.php is not there
 either, and composer install writes both. Answered against composer-project,
 TYPO3 14.3.0, the installation this repository writes below .fixtures/. Its
-console answers. The tools that declare ``answeredBy`` carry an answer from
+console answers. The tools that declare ``answeredBy`` give an answer from
 each, under a heading that names which. Every other answer comes from the first
 alone, because nothing in it would differ. Nothing checks what is below this
 heading; everything above it is derived from the class that answers the call,

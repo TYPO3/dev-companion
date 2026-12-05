@@ -1,6 +1,6 @@
 ---
 description: >-
-  Who reads a core commit message, and the subject line, the body and the trailers it carries, Gerrit's own among them.
+  Who reads a core commit message, and the subject line, the body and the trailers it has, Gerrit's own among them.
 whenToUse: >-
   When you write or amend the message of a patch to the core, which is the only repository these rules describe.
 hints: []
@@ -20,14 +20,14 @@ Guide.
 - A person who wants to know what the commit did reads a commit message. They
   read it in `git log`, in a blame, in a review.
 - Write it in plain English, and only as long as that answer needs.
-- The diff carries the detail, so the message does not repeat it. Nothing here
+- The diff shows the detail, so the message does not repeat it. Nothing here
   asks for a full account of the change.
 
 ## Summary Line
 
 - Start with one of `[BUGFIX]`, `[FEATURE]`, `[TASK]`, or `[DOCS]`.
 - Add `[!!!]` before the keyword for a breaking change.
-- `[!!!]` is the only prefix a merge-ready subject carries.
+- `[!!!]` is the only prefix a merge-ready subject has.
 - Do not use `[SECURITY]` unless the TYPO3 Security Team handles the change.
 - Keep the whole subject line below 52 characters if possible. The keyword
   prefix counts, so `[BUGFIX]` spends nine of them and leaves the summary 43.
@@ -44,7 +44,7 @@ Guide.
   `[WIP][BUGFIX] Parse User TSConfig for user settings`. They mark a state, not
   a kind of change: work in progress, and proof of concept.
 - Nobody offers a change with one of them for merge. Both come off before the
-  merge, and no merged commit carries either.
+  merge, and no merged commit has either.
 - People write `[POC]` as `[PoC]` as often as not, and the two are the same
   marker.
 - Gerrit says the same thing to the review server rather than to a reader. A
@@ -56,9 +56,8 @@ Guide.
 - Every commit message has a body, and the body is short: one or two sentences.
 - The body states the decision behind the change. It also states what matters
   and the code does not show. A reviewer has to look out for exactly that.
-- Leave out what the diff shows. "The button now carries the class
-  `btn-primary`" is in the diff. The decision that put it there belongs in the
-  body.
+- Leave out what the diff shows. "The button now has the class `btn-primary`" is
+  in the diff. The decision that put it there belongs in the body.
 - Leave out what is incidental: how somebody found the problem, the steps before
   the solution, the files the change touched.
 - Do not repeat reproduction instructions from the Forge issue.
@@ -69,12 +68,12 @@ Guide.
 - Name no count of what the change touched. "In 68 files", "in four spellings",
   "12 occurrences": the number is in the diff. A reviewer asks you to take a
   count out of the body.
-- Name no file path and no fully qualified class name. The diff carries both. A
+- Name no file path and no fully qualified class name. The diff shows both. A
   short class or method name stays where the sentence needs it.
 - Describe what the change does, as behaviour. A list of the methods, classes
   and tests the change adds is in the diff. A vague sentence such as "Improve
   the handling of sites" says nothing a reader can check.
-- Every sentence carries something the reader needs. Delete a sentence that
+- Every sentence says something the reader needs. Delete a sentence that
   restates the one before it, and a chain of "Thus" sentences that only connects
   the others.
 
@@ -155,8 +154,8 @@ the shortest line that matches.
   it when you read the changed file on each branch you name.
 - A feature, a deprecation and a breaking change go to `main`. A backport of one
   happens, and it is the release managers' call. `origin/main..origin/13.4`
-  carries three `[FEATURE]` commits against 969 `[BUGFIX]` ones, and
-  `origin/main..origin/14.3` carries none at all.
+  contains three `[FEATURE]` commits against 969 `[BUGFIX]` ones, and
+  `origin/main..origin/14.3` contains none at all.
 - A bug fix and a task go to `main` and to the one release line back from it. A
   defect present on an older maintained line does not put that line in the
   trailer. The older lines take priority bug fixes and grave or
@@ -173,11 +172,11 @@ the shortest line that matches.
   differ by one operator and give opposite answers about whether features reach
   a release line.
 
-## The Trailers A Core Commit Carries
+## The Trailers A Core Commit Has
 
-A core commit message carries `Resolves:`, `Related:`, `Releases:` and the
-`Change-Id:` the hook writes. A contributor may add `Signed-off-by:`. It carries
-no trailer beyond those five.
+A core commit message has `Resolves:`, `Related:`, `Releases:` and the
+`Change-Id:` the hook writes. A contributor may add `Signed-off-by:`. It has no
+trailer beyond those five.
 
 - `Signed-off-by:` is optional. `git commit -s` writes it from your git
   identity, after `Releases:` and before the `Change-Id:`.
@@ -190,11 +189,10 @@ no trailer beyond those five.
 - The TYPO3 Association board's statement on GPL and AI-generated code of
   2026-07-20 recommends the certificate. The board put it as a recommendation to
   consider, and this project does not require it.
-- A core patch carries no `Co-Authored-By:`, `Assisted-by:` or `Generated-by:`.
-  It carries no trailer that names the agent or the session it came from. The
-  author field and the review say who wrote the change. No line in the message
-  says it.
-- Not every contributor works by this rule. Merged commits on `main` carry
+- A core patch has no `Co-Authored-By:`, `Assisted-by:` or `Generated-by:`. It
+  has no trailer that names the agent or the session it came from. The author
+  field and the review say who wrote the change. No line in the message says it.
+- Not every contributor works by this rule. Merged commits on `main` have
   `Co-authored-by:` now and then. That is no precedent for a patch you write. In
   a review of somebody else's patch, name the trailer as a finding.
 - Only the maintainer can change these rules. If you believe a trailer is
@@ -221,8 +219,8 @@ copy of the message to decide whether to.
   line and any diff. Where that leaves nothing, the hook returns and writes no
   `Change-Id`.
 - So a message that is only a sign-off counts as an empty one and gets no id.
-  That is why the hook removes the line at all. Gerrit refuses a change that
-  carries no `Change-Id`.
+  That is why the hook removes the line at all. Gerrit refuses a change that has
+  no `Change-Id`.
 - The hook hashes the id from that same copy, so the trailer never enters it.
 - The hook leaves an existing `Change-Id:` as it stands whatever else you amend.
   It returns as soon as it finds one. An amend that adds or removes a sign-off
@@ -245,16 +243,16 @@ copy of the message to decide whether to.
   method matchers are a weak match on the method name where code uses it. They
   do not resolve the class, so they cannot see visibility, and a protected
   method goes with a public one. `RendererRegistry->getRendererInstances` went
-  from public to protected in `Breaking-110277`, and it stands in
+  from public to protected in `Breaking-110277`, and it is in
   `MethodCallMatcher.php`. The list above has no row for a protected method
-  because it needs none. That absence says nothing about whether the change owes
-  an entry.
-- The fully qualified name with `->` or `::` keys an entry. The entry carries
+  because it needs none. That absence says nothing about whether the change
+  needs an entry.
+- The fully qualified name with `->` or `::` keys an entry. The entry has
   `restFiles`, which names the changelog file that removed the member. The
   method matchers add `numberOfMandatoryArguments` and
   `maximumNumberOfArguments`. A member deprecated before its removal lists both
   changelog files.
-- Every Breaking and Deprecation entry carries exactly one of `NotScanned`,
+- Every Breaking and Deprecation entry has exactly one of `NotScanned`,
   `PartiallyScanned` and `FullyScanned` in its `.. index::` line. The tag is a
   claim about the scanner, and the matchers must make it true. `FullyScanned`
   says the scanner finds every item the changelog entry names. The scanner reads
@@ -279,10 +277,10 @@ declares the old signature fatals as it loads.
   installations very unlikely.
 - A member marked `@internal` takes an `Important` instead. `Important-107342`
   extended `FormPersistenceManagerInterface::listForms()` by two optional
-  arguments and reached `13.4.x` on that ground. The change still owes an entry.
-  Only its type changes, and that is what lets such a change reach a release
-  line.
-- Neither owes a matcher, and both are `NotScanned`. A matcher keys on where
+  arguments and reached `13.4.x` on that ground. The change still needs an
+  entry. Only its type changes, and that is what lets such a change reach a
+  release line.
+- Neither needs a matcher, and both are `NotScanned`. A matcher keys on where
   code calls a member. An override is not a call, and an added optional
   parameter leaves every existing call site valid.
 - So a signature change decides the target branch first. A maintained release
@@ -294,14 +292,13 @@ declares the old signature fatals as it loads.
 - Nothing in a core checkout reports any of this. No core class has to override
   the method. So the unit, functional, coding-guidelines and static-analysis
   runs are all green on the change.
-- A member promoted from protected to public is not a signature change and owes
+- A member promoted from protected to public is not a signature change and needs
   none of it. The core promotes one in a plain `[TASK]` or `[BUGFIX]` commit
-  that carries no changelog file. Such a patch reaches a maintained release
-  line, which a breaking change cannot. The changelog records only the opposite
-  move: `Deprecation-86047` narrows public members of
-  `TypoScriptFrontendController` to protected. A subclass that re-declares the
-  member as protected fatals with "Access level … must be public". The core
-  files nothing for that either.
+  that has no changelog file. Such a patch reaches a maintained release line,
+  which a breaking change cannot. The changelog records only the opposite move:
+  `Deprecation-86047` narrows public members of `TypoScriptFrontendController`
+  to protected. A subclass that re-declares the member as protected fatals with
+  "Access level … must be public". The core files nothing for that either.
 
 ## Deprecations
 
@@ -320,9 +317,9 @@ declares the old signature fatals as it loads.
 
 ## The Changelog Entry a Message Announces
 
-- A breaking change, a deprecation and a feature carry a changelog file in the
+- A breaking change, a deprecation and a feature add a changelog file in the
   same patch. So does anything else that may require manual action. A casual bug
-  fix carries none, because the commit message informs the reader.
+  fix adds none, because the commit message informs the reader.
 - One page says which of the four types that is, and which directory a
   backport's file goes into. It says what name the file has and what reports one
   that is wrong. That is `typo3_rule_lookup` with

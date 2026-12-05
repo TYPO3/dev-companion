@@ -41,7 +41,7 @@ final class GerritTest extends TestCase
 
     /**
      * One change of a backport pair, as `change:95169` answered it on
-     * 2026-08-14. The id both changes carry is in the number-form response, and
+     * 2026-08-14. The id both changes have is in the number-form response, and
      * nothing in it names the other change.
      */
     private const NUMBERED = ")]}'\n"
@@ -71,7 +71,7 @@ final class GerritTest extends TestCase
      * own number happens to be that of the issue.
      *
      * The second one is the false positive `feedback/2026-08-05-033826`
-     * reported five of. Its message names issue 106318 and carries the queried
+     * reported five of. Its message names issue 106318 and contains the queried
      * number in the `Reviewed-on:` trailer alone. That is the trailer a merged
      * change gains, and it ends in the change's own number.
      */
@@ -133,7 +133,7 @@ final class GerritTest extends TestCase
 
     /**
      * Two files of change 95211 as it answered on 2026-08-26. A move that
-     * carries edits and a move that carries none, both with the path they came
+     * has edits and a move that has none, both with the path they came
      * from. That change moves 38 files out of one system extension into
      * another, which is the shape a rename arrives in at all.
      */
@@ -198,7 +198,7 @@ final class GerritTest extends TestCase
     }
 
     /**
-     * The trailer that carries the number without the meaning is the one a
+     * The trailer that has the number without the meaning is the one a
      * merged change gains, and it ends in the change's own number. So a read of
      * the message as text would clear exactly the change the filter is for —
      * `D-ANS-055`.
@@ -210,7 +210,7 @@ final class GerritTest extends TestCase
     {
         $gerrit = new Gerrit(static fn(): string => self::BOTH);
 
-        // 106318 is what the merged change resolves, and it stands in a trailer
+        // 106318 is what the merged change resolves, and it is in a trailer
         // rather than in a URL.
         $answer = $gerrit->changesForIssue(106318);
 
@@ -242,9 +242,9 @@ final class GerritTest extends TestCase
      * A page of issues is one question, and each change lands on the issue its
      * commit message names.
      *
-     * The alternative is a call per row, which is what keeps a backlog answer
-     * from carrying the one signal a triage stops on (`D-ANS-069`). The filter
-     * carries over unchanged: a change is the answer to the issue its message
+     * The alternative is a call per row, which is what keeps the one signal a
+     * triage stops on out of a backlog answer a triage stops on (`D-ANS-069`). The filter
+     * stays unchanged: a change is the answer to the issue its message
      * names and to no other number in the batch.
      */
     #[Decision('D-ANS-069')]
@@ -265,7 +265,7 @@ final class GerritTest extends TestCase
         self::assertStringContainsString('o=CURRENT_COMMIT', $asked[0]);
         self::assertSame([95108], array_column($found[88556], 'number'));
         // And the merged change is the answer to the issue it resolves rather
-        // than to the one whose number it carries as its own.
+        // than to the one whose number it names as its own.
         self::assertSame([88556], array_column($found[106318], 'number'));
         self::assertNull($found[88556][0]['message']);
     }
@@ -339,7 +339,7 @@ final class GerritTest extends TestCase
      */
     #[Decision('D-ANS-112')]
     #[Test]
-    public function aChangeReadByNameCarriesThePathsItsPatchSetTouches(): void
+    public function aChangeReadByNameHasThePathsItsPatchSetTouches(): void
     {
         $asked = [];
         $gerrit = new Gerrit(function (string $url) use (&$asked): string {
@@ -411,7 +411,7 @@ final class GerritTest extends TestCase
             'typo3/sysext/frontend/Classes/DataProcessing/GalleryProcessor.php',
             $change['files'][0]['movedFrom'],
         );
-        // A move that changed nothing in the file still carries both counts at
+        // A move that changed nothing in the file still has both counts at
         // zero. It is a move rather than an untouched file all the same.
         self::assertSame(0, $change['files'][1]['insertions']);
         self::assertSame(0, $change['files'][1]['deletions']);
@@ -422,7 +422,7 @@ final class GerritTest extends TestCase
      *
      * The list prints whole rather than in pages. 200 open core changes read on
      * 2026-08-26 touch 5 files at the median. A cap would fall on the one thing
-     * the answer is here to carry (`D-ANS-112`).
+     * the answer is here to give (`D-ANS-112`).
      */
     #[Decision('D-ANS-112')]
     #[Test]
@@ -465,7 +465,7 @@ final class GerritTest extends TestCase
     #[Decision('D-ANS-151')]
     #[Test]
     #[DataProvider('howMuchOfTheFileListIsAskedFor')]
-    public function theFileListIsCarriedAsFarAsTheCallerAsked(
+    public function theFileListRunsAsFarAsTheCallerAsked(
         int $count,
         string $want,
         bool $listed,
@@ -501,19 +501,19 @@ final class GerritTest extends TestCase
     #[Decision('D-ANS-151')]
     #[Test]
     #[DataProvider('howMuchOfTheFileListIsAskedFor')]
-    public function theDataHalfCarriesTheSameCutAsTheText(int $count, string $want, bool $listed): void
+    public function theDataHalfHasTheSameCutAsTheText(int $count, string $want, bool $listed): void
     {
         $files = [];
         for ($at = 0; $at < $count; $at++) {
             $files[] = ['path' => 'typo3/sysext/core/Classes/Processor' . $at . '.php'];
         }
 
-        $carried = GerritLookup::carried(['files' => $files], $want);
+        $kept = GerritLookup::cutFiles(['files' => $files], $want);
 
-        self::assertSame($listed ? $files : null, $carried['files']);
+        self::assertSame($listed ? $files : null, $kept['files']);
         self::assertSame(
             $want === 'none' ? null : ['count' => $count, 'areas' => [['area' => 'typo3/sysext/core', 'files' => $count]]],
-            $carried['fileStat'],
+            $kept['fileStat'],
         );
     }
 
@@ -564,7 +564,7 @@ final class GerritTest extends TestCase
      */
     #[Decision('D-ANS-112')]
     #[Test]
-    public function theTextHalfCarriesTheCommitMessageWhole(): void
+    public function theTextHalfHasTheCommitMessageWhole(): void
     {
         $change = (new Gerrit(static fn(string $url): string => self::touching($url)))->change('95385')['changes'][0];
 
@@ -578,7 +578,7 @@ final class GerritTest extends TestCase
     /**
      * A server that answered without the option is not a reason to drop
      * everything or to hand back the false positive. The one rule that needs no
-     * message: a change is not the answer to the issue whose number it carries
+     * message: a change is not the answer to the issue whose number it names
      * as its own — `D-ANS-055`.
      */
     #[Requirement('R-ANS-023')]
@@ -665,7 +665,7 @@ final class GerritTest extends TestCase
      */
     #[Decision('D-ANS-068')]
     #[Test]
-    public function theAnswerCarriesTheRefThatFetchesThePatchSetItNames(): void
+    public function theAnswerNamesTheRefThatFetchesThePatchSetItNames(): void
     {
         $change = (new Gerrit(static fn(): string => self::RESPONSE))->change('95040')['changes'][0];
 
@@ -701,7 +701,7 @@ final class GerritTest extends TestCase
 
         $queries = array_values(array_filter($asked, static fn(string $url): bool => str_contains($url, '?q=')));
         self::assertStringContainsString('q=change%3A95169', $queries[0]);
-        // The id the first response carried, asked for as a query of its own.
+        // The id the first response contained, asked for as a query of its own.
         self::assertStringContainsString('q=change%3AI4b0290760f14296feec6ab30ad49595899ca08f4', $queries[1]);
         self::assertCount(2, $queries);
         self::assertSame([95169, 93202], array_column($answer['changes'], 'number'));
@@ -732,7 +732,7 @@ final class GerritTest extends TestCase
     /**
      * The three changes `change:I7e09432feea63d481f356a074ac7e1eb4a422064`
      * answered the same day, most recently moved first: the patch on `main` and
-     * the two backports, each carrying the same trailer.
+     * the two backports, each with the same trailer.
      *
      * 90012 at `aaec618cf33` is the backport hash the session went to `git log
      * origin/13.4 -S` for. 90014 is the 12.4 change it never found at all.
@@ -773,7 +773,7 @@ final class GerritTest extends TestCase
     }
 
     /**
-     * A commit is the handle a checkout hands over, and it reads on exactly as
+     * A commit is the handle a checkout gives, and it reads on exactly as
      * a change number does — `D-ANS-106`.
      *
      * `feedback/2026-08-24-173131` had three hashes and had no way to ask
@@ -825,13 +825,13 @@ final class GerritTest extends TestCase
         $answer = $gerrit->commit('cf227b18e20', 10);
 
         self::assertSame(['main', '13.4', '12.4'], $answer['changes'][0]['releases']);
-        // On every change the answer carries, because a backport states its own.
+        // On every change the answer contains, because a backport states its own.
         self::assertSame(['main', '13.4', '12.4'], $answer['changes'][2]['releases']);
         // No call of its own. The message it comes from is the one the issues
-        // beside it come from, and the one the answer now carries whole.
+        // beside it come from, and the one the answer now contains whole.
         self::assertStringContainsString('Releases: main, 13.4, 12.4', $answer['changes'][0]['message']);
 
-        // The issue direction reads the same message, so it carries it too —
+        // The issue direction reads the same message, so it has it too —
         // which is the direction a triage with an issue number is in.
         $searched = (new Gerrit(static fn(): string => self::BOTH))->changesForIssue(88556)['changes'][0];
 
@@ -890,10 +890,10 @@ final class GerritTest extends TestCase
         self::assertStringContainsString('sharing a Change-Id', $said);
         // The version half, which is a second source and stays outside this
         // answer rather than derives from a branch.
-        self::assertStringContainsString('Which release carries it is neither', $said);
+        self::assertStringContainsString('Which release contains it is neither', $said);
 
         // Nothing to print for a message that claims none, and nothing to say
-        // about trailers where no change carried one.
+        // about trailers where no change had one.
         self::assertSame([], GerritLookup::releases(['releases' => []]));
         self::assertSame([], GerritLookup::releases(['releases' => null]));
         self::assertSame([], GerritLookup::releaseClaim([['releases' => null], ['releases' => []]]));
@@ -1070,7 +1070,7 @@ final class GerritTest extends TestCase
      */
     #[Decision('D-ANS-094')]
     #[Test]
-    public function aChangeCarriesTheStackOfChangesItIsOnePartOf(): void
+    public function aChangeHasTheStackOfChangesItIsOnePartOf(): void
     {
         $asked = [];
         $gerrit = new Gerrit(function (string $url) use (&$asked): string {
@@ -1116,7 +1116,7 @@ final class GerritTest extends TestCase
      * where they come apart. The stack contains patch set 8 of change 92323 while
      * that change stands at 10.
      *
-     * Acting on the patch set the chain names is the mistake carrying only that
+     * Acting on the patch set the chain names is the mistake a payload with only that
      * number would make possible, which is `D-ANS-094`'s second **Wrong if**.
      */
     #[Decision('D-ANS-094')]
@@ -1136,9 +1136,9 @@ final class GerritTest extends TestCase
     }
 
     /**
-     * A change read by name says who owns it, and every link of its chain says
-     * who owns it and what its labels stand at, from one query for all of them.
-     * A link Verified rejects carries the jobs core-ci failed it on.
+     * A change read by name says who the owner is, and every link of its chain says
+     * who the owner is and what its labels are at, from one query for all of them.
+     * A link Verified rejects lists the jobs core-ci failed it on.
      *
      * A session rebasing a thirteen-change chain read the labels with thirteen
      * calls, the owner with two more, and the failed jobs off GitLab by hand
@@ -1146,7 +1146,7 @@ final class GerritTest extends TestCase
      */
     #[Decision('D-ANS-182')]
     #[Test]
-    public function aChainLinkSaysWhoOwnsItAndWhichJobFailedIt(): void
+    public function aChainLinkNamesItsOwnerAndWhichJobFailedIt(): void
     {
         $owner = '"owner":{"_account_id":21249,"name":"Benjamin Kott","email":"benjamin.kott@outlook.com","username":"benjaminkott"}';
         $asked = [];
@@ -1194,7 +1194,7 @@ final class GerritTest extends TestCase
         self::assertSame('https://git.typo3.org/typo3/CI/cms/-/pipelines/7', $top['ci']['pipeline']);
         self::assertSame('https://git.typo3.org/typo3/CI/cms/-/jobs/70/raw', $top['ci']['failedJobs'][0]['log']);
         self::assertNull($base['ci']);
-        self::assertNull($change['ci'], 'the change itself carries no Verified state in this fixture');
+        self::assertNull($change['ci'], 'the change itself has no Verified state in this fixture');
 
         $text = implode("\n", GerritLookup::chain($change, true));
         self::assertStringContainsString('Verified REJECT · Code-Review NEED · owned by Benjamin Kott', $text);
@@ -1301,7 +1301,7 @@ final class GerritTest extends TestCase
      */
     #[Decision('D-ANS-103')]
     #[Test]
-    public function aChainEntryCarriesTheUrlBuiltFromItsProjectAndNumber(): void
+    public function aChainEntryHasTheUrlBuiltFromItsProjectAndNumber(): void
     {
         $chain = (new Gerrit(static fn(string $url): string => self::stacked($url)))
             ->change('91563')['changes'][0]['chain'];
@@ -1334,7 +1334,7 @@ final class GerritTest extends TestCase
      */
     #[Decision('D-ANS-103')]
     #[Test]
-    public function everyIdTheTextHalfNamesCarriesTheUrlThatReachesIt(): void
+    public function everyIdTheTextHalfNamesHasTheUrlThatReachesIt(): void
     {
         $stacked = (new Gerrit(static fn(string $url): string => self::stacked($url)))
             ->change('91563')['changes'][0];
@@ -1361,7 +1361,7 @@ final class GerritTest extends TestCase
      */
     #[Decision('D-ANS-094')]
     #[Test]
-    public function theTwoRelationsAChangeStandsInAreToldApart(): void
+    public function theTwoRelationsAChangeIsInAreToldApart(): void
     {
         $said = implode("\n", GerritLookup::relations(false));
 
@@ -1396,12 +1396,12 @@ final class GerritTest extends TestCase
 
     /**
      * The commit message is what joins a patch to the tracker, and the answer
-     * carried neither — `D-ANS-098`.
+     * had neither — `D-ANS-098`.
      *
      * `feedback/2026-08-24-100458` walked change 95375 to change 95015 to issue
      * #107080 to an abandoned patch that answered the question it had got
      * twice. Its first call already had all three issues, inside a message
-     * this tool did not hand over. The session read the second `Resolves:` line
+     * this tool did not give. The session read the second `Resolves:` line
      * by eye and nearly missed it.
      *
      * The two trailers are told apart because they are different claims: what
@@ -1410,7 +1410,7 @@ final class GerritTest extends TestCase
     #[Decision('D-ANS-098')]
     #[Requirement('R-ANS-029')]
     #[Test]
-    public function aChangeCarriesTheIssuesItsCommitMessageNames(): void
+    public function aChangeListsTheIssuesItsCommitMessageNames(): void
     {
         $asked = [];
         $gerrit = new Gerrit(function (string $url) use (&$asked): string {
@@ -1442,11 +1442,11 @@ final class GerritTest extends TestCase
     }
 
     /**
-     * A trailer naming no number names no issue, and a message carrying no
+     * A trailer naming no number names no issue, and a message with no
      * trailer names none either — `D-ANS-098`.
      *
      * Both are on the review server as it stands. Patch set 46 of change 91563
-     * carries the line `Resolves: #` with nothing after it, and change 95350's
+     * has the line `Resolves: #` with nothing after it, and change 95350's
      * abandon message names no issue at all. An issue nobody can look up is
      * worse than none, and neither costs a call to the tracker to find that
      * out.
@@ -1570,7 +1570,7 @@ final class GerritTest extends TestCase
         . '"Code-Review":{"all":[{"value":0,"_account_id":7059,"name":"Benni Mack"}],'
         . '"values":{"-2":"This shall not be merged"," 0":"No score","+2":"Looks good to me, approved"},"default_value":0}}';
 
-    /** What `o=MESSAGES` adds to it, three of the 46 that change carries. */
+    /** What `o=MESSAGES` adds to it, three of the 46 that change has. */
     private const LOG = ',"messages":['
         . '{"id":"a1","author":{"_account_id":52386,"name":"core-ci","tags":["SERVICE_USER"]},'
         . '"date":"2026-07-15 12:33:09.000000000","message":"Patch Set 20: Verified+1\n\nCore CI is happy: https://git.typo3.org/typo3/CI/cms/-/pipelines/104789","_revision_number":20},'
@@ -1597,7 +1597,7 @@ final class GerritTest extends TestCase
      */
     #[Decision('D-ANS-079')]
     #[Test]
-    public function aChangeCarriesTheVoteEachLabelStandsAt(): void
+    public function aChangeHasTheVoteEachLabelStandsAt(): void
     {
         $asked = [];
         $gerrit = new Gerrit(function (string $url) use (&$asked): string {
@@ -1633,7 +1633,7 @@ final class GerritTest extends TestCase
     }
 
     /**
-     * The comments are a second endpoint, and a change that says it carries
+     * The comments are a second endpoint, and a change that says it has
      * none gets its answer without a call to it.
      *
      * 93319 is that change: `total_comment_count` is 0 and its whole review
@@ -1692,16 +1692,16 @@ final class GerritTest extends TestCase
 
     /**
      * A comment somebody replied to without resolving is two facts, and this
-     * server hands over both rather than deciding between them.
+     * server gives both rather than deciding between them.
      *
      * `unresolved` alone would report a thread with an answer; the reply alone
      * would drop one with an answer and left open on purpose. Change 95179
-     * carries exactly that comment, which is why neither field turns into an
+     * has exactly that comment, which is why neither field turns into an
      * answer of "nobody answered" here — `D-ANS-079`.
      */
     #[Decision('D-ANS-079')]
     #[Test]
-    public function aCommentCarriesItsThread(): void
+    public function aCommentHasItsThread(): void
     {
         $asked = [];
         $gerrit = new Gerrit(function (string $url) use (&$asked): string {
@@ -1734,7 +1734,7 @@ final class GerritTest extends TestCase
      * the reader takes and with the longest message cut.
      *
      * The change `feedback/2026-08-24-183447` reviewed: seven comments in five
-     * threads, one of which carries `unresolved: true`. That is Oliver Klee's
+     * threads, one of which has `unresolved: true`. That is Oliver Klee's
      * question of 2025-12-09, which Torben Hansen answered and Klee closed with
      * "Ack.". The rows come back per file and unordered within one, which is
      * what the chronological sort is for.
@@ -1767,7 +1767,7 @@ final class GerritTest extends TestCase
     /**
      * That change, as review.typo3.org answered it on 2026-08-26.
      *
-     * It states no unresolved comment at all, and one of the seven carries the
+     * It states no unresolved comment at all, and one of the seven has the
      * flag: the pair `D-ANS-111` is about.
      */
     private const THREADS = ")]}'\n"
@@ -1790,7 +1790,7 @@ final class GerritTest extends TestCase
      * Gerrit stores a thread's state in its last comment and counts the open
      * threads as `unresolved_comment_count`. So the flag on one comment is one
      * writer's and nothing more. On this change the two come apart. Oliver
-     * Klee's question carries `true` and the thread it opened has its answer.
+     * Klee's question has `true` and the thread it opened has its answer.
      * That is why a tally of the flags said one where the review server says
      * none — `D-ANS-111`.
      */
@@ -1814,7 +1814,7 @@ final class GerritTest extends TestCase
             array_column(array_slice($comments, 0, 3), 'thread'),
         );
         self::assertCount(5, array_unique(array_column($comments, 'thread')));
-        // The head carries the flag and its thread has its answer, which is the
+        // The head has the flag and its thread has its answer, which is the
         // read the answer no longer leaves to the caller.
         self::assertTrue($comments[0]['unresolved']);
         self::assertFalse($comments[0]['threadUnresolved']);
@@ -1833,7 +1833,7 @@ final class GerritTest extends TestCase
      * That is what a comment that answers a draft looks like from here. The
      * draft is the writer's alone and this server reads Gerrit without
      * credentials (`R-ANS-027`), so the reply arrives with an id nothing here
-     * carries. Putting it in no thread would drop it from the listing.
+     * has. Putting it in no thread would drop it from the listing.
      */
     #[Decision('D-ANS-111')]
     #[Test]
@@ -1888,7 +1888,7 @@ final class GerritTest extends TestCase
             $said,
         );
         // The state is the thread's and stands over it once. A comment line
-        // carrying one is what said seven states where the change has five.
+        // with one is what said seven states where the change has five.
         self::assertStringNotContainsString('· resolved', $said);
         // The order inside a thread is who answered whom, so the reply is not
         // announced as answering the line above it either.
@@ -1939,7 +1939,7 @@ final class GerritTest extends TestCase
      *
      * The rule is the account rather than the message tag. Gerrit tags the
      * messages it generates on an upload, but those are the uploader's own.
-     * They carry the copy condition a rebase dropped a vote by, which is the
+     * They have the copy condition a rebase dropped a vote by, which is the
      * one thing the log is worth a fetch for.
      */
     #[Decision('D-ANS-079')]
@@ -1957,7 +1957,7 @@ final class GerritTest extends TestCase
         // The option is on every query a change read by name makes. One fact in
         // the log is about the change rather than about its review
         // (`D-ANS-121`). What `messages` decides is what the caller gets, and
-        // the default hands over none of the 57.9 KB.
+        // the default gives none of the 57.9 KB.
         self::assertNull($gerrit->change('93319')['changes'][0]['messages']);
         self::assertStringContainsString('o=MESSAGES', $asked[0]);
 
@@ -2020,18 +2020,18 @@ final class GerritTest extends TestCase
     }
 
     /**
-     * Whether the current patch set carries git conflict markers has its answer
+     * Whether the current patch set has git conflict markers has its answer
      * under the default, which is the answer that hid it — `D-ANS-121`.
      *
      * The report is the only place Gerrit writes the fact: the change payload
-     * carries no field for it and no revision does either. So every change read
+     * has no field for it and no revision does either. So every change read
      * by name asks for the log, and the sentence is what matches. A rebase
      * through the web UI writes the same list under a first line of its own.
-     * That is 13 of the 39 reports the core project carries.
+     * That is 13 of the 39 reports the core project has.
      */
     #[Decision('D-ANS-121')]
     #[Test]
-    public function aChangeSaysWhichFilesItsCurrentPatchSetCarriesConflictMarkersIn(): void
+    public function aChangeSaysWhichFilesItsCurrentPatchSetHasConflictMarkersIn(): void
     {
         $asked = [];
         $gerrit = new Gerrit(function (string $url) use (&$asked): string {
@@ -2139,7 +2139,7 @@ final class GerritTest extends TestCase
 
     /**
      * Where a change was cherry-picked from comes off the two fields the
-     * payload carries without a question — `D-ANS-121`.
+     * payload has without a question — `D-ANS-121`.
      *
      * It is provenance and not a warning. 133 of 400 recent merged core changes
      * are cherry-picks and 17 of those ever conflicted. So a reader who acts on
@@ -2159,7 +2159,7 @@ final class GerritTest extends TestCase
             'url' => 'https://review.typo3.org/c/Packages/TYPO3.CMS/+/93657',
         ], $picked['cherryPickOf']);
 
-        // Null on a change somebody pushed, which the payload says by carrying
+        // Null on a change somebody pushed, which the payload says because it has
         // neither field. Its conflicts are null for the other reason: this
         // query asked for no log.
         $pushed = (new Gerrit(static fn(string $url): string => self::RESPONSE))->change('95040')['changes'][0];
@@ -2255,7 +2255,7 @@ final class GerritTest extends TestCase
      * commit message names.
      *
      * This is the one state a filter would take away without a word, and it is
-     * the state the answer is worth most in. What a rejected change carries is
+     * the state the answer is worth most in. What a rejected change has is
      * the argument against the approach, which exists nowhere else.
      * `feedback/2026-08-24-173151` and `feedback/2026-08-24-183447` each read
      * one and each dropped a patch it would otherwise have written. The first
@@ -2304,7 +2304,7 @@ final class GerritTest extends TestCase
      * Nothing public is not nothing. A change pushed as private answers this
      * search with an empty list. So the caller hears what the search covered
      * rather than that no patch exists, the distinction the tool's own text
-     * carries.
+     * has.
      */
     #[Test]
     public function aSearchThatMatchedNothingIsEmpty(): void
@@ -2322,7 +2322,7 @@ final class GerritTest extends TestCase
      * `R-ANS-027`. An empty answer for a named change is two things at once.
      *
      * `feedback/2026-08-07-132416` looked up the Change-Id its own commit
-     * carried, got `{"status":"empty","changes":[]}`, and made "this was never
+     * had, got `{"status":"empty","changes":[]}`, and made "this was never
      * pushed" the first finding of a review. It recommended its author
      * coordinate with a contributor who was themselves. The change was private,
      * and this server reads Gerrit without credentials, so nothing in that
@@ -2412,7 +2412,7 @@ final class GerritTest extends TestCase
         // The order itself, which is what a session that opens neither skill
         // has to act on. Each of the three is a step the session behind the
         // report took by hand and took differently. It judged the diff without
-        // the branch established, and it carried the patch onto a branch with a
+        // the branch established, and it moved the patch onto a branch with a
         // name of its own. It rebased onto current code as a matter of course.
         self::assertStringContainsString('the branch it targets', $said);
         self::assertStringContainsString('review/<change number>', $said);
@@ -2425,7 +2425,7 @@ final class GerritTest extends TestCase
         // precedes triage, patch development and review alike, so there is no
         // one workflow to name.
         self::assertNull(GerritLookup::workflow('answered', ''));
-        // Nothing to hand over where nothing came back.
+        // Nothing to give where nothing came back.
         self::assertNull(GerritLookup::workflow('empty', '95169'));
         self::assertNull(GerritLookup::workflow('unavailable', '95169'));
     }
@@ -2448,12 +2448,12 @@ final class GerritTest extends TestCase
 
     /**
      * The words, the path and the filter compose into one query here. The
-     * answer carries it so the caller can ask it again — `D-ANS-100`.
+     * answer contains it so the caller can ask it again — `D-ANS-100`.
      *
      * Every part of the form has a measurement against review.typo3.org from
      * 2026-08-24. A word goes in quotes because Gerrit's parser reads
      * punctuation before the index does. The path matches whole, so the path
-     * itself and everything under it are two alternatives. The second carries
+     * itself and everything under it are two alternatives. The second has
      * no `^` because that character is the marker for a regex rather than part
      * of one.
      */
@@ -2652,7 +2652,7 @@ final class GerritTest extends TestCase
      * branch -r` against a remote 59 commits behind
      * (`feedback/2026-08-24-122348`).
      *
-     * Compared with `ReleaseLines` rather than with the branches it carries
+     * Compared with `ReleaseLines` rather than with the branches it lists
      * today. The file is a calendar. A test that names 14.3 would fail on the
      * day 13.4 leaves regular support rather than on the day this placement
      * breaks.
@@ -2682,7 +2682,7 @@ final class GerritTest extends TestCase
 
         // Every window is in the text as well, so the two halves say the same.
         // A maintained line reads as an oversight or as a typo according to
-        // when its support ends, and only the date carries that.
+        // when its support ends, and only the date states that.
         foreach ($answer['record']['branches'] as $line) {
             if ($line['maintainedUntil'] !== null) {
                 self::assertStringContainsString($line['maintainedUntil'], $said);
@@ -2698,7 +2698,7 @@ final class GerritTest extends TestCase
     /**
      * `D-ANS-073`. The lines and their windows, never which of them this change
      * belongs on. That read is the author's claim about severity, and the
-     * answer hands over the tool that reads a trailer against them instead of
+     * answer gives the tool that reads a trailer against them instead of
      * makes it.
      */
     #[Requirement('R-ANS-035')]
@@ -2786,7 +2786,7 @@ final class GerritTest extends TestCase
 
     /**
      * A draft is not on offer for review, and it is half the backlog. 411 of
-     * the 855 open core changes carried the flag on 2026-08-25, so an
+     * the 855 open core changes had the flag on 2026-08-25, so an
      * enumeration that keeps them answers mostly somebody else's unfinished
      * work.
      *
@@ -2900,7 +2900,7 @@ final class GerritTest extends TestCase
      */
     #[Decision('D-ANS-107')]
     #[Test]
-    public function everyRowCarriesTheSizeTheMergeAndTheAgeOfItsChange(): void
+    public function everyRowHasTheSizeTheMergeAndTheAgeOfItsChange(): void
     {
         $gerrit = new Gerrit(static fn(): string => self::OPEN);
 
@@ -3024,7 +3024,7 @@ final class GerritTest extends TestCase
         );
         self::assertSame('+39 -6 · merges · pushed 2026-08-25', GerritLookup::standing($changes[1]));
 
-        // A merged change carries no mergeability and an unstated size is not a
+        // A merged change has no mergeability and an unstated size is not a
         // zero, so the answer claims neither.
         self::assertSame('', GerritLookup::standing([
             'insertions' => null,
@@ -3111,7 +3111,7 @@ final class GerritTest extends TestCase
     }
 
     /**
-     * This filter's own trap is the inverse of the one the empty answer carries.
+     * This filter's own trap is the inverse of the one the empty answer has.
      *
      * A name the review server cannot place takes nothing out. `-owner:` and
      * `-reviewedby:` on `zzzznotauser` answered all 444 open core changes on

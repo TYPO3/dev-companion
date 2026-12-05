@@ -17,7 +17,7 @@ use TYPO3\DevCompanion\Paths;
  * it from installed package files and load no TYPO3 into this process. Search
  * mirrors the term-scoring approach used by TestSuiteHints.
  *
- * An entry also carries the majors it has a check on, as `since`/`until`, the
+ * An entry also has the majors it has a check on, as `since`/`until`, the
  * same range the hints use. The catalog comes from one revision. Without that a
  * component whose custom-property contract does not exist on the caller's LTS
  * goes over as fact. With it, the entry stays back and what to verify against
@@ -33,7 +33,7 @@ final class Components
      */
     private const MIN_COVERAGE = 0.5;
 
-    /** Generic words that carry no component signal. */
+    /** Generic words that give no component signal. */
     private const STOPWORDS = [
         'the', 'and', 'for', 'with', 'add', 'new', 'use', 'using', 'component',
         'components', 'css', 'class', 'classes', 'backend', 'typo3', 'style',
@@ -136,7 +136,7 @@ final class Components
      * A caller that names a class asks whether that class is there, not for the
      * component to paste, `D-CAT-006`. Only what the query named outright comes
      * back. Nothing here for an entry whose contract came from the
-     * installation, because a class the installed packages do not carry is
+     * installation, because a class the installed packages do not ship is
      * absent rather than unverified.
      *
      * The range is the class's own where `components:derive` wrote one, and the
@@ -290,7 +290,7 @@ final class Components
         foreach (preg_split('/\s+/', mb_strtolower($query)) ?: [] as $term) {
             $term = preg_replace('/[^a-z0-9-]/', '', $term) ?? '';
             // Three characters, because a term matches as a substring.
-            // form-check-type-toggle carries "to", and a question in the form
+            // form-check-type-toggle contains "to", and a question in the form
             // of a sentence then covers half of itself through its function
             // words. No component name or class in the catalog is shorter.
             if ($term !== '' && strlen($term) >= 3 && !in_array($term, self::STOPWORDS, true)) {

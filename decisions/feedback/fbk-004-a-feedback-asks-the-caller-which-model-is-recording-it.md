@@ -12,10 +12,10 @@ declares the field required. It writes `unknown` rather than refuses the
 feedback when it does not arrive.**
 
 A feedback that reports behaviour is evidence about a model. Nothing on this
-side of the connection knows which one. The MCP handshake carries `clientInfo`,
-the client rather than the model behind it. The SDK keeps it in the session,
-which a tool handler does not get. So the tool asks for it, in the one place the
-answer is cheap: the call the caller already makes.
+side of the connection knows which one. The MCP handshake has `clientInfo`, the
+client rather than the model behind it. The SDK keeps it in the session, which a
+tool handler does not get. So the tool asks for it, in the one place the answer
+costs little: the call the caller already makes.
 
 ## Evidence
 
@@ -57,7 +57,7 @@ answer is cheap: the call the caller already makes.
 
 ## Confirmed on 2026-08-22
 
-Measured over every recorded feedback, 461 of them. 320 carry a `model` line and
+Measured over every recorded feedback, 461 of them. 320 have a `model` line and
 141 do not, and the split is the hour the field arrived. The newest without one
 is `2026-07-31-172757` and the oldest with one is `2026-07-31-174524`. The field
 has arrived every time since it existed.

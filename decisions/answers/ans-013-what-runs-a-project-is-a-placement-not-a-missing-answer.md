@@ -35,7 +35,7 @@ for. This is the entry it said the card would produce.
   allows as a source of the project answer.
 - And a second time, live. `Typo3Cli::viaDdev()` takes `raw.php_version` out of
   `ddev describe -j`. `typo3_server_scope`, run from the same directory on the
-  same day, printed "Its console is reachable via ddev on PHP 8.4". It carried
+  same day, printed "Its console is reachable via ddev on PHP 8.4". It had
   `console.php` "8.4" and `console.command` "ddev exec --
   /var/www/html/vendor/bin/typo3".
 - Neither reaches the tool that gets the task. The `instructions` returned at
@@ -68,15 +68,15 @@ for. This is the entry it said the card would produce.
   and a fresh clone cannot either, and both are states an audit runs in.
 - What the answer says beyond that is not settled here. A judgement ends at the
   diagnosis, and which environments past DDEV the answer covers is research the
-  todo owns.
+  todo covers.
 
 ## Assumed
 
 - That `php_version` in `.ddev/config.yaml` is what the web container runs. It
   matched `ddev describe` in this project on 2026-08-02, and the session read no
   project where the two disagree. An image override could produce one, since a
-  `webimage` of somebody's own carries whatever PHP its build put in, and no
-  file here says which.
+  `webimage` of somebody's own has whatever PHP its build put in, and no file
+  here says which.
 
   The second `.ddev/config.*.yaml` this named beside it is no longer assumed.
   The work on `R-PRJ-008` measured it against DDEV v1.25.1. Those files do
@@ -109,5 +109,5 @@ other thing the file states. Those are the hooks that install dependencies on
 start, update the schema on import and create the backend user. And the pull
 provider that makes the data import reproducible. So the placement is true and
 the field is short rather than wrong, which is
-[`D-ANS-044`](ans-044-the-environment-answer-carries-the-lifecycle-it-declares.md)
+[`D-ANS-044`](ans-044-the-environment-answer-has-the-lifecycle-it-declares.md)
 and `R-PRJ-009` after it.

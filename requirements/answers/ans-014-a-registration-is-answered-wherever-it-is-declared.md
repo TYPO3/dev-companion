@@ -24,8 +24,8 @@ is reachable from a file the answer already opens or already names:
   `Configuration/TCA/Overrides/`. The answer reports it against the identifier
   it belongs to, because a content element with a FlexForm and one without are
   different things to review. It reports a bound structure whose identifier no
-  entry carries apart rather than drops it.
-- What a site set carries beside its name and path: the files the core reads
+  entry contains apart rather than drops it.
+- What a site set contains beside its name and path: the files the core reads
   there by exact name, `route-enhancers.yaml` among them.
 - The form storage an extension registers, both ways in, and the form
   definitions in it.
@@ -34,7 +34,7 @@ A session established which of those are true across the covered majors against
 `.checkouts/` at 12.4, 13.4 and 14.3 before it wrote anything. Each of the three
 moved inside that range.
 [`D-ANS-019`](../../decisions/answers/ans-019-three-registration-kinds-are-read-the-way-core-reads-them.md)
-carries the four call shapes, the eight file names and the two registration
+records the four call shapes, the eight file names and the two registration
 ways, with what would show each wrong.
 
 The boundary the entry does not cross is the file listing. Test files by path

@@ -16,7 +16,7 @@
     ],
     "hints": [
       "Treat Build/Sources/Sass/ as the source of truth when a Sass source exists.",
-      "This is the core's asset pipeline. A project extension owns a separate build; see extension-asset-build.",
+      "This is the core's asset pipeline. A project extension has a separate build; see extension-asset-build.",
       "Do not hand-edit generated public CSS as the only change.",
       "Not every asset comes out of the Sass build. The CKEditor CSS is built through Build/rollup/ckeditor.js, so a change there is not picked up by a CSS build and looks like nothing happened.",
       "Verify generated assets are in sync when public assets are committed.",
@@ -39,13 +39,13 @@
     ],
     "hints": [
       "The backend stylesheet is a set of bundles. Each top-level entry file under Build/Sources/Sass/ without a leading underscore — backend.scss, dashboard.scss, adminpanel.scss, form.scss, workspace.scss and a few more — compiles to one generated public CSS file. Everything else is a partial named _name.scss and reaches a bundle only through an @import.",
-      "A partial is compiled only once something imports it. There is no glob and no index file. That is the step a new partial is forgotten at — the file exists, the Sass build passes, and none of it is in the output. Wire a foundational, reusable component into _minimal.scss and an app-specific one into backend.scss or whichever bundle owns the feature.",
+      "A partial is compiled only once something imports it. There is no glob and no index file. That is the step a new partial is forgotten at — the file exists, the Sass build passes, and none of it is in the output. Wire a foundational, reusable component into _minimal.scss and an app-specific one into backend.scss or whichever bundle contains the feature.",
       "The backend bundle has two layers. _minimal.scss is the base — the Bootstrap foundation plus TYPO3's own foundational partials, component/buttons, badges, panel, table, nav, modal and the scaffold/* layout. backend.scss is the application layer: it imports _minimal, then the backend-specific partials, the element/* custom-element styles and the typo3/* glue.",
       "The folders under Build/Sources/Sass/ each own a concern: component/ contains one partial per component, component/forms/ the form controls, component/scaffold/ the topbar, toolbar, module menu and sidebar, element/ the custom elements named after their host element, dashboard/ and module/ the area styles, variables/ and mixins/ the tokens and helpers. libs/ and typo3/ are third-party and legacy glue — no new component styles go there.",
       "Prefer focused component partials in the existing Sass structure.",
-      "Name a partial after the class root it owns, _badges.scss for .badge. One partial owns one component; a component spread across partials is one nobody can find.",
-      "Keep selectors close to the owning UI component.",
-      "Use forms, scaffold, dashboard, and element folders for their owning concerns instead of creating broad global styles.",
+      "Name a partial after the class root it styles, _badges.scss for .badge. One partial styles one component; a component spread across partials is one nobody can find.",
+      "Keep selectors close to the UI component they style.",
+      "Use forms, scaffold, dashboard, and element folders for the concerns they are named after instead of creating broad global styles.",
       "Document a component's canonical markup in a // Markup: block at the top of its partial, and let the styleguide demo mirror that markup.",
       "The Sass layer uses @import, not the Dart Sass @use/@forward module system. Follow the existing import style and ordering rather than introducing the newer one in one file."
     ]
@@ -98,7 +98,7 @@
     ],
     "hints": [
       "TYPO3 backend CSS targets the evergreen browsers as they were current on the day the release it ships in appeared.",
-      "Each release line therefore carries the baseline of its own release day, and a change backported to an older line has to match that line's day rather than today's browsers.",
+      "Each release line therefore has the baseline of its own release day, and a change backported to an older line has to match that line's day rather than today's browsers.",
       "Modern CSS features are acceptable when they fit that baseline and the build pipeline accepts them.",
       "CSS features may be adopted before a release when they are expected to be part of the evergreen baseline by the day it appears.",
       "Early adoption must be intentional, reviewable, and limited to features with a clear path into that baseline.",
@@ -218,7 +218,7 @@
         "text": "Do not reach for a Bootstrap variable. The --bs-* family is on its way out of the backend; the :root --typo3-* tokens, defined in component/root, are what replaces it.",
         "since": 13
       },
-      "Avoid a hard-coded spacing, z-index or breakpoint where a token exists, and avoid a one-off local token unless the value repeats or carries a meaning of its own.",
+      "Avoid a hard-coded spacing, z-index or breakpoint where a token exists, and avoid a one-off local token unless the value repeats or has a meaning of its own.",
       "Use component-local custom properties to map component concepts to global TYPO3 tokens. Define them at the component root with an intent-revealing name (--upload-queue-item-bg) and consume them in the children; prefer a fallback-free var(...) for a global token, and avoid chaining aliases through several levels.",
       "Expose a small, named component property contract when variants, host context, or states need to tune the component.",
       "Keep specificity low and predictable.",
@@ -329,7 +329,7 @@
         "text": "There is no semantic surface, text-color or state layer here.",
         "until": 12
       },
-      "Component-scoped custom properties carry a component's own colours whatever the layer above them offers — --typo3-component-bg, --typo3-component-color, --typo3-component-border-color and the --typo3-input-* family — and below those sit the Bootstrap variables the backend still builds on."
+      "Component-scoped custom properties set a component's own colours whatever the layer above them offers — --typo3-component-bg, --typo3-component-color, --typo3-component-border-color and the --typo3-input-* family — and below those sit the Bootstrap variables the backend still builds on."
     ]
   },
   {
@@ -392,7 +392,7 @@
       },
       "Place overlays, flyouts, menus, sticky headers, dialogs, and popovers deliberately in the backend layering model.",
       "Avoid raw z-index numbers when an existing token matches the intended layer.",
-      "Do not use extremely high z-index values to win stacking conflicts; fix the owning stacking context or use the correct layer token.",
+      "Do not use extremely high z-index values to win stacking conflicts; fix the stacking context the conflict comes from or use the correct layer token.",
       "Keep z-index, shadow strength, and surface elevation aligned."
     ]
   },
@@ -446,7 +446,7 @@
       "Prefer component-local responsiveness over viewport-only breakpoints when a component can appear in different backend containers.",
       "Use container-type: inline-size and container queries for reusable components when layout depends on available container width.",
       "Whether a branch may use a container query — or any other modern CSS feature — is decided by css-browser-target rather than here.",
-      "Keep container query rules scoped to the owning component, and check it where the containers actually differ: a narrow module column, a sidebar, a dialog, and full-width content.",
+      "Keep container query rules scoped to the component they belong to, and check it where the containers actually differ: a narrow module column, a sidebar, a dialog, and full-width content.",
       "Do not add global breakpoints for a component-specific layout problem unless the behavior is truly tied to the viewport or scaffold."
     ]
   },

@@ -11,11 +11,11 @@ coveredBy:
 # D-ANS-056 — A search hit is filled from the issue it is
 
 **One further call reads the area, the assignee and the two dates a search hit
-does not carry, for the whole page. The answer does not leave them empty.**
+does not have, for the whole page. The answer does not leave them empty.**
 
-`/search.json` answers with a title and a URL. A record that carries the other
-four as empty strings states three things. The issue has no area, nobody has it
-and nothing has ever moved on it. All four of those are claims.
+`/search.json` answers with a title and a URL. A record that has the other four
+as empty strings states three things. The issue has no area, nobody has it and
+nothing has ever moved on it. All four of those are claims.
 
 ## Evidence
 
@@ -43,9 +43,9 @@ and nothing has ever moved on it. All four of those are claims.
 
 - One further call for the page, never one per hit. A search of 25 costs two
   round trips in total.
-- The tracker and the status stay what the title carried, because the tracker
-  words its own titles and they parse. Where the title did not parse, the fields
-  fill them.
+- The tracker and the status stay what the title had, because the tracker words
+  its own titles and they parse. Where the title did not parse, the fields fill
+  them.
 - A fill the tool could not reach leaves the hits as they came back. A second
   call that did not answer does not turn a search that answered into an outage.
   The schema says what an empty field means there.
@@ -57,14 +57,14 @@ and nothing has ever moved on it. All four of those are claims.
 - A caller who reads a hit reads the fields as facts about the issue. That is
   what the reported session did and it is what the record's shape invites, since
   the enumeration answers the same keys as measurements.
-- Two round trips are cheaper than the third one a caller spends on a read of
-  the whole issue to find out its date.
+- Two round trips cost less than the third one a caller spends on a read of the
+  whole issue to find out its date.
 
 ## Wrong if
 
 - The second call is where searches start to fail, so a path that answered
   becomes one that half answers.
 - Callers do not read the four on a search at all, which would say the round
-  trip buys nothing.
+  trip gives nothing.
 - The tracker starts to serve those fields in `/search.json`, which would make
   the fill a call for something already in hand.

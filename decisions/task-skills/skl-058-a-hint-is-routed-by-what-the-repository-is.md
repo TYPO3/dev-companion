@@ -35,7 +35,7 @@ branch reads which question it answers and rules it out by where it stands.
   create branch, and change nothing that is declared". Steps 1 and 2 are what
   the repository already declares. So the sentence that sends the session into
   the create branch is also the one that skips the step with the id.
-- **The document the boot branch reads first does not carry it either.**
+- **The document the boot branch reads first does not have it either.**
   `knowledge/documents/project/installation/booting-a-clone.md` is `D-KNW-095`'s
   and is the branch's opening bullet. Its eight steps are the environment, the
   data, the schema, the login and the two requests. `typo3conf`, `.build` and
@@ -66,7 +66,7 @@ branch reads which question it answers and rules it out by where it stands.
 - The statements are settled. `D-KNW-053` read all four off a built root package
   and `R-KNW-064` is what keeps them answered, so nothing about TYPO3 is open
   here.
-- **Convergence is not what carries this.** `bin/cli feedback:list` reports 29
+- **Convergence is not what supports this.** `bin/cli feedback:list` reports 29
   open on 2026-08-18, 26 of them from `/home/benji/projects/blog` and one
   debrief, so the evidence is one session series. `D-SKL-056` is the first
   finding against this fork and this is the second.
@@ -93,10 +93,10 @@ branch reads which question it answers and rules it out by where it stands.
   one subject. `D-KNW-047` put them here rather than into
   `project-build-and-scripts`, and `D-KNW-053` verified them together. A caller
   fetches a hint whole, so a boot caller reads three statements about a manifest
-  it does not write. That is cheaper than a second entry to keep true.
+  it does not write. That is less costly than a second entry to keep true.
 - **Rejected: a line above the fork.** What a skill costs is paid by every
-  session that loads it — `D-SKL-052` — and the create branch already carries
-  the id. Only the boot branch lacks it.
+  session that loads it — `D-SKL-052` — and the create branch already has the
+  id. Only the boot branch lacks it.
 - **Priority `normal`.** The file is a copy no release of this server corrects,
   and this is the second finding against the same fork. Not `high`, because one
   session series reported it and its task finished.
@@ -115,7 +115,7 @@ branch reads which question it answers and rules it out by where it stands.
 
 - A boot session with the bullet in front of it still probes the layout by hand.
   The id would then have arrived unread, which is wording rather than placement.
-  What the branch owes is the statement instead of the route.
+  What the branch needs is the statement instead of the route.
 - The bullet sends a repository that declares a full procedure and is not an
   extension to the hint anyway. The condition would then catch more than it
   exists for.

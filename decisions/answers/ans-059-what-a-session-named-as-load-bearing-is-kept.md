@@ -51,7 +51,7 @@ session named was on the side this server reads rather than computes.
   invocation notes beside the suites in `typo3_test_run_guide`, and the verdict
   checklist that `typo3-core-issue-triage` makes a session read before it
   writes.
-- A reader over a foreign API owes more than a reader over the corpus. A test
+- A reader over a foreign API must do more than a reader over the corpus. A test
   compares what it hands back with what the source said. Nothing downstream can
   tell a confident wrong answer from a right one, and both skills stop work on a
   hit.
@@ -75,7 +75,7 @@ session named was on the side this server reads rather than computes.
 - No report names the network readers at all after these repairs. That would say
   the split was about three defects rather than about a kind of answer.
 - Somebody drops one of the named strengths and the next session reports the
-  cost the note carried.
+  cost the note had.
 
 ## Since then
 

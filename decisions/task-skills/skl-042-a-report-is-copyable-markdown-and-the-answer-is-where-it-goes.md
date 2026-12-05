@@ -26,8 +26,8 @@ issue, a chat. Rich rendering is what it does not survive.
   markdown is the fix it asks for. `D-SKL-040` read the file the session wrote
   afterwards as the requirement rather than as one way to meet it.
 - What that entry established is still true. The three `## Report` sections
-  specify five bands, what each finding owes and the surfaces it closes on, and
-  none of them names a form.
+  specify five bands, what each finding must state and the surfaces it closes
+  on. None of them names a form.
 - The skill is what makes the report long, and length is why the form matters. A
   hundred lines rendered as HTML is the case where a copy breaks; four lines is
   not.

@@ -7,7 +7,7 @@ namespace TYPO3\DevCompanion\Upkeep;
 /**
  * What stands on record and nothing has answered for yet.
  *
- * Both directories carry a state that means unfinished, and neither of them was
+ * Both directories have a state that means unfinished, and neither of them was
  * ever read for it. A requirement is `open` when nobody has built it and `untested`
  * when no test names it. A decision is `open` when nobody has been
  * back to its "Wrong if". None of the three is an error, which is exactly why
@@ -30,7 +30,7 @@ final class Unresolved
      * as it is. Without the second, a requirement no test can check could never
      * leave this read, and every session derived the same judgement again.
      * `writing-a-requirement.rst` names that as the honest answer, and the
-     * **Tested by** of three entries has carried it since July.
+     * **Tested by** of three entries has stated it since July.
      *
      * `queued` comes from what the queue says it serves rather than from
      * `todo/` as a whole. A search over the directory answers yes for an id
@@ -108,7 +108,7 @@ final class Unresolved
      * repository around it has moved furthest since.
      *
      * `open` is two states, and a report of them as one made the pile look
-     * untouched. So the read carries both and the caller names the oldest
+     * untouched. So the read returns both and the caller names the oldest
      * nobody has opened. `tested` narrows that further: a decision a test
      * declares gets its read when the failure prints the entry, `D-DOC-044`.
      * What remains is the entry nothing fires on, `D-DOC-054`.

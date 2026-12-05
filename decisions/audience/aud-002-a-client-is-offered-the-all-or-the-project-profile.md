@@ -33,7 +33,7 @@ item written from it named three profiles — `core`, `project`, `all`.
 
 ## Assumed
 
-- What the three omitted tools also carried and what does transfer is reachable
+- What the three omitted tools also provided and what does transfer is reachable
   without them. The commit conventions come through `typo3_commit_message_guide`
   with `workflow="project"`, the backend CSS and subsystem conventions through
   `typo3_hint_lookup`. Every prose document comes verbatim through its
@@ -49,7 +49,7 @@ item written from it named three profiles — `core`, `project`, `all`.
 - Someone contributes to the core from a session started in a site installation
   and then has to set `TYPO3_DEV_COMPANION_PROFILE=all` to get the rules back.
   Or a deployment has no installation to read at all, which is where a profile
-  that leaves out the installation-backed half would earn its name.
+  that leaves out the installation-backed half would justify its name.
 
 ## Revoked on 2026-08-02
 
@@ -70,7 +70,7 @@ bytes of a 92,189-byte tool list, and went on 2026-08-02. So no client gets a
 shorter list unless it asked for one. What replaces them is
 [`D-AUD-004`](aud-004-every-client-is-offered-every-tool.md), and nothing can
 meet the second half of the **Wrong if** any more. No profile remains for a
-deployment without an installation to earn.
+deployment without an installation to justify.
 
 ## Since then
 

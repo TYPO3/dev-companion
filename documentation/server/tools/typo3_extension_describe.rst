@@ -8,7 +8,7 @@
 Describe what one installed extension registers. That is the tables its TCA
 defines and extends. The content elements it adds to tt_content, with the
 template each renders through and the FlexForm each binds. Its backend modules
-and routes, and its icons. Its site sets and the files each carries. Its form
+and routes, and its icons. Its site sets and the files each contains. Its form
 configurations and the form definitions they store. Its service tags,
 middlewares, Fluid roots and global Fluid namespaces. The shape of its Classes/
 directory. The files it ships that the core no longer reads, with what each
@@ -63,10 +63,9 @@ Answers with
       - package: string
         constraint: string
     # Tables its Configuration/TCA/ defines. Where the booted installation answered,
-    # the EXT: reference each entry carries attributes it to this extension. So a
-    # table added by a PHP call is among them. Otherwise by file name.
-    # typo3_schema_lookup takes one of these names and answers what columns the core
-    # derives for it.
+    # the EXT: reference each entry has attributes it to this extension. So a table
+    # added by a PHP call is among them. Otherwise by file name. typo3_schema_lookup
+    # takes one of these names and answers what columns the core derives for it.
     tcaTables: [string]  # optional
     # Tables it extends below Configuration/TCA/Overrides/. typo3_schema_lookup
     # answers these the same way.
@@ -74,8 +73,8 @@ Answers with
     # The content elements it adds to tt_content, where each renders, and what it
     # configures through. Where the booted installation answered, the identifiers
     # are what it registered, attributed to this extension by the EXT: reference
-    # each carries. So an element whose identifier came out of a variable is among
-    # them. Otherwise they come from the override files, as identifier says.
+    # each has. So an element whose identifier came out of a variable is among them.
+    # Otherwise they come from the override files, as identifier says.
     contentElements:  # optional
       - # The CType value, read from an addTcaSelectItem(), addRecordType() or
         # registerPlugin() call in one of those override files. An identifier
@@ -100,7 +99,7 @@ Answers with
         # that is not a plugin.
         pluginSettings: string or null
         # The FlexForm data structure it binds, as the call declares it. That is a
-        # FILE:EXT: reference, or "inline" where the XML stands in the override file
+        # FILE:EXT: reference, or "inline" where the XML is in the override file
         # itself. Null where it binds none, which is a different element to review
         # than one that does.
         flexForm: string or null
@@ -127,15 +126,15 @@ Answers with
     # The Generic template this extension ships, relative to it, or null where it
     # ships none. ExtensionUtility::configurePlugin() renders every Extbase plugin
     # registered as a content type through templateName = Generic, so a package that
-    # defines lib.contentElement itself owes this file. Nothing in the package
+    # defines lib.contentElement itself must ship this file. Nothing in the package
     # points at it, which makes it the one a cleanup deletes as unused first. Its
     # deletion empties every plugin on the site.
     pluginFrame: string or null  # optional
     # FlexForm bindings read from the override files whose content type none of the
-    # contentElements entries above carries. typo3_flexform_lookup resolves one to
-    # its fields. Usually empty. An entry here is a registration this answer read
-    # and could not attribute. The identifier is real and the bound structure is
-    # real, and the tool did not establish whatever else registers that element.
+    # contentElements entries above names. typo3_flexform_lookup resolves one to its
+    # fields. Usually empty. An entry here is a registration this answer read and
+    # could not attribute. The identifier is real and the bound structure is real,
+    # and the tool did not establish whatever else registers that element.
     unlistedFlexForms:  # optional
       - # The content type the bound structure names.
         identifier: string
@@ -160,7 +159,7 @@ Answers with
         # labels.xlf, page.tsconfig, constants.typoscript, setup.typoscript and
         # include_static_file.txt. config.yaml is not among them, because it is what
         # makes the directory a set. The core reads route-enhancers.yaml from v14.1;
-        # on v13 it loads a set that carries one and ignores that file. The last
+        # on v13 it loads a set that contains one and ignores that file. The last
         # four are the defaults a set gets where its config.yaml declares no
         # typoscript, pagets or labels path of its own. One that declares them reads
         # from there instead, and this list does not say so.
@@ -191,7 +190,7 @@ Answers with
     # Middleware identifiers from Configuration/RequestMiddlewares.php, across the
     # request scopes.
     middlewares: [string]  # optional
-    # Tags its Services.yaml carries, such as data.processor, event.listener or
+    # Tags its Services.yaml contains, such as data.processor, event.listener or
     # console.command.
     serviceTags: [string]  # optional
     # Which of Resources/Private/Templates, Partials and Layouts exist.
@@ -249,13 +248,13 @@ Answers with
         predicate: string
         # What it raises, from which version, and what the removal does instead.
         cost: string
-    # Declaration files that are there but whose entries do not stand in their own
-    # text. Each assembles its list while it runs, so the lists above lack what it
+    # Declaration files that are there but whose entries are not in their own text.
+    # Each assembles its list while it runs, so the lists above lack what it
     # registers rather than say it is absent. The booted installation is what
-    # answers for them. An empty list says each declaration file that exists stood
-    # in its own text, not that the tool read everything the extension ships.
-    # ext_localconf.php and ext_tables.php register at run time, and nothing here
-    # reads them.
+    # answers for them. An empty list says each existing declaration file had its
+    # entries in its own text, not that the tool read everything the extension
+    # ships. ext_localconf.php and ext_tables.php register at run time, and nothing
+    # here reads them.
     notReadStatically: [string]  # optional
     # What it ships beside its registrations. Every key is present even when the
     # artifact is not. The absence of a manual, a test or a translation is the
@@ -300,7 +299,7 @@ Answers with
       # What stopped it, in the words the attempt produced.
       reason: string
       # One of: installed, not-installed, undeclared. The state of the repository
-      # the caller stands in, which the cause does not say. installed: packages sit
+      # the caller works in, which the cause does not say. installed: packages sit
       # below the root the discovery found, so the caller lacks no install.
       # not-installed: the repository declares TYPO3 and has no packages below it
       # yet, so this call answers once composer install has run. undeclared: nothing
@@ -327,10 +326,10 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
-The answer carries exactly one of these sets of fields:
+The answer has exactly one of these sets of fields:
 
 - ``key``, ``path``, ``origin``, ``tcaTables``, ``tcaOverrides``,
   ``contentElements``, ``renderedContentTypes``, ``pluginFrame``,
@@ -343,14 +342,14 @@ Answered
 --------
 
 Recorded on 2026-12-05 by ``bin/cli tools:record``. Of two working directories,
-because what this server answers depends on the one a client stands in. Neither
+because what this server answers depends on the one a client is in. Neither
 fills the whole surface. Answered against core-checkout, TYPO3 14.3.11-dev, the
 14.3 core checkout below .checkouts/. Its console is out of reach:
 <installation> has no TYPO3 console — none of bin/typo3, vendor/bin/typo3
 exists. Its dependencies are not installed — vendor/autoload.php is not there
 either, and composer install writes both. Answered against composer-project,
 TYPO3 14.3.0, the installation this repository writes below .fixtures/. Its
-console answers. The tools that declare ``answeredBy`` carry an answer from
+console answers. The tools that declare ``answeredBy`` give an answer from
 each, under a heading that names which. Every other answer comes from the first
 alone, because nothing in it would differ. Nothing checks what is below this
 heading; everything above it is derived from the class that answers the call,
@@ -1160,7 +1159,7 @@ From the fixture installation
             It ships no manual and no README: `typo3-extension-documentation` is the workflow that writes them.
             It ships no test: `typo3-extension-testing` is the workflow that sets the first one up.
 
-            The tables, content elements and icons are what the booted installation has, attributed to this extension by the EXT: reference each entry carries; everything else is read from its files. What a hook or an event listener changes at request time is in neither.
+            The tables, content elements and icons are what the booted installation has, attributed to this extension by the EXT: reference each entry has; everything else is read from its files. What a hook or an event listener changes at request time is in neither.
 
     .. tab:: Data
 

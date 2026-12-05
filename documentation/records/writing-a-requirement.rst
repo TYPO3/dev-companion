@@ -23,9 +23,9 @@ number. The groups:
 * `documentation/ <../../requirements/documentation/readme.md>`__ — What the
   live manuals answer
 * `task-skills/ <../../requirements/task-skills/readme.md>`__ — What an
-  installed workflow owes the task
+  installed workflow gives the task
 * `project/ <../../requirements/project/readme.md>`__ — The repository the
-  caller stands in
+  caller works in
 * `scope/ <../../requirements/scope/readme.md>`__ — Core conventions where they
   apply, and nowhere else
 * `guides/ <../../requirements/guides/readme.md>`__ — What a returned draft is
@@ -34,8 +34,8 @@ number. The groups:
   channel has to stay usable for
 * `knowledge/ <../../requirements/knowledge/readme.md>`__ — What the knowledge
   base has to cover
-* `code/ <../../requirements/code/readme.md>`__ — What must be true of the source
-  itself
+* `code/ <../../requirements/code/readme.md>`__ — What must be true of the
+  source itself
 
 Write the number three digits wide, in the file name and in the id alike. The
 pad lists a group in the order of its writers. Without it, ``dis-10`` sorts
@@ -92,8 +92,8 @@ What an entry has
 
 
 * The front matter has the **title**, and the heading repeats it, so a reader of
-  the file sees it where a heading belongs. ``bin/cli requirements:check`` checks
-  the two against each other, so a rewrite of one is a rewrite of both.
+  the file sees it where a heading belongs. ``bin/cli requirements:check``
+  checks the two against each other, so a rewrite of one is a rewrite of both.
 
   The title names the demand in twelve words or so, and leaves the demand itself
   to the bold sentence. :doc:`writing-a-decision` has the measure, and this
@@ -106,8 +106,8 @@ What an entry has
   its date. It is evidence, not decoration. It tells the next person whether the
   requirement still describes a real failure.
 
-* ``testedBy`` lists the tests that check the requirement, and it is **generated**.
-  The test declares ``#[Requirement('R-DIS-002')]``, and
+* ``testedBy`` lists the tests that check the requirement, and it is
+  **generated**. The test declares ``#[Requirement('R-DIS-002')]``, and
   ``bin/cli requirements:cover`` writes the front matter from every such
   attribute.
 
@@ -150,11 +150,11 @@ so.
 Judging one that stays
 ----------------------
 
-**open** and **untested** are legitimate states. So no check may fail on
-them, and ``bin/cli unresolved:list`` reads them out instead. That read could
-not tell an entry nobody has decided about from one a session read and left
-alone on purpose. It named every untested entry every time. So every session
-that ran it derived the same judgement again.
+**open** and **untested** are legitimate states. So no check may fail on them,
+and ``bin/cli unresolved:list`` reads them out instead. That read could not tell
+an entry nobody has decided about from one a session read and left alone on
+purpose. It named every untested entry every time. So every session that ran it
+derived the same judgement again.
 
 ``judged`` records that difference, as a date:
 

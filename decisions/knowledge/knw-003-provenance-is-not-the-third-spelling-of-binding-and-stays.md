@@ -22,7 +22,7 @@ what showed it.
 
 - The intents move to `binding`, because `coreOnly: true` asks exactly the
   question `binding` asks and answers it in a boolean. That is the shape that
-  cannot carry a second audience the day one arrives.
+  cannot have a second audience the day one arrives.
 - `provenance` stays as it is. Its values are `core-only`, `transferable` and
   `installation`, and the third is not an obligation at all. It says the answer
   comes from the installation rather than from a snapshot. A fold into `binding`
@@ -43,7 +43,7 @@ No fourth value has arrived on either side. Read out of the corpus as it stands,
 hint-level and statement-level alike. `provenance` is the recorded three, on the
 16 covered topics in `knowledge/server-scope.json`: four `core-only`, four
 `installation`, eight `transferable`. The move this entry decided has happened:
-the intents carry `binding` and no `coreOnly` boolean remains in either corpus.
+the intents have `binding` and no `coreOnly` boolean remains in either corpus.
 Two places that do not know about each other catch the arrival of a fourth
 value, and neither has the pair. That is what this entry turns on. A session
 that widens one vocabulary edits one pin and never faces the question whether
@@ -58,6 +58,6 @@ place of the single negation `outside-core`, read on both axes at once. So
 declined is the entry that was right. What kept them apart was `installation`,
 and it was never an obligation. It says where an answer comes from, which
 `source` on the same topic already said. It is gone as a value, the four topics
-that carried it are `any`. All four vocabularies, `binding`, `provenance`,
+that had it are `any`. All four vocabularies, `binding`, `provenance`,
 `audience` and the `outsideCore` boolean, are the `Knowledge\Scope` enum. See
 [`D-KNW-005`](knw-005-scope-is-the-one-word-for-which-work-a-statement-is-for.md).

@@ -16,7 +16,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  *
  * A wrong title gets a correction, and the file name is the title. So the move
  * is a consequence of the correction rather than a reason not to make it. This
- * command exists to make it cheap (`D-DOC-047`). Run over the whole corpus
+ * command exists to make it little work (`D-DOC-047`). Run over the whole corpus
  * rather than one entry, because a title changes where it stands and nobody
  * knows afterwards which one moved.
  */

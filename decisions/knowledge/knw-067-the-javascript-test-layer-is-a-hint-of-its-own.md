@@ -20,7 +20,7 @@ layer out of the checkout itself.
 ## Evidence
 
 - `feedback/2026-08-10-101644`. The larger half of the answer was about a test
-  framework the task could not use. The one call the session made carried
+  framework the task could not use. The one call the session made contained
   nothing about where a `.ts` test goes.
 - The layer is uniform across the covered branches, so it is one unbound hint.
   `Build/web-test-runner.config.mjs` exists on `main`, `14.3`, `13.4` and
@@ -28,7 +28,7 @@ layer out of the checkout itself.
   that has a `tests/` directory, over `tests/**/*.ts`. Each has the same import
   map onto `Resources/Public/JavaScript/` and the same `"test": "wtr"` script.
   Only the `~labels/` middleware is younger, absent on `13.4` and `12.4`, where
-  no TypeScript source names `~labels` at all. So that statement alone carries a
+  no TypeScript source names `~labels` at all. So that statement alone has a
   bound.
 - `runTests.sh -s unitJavascript` runs `npm run test` in `Build/` and passes no
   arguments through on any of the four. That is why the hint says a targeted run
@@ -42,9 +42,9 @@ layer out of the checkout itself.
 ## Decided
 
 - One hint, `javascript-unit-tests`, in the `typescript` domain and `core`
-  scope. It carries where the file goes, what discovers it, and that the import
-  map points at built output so the branch needs a build first. It carries the
-  `~labels` stub and the `@open-wc/testing` plus mocha idiom.
+  scope. It has where the file goes, what discovers it, and that the import map
+  points at built output so the branch needs a build first. It has the `~labels`
+  stub and the `@open-wc/testing` plus mocha idiom.
 - The suite entry for `unitJavascript` names it. `typo3_test_run_guide` answers
   how a session runs a suite and this hint answers how a session writes one of
   its tests. The session that has the first has no reason to guess that the
@@ -58,7 +58,7 @@ layer out of the checkout itself.
   which is what a hint is. The order of the work was never in question.
 - The domain half is a carve-out in `Domains::detect()`, of the shape the
   `ADMINISTERED_FROM_THE_BACKEND` one already has. The seven testing phrases do
-  not add PHP where the paths carry a domain and PHP is not among them. Only
+  not add PHP where the paths have a domain and PHP is not among them. Only
   those seven, and only against paths. Every other PHP keyword names a PHP thing
   rather than a kind of work. Free text cannot narrow anything, because a
   negated mention reads like a positive one. The feedback's own call now answers
@@ -82,7 +82,7 @@ layer out of the checkout itself.
 ## Wrong if
 
 - A session reads this hint and still writes the test against the TypeScript
-  source rather than the built output. Then a sentence in a list does not carry
+  source rather than the built output. Then a sentence in a list does not have
   build-before-test, and it belongs where the session runs the suite.
 - A task that really does touch both layers loses its PHPUnit hints. The
   carve-out reads the paths, so one named PHP path keeps them. A session that
@@ -100,6 +100,6 @@ and `e2e`, the four strongest against that task text, of which one is also in
 
 The TypeScript account stands and the round trip is still worth what this entry
 says. What stood unbound is the `nextTools` sentence, which claimed the suites
-that tool lists are the `testSuites` above. It now says the brief carries the
+that tool lists are the `testSuites` above. It now says the brief has the
 strongest few of what that call returns. So what the call adds is the rest of
 them beside the invocation notes.

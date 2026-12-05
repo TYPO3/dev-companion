@@ -27,7 +27,7 @@ handful of pages.
 - **The file keys each property by the anchor the inventory names.**
   `confval-types-columnsoverrides` is the anchor of
   `Types/Index.html#confval-types-columnsoverrides` and the key in the file. The
-  entries carry `name`, `type`, `default`, `required`, `summary`, `versions` and
+  entries have `name`, `type`, `default`, `required`, `summary`, `versions` and
   `fields`, and every one of them is optional.
 - **Read over stdio on 2026-10-11.** `columnsOverrides` at 14.3 answered its
   type and summary, and `opcache.save_comments` at 13.4 its default, without a

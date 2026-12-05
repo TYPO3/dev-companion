@@ -16,7 +16,7 @@ both, and the caller reads the half that survives as removed.
 
 ## Evidence
 
-- `installation-setup` carried a statement at `until: 13`, beside a `since: 14`
+- `installation-setup` had a statement at `until: 13`, beside a `since: 14`
   statement about `--distribution`. It read "--create-site <url> and
   TYPO3_SETUP_CREATE_SITE create the root page and its site configuration under
   config/sites/, and nothing suppresses them". A session that installed on
@@ -63,7 +63,7 @@ both, and the caller reads the half that survives as removed.
 ## Confirmed on 2026-08-18
 
 The second **Wrong if** happened twice and the rule absorbed both. A session
-read every `until`-bound statement against the four checkouts, and two carried a
+read every `until`-bound statement against the four checkouts, and two had a
 claim that outlived the boundary. `css-color-surface-tokens`, whose second half
 is true on all four branches, and `form-framework`, where the registration
 expires at 14 and the deprecation is what arrives there. Both split. Four more

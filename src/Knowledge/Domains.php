@@ -26,7 +26,7 @@ final class Domains
      * TypeScript and the JavaScript it becomes, as one domain.
      *
      * A `.js` file in the backend is the committed output of a `.ts` one. So a
-     * path to either detects as this and a hint about either carries it.
+     * path to either detects as this and a hint about either has it.
      * `javascript` was a category of its own until `D-KNW-034` and never a
      * domain. Nothing detected as it and no hint ever sat under it.
      */
@@ -38,11 +38,11 @@ final class Domains
     public const XLIFF = 'xliff';
 
     /**
-     * The one a hint may carry and no path ever detects as.
+     * The one a hint may have and no path ever detects as.
      *
      * `any` is a hint that is true wherever somebody writes TYPO3, and so every
      * query selects it. That was the bucket every cross-domain hint used to
-     * fall into for want of a second tag. Nothing carries it since `D-KNW-033`,
+     * fall into for want of a second tag. Nothing has it since `D-KNW-033`,
      * and `HintsTest` fails on the first one that does.
      */
     public const ANY = 'any';
@@ -85,7 +85,7 @@ final class Domains
         // The first seven are the vocabulary of somebody who already knows the
         // answer is CSS. The rest is what a caller can see. It is there because
         // eight of the nineteen Backend CSS hints were out of reach through
-        // their own title. "Color and Surface Tokens" carried no CSS signal,
+        // their own title. "Color and Surface Tokens" gave no CSS signal,
         // fell back to PHP, and its own category was never a candidate.
         self::CSS => [
             'sass', 'scss', 'css', 'stylesheet', 'styling', 'frontend build',
@@ -102,17 +102,17 @@ final class Domains
             'layout shift', 'layout stability', 'text-overflow', 'ellipsis',
         ],
         self::FLUID => [
-            // The namespace prefix every Fluid tag carries. A caller who
+            // The namespace prefix every Fluid tag has. A caller who
             // reports what a template did says `f:if`, `f:else`, `f:render` and
             // never the word Fluid. The domain then fell back to PHP, so no
             // hint in this category was ever a candidate (`D-KNW-024`).
             'f:',
             'fluid', 'viewhelper', 'view helper', 'partial', 'pageview',
             // The root paths a template resolves out of, in the two forms they
-            // take. `partial` already carries partialRootPaths by prefix. The
-            // other two carry no Fluid signal at all, and a question about
+            // take. `partial` already matches partialRootPaths by prefix. The
+            // other two give no Fluid signal at all, and a question about
             // which of them wins fell to PHP. The one form of words a caller
-            // carries who does not ask about Fluid at all. The argument check
+            // uses who does not ask about Fluid at all. The argument check
             // names the ViewHelper it rejected and nothing else. The quote
             // comes from a PHP class under edit, where the paths say `php`
             // correctly and the answer to the failure sits here. `D-KNW-075`
@@ -247,7 +247,7 @@ final class Domains
     /**
      * @param array<int, string> $paths
      * @return array<int, string> The matched domains, or PHP when the input
-     *                            carries no signal at all.
+     *                            gives no signal at all.
      */
     public static function detect(array $paths, string $text = ''): array
     {
@@ -263,7 +263,7 @@ final class Domains
             }
         }
 
-        // Keywords come from the description alone. A path carries its domain
+        // Keywords come from the description alone. A path states its domain
         // in its extension and its directory. A word match inside it makes a
         // file name mean something it does not. Classes/ViewHelpers/
         // Format/ScssViewHelper.php is PHP, and every word in it is a PHP
@@ -338,7 +338,7 @@ final class Domains
     }
 
     /**
-     * The domains carried by paths alone: no free-text keywords, no PHP
+     * The domains that paths alone detect: no free-text keywords, no PHP
      * fallback, and empty when the paths say nothing.
      *
      * Free text is the wrong signal to narrow a recommendation, because a

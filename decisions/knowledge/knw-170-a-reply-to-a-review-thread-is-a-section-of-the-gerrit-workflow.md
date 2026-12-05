@@ -39,7 +39,7 @@ The development skill's amend step names that section.**
 - The feedback's suggestion is wrong on one point, and the section says what is
   true. `unresolved` does not have to be set to keep a thread open, because a
   reply inherits it. The section still sets it, so the file says what it does.
-- The section says to post on the patch set the answered comment carries. The
+- The section says to post on the patch set the answered comment has. The
   measurement shows that this works. Nothing here measured a reply on a later
   patch set, and the section claims nothing about one.
 - A reply is publication, so the skill and the section both say to post it when

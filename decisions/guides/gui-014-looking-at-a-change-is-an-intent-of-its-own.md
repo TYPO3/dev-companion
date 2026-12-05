@@ -55,17 +55,17 @@ had already read. The brief that knew what the task was saw nothing at all.
   `in a browser`, `browser check`, `screenshot`, `visually`. `browser` alone
   stays out, because it is `browser-tests`' subject as much as this one's. A
   needle that reaches both intents is the false route `D-SKL-013` watches for.
-- **It names no skill on either side.** No published workflow owns the look. The
-  content-element skill carries it as one step of a build, which is a step in a
+- **It names no skill on either side.** No published workflow covers the look.
+  The content-element skill has it as one step of a build, which is a step in a
   workflow rather than a workflow to load.
 - **`changesNothing`, so the page survives a review brief.** The core session
   that needed it was on a patch review, and a brief that changes nothing routes
   only what changes nothing either (`D-SKL-039`).
 - **One page on both sides.** `guide` and `guideCore` name
-  `any/testing/browser-check`, which is the first `guideCore` any intent
-  carries. What made the field empty everywhere was that a core intent's page
-  would be the core's own contribution process. This page has scope `any` and
-  writes up the core checkout in its own sections.
+  `any/testing/browser-check`, which is the first `guideCore` any intent has.
+  What made the field empty everywhere was that a core intent's page would be
+  the core's own contribution process. This page has scope `any` and writes up
+  the core checkout in its own sections.
 - **No intent names `core/testing/proving-a-rendering`.** It answers what a
   TypoScript snippet renders rather than how to look at a change. The needles
   here are about the look, and its two skill routes are the ones its own work
@@ -106,5 +106,5 @@ prompts in `scenarios/` the intent fires on none.
 Ten needles join and each is the act rather than the subject; `browser` alone
 stays out. Both of the first two **Wrong if** ran rather than stood as argument.
 No suite wording reaches it and neither does the probe's, so the proof page
-keeps what it owns. The reported call gets its answer in English and not in
+keeps what it covers. The reported call gets its answer in English and not in
 German, correctly: the match is lexical against an English corpus.

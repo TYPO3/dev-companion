@@ -42,7 +42,7 @@ moment a subject is what the session has. Debugging is where it does not.
   unlinked, and the backend preview that shows nothing. The last returns
   `content-element-preview` first on a phrase that borrows none of its words.
   The asset case is the fourth. The absent partial argument is a subject the
-  corpus does not carry and has a card of its own.
+  corpus does not have and has a card of its own.
 - Installation symptoms reach in six of eleven, and the five that do not are the
   ones a session actually stops on. A 500 after the install returns
   `frontend-access-restriction`, a blanket not-found returns `extbase-arguments`

@@ -17,7 +17,7 @@ neither shows in the SQL the session wrote.
 
 ## From
 
-A corpus in which `datahandler-persistence` carried `querybuilder`,
+A corpus in which `datahandler-persistence` contained `querybuilder`,
 `restriction`, `enablecolumns`, `hidden record` and `deleted record` in its
 `appliesTo` and not one statement about a read. A grep for the read APIs over
 every hint in the corpus found one sentence, and it was about the doktypes of a

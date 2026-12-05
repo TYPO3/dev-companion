@@ -63,7 +63,7 @@ final class ChangelogLookup extends ReadOnlyTool
 
     public static function description(): string
     {
-        return 'Search the TYPO3 changelog: one entry per breaking change, deprecation, feature and important note, in the version of its release. This reads the entries. An entry for a core patch of your own is the other direction, and it is typo3_rule_lookup with documentId "core/contribution/changelog". Answers "what did this version deprecate", "what changed about X", "which release introduced Y". This is the first stop when you build on a major you have not built on recently. What separates a current answer from a two-major-old one stands here and almost nowhere else. A deprecation carries the version it stops to work in where the entry states one, and the rule that answers the rest beside it. The tool reads the entries from docs.typo3.org, which renders them after every merge. So a version you have not installed and a change merged today are both in reach. Where docs.typo3.org does not answer, it reads the core package on disk. An entry has to carry every word of the query; narrow further with type and version. A version and a type with the query omitted list whole under a raised limit. That is the deprecation sweep of one major in a single call. A method or class you found in the code is a query of its own. An identifier reaches the entries that name it, whether or not the change has its title. A PHP class or method does so in every version, by the classes docs.typo3.org lists for each entry. Any other identifier, a constant or a configuration key, does so only where the installation answers for the version, from the text on disk.';
+        return 'Search the TYPO3 changelog: one entry per breaking change, deprecation, feature and important note, in the version of its release. This reads the entries. An entry for a core patch of your own is the other direction, and it is typo3_rule_lookup with documentId "core/contribution/changelog". Answers "what did this version deprecate", "what changed about X", "which release introduced Y". This is the first stop when you build on a major you have not built on recently. What separates a current answer from a two-major-old one stands here and almost nowhere else. A deprecation names the version it stops to work in where the entry states one, and the rule that answers the rest beside it. The tool reads the entries from docs.typo3.org, which renders them after every merge. So a version you have not installed and a change merged today are both in reach. Where docs.typo3.org does not answer, it reads the core package on disk. An entry has to contain every word of the query; narrow further with type and version. A version and a type with the query omitted list whole under a raised limit. That is the deprecation sweep of one major in a single call. A method or class you found in the code is a query of its own. An identifier reaches the entries that name it, whether or not the change has its title. A PHP class or method does so in every version, by the classes docs.typo3.org lists for each entry. Any other identifier, a constant or a configuration key, does so only where the installation answers for the version, from the text on disk.';
     }
 
     public static function inputSchema(): array
@@ -71,13 +71,13 @@ final class ChangelogLookup extends ReadOnlyTool
         return [
             'type' => 'object',
             'properties' => [
-                'query' => ['type' => 'string', 'description' => 'Words the entry has to carry, matched against its file name and the words that name spells. Where no entry carries all of them by name, the search reads the title inside the file as well. That reaches a method name the file name leaves out. A class, method or constant name reaches the entries that write it in their text. So you ask for a removed API by the identifier you have, in any spelling: bare, qualified by its class, or fully qualified. The issue number is among the words a file name carries. So a deprecation\'s own number reaches every entry filed under it, the Feature that announced the replacement with its release version among them. When nothing carries all of them there either, the answer names the largest part of the query that does reach entries. That is what to ask again with. Omit to list a version or a type as a whole.'],
+                'query' => ['type' => 'string', 'description' => 'Words the entry has to contain, matched against its file name and the words that name spells. Where no entry contains all of them by name, the search reads the title inside the file as well. That reaches a method name the file name leaves out. A class, method or constant name reaches the entries that write it in their text. So you ask for a removed API by the identifier you have, in any spelling: bare, qualified by its class, or fully qualified. The issue number is among the words of a file name. So a deprecation\'s own number reaches every entry filed under it, the Feature that announced the replacement with its release version among them. When nothing contains all of them there either, the answer names the largest part of the query that does reach entries. That is what to ask again with. Omit to list a version or a type as a whole.'],
                 'type' => ['type' => 'string', 'enum' => ['breaking', 'deprecation', 'feature', 'important'], 'description' => 'Restrict to one kind of change. Breaking and deprecation are what affects code you have.'],
                 'version' => ['type' => 'string', 'description' => 'Restrict to a version, by prefix: "14" covers 14.0 through 14.3.x, "13.4" covers 13.4 and 13.4.x.'],
                 'targetVersion' => ['type' => 'string', 'description' => 'The same as version, under the word the other tools take. Where a call passes both, version answers.'],
-                'excludeTags' => ['type' => 'array', 'items' => ['type' => 'string'], 'default' => [], 'description' => 'Leave out the entries that carry any of these index tags. A package that ships no PHP sweeps with PHP-API here, because those entries are about calls it cannot make.'],
-                'tags' => ['type' => 'array', 'items' => ['type' => 'string'], 'default' => [], 'description' => 'Restrict to entries that carry any of these index tags, together with tag where both are passed. A package sweeps the major once with the kinds of file it ships, for example TypoScript, TSConfig, Fluid, YAML and Frontend, rather than reads every entry.'],
-                'tag' => ['type' => 'string', 'description' => 'Restrict to entries with this index tag. "ext:form" is the system extension a change is in. "FullyScanned" or "NotScanned" is what the Extension Scanner has a matcher for. "PHP-API", "TCA", "Backend" and "Frontend" are the surface. This bounds one question inside a version and a type. The sweep of a major does not need it. That version and type come back whole under a raised limit, and every entry carries its own tags to read by. The changelog says nothing about which third-party extension a change affects, so an extension key of your own matches no tag.'],
+                'excludeTags' => ['type' => 'array', 'items' => ['type' => 'string'], 'default' => [], 'description' => 'Leave out the entries with any of these index tags. A package that ships no PHP sweeps with PHP-API here, because those entries are about calls it cannot make.'],
+                'tags' => ['type' => 'array', 'items' => ['type' => 'string'], 'default' => [], 'description' => 'Restrict to entries with any of these index tags, together with tag where both are passed. A package sweeps the major once with the kinds of file it ships, for example TypoScript, TSConfig, Fluid, YAML and Frontend, rather than reads every entry.'],
+                'tag' => ['type' => 'string', 'description' => 'Restrict to entries with this index tag. "ext:form" is the system extension a change is in. "FullyScanned" or "NotScanned" is what the Extension Scanner has a matcher for. "PHP-API", "TCA", "Backend" and "Frontend" are the surface. This bounds one question inside a version and a type. The sweep of a major does not need it. That version and type come back whole under a raised limit, and every entry lists its own tags to read by. The changelog says nothing about which third-party extension a change affects, so an extension key of your own matches no tag.'],
                 'paths' => ['type' => 'array', 'items' => ['type' => 'string'], 'default' => [], 'description' => 'The PHP of your own code, as files or directories, absolute or relative to the directory the session runs in. The answer keeps the entries that name a class this PHP imports or writes fully qualified, and each one names the files. It also keeps the entries that name no class at all, because nothing here can compare those with PHP. That is the sweep of a major compared with the code in one call: pass the package\'s Classes directory with the version and the type.'],
                 'limit' => ['type' => 'integer', 'minimum' => 1, 'maximum' => 200, 'default' => 20, 'description' => 'Maximum number of entries. Raise it to list a version and a type whole. The largest covered major contains 128 deprecations, and that sweep is one call rather than one per tag.'],
             ],
@@ -88,9 +88,9 @@ final class ChangelogLookup extends ReadOnlyTool
     {
         return Schema::installationAnswer([
             'query' => Schema::string(),
-            'matchCount' => Schema::integer('Entries that carry every word of the query and the tag, before the limit.'),
-            'matchedIn' => Schema::string('Where the query matched. "name" is the entry names. "body" is where no name carried it and the inside of the file did. That is the title as the file states it, or an identifier the text writes. A body match can name the identifier and not be about it, so read the title of each. Returned where the answer carries entries.'),
-            'tags' => Schema::listOf(Schema::string(), 'Every index tag the entries of this version and type carry, with the ones already filtered by among them. Returned where the call named a tag, so you replace a tag that matched nothing with one that exists.'),
+            'matchCount' => Schema::integer('Entries that contain every word of the query and the tag, before the limit.'),
+            'matchedIn' => Schema::string('Where the query matched. "name" is the entry names. "body" is where no name contained it and the inside of the file did. That is the title as the file states it, or an identifier the text writes. A body match can name the identifier and not be about it, so read the title of each. Returned where the answer contains entries.'),
+            'tags' => Schema::listOf(Schema::string(), 'Every index tag the entries of this version and type have, with the ones already filtered by among them. Returned where the call named a tag, so you replace a tag that matched nothing with one that exists.'),
             'entries' => Schema::listOf(Schema::object([
                 'type' => ['type' => 'string', 'enum' => ['Breaking', 'Deprecation', 'Feature', 'Important']],
                 'version' => Schema::string('The version directory of its release.'),
@@ -98,7 +98,7 @@ final class ChangelogLookup extends ReadOnlyTool
                 'title' => Schema::string(),
                 'removal' => Schema::string('The version a Deprecation states the deprecated thing stops to work in, which is what an upgrade decides on. Empty on the other three types, and on a deprecation whose entry states none. That is most of a major and does not mean "no removal planned"; removalRule answers it there.'),
                 'name' => Schema::string('The name of the entry\'s page, which as the query reaches this entry alone. An issue number can reach several, a Breaking and the Feature beside it.'),
-                'migration' => Schema::string('What to write instead, as the entry\'s own Migration section states it, code blocks included. Carried where the call reached one entry: by its name, or by any query that matched one. A sweep of seventy-five is a list of titles and not seventy-five migrations. Empty on every entry of a longer answer, and on an entry whose file states no migration.'),
+                'migration' => Schema::string('What to write instead, as the entry\'s own Migration section states it, code blocks included. Returned where the call reached one entry: by its name, or by any query that matched one. A sweep of seventy-five is a list of titles and not seventy-five migrations. Empty on every entry of a longer answer, and on an entry whose file states no migration.'),
                 'tags' => Schema::listOf(Schema::string(), 'Index tags. FullyScanned or PartiallyScanned means the extension scanner has a matcher for it.'),
                 'file' => Schema::string('Where to read the description and the migration: an EXT: reference where the installation ships the entry, and the docs.typo3.org URL where it does not.'),
                 'url' => Schema::string('The entry as docs.typo3.org renders it, on every entry.'),
@@ -109,13 +109,13 @@ final class ChangelogLookup extends ReadOnlyTool
                 ], ['class', 'files']), 'The classes of the code at paths this entry names. Empty where the call gave no paths, and on an entry that names no class.'),
             ], ['type', 'version', 'issue', 'title', 'name', 'removal', 'migration', 'tags', 'file', 'url', 'publishedIn'])),
             'filesRead' => Schema::integer('The PHP files read at paths. Returned where the call gave paths, so 0 says that nothing was compared with the code.'),
-            'termCounts' => Schema::termCounts('What each word of the query reaches on its own, inside the version and the type the call named. A word at 0 is the one that emptied the answer: a misspelt word, or nothing here carries its name. Returned on a miss that carried words. These are counts and not a query; termSubsets is what you ask outright.'),
+            'termCounts' => Schema::termCounts('What each word of the query reaches on its own, inside the version and the type the call named. A word at 0 is the one that emptied the answer: a misspelt word, or nothing here contains its name. Returned on a miss that named words. These are counts and not a query; termSubsets is what you ask outright.'),
             'termCountsWithoutTheNarrowing' => Schema::termCounts('The same words counted over the whole changelog rather than inside the version and the type. Returned only where a word reaches there and nothing inside the narrowed set. Then the filter emptied this answer rather than the words: ask again without it.'),
             'termSubsets' => Schema::listOf(Schema::object([
                 'terms' => Schema::listOf(Schema::string(), 'Words of the query, as a query to ask again with.'),
-                'matchCount' => Schema::integer('Entries that carry every word of this subset, inside the same version and type.'),
+                'matchCount' => Schema::integer('Entries that contain every word of this subset, inside the same version and type.'),
             ], ['terms', 'matchCount']), 'The largest parts of the query that do reach entries, narrowest first. Every one of them, because the one a tie-break puts first is not always the one you look for. Withheld where the call names a tag. The count runs off the entry names and a tag sits inside the file. So a subset offered there promises entries the same call does not return.'),
-            'removalRule' => Schema::string('When a deprecation stops to work where the entry itself does not say. Returned where the answer carries a deprecation.'),
+            'removalRule' => Schema::string('When a deprecation stops to work where the entry itself does not say. Returned where the answer contains a deprecation.'),
             'versions' => Schema::listOf(Schema::string(), 'The versions this installation ships changelog entries for, newest first. Empty where no installation was found.'),
             'versionsFromTheManual' => Schema::listOf(Schema::string(), 'The versions read from docs.typo3.org, newest first, inside the version and the type the call named. Absent where docs.typo3.org did not answer, which is the one case this answer lacks a version rather than the changelog.'),
             'answeredBy' => Schema::answeredBy(self::answersFrom()),
@@ -206,7 +206,7 @@ final class ChangelogLookup extends ReadOnlyTool
         $installed = Changelog::versions();
 
         // One listing per covered major from docs.typo3.org, and null under a
-        // major it did not answer for. A version an answered listing carries
+        // major it did not answer for. A version an answered listing contains
         // is docs.typo3.org's, because it renders the changelog after every
         // merge and a package or a checkout is behind it. Every other version
         // on disk is the installation's: the ones below what the knowledge
@@ -255,10 +255,10 @@ final class ChangelogLookup extends ReadOnlyTool
         $ahead = array_values(array_unique($ahead));
         usort($ahead, static fn(string $a, string $b): int => version_compare($b, $a));
 
-        $matching = LabelSearch::carryingEvery($narrowed, $terms);
+        $matching = LabelSearch::matchingEvery($narrowed, $terms);
 
         // The names answer first and the file only where they answered nothing.
-        // So a call that hits today pays no read and nothing that matches today
+        // So a call that hits today costs no read and nothing that matches today
         // stops to match. A read of every file costs an order of magnitude more
         // than a scan of the names. Where the names answer nothing there is no
         // answer to slow down. `D-ANS-041`, and `D-ANS-042` for what the same
@@ -268,7 +268,7 @@ final class ChangelogLookup extends ReadOnlyTool
         // writes, which the name leaves out. The counts and subsets a miss
         // prints run over the same enriched entries, so they say what the
         // search covered. The manual's half of that read is free and its other
-        // half is not. The listing already carries the stated title, so a title
+        // half is not. The listing already contains the stated title, so a title
         // search costs nothing there. The identifiers are in the body, and a
         // read of thousands of bodies over the network is the wrong side of a
         // minute. The listing names the PHP classes and members of each page,
@@ -289,7 +289,7 @@ final class ChangelogLookup extends ReadOnlyTool
                 },
                 self::titled($narrowed),
             );
-            $matching = LabelSearch::carryingEvery($narrowed, $terms);
+            $matching = LabelSearch::matchingEvery($narrowed, $terms);
             $read = $matching !== [];
         }
 
@@ -300,26 +300,26 @@ final class ChangelogLookup extends ReadOnlyTool
         // than more words in the query. It bounds one question rather than a
         // sweep. A major comes back whole from the version and the type under
         // a raised `limit`, which `D-ANS-093` measured against eleven tag
-        // calls. A manual entry carries its tags in the listing, so its half
+        // calls. A manual entry lists its tags in the listing, so its half
         // of the filter reads nothing — `D-ANS-165`.
         $tags = [];
         if ($tag !== '') {
-            $carrying = [];
+            $tagged = [];
             foreach ($matching as $entry) {
-                $carried = self::tags($entry);
-                foreach ($carried as $carriedTag) {
-                    $tags[$carriedTag] = true;
+                $entryTags = self::tags($entry);
+                foreach ($entryTags as $entryTag) {
+                    $tags[$entryTag] = true;
                 }
-                foreach ($carried as $carriedTag) {
+                foreach ($entryTags as $entryTag) {
                     foreach ($wanted as $one) {
-                        if (strcasecmp($carriedTag, $one) === 0) {
-                            $carrying[] = $entry;
+                        if (strcasecmp($entryTag, $one) === 0) {
+                            $tagged[] = $entry;
                             break 2;
                         }
                     }
                 }
             }
-            $matching = $carrying;
+            $matching = $tagged;
         }
         // A sitepackage ships no PHP, and the entries about a PHP hook were
         // most of what its tagged sweep returned (`D-ANS-189`).
@@ -407,7 +407,7 @@ final class ChangelogLookup extends ReadOnlyTool
             // `/home/benji/projects/typo3-cms`, on a narrowed miss alone. It
             // reads the names and not the titles, because what it establishes
             // is which filter emptied the answer. The whole-file read is what
-            // the caller pays once it asks again without that filter.
+            // the caller spends once it asks again without that filter.
             $outside = [];
             if ($narrowing !== [] && $terms !== []) {
                 $inside = array_column($counts, 'matchCount', 'term');
@@ -424,7 +424,7 @@ final class ChangelogLookup extends ReadOnlyTool
 
             $lines = [sprintf(
                 'No changelog entry in this installation %s%s.',
-                $terms === [] ? 'matched those filters' : 'carries all of ' . LabelSearch::quoted($terms),
+                $terms === [] ? 'matched those filters' : 'contains all of ' . LabelSearch::quoted($terms),
                 $tag === '' ? '' : sprintf(' and the tag "%s"', $tag),
             )];
             if ($filesRead !== null && $beforePaths > 0) {
@@ -446,8 +446,8 @@ final class ChangelogLookup extends ReadOnlyTool
             }
             if ($tag !== '') {
                 $lines[] = $tags === []
-                    ? 'Nothing narrowed by that version and type carries any tag at all.'
-                    : 'The tags those entries carry: ' . implode(', ', array_keys($tags)) . '.';
+                    ? 'Nothing narrowed by that version and type has any tag at all.'
+                    : 'The tags those entries have: ' . implode(', ', array_keys($tags)) . '.';
             }
             // What the caller can act on is a query rather than five numbers:
             // the words that do reach something together. Offered where the
@@ -456,7 +456,7 @@ final class ChangelogLookup extends ReadOnlyTool
             // promise entries the same call does not return. On the narrowed
             // set, for the same reason.
             $subsets = $tag === '' ? LabelSearch::largestReachingSubsets($narrowed, $terms) : [];
-            $owed = [];
+            $due = [];
             if (count($terms) > 1 && $reached !== []) {
                 $lines[] = ($narrowing === [] ? 'On its own, ' : sprintf('Inside %s, on its own, ', implode(' and ', $narrowing)))
                     . Miss::reaching($reached, 'entry', 'entries')
@@ -473,16 +473,16 @@ final class ChangelogLookup extends ReadOnlyTool
                 // Where the offered re-query comes back empty too, what is
                 // absent is the corpus and not the words. `D-ANS-010`, which
                 // routes "does it still work" to the manual. After the offer
-                // and never in place of it. The reported miss did carry the
+                // and never in place of it. The reported miss did contain the
                 // entry its review turned on, one subset away. A sentence that
                 // names the manual first is what would have routed that session
                 // away from it (`D-ANS-043`). Offered nowhere else, because
                 // "that" is the re-query and a miss with none has nothing for
                 // this sentence to follow.
-                $owed[] = 'Where that comes back empty too, ask typo3_documentation_lookup with targetVersion: a '
+                $due[] = 'Where that comes back empty too, ask typo3_documentation_lookup with targetVersion: a '
                     . 'changelog records change events, so a mechanism nobody changed has no entry here, and '
                     . 'whether one is still true in a version is what the manual answers.';
-                $lines[] = end($owed);
+                $lines[] = end($due);
             } elseif ($terms !== [] && $outside === [] && $tag === '') {
                 // Nothing came out to ask this corpus again with, so the next
                 // call is a different corpus rather than a different query.
@@ -493,11 +493,11 @@ final class ChangelogLookup extends ReadOnlyTool
                 // filter or a tag emptied the answer. Those name their own way
                 // back into this corpus, and a route out of it ahead of a
                 // re-query that answers is what `D-ANS-043` declined.
-                $owed[] = 'A changelog records change events, so a miss can mean the question belongs to another '
+                $due[] = 'A changelog records change events, so a miss can mean the question belongs to another '
                     . 'corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with '
                     . 'targetVersion; whether a core patch of your own needs an entry is typo3_rule_lookup with '
                     . 'documentId "core/contribution/changelog".';
-                $lines[] = end($owed);
+                $lines[] = end($due);
             }
             $lines[] = self::covers($versions, $ahead, $listings);
 
@@ -511,7 +511,7 @@ final class ChangelogLookup extends ReadOnlyTool
             // present where the miss computed it and absent where it left it
             // back, under the two conditions the text already states. The subsets
             // never travel beside a `tag`. A count says which side of the
-            // filter it stands on by which of the two fields carries it.
+            // filter it stands on by which of the two fields contains it.
             $data = [
                 'query' => $query,
                 'matchCount' => 0,
@@ -536,35 +536,35 @@ final class ChangelogLookup extends ReadOnlyTool
                 $data['termSubsets'] = $subsets;
             }
 
-            return ToolResult::create(implode("\n", $lines), $data, $owed);
+            return ToolResult::create(implode("\n", $lines), $data, $due);
         }
 
         $lines = [sprintf(
             '%d changelog entr%s%s%s:',
             count($matching),
             count($matching) === 1 ? 'y' : 'ies',
-            $query === '' ? '' : sprintf(' carrying %s', LabelSearch::quoted($terms)),
+            $query === '' ? '' : sprintf(' with %s', LabelSearch::quoted($terms)),
             count($matching) > count($entries) ? sprintf(' — showing the first %d', count($entries)) : '',
         )];
-        $owed = [];
+        $due = [];
         if ($read) {
-            $owed[] = 'What happened to one class since is the history of its file: typo3_gerrit_lookup with its '
-                . 'path answers every change that touched it, and a casual bugfix or a task among them owes no '
+            $due[] = 'What happened to one class since is the history of its file: typo3_gerrit_lookup with its '
+                . 'path answers every change that touched it, and a casual bugfix or a task among them needs no '
                 . 'changelog entry.';
-            $lines[] = 'No entry is named after that, so these are the ones carrying it inside the file — in the '
+            $lines[] = 'No entry is named after that, so these are the ones that contain it inside the file — in the '
                 . 'title as it is stated, or as an identifier their text writes. Naming it is not the same as '
-                . 'being about it: the title says what each one changed. ' . end($owed);
+                . 'being about it: the title says what each one changed. ' . end($due);
         }
         $only = self::oneSystemExtension($entries, $query);
         if ($only !== null) {
-            $owed[] = 'Ask again in the words the changelog writes that subject in, which are not always the ones '
+            $due[] = 'Ask again in the words the changelog writes that subject in, which are not always the ones '
                 . 'the code uses.';
             $lines[] = sprintf(
                 'Every one of these is in %s, which the query did not name. A changelog records change events, so an '
                 . 'area nobody has reworked has no entry at all — an answer that comes from one system extension is '
                 . 'usually the place that happens to spell the word rather than the subject. %s',
                 $only,
-                end($owed),
+                end($due),
             );
         }
         if ($tag !== '') {
@@ -600,7 +600,7 @@ final class ChangelogLookup extends ReadOnlyTool
             $lines[] = '  ' . $entry['file'] . ($entry['tags'] === [] ? '' : ' — ' . implode(', ', $entry['tags']));
             foreach ($entry['touches'] as $touched) {
                 // `GeneralUtility` is in 32 files of one package, and the data
-                // carries them all.
+                // lists them all.
                 $more = count($touched['files']) - 3;
                 $lines[] = '  names ' . $touched['class'] . ': ' . implode(', ', array_slice($touched['files'], 0, 3))
                     . ($more > 0 ? sprintf(' and %d more', $more) : '');
@@ -612,13 +612,13 @@ final class ChangelogLookup extends ReadOnlyTool
             }
         }
         $lines[] = '';
-        $lines[] = $owed[] = count($entries) === 1
+        $lines[] = $due[] = count($entries) === 1
             ? 'The migration above is the entry\'s own section. Read the file for the rest of the description. A '
                 . 'Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner '
                 . 'matcher behind it, so the Install Tool can find the call sites for you.'
             : sprintf(
                 'Read the file for the description and the migration, or ask again with the name of one entry as '
-                . 'the query, such as "%s". That reaches the one entry and carries its migration section whole. A '
+                . 'the query, such as "%s". That reaches the one entry and returns its migration section whole. A '
                 . 'Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner '
                 . 'matcher behind it, so the Install Tool can find the call sites for you.',
                 $entries[0]['name'],
@@ -637,7 +637,7 @@ final class ChangelogLookup extends ReadOnlyTool
             $lines[] = 'No TYPO3 installation was found, so this answer comes from docs.typo3.org alone. An '
                 . 'identifier search reaches the PHP classes and methods its listing names.';
         }
-        // Only where the answer actually carries one. A caller who reads
+        // Only where the answer actually contains one. A caller who reads
         // entries from its own installation reads what it runs, and the
         // sentence would be about nothing.
         if (in_array('manual', array_column($entries, 'publishedIn'), true)) {
@@ -665,12 +665,12 @@ final class ChangelogLookup extends ReadOnlyTool
             $data['removalRule'] = self::REMOVAL_RULE;
         }
 
-        return ToolResult::create(implode("\n", $lines), $data, $owed);
+        return ToolResult::create(implode("\n", $lines), $data, $due);
     }
 
     /**
      * The classes the PHP at the given paths imports or writes fully
-     * qualified, under the name an entry's identifiers carry, and the number of
+     * qualified, under the name in an entry's identifiers, and the number of
      * files read.
      *
      * The name without its namespace, lowercased, because that is the form
@@ -781,7 +781,7 @@ final class ChangelogLookup extends ReadOnlyTool
      * The majors docs.typo3.org did not answer for, where it answered others.
      *
      * A major read per listing can be missing on its own, and a hit that
-     * carries the others looks complete without this sentence.
+     * contains the others looks complete without this sentence.
      *
      * @param array<int, int> $unread
      */
@@ -798,7 +798,7 @@ final class ChangelogLookup extends ReadOnlyTool
     }
 
     /**
-     * The tags one entry carries, from the side that publishes it.
+     * The tags of one entry, from the side that publishes it.
      *
      * A manual entry brought them in its listing, and an installed one keeps
      * them inside the file — `D-ANS-165`.
@@ -879,7 +879,7 @@ final class ChangelogLookup extends ReadOnlyTool
      *
      * The tag is not one of them. It comes from inside the file rather than off
      * the name, so the counts a miss prints never saw it. The tags those
-     * entries do carry are what the answer offers there instead.
+     * entries do have are what the answer offers there instead.
      *
      * @return array<int, string>
      */

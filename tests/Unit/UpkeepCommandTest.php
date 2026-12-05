@@ -21,7 +21,7 @@ use TYPO3\DevCompanion\Upkeep\Cli;
  * One class is one command, and `Upkeep\Cli` is the only place that switches
  * one on. That arrangement lets a class pass review and merge and never be
  * reachable. These are the other direction. Every class in the directory is on
- * the application, and the application carries no command that is not one of
+ * the application, and the application has no command that is not one of
  * them. Each says its name, what it does and what it takes.
  */
 final class UpkeepCommandTest extends TestCase
@@ -65,7 +65,7 @@ final class UpkeepCommandTest extends TestCase
     #[DataProvider('commandClasses')]
     public function everyCommandClassIsOnTheApplication(string $class, string $name): void
     {
-        self::assertNotSame('', $name, $class . ' carries no #[AsCommand], so nothing names it');
+        self::assertNotSame('', $name, $class . ' has no #[AsCommand], so nothing names it');
         self::assertTrue(Cli::application()->has($name), $class . ' declares ' . $name . ', which nothing registers');
     }
 
@@ -74,7 +74,7 @@ final class UpkeepCommandTest extends TestCase
      * would be one nothing in this suite ever reads.
      */
     #[Test]
-    public function theApplicationCarriesNoCommandThisDirectoryDoesNotHave(): void
+    public function theApplicationHasNoCommandThisDirectoryDoesNotHave(): void
     {
         // The console brings `help`, `list` and `completion` of its own, and
         // each of those is a Command subclass. What this repository registers

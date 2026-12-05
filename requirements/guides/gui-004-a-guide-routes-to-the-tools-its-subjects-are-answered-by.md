@@ -13,12 +13,12 @@ names.**
 
 A session reads a hint that says "ask the installation" once, in a section about
 the subject. It writes the label keys afterwards. Where a matched subject has a
-tool that answers it from the installation, the brief's next lookups carry it.
-They carry the changelog whatever the subject is. What separates the version
+tool that answers it from the installation, the brief's next lookups include it.
+They include the changelog whatever the subject is. What separates the version
 under work from the one in memory is in there.
 
 ## From
 
 Forty invented label keys with `typo3_label_lookup` never called. In that
-session `typo3_changelog_lookup` turned out to be the tool that carried the work
+session `typo3_changelog_lookup` turned out to be the tool that did the work
 while the routing table named it last (2026-07-29).

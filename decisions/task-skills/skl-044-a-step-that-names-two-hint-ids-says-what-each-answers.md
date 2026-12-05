@@ -9,8 +9,8 @@ coveredBy:
 
 # D-SKL-044 — A step that names two hint ids says what each answers
 
-**Step 5 of `typo3-development-installation` carries a clause per hint id and
-closes on both answers. This entry rejects a second mention of
+**Step 5 of `typo3-development-installation` has a clause per hint id and closes
+on both answers. This entry rejects a second mention of
 `project-build-and-scripts` later in the workflow.**
 
 The step named two ids under one shared clause, and that clause described only
@@ -29,12 +29,11 @@ full, and read the step as discharged.
 - **The knowledge was there and is correct.**
   `bin/cli hints:probe "project build and scripts"` on 2026-08-18 returns
   `project-build-and-scripts` first. Read in `knowledge/hints/project.json` the
-  same day, it carries every line the feedback quotes. The Playwright
-  configuration and its specs, the static analysis configuration, the one-off
-  seed script and the keep-or-drop choice on it. That there is no `runTests.sh`
-  and the scripts are the only answer to how anything runs, and their names
-  after what they do. So this is not step 1a, and the judgement needed no lookup
-  about TYPO3.
+  same day, it has every line the feedback quotes. The Playwright configuration
+  and its specs, the static analysis configuration, the one-off seed script and
+  the keep-or-drop choice on it. That there is no `runTests.sh` and the scripts
+  are the only answer to how anything runs, and their names after what they do.
+  So this is not step 1a, and the judgement needed no lookup about TYPO3.
 - **The shared clause described the wrong half.** It read *says which of them
   belong to the project and which are generated*, which is
   `project-configuration-files`'s subject. That is `settings.php` against
@@ -44,41 +43,41 @@ full, and read the step as discharged.
   positive evidence of a finished step. That is what the feedback reports of
   itself: "the first hint answered fully and well, so the step felt discharged."
 - **The rest of the corpus already does it the other way.** Seven `id=` mentions
-  across `skills/` on 2026-08-18, and six carry their own clause that says what
+  across `skills/` on 2026-08-18, and six have their own clause that says what
   that id alone answers. Step 4 of this same skill names three ids that way, and
   the two in `typo3-extension-testing/references/static-quality.md` are a step
   apart. Step 5 was the single exception, so this entry invents no form.
 
 ## Decided
 
-- **Each id carries what it alone answers**, in the form step 4 of the same
-  skill already uses. `typo3_hint_lookup` owns this, then an id and its clause.
+- **Each id has what it alone answers**, in the form step 4 of the same skill
+  already uses. `typo3_hint_lookup` covers this, then an id and its clause.
 - **The step closes on both answers**, since the ignore rules follow from both.
   So a caller with one in hand cannot read the step as satisfied.
 - **The clause names the question, never the answer.** Where the tooling and the
   one-off scripts belong is what the id is for. `Build/` is a layout key the
-  hint owns, and this skill's own preamble refuses to retain one.
+  hint covers, and this skill's own preamble refuses to retain one.
 - **Rejected: a second mention of `project-build-and-scripts` at the proof
   step.** What the session reports as the mechanism is the shared clause. Its
   observation that the hint describes work not yet started is its own
   speculation beside it. A second mention treats a symptom the corrected clause
   already addresses. It is a pattern nothing in `skills/` does anywhere, and
-  every session that loads the file pays for it by the token. What would revive
-  it is below rather than settled against.
+  every session that loads the file spends tokens on it. What would revive it is
+  below rather than settled against.
 - **Closed on the spot rather than queued.** The change is one sentence of body
   prose. No name, description, front matter, routing list, reference or
   `This skill owns` moves, no tool comes or goes, and this step already named
   both ids. That is the ladder's step 4 — delivered and did not take — and its
-  cheapest fix.
+  smallest fix.
 
 ## Assumed
 
 - That the shared clause is what decided the skip rather than the placement. The
   session states both and only the first is a property of the file; nothing
   measures which of the two a corrected step changes.
-- That a caller reads a clause per id as two obligations. Step 4 has carried
-  that form from its first day. Nobody has seen a session drop one of its three
-  ids, which is an absence of sightings rather than a measurement.
+- That a caller reads a clause per id as two obligations. Step 4 has had that
+  form from its first day. Nobody has seen a session drop one of its three ids,
+  which is an absence of sightings rather than a measurement.
 - That the second id's clause is worth its tokens in every session that loads
   the skill. The count is in characters and not against what a session gives up
   for them.

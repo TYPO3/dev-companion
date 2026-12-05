@@ -10,7 +10,7 @@ your window is not the same as what did not happen.
 - Which of its skills you activated, whether the skill fitted the task, and what
   in it you would keep or drop. Name the skill. If none activated, say so — that
   is a result.
-- Which part of the task no skill carried: the step you worked out for yourself
+- Which part of the task no skill covered: the step you worked out for yourself
   and would work out again in the next session. Say what you were doing at the
   moment one would have had to activate, and in which words — the request, the
   symptom, the files you had open. A skill is chosen on its description alone,
@@ -27,7 +27,7 @@ your window is not the same as what did not happen.
 - Which of the documents it offers as resources you read whole, and whether your
   client showed you that list at all. They are picked out of a list rather than
   called mid-task, so a session can finish without learning they exist. Where you
-  read one, say whether it carried the procedure end to end or sent you back to a
+  read one, say whether it gave the procedure end to end or sent you back to a
   search. Where you assembled the steps yourself, say what the page you wanted
   would have been called.
 - What you never put to it. A question you took elsewhere because you did not
@@ -53,7 +53,7 @@ your window is not the same as what did not happen.
   knowledge, from the web. All of it, not only the part you take to be this
   server's subject.
 - Where an answer was right and stopped one step short: it named the API and not
-  how to register it, the file and not what has to stand in it, the rule and not
+  how to register it, the file and not what it has to contain, the rule and not
   the case in front of you. Say which step you took yourself after reading it.
   That is a different finding from an answer that was missing, and you are the
   only one who can tell the two apart. Read the answers again rather than

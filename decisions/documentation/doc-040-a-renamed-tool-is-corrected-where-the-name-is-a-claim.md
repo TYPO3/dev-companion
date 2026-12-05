@@ -39,7 +39,7 @@ and nothing else, so every other corpus went stale unwatched.
 
 ## Decided
 
-- The 157 mentions in `decisions/` carry the correction. Four passages keep the
+- The 157 mentions in `decisions/` have the correction. Four passages keep the
   old form because the sentence is about it. `D-SCO-011`, which is the rename;
   `D-AUD-005`, whose finding is an exclusion variable set to a name no tool has.
   And two lines of `D-FBK-018`, one an exact quotation of a shipped file at a
@@ -55,7 +55,7 @@ and nothing else, so every other corpus went stale unwatched.
 - ~~`decisions/` stays out of the guard too, and this is the trade. The corpus
   legitimately names tools somebody proposed and rejected. So nothing can tell
   one of those from a name that went stale without a list of every rename ever
-  made. Three renames did not earn that list.~~ Reversed the same day, see
+  made. Three renames did not justify that list.~~ Reversed the same day, see
   **Since then**.
 - The illustration in `interface-contract.rst` names `typo3_rule_lookup` rather
   than an invented tool. The sentence is about a name with an underscore in it,

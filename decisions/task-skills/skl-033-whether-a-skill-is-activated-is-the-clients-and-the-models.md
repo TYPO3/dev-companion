@@ -29,9 +29,9 @@ fire, so the wording is not what remains to suspect.
   an?".
   [`feedback/archive/2026-08-10-182404`](../../feedback/archive/2026-08-10-182404-a-review-request-quoting-the-skill-s-own.md)
   is that session's own report of it.
-- **The listing arrived, described.** The `skill_listing` attachment carried
-  9500 characters with a description on every entry, the twelve published here
-  among them.
+- **The listing arrived, described.** The `skill_listing` attachment had 9500
+  characters with a description on every entry, the twelve published here among
+  them.
   [`typo3-core-patch-review`](../../skills/typo3-core-patch-review/SKILL.md)'s
   is byte-identical to the one in this checkout today, all 256 characters of it,
   and opens "Review a TYPO3 core patch". The German sentence's only content
@@ -40,7 +40,7 @@ fire, so the wording is not what remains to suspect.
   `Installer::NOTICE`, since the project's published skills were stale. Then it
   opens with "Start every task with typo3_project_describe". It names
   `typo3_task_guide` as what "hands the parts that have their own workflow to
-  the skill that owns them". The session called neither tool before call 14.
+  the skill that covers them". The session called neither tool before call 14.
 - **What the twelve cost today.** 3537 characters of listing against the 3600
   `SkillTest::everyDescriptionIsWrittenToALengthOfItsOwn` allows, measured on
   2026-08-11.
@@ -53,8 +53,8 @@ fire, so the wording is not what remains to suspect.
   Everything this server publishes is English and it says so three times: in the
   `instructions`, in `typo3_server_scope` and in the last section of
   [`skills/base.md`](../../skills/base.md). So a German word in a description is
-  a second vocabulary to keep true in twelve installed files. It buys a request
-  whose matched words were English already.
+  a second vocabulary to keep true in twelve installed files. It helps only a
+  request whose matched words were English already.
 - Against more request shapes. The two sides a review arrives from are in the
   description already, and `R-SKL-010` is what put them there. 63 characters is
   what the ratchet has left.
@@ -77,7 +77,7 @@ fire, so the wording is not what remains to suspect.
   skills are, where a task starts, and which questions go to the server whatever
   route the file beside it prescribes. Which file each client reads is its own
   documentation, read the same day, and the table in
-  `documentation/usage/installing.rst` carried it.
+  `documentation/usage/installing.rst` had it.
 - **Undone on 2026-10-02.** The maintainer decided that this server writes
   nothing into a project's instruction file, `D-DIS-026`. So the third **Wrong
   if** points at a file the project's owner writes.
@@ -100,8 +100,8 @@ fire, so the wording is not what remains to suspect.
   truncated the description. Then the budget was the obstacle after all, and
   `D-SKL-026`'s arithmetic is what to act on rather than the wording.
 - A description rewritten for another reason starts to activate on a shape it
-  did not carry before. Then the wording carries more than this entry allows it,
-  and the shapes are worth their characters.
+  did not have before. Then the wording has more than this entry allows it, and
+  the shapes are worth their characters.
 - A third session reports a skill that stood in the listing, described in the
   request's own words, and stayed shut. Then the project's own instruction file
   is the channel to weigh, and this entry is what recorded it as untried.
@@ -111,9 +111,9 @@ fire, so the wording is not what remains to suspect.
 Ten sessions of the counted shape are on record and none of them moves
 **Decided**. What the readings weighed and did not take is the project's own
 agent instruction file as a channel. What moved instead is the mood of one
-sentence, which `D-AUD-012` carries, because the position is the base's own
-order. A benchmark of eighty-two runs, every skill listed beside the connected
-server and none used, is the third **Wrong if**.
+sentence, which `D-AUD-012` has, because the position is the base's own order. A
+benchmark of eighty-two runs, every skill listed beside the connected server and
+none used, is the third **Wrong if**.
 
 The rows since then bound it rather than widen it. The shape arrives outside a
 core checkout too, and it arrives in German, where one word of the brief is the

@@ -13,7 +13,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
 
 /**
  * Writes each entry's `testedBy` from the `#[Requirement]` attributes the tests
- * carry.
+ * declare.
  *
  * The same one-way generation `decisions:cover` does, for the corpus that says
  * what must be true — `D-DOC-049`. What stays in the `## Tested by` section is
@@ -22,7 +22,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  */
 #[AsCommand(
     name: 'requirements:cover',
-    description: 'write testedBy in each entry from the #[Requirement] attributes the tests carry',
+    description: 'write testedBy in each entry from the #[Requirement] attributes the tests declare',
 )]
 final class RequirementCover
 {

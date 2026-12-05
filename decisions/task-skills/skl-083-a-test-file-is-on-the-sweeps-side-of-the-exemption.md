@@ -35,8 +35,8 @@ a session drew the line itself and drew it the other way.
 - **The skip was silent as well**, which the same step asks against: the report
   names every step the order did not reach. That half stands and the session did
   not follow it, so nothing here is the lever for it.
-- **The brief said it too.** `typo3_task_guide` with `changeType="test"` carried
-  the sweep in its checklist, which the report quotes.
+- **The brief said it too.** `typo3_task_guide` with `changeType="test"` had the
+  sweep in its checklist, which the report quotes.
 
 ## Decided
 
@@ -56,12 +56,12 @@ a session drew the line itself and drew it the other way.
 ## Assumed
 
 - That a session that reads an illustration that names its own case follows it,
-  where the general sentence above it did not carry.
+  where the general sentence above it did not have.
 
 ## Wrong if
 
 - A session reports a sweep of two majors for a test file that turned out to
-  call nothing the core owns. The sweep came back empty both times. That is the
-  cost of an illustration drawn broadly, and the report predicted it.
+  call nothing the core covers. The sweep came back empty both times. That is
+  the cost of an illustration drawn broadly, and the report predicted it.
 - A session reports the sweep skipped on a fixture class because the sentence
   reads as about fixtures rather than about what a fixture calls.

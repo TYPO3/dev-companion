@@ -10,8 +10,8 @@ coveredBy: []
 
 # D-KNW-137 — A relaunch is a kind of work rather than a hint beside one
 
-**To carry a body of content that exists onto TYPO3 is a task intent whose
-checklist states what the model owes. No hint repeats those statements beside
+**To move a body of content that exists onto TYPO3 is a task intent whose
+checklist states what the model must do. No hint repeats those statements beside
 it.**
 
 The session that reported this had already called `typo3_task_guide`, so the
@@ -36,8 +36,8 @@ a second place, found by a query nobody made.
 
 ## Decided
 
-- The intent carries the statements. The model before the crawler, the shapes
-  that recur as the elements, the `html` element as no migration target, and the
+- The intent has the statements. The model before the crawler, the shapes that
+  recur as the elements, the `html` element as no migration target, and the
   count as an input.
 - No `legacy-content-relaunch` hint. The same sentences in `knowledge/hints/`
   would be the second place one fact lives, which is what the corpus stands
@@ -56,7 +56,7 @@ a second place, found by a query nobody made.
 - A session reports the model gap after it called no task guide, which would put
   the statements where a symptom finds them after all.
 - The needles reach a task that upgrades code inside an installation rather than
-  carries content into one.
+  has content into one.
   `KnowledgeTest::aBriefNamingOneKindOfWorkConfirmsThatKindAndNoOther` checks
   one brief per kind, and the weak needles — legacy, migrate, drupal — are the
   ones to watch.

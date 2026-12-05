@@ -5,14 +5,14 @@ date: 2026-08-18
 status: open
 coveredBy:
   - CheckoutsTest::aGitThatCannotAnswerReportsNoDifference
-  - CheckoutsTest::bothKindsOfChangeAreCarried
-  - CheckoutsTest::everyEntryGitReportsIsCarried
+  - CheckoutsTest::bothKindsOfChangeAreListed
+  - CheckoutsTest::everyEntryGitReportsIsListed
 ---
 
 # D-DOC-034 — A recording is answered from the checkout the command makes
 
 **`bin/cli tools:record` refuses a core checkout below `.checkouts/` that
-carries anything `bin/cli checkouts:update` did not put there. It does not
+contains anything `bin/cli checkouts:update` did not put there. It does not
 record what such a tree happens to answer.**
 
 The first root is a checkout because that is the one installation this
@@ -22,7 +22,7 @@ repository can recreate, which is what makes the recording repeatable
 
 ## Evidence
 
-- All four checkouts on this machine carry an installed `vendor/`, which nothing
+- All four checkouts on this machine have an installed `vendor/`, which nothing
   in this repository writes: three of them from 2026-08-14 and `main` from
   2026-08-03. What that leaves is six entries in `.checkouts/14.3` as of
   2026-08-18: `.cache/`, `bin/`, `index.php`, `typo3/sysext/core/bin/`,
@@ -45,8 +45,8 @@ repository can recreate, which is what makes the recording repeatable
 ## Decided
 
 - The command that has the requirement states it, at the moment it matters.
-  `tools:record` asks git what the root carries beyond its index and exits 2. It
-  names what it found, the `git clean` that takes the checkout back, and the
+  `tools:record` asks git what the root contains beyond its index and exits 2.
+  It names what it found, the `git clean` that takes the checkout back, and the
   other way out, an installation of the caller's own.
 - Only a root below `.checkouts/` gets the question. Those are this repository's
   own and one command makes them. A root somebody named is theirs, and whether a
@@ -93,6 +93,6 @@ repository can recreate, which is what makes the recording repeatable
   ones `composer install` would write. `Typo3Cli::reason()` now says the
   dependencies are not installed and names the absent autoloader wherever the
   console is absent and no autoloader stands beside it. The preamble of every
-  recorded page carries that. Held by
+  recorded page states that. Tested by
   `Typo3CliTest::aCheckoutThatWasNeverInstalledSaysThat`
   and its counterpart for an installed root whose console sits elsewhere.

@@ -21,7 +21,7 @@ prefix of its neighbours.
 - **Read over stdio on 2026-10-11.** `typo3_documentation_lookup` with
   `f:form.textfield` answered `f:form.textarea` first, at 13.4 and at 14.3. Both
   scored a coverage of 0.541 on the one term `form.t`, which `f:form.timePicker`
-  carried as well. The order of the index broke the tie.
+  had as well. The order of the index broke the tie.
 - **The same query set over the live index at 14.3, before and after.** The
   seven queries `D-ANS-032` ranks keep their ranks: 1, 1, 1, 8, 1, 1 and 6.
   `f:form.textfield` went from 2 to 1, `f:format.html` from 8 to 1, and
@@ -37,7 +37,7 @@ prefix of its neighbours.
 
 ## Decided
 
-- `stem()` returns such a word unchanged, and `carries()` matches it with
+- `stem()` returns such a word unchanged, and `contains()` matches it with
   `Text::containsWord()`. The second half is the first one's consequence: whole,
   `format.html` was the prefix of `format.htmlentities`.
 - A hyphen stays as it was. A hyphenated word is a compound of prose words, and

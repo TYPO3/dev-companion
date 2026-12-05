@@ -21,7 +21,7 @@ icons and labels states its own version. Both stood known and never in contrast.
 - Read it from the core package's `Typo3Version` class rather than ask
   `bin/typo3 --version`. The version decides whether an answer is true, so it
   has to be available exactly when the console is not. A console call costs a
-  TYPO3 boot, on every answer that carries the catalog pin.
+  TYPO3 boot, on every answer that has the catalog pin.
 - Translation domains are the one answer that is withheld rather than qualified
   below a version. `13.4` has no `TranslationDomain*` class at all, `14` ships
   the mapper. So the domain string is syntactically fine and resolves to
@@ -47,7 +47,7 @@ icons and labels states its own version. Both stood known and never in contrast.
 ## Confirmed on 2026-08-02
 
 The first **Wrong if** has not happened and a check guards it rather than a
-promise. The two older checkouts carry no `TranslationDomain*` class and the two
+promise. The two older checkouts have no `TranslationDomain*` class and the two
 newer ones do, filed as a 14.0 feature. Two readers keep the constant from here.
 `catalog:check` asks every covered checkout and fails where the major it derives
 is not the constant. A backport is a release rather than an edit here.

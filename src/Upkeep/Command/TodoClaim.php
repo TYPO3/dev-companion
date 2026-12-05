@@ -22,7 +22,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  * that: a todo whose branch one stands on is in hand, so the second session
  * gets the item behind it. Nothing moves and nothing commits, `D-DOC-060`.
  *
- * It carries the setup out rather than prints it, because the order matters. A
+ * It does the setup rather than prints it, because the order matters. A
  * todo in hand and one whose branch nobody took down both stay untouched,
  * because a worktree that quietly attaches to an old branch looks like success.
  * The overlap it reports, two todos that serve one entry, is a warning to read
@@ -218,7 +218,7 @@ final class TodoClaim
      * The sessions themselves, where this machine has said how one starts.
      *
      * The fourth step, and it is here for the reason the other three are. A
-     * claim, a branch and a worktree apiece already happen in one move. The launch was the step left over for somebody to carry out
+     * claim, a branch and a worktree apiece already happen in one move. The launch was the step left over for somebody to do
      * from a page. It broke the way the left-over step always breaks. The run
      * of 2026-08-02 started every session in the directory that was already
      * open, and the claims sat untouched while three worktrees stood there.
@@ -307,7 +307,7 @@ final class TodoClaim
     /**
      * A session id per session, so somebody can find a transcript afterwards.
      *
-     * The flag that carries it belongs to the client. So it goes over as
+     * The flag that passes it belongs to the client. So it goes over as
      * `TODO_SESSION_ID` in the environment and the launch command names it. One
      * per session and never one per claim: three sessions with one id are three
      * transcripts nobody can tell apart.
@@ -358,7 +358,7 @@ final class TodoClaim
         $lines[] = '';
         $lines[] = "Send each of them the message below and nothing else off this output. It is the\n"
             . "same for every session, and there is nothing in it to fill in: which todo is\n"
-            . 'whose is read out of the worktree it stands in.';
+            . 'whose is read out of the worktree it is in.';
         $lines[] = '';
         $lines[] = self::indent(Todo::BRIEFING);
         $lines[] = '';
@@ -371,7 +371,7 @@ final class TodoClaim
         $lines[] = sprintf(
             "What a session started from a command line has to be given: %s.\n"
             . "One that reports comes home with `bin/cli todo:home <id>`, and what\n"
-            . 'that carries out is %s.',
+            . 'that does is %s.',
             Todo::LAUNCH,
             Todo::PARALLEL,
         );

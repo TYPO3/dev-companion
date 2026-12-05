@@ -10,10 +10,10 @@ testedBy:
 # R-GUI-010 — A review brief names what the change removes
 
 **A brief for work that changes nothing states what the change removes or
-renames, and what each removal owes, unasked.**
+renames, and what each removal requires, unasked.**
 
 `R-GUI-006` gave a review its own shape; what that shape says is this. The one
-intent that carries the scanner matcher, the changelog file and the `[!!!]`
+intent that includes the scanner matcher, the changelog file and the `[!!!]`
 prefix is `breaking`. "breaking", "remove public", "@internal" or "public api"
 in the task text reach it. A review's task text names the subject of the patch,
 because what the diff takes away is what the review is about to find out. So no

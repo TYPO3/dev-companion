@@ -12,18 +12,18 @@ establish about it on the package in hand. That it resolves, and that it finds
 something there.**
 
 Three sessions of 2026-08-04 read the page as a list to install. Two installed a
-tool that could not carry the check, one installed a tool that would not install
+tool that could not run the check, one installed a tool that would not install
 at all. Each of the three worked the answer out from the tool's own source.
 
 ## Evidence
 
 - `feedback/2026-08-04-175840`: a TYPO3 14.3 project cannot require
   `helmich/typo3-typoscript-lint`. v3.3.0 and dev-master both require
-  `symfony/event-dispatcher ^5.4 || ^6.4 || ^7.0` and the installation carries
+  `symfony/event-dispatcher ^5.4 || ^6.4 || ^7.0` and the installation has
   8.1.2; the session verified dev-master with a `--dry-run` require. What the
   maintainer asked for afterwards was an isolated tool install, a second
-  `composer.json` below `Build/` with its own `vendor/`. Nothing on the page
-  carries that.
+  `composer.json` below `Build/` with its own `vendor/`. Nothing on the page has
+  that.
 - `feedback/2026-08-04-175856`: the "Shipped configuration and data" row asks
   for "XML well-formedness for the XLIFF files" and names no tool. Its three
   neighbours name one each. The session wrote well-formedness by hand with
@@ -41,20 +41,20 @@ at all. Each of the three worked the answer out from the tool's own source.
   it guards is the same claim about a different check.
 - [writing-a-skill.md](../../documentation/contributing/writing-a-skill.rst) is
   why the three measurements do not become sentences in the page. No dependency
-  constraint and no API signature stands in a published skill, because no
-  release of this server corrects the copy in somebody else's project.
+  constraint and no API signature is in a published skill, because no release of
+  this server corrects the copy in somebody else's project.
 
 ## Decided
 
 - The judgement is **step 4 of the ladder**, wording, for all three. The page
   names two of the three tools and the third exists. The gap is what a session
   establishes before it declares the row covered.
-- **One todo carries the three rows.** Three cards against one page are three
+- **One todo has the three rows.** Three cards against one page are three
   rewrites of it, and the sessions arrived at one gap from three directions.
 - The instruction goes into the skill and the facts do not. What resolves
   against which Symfony major, what an XLIFF linter's constructor defaults to
   and what a preset finds are facts that move. `knowledge/` is where a statement
-  carries `since` and `until`.
+  has `since` and `until`.
 - The page names the isolated tool install as the option where a check tool's
   constraints cannot meet the project's. That is the general answer rather than
   one about TypoScript.
@@ -91,7 +91,7 @@ linter over a locale-prefixed file exits 1 by default and 0 with strict file
 names off. That is in the hint rather than the page.
 
 Two of the feedback's own claims did not survive. Only one of the two rules
-advises an extraction of a repeated value. What the page carries instead is that
-a linter merges its shipped configuration under the project's and its advice is
+advises an extraction of a repeated value. What the page has instead is that a
+linter merges its shipped configuration under the project's and its advice is
 its own. The frontend measurement went rather than waited, because the sentence
 is the same whichever tool wins on one small package.

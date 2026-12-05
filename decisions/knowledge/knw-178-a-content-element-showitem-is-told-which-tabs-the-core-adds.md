@@ -51,7 +51,7 @@ type, and which hand-written tab it strips.**
 
 ## Assumed
 
-- That the session's two tabs carried labels of their own or other items. The
+- That the session's two tabs had labels of their own or other items. The
   feedback does not quote its string, and the code produces no duplicate
   otherwise.
 

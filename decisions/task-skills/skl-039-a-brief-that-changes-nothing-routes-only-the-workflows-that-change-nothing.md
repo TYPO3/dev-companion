@@ -4,7 +4,7 @@ title: A brief that changes nothing routes only the workflows that change nothin
 date: 2026-08-14
 status: open
 coveredBy:
-  - HintsTest::aBriefNamesTheSkillThatOwnsTheWork
+  - HintsTest::aBriefNamesTheSkillThatCoversTheWork
   - HintsTest::aReviewOfAChangeRoutesTheReview
 ---
 
@@ -25,7 +25,7 @@ that authors a breaking change.
   names `typo3-core-patch-development`. The German brief of the same run, "bitte
   review mir 95169 … und sag mir ob der breaking ist", matches `breaking`
   strongly and `patch-checkout` weakly. Neither reaches
-  `typo3-core-patch-review`, which only the `audit` intent carries.
+  `typo3-core-patch-review`, which only the `audit` intent has.
 - **It takes both repairs, and neither alone is enough.** A withheld route needs
   a recognized review first. `audit`'s needles were "review the", "review this",
   "review of" and "reviewing", and a request that names its change by number
@@ -70,18 +70,18 @@ that authors a breaking change.
 - **The German brief stays where the corpus leaves it.** Everything below
   `knowledge/` is English and every free-text parameter says so, so what matched
   there were the two loanwords in the sentence. It routes nothing now rather
-  than the wrong thing, and a translation buys its recognition as a review.
+  than the wrong thing, and a translation gains its recognition as a review.
 
 ## Assumed
 
-- **That an adjective the shapes do not carry is rare enough.**
+- **That an adjective the shapes do not have is rare enough.**
   `review core patch` is in the list because this entry measured it.
   `review open patch` would miss, and the needle mechanism has no way to state
   "review, then a change noun".
 - **That a reviewer reads an author checklist item as an obligation to check.**
   The `audit` intent already states the same obligations in the reviewer's
-  voice, so the brief carries both. No run has shown whether the author-voiced
-  copy costs anything.
+  voice, so the brief has both. No run has shown whether the author-voiced copy
+  costs anything.
 
 ## Wrong if
 
@@ -89,7 +89,7 @@ that authors a breaking change.
   commit. The task asked only whether a change is breaking. Then the checklist
   does what the route did, and a withhold of the whole intent is the next step.
 - A review request that names a change is still routed to a workflow that writes
-  one, in a shape the three needles do not carry. Then the shapes are an
+  one, in a shape the three needles do not have. Then the shapes are an
   enumeration that will not close, and the gap is a rule about the sentence
   rather than more needles.
 - An author's brief loses its route because the words also read as a review.

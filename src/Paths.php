@@ -45,7 +45,7 @@ final class Paths
      *
      * `R-COD-003`: a unit test writes into no directory this repository keeps.
      * Nothing in the corpus itself can show what the section range of
-     * `D-VER-005` does. A document that carries a `**Since:**` for a test would be a
+     * `D-VER-005` does. A document that has a `**Since:**` for a test would be a
      * statement in the knowledge base whose purpose is the test. Every guard
      * over that directory would have to make an exception for it.
      */
@@ -110,7 +110,7 @@ final class Paths
 
     /**
      * The questions a finished session answers in its debrief, which the
-     * `debrief` prompt hands over and
+     * `debrief` prompt passes on and
      * `documentation/records/asking-for-a-debrief.rst` includes. One text, so
      * what somebody pastes is what the server offers (`D-FBK-048`).
      *

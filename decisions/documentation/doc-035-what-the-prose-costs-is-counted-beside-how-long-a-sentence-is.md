@@ -22,12 +22,12 @@ sentences pass, and it read no file in `src/` at all.
 
 - Measured on 2026-08-18: 13875 of 37622 non-blank lines below `src/` are
   comment, 37%. By group it runs from `Tool/` at 22.5% to `Search/` at 58.6%,
-  and `src/Search/Text.php` carries 76 comment lines to 40 of code.
+  and `src/Search/Text.php` has 76 comment lines to 40 of code.
 - 3384 comments below `src/`, of which 297 name a decision or a requirement. 172
   of those run past ten lines and contain 3006 lines between them. Below
   `tests/` the same count is 380 and 110.
 - AGENTS.md already forbids what those are: "The reason lives in one place.
-  Where a decision or a requirement carries it, the comment names the id instead
+  Where a decision or a requirement states it, the comment names the id instead
   of retelling it."
 - Nothing read them. `prose:check` measured the markdown corpus and the connect
   payload, and `grep` for `T_COMMENT` across `tests/` and `src/Upkeep/` found

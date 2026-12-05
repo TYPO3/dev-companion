@@ -40,7 +40,8 @@ domain-scoped hint is out of reach exactly at the moment of need.
 - A backend-only task comes back with the sitepackage layout because it
   mentioned a content element. Or the General category grows until it is what
   every answer consists of. The fix in that case is a category for the audience
-  rather than for the domain. That is a larger change than this one earns today.
+  rather than for the domain. That is a larger change than this one justifies
+  today.
 
 ## Revoked on 2026-08-02
 

@@ -9,11 +9,11 @@ use TYPO3\DevCompanion\Knowledge\Versions;
 use TYPO3\DevCompanion\Search\Text;
 
 /**
- * What the repository the session stands in consists of, read from its files,
+ * What the repository the session works in consists of, read from its files,
  * whether or not an installation exists below it.
  *
  * The knowledge base describes TYPO3; this describes the repository the caller
- * stands in. Which extensions are its own, which sites it configures, which
+ * works in. Which extensions are its own, which sites it configures, which
  * commands it declares, and which environment it declares them to run in. None
  * of that could ship as a bundle. All of it is what an answer has to be right
  * about before it can recommend anything. A check that does not exist here is
@@ -372,7 +372,7 @@ final class Project
      * No mark, unlike the declared commands. `runs()` answers whether a caller
      * may run something, and a hook is not the caller's to run. What it does to
      * the sources is in the command beside it, which is short and prints whole.
-     * The mark earns its place on a `cgl` whose body nobody sees.
+     * The mark is worth its place on a `cgl` whose body nobody sees.
      *
      * @return array{stage: string, command: string, service: ?string}|null
      */
@@ -488,7 +488,7 @@ final class Project
     private static function configuredVersion(mixed $stated): ?string
     {
         if (is_float($stated)) {
-            // A float carries no zero at the end, so 8.0 comes back "8", a
+            // A float has no zero at the end, so 8.0 comes back "8", a
             // version that exists nowhere. Everything else it spells as typed.
             $spelled = (string) $stated;
 
@@ -525,7 +525,7 @@ final class Project
             foreach (is_array($entries) ? $entries : [] as $description => $file) {
                 $patches[] = [
                     'package' => (string) $package,
-                    // The list form carries no description, only the file.
+                    // The list form has no description, only the file.
                     'description' => is_string($description) ? $description : '',
                     'file' => (string) $file,
                 ];
@@ -817,7 +817,7 @@ final class Project
      * The command the repository's own contract runs an npm script through.
      *
      * Only the core has one. Its `AGENTS.md` forbids a direct npm call on
-     * `main`, `14.3` and `13.4`, `12.4` carries no such file, and all four ship
+     * `main`, `14.3` and `13.4`, `12.4` has no such file, and all four ship
      * the dispatcher. So the sentence names the dispatcher rather than the file
      * (`D-ANS-152`). It rides on the entry because a session read the paragraph
      * above the list and reported the pointer as absent.
@@ -837,7 +837,7 @@ final class Project
      * The prose above the list has named both forms since 2026-08-04, and a
      * session ran the declared one into Composer's platform check anyway. The
      * half it read was the payload, `D-ANS-126`. DDEV's own `composer` command
-     * is what carries a composer script in, and `ddev exec` the rest, which is
+     * is what runs a composer script inside, and `ddev exec` the rest, which is
      * what that sentence says.
      *
      * It is the command unchanged wherever nothing can go in front of it. No
@@ -882,10 +882,10 @@ final class Project
     }
 
     /**
-     * What runs a script of one manifest, from the root the caller stands in.
+     * What runs a script of one manifest, from the root the caller works in.
      *
      * `npm run` reads the manifest of the directory of the call, so a script
-     * declared below the root carries the `--prefix` that points it there. That
+     * declared below the root takes the `--prefix` that points it there. That
      * is what the core's own runTests.sh puts in front of its playwright
      * scripts. It is what makes two manifests that declare a `build` two
      * commands a caller can tell apart.
@@ -902,7 +902,7 @@ final class Project
      * declares.
      *
      * A task told not to change files still wants the checks, and no script
-     * name carries the difference. `cgl` and `cgl:ci` are one `--dry-run` apart
+     * name states the difference. `cgl` and `cgl:ci` are one `--dry-run` apart
      * and are the same tool. So it comes out of the body: the tool the script
      * invokes, and the flags that decide which way that tool runs.
      *
@@ -998,7 +998,7 @@ final class Project
             $tool = self::tool((string) array_shift($tokens));
         }
 
-        $carries = static function (string ...$flags) use ($tokens): bool {
+        $hasFlag = static function (string ...$flags) use ($tokens): bool {
             foreach ($tokens as $token) {
                 foreach ($flags as $flag) {
                     if (strcasecmp($token, $flag) === 0 || stripos($token, $flag . '=') === 0) {
@@ -1016,15 +1016,15 @@ final class Project
             // code is the whole of what they do to the checkout.
             'phplint', 'parallel-lint', 'typoscript-lint', 'phpcs', 'phpmd', 'phpcpd',
             'composer-require-checker', 'composer-unused', 'composer-dependency-analyser' => self::RUNS_AS_CHECK,
-            'php' => $carries('-l') ? self::RUNS_AS_CHECK : self::RUNS_UNDECLARED,
-            'phpstan' => $carries('--generate-baseline') ? self::RUNS_AS_CHANGE : self::RUNS_AS_CHECK,
-            'psalm' => $carries('--set-baseline', '--alter') ? self::RUNS_AS_CHANGE : self::RUNS_AS_CHECK,
+            'php' => $hasFlag('-l') ? self::RUNS_AS_CHECK : self::RUNS_UNDECLARED,
+            'phpstan' => $hasFlag('--generate-baseline') ? self::RUNS_AS_CHANGE : self::RUNS_AS_CHECK,
+            'psalm' => $hasFlag('--set-baseline', '--alter') ? self::RUNS_AS_CHANGE : self::RUNS_AS_CHECK,
             // Both directions of one tool, and the flag is the only difference.
-            'php-cs-fixer' => $first === 'check' || $carries('--dry-run') ? self::RUNS_AS_CHECK : self::RUNS_AS_CHANGE,
-            'ecs' => $carries('--fix') ? self::RUNS_AS_CHANGE : self::RUNS_AS_CHECK,
-            'rector' => $carries('--dry-run') ? self::RUNS_AS_CHECK : self::RUNS_AS_CHANGE,
-            'eslint', 'stylelint' => $carries('--fix') ? self::RUNS_AS_CHANGE : self::RUNS_AS_CHECK,
-            'tsc' => $carries('--noEmit') ? self::RUNS_AS_CHECK : self::RUNS_AS_CHANGE,
+            'php-cs-fixer' => $first === 'check' || $hasFlag('--dry-run') ? self::RUNS_AS_CHECK : self::RUNS_AS_CHANGE,
+            'ecs' => $hasFlag('--fix') ? self::RUNS_AS_CHANGE : self::RUNS_AS_CHECK,
+            'rector' => $hasFlag('--dry-run') ? self::RUNS_AS_CHECK : self::RUNS_AS_CHANGE,
+            'eslint', 'stylelint' => $hasFlag('--fix') ? self::RUNS_AS_CHANGE : self::RUNS_AS_CHECK,
+            'tsc' => $hasFlag('--noEmit') ? self::RUNS_AS_CHECK : self::RUNS_AS_CHANGE,
             'phpcbf' => self::RUNS_AS_CHANGE,
             // Build steps exist to produce files, and the composer commands
             // that write are the ones that touch the tree the review is about.
@@ -1056,7 +1056,7 @@ final class Project
      *
      * `&&`, `||`, `;`, `|` and a trailing `&` each start another one, and every
      * one of them runs. An operator in quotes does not, because a filter
-     * pattern carries `|` and a message carries `;`.
+     * pattern contains `|` and a message contains `;`.
      *
      * @return array<int, string>
      */
@@ -1161,12 +1161,12 @@ final class Project
 
     /**
      * Where the interpreter that would run the declared commands sits against
-     * the bound the install carries, or null where either is absent.
+     * the bound the install has, or null where either is absent.
      *
      * Public because the answer states this twice and may compute it once. The
      * relation belongs among the numbers, and whether a command starts belongs
      * beside the commands. That also stands where no declared floor left a
-     * `phpRelation` to carry it.
+     * `phpRelation` to state it.
      */
     public static function againstBound(?string $environment, ?string $bound): ?string
     {

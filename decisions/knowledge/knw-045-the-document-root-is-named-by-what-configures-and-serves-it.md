@@ -16,7 +16,7 @@ visitors and stays behind.**
 The docroot DDEV serves below `/var/www/html` stands with it, because that is
 the path the session that reported this had in front of it.
 
-[`D-KNW-026`](knw-026-the-one-off-script-rule-is-owed-the-place-it-does-not-name.md)
+[`D-KNW-026`](knw-026-the-one-off-script-rule-needs-the-place-it-does-not-name.md)
 queued the lookup rather than wrote the sentence. Where a Composer
 installation's document root is and what DDEV serves are questions no read of
 this repository answers. This is what the lookup returned, and it moved the
@@ -25,7 +25,7 @@ sentence.
 ## Evidence
 
 - The default is `public`. `typo3/cms-composer-installers` v5.0.2, the version
-  every Composer installation on this machine has locked, carries
+  every Composer installation on this machine has locked, has
   `'web-dir' => 'public'` in `Config::$defaultConfig`. It merges
   `extra.typo3/cms` from the root package over it, and resets a `web-dir`
   outside the Composer root back to the default with a caveat. Where the root
@@ -70,7 +70,7 @@ sentence.
 - Both reasons stand rather than one. A file that goes out to visitors is what
   separates the document root from every other wrong place. A file that outlives
   the run is what also covers the project root above it, which is where the
-  reported file actually went. It is what the deployed tree carries afterwards.
+  reported file actually went. It is what the deployed tree has afterwards.
 - The setting names the directory and not a path, so a project whose `web-dir`
   is elsewhere reads the sentence correctly. The container path stands too,
   because that is what a session at work through DDEV sees.
@@ -81,7 +81,7 @@ sentence.
   `webroot`; `one-off script` was already there. Those are the words of a
   session about to write the file, rather than of one that asks where files go.
 - The introspection half stays where it landed. `feedback/2026-08-01-003933`
-  owns it, and
+  covers it, and
   [`D-SKL-004`](../task-skills/skl-004-a-question-no-lookup-settles-is-read-from-the-installed-source.md)
   puts it in `skills/base.md` rather than in this corpus. So the two sentences
   are in one place each and neither stands twice.
@@ -98,7 +98,7 @@ sentence.
 ## Wrong if
 
 - A session gets the clause and writes into the document root anyway. That is
-  step 4 and a rewrite, not a placement — carried over from
+  step 4 and a rewrite, not a placement — taken over from
   `D-KNW-026`.
 - DDEV no longer mounts the project at `/var/www/html`, or its TYPO3 project
   type no longer defaults the docroot to `public`. Both had their read at

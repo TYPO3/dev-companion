@@ -27,10 +27,10 @@ The requirements of the same name are in
 - [`D-FBK-026`][D-FBK-026] — The ladder needs an outcome that builds something · 2026-08-03
 - [`D-FBK-027`][D-FBK-027] — The server builds what costs its caller round trips · 2026-08-03
 - [`D-FBK-038`][D-FBK-038] — What decides a breaking removal is the caller, not the marker · 2026-08-03
-- [`D-FBK-039`][D-FBK-039] — A mangled name is rewritten once, and the comparison carries the rest · 2026-08-03
+- [`D-FBK-039`][D-FBK-039] — A mangled name is rewritten once, and the comparison has the rest · 2026-08-03
 - [`D-FBK-040`][D-FBK-040] — A card a judgement folds into another goes with it · 2026-08-03
 - [`D-FBK-011`][D-FBK-011] — The suite checks what one branch can be right about · 2026-08-02
-- [`D-FBK-012`][D-FBK-012] — The queue comes first, and the sighting hands over one · 2026-08-02
+- [`D-FBK-012`][D-FBK-012] — The queue comes first, and the sighting gives one · 2026-08-02
 - [`D-FBK-013`][D-FBK-013] — An empty queue is a state, not a failure · 2026-08-02
 - [`D-FBK-014`][D-FBK-014] — Every stage is a directory, and closing is none · 2026-08-02
 - [`D-FBK-015`][D-FBK-015] — A priority is a class, and the stamp is the rest · 2026-08-02
@@ -71,10 +71,10 @@ The requirements of the same name are in
 [D-FBK-026]: fbk-026-the-ladder-needs-an-outcome-that-builds-something.md
 [D-FBK-027]: fbk-027-the-server-builds-what-costs-its-caller-round-trips.md
 [D-FBK-038]: fbk-038-what-decides-a-breaking-removal-is-the-caller-not-the-marker.md
-[D-FBK-039]: fbk-039-a-mangled-name-is-rewritten-once-and-the-comparison-carries-the-rest.md
+[D-FBK-039]: fbk-039-a-mangled-name-is-rewritten-once-and-the-comparison-has-the-rest.md
 [D-FBK-040]: fbk-040-a-card-a-judgement-folds-into-another-goes-with-it.md
 [D-FBK-011]: fbk-011-the-suite-checks-what-one-branch-can-be-right-about.md
-[D-FBK-012]: fbk-012-the-queue-comes-first-and-the-sighting-hands-over-one.md
+[D-FBK-012]: fbk-012-the-queue-comes-first-and-the-sighting-gives-one.md
 [D-FBK-013]: fbk-013-an-empty-queue-is-a-state-not-a-failure.md
 [D-FBK-014]: fbk-014-every-stage-is-a-directory-and-closing-is-none.md
 [D-FBK-015]: fbk-015-a-priority-is-a-class-and-the-stamp-is-the-rest.md
@@ -99,11 +99,11 @@ The requirements of the same name are in
 - [`D-FBK-037`][D-FBK-037] — API stability is worth a lookup and git state is not · 2026-08-03 → D-FBK-038
 - [`D-FBK-022`][D-FBK-022] — A feedback brings its card in the commit that brings it in · 2026-08-02 → D-FBK-045
 - [`D-FBK-005`][D-FBK-005] — The queue is worked before the pile is sighted · 2026-08-01 → D-FBK-012
-- [`D-FBK-010`][D-FBK-010] — `main` carries the state and the branch carries the work · 2026-08-01
+- [`D-FBK-010`][D-FBK-010] — `main` has the state and the branch has the work · 2026-08-01
 - [`D-FBK-003`][D-FBK-003] — A session is handed one todo, not the file · 2026-07-31 → D-FBK-002
 
 [D-FBK-037]: fbk-037-api-stability-is-worth-a-lookup-and-git-state-is-not.md
 [D-FBK-022]: fbk-022-a-feedback-brings-its-card-in-the-commit-that-brings-it-in.md
 [D-FBK-005]: fbk-005-the-queue-is-worked-before-the-pile-is-sighted.md
-[D-FBK-010]: fbk-010-main-carries-the-state-and-the-branch-carries-the-work.md
+[D-FBK-010]: fbk-010-main-has-the-state-and-the-branch-has-the-work.md
 [D-FBK-003]: fbk-003-a-session-is-handed-one-todo-not-the-file.md

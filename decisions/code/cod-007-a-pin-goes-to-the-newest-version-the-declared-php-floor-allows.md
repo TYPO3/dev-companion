@@ -11,8 +11,8 @@ coveredBy: []
 **Every version pinned here goes to the newest release this package's declared
 PHP floor allows, which is the current major wherever the floor permits one.**
 
-This is `R-COD-004` carried out the day somebody wrote it. It is the reading
-that rule asks for rather than a number anybody may keep.
+This is `R-COD-004` done the day somebody wrote it. It is the reading that rule
+asks for rather than a number anybody may keep.
 
 ## Evidence
 
@@ -33,7 +33,7 @@ that rule asks for rather than a number anybody may keep.
 - The session read the release notes of the raised majors against what these two
   workflows do. `checkout` 7.0.0 refuses a fork's head on `pull_request_target`
   and `workflow_run`, and neither event appears here. `setup-node` 5.0.0 caches
-  by itself where `package.json` carries a `packageManager` field, and this
+  by itself where `package.json` has a `packageManager` field, and this
   repository has no `package.json` at all. `upload-pages-artifact` 4.0.0 stopped
   to put dotfiles in the artifact.
 
@@ -51,15 +51,15 @@ that rule asks for rather than a number anybody may keep.
   floor and not the rule. When the floor moves, the pin moves with it to
   whatever is newest under the new one.
 - `composer update` against the constraints as they stand takes the patch
-  levels, so the lock file carries them and no constraint moves.
+  levels, so the lock file has them and no constraint moves.
 - `coveredBy: []`. What checks the raise is the two workflows themselves on the
   next push. What checks the PHPUnit line is the 8.2 leg of the matrix.
 
 ## Assumed
 
-- That the rendered site carries no dotfile the deployment needs. Nobody read
-  it. The render needs the theme from the network, and the artifact the next
-  deployment uploads is where the answer is cheapest.
+- That the rendered site has no dotfile the deployment needs. Nobody read it.
+  The render needs the theme from the network, and the artifact the next
+  deployment uploads is where the answer is least.
 - That a green run on `ubuntu-latest` says nothing about a self-hosted runner,
   which `checkout` 5.0.0 requires at 2.327.1 or newer. This repository has none.
 
@@ -80,7 +80,7 @@ that rule asks for rather than a number anybody may keep.
 ## Since then
 
 - Read on 2026-08-29, the day of its write. The floor was the right measure and
-  the pin was not. A constraint carries more than one major. So the newest the
-  floor allows is a resolution per PHP version rather than one number for all of
-  them. `phpunit/phpunit` is `^11.5 || ^12.5 || ^13.0` since, and `D-COD-008`
-  carries what the session measured and what the matrix does with it.
+  the pin was not. A constraint has more than one major. So the newest the floor
+  allows is a resolution per PHP version rather than one number for all of them.
+  `phpunit/phpunit` is `^11.5 || ^12.5 || ^13.0` since, and `D-COD-008` has what
+  the session measured and what the matrix does with it.

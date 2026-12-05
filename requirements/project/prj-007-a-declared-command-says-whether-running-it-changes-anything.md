@@ -11,8 +11,8 @@ testedBy:
 
 # R-PRJ-007 — A declared command says whether running it changes anything
 
-**Every command the project answer lists carries the body of its declaration and
-what a run of that body does to the sources.**
+**Every command the project answer lists contains the body of its declaration
+and what a run of that body does to the sources.**
 
 That is a check, which hands the code back as it was; a change, which rewrites
 something; or unknown, where the body does not say.
@@ -30,7 +30,7 @@ that code writes. Nor is a check a promise that nothing writes. A checker may
 keep a cache of its own; what it does not do is hand the code back different.
 
 Without it, "run the ones that change nothing" is an instruction nobody can
-follow. A name does not carry the property and never will: `cgl` and `cgl:ci`
+follow. A name does not state the property and never will: `cgl` and `cgl:ci`
 are the same tool one `--dry-run` apart.
 
 ## From

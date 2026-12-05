@@ -22,7 +22,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-AUD-019`][D-AUD-019] — A lookup's description names the subjects it covers · 2026-09-17
 - [`D-AUD-018`][D-AUD-018] — Records are read and the boundary is the TCA the installation has · 2026-09-04
 - [`D-AUD-014`][D-AUD-014] — A description opens with what the caller's own route cannot do · 2026-08-27
-- [`D-AUD-015`][D-AUD-015] — What decides whether to call a tool stands in its description · 2026-08-27
+- [`D-AUD-015`][D-AUD-015] — What decides whether to call a tool is in its description · 2026-08-27
 - [`D-AUD-012`][D-AUD-012] — The second call of the entry point is an imperative · 2026-08-19
 - [`D-AUD-011`][D-AUD-011] — The instructions index the question each tool answers · 2026-08-18
 - [`D-AUD-010`][D-AUD-010] — The content model is answered and the records stay with the installation · 2026-08-12
@@ -32,14 +32,14 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-AUD-006`][D-AUD-006] — The server reports the exclusion that happened · 2026-08-04
 - [`D-AUD-007`][D-AUD-007] — The prose documents are named where a session already looks · 2026-08-04
 - [`D-AUD-004`][D-AUD-004] — Every client is offered every tool · 2026-08-02
-- [`D-AUD-003`][D-AUD-003] — The instructions carry the entry point, because the tool descriptions never arrive · 2026-07-31
+- [`D-AUD-003`][D-AUD-003] — The instructions state the entry point, because the tool descriptions never arrive · 2026-07-31
 - [`D-AUD-001`][D-AUD-001] — The outward description stays core-first until there is non-core knowledge · 2026-07-29
 
 [D-AUD-020]: audience/aud-020-how-the-core-implements-something-is-read-in-the-checkout.md
 [D-AUD-019]: audience/aud-019-a-lookups-description-names-the-subjects-it-covers.md
 [D-AUD-018]: audience/aud-018-records-are-read-and-the-boundary-is-the-tca-the-installation-has.md
 [D-AUD-014]: audience/aud-014-a-description-opens-with-what-the-callers-own-route-cannot-do.md
-[D-AUD-015]: audience/aud-015-what-decides-whether-to-call-a-tool-stands-in-its-description.md
+[D-AUD-015]: audience/aud-015-what-decides-whether-to-call-a-tool-is-in-its-description.md
 [D-AUD-012]: audience/aud-012-the-second-call-of-the-entry-point-is-an-imperative.md
 [D-AUD-011]: audience/aud-011-the-instructions-index-the-question-each-tool-answers.md
 [D-AUD-010]: audience/aud-010-the-content-model-is-answered-and-the-records-stay-with-the-installation.md
@@ -49,7 +49,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-AUD-006]: audience/aud-006-the-server-reports-the-exclusion-that-happened.md
 [D-AUD-007]: audience/aud-007-the-prose-documents-are-named-where-a-session-already-looks.md
 [D-AUD-004]: audience/aud-004-every-client-is-offered-every-tool.md
-[D-AUD-003]: audience/aud-003-the-instructions-carry-the-entry-point-because-the-tool-descriptions-never-arrive.md
+[D-AUD-003]: audience/aud-003-the-instructions-state-the-entry-point-because-the-tool-descriptions-never-arrive.md
 [D-AUD-001]: audience/aud-001-the-outward-description-stays-core-first-until-there-is-non-core-knowledge.md
 
 ### discovery
@@ -127,7 +127,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-ANS-194`][D-ANS-194] — The whole orientation stays under what Claude Code keeps in context · 2026-10-30
 - [`D-ANS-193`][D-ANS-193] — A feature task is asked for the extension that already does it · 2026-10-29
 - [`D-ANS-190`][D-ANS-190] — A PHP identifier reaches a manual changelog entry through its listing · 2026-10-28
-- [`D-ANS-191`][D-ANS-191] — What an answer owes the caller stands in the data · 2026-10-28
+- [`D-ANS-191`][D-ANS-191] — What an answer must tell the caller is in the data · 2026-10-28
 - [`D-ANS-192`][D-ANS-192] — A changelog sweep is compared with the paths the caller gives · 2026-10-28
 - [`D-ANS-185`][D-ANS-185] — A test run answer opens on the base suites · 2026-10-26
 - [`D-ANS-186`][D-ANS-186] — A document read whole answers with the scope it declares · 2026-10-26
@@ -137,7 +137,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-ANS-184`][D-ANS-184] — A notification before the session is answered by nothing · 2026-10-22
 - [`D-ANS-180`][D-ANS-180] — A backlog larger than a page is read by topic or by page · 2026-10-21
 - [`D-ANS-181`][D-ANS-181] — The stale end reads when a person last commented · 2026-10-21
-- [`D-ANS-182`][D-ANS-182] — A chain link says who owns it and which job failed it · 2026-10-21
+- [`D-ANS-182`][D-ANS-182] — A chain link says who is responsible for it and which job failed it · 2026-10-21
 - [`D-ANS-183`][D-ANS-183] — A page of several ViewHelpers answers with the one the query names · 2026-10-21
 - [`D-ANS-176`][D-ANS-176] — A PHP that lacks a required extension is refused by every call · 2026-10-11
 - [`D-ANS-177`][D-ANS-177] — A property answers from what its manual states of it · 2026-10-11
@@ -161,44 +161,44 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-ANS-158`][D-ANS-158] — A declared class, method or command is reached by its own name · 2026-09-15
 - [`D-ANS-159`][D-ANS-159] — A page is worth its title and its best heading · 2026-09-15
 - [`D-ANS-151`][D-ANS-151] — The file list on a change answer is asked for rather than sent · 2026-09-09
-- [`D-ANS-152`][D-ANS-152] — The core answer's npm entries say which dispatcher owns them · 2026-09-09
+- [`D-ANS-152`][D-ANS-152] — The core answer's npm entries say which dispatcher runs them · 2026-09-09
 - [`D-ANS-153`][D-ANS-153] — The route to prior art runs through the review server · 2026-09-09
 - [`D-ANS-154`][D-ANS-154] — A worktree precondition is a check against the directory · 2026-09-09
 - [`D-ANS-142`][D-ANS-142] — The area a word names is resolved from the extension it is the key of · 2026-09-04
 - [`D-ANS-143`][D-ANS-143] — What a tool refuses is said to the caller that sent it · 2026-09-04
 - [`D-ANS-144`][D-ANS-144] — A declared property is reached by its own name · 2026-09-04
-- [`D-ANS-145`][D-ANS-145] — The answer that hands over a command carries what a run can take · 2026-09-04
-- [`D-ANS-146`][D-ANS-146] — What a brief still owes is said before the brief · 2026-09-04
-- [`D-ANS-147`][D-ANS-147] — What a session acts on is a fact the answer carried · 2026-09-04
+- [`D-ANS-145`][D-ANS-145] — The answer that gives a command has what a run can take · 2026-09-04
+- [`D-ANS-146`][D-ANS-146] — What a brief still needs is said before the brief · 2026-09-04
+- [`D-ANS-147`][D-ANS-147] — What a session acts on is a fact the answer had · 2026-09-04
 - [`D-ANS-148`][D-ANS-148] — The project answer names a kind of file no declared command checks · 2026-09-04
 - [`D-ANS-149`][D-ANS-149] — What an extension renders is a second question from what it registers · 2026-09-04
 - [`D-ANS-150`][D-ANS-150] — A guide says which kind of work it is for · 2026-09-04
-- [`D-ANS-132`][D-ANS-132] — The domain answer carries the form a module imports · 2026-09-02
+- [`D-ANS-132`][D-ANS-132] — The domain answer has the form a module imports · 2026-09-02
 - [`D-ANS-133`][D-ANS-133] — A describe field is a file's own declaration · 2026-09-02
 - [`D-ANS-135`][D-ANS-135] — The reference scan is asked for the resources an answer names · 2026-09-02
 - [`D-ANS-136`][D-ANS-136] — The Fluid namespace source is chosen by the installed version · 2026-09-02
 - [`D-ANS-137`][D-ANS-137] — Three argument names meant two things each · 2026-09-02
 - [`D-ANS-138`][D-ANS-138] — The hint corpus dilutes its outliers as it grows · 2026-09-02
-- [`D-ANS-139`][D-ANS-139] — Three tools hand over less than they read · 2026-09-02
-- [`D-ANS-140`][D-ANS-140] — A kind of work names the procedure it owes · 2026-09-02
+- [`D-ANS-139`][D-ANS-139] — Three tools give less than they read · 2026-09-02
+- [`D-ANS-140`][D-ANS-140] — A kind of work names the procedure it requires · 2026-09-02
 - [`D-ANS-141`][D-ANS-141] — A distribution is one call rather than one per value · 2026-09-02
 - [`D-ANS-127`][D-ANS-127] — Knowledge that yields a judgement is delivered where the work finishes · 2026-09-01
-- [`D-ANS-128`][D-ANS-128] — An answer's index buys recovery and its foot is read last · 2026-09-01
+- [`D-ANS-128`][D-ANS-128] — An answer's index gives recovery and its foot is read last · 2026-09-01
 - [`D-ANS-129`][D-ANS-129] — A list in an answer names the call it raises · 2026-09-01
-- [`D-ANS-130`][D-ANS-130] — A hint answer says how much of the question it carries · 2026-09-01
+- [`D-ANS-130`][D-ANS-130] — A hint answer says how much of the question it has · 2026-09-01
 - [`D-ANS-131`][D-ANS-131] — An icon answer says whose picture the identifier already is · 2026-09-01
 - [`D-ANS-134`][D-ANS-134] — Static label references warn and never hide a resource · 2026-09-01
 - [`D-ANS-126`][D-ANS-126] — The runnable form of a declared command is a field · 2026-08-28
 - [`D-ANS-114`][D-ANS-114] — A page read whole names the hints it declares · 2026-08-27
-- [`D-ANS-115`][D-ANS-115] — A phrasing a requirement rests on is carried by the hint's own vocabulary · 2026-08-27
+- [`D-ANS-115`][D-ANS-115] — A phrasing a requirement rests on is given by the hint's own vocabulary · 2026-08-27
 - [`D-ANS-116`][D-ANS-116] — A duplicate check reads the recent end of the backlog · 2026-08-27
-- [`D-ANS-117`][D-ANS-117] — The commit draft names the workflow that owns the commit · 2026-08-27
+- [`D-ANS-117`][D-ANS-117] — The commit draft names the workflow that covers the commit · 2026-08-27
 - [`D-ANS-118`][D-ANS-118] — A permalink identifier is resolved from the inventories the manual lookup already reads · 2026-08-27
 - [`D-ANS-119`][D-ANS-119] — A permalink identifier is every inventory name that is not a page · 2026-08-27
 - [`D-ANS-120`][D-ANS-120] — A manual is reached by a listed shortcode or by a core package name · 2026-08-27
-- [`D-ANS-121`][D-ANS-121] — A change answer says whether its patch set carries conflict markers · 2026-08-27
+- [`D-ANS-121`][D-ANS-121] — A change answer says whether its patch set has conflict markers · 2026-08-27
 - [`D-ANS-122`][D-ANS-122] — A backlog row says whether the code its report cites is still there · 2026-08-27
-- [`D-ANS-123`][D-ANS-123] — An issue answer carries the issues its prose cites · 2026-08-27
+- [`D-ANS-123`][D-ANS-123] — An issue answer has the issues its prose cites · 2026-08-27
 - [`D-ANS-124`][D-ANS-124] — A first-hit assertion rests on the hint's own vocabulary · 2026-08-27
 - [`D-ANS-125`][D-ANS-125] — One reviews field means the changes the review server has · 2026-08-27
 - [`D-ANS-110`][D-ANS-110] — A changelog miss with no re-query names the manual and the rules · 2026-08-26
@@ -216,7 +216,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-ANS-100`][D-ANS-100] — The review server is searched by words and by path · 2026-08-24
 - [`D-ANS-101`][D-ANS-101] — A concentrated search is more than one match · 2026-08-24
 - [`D-ANS-102`][D-ANS-102] — The project answer says whether the installed tree matches the lock · 2026-08-24
-- [`D-ANS-103`][D-ANS-103] — An id an answer names carries the URL that reaches it · 2026-08-24
+- [`D-ANS-103`][D-ANS-103] — An id an answer names has the URL that reaches it · 2026-08-24
 - [`D-ANS-104`][D-ANS-104] — The maintained release lines are placed where a task names a branch · 2026-08-24
 - [`D-ANS-096`][D-ANS-096] — An outside source is read in the form it publishes · 2026-08-23
 - [`D-ANS-091`][D-ANS-091] — The project answer leaves the second call to the instructions · 2026-08-21
@@ -224,7 +224,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-ANS-093`][D-ANS-093] — A major's deprecations come back in one call · 2026-08-21
 - [`D-ANS-094`][D-ANS-094] — A change answer names the relation chain the change sits in · 2026-08-21
 - [`D-ANS-095`][D-ANS-095] — A flex field is answered with the data structure the installation resolves · 2026-08-21
-- [`D-ANS-086`][D-ANS-086] — The project answer carries the bound that stops a command · 2026-08-19
+- [`D-ANS-086`][D-ANS-086] — The project answer has the bound that stops a command · 2026-08-19
 - [`D-ANS-087`][D-ANS-087] — The project answer stays whole because a call is what costs · 2026-08-19
 - [`D-ANS-088`][D-ANS-088] — The orientation answer is asked for by section · 2026-08-19
 - [`D-ANS-089`][D-ANS-089] — A person is a filter on the backlog · 2026-08-19
@@ -233,9 +233,9 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-ANS-084`][D-ANS-084] — A curated phrase crosses the domain gate · 2026-08-18
 - [`D-ANS-085`][D-ANS-085] — The project answer is read from the repository's own files · 2026-08-18
 - [`D-ANS-083`][D-ANS-083] — The unsupported answer is the whole diagnostic · 2026-08-17
-- [`D-ANS-079`][D-ANS-079] — A change answer carries its votes and its comments · 2026-08-14
+- [`D-ANS-079`][D-ANS-079] — A change answer has its votes and its comments · 2026-08-14
 - [`D-ANS-080`][D-ANS-080] — A change answer names the siblings that share its Change-Id · 2026-08-14
-- [`D-ANS-077`][D-ANS-077] — The module answer carries the resolved navigation component and each module's routes · 2026-08-12
+- [`D-ANS-077`][D-ANS-077] — The module answer has the resolved navigation component and each module's routes · 2026-08-12
 - [`D-ANS-078`][D-ANS-078] — The icon lookup validates a list of identifiers in one call · 2026-08-12
 - [`D-ANS-074`][D-ANS-074] — A path-narrowed suite list names what it withheld · 2026-08-11
 - [`D-ANS-075`][D-ANS-075] — The hint index is ordered by the rank the matcher already computed · 2026-08-11
@@ -243,12 +243,12 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-ANS-071`][D-ANS-071] — The environment answer names the project and what its files serve · 2026-08-10
 - [`D-ANS-072`][D-ANS-072] — A tool description says which questions it takes · 2026-08-10
 - [`D-ANS-073`][D-ANS-073] — What can take a patch and where this one goes are two readings · 2026-08-10
-- [`D-ANS-068`][D-ANS-068] — A change answer carries the ref that fetches the patch set · 2026-08-09
+- [`D-ANS-068`][D-ANS-068] — A change answer has the ref that fetches the patch set · 2026-08-09
 - [`D-ANS-070`][D-ANS-070] — A document is handed over by the call that reads it · 2026-08-09
 - [`D-ANS-064`][D-ANS-064] — An issue answer contains what a triage needs · 2026-08-08
 - [`D-ANS-065`][D-ANS-065] — The manual index is the inventory each manual publishes · 2026-08-08
 - [`D-ANS-066`][D-ANS-066] — One handle serves every read of one Fetch · 2026-08-08
-- [`D-ANS-069`][D-ANS-069] — A backlog row carries the review server and not the journal · 2026-08-08
+- [`D-ANS-069`][D-ANS-069] — A backlog row has the review server and not the journal · 2026-08-08
 - [`D-ANS-060`][D-ANS-060] — A bare word in `appliesTo` reaches a path segment · 2026-08-07
 - [`D-ANS-061`][D-ANS-061] — An answer that names a document hands it over · 2026-08-07
 - [`D-ANS-062`][D-ANS-062] — An anonymous read cannot tell a restricted change from an absent one · 2026-08-07
@@ -262,20 +262,20 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-ANS-048`][D-ANS-048] — A tool declares what can answer it, and both readers render that · 2026-08-04
 - [`D-ANS-049`][D-ANS-049] — An answer from outside is cached where the caller cannot change it · 2026-08-04
 - [`D-ANS-050`][D-ANS-050] — A curated needle matches the word it is · 2026-08-04
-- [`D-ANS-051`][D-ANS-051] — A manual result carries how much of the question it covers · 2026-08-04
+- [`D-ANS-051`][D-ANS-051] — A manual result has how much of the question it covers · 2026-08-04
 - [`D-ANS-052`][D-ANS-052] — The configuration lookup answers for the installation as it stands · 2026-08-04
 - [`D-ANS-053`][D-ANS-053] — A rejected call names the argument that was not understood · 2026-08-04
 - [`D-ANS-033`][D-ANS-033] — The review server is read anonymously · 2026-08-03
-- [`D-ANS-035`][D-ANS-035] — The matcher entry is owed to what the changelog tag claims · 2026-08-03
+- [`D-ANS-035`][D-ANS-035] — The matcher entry follows what the changelog tag claims · 2026-08-03
 - [`D-ANS-036`][D-ANS-036] — A query in Fluid tags is searched in the book for them · 2026-08-03
-- [`D-ANS-037`][D-ANS-037] — A compound rule query is owed the section its score prefers · 2026-08-03
+- [`D-ANS-037`][D-ANS-037] — A compound rule query gets the section its score prefers · 2026-08-03
 - [`D-ANS-038`][D-ANS-038] — The tracker is searched by words as well as read by number · 2026-08-03
 - [`D-ANS-039`][D-ANS-039] — The Extbase fork is delivered by the content-element intent · 2026-08-03
 - [`D-ANS-040`][D-ANS-040] — A boundary guard is asked with a query that clears the floor · 2026-08-03
-- [`D-ANS-041`][D-ANS-041] — The changelog title is read where the file names carry nothing · 2026-08-03
+- [`D-ANS-041`][D-ANS-041] — The changelog title is read where the file names have nothing · 2026-08-03
 - [`D-ANS-042`][D-ANS-042] — An identifier reaches the changelog entries whose body names it · 2026-08-03
 - [`D-ANS-043`][D-ANS-043] — A miss is answered in data · 2026-08-03
-- [`D-ANS-044`][D-ANS-044] — The environment answer carries the lifecycle it declares · 2026-08-03
+- [`D-ANS-044`][D-ANS-044] — The environment answer has the lifecycle it declares · 2026-08-03
 - [`D-ANS-045`][D-ANS-045] — The Classes section reports every directory below it · 2026-08-03
 - [`D-ANS-046`][D-ANS-046] — A manual result covers the question it is returned for · 2026-08-03
 - [`D-ANS-047`][D-ANS-047] — A word behind a namespace prefix is searched as itself · 2026-08-03
@@ -298,7 +298,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-ANS-021`][D-ANS-021] — The manual lookup says why a short query ranks better · 2026-08-02
 - [`D-ANS-022`][D-ANS-022] — The matcher takes a hyphenated compound apart, measured over the corpus first · 2026-08-02
 - [`D-ANS-024`][D-ANS-024] — A rule reaches only the task that already names its subject · 2026-08-02
-- [`D-ANS-025`][D-ANS-025] — A query a hint carries whole is not diluted out of it · 2026-08-02
+- [`D-ANS-025`][D-ANS-025] — A query a hint has whole is not diluted out of it · 2026-08-02
 - [`D-ANS-026`][D-ANS-026] — The ViewHelper reference is indexed · 2026-08-02
 - [`D-ANS-028`][D-ANS-028] — A two-letter query word is searched for · 2026-08-02
 - [`D-ANS-029`][D-ANS-029] — The scanner matcher is stated on the route a removal takes · 2026-08-02
@@ -316,7 +316,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-ANS-194]: answers/ans-194-the-whole-orientation-stays-under-what-claude-code-keeps-in-context.md
 [D-ANS-193]: answers/ans-193-a-feature-task-is-asked-for-the-extension-that-already-does-it.md
 [D-ANS-190]: answers/ans-190-a-php-identifier-reaches-a-manual-changelog-entry-through-its-listing.md
-[D-ANS-191]: answers/ans-191-what-an-answer-owes-the-caller-stands-in-the-data.md
+[D-ANS-191]: answers/ans-191-what-an-answer-must-tell-the-caller-is-in-the-data.md
 [D-ANS-192]: answers/ans-192-a-changelog-sweep-is-compared-with-the-paths-the-caller-gives.md
 [D-ANS-185]: answers/ans-185-a-test-run-answer-opens-on-the-base-suites.md
 [D-ANS-186]: answers/ans-186-a-document-read-whole-answers-with-the-scope-it-declares.md
@@ -326,7 +326,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-ANS-184]: answers/ans-184-a-notification-before-the-session-is-answered-by-nothing.md
 [D-ANS-180]: answers/ans-180-a-backlog-larger-than-a-page-is-read-by-topic-or-by-page.md
 [D-ANS-181]: answers/ans-181-the-stale-end-reads-when-a-person-last-commented.md
-[D-ANS-182]: answers/ans-182-a-chain-link-says-who-owns-it-and-which-job-failed-it.md
+[D-ANS-182]: answers/ans-182-a-chain-link-says-who-is-responsible-for-it-and-which-job-failed-it.md
 [D-ANS-183]: answers/ans-183-a-page-of-several-viewhelpers-answers-with-the-one-the-query-names.md
 [D-ANS-176]: answers/ans-176-a-php-that-lacks-a-required-extension-is-refused-by-every-call.md
 [D-ANS-177]: answers/ans-177-a-property-answers-from-what-its-manual-states-of-it.md
@@ -350,44 +350,44 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-ANS-158]: answers/ans-158-a-declared-class-method-or-command-is-reached-by-its-own-name.md
 [D-ANS-159]: answers/ans-159-a-page-is-worth-its-title-and-its-best-heading.md
 [D-ANS-151]: answers/ans-151-the-file-list-on-a-change-answer-is-asked-for-rather-than-sent.md
-[D-ANS-152]: answers/ans-152-the-core-answers-npm-entries-say-which-dispatcher-owns-them.md
+[D-ANS-152]: answers/ans-152-the-core-answers-npm-entries-say-which-dispatcher-runs-them.md
 [D-ANS-153]: answers/ans-153-the-route-to-prior-art-runs-through-the-review-server.md
 [D-ANS-154]: answers/ans-154-a-worktree-precondition-is-a-check-against-the-directory.md
 [D-ANS-142]: answers/ans-142-the-area-a-word-names-is-resolved-from-the-extension-it-is-the-key-of.md
 [D-ANS-143]: answers/ans-143-what-a-tool-refuses-is-said-to-the-caller-that-sent-it.md
 [D-ANS-144]: answers/ans-144-a-declared-property-is-reached-by-its-own-name.md
-[D-ANS-145]: answers/ans-145-the-answer-that-hands-over-a-command-carries-what-a-run-can-take.md
-[D-ANS-146]: answers/ans-146-what-a-brief-still-owes-is-said-before-the-brief.md
-[D-ANS-147]: answers/ans-147-what-a-session-acts-on-is-a-fact-the-answer-carried.md
+[D-ANS-145]: answers/ans-145-the-answer-that-gives-a-command-has-what-a-run-can-take.md
+[D-ANS-146]: answers/ans-146-what-a-brief-still-needs-is-said-before-the-brief.md
+[D-ANS-147]: answers/ans-147-what-a-session-acts-on-is-a-fact-the-answer-had.md
 [D-ANS-148]: answers/ans-148-the-project-answer-names-a-kind-of-file-no-declared-command-checks.md
 [D-ANS-149]: answers/ans-149-what-an-extension-renders-is-a-second-question-from-what-it-registers.md
 [D-ANS-150]: answers/ans-150-a-guide-says-which-kind-of-work-it-is-for.md
-[D-ANS-132]: answers/ans-132-the-domain-answer-carries-the-form-a-module-imports.md
+[D-ANS-132]: answers/ans-132-the-domain-answer-has-the-form-a-module-imports.md
 [D-ANS-133]: answers/ans-133-a-describe-field-is-a-files-own-declaration.md
 [D-ANS-135]: answers/ans-135-the-reference-scan-is-asked-for-the-resources-an-answer-names.md
 [D-ANS-136]: answers/ans-136-the-fluid-namespace-source-is-chosen-by-the-installed-version.md
 [D-ANS-137]: answers/ans-137-three-argument-names-meant-two-things-each.md
 [D-ANS-138]: answers/ans-138-the-hint-corpus-dilutes-its-outliers-as-it-grows.md
-[D-ANS-139]: answers/ans-139-three-tools-hand-over-less-than-they-read.md
-[D-ANS-140]: answers/ans-140-a-kind-of-work-names-the-procedure-it-owes.md
+[D-ANS-139]: answers/ans-139-three-tools-give-less-than-they-read.md
+[D-ANS-140]: answers/ans-140-a-kind-of-work-names-the-procedure-it-requires.md
 [D-ANS-141]: answers/ans-141-a-distribution-is-one-call-rather-than-one-per-value.md
 [D-ANS-127]: answers/ans-127-knowledge-that-yields-a-judgement-is-delivered-where-the-work-finishes.md
-[D-ANS-128]: answers/ans-128-an-answers-index-buys-recovery-and-its-foot-is-read-last.md
+[D-ANS-128]: answers/ans-128-an-answers-index-gives-recovery-and-its-foot-is-read-last.md
 [D-ANS-129]: answers/ans-129-a-list-in-an-answer-names-the-call-it-raises.md
-[D-ANS-130]: answers/ans-130-a-hint-answer-says-how-much-of-the-question-it-carries.md
+[D-ANS-130]: answers/ans-130-a-hint-answer-says-how-much-of-the-question-it-has.md
 [D-ANS-131]: answers/ans-131-an-icon-answer-says-whose-picture-the-identifier-already-is.md
 [D-ANS-134]: answers/ans-134-static-label-references-warn-and-never-hide-a-resource.md
 [D-ANS-126]: answers/ans-126-the-runnable-form-of-a-declared-command-is-a-field.md
 [D-ANS-114]: answers/ans-114-a-page-read-whole-names-the-hints-it-declares.md
-[D-ANS-115]: answers/ans-115-a-phrasing-a-requirement-rests-on-is-carried-by-the-hints-own-vocabulary.md
+[D-ANS-115]: answers/ans-115-a-phrasing-a-requirement-rests-on-is-given-by-the-hints-own-vocabulary.md
 [D-ANS-116]: answers/ans-116-a-duplicate-check-reads-the-recent-end-of-the-backlog.md
-[D-ANS-117]: answers/ans-117-the-commit-draft-names-the-workflow-that-owns-the-commit.md
+[D-ANS-117]: answers/ans-117-the-commit-draft-names-the-workflow-that-covers-the-commit.md
 [D-ANS-118]: answers/ans-118-a-permalink-identifier-is-resolved-from-the-inventories-the-manual-lookup-already-reads.md
 [D-ANS-119]: answers/ans-119-a-permalink-identifier-is-every-inventory-name-that-is-not-a-page.md
 [D-ANS-120]: answers/ans-120-a-manual-is-reached-by-a-listed-shortcode-or-by-a-core-package-name.md
-[D-ANS-121]: answers/ans-121-a-change-answer-says-whether-its-patch-set-carries-conflict-markers.md
+[D-ANS-121]: answers/ans-121-a-change-answer-says-whether-its-patch-set-has-conflict-markers.md
 [D-ANS-122]: answers/ans-122-a-backlog-row-says-whether-the-code-its-report-cites-is-still-there.md
-[D-ANS-123]: answers/ans-123-an-issue-answer-carries-the-issues-its-prose-cites.md
+[D-ANS-123]: answers/ans-123-an-issue-answer-has-the-issues-its-prose-cites.md
 [D-ANS-124]: answers/ans-124-a-first-hit-assertion-rests-on-the-hints-own-vocabulary.md
 [D-ANS-125]: answers/ans-125-one-reviews-field-means-the-changes-the-review-server-has.md
 [D-ANS-110]: answers/ans-110-a-changelog-miss-with-no-re-query-names-the-manual-and-the-rules.md
@@ -405,7 +405,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-ANS-100]: answers/ans-100-the-review-server-is-searched-by-words-and-by-path.md
 [D-ANS-101]: answers/ans-101-a-concentrated-search-is-more-than-one-match.md
 [D-ANS-102]: answers/ans-102-the-project-answer-says-whether-the-installed-tree-matches-the-lock.md
-[D-ANS-103]: answers/ans-103-an-id-an-answer-names-carries-the-url-that-reaches-it.md
+[D-ANS-103]: answers/ans-103-an-id-an-answer-names-has-the-url-that-reaches-it.md
 [D-ANS-104]: answers/ans-104-the-maintained-release-lines-are-placed-where-a-task-names-a-branch.md
 [D-ANS-096]: answers/ans-096-an-outside-source-is-read-in-the-form-it-publishes.md
 [D-ANS-091]: answers/ans-091-the-project-answer-leaves-the-second-call-to-the-instructions.md
@@ -413,7 +413,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-ANS-093]: answers/ans-093-a-majors-deprecations-come-back-in-one-call.md
 [D-ANS-094]: answers/ans-094-a-change-answer-names-the-relation-chain-the-change-sits-in.md
 [D-ANS-095]: answers/ans-095-a-flex-field-is-answered-with-the-data-structure-the-installation-resolves.md
-[D-ANS-086]: answers/ans-086-the-project-answer-carries-the-bound-that-stops-a-command.md
+[D-ANS-086]: answers/ans-086-the-project-answer-has-the-bound-that-stops-a-command.md
 [D-ANS-087]: answers/ans-087-the-project-answer-stays-whole-because-a-call-is-what-costs.md
 [D-ANS-088]: answers/ans-088-the-orientation-answer-is-asked-for-by-section.md
 [D-ANS-089]: answers/ans-089-a-person-is-a-filter-on-the-backlog.md
@@ -422,9 +422,9 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-ANS-084]: answers/ans-084-a-curated-phrase-crosses-the-domain-gate.md
 [D-ANS-085]: answers/ans-085-the-project-answer-is-read-from-the-repositorys-own-files.md
 [D-ANS-083]: answers/ans-083-the-unsupported-answer-is-the-whole-diagnostic.md
-[D-ANS-079]: answers/ans-079-a-change-answer-carries-its-votes-and-its-comments.md
+[D-ANS-079]: answers/ans-079-a-change-answer-has-its-votes-and-its-comments.md
 [D-ANS-080]: answers/ans-080-a-change-answer-names-the-siblings-that-share-its-change-id.md
-[D-ANS-077]: answers/ans-077-the-module-answer-carries-the-resolved-navigation-component-and-each-modules-routes.md
+[D-ANS-077]: answers/ans-077-the-module-answer-has-the-resolved-navigation-component-and-each-modules-routes.md
 [D-ANS-078]: answers/ans-078-the-icon-lookup-validates-a-list-of-identifiers-in-one-call.md
 [D-ANS-074]: answers/ans-074-a-path-narrowed-suite-list-names-what-it-withheld.md
 [D-ANS-075]: answers/ans-075-the-hint-index-is-ordered-by-the-rank-the-matcher-already-computed.md
@@ -432,12 +432,12 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-ANS-071]: answers/ans-071-the-environment-answer-names-the-project-and-what-its-files-serve.md
 [D-ANS-072]: answers/ans-072-a-tool-description-says-which-questions-it-takes.md
 [D-ANS-073]: answers/ans-073-what-can-take-a-patch-and-where-this-one-goes-are-two-readings.md
-[D-ANS-068]: answers/ans-068-a-change-answer-carries-the-ref-that-fetches-the-patch-set.md
+[D-ANS-068]: answers/ans-068-a-change-answer-has-the-ref-that-fetches-the-patch-set.md
 [D-ANS-070]: answers/ans-070-a-document-is-handed-over-by-the-call-that-reads-it.md
 [D-ANS-064]: answers/ans-064-an-issue-answer-contains-what-a-triage-needs.md
 [D-ANS-065]: answers/ans-065-the-manual-index-is-the-inventory-each-manual-publishes.md
 [D-ANS-066]: answers/ans-066-one-handle-serves-every-read-of-one-fetch.md
-[D-ANS-069]: answers/ans-069-a-backlog-row-carries-the-review-server-and-not-the-journal.md
+[D-ANS-069]: answers/ans-069-a-backlog-row-has-the-review-server-and-not-the-journal.md
 [D-ANS-060]: answers/ans-060-a-bare-word-in-appliesto-reaches-a-path-segment.md
 [D-ANS-061]: answers/ans-061-an-answer-that-names-a-document-hands-it-over.md
 [D-ANS-062]: answers/ans-062-an-anonymous-read-cannot-tell-a-restricted-change-from-an-absent-one.md
@@ -451,20 +451,20 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-ANS-048]: answers/ans-048-a-tool-declares-what-can-answer-it-and-both-readers-render-that.md
 [D-ANS-049]: answers/ans-049-an-answer-from-outside-is-cached-where-the-caller-cannot-change-it.md
 [D-ANS-050]: answers/ans-050-a-curated-needle-matches-the-word-it-is.md
-[D-ANS-051]: answers/ans-051-a-manual-result-carries-how-much-of-the-question-it-covers.md
+[D-ANS-051]: answers/ans-051-a-manual-result-has-how-much-of-the-question-it-covers.md
 [D-ANS-052]: answers/ans-052-the-configuration-lookup-answers-for-the-installation-as-it-stands.md
 [D-ANS-053]: answers/ans-053-a-rejected-call-names-the-argument-that-was-not-understood.md
 [D-ANS-033]: answers/ans-033-the-review-server-is-read-anonymously.md
-[D-ANS-035]: answers/ans-035-the-matcher-entry-is-owed-to-what-the-changelog-tag-claims.md
+[D-ANS-035]: answers/ans-035-the-matcher-entry-follows-what-the-changelog-tag-claims.md
 [D-ANS-036]: answers/ans-036-a-query-in-fluid-tags-is-searched-in-the-book-for-them.md
-[D-ANS-037]: answers/ans-037-a-compound-rule-query-is-owed-the-section-its-score-prefers.md
+[D-ANS-037]: answers/ans-037-a-compound-rule-query-gets-the-section-its-score-prefers.md
 [D-ANS-038]: answers/ans-038-the-tracker-is-searched-by-words-as-well-as-read-by-number.md
 [D-ANS-039]: answers/ans-039-the-extbase-fork-is-delivered-by-the-content-element-intent.md
 [D-ANS-040]: answers/ans-040-a-boundary-guard-is-asked-with-a-query-that-clears-the-floor.md
-[D-ANS-041]: answers/ans-041-the-changelog-title-is-read-where-the-file-names-carry-nothing.md
+[D-ANS-041]: answers/ans-041-the-changelog-title-is-read-where-the-file-names-have-nothing.md
 [D-ANS-042]: answers/ans-042-an-identifier-reaches-the-changelog-entries-whose-body-names-it.md
 [D-ANS-043]: answers/ans-043-a-miss-is-answered-in-data.md
-[D-ANS-044]: answers/ans-044-the-environment-answer-carries-the-lifecycle-it-declares.md
+[D-ANS-044]: answers/ans-044-the-environment-answer-has-the-lifecycle-it-declares.md
 [D-ANS-045]: answers/ans-045-the-classes-section-reports-every-directory-below-it.md
 [D-ANS-046]: answers/ans-046-a-manual-result-covers-the-question-it-is-returned-for.md
 [D-ANS-047]: answers/ans-047-a-word-behind-a-namespace-prefix-is-searched-as-itself.md
@@ -487,7 +487,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-ANS-021]: answers/ans-021-the-manual-lookup-says-why-a-short-query-ranks-better.md
 [D-ANS-022]: answers/ans-022-the-matcher-takes-a-hyphenated-compound-apart-measured-over-the-corpus-first.md
 [D-ANS-024]: answers/ans-024-a-rule-reaches-only-the-task-that-already-names-its-subject.md
-[D-ANS-025]: answers/ans-025-a-query-a-hint-carries-whole-is-not-diluted-out-of-it.md
+[D-ANS-025]: answers/ans-025-a-query-a-hint-has-whole-is-not-diluted-out-of-it.md
 [D-ANS-026]: answers/ans-026-the-viewhelper-reference-is-indexed.md
 [D-ANS-028]: answers/ans-028-a-two-letter-query-word-is-searched-for.md
 [D-ANS-029]: answers/ans-029-the-scanner-matcher-is-stated-on-the-route-a-removal-takes.md
@@ -523,139 +523,139 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-KNW-170`][D-KNW-170] — A reply to a review thread is a section of the Gerrit workflow · 2026-10-22
 - [`D-KNW-168`][D-KNW-168] — The trusted properties are stated where a converter or a form field is written · 2026-10-21
 - [`D-KNW-169`][D-KNW-169] — The pre-commit hook reads the working directory and aborts on nothing · 2026-10-21
-- [`D-KNW-167`][D-KNW-167] — A core commit message may carry a sign-off and owes none · 2026-10-07
+- [`D-KNW-167`][D-KNW-167] — A core commit message may have a sign-off and needs none · 2026-10-07
 - [`D-KNW-161`][D-KNW-161] — Every agent trailer comes off a core draft · 2026-10-05
 - [`D-KNW-162`][D-KNW-162] — The e2e suite passes a spec through where the script does · 2026-10-05
 - [`D-KNW-163`][D-KNW-163] — A probe that counts rows takes the restrictions off · 2026-10-05
 - [`D-KNW-164`][D-KNW-164] — A speed claim is checked by counting its cause · 2026-10-05
 - [`D-KNW-165`][D-KNW-165] — A draft that moves a trailer says so · 2026-10-05
 - [`D-KNW-166`][D-KNW-166] — A changed constructor is settled on who calls it · 2026-10-05
-- [`D-KNW-160`][D-KNW-160] — What the core owes for a changed TypeScript member is stated in the corpus · 2026-09-19
+- [`D-KNW-160`][D-KNW-160] — What the core requires for a changed TypeScript member is stated in the corpus · 2026-09-19
 - [`D-KNW-157`][D-KNW-157] — A processed image is keyed twice and cleared by three actions · 2026-09-15
 - [`D-KNW-158`][D-KNW-158] — A timing probe is a page beside the rendering probe · 2026-09-15
-- [`D-KNW-159`][D-KNW-159] — A hint that names a suite carries its path · 2026-09-15
+- [`D-KNW-159`][D-KNW-159] — A hint that names a suite has its path · 2026-09-15
 - [`D-KNW-155`][D-KNW-155] — A core commit body names no count and is not limited to one paragraph · 2026-09-09
 - [`D-KNW-156`][D-KNW-156] — The symlink publisher is active on the shipped default, not on the context · 2026-09-09
 - [`D-KNW-147`][D-KNW-147] — A list of what is supported says what an unsupported key does · 2026-09-04
-- [`D-KNW-148`][D-KNW-148] — What the schema of one record type contains is a subject this server owns · 2026-09-04
-- [`D-KNW-149`][D-KNW-149] — What a changelog type owes is not the shape its entries have · 2026-09-04
-- [`D-KNW-150`][D-KNW-150] — What a site answers an error with is a subject this server owns · 2026-09-04
-- [`D-KNW-151`][D-KNW-151] — What an XML sitemap of a record table advertises is a subject this server owns · 2026-09-04
-- [`D-KNW-152`][D-KNW-152] — The showitem grammar of a record type is a subject this server owns · 2026-09-04
-- [`D-KNW-153`][D-KNW-153] — What the local webserver answers before TYPO3 is a subject this server owns · 2026-09-04
-- [`D-KNW-154`][D-KNW-154] — The fluid_styled_content hint carries the inventory a removal owes · 2026-09-04
+- [`D-KNW-148`][D-KNW-148] — What the schema of one record type contains is a subject this server covers · 2026-09-04
+- [`D-KNW-149`][D-KNW-149] — What a changelog type requires is not the shape its entries have · 2026-09-04
+- [`D-KNW-150`][D-KNW-150] — What a site answers an error with is a subject this server covers · 2026-09-04
+- [`D-KNW-151`][D-KNW-151] — What an XML sitemap of a record table advertises is a subject this server covers · 2026-09-04
+- [`D-KNW-152`][D-KNW-152] — The showitem grammar of a record type is a subject this server covers · 2026-09-04
+- [`D-KNW-153`][D-KNW-153] — What the local webserver answers before TYPO3 is a subject this server covers · 2026-09-04
+- [`D-KNW-154`][D-KNW-154] — The fluid_styled_content hint has the inventory a removal needs · 2026-09-04
 - [`D-KNW-139`][D-KNW-139] — The corpus states where an annotation is written · 2026-09-02
 - [`D-KNW-140`][D-KNW-140] — The corpus states a check the core does not run · 2026-09-02
 - [`D-KNW-141`][D-KNW-141] — The shape of a patch is stated where a patch is judged · 2026-09-02
 - [`D-KNW-142`][D-KNW-142] — A test is named for what is true rather than for the issue · 2026-09-02
 - [`D-KNW-143`][D-KNW-143] — Output a pipeline determines whole is asserted whole · 2026-09-02
 - [`D-KNW-144`][D-KNW-144] — The boundary of an authorised rework is stated where a change is made · 2026-09-02
-- [`D-KNW-145`][D-KNW-145] — A curated phrase crosses the gate whatever punctuation it carries · 2026-09-02
+- [`D-KNW-145`][D-KNW-145] — A curated phrase crosses the gate whatever punctuation it has · 2026-09-02
 - [`D-KNW-146`][D-KNW-146] — The Fluid engine is kept beside the core checkouts · 2026-09-02
 - [`D-KNW-137`][D-KNW-137] — A relaunch is a kind of work rather than a hint beside one · 2026-09-01
 - [`D-KNW-138`][D-KNW-138] — A hint names its next call in a statement · 2026-09-01
-- [`D-KNW-133`][D-KNW-133] — A guide's whenToUse names the answer it hands over · 2026-08-28
+- [`D-KNW-133`][D-KNW-133] — A guide's whenToUse names the answer it gives · 2026-08-28
 - [`D-KNW-134`][D-KNW-134] — What the functional harness does to the working directory is stated · 2026-08-28
-- [`D-KNW-135`][D-KNW-135] — A condition attribute carries its quoting and its zero · 2026-08-28
+- [`D-KNW-135`][D-KNW-135] — A condition attribute has its quoting and its zero · 2026-08-28
 - [`D-KNW-136`][D-KNW-136] — A fixture's sys_template row discards what the site's sets built · 2026-08-28
-- [`D-KNW-126`][D-KNW-126] — The syntax floor a core patch is bound by is a subject this server owns · 2026-08-27
-- [`D-KNW-127`][D-KNW-127] — How a backend web component surfaces a failed load is a subject this server owns · 2026-08-27
-- [`D-KNW-128`][D-KNW-128] — Building a link into the official documentation is a subject this server owns · 2026-08-27
-- [`D-KNW-129`][D-KNW-129] — Opening a patch set on somebody else's change is a subject this server owns · 2026-08-27
+- [`D-KNW-126`][D-KNW-126] — The syntax floor a core patch is bound by is a subject this server covers · 2026-08-27
+- [`D-KNW-127`][D-KNW-127] — How a backend web component surfaces a failed load is a subject this server covers · 2026-08-27
+- [`D-KNW-128`][D-KNW-128] — Building a link into the official documentation is a subject this server covers · 2026-08-27
+- [`D-KNW-129`][D-KNW-129] — Opening a patch set on somebody else's change is a subject this server covers · 2026-08-27
 - [`D-KNW-130`][D-KNW-130] — What the JavaScript unit layer can reach is stated in the corpus · 2026-08-27
 - [`D-KNW-131`][D-KNW-131] — The author of a change survives every amend somebody else makes · 2026-08-27
 - [`D-KNW-132`][D-KNW-132] — The changelog directory is stated where the file is written · 2026-08-27
-- [`D-KNW-118`][D-KNW-118] — How a development installation renders a package that ships no page TypoScript is a subject this server owns · 2026-08-25
+- [`D-KNW-118`][D-KNW-118] — How a development installation renders a package that ships no page TypoScript is a subject this server covers · 2026-08-25
 - [`D-KNW-119`][D-KNW-119] — The corpus tells apart the failures one usage synopsis presents alike · 2026-08-25
 - [`D-KNW-120`][D-KNW-120] — A hint that states a merge names the lookup that reads the result · 2026-08-25
-- [`D-KNW-121`][D-KNW-121] — What registering an argument costs a tag-based ViewHelper is a subject this server owns · 2026-08-25
+- [`D-KNW-121`][D-KNW-121] — What registering an argument costs a tag-based ViewHelper is a subject this server covers · 2026-08-25
 - [`D-KNW-122`][D-KNW-122] — A procedure document is routed by the evidence a task needs · 2026-08-25
 - [`D-KNW-123`][D-KNW-123] — The corpus tells a widened signature apart from a widened visibility · 2026-08-25
-- [`D-KNW-124`][D-KNW-124] — Frontend render pipeline state is a gap this server owns · 2026-08-25
-- [`D-KNW-107`][D-KNW-107] — Which side of a backend module resolves a resource path is a subject this server owns · 2026-08-24
-- [`D-KNW-108`][D-KNW-108] — Where an impexp import puts the records it writes is a subject this server owns · 2026-08-24
+- [`D-KNW-124`][D-KNW-124] — Frontend render pipeline state is a gap this server must fill · 2026-08-25
+- [`D-KNW-107`][D-KNW-107] — Which side of a backend module resolves a resource path is a subject this server covers · 2026-08-24
+- [`D-KNW-108`][D-KNW-108] — Where an impexp import puts the records it writes is a subject this server covers · 2026-08-24
 - [`D-KNW-111`][D-KNW-111] — The changelog procedure is a guide of its own · 2026-08-24
 - [`D-KNW-112`][D-KNW-112] — The invocation notes say where runTests.sh stops reading its own options · 2026-08-24
-- [`D-KNW-113`][D-KNW-113] — Reporting a core issue is a subject this server owns · 2026-08-24
-- [`D-KNW-114`][D-KNW-114] — What a core patch owes PHPStan is a subject this server owns · 2026-08-24
+- [`D-KNW-113`][D-KNW-113] — Reporting a core issue is a subject this server covers · 2026-08-24
+- [`D-KNW-114`][D-KNW-114] — What a core patch must satisfy in PHPStan is a subject this server covers · 2026-08-24
 - [`D-KNW-115`][D-KNW-115] — The key a site names its sets under is stated with the sets · 2026-08-24
-- [`D-KNW-116`][D-KNW-116] — The page object typo3 setup leaves behind is a subject this server owns · 2026-08-24
+- [`D-KNW-116`][D-KNW-116] — The page object typo3 setup leaves behind is a subject this server covers · 2026-08-24
 - [`D-KNW-117`][D-KNW-117] — The invocation notes say what one missing path costs a run · 2026-08-24
 - [`D-KNW-106`][D-KNW-106] — A hint about typo3/testing-framework is read at the line the core pins · 2026-08-23
 - [`D-KNW-105`][D-KNW-105] — The corpus states what a not-found means once a site answered · 2026-08-19
 - [`D-KNW-083`][D-KNW-083] — The shared-root collision is stated for the partial root as well · 2026-08-18
 - [`D-KNW-084`][D-KNW-084] — The corpus states which placeholder spelling a relation value survives · 2026-08-18
-- [`D-KNW-085`][D-KNW-085] — When DDEV writes additional.php is a subject this server owns · 2026-08-18
-- [`D-KNW-086`][D-KNW-086] — Which PHP a covered version runs on is a subject this server owns · 2026-08-18
+- [`D-KNW-085`][D-KNW-085] — When DDEV writes additional.php is a subject this server covers · 2026-08-18
+- [`D-KNW-086`][D-KNW-086] — Which PHP a covered version runs on is a subject this server covers · 2026-08-18
 - [`D-KNW-087`][D-KNW-087] — A listed neighbour says what it prevents · 2026-08-18
-- [`D-KNW-088`][D-KNW-088] — What a Composer installation generates below the root is a subject this server owns · 2026-08-18
-- [`D-KNW-089`][D-KNW-089] — What a warm TCA cache hides from `extension:setup` is a subject this server owns · 2026-08-18
+- [`D-KNW-088`][D-KNW-088] — What a Composer installation generates below the root is a subject this server covers · 2026-08-18
+- [`D-KNW-089`][D-KNW-089] — What a warm TCA cache hides from `extension:setup` is a subject this server covers · 2026-08-18
 - [`D-KNW-090`][D-KNW-090] — The corpus names the PHP type a record arrives as · 2026-08-18
 - [`D-KNW-091`][D-KNW-091] — A PHP version is the payload a hint may state · 2026-08-18
-- [`D-KNW-092`][D-KNW-092] — What an unanswering installation is diagnosed from is a subject this server owns · 2026-08-18
+- [`D-KNW-092`][D-KNW-092] — What an unanswering installation is diagnosed from is a subject this server covers · 2026-08-18
 - [`D-KNW-093`][D-KNW-093] — A command that always succeeds is told what a result looks like · 2026-08-18
-- [`D-KNW-094`][D-KNW-094] — How a variable reaches a console command is a subject this server owns · 2026-08-18
+- [`D-KNW-094`][D-KNW-094] — How a variable reaches a console command is a subject this server covers · 2026-08-18
 - [`D-KNW-095`][D-KNW-095] — The installation procedure is a document and the hints keep the facts · 2026-08-18
-- [`D-KNW-096`][D-KNW-096] — How a package fills a fresh instance is a subject this server owns · 2026-08-18
-- [`D-KNW-097`][D-KNW-097] — Which site a request matches when two bases collide is a subject this server owns · 2026-08-18
-- [`D-KNW-098`][D-KNW-098] — Where a site nobody wrote came from is a subject this server owns · 2026-08-18
-- [`D-KNW-099`][D-KNW-099] — What a row handed to lib.contentElement owes is a subject this server owns · 2026-08-18
-- [`D-KNW-100`][D-KNW-100] — How an extension extends a TypoScript condition is a subject this server owns · 2026-08-18
-- [`D-KNW-101`][D-KNW-101] — What a TypoScript condition can reach is a subject this server owns · 2026-08-18
-- [`D-KNW-102`][D-KNW-102] — Proving a condition verdict against an installation is a procedure this server carries · 2026-08-18
-- [`D-KNW-103`][D-KNW-103] — How an extension adds a field to a core palette is a subject this server owns · 2026-08-18
+- [`D-KNW-096`][D-KNW-096] — How a package fills a fresh instance is a subject this server covers · 2026-08-18
+- [`D-KNW-097`][D-KNW-097] — Which site a request matches when two bases collide is a subject this server covers · 2026-08-18
+- [`D-KNW-098`][D-KNW-098] — Where a site nobody wrote came from is a subject this server covers · 2026-08-18
+- [`D-KNW-099`][D-KNW-099] — What a row handed to lib.contentElement needs is a subject this server covers · 2026-08-18
+- [`D-KNW-100`][D-KNW-100] — How an extension extends a TypoScript condition is a subject this server covers · 2026-08-18
+- [`D-KNW-101`][D-KNW-101] — What a TypoScript condition can reach is a subject this server covers · 2026-08-18
+- [`D-KNW-102`][D-KNW-102] — Proving a condition verdict against an installation is a procedure this server has · 2026-08-18
+- [`D-KNW-103`][D-KNW-103] — How an extension adds a field to a core palette is a subject this server covers · 2026-08-18
 - [`D-KNW-104`][D-KNW-104] — The corpus states how a field reaches a core palette · 2026-08-18
 - [`D-KNW-080`][D-KNW-080] — The impexp export hint is corrected against a run · 2026-08-17
-- [`D-KNW-081`][D-KNW-081] — What a NEW placeholder may contain is a subject this server owns · 2026-08-17
+- [`D-KNW-081`][D-KNW-081] — What a NEW placeholder may contain is a subject this server covers · 2026-08-17
 - [`D-KNW-082`][D-KNW-082] — A content element names its template · 2026-08-17
-- [`D-KNW-071`][D-KNW-071] — Proving what a rendering change renders is a procedure this server carries · 2026-08-14
-- [`D-KNW-072`][D-KNW-072] — What makes a change breaking without a member moving is a subject this server owns · 2026-08-14
+- [`D-KNW-071`][D-KNW-071] — Proving what a rendering change renders is a procedure this server has · 2026-08-14
+- [`D-KNW-072`][D-KNW-072] — What makes a change breaking without a member moving is a subject this server covers · 2026-08-14
 - [`D-KNW-073`][D-KNW-073] — The corpus states what makes a change breaking with no member moved · 2026-08-14
-- [`D-KNW-074`][D-KNW-074] — The shape a Record-sourced row has is a subject this server owns · 2026-08-14
-- [`D-KNW-075`][D-KNW-075] — How Fluid resolves an object path is a subject this server owns · 2026-08-14
-- [`D-KNW-076`][D-KNW-076] — What a new backend label costs is a subject this server owns · 2026-08-14
-- [`D-KNW-077`][D-KNW-077] — The TypeScript style hint carries what cannot be guessed · 2026-08-14
+- [`D-KNW-074`][D-KNW-074] — The shape a Record-sourced row has is a subject this server covers · 2026-08-14
+- [`D-KNW-075`][D-KNW-075] — How Fluid resolves an object path is a subject this server covers · 2026-08-14
+- [`D-KNW-076`][D-KNW-076] — What a new backend label costs is a subject this server covers · 2026-08-14
+- [`D-KNW-077`][D-KNW-077] — The TypeScript style hint has what cannot be guessed · 2026-08-14
 - [`D-KNW-078`][D-KNW-078] — The corpus states the shape a Record-sourced row has · 2026-08-14
 - [`D-KNW-079`][D-KNW-079] — The corpus states what a new backend label costs · 2026-08-14
-- [`D-KNW-070`][D-KNW-070] — Backend routing internals are a gap this server owns · 2026-08-12
+- [`D-KNW-070`][D-KNW-070] — Backend routing internals are a gap this server must fill · 2026-08-12
 - [`D-KNW-066`][D-KNW-066] — The browser baseline is a release day · 2026-08-10
 - [`D-KNW-067`][D-KNW-067] — The JavaScript test layer is a hint of its own · 2026-08-10
-- [`D-KNW-068`][D-KNW-068] — Looking at a backend change is a suite the core already carries · 2026-08-10
+- [`D-KNW-068`][D-KNW-068] — Looking at a backend change is a suite the core already has · 2026-08-10
 - [`D-KNW-069`][D-KNW-069] — A browser in a container reaches a site on the router · 2026-08-10
-- [`D-KNW-065`][D-KNW-065] — What a public method commits its author to is a subject this server owns · 2026-08-09
-- [`D-KNW-064`][D-KNW-064] — The disabled assertions a core checkout carries are a grep · 2026-08-08
-- [`D-KNW-063`][D-KNW-063] — What a TCA type stores is a subject this server owns · 2026-08-07
-- [`D-KNW-055`][D-KNW-055] — The first check a standalone extension gets is a subject this server owns · 2026-08-04
+- [`D-KNW-065`][D-KNW-065] — What a public method commits its author to is a subject this server covers · 2026-08-09
+- [`D-KNW-064`][D-KNW-064] — The disabled assertions a core checkout has are a grep · 2026-08-08
+- [`D-KNW-063`][D-KNW-063] — What a TCA type stores is a subject this server covers · 2026-08-07
+- [`D-KNW-055`][D-KNW-055] — The first check a standalone extension gets is a subject this server covers · 2026-08-04
 - [`D-KNW-056`][D-KNW-056] — A file skeleton is shipped as a version-bound document section · 2026-08-04
 - [`D-KNW-057`][D-KNW-057] — A document declares what it is and when to reach for it · 2026-08-04
 - [`D-KNW-058`][D-KNW-058] — The document namespace is scope first and derived from the file · 2026-08-04
 - [`D-KNW-059`][D-KNW-059] — One place spells how a document is addressed · 2026-08-04
 - [`D-KNW-060`][D-KNW-060] — What a backend spec locates by is written where the spec is · 2026-08-04
 - [`D-KNW-061`][D-KNW-061] — The manual scaffold is a document and the hint keeps the policy · 2026-08-04
-- [`D-KNW-062`][D-KNW-062] — What a hint pays with is the mechanism and the file · 2026-08-04
+- [`D-KNW-062`][D-KNW-062] — What makes a hint work is the mechanism and the file · 2026-08-04
 - [`D-KNW-029`][D-KNW-029] — A hint names the domains it is asked from · 2026-08-03
 - [`D-KNW-030`][D-KNW-030] — A hint is one question · 2026-08-03
 - [`D-KNW-031`][D-KNW-031] — A suite is a property of the domain, not of the hint · 2026-08-03
 - [`D-KNW-032`][D-KNW-032] — The corpus is filed by question, and two splits were taken back · 2026-08-03
-- [`D-KNW-033`][D-KNW-033] — No hint carries `any` · 2026-08-03
+- [`D-KNW-033`][D-KNW-033] — No hint has `any` · 2026-08-03
 - [`D-KNW-034`][D-KNW-034] — The corpus is one file per subject, named after it · 2026-08-03
 - [`D-KNW-035`][D-KNW-035] — The corpus and the tool that answers from it are called hints · 2026-08-03
 - [`D-KNW-036`][D-KNW-036] — The standards check handed over is the one that cannot pass empty · 2026-08-03
 - [`D-KNW-037`][D-KNW-037] — A content-element preview draws the element's own payload · 2026-08-03
 - [`D-KNW-038`][D-KNW-038] — A hint is reached by the role of a file · 2026-08-03
-- [`D-KNW-039`][D-KNW-039] — The type a changelog entry owes is stated in prose · 2026-08-03
+- [`D-KNW-039`][D-KNW-039] — The type a changelog entry must have is stated in prose · 2026-08-03
 - [`D-KNW-041`][D-KNW-041] — The checkout a suite is started in supplies its own dependencies · 2026-08-03
-- [`D-KNW-042`][D-KNW-042] — What the image pipeline does below the task layer is a subject this server owns · 2026-08-03
-- [`D-KNW-043`][D-KNW-043] — A rule carries the strength of its claim and its source · 2026-08-03
+- [`D-KNW-042`][D-KNW-042] — What the image pipeline does below the task layer is a subject this server covers · 2026-08-03
+- [`D-KNW-043`][D-KNW-043] — A rule has the strength of its claim and its source · 2026-08-03
 - [`D-KNW-044`][D-KNW-044] — One search over the whole Tests/ tree finds what asserts a rendered output · 2026-08-03
 - [`D-KNW-045`][D-KNW-045] — The document root is named by what configures and serves it · 2026-08-03
-- [`D-KNW-046`][D-KNW-046] — The non-interactive install path is a subject this server owns · 2026-08-03
-- [`D-KNW-047`][D-KNW-047] — What installs TYPO3 below an extension is a subject this server owns · 2026-08-03
-- [`D-KNW-048`][D-KNW-048] — What an impexp import rewrites in a site configuration is a subject this server owns · 2026-08-03
+- [`D-KNW-046`][D-KNW-046] — The non-interactive install path is a subject this server covers · 2026-08-03
+- [`D-KNW-047`][D-KNW-047] — What installs TYPO3 below an extension is a subject this server covers · 2026-08-03
+- [`D-KNW-048`][D-KNW-048] — What an impexp import rewrites in a site configuration is a subject this server covers · 2026-08-03
 - [`D-KNW-049`][D-KNW-049] — What DDEV writes into the settings is named in full · 2026-08-03
-- [`D-KNW-050`][D-KNW-050] — What a missing `target-language` costs is a subject this server owns · 2026-08-03
+- [`D-KNW-050`][D-KNW-050] — What a missing `target-language` costs is a subject this server covers · 2026-08-03
 - [`D-KNW-051`][D-KNW-051] — The public-asset answer names the internal static beside the supported route · 2026-08-03
-- [`D-KNW-052`][D-KNW-052] — The order a Fluid template name resolves in is a subject this server owns · 2026-08-03
+- [`D-KNW-052`][D-KNW-052] — The order a Fluid template name resolves in is a subject this server covers · 2026-08-03
 - [`D-KNW-053`][D-KNW-053] — The root-package layout is stated from an installation · 2026-08-03
 - [`D-KNW-054`][D-KNW-054] — What booting a declared installation takes is one hint · 2026-08-03
 - [`D-KNW-005`][D-KNW-005] — `Scope` is the one word for which work a statement is for · 2026-08-02
@@ -663,22 +663,22 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-KNW-007`][D-KNW-007] — A hint says whose it is in both directions · 2026-08-02
 - [`D-KNW-008`][D-KNW-008] — Tooling is a row the answer crosses, not a dimension the corpus stores · 2026-08-02
 - [`D-KNW-009`][D-KNW-009] — A domain keyword is a phrasing, not a word · 2026-08-02
-- [`D-KNW-010`][D-KNW-010] — What the core reads from the environment is a subject this server owns · 2026-08-02
+- [`D-KNW-010`][D-KNW-010] — What the core reads from the environment is a subject this server covers · 2026-08-02
 - [`D-KNW-011`][D-KNW-011] — A rule that names a defect names its correction · 2026-08-02
 - [`D-KNW-012`][D-KNW-012] — `extension.neon` is PHPStan's filename · 2026-08-02
 - [`D-KNW-013`][D-KNW-013] — This repository's own sentence is reworded rather than indexed · 2026-08-02
-- [`D-KNW-016`][D-KNW-016] — What an `f:else` does to the branch beside it is a subject this server owns · 2026-08-02
+- [`D-KNW-016`][D-KNW-016] — What an `f:else` does to the branch beside it is a subject this server covers · 2026-08-02
 - [`D-KNW-017`][D-KNW-017] — A verification question is routed to the layer that verifies it · 2026-08-02
-- [`D-KNW-018`][D-KNW-018] — What a datamap does to a relation field is a subject this server owns · 2026-08-02
+- [`D-KNW-018`][D-KNW-018] — What a datamap does to a relation field is a subject this server covers · 2026-08-02
 - [`D-KNW-019`][D-KNW-019] — The corpus states that a functional test sees only what it primed · 2026-08-02
 - [`D-KNW-020`][D-KNW-020] — What a preview template is handed is stated on both majors · 2026-08-02
 - [`D-KNW-021`][D-KNW-021] — A Fluid preview template replaces the content half · 2026-08-02
 - [`D-KNW-022`][D-KNW-022] — The corpus states how long a per-class test database lives · 2026-08-02
-- [`D-KNW-023`][D-KNW-023] — Which page may contain a record is a subject this server owns · 2026-08-02
+- [`D-KNW-023`][D-KNW-023] — Which page may contain a record is a subject this server covers · 2026-08-02
 - [`D-KNW-024`][D-KNW-024] — The Fluid namespace prefix is what a template question is written in · 2026-08-02
-- [`D-KNW-026`][D-KNW-026] — The one-off script rule is owed the place it does not name · 2026-08-02
-- [`D-KNW-027`][D-KNW-027] — Which caches a change invalidates is a subject this server owns · 2026-08-02
-- [`D-KNW-028`][D-KNW-028] — How a file becomes a processed one is a subject this server owns · 2026-08-02
+- [`D-KNW-026`][D-KNW-026] — The one-off script rule needs the place it does not name · 2026-08-02
+- [`D-KNW-027`][D-KNW-027] — Which caches a change invalidates is a subject this server covers · 2026-08-02
+- [`D-KNW-028`][D-KNW-028] — How a file becomes a processed one is a subject this server covers · 2026-08-02
 - [`D-KNW-004`][D-KNW-004] — Package knowledge needs a producer before it needs discovery · 2026-07-30
 
 [D-KNW-186]: knowledge/knw-186-a-password-question-reaches-the-install-tool-and-a-project-commits-settings-php.md
@@ -704,139 +704,139 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-KNW-170]: knowledge/knw-170-a-reply-to-a-review-thread-is-a-section-of-the-gerrit-workflow.md
 [D-KNW-168]: knowledge/knw-168-the-trusted-properties-are-stated-where-a-converter-or-a-form-field-is-written.md
 [D-KNW-169]: knowledge/knw-169-the-pre-commit-hook-reads-the-working-directory-and-aborts-on-nothing.md
-[D-KNW-167]: knowledge/knw-167-a-core-commit-message-may-carry-a-sign-off-and-owes-none.md
+[D-KNW-167]: knowledge/knw-167-a-core-commit-message-may-have-a-sign-off-and-needs-none.md
 [D-KNW-161]: knowledge/knw-161-every-agent-trailer-comes-off-a-core-draft.md
 [D-KNW-162]: knowledge/knw-162-the-e2e-suite-passes-a-spec-through-where-the-script-does.md
 [D-KNW-163]: knowledge/knw-163-a-probe-that-counts-rows-takes-the-restrictions-off.md
 [D-KNW-164]: knowledge/knw-164-a-speed-claim-is-checked-by-counting-its-cause.md
 [D-KNW-165]: knowledge/knw-165-a-draft-that-moves-a-trailer-says-so.md
 [D-KNW-166]: knowledge/knw-166-a-changed-constructor-is-settled-on-who-calls-it.md
-[D-KNW-160]: knowledge/knw-160-what-the-core-owes-for-a-changed-typescript-member-is-stated-in-the-corpus.md
+[D-KNW-160]: knowledge/knw-160-what-the-core-requires-for-a-changed-typescript-member-is-stated-in-the-corpus.md
 [D-KNW-157]: knowledge/knw-157-a-processed-image-is-keyed-twice-and-cleared-by-three-actions.md
 [D-KNW-158]: knowledge/knw-158-a-timing-probe-is-a-page-beside-the-rendering-probe.md
-[D-KNW-159]: knowledge/knw-159-a-hint-that-names-a-suite-carries-its-path.md
+[D-KNW-159]: knowledge/knw-159-a-hint-that-names-a-suite-has-its-path.md
 [D-KNW-155]: knowledge/knw-155-a-core-commit-body-names-no-count-and-is-not-limited-to-one-paragraph.md
 [D-KNW-156]: knowledge/knw-156-the-symlink-publisher-is-active-on-the-shipped-default-not-on-the-context.md
 [D-KNW-147]: knowledge/knw-147-a-list-of-what-is-supported-says-what-an-unsupported-key-does.md
-[D-KNW-148]: knowledge/knw-148-what-the-schema-of-one-record-type-contains-is-a-subject-this-server-owns.md
-[D-KNW-149]: knowledge/knw-149-what-a-changelog-type-owes-is-not-the-shape-its-entries-have.md
-[D-KNW-150]: knowledge/knw-150-what-a-site-answers-an-error-with-is-a-subject-this-server-owns.md
-[D-KNW-151]: knowledge/knw-151-what-an-xml-sitemap-of-a-record-table-advertises-is-a-subject-this-server-owns.md
-[D-KNW-152]: knowledge/knw-152-the-showitem-grammar-of-a-record-type-is-a-subject-this-server-owns.md
-[D-KNW-153]: knowledge/knw-153-what-the-local-webserver-answers-before-typo3-is-a-subject-this-server-owns.md
-[D-KNW-154]: knowledge/knw-154-the-fluid-styled-content-hint-carries-the-inventory-a-removal-owes.md
+[D-KNW-148]: knowledge/knw-148-what-the-schema-of-one-record-type-contains-is-a-subject-this-server-covers.md
+[D-KNW-149]: knowledge/knw-149-what-a-changelog-type-requires-is-not-the-shape-its-entries-have.md
+[D-KNW-150]: knowledge/knw-150-what-a-site-answers-an-error-with-is-a-subject-this-server-covers.md
+[D-KNW-151]: knowledge/knw-151-what-an-xml-sitemap-of-a-record-table-advertises-is-a-subject-this-server-covers.md
+[D-KNW-152]: knowledge/knw-152-the-showitem-grammar-of-a-record-type-is-a-subject-this-server-covers.md
+[D-KNW-153]: knowledge/knw-153-what-the-local-webserver-answers-before-typo3-is-a-subject-this-server-covers.md
+[D-KNW-154]: knowledge/knw-154-the-fluid-styled-content-hint-has-the-inventory-a-removal-needs.md
 [D-KNW-139]: knowledge/knw-139-the-corpus-states-where-an-annotation-is-written.md
 [D-KNW-140]: knowledge/knw-140-the-corpus-states-a-check-the-core-does-not-run.md
 [D-KNW-141]: knowledge/knw-141-the-shape-of-a-patch-is-stated-where-a-patch-is-judged.md
 [D-KNW-142]: knowledge/knw-142-a-test-is-named-for-what-is-true-rather-than-for-the-issue.md
 [D-KNW-143]: knowledge/knw-143-output-a-pipeline-determines-whole-is-asserted-whole.md
 [D-KNW-144]: knowledge/knw-144-the-boundary-of-an-authorised-rework-is-stated-where-a-change-is-made.md
-[D-KNW-145]: knowledge/knw-145-a-curated-phrase-crosses-the-gate-whatever-punctuation-it-carries.md
+[D-KNW-145]: knowledge/knw-145-a-curated-phrase-crosses-the-gate-whatever-punctuation-it-has.md
 [D-KNW-146]: knowledge/knw-146-the-fluid-engine-is-kept-beside-the-core-checkouts.md
 [D-KNW-137]: knowledge/knw-137-a-relaunch-is-a-kind-of-work-rather-than-a-hint-beside-one.md
 [D-KNW-138]: knowledge/knw-138-a-hint-names-its-next-call-in-a-statement.md
-[D-KNW-133]: knowledge/knw-133-a-guides-whentouse-names-the-answer-it-hands-over.md
+[D-KNW-133]: knowledge/knw-133-a-guides-whentouse-names-the-answer-it-gives.md
 [D-KNW-134]: knowledge/knw-134-what-the-functional-harness-does-to-the-working-directory-is-stated.md
-[D-KNW-135]: knowledge/knw-135-a-condition-attribute-carries-its-quoting-and-its-zero.md
+[D-KNW-135]: knowledge/knw-135-a-condition-attribute-has-its-quoting-and-its-zero.md
 [D-KNW-136]: knowledge/knw-136-a-fixtures-sys-template-row-discards-what-the-sites-sets-built.md
-[D-KNW-126]: knowledge/knw-126-the-syntax-floor-a-core-patch-is-bound-by-is-a-subject-this-server-owns.md
-[D-KNW-127]: knowledge/knw-127-how-a-backend-web-component-surfaces-a-failed-load-is-a-subject-this-server-owns.md
-[D-KNW-128]: knowledge/knw-128-building-a-link-into-the-official-documentation-is-a-subject-this-server-owns.md
-[D-KNW-129]: knowledge/knw-129-opening-a-patch-set-on-somebody-elses-change-is-a-subject-this-server-owns.md
+[D-KNW-126]: knowledge/knw-126-the-syntax-floor-a-core-patch-is-bound-by-is-a-subject-this-server-covers.md
+[D-KNW-127]: knowledge/knw-127-how-a-backend-web-component-surfaces-a-failed-load-is-a-subject-this-server-covers.md
+[D-KNW-128]: knowledge/knw-128-building-a-link-into-the-official-documentation-is-a-subject-this-server-covers.md
+[D-KNW-129]: knowledge/knw-129-opening-a-patch-set-on-somebody-elses-change-is-a-subject-this-server-covers.md
 [D-KNW-130]: knowledge/knw-130-what-the-javascript-unit-layer-can-reach-is-stated-in-the-corpus.md
 [D-KNW-131]: knowledge/knw-131-the-author-of-a-change-survives-every-amend-somebody-else-makes.md
 [D-KNW-132]: knowledge/knw-132-the-changelog-directory-is-stated-where-the-file-is-written.md
-[D-KNW-118]: knowledge/knw-118-how-a-development-installation-renders-a-package-that-ships-no-page-typoscript-is-a-subject-this-server-owns.md
+[D-KNW-118]: knowledge/knw-118-how-a-development-installation-renders-a-package-that-ships-no-page-typoscript-is-a-subject-this-server-covers.md
 [D-KNW-119]: knowledge/knw-119-the-corpus-tells-apart-the-failures-one-usage-synopsis-presents-alike.md
 [D-KNW-120]: knowledge/knw-120-a-hint-that-states-a-merge-names-the-lookup-that-reads-the-result.md
-[D-KNW-121]: knowledge/knw-121-what-registering-an-argument-costs-a-tag-based-viewhelper-is-a-subject-this-server-owns.md
+[D-KNW-121]: knowledge/knw-121-what-registering-an-argument-costs-a-tag-based-viewhelper-is-a-subject-this-server-covers.md
 [D-KNW-122]: knowledge/knw-122-a-procedure-document-is-routed-by-the-evidence-a-task-needs.md
 [D-KNW-123]: knowledge/knw-123-the-corpus-tells-a-widened-signature-apart-from-a-widened-visibility.md
-[D-KNW-124]: knowledge/knw-124-frontend-render-pipeline-state-is-a-gap-this-server-owns.md
-[D-KNW-107]: knowledge/knw-107-which-side-of-a-backend-module-resolves-a-resource-path-is-a-subject-this-server-owns.md
-[D-KNW-108]: knowledge/knw-108-where-an-impexp-import-puts-the-records-it-writes-is-a-subject-this-server-owns.md
+[D-KNW-124]: knowledge/knw-124-frontend-render-pipeline-state-is-a-gap-this-server-must-fill.md
+[D-KNW-107]: knowledge/knw-107-which-side-of-a-backend-module-resolves-a-resource-path-is-a-subject-this-server-covers.md
+[D-KNW-108]: knowledge/knw-108-where-an-impexp-import-puts-the-records-it-writes-is-a-subject-this-server-covers.md
 [D-KNW-111]: knowledge/knw-111-the-changelog-procedure-is-a-guide-of-its-own.md
 [D-KNW-112]: knowledge/knw-112-the-invocation-notes-say-where-runtests-sh-stops-reading-its-own-options.md
-[D-KNW-113]: knowledge/knw-113-reporting-a-core-issue-is-a-subject-this-server-owns.md
-[D-KNW-114]: knowledge/knw-114-what-a-core-patch-owes-phpstan-is-a-subject-this-server-owns.md
+[D-KNW-113]: knowledge/knw-113-reporting-a-core-issue-is-a-subject-this-server-covers.md
+[D-KNW-114]: knowledge/knw-114-what-a-core-patch-must-satisfy-in-phpstan-is-a-subject-this-server-covers.md
 [D-KNW-115]: knowledge/knw-115-the-key-a-site-names-its-sets-under-is-stated-with-the-sets.md
-[D-KNW-116]: knowledge/knw-116-the-page-object-typo3-setup-leaves-behind-is-a-subject-this-server-owns.md
+[D-KNW-116]: knowledge/knw-116-the-page-object-typo3-setup-leaves-behind-is-a-subject-this-server-covers.md
 [D-KNW-117]: knowledge/knw-117-the-invocation-notes-say-what-one-missing-path-costs-a-run.md
 [D-KNW-106]: knowledge/knw-106-a-hint-about-typo3-testing-framework-is-read-at-the-line-the-core-pins.md
 [D-KNW-105]: knowledge/knw-105-the-corpus-states-what-a-not-found-means-once-a-site-answered.md
 [D-KNW-083]: knowledge/knw-083-the-shared-root-collision-is-stated-for-the-partial-root-as-well.md
 [D-KNW-084]: knowledge/knw-084-the-corpus-states-which-placeholder-spelling-a-relation-value-survives.md
-[D-KNW-085]: knowledge/knw-085-when-ddev-writes-additional-php-is-a-subject-this-server-owns.md
-[D-KNW-086]: knowledge/knw-086-which-php-a-covered-version-runs-on-is-a-subject-this-server-owns.md
+[D-KNW-085]: knowledge/knw-085-when-ddev-writes-additional-php-is-a-subject-this-server-covers.md
+[D-KNW-086]: knowledge/knw-086-which-php-a-covered-version-runs-on-is-a-subject-this-server-covers.md
 [D-KNW-087]: knowledge/knw-087-a-listed-neighbour-says-what-it-prevents.md
-[D-KNW-088]: knowledge/knw-088-what-a-composer-installation-generates-below-the-root-is-a-subject-this-server-owns.md
-[D-KNW-089]: knowledge/knw-089-what-a-warm-tca-cache-hides-from-extension-setup-is-a-subject-this-server-owns.md
+[D-KNW-088]: knowledge/knw-088-what-a-composer-installation-generates-below-the-root-is-a-subject-this-server-covers.md
+[D-KNW-089]: knowledge/knw-089-what-a-warm-tca-cache-hides-from-extension-setup-is-a-subject-this-server-covers.md
 [D-KNW-090]: knowledge/knw-090-the-corpus-names-the-php-type-a-record-arrives-as.md
 [D-KNW-091]: knowledge/knw-091-a-php-version-is-the-payload-a-hint-may-state.md
-[D-KNW-092]: knowledge/knw-092-what-an-unanswering-installation-is-diagnosed-from-is-a-subject-this-server-owns.md
+[D-KNW-092]: knowledge/knw-092-what-an-unanswering-installation-is-diagnosed-from-is-a-subject-this-server-covers.md
 [D-KNW-093]: knowledge/knw-093-a-command-that-always-succeeds-is-told-what-a-result-looks-like.md
-[D-KNW-094]: knowledge/knw-094-how-a-variable-reaches-a-console-command-is-a-subject-this-server-owns.md
+[D-KNW-094]: knowledge/knw-094-how-a-variable-reaches-a-console-command-is-a-subject-this-server-covers.md
 [D-KNW-095]: knowledge/knw-095-the-installation-procedure-is-a-document-and-the-hints-keep-the-facts.md
-[D-KNW-096]: knowledge/knw-096-how-a-package-fills-a-fresh-instance-is-a-subject-this-server-owns.md
-[D-KNW-097]: knowledge/knw-097-which-site-a-request-matches-when-two-bases-collide-is-a-subject-this-server-owns.md
-[D-KNW-098]: knowledge/knw-098-where-a-site-nobody-wrote-came-from-is-a-subject-this-server-owns.md
-[D-KNW-099]: knowledge/knw-099-what-a-row-handed-to-lib-contentelement-owes-is-a-subject-this-server-owns.md
-[D-KNW-100]: knowledge/knw-100-how-an-extension-extends-a-typoscript-condition-is-a-subject-this-server-owns.md
-[D-KNW-101]: knowledge/knw-101-what-a-typoscript-condition-can-reach-is-a-subject-this-server-owns.md
-[D-KNW-102]: knowledge/knw-102-proving-a-condition-verdict-against-an-installation-is-a-procedure-this-server-carries.md
-[D-KNW-103]: knowledge/knw-103-how-an-extension-adds-a-field-to-a-core-palette-is-a-subject-this-server-owns.md
+[D-KNW-096]: knowledge/knw-096-how-a-package-fills-a-fresh-instance-is-a-subject-this-server-covers.md
+[D-KNW-097]: knowledge/knw-097-which-site-a-request-matches-when-two-bases-collide-is-a-subject-this-server-covers.md
+[D-KNW-098]: knowledge/knw-098-where-a-site-nobody-wrote-came-from-is-a-subject-this-server-covers.md
+[D-KNW-099]: knowledge/knw-099-what-a-row-handed-to-lib-contentelement-needs-is-a-subject-this-server-covers.md
+[D-KNW-100]: knowledge/knw-100-how-an-extension-extends-a-typoscript-condition-is-a-subject-this-server-covers.md
+[D-KNW-101]: knowledge/knw-101-what-a-typoscript-condition-can-reach-is-a-subject-this-server-covers.md
+[D-KNW-102]: knowledge/knw-102-proving-a-condition-verdict-against-an-installation-is-a-procedure-this-server-has.md
+[D-KNW-103]: knowledge/knw-103-how-an-extension-adds-a-field-to-a-core-palette-is-a-subject-this-server-covers.md
 [D-KNW-104]: knowledge/knw-104-the-corpus-states-how-a-field-reaches-a-core-palette.md
 [D-KNW-080]: knowledge/knw-080-the-impexp-export-hint-is-corrected-against-a-run.md
-[D-KNW-081]: knowledge/knw-081-what-a-new-placeholder-may-contain-is-a-subject-this-server-owns.md
+[D-KNW-081]: knowledge/knw-081-what-a-new-placeholder-may-contain-is-a-subject-this-server-covers.md
 [D-KNW-082]: knowledge/knw-082-a-content-element-names-its-template.md
-[D-KNW-071]: knowledge/knw-071-proving-what-a-rendering-change-renders-is-a-procedure-this-server-carries.md
-[D-KNW-072]: knowledge/knw-072-what-makes-a-change-breaking-without-a-member-moving-is-a-subject-this-server-owns.md
+[D-KNW-071]: knowledge/knw-071-proving-what-a-rendering-change-renders-is-a-procedure-this-server-has.md
+[D-KNW-072]: knowledge/knw-072-what-makes-a-change-breaking-without-a-member-moving-is-a-subject-this-server-covers.md
 [D-KNW-073]: knowledge/knw-073-the-corpus-states-what-makes-a-change-breaking-with-no-member-moved.md
-[D-KNW-074]: knowledge/knw-074-the-shape-a-record-sourced-row-has-is-a-subject-this-server-owns.md
-[D-KNW-075]: knowledge/knw-075-how-fluid-resolves-an-object-path-is-a-subject-this-server-owns.md
-[D-KNW-076]: knowledge/knw-076-what-a-new-backend-label-costs-is-a-subject-this-server-owns.md
-[D-KNW-077]: knowledge/knw-077-the-typescript-style-hint-carries-what-cannot-be-guessed.md
+[D-KNW-074]: knowledge/knw-074-the-shape-a-record-sourced-row-has-is-a-subject-this-server-covers.md
+[D-KNW-075]: knowledge/knw-075-how-fluid-resolves-an-object-path-is-a-subject-this-server-covers.md
+[D-KNW-076]: knowledge/knw-076-what-a-new-backend-label-costs-is-a-subject-this-server-covers.md
+[D-KNW-077]: knowledge/knw-077-the-typescript-style-hint-has-what-cannot-be-guessed.md
 [D-KNW-078]: knowledge/knw-078-the-corpus-states-the-shape-a-record-sourced-row-has.md
 [D-KNW-079]: knowledge/knw-079-the-corpus-states-what-a-new-backend-label-costs.md
-[D-KNW-070]: knowledge/knw-070-backend-routing-internals-are-a-gap-this-server-owns.md
+[D-KNW-070]: knowledge/knw-070-backend-routing-internals-are-a-gap-this-server-must-fill.md
 [D-KNW-066]: knowledge/knw-066-the-browser-baseline-is-a-release-day.md
 [D-KNW-067]: knowledge/knw-067-the-javascript-test-layer-is-a-hint-of-its-own.md
-[D-KNW-068]: knowledge/knw-068-looking-at-a-backend-change-is-a-suite-the-core-already-carries.md
+[D-KNW-068]: knowledge/knw-068-looking-at-a-backend-change-is-a-suite-the-core-already-has.md
 [D-KNW-069]: knowledge/knw-069-a-browser-in-a-container-reaches-a-site-on-the-router.md
-[D-KNW-065]: knowledge/knw-065-what-a-public-method-commits-its-author-to-is-a-subject-this-server-owns.md
-[D-KNW-064]: knowledge/knw-064-the-disabled-assertions-a-core-checkout-carries-are-a-grep.md
-[D-KNW-063]: knowledge/knw-063-what-a-tca-type-stores-is-a-subject-this-server-owns.md
-[D-KNW-055]: knowledge/knw-055-the-first-check-a-standalone-extension-gets-is-a-subject-this-server-owns.md
+[D-KNW-065]: knowledge/knw-065-what-a-public-method-commits-its-author-to-is-a-subject-this-server-covers.md
+[D-KNW-064]: knowledge/knw-064-the-disabled-assertions-a-core-checkout-has-are-a-grep.md
+[D-KNW-063]: knowledge/knw-063-what-a-tca-type-stores-is-a-subject-this-server-covers.md
+[D-KNW-055]: knowledge/knw-055-the-first-check-a-standalone-extension-gets-is-a-subject-this-server-covers.md
 [D-KNW-056]: knowledge/knw-056-a-file-skeleton-is-shipped-as-a-version-bound-document-section.md
 [D-KNW-057]: knowledge/knw-057-a-document-declares-what-it-is-and-when-to-reach-for-it.md
 [D-KNW-058]: knowledge/knw-058-the-document-namespace-is-scope-first-and-derived-from-the-file.md
 [D-KNW-059]: knowledge/knw-059-one-place-spells-how-a-document-is-addressed.md
 [D-KNW-060]: knowledge/knw-060-what-a-backend-spec-locates-by-is-written-where-the-spec-is.md
 [D-KNW-061]: knowledge/knw-061-the-manual-scaffold-is-a-document-and-the-hint-keeps-the-policy.md
-[D-KNW-062]: knowledge/knw-062-what-a-hint-pays-with-is-the-mechanism-and-the-file.md
+[D-KNW-062]: knowledge/knw-062-what-makes-a-hint-work-is-the-mechanism-and-the-file.md
 [D-KNW-029]: knowledge/knw-029-a-hint-names-the-domains-it-is-asked-from.md
 [D-KNW-030]: knowledge/knw-030-a-hint-is-one-question.md
 [D-KNW-031]: knowledge/knw-031-a-suite-is-a-property-of-the-domain-not-of-the-hint.md
 [D-KNW-032]: knowledge/knw-032-the-corpus-is-filed-by-question-and-two-splits-were-taken-back.md
-[D-KNW-033]: knowledge/knw-033-no-hint-carries-any.md
+[D-KNW-033]: knowledge/knw-033-no-hint-has-any.md
 [D-KNW-034]: knowledge/knw-034-the-corpus-is-one-file-per-subject-named-after-it.md
 [D-KNW-035]: knowledge/knw-035-the-corpus-and-the-tool-that-answers-from-it-are-called-hints.md
 [D-KNW-036]: knowledge/knw-036-the-standards-check-handed-over-is-the-one-that-cannot-pass-empty.md
 [D-KNW-037]: knowledge/knw-037-a-content-element-preview-draws-the-elements-own-payload.md
 [D-KNW-038]: knowledge/knw-038-a-hint-is-reached-by-the-role-of-a-file.md
-[D-KNW-039]: knowledge/knw-039-the-type-a-changelog-entry-owes-is-stated-in-prose.md
+[D-KNW-039]: knowledge/knw-039-the-type-a-changelog-entry-must-have-is-stated-in-prose.md
 [D-KNW-041]: knowledge/knw-041-the-checkout-a-suite-is-started-in-supplies-its-own-dependencies.md
-[D-KNW-042]: knowledge/knw-042-what-the-image-pipeline-does-below-the-task-layer-is-a-subject-this-server-owns.md
-[D-KNW-043]: knowledge/knw-043-a-rule-carries-the-strength-of-its-claim-and-its-source.md
+[D-KNW-042]: knowledge/knw-042-what-the-image-pipeline-does-below-the-task-layer-is-a-subject-this-server-covers.md
+[D-KNW-043]: knowledge/knw-043-a-rule-has-the-strength-of-its-claim-and-its-source.md
 [D-KNW-044]: knowledge/knw-044-one-search-over-the-whole-tests-tree-finds-what-asserts-a-rendered-output.md
 [D-KNW-045]: knowledge/knw-045-the-document-root-is-named-by-what-configures-and-serves-it.md
-[D-KNW-046]: knowledge/knw-046-the-non-interactive-install-path-is-a-subject-this-server-owns.md
-[D-KNW-047]: knowledge/knw-047-what-installs-typo3-below-an-extension-is-a-subject-this-server-owns.md
-[D-KNW-048]: knowledge/knw-048-what-an-impexp-import-rewrites-in-a-site-configuration-is-a-subject-this-server-owns.md
+[D-KNW-046]: knowledge/knw-046-the-non-interactive-install-path-is-a-subject-this-server-covers.md
+[D-KNW-047]: knowledge/knw-047-what-installs-typo3-below-an-extension-is-a-subject-this-server-covers.md
+[D-KNW-048]: knowledge/knw-048-what-an-impexp-import-rewrites-in-a-site-configuration-is-a-subject-this-server-covers.md
 [D-KNW-049]: knowledge/knw-049-what-ddev-writes-into-the-settings-is-named-in-full.md
-[D-KNW-050]: knowledge/knw-050-what-a-missing-target-language-costs-is-a-subject-this-server-owns.md
+[D-KNW-050]: knowledge/knw-050-what-a-missing-target-language-costs-is-a-subject-this-server-covers.md
 [D-KNW-051]: knowledge/knw-051-the-public-asset-answer-names-the-internal-static-beside-the-supported-route.md
-[D-KNW-052]: knowledge/knw-052-the-order-a-fluid-template-name-resolves-in-is-a-subject-this-server-owns.md
+[D-KNW-052]: knowledge/knw-052-the-order-a-fluid-template-name-resolves-in-is-a-subject-this-server-covers.md
 [D-KNW-053]: knowledge/knw-053-the-root-package-layout-is-stated-from-an-installation.md
 [D-KNW-054]: knowledge/knw-054-what-booting-a-declared-installation-takes-is-one-hint.md
 [D-KNW-005]: knowledge/knw-005-scope-is-the-one-word-for-which-work-a-statement-is-for.md
@@ -844,22 +844,22 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-KNW-007]: knowledge/knw-007-a-hint-says-whose-it-is-in-both-directions.md
 [D-KNW-008]: knowledge/knw-008-tooling-is-a-row-the-answer-crosses-not-a-dimension-the-corpus-stores.md
 [D-KNW-009]: knowledge/knw-009-a-domain-keyword-is-a-phrasing-not-a-word.md
-[D-KNW-010]: knowledge/knw-010-what-the-core-reads-from-the-environment-is-a-subject-this-server-owns.md
+[D-KNW-010]: knowledge/knw-010-what-the-core-reads-from-the-environment-is-a-subject-this-server-covers.md
 [D-KNW-011]: knowledge/knw-011-a-rule-that-names-a-defect-names-its-correction.md
 [D-KNW-012]: knowledge/knw-012-extension-neon-is-phpstans-filename.md
 [D-KNW-013]: knowledge/knw-013-this-repositorys-own-sentence-is-reworded-rather-than-indexed.md
-[D-KNW-016]: knowledge/knw-016-what-an-f-else-does-to-the-branch-beside-it-is-a-subject-this-server-owns.md
+[D-KNW-016]: knowledge/knw-016-what-an-f-else-does-to-the-branch-beside-it-is-a-subject-this-server-covers.md
 [D-KNW-017]: knowledge/knw-017-a-verification-question-is-routed-to-the-layer-that-verifies-it.md
-[D-KNW-018]: knowledge/knw-018-what-a-datamap-does-to-a-relation-field-is-a-subject-this-server-owns.md
+[D-KNW-018]: knowledge/knw-018-what-a-datamap-does-to-a-relation-field-is-a-subject-this-server-covers.md
 [D-KNW-019]: knowledge/knw-019-the-corpus-states-that-a-functional-test-sees-only-what-it-primed.md
 [D-KNW-020]: knowledge/knw-020-what-a-preview-template-is-handed-is-stated-on-both-majors.md
 [D-KNW-021]: knowledge/knw-021-a-fluid-preview-template-replaces-the-content-half.md
 [D-KNW-022]: knowledge/knw-022-the-corpus-states-how-long-a-per-class-test-database-lives.md
-[D-KNW-023]: knowledge/knw-023-which-page-may-contain-a-record-is-a-subject-this-server-owns.md
+[D-KNW-023]: knowledge/knw-023-which-page-may-contain-a-record-is-a-subject-this-server-covers.md
 [D-KNW-024]: knowledge/knw-024-the-fluid-namespace-prefix-is-what-a-template-question-is-written-in.md
-[D-KNW-026]: knowledge/knw-026-the-one-off-script-rule-is-owed-the-place-it-does-not-name.md
-[D-KNW-027]: knowledge/knw-027-which-caches-a-change-invalidates-is-a-subject-this-server-owns.md
-[D-KNW-028]: knowledge/knw-028-how-a-file-becomes-a-processed-one-is-a-subject-this-server-owns.md
+[D-KNW-026]: knowledge/knw-026-the-one-off-script-rule-needs-the-place-it-does-not-name.md
+[D-KNW-027]: knowledge/knw-027-which-caches-a-change-invalidates-is-a-subject-this-server-covers.md
+[D-KNW-028]: knowledge/knw-028-how-a-file-becomes-a-processed-one-is-a-subject-this-server-covers.md
 [D-KNW-004]: knowledge/knw-004-package-knowledge-needs-a-producer-before-it-needs-discovery.md
 
 ### versions
@@ -885,8 +885,8 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 ### catalog
 
 - [`D-CAT-011`][D-CAT-011] — A component entry binds on the attributes its markup names · 2026-10-27
-- [`D-CAT-010`][D-CAT-010] — The catalog scope is kept and the miss carries its own re-check · 2026-09-02
-- [`D-CAT-008`][D-CAT-008] — A component entry's classes carry a derived position and range · 2026-08-24
+- [`D-CAT-010`][D-CAT-010] — The catalog scope is kept and the miss has its own re-check · 2026-09-02
+- [`D-CAT-008`][D-CAT-008] — A component entry's classes have a derived position and range · 2026-08-24
 - [`D-CAT-009`][D-CAT-009] — The catalog lists what the styleguide lists · 2026-08-24
 - [`D-CAT-007`][D-CAT-007] — A reference entry's range is derived from what it promises · 2026-08-23
 - [`D-CAT-006`][D-CAT-006] — A class-shaped query is answered by a second range · 2026-08-21
@@ -896,8 +896,8 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-CAT-001`][D-CAT-001] — A catalog entry is bound whole, and the binding is derived · 2026-07-29
 
 [D-CAT-011]: catalog/cat-011-a-component-entry-binds-on-the-attributes-its-markup-names.md
-[D-CAT-010]: catalog/cat-010-the-catalog-scope-is-kept-and-the-miss-carries-its-own-re-check.md
-[D-CAT-008]: catalog/cat-008-a-component-entrys-classes-carry-a-derived-position-and-range.md
+[D-CAT-010]: catalog/cat-010-the-catalog-scope-is-kept-and-the-miss-has-its-own-re-check.md
+[D-CAT-008]: catalog/cat-008-a-component-entrys-classes-have-a-derived-position-and-range.md
 [D-CAT-009]: catalog/cat-009-the-catalog-lists-what-the-styleguide-lists.md
 [D-CAT-007]: catalog/cat-007-a-reference-entrys-range-is-derived-from-what-it-promises.md
 [D-CAT-006]: catalog/cat-006-a-class-shaped-query-is-answered-by-a-second-range.md
@@ -909,14 +909,14 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 ### scope
 
 - [`D-SCO-018`][D-SCO-018] — A patch from review is core work · 2026-11-27
-- [`D-SCO-017`][D-SCO-017] — The root manifest belongs to the repository the session stands in · 2026-10-28
+- [`D-SCO-017`][D-SCO-017] — The root manifest belongs to the repository the session is in · 2026-10-28
 - [`D-SCO-015`][D-SCO-015] — An intent's routing line names the core artifact it needs · 2026-08-28
 - [`D-SCO-016`][D-SCO-016] — A path placed outside the core decides a call nothing places in it · 2026-08-28
-- [`D-SCO-013`][D-SCO-013] — A declared command carries the interpreter it runs on · 2026-08-19
+- [`D-SCO-013`][D-SCO-013] — A declared command names the interpreter it runs on · 2026-08-19
 - [`D-SCO-014`][D-SCO-014] — The npm manifest is read where the repository keeps it, `Build/` included · 2026-08-19
 - [`D-SCO-012`][D-SCO-012] — The root manifest places the work before the dependencies are installed · 2026-08-18
 - [`D-SCO-010`][D-SCO-010] — All three `typo3` namespaces are kept · 2026-08-04
-- [`D-SCO-011`][D-SCO-011] — A tool that describes one thing carries `describe` · 2026-08-04
+- [`D-SCO-011`][D-SCO-011] — A tool that describes one thing takes the verb `describe` · 2026-08-04
 - [`D-SCO-009`][D-SCO-009] — The brief is one brief · 2026-08-02
 - [`D-SCO-002`][D-SCO-002] — A core-only intent asks for evidence, not for silence · 2026-07-29
 - [`D-SCO-003`][D-SCO-003] — What is core-only is decided per line, by what it names · 2026-07-29
@@ -924,14 +924,14 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-SCO-006`][D-SCO-006] — Every surface says who this server answers for · 2026-07-29
 
 [D-SCO-018]: scope/sco-018-a-patch-from-review-is-core-work.md
-[D-SCO-017]: scope/sco-017-the-root-manifest-belongs-to-the-repository-the-session-stands-in.md
+[D-SCO-017]: scope/sco-017-the-root-manifest-belongs-to-the-repository-the-session-is-in.md
 [D-SCO-015]: scope/sco-015-an-intents-routing-line-names-the-core-artifact-it-needs.md
 [D-SCO-016]: scope/sco-016-a-path-placed-outside-the-core-decides-a-call-nothing-places-in-it.md
-[D-SCO-013]: scope/sco-013-a-declared-command-carries-the-interpreter-it-runs-on.md
+[D-SCO-013]: scope/sco-013-a-declared-command-names-the-interpreter-it-runs-on.md
 [D-SCO-014]: scope/sco-014-the-npm-manifest-is-read-where-the-repository-keeps-it-build-included.md
 [D-SCO-012]: scope/sco-012-the-root-manifest-places-the-work-before-the-dependencies-are-installed.md
 [D-SCO-010]: scope/sco-010-all-three-typo3-namespaces-are-kept.md
-[D-SCO-011]: scope/sco-011-a-tool-that-describes-one-thing-carries-describe.md
+[D-SCO-011]: scope/sco-011-a-tool-that-describes-one-thing-takes-the-verb-describe.md
 [D-SCO-009]: scope/sco-009-the-brief-is-one-brief.md
 [D-SCO-002]: scope/sco-002-a-core-only-intent-asks-for-evidence-not-for-silence.md
 [D-SCO-003]: scope/sco-003-what-is-core-only-is-decided-per-line-by-what-it-names.md
@@ -942,9 +942,9 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 
 - [`D-GUI-037`][D-GUI-037] — A core body names no path, and the check says so · 2026-11-24
 - [`D-GUI-035`][D-GUI-035] — A brief opens on the hint its confirmed intent names first · 2026-10-28
-- [`D-GUI-036`][D-GUI-036] — A brief carries a hint for each path before a second for any · 2026-10-28
-- [`D-GUI-033`][D-GUI-033] — A hint the brief names by id is carried or listed as left out · 2026-10-26
-- [`D-GUI-034`][D-GUI-034] — A sitepackage brief owes a rendered page per layout · 2026-10-26
+- [`D-GUI-036`][D-GUI-036] — A brief contains a hint for each path before a second for any · 2026-10-28
+- [`D-GUI-033`][D-GUI-033] — A hint the brief names by id is included or listed as left out · 2026-10-26
+- [`D-GUI-034`][D-GUI-034] — A sitepackage brief needs a rendered page per layout · 2026-10-26
 - [`D-GUI-031`][D-GUI-031] — Translation beside record localization is no label work · 2026-10-21
 - [`D-GUI-032`][D-GUI-032] — A test path the checkout does not have is named before the run · 2026-10-21
 - [`D-GUI-029`][D-GUI-029] — A commit body is the decision in one or two sentences · 2026-10-15
@@ -954,7 +954,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-GUI-026`][D-GUI-026] — The commit body is prose, and the check says so · 2026-09-02
 - [`D-GUI-025`][D-GUI-025] — A checklist item says that it does not decide everything · 2026-09-01
 - [`D-GUI-024`][D-GUI-024] — The intent that states an obligation names the page discharging it · 2026-08-28
-- [`D-GUI-021`][D-GUI-021] — The subject a draft carries is the summary the caller wrote · 2026-08-27
+- [`D-GUI-021`][D-GUI-021] — The subject a draft contains is the summary the caller wrote · 2026-08-27
 - [`D-GUI-022`][D-GUI-022] — The paths a brief is composed from name a subsystem rather than a diff · 2026-08-27
 - [`D-GUI-023`][D-GUI-023] — A checklist item names the call that can answer it · 2026-08-27
 - [`D-GUI-019`][D-GUI-019] — The audit brief names the lookup that reads a configuration default · 2026-08-26
@@ -962,9 +962,9 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-GUI-017`][D-GUI-017] — An issue the caller passed is written in either workflow · 2026-08-21
 - [`D-GUI-018`][D-GUI-018] — Keeping a package on the majors it declares is an intent · 2026-08-21
 - [`D-GUI-015`][D-GUI-015] — A case's own prompt reaches less than the brief · 2026-08-19
-- [`D-GUI-016`][D-GUI-016] — The brief carries its hints whether or not it names a skill · 2026-08-19
+- [`D-GUI-016`][D-GUI-016] — The brief contains its hints whether or not it names a skill · 2026-08-19
 - [`D-GUI-012`][D-GUI-012] — The brief names the guide the recognized work belongs to · 2026-08-18
-- [`D-GUI-013`][D-GUI-013] — The brief names the sweep a change owes · 2026-08-18
+- [`D-GUI-013`][D-GUI-013] — The brief names the sweep a change needs · 2026-08-18
 - [`D-GUI-014`][D-GUI-014] — Looking at a change is an intent of its own · 2026-08-18
 - [`D-GUI-011`][D-GUI-011] — Reviewing a report against code is a change type of its own · 2026-08-08
 - [`D-GUI-009`][D-GUI-009] — A stated change type keeps the skeleton · 2026-08-04
@@ -973,15 +973,15 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-GUI-004`][D-GUI-004] — A review brief states the removal surface rather than matching it · 2026-08-03
 - [`D-GUI-005`][D-GUI-005] — The product premise is one statement on every brief · 2026-08-03
 - [`D-GUI-006`][D-GUI-006] — A task that changes nothing is a change type of its own · 2026-08-03
-- [`D-GUI-007`][D-GUI-007] — The brief carries a selection of the hints and says whose they are · 2026-08-03
+- [`D-GUI-007`][D-GUI-007] — The brief contains a selection of the hints and says whose they are · 2026-08-03
 - [`D-GUI-008`][D-GUI-008] — Operating an installation is a change type of its own · 2026-08-03
 - [`D-GUI-001`][D-GUI-001] — A missing release target becomes a placeholder, not `main` · 2026-07-29
 
 [D-GUI-037]: guides/gui-037-a-core-body-names-no-path-and-the-check-says-so.md
 [D-GUI-035]: guides/gui-035-a-brief-opens-on-the-hint-its-confirmed-intent-names-first.md
-[D-GUI-036]: guides/gui-036-a-brief-carries-a-hint-for-each-path-before-a-second-for-any.md
-[D-GUI-033]: guides/gui-033-a-hint-the-brief-names-by-id-is-carried-or-listed-as-left-out.md
-[D-GUI-034]: guides/gui-034-a-sitepackage-brief-owes-a-rendered-page-per-layout.md
+[D-GUI-036]: guides/gui-036-a-brief-contains-a-hint-for-each-path-before-a-second-for-any.md
+[D-GUI-033]: guides/gui-033-a-hint-the-brief-names-by-id-is-included-or-listed-as-left-out.md
+[D-GUI-034]: guides/gui-034-a-sitepackage-brief-needs-a-rendered-page-per-layout.md
 [D-GUI-031]: guides/gui-031-translation-beside-record-localization-is-no-label-work.md
 [D-GUI-032]: guides/gui-032-a-test-path-the-checkout-does-not-have-is-named-before-the-run.md
 [D-GUI-029]: guides/gui-029-a-commit-body-is-the-decision-in-one-or-two-sentences.md
@@ -991,7 +991,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-GUI-026]: guides/gui-026-the-commit-body-is-prose-and-the-check-says-so.md
 [D-GUI-025]: guides/gui-025-a-checklist-item-says-that-it-does-not-decide-everything.md
 [D-GUI-024]: guides/gui-024-the-intent-that-states-an-obligation-names-the-page-discharging-it.md
-[D-GUI-021]: guides/gui-021-the-subject-a-draft-carries-is-the-summary-the-caller-wrote.md
+[D-GUI-021]: guides/gui-021-the-subject-a-draft-contains-is-the-summary-the-caller-wrote.md
 [D-GUI-022]: guides/gui-022-the-paths-a-brief-is-composed-from-name-a-subsystem-rather-than-a-diff.md
 [D-GUI-023]: guides/gui-023-a-checklist-item-names-the-call-that-can-answer-it.md
 [D-GUI-019]: guides/gui-019-the-audit-brief-names-the-lookup-that-reads-a-configuration-default.md
@@ -999,9 +999,9 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-GUI-017]: guides/gui-017-an-issue-the-caller-passed-is-written-in-either-workflow.md
 [D-GUI-018]: guides/gui-018-keeping-a-package-on-the-majors-it-declares-is-an-intent.md
 [D-GUI-015]: guides/gui-015-a-cases-own-prompt-reaches-less-than-the-brief.md
-[D-GUI-016]: guides/gui-016-the-brief-carries-its-hints-whether-or-not-it-names-a-skill.md
+[D-GUI-016]: guides/gui-016-the-brief-contains-its-hints-whether-or-not-it-names-a-skill.md
 [D-GUI-012]: guides/gui-012-the-brief-names-the-guide-the-recognized-work-belongs-to.md
-[D-GUI-013]: guides/gui-013-the-brief-names-the-sweep-a-change-owes.md
+[D-GUI-013]: guides/gui-013-the-brief-names-the-sweep-a-change-needs.md
 [D-GUI-014]: guides/gui-014-looking-at-a-change-is-an-intent-of-its-own.md
 [D-GUI-011]: guides/gui-011-reviewing-a-report-against-code-is-a-change-type-of-its-own.md
 [D-GUI-009]: guides/gui-009-a-stated-change-type-keeps-the-skeleton.md
@@ -1010,7 +1010,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-GUI-004]: guides/gui-004-a-review-brief-states-the-removal-surface-rather-than-matching-it.md
 [D-GUI-005]: guides/gui-005-the-product-premise-is-one-statement-on-every-brief.md
 [D-GUI-006]: guides/gui-006-a-task-that-changes-nothing-is-a-change-type-of-its-own.md
-[D-GUI-007]: guides/gui-007-the-brief-carries-a-selection-of-the-hints-and-says-whose-they-are.md
+[D-GUI-007]: guides/gui-007-the-brief-contains-a-selection-of-the-hints-and-says-whose-they-are.md
 [D-GUI-008]: guides/gui-008-operating-an-installation-is-a-change-type-of-its-own.md
 [D-GUI-001]: guides/gui-001-a-missing-release-target-becomes-a-placeholder-not-main.md
 
@@ -1022,7 +1022,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-EVI-013`][D-EVI-013] — A forward review is measured three times and graded blind · 2026-10-29
 - [`D-EVI-012`][D-EVI-012] — A running environment says where it opens and the login · 2026-10-26
 - [`D-EVI-011`][D-EVI-011] — Which half a client hands the model is measured in the client · 2026-09-17
-- [`D-EVI-010`][D-EVI-010] — A made installation carries an extension of the project's own · 2026-09-02
+- [`D-EVI-010`][D-EVI-010] — A made installation has an extension of the project's own · 2026-09-02
 - [`D-EVI-009`][D-EVI-009] — A run is read against its own trace · 2026-09-01
 - [`D-EVI-007`][D-EVI-007] — A case no test checks says so with its exit code · 2026-08-18
 - [`D-EVI-008`][D-EVI-008] — The server collapses the spread of a lookup rather than its median · 2026-08-18
@@ -1039,7 +1039,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-EVI-013]: evidence/evi-013-a-forward-review-is-measured-three-times-and-graded-blind.md
 [D-EVI-012]: evidence/evi-012-a-running-environment-says-where-it-opens-and-the-login.md
 [D-EVI-011]: evidence/evi-011-which-half-a-client-hands-the-model-is-measured-in-the-client.md
-[D-EVI-010]: evidence/evi-010-a-made-installation-carries-an-extension-of-the-projects-own.md
+[D-EVI-010]: evidence/evi-010-a-made-installation-has-an-extension-of-the-projects-own.md
 [D-EVI-009]: evidence/evi-009-a-run-is-read-against-its-own-trace.md
 [D-EVI-007]: evidence/evi-007-a-case-no-test-checks-says-so-with-its-exit-code.md
 [D-EVI-008]: evidence/evi-008-the-server-collapses-the-spread-of-a-lookup-rather-than-its-median.md
@@ -1056,44 +1056,44 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-SKL-110`][D-SKL-110] — A core patch review reads the prose of the patch as a surface · 2026-11-24
 - [`D-SKL-111`][D-SKL-111] — Adding a language to a site is a task intent · 2026-11-24
 - [`D-SKL-102`][D-SKL-102] — A core review runs its suites in a worktree or asks for one · 2026-10-28
-- [`D-SKL-103`][D-SKL-103] — A review brief carries the surface list it is written from · 2026-10-28
+- [`D-SKL-103`][D-SKL-103] — A review brief has the surface list it is written from · 2026-10-28
 - [`D-SKL-105`][D-SKL-105] — A review's Not run line lists the suites that verify · 2026-10-28
 - [`D-SKL-107`][D-SKL-107] — The test run guide lists the suites that verify by name · 2026-10-28
-- [`D-SKL-108`][D-SKL-108] — A review owes the breaking changes of a declared major above the installed one · 2026-10-28
+- [`D-SKL-108`][D-SKL-108] — A review must look up the breaking changes of a declared major above the installed one · 2026-10-28
 - [`D-SKL-109`][D-SKL-109] — A review may skip a verifying suite to finish faster · 2026-10-28
 - [`D-SKL-099`][D-SKL-099] — A document of a review is the report in its own order · 2026-10-26
 - [`D-SKL-100`][D-SKL-100] — The review skills report in one skeleton · 2026-10-26
 - [`D-SKL-101`][D-SKL-101] — A sitepackage has a task skill of its own · 2026-10-26
 - [`D-SKL-098`][D-SKL-098] — An own change in the checkout is branched without the checkout skill · 2026-10-22
-- [`D-SKL-097`][D-SKL-097] — A requester's own chain owes the build and the proof, not the ask · 2026-10-21
+- [`D-SKL-097`][D-SKL-097] — A requester's own chain needs the build and the proof, not the ask · 2026-10-21
 - [`D-SKL-095`][D-SKL-095] — The checkout skill knows no worktree tool but git · 2026-10-05
 - [`D-SKL-096`][D-SKL-096] — The precedent passage stays where the finding arises · 2026-10-05
 - [`D-SKL-094`][D-SKL-094] — A review reads its change again before it reports · 2026-09-15
 - [`D-SKL-092`][D-SKL-092] — The client's own routing decides before a description does · 2026-09-09
 - [`D-SKL-093`][D-SKL-093] — The checkout workflow branches on a chain of more than one open change · 2026-09-09
-- [`D-SKL-091`][D-SKL-091] — The frame elements render in belongs to the skill that owns them · 2026-09-04
+- [`D-SKL-091`][D-SKL-091] — The frame elements render in belongs to the skill that covers them · 2026-09-04
 - [`D-SKL-090`][D-SKL-090] — A review rates the patch and reads the chain for what a shape is for · 2026-09-02
 - [`D-SKL-087`][D-SKL-087] — Every skill in the directory is published · 2026-09-01
 - [`D-SKL-088`][D-SKL-088] — A paragraph three skills share stops being copied · 2026-09-01
 - [`D-SKL-089`][D-SKL-089] — The base says what it established and what it will touch · 2026-09-01
 - [`D-SKL-083`][D-SKL-083] — A test file is on the sweep's side of the exemption · 2026-08-28
 - [`D-SKL-084`][D-SKL-084] — The presence check looks for the qualified tool name too · 2026-08-28
-- [`D-SKL-085`][D-SKL-085] — The crossing into a fix says the sweep is owed again · 2026-08-28
+- [`D-SKL-085`][D-SKL-085] — The crossing into a fix says the sweep is due again · 2026-08-28
 - [`D-SKL-086`][D-SKL-086] — The stale notice reaches the answer that names the skill · 2026-08-28
-- [`D-SKL-079`][D-SKL-079] — A widened request re-establishes what the patch is and what it owes · 2026-08-27
+- [`D-SKL-079`][D-SKL-079] — A widened request re-establishes what the patch is and what it needs · 2026-08-27
 - [`D-SKL-080`][D-SKL-080] — A path only the core has routes to the core's own workflow · 2026-08-27
-- [`D-SKL-081`][D-SKL-081] — A brief spanning triage and the patch it leads to carries both · 2026-08-27
+- [`D-SKL-081`][D-SKL-081] — A brief spanning triage and the patch it leads to has both · 2026-08-27
 - [`D-SKL-082`][D-SKL-082] — A declared change type on core paths names the patch workflow · 2026-08-27
 - [`D-SKL-075`][D-SKL-075] — A patch narrows the work, not the list of points it closes on · 2026-08-25
-- [`D-SKL-076`][D-SKL-076] — A description names both jobs a skill's body owns · 2026-08-25
+- [`D-SKL-076`][D-SKL-076] — A description names both jobs a skill's body covers · 2026-08-25
 - [`D-SKL-077`][D-SKL-077] — The crossing out of a review is recognised on the first edit meant to survive · 2026-08-25
 - [`D-SKL-078`][D-SKL-078] — The triage intent matches taking an issue off the tracker · 2026-08-25
 - [`D-SKL-070`][D-SKL-070] — A description is limited to a length of its own · 2026-08-24
 - [`D-SKL-071`][D-SKL-071] — A probe is put back to the state it found · 2026-08-24
 - [`D-SKL-072`][D-SKL-072] — A workflow handover names the calls the next order restarts with · 2026-08-24
-- [`D-SKL-073`][D-SKL-073] — A verdict that ends an issue carries the comment that closes it · 2026-08-24
+- [`D-SKL-073`][D-SKL-073] — A verdict that ends an issue has the comment that closes it · 2026-08-24
 - [`D-SKL-074`][D-SKL-074] — A skipped step is named where the report is written · 2026-08-24
-- [`D-SKL-067`][D-SKL-067] — Maintaining a package's asset build earns a task skill · 2026-08-21
+- [`D-SKL-067`][D-SKL-067] — Maintaining a package's asset build needs a task skill · 2026-08-21
 - [`D-SKL-068`][D-SKL-068] — An audit's list is established against the work already in flight · 2026-08-21
 - [`D-SKL-069`][D-SKL-069] — Each runtime lookup says what it adds after the extension answer · 2026-08-21
 - [`D-SKL-064`][D-SKL-064] — The audit and the work that answers it are one skill · 2026-08-19
@@ -1105,10 +1105,10 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-SKL-047`][D-SKL-047] — The Composer root step fetches the installer keys · 2026-08-18
 - [`D-SKL-048`][D-SKL-048] — A build workflow says a symptom is a lookup trigger · 2026-08-18
 - [`D-SKL-049`][D-SKL-049] — The gate at the end of a workflow waits for its corrections · 2026-08-18
-- [`D-SKL-050`][D-SKL-050] — Producing a distribution's content earns a task skill · 2026-08-18
+- [`D-SKL-050`][D-SKL-050] — Producing a distribution's content needs a task skill · 2026-08-18
 - [`D-SKL-051`][D-SKL-051] — A site built from scratch reaches the installation intent · 2026-08-18
 - [`D-SKL-052`][D-SKL-052] — The injected size of a skill is what the retention rule leaves · 2026-08-18
-- [`D-SKL-053`][D-SKL-053] — An absence in the extension answer names the skill that owns it · 2026-08-18
+- [`D-SKL-053`][D-SKL-053] — An absence in the extension answer names the skill that covers it · 2026-08-18
 - [`D-SKL-054`][D-SKL-054] — The listing budget is what a client reads · 2026-08-18
 - [`D-SKL-055`][D-SKL-055] — A call named in order not to make it is a discharge · 2026-08-18
 - [`D-SKL-056`][D-SKL-056] — The installation workflow branches on the declared procedure · 2026-08-18
@@ -1118,13 +1118,13 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-SKL-060`][D-SKL-060] — A skill names a tool at the step that needs it · 2026-08-18
 - [`D-SKL-061`][D-SKL-061] — The upgrade description is reachable from a defect · 2026-08-18
 - [`D-SKL-062`][D-SKL-062] — The workflow question is asked again on a new subject · 2026-08-18
-- [`D-SKL-063`][D-SKL-063] — Reviewing a change against a package earns a task skill · 2026-08-18
+- [`D-SKL-063`][D-SKL-063] — Reviewing a change against a package needs a task skill · 2026-08-18
 - [`D-SKL-037`][D-SKL-037] — The sweep's exemption names what a task produces · 2026-08-14
-- [`D-SKL-038`][D-SKL-038] — The change answer names the skill that owns the patch it describes · 2026-08-14
+- [`D-SKL-038`][D-SKL-038] — The change answer names the skill that covers the patch it describes · 2026-08-14
 - [`D-SKL-039`][D-SKL-039] — A brief that changes nothing routes only the workflows that change nothing · 2026-08-14
-- [`D-SKL-041`][D-SKL-041] — A patch carried onto current code is carried on a named branch · 2026-08-14
+- [`D-SKL-041`][D-SKL-041] — A patch ported onto current code is kept on a named branch · 2026-08-14
 - [`D-SKL-042`][D-SKL-042] — A report is copyable markdown, and the answer is where it goes · 2026-08-14
-- [`D-SKL-043`][D-SKL-043] — A rule query carries two subjects · 2026-08-14
+- [`D-SKL-043`][D-SKL-043] — A rule query has two subjects · 2026-08-14
 - [`D-SKL-035`][D-SKL-035] — A new skill is measured against a run without it · 2026-08-12
 - [`D-SKL-036`][D-SKL-036] — A skill runs where the installer put it · 2026-08-12
 - [`D-SKL-033`][D-SKL-033] — Whether a skill is activated is the client's and the model's · 2026-08-11
@@ -1145,14 +1145,14 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-SKL-018`][D-SKL-018] — The guide of the chosen layer arrives with the brief · 2026-08-04
 - [`D-SKL-019`][D-SKL-019] — An absent surface is asked for by the id of its convention · 2026-08-04
 - [`D-SKL-020`][D-SKL-020] — A re-check runs what the finding was about · 2026-08-04
-- [`D-SKL-005`][D-SKL-005] — Core contribution earns two task skills · 2026-08-03
-- [`D-SKL-006`][D-SKL-006] — The site-new cluster earns the route into the skill that owns the task · 2026-08-03
-- [`D-SKL-007`][D-SKL-007] — Every disposition a review makes carries its evidence · 2026-08-03
+- [`D-SKL-005`][D-SKL-005] — Core contribution needs two task skills · 2026-08-03
+- [`D-SKL-006`][D-SKL-006] — The site-new cluster needs the route into the skill that covers the task · 2026-08-03
+- [`D-SKL-007`][D-SKL-007] — Every disposition a review makes has its evidence · 2026-08-03
 - [`D-SKL-008`][D-SKL-008] — A review reads the review the patch is already in · 2026-08-03
 - [`D-SKL-009`][D-SKL-009] — A rule that keeps not landing is written as an act · 2026-08-03
 - [`D-SKL-010`][D-SKL-010] — The assessment before a core patch reads the issue · 2026-08-03
-- [`D-SKL-012`][D-SKL-012] — Bringing a package's development installation into existence earns a task skill · 2026-08-03
-- [`D-SKL-013`][D-SKL-013] — The guide names the skill that owns the task · 2026-08-03
+- [`D-SKL-012`][D-SKL-012] — Bringing a package's development installation into existence needs a task skill · 2026-08-03
+- [`D-SKL-013`][D-SKL-013] — The guide names the skill that covers the task · 2026-08-03
 - [`D-SKL-002`][D-SKL-002] — A focused audit narrows what is assessed, not the list it closes on · 2026-08-02
 - [`D-SKL-003`][D-SKL-003] — A sweep is bounded by the changelog's own axes · 2026-08-02
 - [`D-SKL-004`][D-SKL-004] — A question no lookup settles is read from the installed source · 2026-08-02
@@ -1162,44 +1162,44 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-SKL-110]: task-skills/skl-110-a-core-patch-review-reads-the-prose-of-the-patch-as-a-surface.md
 [D-SKL-111]: task-skills/skl-111-adding-a-language-to-a-site-is-a-task-intent.md
 [D-SKL-102]: task-skills/skl-102-a-core-review-runs-its-suites-in-a-worktree-or-asks-for-one.md
-[D-SKL-103]: task-skills/skl-103-a-review-brief-carries-the-surface-list-it-is-written-from.md
+[D-SKL-103]: task-skills/skl-103-a-review-brief-has-the-surface-list-it-is-written-from.md
 [D-SKL-105]: task-skills/skl-105-a-reviews-not-run-line-lists-the-suites-that-verify.md
 [D-SKL-107]: task-skills/skl-107-the-test-run-guide-lists-the-suites-that-verify-by-name.md
-[D-SKL-108]: task-skills/skl-108-a-review-owes-the-breaking-changes-of-a-declared-major-above-the-installed-one.md
+[D-SKL-108]: task-skills/skl-108-a-review-must-look-up-the-breaking-changes-of-a-declared-major-above-the-installed-one.md
 [D-SKL-109]: task-skills/skl-109-a-review-may-skip-a-verifying-suite-to-finish-faster.md
 [D-SKL-099]: task-skills/skl-099-a-document-of-a-review-is-the-report-in-its-own-order.md
 [D-SKL-100]: task-skills/skl-100-the-review-skills-report-in-one-skeleton.md
 [D-SKL-101]: task-skills/skl-101-a-sitepackage-has-a-task-skill-of-its-own.md
 [D-SKL-098]: task-skills/skl-098-an-own-change-in-the-checkout-is-branched-without-the-checkout-skill.md
-[D-SKL-097]: task-skills/skl-097-a-requesters-own-chain-owes-the-build-and-the-proof-not-the-ask.md
+[D-SKL-097]: task-skills/skl-097-a-requesters-own-chain-needs-the-build-and-the-proof-not-the-ask.md
 [D-SKL-095]: task-skills/skl-095-the-checkout-skill-knows-no-worktree-tool-but-git.md
 [D-SKL-096]: task-skills/skl-096-the-precedent-passage-stays-where-the-finding-arises.md
 [D-SKL-094]: task-skills/skl-094-a-review-reads-its-change-again-before-it-reports.md
 [D-SKL-092]: task-skills/skl-092-the-clients-own-routing-decides-before-a-description-does.md
 [D-SKL-093]: task-skills/skl-093-the-checkout-workflow-branches-on-a-chain-of-more-than-one-open-change.md
-[D-SKL-091]: task-skills/skl-091-the-frame-elements-render-in-belongs-to-the-skill-that-owns-them.md
+[D-SKL-091]: task-skills/skl-091-the-frame-elements-render-in-belongs-to-the-skill-that-covers-them.md
 [D-SKL-090]: task-skills/skl-090-a-review-rates-the-patch-and-reads-the-chain-for-what-a-shape-is-for.md
 [D-SKL-087]: task-skills/skl-087-every-skill-in-the-directory-is-published.md
 [D-SKL-088]: task-skills/skl-088-a-paragraph-three-skills-share-stops-being-copied.md
 [D-SKL-089]: task-skills/skl-089-the-base-says-what-it-established-and-what-it-will-touch.md
 [D-SKL-083]: task-skills/skl-083-a-test-file-is-on-the-sweeps-side-of-the-exemption.md
 [D-SKL-084]: task-skills/skl-084-the-presence-check-looks-for-the-qualified-tool-name-too.md
-[D-SKL-085]: task-skills/skl-085-the-crossing-into-a-fix-says-the-sweep-is-owed-again.md
+[D-SKL-085]: task-skills/skl-085-the-crossing-into-a-fix-says-the-sweep-is-due-again.md
 [D-SKL-086]: task-skills/skl-086-the-stale-notice-reaches-the-answer-that-names-the-skill.md
-[D-SKL-079]: task-skills/skl-079-a-widened-request-re-establishes-what-the-patch-is-and-what-it-owes.md
+[D-SKL-079]: task-skills/skl-079-a-widened-request-re-establishes-what-the-patch-is-and-what-it-needs.md
 [D-SKL-080]: task-skills/skl-080-a-path-only-the-core-has-routes-to-the-cores-own-workflow.md
-[D-SKL-081]: task-skills/skl-081-a-brief-spanning-triage-and-the-patch-it-leads-to-carries-both.md
+[D-SKL-081]: task-skills/skl-081-a-brief-spanning-triage-and-the-patch-it-leads-to-has-both.md
 [D-SKL-082]: task-skills/skl-082-a-declared-change-type-on-core-paths-names-the-patch-workflow.md
 [D-SKL-075]: task-skills/skl-075-a-patch-narrows-the-work-not-the-list-of-points-it-closes-on.md
-[D-SKL-076]: task-skills/skl-076-a-description-names-both-jobs-a-skills-body-owns.md
+[D-SKL-076]: task-skills/skl-076-a-description-names-both-jobs-a-skills-body-covers.md
 [D-SKL-077]: task-skills/skl-077-the-crossing-out-of-a-review-is-recognised-on-the-first-edit-meant-to-survive.md
 [D-SKL-078]: task-skills/skl-078-the-triage-intent-matches-taking-an-issue-off-the-tracker.md
 [D-SKL-070]: task-skills/skl-070-a-description-is-limited-to-a-length-of-its-own.md
 [D-SKL-071]: task-skills/skl-071-a-probe-is-put-back-to-the-state-it-found.md
 [D-SKL-072]: task-skills/skl-072-a-workflow-handover-names-the-calls-the-next-order-restarts-with.md
-[D-SKL-073]: task-skills/skl-073-a-verdict-that-ends-an-issue-carries-the-comment-that-closes-it.md
+[D-SKL-073]: task-skills/skl-073-a-verdict-that-ends-an-issue-has-the-comment-that-closes-it.md
 [D-SKL-074]: task-skills/skl-074-a-skipped-step-is-named-where-the-report-is-written.md
-[D-SKL-067]: task-skills/skl-067-maintaining-a-packages-asset-build-earns-a-task-skill.md
+[D-SKL-067]: task-skills/skl-067-maintaining-a-packages-asset-build-needs-a-task-skill.md
 [D-SKL-068]: task-skills/skl-068-an-audits-list-is-established-against-the-work-already-in-flight.md
 [D-SKL-069]: task-skills/skl-069-each-runtime-lookup-says-what-it-adds-after-the-extension-answer.md
 [D-SKL-064]: task-skills/skl-064-the-audit-and-the-work-that-answers-it-are-one-skill.md
@@ -1211,10 +1211,10 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-SKL-047]: task-skills/skl-047-the-composer-root-step-fetches-the-installer-keys.md
 [D-SKL-048]: task-skills/skl-048-a-build-workflow-says-a-symptom-is-a-lookup-trigger.md
 [D-SKL-049]: task-skills/skl-049-the-gate-at-the-end-of-a-workflow-waits-for-its-corrections.md
-[D-SKL-050]: task-skills/skl-050-producing-a-distributions-content-earns-a-task-skill.md
+[D-SKL-050]: task-skills/skl-050-producing-a-distributions-content-needs-a-task-skill.md
 [D-SKL-051]: task-skills/skl-051-a-site-built-from-scratch-reaches-the-installation-intent.md
 [D-SKL-052]: task-skills/skl-052-the-injected-size-of-a-skill-is-what-the-retention-rule-leaves.md
-[D-SKL-053]: task-skills/skl-053-an-absence-in-the-extension-answer-names-the-skill-that-owns-it.md
+[D-SKL-053]: task-skills/skl-053-an-absence-in-the-extension-answer-names-the-skill-that-covers-it.md
 [D-SKL-054]: task-skills/skl-054-the-listing-budget-is-what-a-client-reads.md
 [D-SKL-055]: task-skills/skl-055-a-call-named-in-order-not-to-make-it-is-a-discharge.md
 [D-SKL-056]: task-skills/skl-056-the-installation-workflow-branches-on-the-declared-procedure.md
@@ -1224,13 +1224,13 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-SKL-060]: task-skills/skl-060-a-skill-names-a-tool-at-the-step-that-needs-it.md
 [D-SKL-061]: task-skills/skl-061-the-upgrade-description-is-reachable-from-a-defect.md
 [D-SKL-062]: task-skills/skl-062-the-workflow-question-is-asked-again-on-a-new-subject.md
-[D-SKL-063]: task-skills/skl-063-reviewing-a-change-against-a-package-earns-a-task-skill.md
+[D-SKL-063]: task-skills/skl-063-reviewing-a-change-against-a-package-needs-a-task-skill.md
 [D-SKL-037]: task-skills/skl-037-the-sweeps-exemption-names-what-a-task-produces.md
-[D-SKL-038]: task-skills/skl-038-the-change-answer-names-the-skill-that-owns-the-patch-it-describes.md
+[D-SKL-038]: task-skills/skl-038-the-change-answer-names-the-skill-that-covers-the-patch-it-describes.md
 [D-SKL-039]: task-skills/skl-039-a-brief-that-changes-nothing-routes-only-the-workflows-that-change-nothing.md
-[D-SKL-041]: task-skills/skl-041-a-patch-carried-onto-current-code-is-carried-on-a-named-branch.md
+[D-SKL-041]: task-skills/skl-041-a-patch-ported-onto-current-code-is-kept-on-a-named-branch.md
 [D-SKL-042]: task-skills/skl-042-a-report-is-copyable-markdown-and-the-answer-is-where-it-goes.md
-[D-SKL-043]: task-skills/skl-043-a-rule-query-carries-two-subjects.md
+[D-SKL-043]: task-skills/skl-043-a-rule-query-has-two-subjects.md
 [D-SKL-035]: task-skills/skl-035-a-new-skill-is-measured-against-a-run-without-it.md
 [D-SKL-036]: task-skills/skl-036-a-skill-runs-where-the-installer-put-it.md
 [D-SKL-033]: task-skills/skl-033-whether-a-skill-is-activated-is-the-clients-and-the-models.md
@@ -1251,14 +1251,14 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-SKL-018]: task-skills/skl-018-the-guide-of-the-chosen-layer-arrives-with-the-brief.md
 [D-SKL-019]: task-skills/skl-019-an-absent-surface-is-asked-for-by-the-id-of-its-convention.md
 [D-SKL-020]: task-skills/skl-020-a-re-check-runs-what-the-finding-was-about.md
-[D-SKL-005]: task-skills/skl-005-core-contribution-earns-two-task-skills.md
-[D-SKL-006]: task-skills/skl-006-the-site-new-cluster-earns-the-route-into-the-skill-that-owns-the-task.md
-[D-SKL-007]: task-skills/skl-007-every-disposition-a-review-makes-carries-its-evidence.md
+[D-SKL-005]: task-skills/skl-005-core-contribution-needs-two-task-skills.md
+[D-SKL-006]: task-skills/skl-006-the-site-new-cluster-needs-the-route-into-the-skill-that-covers-the-task.md
+[D-SKL-007]: task-skills/skl-007-every-disposition-a-review-makes-has-its-evidence.md
 [D-SKL-008]: task-skills/skl-008-a-review-reads-the-review-the-patch-is-already-in.md
 [D-SKL-009]: task-skills/skl-009-a-rule-that-keeps-not-landing-is-written-as-an-act.md
 [D-SKL-010]: task-skills/skl-010-the-assessment-before-a-core-patch-reads-the-issue.md
-[D-SKL-012]: task-skills/skl-012-bringing-a-packages-development-installation-into-existence-earns-a-task-skill.md
-[D-SKL-013]: task-skills/skl-013-the-guide-names-the-skill-that-owns-the-task.md
+[D-SKL-012]: task-skills/skl-012-bringing-a-packages-development-installation-into-existence-needs-a-task-skill.md
+[D-SKL-013]: task-skills/skl-013-the-guide-names-the-skill-that-covers-the-task.md
 [D-SKL-002]: task-skills/skl-002-a-focused-audit-narrows-what-is-assessed-not-the-list-it-closes-on.md
 [D-SKL-003]: task-skills/skl-003-a-sweep-is-bounded-by-the-changelogs-own-axes.md
 [D-SKL-004]: task-skills/skl-004-a-question-no-lookup-settles-is-read-from-the-installed-source.md
@@ -1287,10 +1287,10 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-FBK-026`][D-FBK-026] — The ladder needs an outcome that builds something · 2026-08-03
 - [`D-FBK-027`][D-FBK-027] — The server builds what costs its caller round trips · 2026-08-03
 - [`D-FBK-038`][D-FBK-038] — What decides a breaking removal is the caller, not the marker · 2026-08-03
-- [`D-FBK-039`][D-FBK-039] — A mangled name is rewritten once, and the comparison carries the rest · 2026-08-03
+- [`D-FBK-039`][D-FBK-039] — A mangled name is rewritten once, and the comparison has the rest · 2026-08-03
 - [`D-FBK-040`][D-FBK-040] — A card a judgement folds into another goes with it · 2026-08-03
 - [`D-FBK-011`][D-FBK-011] — The suite checks what one branch can be right about · 2026-08-02
-- [`D-FBK-012`][D-FBK-012] — The queue comes first, and the sighting hands over one · 2026-08-02
+- [`D-FBK-012`][D-FBK-012] — The queue comes first, and the sighting gives one · 2026-08-02
 - [`D-FBK-013`][D-FBK-013] — An empty queue is a state, not a failure · 2026-08-02
 - [`D-FBK-014`][D-FBK-014] — Every stage is a directory, and closing is none · 2026-08-02
 - [`D-FBK-015`][D-FBK-015] — A priority is a class, and the stamp is the rest · 2026-08-02
@@ -1331,10 +1331,10 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-FBK-026]: feedback/fbk-026-the-ladder-needs-an-outcome-that-builds-something.md
 [D-FBK-027]: feedback/fbk-027-the-server-builds-what-costs-its-caller-round-trips.md
 [D-FBK-038]: feedback/fbk-038-what-decides-a-breaking-removal-is-the-caller-not-the-marker.md
-[D-FBK-039]: feedback/fbk-039-a-mangled-name-is-rewritten-once-and-the-comparison-carries-the-rest.md
+[D-FBK-039]: feedback/fbk-039-a-mangled-name-is-rewritten-once-and-the-comparison-has-the-rest.md
 [D-FBK-040]: feedback/fbk-040-a-card-a-judgement-folds-into-another-goes-with-it.md
 [D-FBK-011]: feedback/fbk-011-the-suite-checks-what-one-branch-can-be-right-about.md
-[D-FBK-012]: feedback/fbk-012-the-queue-comes-first-and-the-sighting-hands-over-one.md
+[D-FBK-012]: feedback/fbk-012-the-queue-comes-first-and-the-sighting-gives-one.md
 [D-FBK-013]: feedback/fbk-013-an-empty-queue-is-a-state-not-a-failure.md
 [D-FBK-014]: feedback/fbk-014-every-stage-is-a-directory-and-closing-is-none.md
 [D-FBK-015]: feedback/fbk-015-a-priority-is-a-class-and-the-stamp-is-the-rest.md
@@ -1379,14 +1379,14 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-DOC-048`][D-DOC-048] — A test declares the decision it checks · 2026-08-23
 - [`D-DOC-049`][D-DOC-049] — A requirement's tests are declared where the test is · 2026-08-23
 - [`D-DOC-050`][D-DOC-050] — What is written about a class is a lookup · 2026-08-23
-- [`D-DOC-051`][D-DOC-051] — A name carries one claim · 2026-08-23
+- [`D-DOC-051`][D-DOC-051] — A name makes one claim · 2026-08-23
 - [`D-DOC-052`][D-DOC-052] — A revoked entry names no test · 2026-08-23
 - [`D-DOC-053`][D-DOC-053] — What no test checks says why in the entry · 2026-08-23
 - [`D-DOC-054`][D-DOC-054] — A tested decision is read again when its behaviour moves · 2026-08-23
 - [`D-DOC-055`][D-DOC-055] — A revoked entry is one whose Wrong if fired · 2026-08-23
-- [`D-DOC-056`][D-DOC-056] — A subject this server owns is named affirmatively · 2026-08-23
-- [`D-DOC-057`][D-DOC-057] — The decision corpus carries no duplicate pair · 2026-08-23
-- [`D-DOC-038`][D-DOC-038] — A requirement carries the day it was judged · 2026-08-22
+- [`D-DOC-056`][D-DOC-056] — A subject this server covers is named affirmatively · 2026-08-23
+- [`D-DOC-057`][D-DOC-057] — The decision corpus has no duplicate pair · 2026-08-23
+- [`D-DOC-038`][D-DOC-038] — A requirement has the day it was judged · 2026-08-22
 - [`D-DOC-039`][D-DOC-039] — An open decision somebody has been back to is counted apart · 2026-08-22
 - [`D-DOC-040`][D-DOC-040] — A renamed tool is corrected where the name is a claim · 2026-08-22
 - [`D-DOC-042`][D-DOC-042] — A backticked name is a claim that the thing exists now · 2026-08-22
@@ -1398,10 +1398,10 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-DOC-033`][D-DOC-033] — The derived half of a tool page stays committed · 2026-08-14
 - [`D-DOC-032`][D-DOC-032] — A section heading is the label a contents list shows · 2026-08-13
 - [`D-DOC-024`][D-DOC-024] — The site's theme is a package this repository keeps none of · 2026-08-12
-- [`D-DOC-025`][D-DOC-025] — The documentation is four sections, and the bar carries those four · 2026-08-12
+- [`D-DOC-025`][D-DOC-025] — The documentation is four sections, and the bar shows those four · 2026-08-12
 - [`D-DOC-026`][D-DOC-026] — The site is the documentation, and the readme stays out of it · 2026-08-12
 - [`D-DOC-027`][D-DOC-027] — The renderer's configuration sits with the pages it renders · 2026-08-12
-- [`D-DOC-028`][D-DOC-028] — The renderer is a build tool this repository carries none of · 2026-08-12
+- [`D-DOC-028`][D-DOC-028] — The renderer is a build tool this repository has none of · 2026-08-12
 - [`D-DOC-029`][D-DOC-029] — The documentation is reStructuredText, and the rest of the corpus is not · 2026-08-12
 - [`D-DOC-030`][D-DOC-030] — The front page is a landing page, in the theme's marketing layout · 2026-08-12
 - [`D-DOC-031`][D-DOC-031] — A page is railed under a label and headed by a sentence · 2026-08-12
@@ -1414,7 +1414,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-DOC-011`][D-DOC-011] — A schema is written as the shape it validates · 2026-08-03
 - [`D-DOC-012`][D-DOC-012] — The second root is an installation this repository writes · 2026-08-03
 - [`D-DOC-013`][D-DOC-013] — A commit here is three keywords and a condensed subject · 2026-08-03
-- [`D-DOC-014`][D-DOC-014] — A record directory keeps its listing and the site carries its description · 2026-08-03
+- [`D-DOC-014`][D-DOC-014] — A record directory keeps its listing and the site has its description · 2026-08-03
 - [`D-DOC-003`][D-DOC-003] — A decision says what came back · 2026-08-02
 - [`D-DOC-004`][D-DOC-004] — A requirement is written in the same sections as a decision · 2026-08-02
 - [`D-DOC-005`][D-DOC-005] — A number is three digits so a group lists in order · 2026-08-02
@@ -1446,14 +1446,14 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-DOC-048]: documentation/doc-048-a-test-declares-the-decision-it-checks.md
 [D-DOC-049]: documentation/doc-049-a-requirements-tests-are-declared-where-the-test-is.md
 [D-DOC-050]: documentation/doc-050-what-is-written-about-a-class-is-a-lookup.md
-[D-DOC-051]: documentation/doc-051-a-name-carries-one-claim.md
+[D-DOC-051]: documentation/doc-051-a-name-makes-one-claim.md
 [D-DOC-052]: documentation/doc-052-a-revoked-entry-names-no-test.md
 [D-DOC-053]: documentation/doc-053-what-no-test-checks-says-why-in-the-entry.md
 [D-DOC-054]: documentation/doc-054-a-tested-decision-is-read-again-when-its-behaviour-moves.md
 [D-DOC-055]: documentation/doc-055-a-revoked-entry-is-one-whose-wrong-if-fired.md
-[D-DOC-056]: documentation/doc-056-a-subject-this-server-owns-is-named-affirmatively.md
-[D-DOC-057]: documentation/doc-057-the-decision-corpus-carries-no-duplicate-pair.md
-[D-DOC-038]: documentation/doc-038-a-requirement-carries-the-day-it-was-judged.md
+[D-DOC-056]: documentation/doc-056-a-subject-this-server-covers-is-named-affirmatively.md
+[D-DOC-057]: documentation/doc-057-the-decision-corpus-has-no-duplicate-pair.md
+[D-DOC-038]: documentation/doc-038-a-requirement-has-the-day-it-was-judged.md
 [D-DOC-039]: documentation/doc-039-an-open-decision-somebody-has-been-back-to-is-counted-apart.md
 [D-DOC-040]: documentation/doc-040-a-renamed-tool-is-corrected-where-the-name-is-a-claim.md
 [D-DOC-042]: documentation/doc-042-a-backticked-name-is-a-claim-that-the-thing-exists-now.md
@@ -1465,10 +1465,10 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-DOC-033]: documentation/doc-033-the-derived-half-of-a-tool-page-stays-committed.md
 [D-DOC-032]: documentation/doc-032-a-section-heading-is-the-label-a-contents-list-shows.md
 [D-DOC-024]: documentation/doc-024-the-sites-theme-is-a-package-this-repository-keeps-none-of.md
-[D-DOC-025]: documentation/doc-025-the-documentation-is-four-sections-and-the-bar-carries-those-four.md
+[D-DOC-025]: documentation/doc-025-the-documentation-is-four-sections-and-the-bar-shows-those-four.md
 [D-DOC-026]: documentation/doc-026-the-site-is-the-documentation-and-the-readme-stays-out-of-it.md
 [D-DOC-027]: documentation/doc-027-the-renderers-configuration-sits-with-the-pages-it-renders.md
-[D-DOC-028]: documentation/doc-028-the-renderer-is-a-build-tool-this-repository-carries-none-of.md
+[D-DOC-028]: documentation/doc-028-the-renderer-is-a-build-tool-this-repository-has-none-of.md
 [D-DOC-029]: documentation/doc-029-the-documentation-is-restructuredtext-and-the-rest-of-the-corpus-is-not.md
 [D-DOC-030]: documentation/doc-030-the-front-page-is-a-landing-page-in-the-themes-marketing-layout.md
 [D-DOC-031]: documentation/doc-031-a-page-is-railed-under-a-label-and-headed-by-a-sentence.md
@@ -1481,7 +1481,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-DOC-011]: documentation/doc-011-a-schema-is-written-as-the-shape-it-validates.md
 [D-DOC-012]: documentation/doc-012-the-second-root-is-an-installation-this-repository-writes.md
 [D-DOC-013]: documentation/doc-013-a-commit-here-is-three-keywords-and-a-condensed-subject.md
-[D-DOC-014]: documentation/doc-014-a-record-directory-keeps-its-listing-and-the-site-carries-its-description.md
+[D-DOC-014]: documentation/doc-014-a-record-directory-keeps-its-listing-and-the-site-has-its-description.md
 [D-DOC-003]: documentation/doc-003-a-decision-says-what-came-back.md
 [D-DOC-004]: documentation/doc-004-a-requirement-is-written-in-the-same-sections-as-a-decision.md
 [D-DOC-005]: documentation/doc-005-a-number-is-three-digits-so-a-group-lists-in-order.md
@@ -1522,9 +1522,9 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-AUD-016`][D-AUD-016] — A count is answered and the row behind it stays with the installation · 2026-09-01 → D-AUD-017
 - [`D-AUD-017`][D-AUD-017] — Records are read and the boundary is the table they are in · 2026-09-01 → D-AUD-018
 - [`D-AUD-013`][D-AUD-013] — A competing route is corrected where it is written · 2026-08-25 → D-AUD-014
-- [`D-KNW-125`][D-KNW-125] — A core commit message carries four trailers and the hook's Change-Id · 2026-08-25 → D-KNW-167
-- [`D-KNW-109`][D-KNW-109] — Whether a core commit owes a sign-off is a subject this server owns · 2026-08-24 → D-KNW-110
-- [`D-KNW-110`][D-KNW-110] — A core commit message carries three trailers and the hook's Change-Id · 2026-08-24 → D-KNW-125
+- [`D-KNW-125`][D-KNW-125] — A core commit message has four trailers and the hook's Change-Id · 2026-08-25 → D-KNW-167
+- [`D-KNW-109`][D-KNW-109] — Whether a core commit needs a sign-off is a subject this server covers · 2026-08-24 → D-KNW-110
+- [`D-KNW-110`][D-KNW-110] — A core commit message has three trailers and the hook's Change-Id · 2026-08-24 → D-KNW-125
 - [`D-DOC-041`][D-DOC-041] — An entry outgrown by its own history is read out · 2026-08-22 → D-DOC-066
 - [`D-ANS-081`][D-ANS-081] — A symptom is answered across the domain it was observed in · 2026-08-18 → D-ANS-084
 - [`D-SKL-040`][D-SKL-040] — A skill whose product is a report says it is a file · 2026-08-14 → D-SKL-042
@@ -1537,21 +1537,21 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-DIS-015`][D-DIS-015] — The installed entrypoint is named relatively wherever it exists · 2026-08-08 → D-DIS-016
 - [`D-SKL-027`][D-SKL-027] — A draft declares itself under this server's own metadata key · 2026-08-08 → D-SKL-087
 - [`D-SKL-015`][D-SKL-015] — A step is skipped only where it has already run · 2026-08-04 → D-SKL-034
-- [`D-SKL-016`][D-SKL-016] — Acting on a conformance report earns a task skill of its own · 2026-08-04 → D-SKL-064
+- [`D-SKL-016`][D-SKL-016] — Acting on a conformance report needs a task skill of its own · 2026-08-04 → D-SKL-064
 - [`D-ANS-034`][D-ANS-034] — A source outside this package answers JSON, or it did not answer · 2026-08-03 → D-ANS-096
 - [`D-FBK-037`][D-FBK-037] — API stability is worth a lookup and git state is not · 2026-08-03 → D-FBK-038
-- [`D-KNW-040`][D-KNW-040] — What asserts a rendered output is a subject this server owns · 2026-08-03 → D-KNW-044
+- [`D-KNW-040`][D-KNW-040] — What asserts a rendered output is a subject this server covers · 2026-08-03 → D-KNW-044
 - [`D-SKL-011`][D-SKL-011] — The call plan a skill writes down is measured · 2026-08-03 → D-SKL-043
 - [`D-ANS-023`][D-ANS-023] — A ViewHelper question is answered by widening the manual index · 2026-08-02 → D-ANS-026
 - [`D-ANS-027`][D-ANS-027] — The Extbase fork is placed where a caller who has not chosen passes · 2026-08-02 → D-ANS-039
 - [`D-DIS-008`][D-DIS-008] — The columns TYPO3 derives are reachable where the database server is · 2026-08-02 → D-DIS-012
 - [`D-FBK-022`][D-FBK-022] — A feedback brings its card in the commit that brings it in · 2026-08-02 → D-FBK-045
-- [`D-KNW-014`][D-KNW-014] — The record a v14 preview template is handed is a subject this server owns · 2026-08-02 → D-KNW-020
+- [`D-KNW-014`][D-KNW-014] — The record a v14 preview template is handed is a subject this server covers · 2026-08-02 → D-KNW-020
 - [`D-KNW-015`][D-KNW-015] — The corpus states what a Fluid preview template replaces · 2026-08-02 → D-KNW-021
-- [`D-KNW-025`][D-KNW-025] — What a backend preview owes the editor is a subject this server owns · 2026-08-02 → D-KNW-037
+- [`D-KNW-025`][D-KNW-025] — What a backend preview must give the editor is a subject this server covers · 2026-08-02 → D-KNW-037
 - [`D-DOC-002`][D-DOC-002] — The prose rule is measured, and only the lead fails on it · 2026-08-01 → D-DOC-070
 - [`D-FBK-005`][D-FBK-005] — The queue is worked before the pile is sighted · 2026-08-01 → D-FBK-012
-- [`D-FBK-010`][D-FBK-010] — `main` carries the state and the branch carries the work · 2026-08-01
+- [`D-FBK-010`][D-FBK-010] — `main` has the state and the branch has the work · 2026-08-01
 - [`D-SCO-007`][D-SCO-007] — The signals are combined per call · 2026-08-01 → D-SCO-008
 - [`D-SCO-008`][D-SCO-008] — The path decides, and the answer may say it cannot · 2026-08-01 → D-KNW-005
 - [`D-FBK-003`][D-FBK-003] — A session is handed one todo, not the file · 2026-07-31 → D-FBK-002
@@ -1578,9 +1578,9 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-AUD-016]: audience/aud-016-a-count-is-answered-and-the-row-behind-it-stays-with-the-installation.md
 [D-AUD-017]: audience/aud-017-records-are-read-and-the-boundary-is-the-table-they-are-in.md
 [D-AUD-013]: audience/aud-013-a-competing-route-is-corrected-where-it-is-written.md
-[D-KNW-125]: knowledge/knw-125-a-core-commit-message-carries-four-trailers-and-the-hooks-change-id.md
-[D-KNW-109]: knowledge/knw-109-whether-a-core-commit-owes-a-sign-off-is-a-subject-this-server-owns.md
-[D-KNW-110]: knowledge/knw-110-a-core-commit-message-carries-three-trailers-and-the-hooks-change-id.md
+[D-KNW-125]: knowledge/knw-125-a-core-commit-message-has-four-trailers-and-the-hooks-change-id.md
+[D-KNW-109]: knowledge/knw-109-whether-a-core-commit-needs-a-sign-off-is-a-subject-this-server-covers.md
+[D-KNW-110]: knowledge/knw-110-a-core-commit-message-has-three-trailers-and-the-hooks-change-id.md
 [D-DOC-041]: documentation/doc-041-an-entry-outgrown-by-its-own-history-is-read-out.md
 [D-ANS-081]: answers/ans-081-a-symptom-is-answered-across-the-domain-it-was-observed-in.md
 [D-SKL-040]: task-skills/skl-040-a-skill-whose-product-is-a-report-says-it-is-a-file.md
@@ -1593,21 +1593,21 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-DIS-015]: discovery/dis-015-the-installed-entrypoint-is-named-relatively-wherever-it-exists.md
 [D-SKL-027]: task-skills/skl-027-a-draft-declares-itself-under-this-servers-own-metadata-key.md
 [D-SKL-015]: task-skills/skl-015-a-step-is-skipped-only-where-it-has-already-run.md
-[D-SKL-016]: task-skills/skl-016-acting-on-a-conformance-report-earns-a-task-skill-of-its-own.md
+[D-SKL-016]: task-skills/skl-016-acting-on-a-conformance-report-needs-a-task-skill-of-its-own.md
 [D-ANS-034]: answers/ans-034-a-source-outside-this-package-answers-json-or-it-did-not-answer.md
 [D-FBK-037]: feedback/fbk-037-api-stability-is-worth-a-lookup-and-git-state-is-not.md
-[D-KNW-040]: knowledge/knw-040-what-asserts-a-rendered-output-is-a-subject-this-server-owns.md
+[D-KNW-040]: knowledge/knw-040-what-asserts-a-rendered-output-is-a-subject-this-server-covers.md
 [D-SKL-011]: task-skills/skl-011-the-call-plan-a-skill-writes-down-is-measured.md
 [D-ANS-023]: answers/ans-023-a-viewhelper-question-is-answered-by-widening-the-manual-index.md
 [D-ANS-027]: answers/ans-027-the-extbase-fork-is-placed-where-a-caller-who-has-not-chosen-passes.md
 [D-DIS-008]: discovery/dis-008-the-columns-typo3-derives-are-reachable-where-the-database-server-is.md
 [D-FBK-022]: feedback/fbk-022-a-feedback-brings-its-card-in-the-commit-that-brings-it-in.md
-[D-KNW-014]: knowledge/knw-014-the-record-a-v14-preview-template-is-handed-is-a-subject-this-server-owns.md
+[D-KNW-014]: knowledge/knw-014-the-record-a-v14-preview-template-is-handed-is-a-subject-this-server-covers.md
 [D-KNW-015]: knowledge/knw-015-the-corpus-states-what-a-fluid-preview-template-replaces.md
-[D-KNW-025]: knowledge/knw-025-what-a-backend-preview-owes-the-editor-is-a-subject-this-server-owns.md
+[D-KNW-025]: knowledge/knw-025-what-a-backend-preview-must-give-the-editor-is-a-subject-this-server-covers.md
 [D-DOC-002]: documentation/doc-002-the-prose-rule-is-measured-and-only-the-lead-fails-on-it.md
 [D-FBK-005]: feedback/fbk-005-the-queue-is-worked-before-the-pile-is-sighted.md
-[D-FBK-010]: feedback/fbk-010-main-carries-the-state-and-the-branch-carries-the-work.md
+[D-FBK-010]: feedback/fbk-010-main-has-the-state-and-the-branch-has-the-work.md
 [D-SCO-007]: scope/sco-007-the-signals-are-combined-per-call.md
 [D-SCO-008]: scope/sco-008-the-path-decides-and-the-answer-may-say-it-cannot.md
 [D-FBK-003]: feedback/fbk-003-a-session-is-handed-one-todo-not-the-file.md

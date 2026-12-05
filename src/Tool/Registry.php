@@ -90,7 +90,7 @@ final class Registry
      */
     public static function definitions(): array
     {
-        // The sources join the description here rather than stand in each one.
+        // The sources join the description here rather than in each one.
         // So a tool that gains or loses a source cannot say the old thing in
         // the sentence a client reads.
         return array_map(static fn(string $tool): array => [
@@ -122,7 +122,7 @@ final class Registry
      * costs both.
      *
      * The console resolution does not go with them, for a narrower reason than
-     * this carried before `4b43734`. A project stopped mid-session does not
+     * this gave before `4b43734`. A project stopped mid-session does not
      * fail at the boot. Where host PHP satisfies the bound the installation
      * pins, it resolves through that interpreter and answers with a caveat.
      * `resolve()` declines to remember that one, so nothing remains here to

@@ -14,8 +14,8 @@ half. The prose in `knowledge/server-scope.json` is shorter, and the answer
 keeps every part.**
 
 Claude Code saves a longer result to a file and hands the model a path. The
-model then pays a call to read what the server meant to say. `D-FBK-020` counts
-that call as the cost.
+model then spends a call to read what the server meant to say. `D-FBK-020`
+counts that call as the cost.
 
 ## Evidence
 
@@ -24,7 +24,7 @@ that call as the cost.
   unless the tool declares `_meta["anthropic/maxResultSizeChars"]`. A warning
   appears at 10,000 tokens.
 - `D-EVI-011`: Claude Code hands the model `JSON.stringify` of
-  `structuredContent`. opencode hands over the text, or the data in Code Mode.
+  `structuredContent`. opencode passes on the text, or the data in Code Mode.
 - Measured on 2026-10-30 against `main` at `11d82bce`, the whole answer through
   `Registry::call()`: 65,786 characters of data and 60,473 of text. Both were
   over the threshold. `covers` contained 35,258 characters of the data, and its
@@ -69,7 +69,7 @@ that call as the cost.
 - That Claude Code counts the JSON as `JSON.stringify` writes it, with slashes
   and unicode unescaped. The test counts it that way.
 - That the shortened prose still routes a caller to the right tool. The detail
-  it dropped stands in the document or the tool description it names.
+  it dropped is in the document or the tool description it names.
 
 ## Wrong if
 

@@ -34,9 +34,9 @@ question open: from which DDEV version `DDEV_APPROOT` is true in the container.
 
 ## Decided
 
-- The literal mount. A variable whose value is a constant DDEV hardcodes buys
+- The literal mount. A variable whose value is a constant DDEV hardcodes gives
   nothing over the constant, and costs a version boundary this repository would
-  have to carry.
+  have to maintain.
 - No `${DDEV_APPROOT:-/var/www/html}` either. It is the same string with a
   fallback for a case in which the fallback is the answer.
 - The test drives a `ddev` on the PATH that describes a project that runs. No
@@ -62,7 +62,7 @@ question open: from which DDEV version `DDEV_APPROOT` is true in the container.
 
 The path was one half of what `ddev exec` does to an invocation. The other is
 that it joins its arguments back into a line and gives that to bash inside the
-container. So an argument that carries a character bash acts on never reaches
+container. So an argument that contains a character bash acts on never reaches
 the console either. `typo3_label_lookup` builds one, `--regex=/(save)/i` for
 `language:domain:search`, where the parentheses are a subshell. It came back
 exit 2 in every DDEV project, silently, as a fallback to the package files.

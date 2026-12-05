@@ -28,7 +28,7 @@ than the draft writes them, `typo3_commit_message_guide` reports
 ## Decided
 
 - `info`, because the draft is right and only the move is news.
-- The reason about merged core commits stands in the message under
+- The reason about merged core commits appears in the message under
   `workflow="core"` alone.
 
 ## Wrong if

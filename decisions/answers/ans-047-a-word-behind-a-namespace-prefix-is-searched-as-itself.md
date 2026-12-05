@@ -26,7 +26,7 @@ documents the tags; there was nothing left for the book to rank.
   same corpus `D-ANS-032` and `D-ANS-036` measured. `f:or` returns `empty`
   before and `Global/Or.html` **first** after; `f:then` returns `empty` before
   and `Global/Then.html` **first** after. Each is the only page of the 1419 that
-  carries its term as a whole word, so each answer is one result.
+  has its term as a whole word, so each answer is one result.
 - `f:if` does not move: the same six pages in the same order.
 - `f:if f:then f:else condition ViewHelper` does. `Global/Then.html` arrives
   **second** and `Global/If.html` falls from 4th to 5th — the number `D-ANS-036`
@@ -38,9 +38,9 @@ documents the tags; there was nothing left for the book to rank.
   sample. It reads the character in front of the word, so a query with no
   `<identifier>:<word>` takes the path it took before. This repository has 168
   query-shaped texts: the 3 forward and 38 contract prompts of
-  `Scenarios::load()` and `::contracts()`, and 127 hint titles. Exactly one
-  carries such a colon at all, `EXT:form` in the form-framework hint title,
-  whose `form` is not in the list.
+  `Scenarios::load()` and `::contracts()`, and 127 hint titles. Exactly one has
+  such a colon at all, `EXT:form` in the form-framework hint title, whose `form`
+  is not in the list.
 - The per-corpus admitted list this sat in the queue as had its measurement
   first, so nobody runs it again. Both words taken out of the shared list moves
   the hint corpus not at all. All 162 texts of that day reach the same domains
@@ -58,7 +58,7 @@ documents the tags; there was nothing left for the book to rank.
 - No list of namespaces. `Installation\FluidNamespaces` is one, and it is the
   installation's. `Search/` stands under no installation and runs when there is
   none. A template declares an extension's prefix per template anyway
-  (`D-ANS-036`), so no global list would carry it.
+  (`D-ANS-036`), so no global list would have it.
 - No parameter on `TermSearch::terms()`, which is what the todo proposed. It
   would have one caller that passes one value, and it would put the choice of
   words in `Documentation::book()`: the route would decide the tokens.
@@ -86,7 +86,7 @@ documents the tags; there was nothing left for the book to rank.
 
 - `EXT:core` and `EXT:typo3` admit a word the list has for a reason. Both are
   extension keys, so the read is the intended one, and a word half the corpus
-  carries weighs near nothing. But such a query now scores on one term more than
+  has weighs near nothing. But such a query now scores on one term more than
   before, and its coverage counts against it.
 - A tight colon turns up in prose after all. `note:the` in a generated line, a
   label written without the space, and the word behind it is a term.
@@ -94,6 +94,6 @@ documents the tags; there was nothing left for the book to rank.
   than 4th on the four-tag query, behind the `then` page that arrived. A caller
   who asks about a condition in four tags gets one of them.
 - A tag has the name of a word that is a stopword **and** common in the titles
-  of another book. `or` and `then` each carry exactly one page today. A third
+  of another book. `or` and `then` each have exactly one page today. A third
   such tag whose word is spread over the corpus would enter on the same rule and
   reach the spread instead.

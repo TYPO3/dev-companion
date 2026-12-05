@@ -26,7 +26,7 @@ executed, which is a claim nothing tests and every check passes.
   `bin/typo3-dev-companion` against `.environments/e-site-14.3`. The first line
   reads "PHP unconstrained declared and 8.4 in DDEV, and the installed core
   requires ^8.2 — the lowest a package here may declare". `structuredContent`
-  carries `phpConstraint: null`, `corePhpConstraint: "^8.2"` and
+  has `phpConstraint: null`, `corePhpConstraint: "^8.2"` and
   `environment.php: "8.4"`. Each field's description names the other two to say
   which number it is *not*; none of them says how the values stand to each
   other.
@@ -61,7 +61,7 @@ executed, which is a claim nothing tests and every check passes.
   failure as a workflow that does not say where to look. A workflow step can say
   "reconcile the three", but the reconciliation is the work. The one place that
   has all three values is the answer that already prints them. A caller charged
-  one context per call (`D-FBK-020`) should not pay a round trip to compare
+  one context per call (`D-FBK-020`) should not spend a round trip to compare
   numbers it just got.
 - **Priority `normal`, set here.** One session reported it, so not `high`. The
   cost already has a count, a supported range narrowed by two minors with every
@@ -72,12 +72,12 @@ executed, which is a claim nothing tests and every check passes.
 - **That a read of a PHP constraint at minor granularity covers the spellings a
   manifest writes.** `D-VER-004` made that assumption one level up and one
   spelling in the wild broke it, `>= 8.1 < 8.5` with spaces. The same corpus is
-  what the minor-granular read owes its check against.
-- **That the relation is worth a sentence every project pays for.** The answer
-  states it even where the three agree, for the reason
-  `ProjectDescribe::floor()` already states the core's number where it repeats
-  the project's own. Nobody can tell a line the answer drops when nothing is
-  wrong from one it never computed.
+  what the minor-granular read checks against.
+- **That the relation is worth a sentence in every project.** The answer states
+  it even where the three agree, for the reason `ProjectDescribe::floor()`
+  already states the core's number where it repeats the project's own. Nobody
+  can tell a line the answer drops when nothing is wrong from one it never
+  computed.
 
 ## Wrong if
 

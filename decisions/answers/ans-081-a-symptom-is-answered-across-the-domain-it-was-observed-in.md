@@ -31,23 +31,23 @@ where they part.
 - The axis exists.
   [`R-KNW-021`](../../requirements/knowledge/knw-021-a-hint-is-reachable-by-what-it-says.md)
   scores a hint's statements, and `Hints::FIELD_WEIGHTS` weighs `title` and
-  `appliesTo` at 4 against `text` at 1. Two of the hints the feedback names
-  carry the symptom as curated vocabulary as well. `datahandler-placement` lists
+  `appliesTo` at 4 against `text` at 1. Two of the hints the feedback names have
+  the symptom as curated vocabulary as well. `datahandler-placement` lists
   "reverse order", "reversed order" and "wrong order", and
   `datahandler-relations` lists "relation not saved" and "children not linked".
 - A third symptom from the same session shows what withholds them. "the content
   elements render in reverse order" returns `content-elements` and
-  `content-element-shape`. `datahandler-placement`, which carries the query's
-  own words, neither comes back nor stands in the index beside it. "content
-  element" is a Fluid and TypoScript keyword in `Domains::KEYWORDS`, and nothing
-  in the sentence is a PHP one. `Hints::find()` builds its candidates from the
-  selected domains alone. The same sentence with "in the backend" appended
-  selects PHP and returns `datahandler-placement` second.
+  `content-element-shape`. `datahandler-placement`, which has the query's own
+  words, neither comes back nor is in the index beside it. "content element" is
+  a Fluid and TypoScript keyword in `Domains::KEYWORDS`, and nothing in the
+  sentence is a PHP one. `Hints::find()` builds its candidates from the selected
+  domains alone. The same sentence with "in the backend" appended selects PHP
+  and returns `datahandler-placement` second.
 - `availableHints` does not repair it. The refused set it comes from is the same
   domain-gated candidate list, so a hint the gate dropped does not appear as an
   id either.
 - The miss on `fluid-layouts-sections` is the other cause and is lexical rather
-  than gated. The gate selected Fluid, and the query carries none of the hint's
+  than gated. The gate selected Fluid, and the query has none of the hint's
   words. "a viewhelper call outside a section is never executed" reaches it on
   its prose alone, `text only(339)`.
 - Nothing tells a caller that a symptom is a query `task` takes. The parameter
@@ -63,7 +63,7 @@ where they part.
 
 - Not a second index. The corpus gains no "what it looks like when this goes
   wrong" field. The search already covers the field it would duplicate, and that
-  answers where the symptom carries the mechanism's words.
+  answers where the symptom has the mechanism's words.
 - The gate is the gap, and it goes to the queue as a measurement before a
   change. An exact `appliesTo` phrase is what a curator wrote for the query that
   should reach the hint. So one let past the gate is the smallest candidate. The
@@ -87,7 +87,7 @@ where they part.
 
 ## Wrong if
 
-- The measurement shows the gate pays for itself on symptoms too. The sweep
+- The measurement shows the gate justifies its cost on symptoms too. The sweep
   loses recall, or hints from layers the query never meant come back once a
   curated phrase gets past.
 - A session reports the opposite failure, a symptom answered from a layer it did
@@ -107,8 +107,8 @@ the wider rules on trial, which is why what shipped is neither of them.
 
 The third one is true for the query it covers. "f:asset.css does not appear in
 the rendered page" still misses `fluid-layouts-sections`. The gate selects
-Fluid, the hint is inside it, and the query carries none of its words. That half
-of the feedback is a curation task, and it is what remains of the feedback.
+Fluid, the hint is inside it, and the query has none of its words. That half of
+the feedback is a curation task, and it is what remains of the feedback.
 
 ## Revoked on 2026-08-18
 

@@ -54,7 +54,7 @@ final class LabelSearchTest extends TestCase
 
     #[Requirement('R-ANS-004')]
     #[Test]
-    public function aLabelAnswersOnlyWhenItCarriesEveryWord(): void
+    public function aLabelAnswersOnlyWhenItHasEveryWord(): void
     {
         $labels = [
             ['key' => 'labels.save_document', 'source' => 'Save document'],
@@ -62,7 +62,7 @@ final class LabelSearchTest extends TestCase
             ['key' => 'labels.document', 'source' => 'Document'],
         ];
 
-        $matching = LabelSearch::carryingEvery($labels, LabelSearch::terms('save document'));
+        $matching = LabelSearch::matchingEvery($labels, LabelSearch::terms('save document'));
 
         self::assertSame(['labels.save_document'], array_column($matching, 'key'));
     }
@@ -73,7 +73,7 @@ final class LabelSearchTest extends TestCase
     {
         $labels = [['key' => 'labels.save_document', 'source' => 'Save document']];
 
-        self::assertCount(1, LabelSearch::carryingEvery($labels, LabelSearch::terms('Document SAVE')));
+        self::assertCount(1, LabelSearch::matchingEvery($labels, LabelSearch::terms('Document SAVE')));
     }
 
     #[Test]
@@ -83,7 +83,7 @@ final class LabelSearchTest extends TestCase
         // drop exactly the ids a caller searches by.
         $labels = [['key' => 'labels.save_document', 'source' => 'Speichern']];
 
-        self::assertCount(1, LabelSearch::carryingEvery($labels, LabelSearch::terms('document')));
+        self::assertCount(1, LabelSearch::matchingEvery($labels, LabelSearch::terms('document')));
     }
 
     #[Test]
@@ -103,7 +103,7 @@ final class LabelSearchTest extends TestCase
 
     /**
      * What the per-term counts cannot say: which words have to go. Two of these
-     * five had to. The smallest reach, `yaml`, carried by both entries the
+     * five had to. The smallest reach, `yaml`, shared by both entries the
      * query was after, is the one to keep rather than the one to drop —
      * `D-ANS-016`.
      */
@@ -391,7 +391,7 @@ final class LabelSearchTest extends TestCase
     }
 
     /**
-     * Two resources of one extension: one carries both words of the query, the
+     * Two resources of one extension: one has both words of the query, the
      * other only the first.
      */
     private function wizardLabels(): string
@@ -634,7 +634,7 @@ final class LabelSearchTest extends TestCase
 
     #[Requirement('R-ANS-038')]
     #[Test]
-    public function aSiteSetLabelsFileCarriesItsImplicitReference(): void
+    public function aSiteSetLabelsFileHasItsImplicitReference(): void
     {
         $this->consoleThatFails('The console cannot boot');
         $this->labelFile('Configuration/Sets/Feature/labels.xlf', ['feature.name' => 'Feature name']);

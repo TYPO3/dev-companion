@@ -44,8 +44,8 @@ final class ToolTokensTest extends TestCase
     }
 
     /**
-     * A text block is what a client hands over where it drops the data, and
-     * the trace carries it as a list of blocks rather than a string.
+     * A text block is what a client gives where it drops the data, and
+     * the trace has it as a list of blocks rather than a string.
      */
     #[Test]
     public function aTextBlockIsReadAsText(): void

@@ -20,8 +20,8 @@ The steps at a glance:
 
 **The channel is there to decide what to build.** Only the sessions that use
 this server find out what it does not answer. The corpus is the only place where
-that knowledge lands. So a judgement that ends in no build has to earn that as
-much as one that ends in a new tool. The default is a decision, not caution.
+that knowledge lands. So a judgement that ends in no build needs as much
+evidence as one that ends in a new tool. The default is a decision, not caution.
 Where the evidence is here, the judgement decides; only what nobody in this
 repository can establish waits.
 
@@ -78,28 +78,28 @@ Some feedback reports what worked. The ladder has no step for it: every step
 names something absent, misplaced or misworded. So ask from the other side: what
 is the strength evidence of?
 
-It is not evidence that a decision is still true. A recorded run confirms a decision,
-and an account of one does not. A strength shows where a boundary runs. The
-costs reported around it are the other side of the same boundary, usually from
-the same debrief. That read goes into ``decisions/``, and the commit that writes
-it archives the feedback —
+It is not evidence that a decision is still true. A recorded run confirms a
+decision, and an account of one does not. A strength shows where a boundary
+runs. The costs reported around it are the other side of the same boundary,
+usually from the same debrief. That read goes into ``decisions/``, and the
+commit that writes it archives the feedback —
 `D-FBK-018 <../../decisions/feedback/fbk-018-a-strength-is-evidence-about-a-boundary-not-about-a-decision.md>`_.
 
 The ladder
 ----------
 
-The question comes in five steps, cheapest first. Each step has evidence that a
-session can check in this repository. The first step that answers stops the
-descent.
+The question comes in five steps, the one that costs least first. Each step has
+evidence that a session can check in this repository. The first step that
+answers stops the descent.
 
 A feedback that does not walk down the ladder gets a guess instead. Somebody
 writes it as a fourth entry beside three that already say it. Or somebody waves
 it off, as something that other words will fix.
 
 The ladder orders the *diagnosis*, not the appetite. Step 1 is the most
-expensive answer and often the right one. The cheap steps exist so that nobody
-rebuilds a rule that already exists and never arrived. They do not exist to keep
-the answer small.
+expensive answer and often the right one. The steps that cost less exist so that
+nobody rebuilds a rule that already exists and never arrived. They do not exist
+to keep the answer small.
 
 1. Gap
 ~~~~~~
@@ -111,9 +111,10 @@ asks for.
 
 **1a — the knowledge is absent.**
 ``bin/cli hints:probe "<the feedback's own query>"`` reaches nothing, and a
-search of ``knowledge/`` and ``skills/`` confirms it. The work is then to establish what is true, against ``.checkouts/`` and then the manual, and to write
-that. Never copy the suggestion of the feedback into ``knowledge/``. Its author
-guessed about TYPO3 exactly as much as the judge would.
+search of ``knowledge/`` and ``skills/`` confirms it. The work is then to
+establish what is true, against ``.checkouts/`` and then the manual, and to
+write that. Never copy the suggestion of the feedback into ``knowledge/``. Its
+author guessed about TYPO3 exactly as much as the judge would.
 
 **1b — the shape is absent.** The answer is available here in principle, but
 nothing gets it in the form the task needed. **A tool answers a question, a
@@ -195,8 +196,8 @@ matter.
 * It stands below the part that answers the common case.
 * It is so ambiguous that two readings are defensible.
 
-**Becomes:** a rewrite. This is the cheapest fix on the ladder, and the one that
-people most often mistake for step 1.
+**Becomes:** a rewrite. This is the fix on the ladder that costs least, and the
+one that people most often mistake for step 1.
 
 5. Decision
 ~~~~~~~~~~~
@@ -218,14 +219,15 @@ What the ladder costs
 ---------------------
 
 The sources come in the order `AGENTS.md <../../AGENTS.md>`_ already sets to
-settle a question. The cheap end answers most feedback:
+settle a question. The end that costs least answers most feedback:
 
 ======  ==============================  ==============================  ==================================================
 Source  What is asked                   Cost                            Answers
 ======  ==============================  ==============================  ==================================================
 0       ``bin/cli hints:probe``         milliseconds                    is the answer here at all
-1       ``knowledge/``, ``skills/``     cheap                           where exactly, and in the right skill
-2       ``.checkouts/``                 local                           whether what the feedback claims about TYPO3 is true 3       ``typo3_documentation_lookup``  network                         what the official manual says
+1       ``knowledge/``, ``skills/``     low                             where exactly, and in the right skill
+2       ``.checkouts/``                 local                           whether what the feedback claims about TYPO3 is true
+3       ``typo3_documentation_lookup``  network                         what the official manual says
 4       the open web                    most expensive, least reliable  only where 0–3 give nothing
 ======  ==============================  ==============================  ==================================================
 
@@ -242,9 +244,9 @@ and what the gap is. It does not say what the entry that fills the gap will say.
 
 That is a limit, not an omission. The judgement run has established nothing
 about TYPO3. It ran a probe and a few searches over this repository, which makes
-it cheap enough to walk the corpus at all. A solution it names from that
-position comes from recall, not from a read. The todo that follows copies that
-solution into ``knowledge/`` with the authority of a verified entry.
+it fast enough to walk the corpus at all. A solution it names from that position
+comes from recall, not from a read. The todo that follows copies that solution
+into ``knowledge/`` with the authority of a verified entry.
 
 **That reason does not reach step 1b.** What a tool or a skill lacks comes from
 runs, transcripts, skill descriptions and the corpus. All of it is in this
@@ -256,8 +258,8 @@ Without that half, a domain that thirty sessions have described turns into a
 todo that asks whether the domain exists. That todo queues at ``low``, behind
 the small fixes to words. ``D-SKL-005`` is what the rule cost. A core patch
 review that made no call to this server at all first came out as *establish
-whether a core review earns a skill*. The corpus that answers it sat unread on
-the same board.
+whether a core review justifies a skill*. The corpus that answers it sat unread
+on the same board.
 
 The expensive half belongs to the todo anyway. So the outcomes read as *what the
 work is*, not as *what the answer is*.
@@ -313,8 +315,8 @@ Either of two things puts a feedback on the other side of that line:
   small, because the run that judged it has read nothing but this repository.
 
   A lookup that the judgement run already made does not count. Where the run
-  read the checkout and has the evidence, a card sends the next session to
-  read the same files again.
+  read the checkout and has the evidence, a card sends the next session to read
+  the same files again.
   `D-FBK-052 <../../decisions/feedback/fbk-052-a-judgement-that-has-the-evidence-makes-the-change.md>`_
   measured that.
 
@@ -336,7 +338,8 @@ Queued
 Something that already exists has to change, and the change is too large for the
 spot. It touches code, a schema or a contract, or it needs a decision. Where the
 change is a capability this server does not have yet, the answer is *Taken on*
-instead. *Queued* is repair, and *Taken on* is a build. A requirement records what must be true, and a todo records the next concrete step. The feedback stays
+instead. *Queued* is repair, and *Taken on* is a build. A requirement records
+what must be true, and a todo records the next concrete step. The feedback stays
 open until the commit that implements the change archives it.
 
 **The judgement sets the priority and says what set it.** A card arrives at
@@ -345,7 +348,8 @@ outcome that records nothing. A queue where every card says ``low`` has no order
 at all. What more than one session reported does not stay at ``low``.
 
 Several cards can turn out to be the same gap. Then one of them takes the work
-and names the others in its ``serves:``. Otherwise each would have a quarter of it. **The same commit deletes the cards it took over.** A feedback gets one card
+and names the others in its ``serves:``. Otherwise each would have a quarter of
+it. **The same commit deletes the cards it took over.** A feedback gets one card
 and never a second. A card left in place asks the next session for the judgement
 this one has just made. ``bin/cli todo:check`` reports the pair, and
 ``R-FBK-014`` is why.
@@ -364,7 +368,7 @@ Proposed
 *Needs an answer.*
 
 Nothing on the ladder produced a lever worth a pull, or the cost is out of
-proportion to what it buys. That is a legitimate outcome, and this process may
+proportion to what it gives. That is a legitimate outcome, and this process may
 not reach it on its own.
 
 It is also the outcome that has to argue hardest, because from every angle it
@@ -421,8 +425,8 @@ spot* sets: no contract moves, and nothing needs a lookup about TYPO3. A
 ``knowledge/documents/`` page states what is true about TYPO3. So it is *taken
 on*, and the read is the first step of the todo.
 
-The invariant is still true. A document written on the spot archives the feedback.
-A document taken on leaves a todo that serves the feedback —
+The invariant is still true. A document written on the spot archives the
+feedback. A document taken on leaves a todo that serves the feedback —
 `D-FBK-043 <../../decisions/feedback/fbk-043-a-structure-is-answered-with-a-document-rather-than-with-a-rule.md>`_.
 
 One at a time
@@ -437,9 +441,9 @@ number.
 
 The cost is the run that saw several at once. A feedback that corrects three
 earlier ones is a relationship that no single judgement can state. So is the
-same gap from four sessions. ``decisions/`` contains that relationship. A judgement
-made against an entry goes into that entry. Where it establishes something that
-no entry says yet, a new entry comes.
+same gap from four sessions. ``decisions/`` contains that relationship. A
+judgement made against an entry goes into that entry. Where it establishes
+something that no entry says yet, a new entry comes.
 
 So what a run decided is readable where the decisions already are, not in the
 commit that made it. The commit is the one place nobody can search. There is no
@@ -481,7 +485,7 @@ closes the feedback: archive it in the same commit.
 No check can verify whether the judgement reached ``decisions/``. A state check
 cannot see it, and a judgement may confirm an entry without a change to any
 file. It stays the second **Wrong if** of
-`D-FBK-012 <../../decisions/feedback/fbk-012-the-queue-comes-first-and-the-sighting-hands-over-one.md>`_,
+`D-FBK-012 <../../decisions/feedback/fbk-012-the-queue-comes-first-and-the-sighting-gives-one.md>`_,
 watched and not checked.
 
 A feedback that nobody **can** judge does not close either. Its card moves to
@@ -500,4 +504,5 @@ Otherwise the same account is in ``feedback/``, in ``todo/`` and, once a
 requirement exists, a third time in ``requirements/``. That is three places to
 maintain. An update to one of them can leave the other two with something else
 to say. ``bin/cli todo:next`` names the feedback a todo serves along with the
-todo. The feedback is what happened once, the requirement is what must be true from now on, and the todo is what to do next.
+todo. The feedback is what happened once, the requirement is what must be true
+from now on, and the todo is what to do next.

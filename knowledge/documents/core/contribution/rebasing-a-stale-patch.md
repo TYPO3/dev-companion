@@ -1,6 +1,6 @@
 ---
 description: >-
-  What a patch loses when the code moved under it, in four steps: the commits main landed on its paths, the fixes somebody carried into a rewritten file, the members it removes that still have callers, and the suites that cover what it rewrote rather than what it changed.
+  What a patch loses when the code moved under it, in four steps: the commits main landed on its paths, the fixes somebody copied into a rewritten file, the members it removes that still have callers, and the suites that cover what it rewrote rather than what it changed.
 whenToUse: >-
   Before you report that a patch rebased onto current code still works — a change hundreds of commits behind its base, or one that rewrites, moves or deletes a class rather than edits it. typo3-core-patch-checkout says what a conflicting hunk means and where to stop; this page says what survives a rebase that raised no conflict at all.
 hints:
@@ -14,9 +14,9 @@ change rewrites a class rather than edits it, every later fix `main` landed
 there is at risk. Git reports nothing, because the code moved to a different
 file and no text collides.
 
-The four steps below say whether that happened. They are cheap. They stand in
-this order because each narrows what the next one reads. No conflict list shows
-what they find.
+The four steps below say whether that happened. They take little time. They come
+in this order because each narrows what the next one reads. No conflict list
+shows what they find.
 
 `BASE` throughout is the commit the author wrote the patch set on. That is the
 parent of the fetched commit, which the review server answers as part of the

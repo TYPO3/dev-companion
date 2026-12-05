@@ -11,7 +11,7 @@ testedBy:
 **The validation of a complete backend icon identifier is exact.**
 
 An absent identifier has `matchCount: 0` in structured data even when the answer
-offers related identifiers, and those carry a separate `suggestionCount`.
+offers related identifiers, and those have a separate `suggestionCount`.
 Categories in front such as `actions-` and `content-` describe the icon's use.
 They do not by themselves make every icon in that category a match or a
 suggestion.

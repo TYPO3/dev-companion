@@ -20,13 +20,13 @@ final class Prose
      * Where a range that is not this corpus's own travels.
      *
      * A section says what it is true for beside itself since `D-VER-005`, so this
-     * no longer stands in for a binding. What it still answers is the question
+     * no longer replaces a binding. What it still answers is the question
      * the ranges here cannot. A runTests.sh command binds to the suite in
      * test-suite-hints.json rather than to the section that quotes it. A
      * convention binds to the statement in the hints. A 12.4 reader who follows
      * the wrong one of those finds nothing.
      */
-    private const BOUND_ELSEWHERE = 'A section carries the range it is true for where it has one. '
+    private const BOUND_ELSEWHERE = 'A section states the range it is true for where it has one. '
         . 'What is bound elsewhere: call typo3_hint_lookup with targetVersion for a convention';
 
     /**
@@ -59,7 +59,7 @@ final class Prose
      *
      * @return array<int, string>
      */
-    public static function owedBySections(bool $outsideCore): array
+    public static function dueBySections(bool $outsideCore): array
     {
         return [self::boundElsewhere($outsideCore), self::READ_WHOLE];
     }
@@ -69,13 +69,13 @@ final class Prose
      *
      * @return array<int, string>
      */
-    public static function owedByWholePage(bool $outsideCore): array
+    public static function dueByWholePage(bool $outsideCore): array
     {
         return [self::boundElsewhere($outsideCore)];
     }
 
     /**
-     * What carries a range that is not this corpus's own, in the scope the
+     * What states a range that is not this corpus's own, in the scope the
      * caller is in.
      */
     private static function boundElsewhere(bool $outsideCore): string
@@ -87,7 +87,7 @@ final class Prose
      * The page every match came out of, instead of the matches.
      *
      * A search whose several hits all sit in one document has established which
-     * page answers the task. A cut there buys nothing, because the second
+     * page answers the task. A cut there gains nothing, because the second
      * search is the expensive part, `D-ANS-076`. How many hits that takes is
      * the caller's floor rather than this renderer's, `D-ANS-101`. The page
      * goes over as it stands. A section left out for a major it is not true
@@ -119,7 +119,7 @@ final class Prose
      * The headings the query matched, for the answer that hands the page over.
      *
      * The text above a page's first heading is a section this corpus returns
-     * and carries no heading. So it is not one of these. Listed as one it named
+     * and has no heading. So it is not one of these. Listed as one it named
      * nothing at all: "of which the query matched The Probe, .". The count it
      * stands against is `Documents::headings()`, which leaves the start out for
      * the same reason.
@@ -143,7 +143,7 @@ final class Prose
     }
 
     /**
-     * The page a search concentrated in, as the one record its answer carries.
+     * The page a search concentrated in, as the one record its answer contains.
      *
      * The pair that ranks it is the best-ranked match's, which is the section
      * the order put the answer on. It was the constants `0` and `1.0` until
@@ -166,7 +166,7 @@ final class Prose
 
     /**
      * The page a caller named by documentId, as the one record that answer
-     * carries.
+     * contains.
      *
      * No search ran, so both halves of the pair are zero rather than a
      * measurement nothing made — `D-ANS-101`.
@@ -200,7 +200,7 @@ final class Prose
      *
      * A search answers the section the query matched, and a procedure is
      * several of them, `D-AUD-007`. The `Source:` line above each excerpt
-     * carries the same uri and read as attribution, which is what this says out
+     * names the same uri and read as attribution, which is what this says out
      * loud instead. Each page says what the search left of it, because the
      * page's name alone did not take (`D-ANS-070`). The headings rather than
      * the share alone, because the next query comes out of them.
@@ -238,11 +238,11 @@ final class Prose
         // Named as a call rather than as an address. The uri was here and three
         // core sessions had one and never fetched the page. One of them
         // finished a full patch review with no document read end to end. It
-        // searched the checkout for a section the same document carried. A
+        // searched the checkout for a section the same document contained. A
         // `typo3://guides` address is delivery to a client that renders MCP
         // resources. `typo3_rule_lookup` reaches every client there is,
         // `D-ANS-061`, `R-ANS-028`.
-        return 'Each excerpt above is one section of a longer document, and each page below carries the `##` '
+        return 'Each excerpt above is one section of a longer document, and each page below lists the `##` '
             . 'headings that are not above. ' . rtrim(self::READ_WHOLE, '.') . ':'
             . "\n" . implode("\n", $pages);
     }

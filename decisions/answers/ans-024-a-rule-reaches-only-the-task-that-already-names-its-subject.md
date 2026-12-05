@@ -34,13 +34,13 @@ its date, so it does not report an absent answer.
   with one word added — "add labels for a testimonials content element" —
   reaches `content-elements` and `language-files`.
 - The hint that does fire says nothing about labels. `content-elements` runs to
-  fourteen hints that cover what an element owns, `addRecordType`, the preview
+  fourteen hints that cover what an element has, `addRecordType`, the preview
   template and the record variable. None of them names an XLF file.
 - The `labels` intent opens on the same words. Its `match` is xlf, xliff,
   trans-unit, locallang, translation and language file; its `matchWeak` is label
   and wording. `TaskGuide::answer()` runs `TaskIntents::detect()` over the task
   text and the area, and the paths of the call are not read for an intent.
-- The one tool the session did call carries no such rule. `typo3_label_lookup`
+- The one tool the session did call has no such rule. `typo3_label_lookup`
   closes each answer with how a template references a label and where a caller
   may reuse it. Its empty branch adds the reuse boundary and nothing else. A
   caller reaches it exactly when they have established that no unit exists and
@@ -60,8 +60,8 @@ its date, so it does not report an absent answer.
   `labels` intent matches on. The first is `src/`, which
   [judging.md](../../documentation/records/judging.rst) keeps out of a run that
   has read only this repository.
-- Which of the three carries it is not settled here. Each is a different claim
-  about who a rule belongs to, and a judgement ends at the diagnosis.
+- Which of the three has it is not settled here. Each is a different claim about
+  who a rule belongs to, and a judgement ends at the diagnosis.
 - [`D-KNW-011`](../knowledge/knw-011-a-rule-that-names-a-defect-names-its-correction.md)
   is not what fired. Its second **Wrong if** asks for a run that called
   `typo3_hint_lookup` and named no language file; this run called it not at all.

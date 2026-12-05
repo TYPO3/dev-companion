@@ -10,14 +10,14 @@ coveredBy:
 # D-GUI-015 — A case's own prompt reaches less than the brief
 
 **Tests that feed a brief which names the answer check four contract cases. The
-prompt each case actually carries reaches less than that brief does.** So what
+prompt each case actually contains reaches less than that brief does.** So what
 those tests confirm is the vocabulary, not that the work arrives.
 
 ## Evidence
 
 Measured on 2026-08-19 through `TaskIntents::detect()`,
 `TaskIntents::confirmed()` and `typo3_task_guide`, with the prompt each case
-carries and paths a session would plausibly stand in.
+contains and paths a session would plausibly be in.
 
 - `EXT-08` reaches nothing. Its prompt, a line added to the mail the core sends
   with no override of the class, detects no intent. The guide answers the events
@@ -58,7 +58,7 @@ carries and paths a session would plausibly stand in.
 ## Assumed
 
 - That the prompts are how a caller writes. They arrived as such, and no filed
-  session carries these four task shapes in its own words.
+  session states these four task shapes in its own words.
 - That paths are what a session passes. `EXT-08` has its measure on three, and
   the other three on one plausible each.
 
@@ -66,7 +66,7 @@ carries and paths a session would plausibly stand in.
 
 - The needle curation lands and a session still arrives by another route. Then
   the brief was never the channel, and `D-SKL-062`'s mid-task question is what
-  carries these shapes.
+  states these shapes.
 - A filed session reports that one of these four task shapes reached its
   workflow today. Then the wording measured here is not the wording that
   arrives.
@@ -77,7 +77,7 @@ carries and paths a session would plausibly stand in.
 
 All four got their repair on 2026-08-19, each measured on its own prompt and
 against the neighbours it could steal from. The bare gerund is gone from `audit`
-in favour of the forms that carry what is under review. The other three gained
+in favour of the forms that contain what is under review. The other three gained
 the goal beside the mechanism. What the visit corrected here is that one of them
 names no skill either way, because its intent routes to none.
 

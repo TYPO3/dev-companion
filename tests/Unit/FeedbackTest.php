@@ -215,7 +215,7 @@ final class FeedbackTest extends TestCase
 
         // The card's id derives from the feedback and from nothing else, so
         // either end finds the pair with no lookup of either name —
-        // `D-DOC-061`. It carries the day the report arrived, which is what
+        // `D-DOC-061`. It has the day the report arrived, which is what
         // orders the queue. A feedback's name is `<date>-<time>-<slug>`, so the
         // day comes off it by position rather than by a pattern the card does
         // not use.
@@ -283,7 +283,7 @@ final class FeedbackTest extends TestCase
     #[Requirement('R-FBK-016')]
     #[Decision('D-FBK-044')]
     #[Test]
-    public function aFieldCarryingTheCallItArrivedInIsRefused(): void
+    public function aFieldNamingTheCallItArrivedInIsRefused(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->recordFeedback([
@@ -315,7 +315,7 @@ final class FeedbackTest extends TestCase
      * returns the effective runtime value. It proved that with the live
      * encryption key of the audited site pasted into a repository under commit
      * and push. The path and the shape were the finding; the 96 characters
-     * established nothing further and left the installation that owns them.
+     * established nothing further and left the installation that has them.
      */
     #[Requirement('R-FBK-011')]
     #[Test]
@@ -427,7 +427,7 @@ final class FeedbackTest extends TestCase
 
         self::assertSame(
             ['a 80-character base64 value'],
-            Redaction::of('the header carried ' . $token . ' verbatim')->removed,
+            Redaction::of('the header had ' . $token . ' verbatim')->removed,
         );
         // Same alphabet, same length, one long camel-cased word: what the
         // corpus is full of and what a shorter threshold took out with it.
@@ -526,7 +526,7 @@ final class FeedbackTest extends TestCase
      * The other cap, and the one the corpus hits. 115 of 440 recorded feedback
      * got a shorter subject, and nothing told any of them — `D-FBK-049`. The
      * file cannot say it, because the `...` a listing shows is all a title may
-     * carry. So the answer is the only place that says it at all.
+     * have. So the answer is the only place that says it at all.
      */
     #[Decision('D-FBK-049')]
     #[Requirement('R-FBK-015')]
@@ -792,12 +792,12 @@ final class FeedbackTest extends TestCase
     #[Test]
     public function severalToolsStaySeveralTools(): void
     {
-        // An observation about the four tools that go quiet together is a
+        // An observation about the four tools that return nothing together is a
         // normal one. Stripping the separator ran their names into
         // "typo3_label_lookuptypo3_icon_lookup", which no filter can match —
         // `D-ANS-017`.
         $file = $this->recordFeedback([
-            'observation' => self::MARKER . ' both lookups went quiet',
+            'observation' => self::MARKER . ' both lookups returned nothing',
             'tool' => 'typo3_label_lookup, typo3_icon_lookup',
         ]);
 
@@ -860,7 +860,7 @@ final class FeedbackTest extends TestCase
      * A skill has the form `typo3-extension-health` in the listing a session
      * reads it from, in `skills/`, and in the description that invites a name
      * here. Stored as `typo3extensionhealth` it was an identifier the project
-     * carries nowhere. The grep that answers "what do the reports say about
+     * has nowhere. The grep that answers "what do the reports say about
      * this skill" found none of the seven feedback about it.
      */
     #[Requirement('R-FBK-013')]
@@ -934,7 +934,7 @@ final class FeedbackTest extends TestCase
     }
 
     /**
-     * A name this server does not register is the only kind that carries
+     * A name this server does not register is the only kind that has
      * capitals. It is the kind that arrives because a session reached for
      * somebody else's tool instead of one of these — `D-FBK-039`.
      */
@@ -1002,7 +1002,7 @@ final class FeedbackTest extends TestCase
     #[Requirement('R-FBK-013')]
     #[Decision('D-FBK-039')]
     #[Test]
-    public function everyNameTheCorpusCarriesIsSpelledTheWayThisProjectSpellsIt(): void
+    public function everyNameTheCorpusContainsIsSpelledTheWayThisProjectSpellsIt(): void
     {
         $spellings = [];
         foreach ([...array_column(Registry::definitions(), 'name'), ...self::skillNames()] as $name) {

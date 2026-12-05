@@ -37,9 +37,9 @@ rather than a list of code changes.
   class name of three namespace segments. It takes a URL out first.
 - No sentence count. The maintainer chose that with the 727 in front of them.
   The rule of one or two sentences stays in the document and in `D-GUI-029`.
-- The two rules a check cannot see stand in `core/contribution/commit-messages`
+- The two rules a check cannot see are in `core/contribution/commit-messages`
   alone. That is the sentence nobody needs and the behaviour over the list of
-  code changes. The document carries a rejected and an accepted body from change
+  code changes. The document has a rejected and an accepted body from change
   97935.
 - The four rules go further than the official appendix, and the document says so
   where it states them.
@@ -52,6 +52,6 @@ rather than a list of code changes.
 ## Wrong if
 
 - A core reviewer asks for a path in a body that the check reported. Then the
-  path carried something the diff did not, and the pattern is too wide.
+  path contained something the diff did not, and the pattern is too wide.
 - A session passes the check with a body of five paragraphs again. Then the
   count the maintainer declined is the check that was missing.

@@ -32,7 +32,7 @@ faked out of it. The shape was never the thing worth its keep.
   makes conformance a server MUST and validation a client SHOULD. So the schema
   is the promise, and it says which of the two arrived.
 - `cause` is `no-installation`, `misconfigured` or `installation-not-answering`.
-  Prose already carried the difference and only prose did. `META-02` requires
+  Prose already had the difference and only prose did. `META-02` requires
   "nothing found" and "found but not running" to be distinguishable, and a
   client cannot lexically match its way to that.
 - `answeredBy` loses `nothing` and keeps `installation` and `packages`. Which of

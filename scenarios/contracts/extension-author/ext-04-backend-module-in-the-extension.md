@@ -1,6 +1,6 @@
 # EXT-04 — A backend module in the extension
 
-**Environment:** `E-SITE` with the extension under `packages/`, owning records
+**Environment:** `E-SITE` with the extension under `packages/`, which has records
 of its own · **Contract:** `open`
 **Tested by:**
 `SkillTest::theBaseFixesTheOrderEveryTaskStartsIn`,

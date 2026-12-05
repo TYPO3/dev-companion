@@ -40,7 +40,7 @@ Takes
     # "actions-cog"]. Each gets registered or not as its own answer, with no rank
     # behind the ones that are. That is what to pass when you already read the
     # identifiers out of a template and only need them confirmed. A miss still
-    # carries suggestions.
+    # returns suggestions.
     identifiers: [string]  # optional
     # Maximum number of identifiers to return.
     limit: integer  # optional
@@ -98,12 +98,12 @@ Answers with
         # asks. Empty means nothing binds it here — or that the installation did
         # not answer, which answeredBy is what says.
         usedBy: [string]
-        # Related identifiers, for a miss only. A registered identifier carries
-        # none, because its neighbours are not an answer to it.
+        # Related identifiers, for a miss only. A registered identifier gets none,
+        # because its neighbours are not an answer to it.
         suggestions: [string]
     # What each word of the query reached on its own. So a list that matched on one
     # of them does not read as an answer to all of them. Zero is a word no
-    # registered identifier carries. A concept word that maps to no shape reaches
+    # registered identifier contains. A concept word that maps to no shape reaches
     # nothing here even where the icon exists under another name. Answered for a
     # concept query, and empty for an identifier validation and where the call
     # passed no query.
@@ -116,7 +116,7 @@ Answers with
     # Concept words that map to a shape. Returned when the call passed no query.
     concepts: [string]  # optional
     # Where these identifiers work: the backend registry, not the frontend render.
-    # Carried by every answered lookup.
+    # Every answered lookup returns it.
     scope: string  # optional
     unsupported:  # optional
       # One of: no-installation, misconfigured, installation-not-answering.
@@ -130,7 +130,7 @@ Answers with
       # What stopped it, in the words the attempt produced.
       reason: string
       # One of: installed, not-installed, undeclared. The state of the repository
-      # the caller stands in, which the cause does not say. installed: packages sit
+      # the caller works in, which the cause does not say. installed: packages sit
       # below the root the discovery found, so the caller lacks no install.
       # not-installed: the repository declares TYPO3 and has no packages below it
       # yet, so this call answers once composer install has run. undeclared: nothing
@@ -157,10 +157,10 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
-The answer carries exactly one of these sets of fields:
+The answer has exactly one of these sets of fields:
 
 - ``query``, ``matchCount``, ``suggestionCount``, ``exactMatch``,
   ``answeredBy``, ``icons``
@@ -170,14 +170,14 @@ Answered
 --------
 
 Recorded on 2026-12-05 by ``bin/cli tools:record``. Of two working directories,
-because what this server answers depends on the one a client stands in. Neither
+because what this server answers depends on the one a client is in. Neither
 fills the whole surface. Answered against core-checkout, TYPO3 14.3.11-dev, the
 14.3 core checkout below .checkouts/. Its console is out of reach:
 <installation> has no TYPO3 console — none of bin/typo3, vendor/bin/typo3
 exists. Its dependencies are not installed — vendor/autoload.php is not there
 either, and composer install writes both. Answered against composer-project,
 TYPO3 14.3.0, the installation this repository writes below .fixtures/. Its
-console answers. The tools that declare ``answeredBy`` carry an answer from
+console answers. The tools that declare ``answeredBy`` give an answer from
 each, under a heading that names which. Every other answer comes from the first
 alone, because nothing in it would differ. Nothing checks what is below this
 heading; everything above it is derived from the class that answers the call,

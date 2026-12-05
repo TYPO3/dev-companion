@@ -4,7 +4,7 @@ title: A lookup's description names the subjects it covers
 date: 2026-09-17
 status: open
 coveredBy:
-  - ToolContractTest::everyHintSubjectStandsInTheTextAClientSearchesAToolBy
+  - ToolContractTest::everyHintSubjectIsInTheTextAClientSearchesAToolBy
 ---
 
 # D-AUD-019 — A lookup's description names the subjects it covers
@@ -38,9 +38,9 @@ arrive, and that the description is a channel after all: the one a search reads.
   alone. `typo3_hint_lookup` covers one subject per file below
   `knowledge/hints/`, 38 that day, and its text named two of them. Both are the
   backend UI categories it names in order to withhold them.
-- **What is already true.** Every argument of every tool carries a description.
-  The `typo3_` prefix is the namespace the page asks for, so one search finds
-  the group. The `instructions` are the system-prompt section it asks for.
+- **What is already true.** Every argument of every tool has a description. The
+  `typo3_` prefix is the namespace the page asks for, so one search finds the
+  group. The `instructions` are the system-prompt section it asks for.
 
 ## Decided
 
@@ -48,12 +48,12 @@ arrive, and that the description is a channel after all: the one a search reads.
   the file names below `knowledge/hints/` when the definition is built.
   `Hints::subjects()` is the read. A list somebody types is the second copy this
   repository never keeps.
-- `ToolContractTest::everyHintSubjectStandsInTheTextAClientSearchesAToolBy`
+- `ToolContractTest::everyHintSubjectIsInTheTextAClientSearchesAToolBy`
   checks it over every tool's searchable text, so a subject a session adds
   arrives in the description with it.
-- The subjects and not the vocabulary. `middleware` stands in eight hint files
-  and in no file name, so the description does not carry it. What a word inside
-  a hint reaches is the matcher's work once the tool is loaded.
+- The subjects and not the vocabulary. `middleware` is in eight hint files and
+  in no file name, so the description does not contain it. What a word inside a
+  hint reaches is the matcher's work once the tool is loaded.
 - The `outputSchema` stays as it is. It is 72 percent of the wire, the search
   reads none of it, and whether a client shows it to the model is unmeasured.
 
@@ -69,7 +69,7 @@ arrive, and that the description is a channel after all: the one a search reads.
 
 - A session reports that it searched for a subject in the list and the search
   did not return `typo3_hint_lookup`. Then the field the client reads is not the
-  description, and the list stands in the wrong place.
+  description, and the list is in the wrong place.
 - A client turns out to show the `outputSchema` to the model on load. Then the
   220 KB is the cost of every first call, and the schemas are the lever this
   entry left alone.

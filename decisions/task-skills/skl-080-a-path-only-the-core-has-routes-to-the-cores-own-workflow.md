@@ -35,7 +35,7 @@ core-only, and a route to the workflow for extensions.
   `typo3-core-patch-development`. The session's own two scripts and its own
   words match `coding-standards` and name the extension workflow as well.
 - **The intents are not what is wrong.** `coding-standards`, `tests` and
-  `browser-tests` each carry `skillCore: typo3-core-patch-development` in
+  `browser-tests` each have `skillCore: typo3-core-patch-development` in
   `knowledge/task-intents.json`. `TaskGuide::answer()` reads `skillCore` only
   where `Scope::isCoreWork()` is true, and the one path in `Scope::CORE_WORK` is
   `typo3/sysext/`.
@@ -52,10 +52,10 @@ core-only, and a route to the workflow for extensions.
   `core-checkout` got the extension side of every intent it matched.
   `core issue`, `core bug`, `core checkout` and their neighbours are what that
   added.
-- **The workflow named by the repair owns the work.**
+- **The workflow named by the repair covers the work.**
   [`typo3-core-patch-development`](../../skills/typo3-core-patch-development/SKILL.md)
   routes `typo3_test_run_guide` and `typo3_script_lookup` for the suites and the
-  scripts, and owns the commit message, the Forge issue and the push. A change
+  scripts, and covers the commit message, the Forge issue and the push. A change
   to the core's own build tooling is a core patch like any other. That is what
   the session's own commit turned out to be.
 - **The report's own suggestion is already decided against.** It proposes
@@ -104,10 +104,10 @@ core-only, and a route to the workflow for extensions.
 - That the session received the re-ask clause. It landed on `main` at 2026-08-24
   21:39 and the session ran the next morning. Nobody can read from here which
   revision the checkout behind that project's `.mcp.json` stood on.
-- That a brief written mid-task carries its paths. The measurements above pass
-  them, and a session that asks again at an act writes its own call. Where it
-  names only words, the gate reads the task text and `Build/Scripts/` never
-  reaches it.
+- That a brief written mid-task has its paths. The measurements above pass them,
+  and a session that asks again at an act writes its own call. Where it names
+  only words, the gate reads the task text and `Build/Scripts/` never reaches
+  it.
 - That a session given the right workflow name loads it, which is `D-SKL-013`'s
   assumption unchanged.
 
@@ -133,5 +133,5 @@ list. The gate matches the markers against the paths and the task text folded
 into one string. The manifest at the root and the path itself both go there. So
 a sitepackage brief that writes the directory in prose clears the gate too.
 `CORE_ONLY_ARTIFACTS` stays as it is. It answers whether a caller can follow a
-line outside the core. The one file that writes the directory carries the script
-and the core checkout anyway.
+line outside the core. The one file that writes the directory has the script and
+the core checkout anyway.

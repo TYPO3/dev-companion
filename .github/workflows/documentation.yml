@@ -30,7 +30,7 @@ jobs:
 
       # The newest line composer.json supports. This job builds the site rather
       # than testing what the package runs on, which is ci.yml's matrix, so the
-      # lowest supported version buys nothing here.
+      # lowest supported version gains nothing here.
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.5'
@@ -50,7 +50,7 @@ jobs:
       - name: Prepare the source
         run: bin/cli documentation:prepare
 
-      # The renderer is a build tool and this repository carries none of it —
+      # The renderer is a build tool and this repository contains none of it —
       # D-DOC-028. It is required into a directory of its own, outside the
       # checkout, so nothing about it reaches this package's own dependencies.
       # The theme brings phpDocumentor Guides with it, and the finish step is

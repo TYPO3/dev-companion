@@ -40,7 +40,7 @@ one class.
 | Data table   | `.data-table`        | caption, head row, body rows                                           |
 
 The aside stacks the author box and the teasers under the section navigation.
-The footer carries four link columns and the social row.
+The footer has four link columns and the social row.
 
 ## The design
 
@@ -54,11 +54,11 @@ The footer carries four link columns and the social row.
 | Surface     | `#ffffff` | cards, masthead                    |
 
 The type is a system font stack, so no font is fetched. Every colour pair meets
-WCAG AA contrast. The markup carries a skip link, landmark elements, a visible
-focus outline and `aria-current` on the active navigation item.
+WCAG AA contrast. The markup has a skip link, landmark elements, a visible focus
+outline and `aria-current` on the active navigation item.
 
-The illustrations stand in for photography, which the council supplies later.
-Each one is an SVG in the palette above.
+The illustrations replace photography, which the council supplies later. Each
+one is an SVG in the palette above.
 
 ## This council does not exist
 

@@ -13,9 +13,9 @@ coveredBy:
 
 # D-SCO-012 — The root manifest places the work before the dependencies are installed
 
-**`Scope` places the repository the session stands in from its root
-`composer.json` rather than from its installed packages. So the scope stands
-before `composer install` has run.**
+**`Scope` places the repository the session is in from its root `composer.json`
+rather than from its installed packages. So the scope stands before
+`composer install` has run.**
 
 `feedback/2026-08-18-070358` reported that `typo3_task_guide` scoped every path
 of an extension repository `uncertain`. It handed `runTests.sh` suites back into
@@ -67,15 +67,14 @@ fire on.
   which is what it was all along.
 - Only `typo3-cms-extension` at the root. Every system extension of the core
   declares `typo3-cms-framework`. A rung that read it would place a contributor
-  who stands in `typo3/sysext/backend/` outside the core. That is the back half
-  of `D-SCO-005`'s first **Wrong if**, reached from the other side.
+  who is in `typo3/sysext/backend/` outside the core. That is the back half of
+  `D-SCO-005`'s first **Wrong if**, reached from the other side.
 - A closed failure on `uncertain` is not the lever, and this entry declines the
-  feedback's second suggestion. `D-SCO-008` settled that `uncertain` still
-  carries the core's own answer, because there is no second body of conventions
-  to hand over. Its second **Wrong if** describes this feedback exactly:
-  `uncertain` became the common answer, so the last rung is wrong rather than
-  the value. Withheld checks would have left the same repository unplaced and
-  answered it with less.
+  feedback's second suggestion. `D-SCO-008` settled that `uncertain` still has
+  the core's own answer, because there is no second body of conventions to give.
+  Its second **Wrong if** describes this feedback exactly: `uncertain` became
+  the common answer, so the last rung is wrong rather than the value. Withheld
+  checks would have left the same repository unplaced and answered it with less.
 - `D-DIS-001` stays as written. Its second **Assumed** — a root package alone is
   not an installation — is about what the server may read from an installation.
   The rung that places the work must not start to report an installation where
@@ -97,11 +96,11 @@ fire on.
   questions have to stay apart the way `D-SCO-005` already keeps
   `TYPO3_DEV_COMPANION_ROOT` out of this one.
 - A monorepo whose root declares a TYPO3 package type while the work is in a
-  package below it. The root then places every path that carries nothing of its
-  own, and `D-DIS-001`'s **Wrong if** already names the shape as unseen here.
+  package below it. The root then places every path that has nothing of its own,
+  and `D-DIS-001`'s **Wrong if** already names the shape as unseen here.
 - A path in an installed extension repository needs the project's answer rather
-  than the extension's. The root now places every path that carries nothing of
-  its own, and `.ddev/` is the only project marker such a repository has.
+  than the extension's. The root now places every path that has nothing of its
+  own, and `.ddev/` is the only project marker such a repository has.
 - `uncertain` stays common once the rung works. Then what places the work is not
   in the call at all, and the server has to ask for it at initialize time. That
   is where `D-SCO-008` pointed and this entry does not go.

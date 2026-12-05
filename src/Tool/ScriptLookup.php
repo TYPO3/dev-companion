@@ -97,12 +97,12 @@ final class ScriptLookup extends ReadOnlyTool
 
         if ($results !== []) {
             $text = Prose::sections($results, $scope->isOutsideTheCore());
-            $owed = Prose::owedBySections($scope->isOutsideTheCore());
+            $due = Prose::dueBySections($scope->isOutsideTheCore());
             // Where nothing said which repository this is, the commands come
             // under their condition rather than as the answer.
             if (!Scope::isCoreWork([], $task)) {
                 $text .= "\n\n" . self::CORE_CHECKOUT_ONLY;
-                $owed[] = self::CORE_CHECKOUT_ONLY;
+                $due[] = self::CORE_CHECKOUT_ONLY;
             }
 
             return ToolResult::create($text, [
@@ -110,7 +110,7 @@ final class ScriptLookup extends ReadOnlyTool
                 'matchCount' => count($results),
                 'matches' => Prose::records($results),
                 'scope' => $scope->value,
-            ], $owed);
+            ], $due);
         }
 
         // Nothing about scripts matched. Say so, and route to the documents

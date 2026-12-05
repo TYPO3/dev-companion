@@ -380,10 +380,10 @@ with those log lines as its evidence.
 
 **The moment this task grows a test, invoke `typo3-extension-testing`.** Do that
 before you edit a test file or build the installation a suite boots. Load the
-skill by name and work from it. Hand over the point this skill verified: the
-document root, the console, the URL that answered, and the database. Hand over
-the defect the diagnosis found, too. `R-SKL-018` says why this is a step and not
-a note at the end.
+skill by name and work from it. Pass it the point this skill verified: the
+document root, the console, the URL that answered, and the database. Pass it the
+defect the diagnosis found, too. `R-SKL-018` says why this is a step and not a
+note at the end.
 
 Some requests ask for proof, and they move the task to
 `typo3-extension-testing`: "There is no test for it", "prove it", "add a

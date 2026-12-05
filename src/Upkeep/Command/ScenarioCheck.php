@@ -50,7 +50,7 @@ final class ScenarioCheck
         }
 
         foreach ($unbacked as $id => $quoted) {
-            Voice::note($output, sprintf('%s quotes %s, and its trace carries no such call.', $id, implode(', ', $quoted)));
+            Voice::note($output, sprintf('%s quotes %s, and its trace contains no such call.', $id, implode(', ', $quoted)));
         }
 
         // Not a failure. Most scenarios have never run forward, and a suite

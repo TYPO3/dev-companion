@@ -9,10 +9,10 @@ coveredBy:
 
 # D-ANS-181 — The stale end reads when a person last commented
 
-**On `backlog="stale"`, every row carries `lastNoteOn`, the date of the last
-comment a person wrote, read off the issue's journal. Every enumerated row
-carries `reviewAbandoned`, true where the issue stands Under Review and every
-change under it is ABANDONED.**
+**On `backlog="stale"`, every row has `lastNoteOn`, the date of the last comment
+a person wrote, read off the issue's journal. Every enumerated row has
+`reviewAbandoned`, true where the issue stands Under Review and every change
+under it is ABANDONED.**
 
 ## Evidence
 
@@ -23,8 +23,8 @@ change under it is ABANDONED.**
   2026-04-23. The stale list read those four as fresh.
 - The same feedback names #108821 and #109256: Under Review, with only ABANDONED
   changes. The user found that useful, and nothing said it.
-- The tracker's issue list carries no journal. One read per row is the only
-  source, checked on 2026-10-21 with `include=journals` on the list endpoint.
+- The tracker's issue list has no journal. One read per row is the only source,
+  checked on 2026-10-21 with `include=journals` on the list endpoint.
 - The maintainer chose the stale end alone on 2026-10-21, between that, every
   backlog row, and the flag and wording only.
 
@@ -32,8 +32,8 @@ change under it is ABANDONED.**
 
 - The read takes the address an issue read takes, so the next call for one of
   the rows is kept rather than read again.
-- The bots `Forge::BOTS` names are left out, and so is a journal entry that
-  carries no note.
+- The bots `Forge::BOTS` names are left out, and so is a journal entry that has
+  no note.
 - `stale` stays ordered by the tracker's date. An order by the comment date
   would read the journal of the whole set rather than of a page.
 

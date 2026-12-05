@@ -13,8 +13,8 @@ there names the test that checks it.**
 
 They are the name that files and routes it, and that it starts from the base and
 states only what it adds. They say that it keeps no second copy of what a tool
-owns, and that its references are one hop away and load on demand. They say that
-it says what it owns and where it stops.
+answers for. They say that its references are one hop away and load on demand.
+They say that it says what it covers and where it stops.
 
 The rules that run over the skills directory check a skill written later,
 whether or not its author ever saw them. So they are also the ones that have to
@@ -24,14 +24,14 @@ behind it, and a directory-wide assertion nobody wrote down, are both failures.
 
 Three of them no test can check. The page states them with the rest because they
 decide whether any of the others apply and what the file ends up as. A domain
-earns a skill only where a scenario or a recorded run shows that the tools and
+gets a skill only where a scenario or a recorded run shows that the tools and
 skills on hand fail the task. The author researches the practice before the
 first line rather than recalls it during the write. The sources are the server's
 own answers, the official documentation and the tools the task runs through. The
 author shows the draft whole to the person who asked for it, with a request for
 feedback by name, before publication. A skill written from recall has exactly
 the shape of one written from the documentation. That is why the page has to
-carry the step instead of a check.
+state the step instead of a check.
 
 ## From
 

@@ -23,8 +23,8 @@ the search and inspection gaps that remain instead of anticipate them.
   `META-04`, `META-05`, `EXT-01`, `EXT-05`, `SITE-03`. They are respectively
   version spread, orientation, structured-only output, installation, an upgrade,
   the explicit testing boundary and effective runtime configuration. The route
-  that owns them is not an architecture hint, so a semantic match would make the
-  report look fuller and answer them no better.
+  that answers them is not an architecture hint, so a semantic match would make
+  the report look fuller and answer them no better.
 
 ## Decided
 

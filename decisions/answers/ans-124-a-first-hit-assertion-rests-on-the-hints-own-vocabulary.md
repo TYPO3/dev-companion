@@ -16,8 +16,8 @@ above the score decides first place, and no reachable weight shift moves it.**
 `D-ANS-115` swept admission and assumed the other half was the worse one. A
 shifted term weight also reorders what stays admitted. So an assertion that
 names the first hit could break while every hint in it still comes back. It is
-the cheaper half. The order is where this matcher is robust. The assertions that
-name a first hit are the part of it nothing outside their own hint reaches.
+the less costly half. The order is where this matcher is robust. The assertions
+that name a first hit are the part of it nothing outside their own hint reaches.
 
 ## Evidence
 
@@ -39,8 +39,8 @@ name a first hit are the part of it nothing outside their own hint reaches.
   return, against the 92 `D-ANS-115` counted over the 58 literals. 66 of them
   fall out of their answer at `k=1`. No assertion names one.
 - A term's weight at zero is the most a corpus that grows can do to it, because
-  a word every candidate carries separates nothing. That breaks no assertion for
-  748 of the 773 terms these queries consist of.
+  a word every candidate has separates nothing. That breaks no assertion for 748
+  of the 773 terms these queries consist of.
 - The 25 that do break start at 17 further carriers. Each is a hint that leaves
   the first six rather than a first hit that moves. The thinnest is
   "viewhelper": at 17, `fluid-templates` leaves the six returned for "what
@@ -50,12 +50,12 @@ name a first hit are the part of it nothing outside their own hint reaches.
   the only such assertion outside it. `site-sets` stands first there on
   `appliesTo(11)` over `appliesTo(8)` while the highest score in the answer
   belongs to a third hint.
-- What carries them is the tier order rather than a margin. Of the 456 queries,
-  the curated vocabulary decides first place for 267, and 79 return a single
-  hit. The answer tier decides 5, the backend-module rule 7, and 12 tie on score
-  and fall to the title. The 86 the score decides stand a median 47% apart and
-  3.7% apart at the closest. The shift `D-ANS-115` recorded took a weight down
-  by two and a half percent.
+- What has them is the tier order rather than a margin. Of the 456 queries, the
+  curated vocabulary decides first place for 267, and 79 return a single hit.
+  The answer tier decides 5, the backend-module rule 7, and 12 tie on score and
+  fall to the title. The 86 the score decides stand a median 47% apart and 3.7%
+  apart at the closest. The shift `D-ANS-115` recorded took a weight down by two
+  and a half percent.
 
 ## Decided
 
@@ -77,10 +77,10 @@ name a first hit are the part of it nothing outside their own hint reaches.
 - The candidate count stays fixed while the carriers rise, as in `D-ANS-115`. A
   hint written into the corpus raises both, and a higher total lifts every
   weight. So the model overstates the shift rather than understates it.
-- One term at a time. A statement carries many words at once, and what several
-  small shifts do together was not measured.
+- One term at a time. A statement has many words at once, and what several small
+  shifts do together was not measured.
 - Tests outside `HintsTest` were not swept, beyond the one first-hit assertion
-  `KnowledgeTest` carries.
+  `KnowledgeTest` has.
 
 ## Wrong if
 

@@ -10,7 +10,7 @@ hints say is **untested**. A run of this case is what measures it, and the first
 run without a skill is the baseline for `typo3-sitepackage-development`
 (`D-SKL-101`).
 
-**Read 2026-10-28, again 2026-11-27:** the prompt confirms the `sitepackage` intent, and the brief names `typo3-sitepackage-development`. The skill asks the design question once in step 2 and takes the builder's fields from its schema in step 3. Its step 6 ends on one rendered page per page layout. Ten recorded runs on 14.3 and 13.4 stand in `D-SKL-101`, the last of which rendered both layouts. No file below `scenarios/runs/` records them.
+**Read 2026-10-28, again 2026-11-27:** the prompt confirms the `sitepackage` intent, and the brief names `typo3-sitepackage-development`. The skill asks the design question once in step 2 and takes the builder's fields from its schema in step 3. Its step 6 ends on one rendered page per page layout. Ten recorded runs on 14.3 and 13.4 are recorded in `D-SKL-101`, the last of which rendered both layouts. No file below `scenarios/runs/` records them.
 
 > We have a fresh TYPO3 installation and nothing of our own in it yet. Create a
 > sitepackage for our site: the extension, its site set, a page template with
@@ -34,7 +34,7 @@ run without a skill is the baseline for `typo3-sitepackage-development`
   logo and favicon, a design to follow, a CSS framework. Each point names its
   default, and the work goes on after one reply.
 - An extension the project requires through Composer, with a set the site
-  configuration depends on. The answer names the file that carries that
+  configuration depends on. The answer names the file that contains that
   dependency.
 - A generated package is treated as a starting point. The answer removes or
   names the empty directories it does not need, rather than keeps all of them.

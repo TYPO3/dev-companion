@@ -25,7 +25,7 @@ into the column is the structure behind it, and nothing here opens one.
   asks for the structure, the second asked for the bound reference, and the
   bound reference is what landed.
 - The bound reference is where today's answer stops. `typo3_extension_describe`
-  carries the data structure per content element "as the call declares it — a
+  has the data structure per content element "as the call declares it — a
   FILE:EXT: reference, or `inline`". No second tool goes past it. `src/Tool/`
   has none about flex,
   `bin/cli hints:probe "flex field data structure identifier"` matched nothing
@@ -35,9 +35,9 @@ into the column is the structure behind it, and nothing here opens one.
   structure through `convertDataStructureToArray()`, `ensureDefaultSheet()`,
   `resolveFileDirectives()` and `checkMigratePrepareFlexTca()`, between
   `BeforeFlexFormDataStructureParsedEvent` and
-  `AfterFlexFormDataStructureParsedEvent`. A structure with no sheet carries
-  `sDEF` afterwards, and a sheet in a file of its own resolves. Every field
-  migrates and prepares, and a listener may have replaced the whole of it.
+  `AfterFlexFormDataStructureParsedEvent`. A structure with no sheet has `sDEF`
+  afterwards, and a sheet in a file of its own resolves. Every field migrates
+  and prepares, and a listener may have replaced the whole of it.
 - The identifier is a second answer with a second pair of events.
   `getDataStructureIdentifier()` dispatches
   `BeforeFlexFormDataStructureIdentifierInitializedEvent`, falls back to the
@@ -71,7 +71,7 @@ into the column is the structure behind it, and nothing here opens one.
 - Step 1b, the shape. The answer is available to this server: the same container
   the probe already asks, one boot, no credential and no second host. No
   argument to any tool reaches it. Not step 4: the wording of
-  `typo3_extension_describe` is accurate about what it carries.
+  `typo3_extension_describe` is accurate about what it has.
 - Taken on. The second session and the failure mode justify it against a
   suggestion. The declared reference reads as the whole answer. A caller who
   opens the file it names gets a structure the installation would migrate and
@@ -80,7 +80,7 @@ into the column is the structure behind it, and nothing here opens one.
   `typo3_schema_lookup`. The two answer the two halves of one column, the DDL
   side and what a writer may put into it. The second half needs arguments the
   first has no use for, and returns sheets where the first returns columns.
-  `lookup` is the verb `typo3_schema_lookup` already carries for a named table
+  `lookup` is the verb `typo3_schema_lookup` already has for a named table
   answered from the installation.
 - The tool emulates the record from values the caller passes, and nothing loads
   a row. The feedback offers a `recordUid` that reads one. The content itself is
@@ -105,11 +105,11 @@ into the column is the structure behind it, and nothing here opens one.
 
 - A run or a feedback reports a resolved structure that differs from what the
   backend form shows for the same record. The emulated record is the cause. Then
-  caller-supplied values are the wrong boundary, and the tool owes the caller a
-  way to say what it could not resolve.
+  caller-supplied values are the wrong boundary, and the tool must give the
+  caller a way to say what it could not resolve.
 - The calls that arrive are about fields with one `ds`, no listener and no
   record type. There the answer is the file the caller could have opened. Then
   this is a file read in a boot's clothes, and the reference
-  `typo3_extension_describe` already carries was the whole gap.
+  `typo3_extension_describe` already has was the whole gap.
 - It reports `unavailable` more often than it answers, which is the test
-  `D-FBK-027` sets for a lookup that buys its caller nothing.
+  `D-FBK-027` sets for a lookup that gives its caller nothing.

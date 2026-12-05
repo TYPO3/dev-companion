@@ -27,7 +27,7 @@
         "since": 13
       },
       {
-        "text": "That showitem list names the element's own fields and stops there. When the TCA is built, TcaPreparation::addSystemFieldsToShowitemTypes() rebuilds the list of every tt_content type: the general palette first, the type's own items after it, then a language tab, an access tab with the hidden and access palettes, a notes tab, and the extended tab last, which addRecordType() appends where the list lacks it. It first strips those system fields and palettes from the type's list, and the general, language, access and notes tabs where they carry the core's own label. A tab under a label of its own stays: the form drops it where nothing else is left in it, and shows it beside the core's tab where something is. The core's text type is the shape to copy: the headers palette, bodytext, an appearance tab with the frames and appearanceLinks palettes, a categories tab, and the extended tab.",
+        "text": "That showitem list names the element's own fields and stops there. When the TCA is built, TcaPreparation::addSystemFieldsToShowitemTypes() rebuilds the list of every tt_content type: the general palette first, the type's own items after it, then a language tab, an access tab with the hidden and access palettes, a notes tab, and the extended tab last, which addRecordType() appends where the list lacks it. It first strips those system fields and palettes from the type's list, and the general, language, access and notes tabs where they have the core's own label. A tab under a label of its own stays: the form drops it where nothing else is left in it, and shows it beside the core's tab where something is. The core's text type is the shape to copy: the headers palette, bodytext, an appearance tab with the frames and appearanceLinks palettes, a categories tab, and the extended tab.",
         "since": 13
       },
       {
@@ -53,17 +53,17 @@
       },
       "LGL.general, LGL.appearance, LGL.access and LGL.visibility of locallang_general.xlf are keys of no covered branch. A tab that names one renders without a name, and tca-showitem says why nothing reports it.",
       {
-        "text": "The addPlugin() arguments, the list_type detour and the tab label are the stale idioms an example from the branch before this one most often carries, and they are a part of the list. The whole list is the branch's breaking changes: typo3_changelog_lookup with type \"breaking\", tag \"TCA\" and the major as version.",
+        "text": "The addPlugin() arguments, the list_type detour and the tab label are the stale idioms an example from the branch before this one most often contains, and they are a part of the list. The whole list is the branch's breaking changes: typo3_changelog_lookup with type \"breaking\", tag \"TCA\" and the major as version.",
         "since": 14
       },
       "ExtensionManagementUtility::addTcaSelectItemGroup() adds a group to the CType selector, positioned with before:<group> or after:<group>, so several elements of one extension arrive together instead of scattered through the list.",
-      "What the element owns before its first field is content-element-shape, and its backend preview is content-element-preview.",
+      "Which data the element stores is content-element-shape, and its backend preview is content-element-preview.",
       "Whether it then renders correctly is another layer's answer. A functional test asserts the HTML the template produced; what a reader gets on the page is browser-tests, and browser-tests-outside-core is the site a project's specs run against."
     ]
   },
   {
     "id": "content-element-shape",
-    "title": "What a Content Element Owns",
+    "title": "What a Content Element Stores",
     "domains": [
       "php",
       "fluid",
@@ -83,7 +83,7 @@
     ],
     "hints": [
       {
-        "text": "What the element owns is decided before its first field, and it is the one decision the rest of it cannot be refactored out of: fields on tt_content for a bounded element; a child table of its own with type=inline for a repeatable ordered collection — slides, tabs, accordion panels — where the parent owns each child's sorting, translation, visibility and deletion; a reference to existing records where reuse is a requirement somebody stated, and the referenced record keeps its own lifecycle and renders wherever else it is referenced; a container of arbitrary tt_content where arbitrary nesting is a requirement somebody stated. The last two are technically possible for a list of slides and are what an element ends up with when the editor workflow was never described: they hand the editor a lifecycle that belongs somewhere else."
+        "text": "Which data the element stores is decided before its first field, and it is the one decision the rest of it cannot be refactored out of: fields on tt_content for a bounded element; a child table of its own with type=inline for a repeatable ordered collection — slides, tabs, accordion panels — where the parent manages each child's sorting, translation, visibility and deletion; a reference to existing records where reuse is a requirement somebody stated, and the referenced record keeps its own lifecycle and renders wherever else it is referenced; a container of arbitrary tt_content where arbitrary nesting is a requirement somebody stated. The last two are technically possible for a list of slides and are what an element ends up with when the editor workflow was never described: they hand the editor a lifecycle that belongs somewhere else."
       }
     ]
   },
@@ -104,8 +104,8 @@
       "preview is empty"
     ],
     "hints": [
-      "The backend preview of an element is a Fluid template registered in page TSconfig as mod.web_layout.tt_content.preview.<CType>, and the rendering definition is TypoScript: tt_content.<CType> on top of lib.contentElement. Which template that renders is the definition's own templateName rather than anything the CType derives by itself, and sitepackage-templates carries both configurations.",
-      "That template replaces the content half of the preview and nothing around it. GridColumnItem::getPreview() renders the header first and dispatches the event the Fluid renderer listens on after it, so the listener's output becomes the content alone. The header is already four parts: the notice where header_layout hides the header, the date field with its label, the record type's label field linked to the edit form — header on tt_content — and subheader. The footer below the content carries starttime, endtime, fe_group, space_before_class, space_after_class and the internal description. So a template that renders {record.header}, {record.subheader} or {record.date} shows them twice, and what it owes the editor is what those parts do not already say.",
+      "The backend preview of an element is a Fluid template registered in page TSconfig as mod.web_layout.tt_content.preview.<CType>, and the rendering definition is TypoScript: tt_content.<CType> on top of lib.contentElement. Which template that renders is the definition's own templateName rather than anything the CType derives by itself, and sitepackage-templates gives both configurations.",
+      "That template replaces the content half of the preview and nothing around it. GridColumnItem::getPreview() renders the header first and dispatches the event the Fluid renderer listens on after it, so the listener's output becomes the content alone. The header is already four parts: the notice where header_layout hides the header, the date field with its label, the record type's label field linked to the edit form — header on tt_content — and subheader. The footer below the content shows starttime, endtime, fe_group, space_before_class, space_after_class and the internal description. So a template that renders {record.header}, {record.subheader} or {record.date} shows them twice, and what it must give the editor is what those parts do not already say.",
       "What it draws instead is the element's own payload, so that two instances of one element are told apart in the page module without opening either: the text columns stripped of their markup, cropped where they repeat; every file relation as a thumbnail through f:image, a hidden file reference drawn as hidden rather than left out; a link field as its label beside the URI f:uri.typolink resolves for it, and marked as broken where it resolves to none; a select as the translated label of the chosen item rather than as the stored value; each child of an inline relation as a line of its own, by the columns that identify the child. None of the core's own previews renders a label naming the element, and the only header any of them draws is a child's.",
       {
         "text": "That preview template is handed one variable, record. The columns of the row are no longer variables of their own, so a template that reads {header} renders an empty spot and logs nothing.",
@@ -150,7 +150,7 @@
         "since": 13
       },
       {
-        "text": "The record is a TYPO3\\CMS\\Core\\Domain\\RecordInterface, built by RecordFactory::createResolvedRecordFromDatabaseRow(). The backend preview renderer and the frontend record transformation both call that, so a column carries the same value in a preview template as in a frontend partial.",
+        "text": "The record is a TYPO3\\CMS\\Core\\Domain\\RecordInterface, built by RecordFactory::createResolvedRecordFromDatabaseRow(). The backend preview renderer and the frontend record transformation both call that, so a column has the same value in a preview template as in a frontend partial.",
         "since": 13
       },
       {

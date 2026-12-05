@@ -15,7 +15,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  *
  * One move here does that, and it is the one nothing can do in advance.
  * `feedback:archive` cannot see the decision another branch writes to the
- * report in the same window, and whichever of the two merges second carries the
+ * report in the same window, and whichever of the two merges second gets the
  * link. `todo:home` runs this on the rebased branch, and it is the same command
  * for a checkout that met it some other way — `D-DOC-064`.
  */

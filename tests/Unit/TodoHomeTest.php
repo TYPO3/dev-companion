@@ -60,7 +60,7 @@ final class TodoHomeTest extends TestCase
     }
 
     /**
-     * A session that died mid-write leaves a tree nothing below would carry.
+     * A session that died mid-write leaves a tree nothing below would have.
      * The rebase refuses it, and a merge that somehow got past would leave the
      * finished half on no branch at all. So the read comes before the sequence
      * starts rather than in the middle of it.
@@ -141,14 +141,14 @@ final class TodoHomeTest extends TestCase
     }
 
     /**
-     * What the branch owes `main` goes into the branch's own commit, and the
+     * What the branch must add to `main` goes into the branch's own commit, and the
      * two steps around it are what put it there. The rebase is what lets a
      * worktree write a group listing at all, and the suite then runs on the
      * tree that merges. Committed onto `main` afterwards instead, it was 37 of
      * the 200 commits before 2026-08-18 — `D-FBK-011`.
      */
     #[Test]
-    public function whatTheBranchOwesMainIsAmendedAfterTheRebase(): void
+    public function whatTheBranchMustGiveMainIsAmendedAfterTheRebase(): void
     {
         $this->gitThatAnswers([
             '--untracked-files=all' => " M decisions/readme.md\n",
@@ -172,7 +172,7 @@ final class TodoHomeTest extends TestCase
 
     /**
      * The link another branch wrote to a feedback this one archives is dead the
-     * moment the two are on one tree. The tree that carries both is the rebased
+     * moment the two are on one tree. The tree that has both is the rebased
      * one. So the repair runs there, and before the suite that would otherwise
      * fail the branch on a link its session never saw — `D-DOC-064`.
      */
@@ -216,11 +216,11 @@ final class TodoHomeTest extends TestCase
     /**
      * The seam every case above stands on, asserted directly because it has
      * gone wrong twice and neither time in a checkout that would notice. A key
-     * is a word a command carries. So what the command carries and nobody
+     * is a word a command has. So what the command has and nobody
      * chose, where this checkout sits, is not part of it.
      */
     #[Test]
-    public function whatACaseIsKeyedOnCarriesNoneOfTheCheckoutsOwnPath(): void
+    public function whatACaseIsKeyedOnHasNoneOfTheCheckoutsOwnPath(): void
     {
         $root = Paths::root();
 
@@ -238,7 +238,7 @@ final class TodoHomeTest extends TestCase
      * is the claim's and whose tree is clean.
      *
      * Each case overrides the one answer it is about, keyed by the word its
-     * command carries. Everything it does not name is the run that would have
+     * command has. Everything it does not name is the run that would have
      * gone through. So a case says what is different rather than repeats the
      * eight calls that come before the difference.
      *
@@ -261,8 +261,8 @@ final class TodoHomeTest extends TestCase
                 $line = implode(' ', $command);
                 $asked = self::asked($command);
 
-                foreach ($answers as $carries => $answer) {
-                    if (!str_contains($asked, $carries)) {
+                foreach ($answers as $phrase => $answer) {
+                    if (!str_contains($asked, $phrase)) {
                         continue;
                     }
                     [$exitCode, $said] = is_array($answer) ? $answer : [0, $answer];
@@ -290,19 +290,19 @@ final class TodoHomeTest extends TestCase
     /**
      * @return array<int, string>
      */
-    private function matching(string $carries): array
+    private function matching(string $phrase): array
     {
         return array_values(array_filter(
             array_map(self::asked(...), $this->ran),
-            static fn(string $line): bool => str_contains($line, $carries),
+            static fn(string $line): bool => str_contains($line, $phrase),
         ));
     }
 
     /**
      * What ran, with the checkout's own path taken out of it.
      *
-     * A case keys on a word the command carries, and half of what a command
-     * carries is where this checkout sits. git gets `-C <path>`, and the index
+     * A case keys on a word the command has, and half of what a command
+     * has is where this checkout sits. git gets `-C <path>`, and the index
      * steps run as `<php> <path>/bin/cli requirements:index`. So a checkout
      * whose directory name contains a key answered every call keyed on it. In
      * `.worktrees/nothing-enumerates-what-a-composer-install` the cases keyed

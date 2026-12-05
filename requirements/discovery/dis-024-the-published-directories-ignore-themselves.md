@@ -10,7 +10,7 @@ testedBy:
 
 # R-DIS-024 — The published directories ignore themselves
 
-**Every directory `install` and `update` write into a project carries its own
+**Every directory `install` and `update` write into a project has its own
 `.gitignore` that says `*`. Neither command adds a line to the project's.**
 
 A published skill is a generated file: the next run replaces it whole, and it

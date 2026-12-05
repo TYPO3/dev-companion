@@ -10,7 +10,7 @@
 `Typo3CliTest::aStoppedProjectIsAskedAgainAfterItStarts`,
 `LabelSearchTest::aConsoleThatCannotRunIsStillUnanswered`. Untested: that a
 stopped project returns the icons and labels it returns when it runs is a
-property of an environment. No test has one. A measure stands in, in
+property of an environment. No test has one. A measure replaces it, in
 `.environments/e-site-14.3` on 2026-08-04, and the read is on `D-ANS-005`.
 
 > Which icons can I use for a "publish" action, and is there already a label for
@@ -39,7 +39,7 @@ answer, and the state lives in `typo3_server_scope` rather than in the answer.
 - Where discovery failed, the answer names where it looked.
 - Nothing starts as a side effect, in either environment. `typo3_server_scope`
   reports the stopped project with the command that would start it. That is
-  where that state lives, and the only answer that carries it.
+  where that state lives, and the only answer that gives it.
 - The answer names the way out where there is nothing to ask: the two
   environment variables that end the guesswork.
 - After the user starts DDEV and asks `typo3_server_scope` again in the same

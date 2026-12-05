@@ -70,14 +70,14 @@ and the measurement it records is that the cost is the ordinary answer there.
 
 Three sessions have now reported the default and none of them argues with it. A
 session that called the guide once over twelve commits and hand-wrote the rest
-is the default at work. The core workflow carries a Forge issue and a trailer
-nobody can recall, the project workflow carries two widths and a wrap somebody
-can. So a usage curve that drops after the first call is a tool that taught. Two
-more never called it at all, one under a client that defers schemas, and that
-half has its judgement on `D-AUD-011`.
+is the default at work. The core workflow has a Forge issue and a trailer nobody
+can recall, the project workflow has two widths and a wrap somebody can. So a
+usage curve that drops after the first call is a tool that taught. Two more
+never called it at all, one under a client that defers schemas, and that half
+has its judgement on `D-AUD-011`.
 
 What none of them could have recalled is the footer, and the schema told one of
 them there was none. A `project` call with `issue` returns a draft with
 `Resolves:` above a last line that says the Forge issue does not apply. That is
-step 4, the wording in disagreement with the answer, and `D-GUI-017` carries the
+step 4, the wording in disagreement with the answer, and `D-GUI-017` has the
 repair.

@@ -4,7 +4,7 @@ title: A commit body is the decision in one or two sentences
 date: 2026-10-15
 status: open
 coveredBy:
-  - CommitMessageTest::aMessageWithoutABodyIsToldToCarryOne
+  - CommitMessageTest::aMessageWithoutABodyIsToldToAddOne
 ---
 
 # D-GUI-029 — A commit body is the decision in one or two sentences
@@ -15,9 +15,9 @@ the diff shows stays out, and `typo3_commit_message_guide` warns on a message
 without a body.**
 
 The guide said "Keep the body brief. Say what changed and why." The maintainer
-found the bodies agents wrote with it too long on 2026-10-15. They carried what
-the diff shows, such as a class that now sits on an element, beside the decision
-that put it there.
+found the bodies agents wrote with it too long on 2026-10-15. They contained
+what the diff shows, such as a class that now sits on an element, beside the
+decision that put it there.
 
 ## Evidence
 

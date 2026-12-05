@@ -17,20 +17,20 @@ settled it: this is about how a test asserts, which is `core-tests`.
 
 ## Evidence
 
-- `feedback/2026-09-01-210550`, with the boundary already in it. Icon markup
-  carries a cache-bust value, so the same reason does not reach it.
+- `feedback/2026-09-01-210550`, with the boundary already in it. Icon markup has
+  a cache-bust value, so the same reason does not reach it.
 - That boundary is exact and is true. `SvgSpriteIconProvider` builds
   `<use xlink:href="...">` from `PathUtility::getSystemResourceUri()`. The
   default publisher writes package assets "to the public `_assets` directory
-  using a hash as directory name". So the string carries a hash the change did
-  not cause, read in `.checkouts/main` on 2026-09-02.
+  using a hash as directory name". So the string has a hash the change did not
+  cause, read in `.checkouts/main` on 2026-09-02.
 - The core does not follow the rule where it matters most.
   `Tests/Functional/Resource/Security/SvgSanitizerTest` asserts with four
   `assertStringContainsString` and three `assertStringNotContainsString`, and
   the `SvgDocumentService` unit tests assert parsed attributes rather than the
   serialized document.
-- `core-tests` already carries the neighbour sentence: a change that alters
-  rendered output has assertions far outside the class's own test, verbatim.
+- `core-tests` already has the neighbour sentence: a change that alters rendered
+  output has assertions far outside the class's own test, verbatim.
 
 ## Decided
 
@@ -46,7 +46,7 @@ settled it: this is about how a test asserts, which is `core-tests`.
   the instance where that is less than the whole string.
 - No word of the vocabulary is general. `assertSame`, `SvgSanitizer`,
   `serialized SVG` and `sanitised output` join it and `assertion` does not.
-  `D-KNW-142` is the entry where a general word carried this hint into an
+  `D-KNW-142` is the entry where a general word pulled this hint into an
   extension brief the same day.
 
 ## Assumed
@@ -56,7 +56,7 @@ settled it: this is about how a test asserts, which is `core-tests`.
 
 ## Wrong if
 
-- A session pins a whole string that carries the asset hash anyway. That would
-  make the boundary a sentence nobody reads rather than one nobody needs.
+- A session pins a whole string that has the asset hash anyway. That would make
+  the boundary a sentence nobody reads rather than one nobody needs.
 - The core rewrites the sanitiser suite to assert whole strings. That would make
   the statement a description of the core again and the warning beside it wrong.

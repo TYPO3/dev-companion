@@ -12,14 +12,14 @@ testedBy:
 **A workflow step a whole procedure answers names `typo3_rule_lookup` with that
 `documentId`, at the step.**
 
-A session passes a build step rather than disposes of it, so nothing brings the
+A session passes a build step and does not stop at it, so nothing brings the
 session back to it. What the step does not name is what the session settles for
 itself, out of whatever it arrived with. The ids in `typo3_project_describe`'s
 `guides` array arrive at the start of a session, hundreds of calls before the
 one that matters becomes relevant. To have them is not the same as to receive a
 route to one.
 [`R-SKL-022`](skl-022-a-review-surface-names-the-lookup-that-can-answer-it.md)
-is the same demand one workflow over, on a surface a report disposes of.
+is the same demand one workflow over, on a surface a report settles.
 
 ## From
 

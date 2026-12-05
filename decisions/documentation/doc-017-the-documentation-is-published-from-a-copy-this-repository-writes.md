@@ -7,7 +7,7 @@ coveredBy:
   - SiteTest::aDirectorysOwnPageIsPublishedAsItsIndex
   - SiteTest::everyLinkThePublishedCopyKeepsResolvesInsideIt
   - SiteTest::everyReferenceIntoAnotherPageIsAnsweredByALabel
-  - SiteTest::noPublishedPageKeepsALinkToAFileTheSiteDoesNotCarry
+  - SiteTest::noPublishedPageKeepsALinkToAFileTheSiteDoesNotContain
 ---
 
 # D-DOC-017 — The documentation is published from a copy this repository writes
@@ -16,7 +16,7 @@ coveredBy:
 `bin/cli documentation:build` writes rather than from the sources.**
 
 That directory serves a reader with the whole checkout in hand. A third of what
-it points at is a directory the site does not carry.
+it points at is a directory the site does not contain.
 
 ## Evidence
 
@@ -24,7 +24,7 @@ it points at is a directory the site does not carry.
   `decisions/`, 19 into `requirements/`, 9 at `AGENTS.md`, 6 into `scenarios/`.
   5 into `todo/`, 5 into `src/`, 2 into `skills/` and 2 at the root readme.
   Served as they stand, every one of them is a 404.
-- Eleven of its directories carry their own page as `readme.md`, and a generator
+- Eleven of its directories have their own page as `readme.md`, and a generator
   publishes a directory as `index.md`.
 - Nothing else in the corpus needs a hand. No page has front matter, none of the
   582 fenced blocks contains a relative link, and the whole tree is 1.1 MB.
@@ -43,7 +43,7 @@ it points at is a directory the site does not carry.
   `symfony/string` to 8.1, which needs PHP 8.4.1, and CI runs 8.2 and 8.3.
 - No theme it ships is publishable. The default one writes a bare document, 57
   files and not one stylesheet. `guides-theme-bootstrap` is a starter whose
-  navbar carries the brand "Navbar" and whose menu is empty.
+  navbar has the brand "Navbar" and whose menu is empty.
 - A menu of its own is not on offer either. Guides builds one from a `toctree`,
   which is a reStructuredText directive that markdown has no form of. So every
   theme's navigation is empty against this corpus.
@@ -55,7 +55,7 @@ it points at is a directory the site does not carry.
 - Only `documentation/` is published. What must be true, what a change rested on
   and the order of the work stay entries in the repository. The site links to
   them there.
-- The copy carries the two changes rather than the sources, so the paths a
+- The copy contains the two changes rather than the sources, so the paths a
   reader of the checkout follows are the ones `links:check` still reads. `Site`
   writes it and `guides.xml` renders it, so a reader can see a page the way the
   site publishes it with no deploy at all.
@@ -70,8 +70,8 @@ it points at is a directory the site does not carry.
   the default one, with the stylesheet inline. The navigation comes from
   `env.allDocuments` rather than from a `toctree` nothing here can write.
 - Rejected: `t3docs/typo3-docs-theme`, which renders the docs.typo3.org look. It
-  carries a dependency graph of its own for a site of 47 pages, and this server
-  is not TYPO3 documentation.
+  has a dependency graph of its own for a site of 47 pages, and this server is
+  not TYPO3 documentation.
 - A link that names a heading in another page loses the heading rather than the
   link. The copy is where that happens, so the sources still name the section a
   reader of the checkout jumps to.
@@ -90,9 +90,9 @@ it points at is a directory the site does not carry.
 - That what a reader looks for is in the prose. A term that this corpus only
   ever writes inside a fenced block is outside the index. `runTests.sh` was one
   keystroke away from such a term.
-- That the way out stays cheap. `Site` writes plain markdown and a renderer only
-  consumes it, so a second renderer costs `guides.xml` and the flags around it.
-  That is what the two Python ones cost in the measure before this one.
+- That the way out stays simple. `Site` writes plain markdown and a renderer
+  only consumes it, so a second renderer costs `guides.xml` and the flags around
+  it. That is what the two Python ones cost in the measure before this one.
 
 ## Wrong if
 

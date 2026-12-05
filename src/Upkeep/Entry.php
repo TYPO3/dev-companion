@@ -68,7 +68,7 @@ final class Entry
     /**
      * The front matter as data, which is what it is.
      *
-     * Read with a YAML parser rather than a line at a time. It carries a list
+     * Read with a YAML parser rather than a line at a time. It contains a list
      * since the tests moved into it. A hand-rolled reader for one is a third
      * parser over a format somebody else already implements.
      *
@@ -164,8 +164,8 @@ final class Entry
         // way rather than stays for a second key to follow under it. Matching
         // only the empty and the `[]` forms put two `coveredBy:` into every
         // entry somebody had written `untested` on.
-        $carries = '/^' . $key . ': *(.*)\R(?:  - .*\R)*/m';
-        if (preg_match($carries, $contents, $already) === 1) {
+        $field = '/^' . $key . ': *(.*)\R(?:  - .*\R)*/m';
+        if (preg_match($field, $contents, $already) === 1) {
             // What a person wrote to say no test names it stays in their words.
             // Rewriting `untested` to `[]` would say the same thing and lose
             // that somebody heard the question and answered.
@@ -175,7 +175,7 @@ final class Entry
 
             // A callback rather than a replacement string: a `$` in one would
             // count as a group reference, and what stands here is a name.
-            return (string) preg_replace_callback($carries, static fn(): string => $written, $contents, 1);
+            return (string) preg_replace_callback($field, static fn(): string => $written, $contents, 1);
         }
         if ($names === []) {
             return $contents;
@@ -202,7 +202,7 @@ final class Entry
      * One entry of the front matter as the file has it.
      *
      * A bare date is a `DateTimeImmutable` once the parser has finished with
-     * it, and the value the file carries is the day. So it renders back rather
+     * it, and the value in the file is the day. So it renders back rather
      * than drops, which is what a scalar test alone did to every `readings:`
      * date (`D-DOC-066`).
      */

@@ -25,7 +25,8 @@ release branches, and a core checkout regularly has one branch.
   pointed at work I had no way to do."
 - The tool does answer it. Run again on 2026-08-27 for `changeType="BUGFIX"` and
   `workflow="core"`, the Releases caveat names the lines that can take a patch
-  at all. It says an older one belongs there only where the severity earns it.
+  at all. It says an older one belongs there only where the severity justifies
+  it.
 - The item as written names no source. Every other item of that checklist either
   states the rule or names the call. That is what made this one read as a read
   to go and make.
@@ -35,10 +36,10 @@ release branches, and a core checkout regularly has one branch.
 - The item names `typo3_commit_message_guide` and keeps the half the tool cannot
   answer. Whether the defect is on those branches is the caller's read, and the
   item says a one-branch checkout cannot make it. Dropping that half would turn
-  a question the caller owes into one the tool has answered.
+  a question the caller must still answer into one the tool has answered.
 - Not a condition on the item. The session's other suggestion is that items say
   what makes them apply, which is a change to every item rather than to this
-  one. `T-260827-5c50` carries that and this entry does not pre-empt it.
+  one. `T-260827-5c50` has that and this entry does not pre-empt it.
 
 ## Assumed
 
@@ -52,8 +53,8 @@ release branches, and a core checkout regularly has one branch.
 ## Wrong if
 
 - A session reports the item as a call it did not need, with the branches in
-  front of it. The read would then be cheaper than the call for anyone at work
+  front of it. The read would then be less work than the call for anyone at work
   across worktrees.
-- A session takes the tool's answer as settled about which branches carry the
+- A session takes the tool's answer as settled about which branches have the
   defect. That is the half the item keeps. A session that acts on the Releases
   line alone would say the sentence did not keep it apart.

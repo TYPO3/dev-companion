@@ -22,7 +22,7 @@ own condition: the installation already contains content the change touches.**
 
 - **A routing item rather than a new statement.** The rule is one sentence, and
   the mechanism stays in the hint.
-- The item is conditional, because a greenfield package owes nothing here.
+- The item is conditional, because a greenfield package needs nothing here.
 
 ## Assumed
 

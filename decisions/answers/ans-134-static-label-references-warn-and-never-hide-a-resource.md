@@ -11,7 +11,7 @@ coveredBy:
 # D-ANS-134 — Static label references warn and never hide a resource
 
 **A label resource with no static reference stays in `typo3_label_lookup` and
-carries a caveat.**
+has a caveat.**
 
 ## Evidence
 
@@ -37,14 +37,14 @@ that needs an explicit reference.
   exact file reference or its translation domain.
 - Count the conventional site-set `labels.xlf` beside `config.yaml` as an
   implicit reference.
-- Report the paths that carry a reference and warn where the list is empty.
+- Report the paths that have a reference and warn where the list is empty.
 - Keep an unreferenced resource in the results. An exclusion would turn an
   incomplete static read into a runtime claim.
 
 ## Assumed
 
 - A reference in executable or configuration source is useful evidence even
-  where the branch that carries it is not active in this installation.
+  where the branch that has it is not active in this installation.
 - Documentation prose is not a reference and is outside the scanned file types.
 
 ## Wrong if

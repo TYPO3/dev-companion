@@ -9,7 +9,7 @@ coveredBy:
 
 # D-FBK-006 — A name is cut where the feedback starts to differ
 
-**A feedback whose slug another feedback already carries takes its name from the
+**A feedback whose slug another feedback already has takes its name from the
 first word at which the two observations differ.**
 
 Not from a counter, and not from a longer cut of the same first line.
@@ -21,7 +21,7 @@ it says anything.
 
 ## Evidence
 
-- 25 of 56 open feedback carried one of three names, 17 of them
+- 25 of 56 open feedback had one of three names, 17 of them
   `debrief-of-the-typo3-14-testimonials-session`. Their observations shared nine
   words before the first that differed, and the shared part was 57 characters.
   That is longer than a name has room for, so no cut of the first line could
@@ -31,7 +31,7 @@ it says anything.
 
 ## Decided
 
-- On a collision, read the first line of the feedback that already carry the
+- On a collision, read the first line of the feedback that already have the
   name. Skip the words they open with in common, and cut the slug from what
   remains. The tool reads only the feedback that collide, so a record still
   costs one directory listing in the ordinary case. The counter stays as the
@@ -42,7 +42,7 @@ it says anything.
 
 ## Assumed
 
-- That the first difference is the part worth a name. Where a series carries
+- That the first difference is the part worth a name. Where a series has
   numbers, "5. Recommended: add en.xlf files", the number leads and the name
   starts with it. The words after it still say what the feedback is about, so
   the name is ugly rather than wrong.

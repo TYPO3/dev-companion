@@ -13,18 +13,18 @@ testedBy:
 server, each by its own number.**
 
 It reads both before it reads the code a second time, and neither is in the
-checkout. The issue carries what the change is *for*, which a commit message can
+checkout. The issue states what the change is *for*, which a commit message can
 only report from the author's side. It is where a series announces itself. An
 issue that calls itself a part decides every finding about what the patch lacks.
-The review server carries the patch set that exists and any comment nobody
-answered. That is the commonest reason a change sits unmerged and the finding a
-second review makes twice.
+The review server has the patch set that exists and any comment nobody answered.
+That is the commonest reason a change sits unmerged and the finding a second
+review makes twice.
 
 The Forge issue and the Gerrit change are different numbers, and a swap answers
 rather than fails. Both lookups return a real issue and a real change under the
 wrong number, and neither payload says so. The subject is the check that catches
-it. The change that comes back carries the subject of the commit under review,
-or the number was wrong.
+it. The change that comes back has the subject of the commit under review, or
+the number was wrong.
 
 An answer of nothing is a result the review states. Where the commit in the
 checkout and the change on the server differ, the review names which of the two

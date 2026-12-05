@@ -12,11 +12,11 @@ testedBy:
 **A surface reported as assessed names what the review read to assess it. That
 is the file it opened, the call site it followed, the command it ran.**
 
-A clean verdict carries its evidence the way a finding carries its rule. It is
-the third of the three ways a review disposes of a thing, and it was the one
-that certified itself. To report and to drop both cost a read somebody can
-check. Assessed costs one word, and a surface somebody glanced at reads exactly
-like one somebody worked through. Where the read did not happen the word is
+A clean verdict gives its evidence the way a finding gives its rule. It is the
+third of the three ways a review deals with a thing, and it was the one that
+certified itself. To report and to drop both cost a read somebody can check.
+Assessed costs one word, and a surface somebody glanced at reads exactly like
+one somebody worked through. Where the read did not happen the word is
 *unassessed*. That costs the same line and says something a reader can act on.
 
 ## From
@@ -31,8 +31,9 @@ left unassessed, which costs more than a gap because the coverage table beside
 it is what a reader uses to decide what still needs looking at". It records it
 as the shape `REVIEW-02` was partial for and `REVIEW-01` produced three times.
 
-What this requirement buys is the honest word, not the read. The same note says
+What this requirement gives is the honest word, not the read. The same note says
 neither the criteria nor the checklist asks for the deletions-and-writes read
 that would have caught the finding. To name what the review read does not make
 that read happen. It turns a wrong "assessed" into an "unassessed" a reader can
-act on, which the judgement itself argues is the cheaper of the two failures.
+act on. The judgement itself argues that this is the less costly of the two
+failures.

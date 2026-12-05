@@ -76,7 +76,7 @@ final class Labels
      * Every label of every installed package and project site, or of one
      * package where an extension key narrows the call.
      *
-     * The static references a resource carries do not resolve here. To find
+     * The static references a resource contains do not resolve here. To find
      * them means a read of every source file of every package, and which
      * resources an answer needs them for is only clear once the query has
      * matched, `D-ANS-135`. `LabelReference::find()` is asked there.

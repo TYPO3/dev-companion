@@ -18,7 +18,7 @@ whose paths name none of them gets it `weak`.**
 
 - [`feedback/2026-10-21-154706-task-guide-reads-translation`](../../feedback/archive/2026-10-21-154706-task-guide-reads-translation-as-xlf-labels-when.md).
   A triage of stale Extbase issues about translation and localization, with the
-  path `typo3/sysext/extbase`. The brief carried the Language Files hints, the
+  path `typo3/sysext/extbase`. The brief contained the Language Files hints, the
   XLF checklist and `checkIntegrityXliff` and `normalizeXliff`. The issues were
   about overlays, `l10n_mode` and language fallback.
 - Re-run on 2026-10-21 against the server as it was. `domains` was `xliff`
@@ -28,7 +28,7 @@ whose paths name none of them gets it `weak`.**
 
 ## Decided
 
-- A list of record localization words in `Domains`. Where the task carries one,
+- A list of record localization words in `Domains`. Where the task has one,
   `Domains::withoutRecordTranslation()` takes every translat… word out before
   both the domain and the intent match. A word for a label itself, such as `xlf`
   or `label`, still names the domain.
@@ -47,5 +47,5 @@ whose paths name none of them gets it `weak`.**
 
 - A session adds a label to a localized record's form, writes "overlay" in its
   task and names no XLF path. The brief then lacks the label items it needed.
-- A session asks about record translation in words the list does not carry and
+- A session asks about record translation in words the list does not contain and
   gets the XLF brief again.

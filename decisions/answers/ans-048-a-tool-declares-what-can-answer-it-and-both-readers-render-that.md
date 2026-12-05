@@ -5,7 +5,7 @@ date: 2026-08-04
 status: open
 coveredBy:
   - SourceTest::theAnsweredByCasesAreTheDeclaredSources
-  - SourceTest::theDescriptionACallerReadsCarriesThem
+  - SourceTest::theDescriptionACallerReadsHasThem
   - SourceTest::theOrientationAnswerGroupsEveryOfferedTool
 ---
 
@@ -50,7 +50,7 @@ the schema promised a fallback that would never arrive.
   machine, and a tool with two sources belongs under both.
 - `tools:index` writes `documentation/server/tools/answer-sources.rst` from the
   enum, and every tool page links its sources into it. The names alone do not
-  carry the difference that matters, and a reader who meets `packages` for the
+  have the difference that matters, and a reader who meets `packages` for the
   first time has one place to go.
 
 ## Assumed

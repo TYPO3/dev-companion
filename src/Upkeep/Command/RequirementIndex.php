@@ -27,7 +27,7 @@ final class RequirementIndex
      * Where the generated listing begins, so everything above it survives a
      * regeneration. Three shapes match. The table these listings were until
      * D-DOC-001, the list they are now, and the group heading the root readme
-     * carries above each run of it.
+     * puts above each run of it.
      *
      * That last one is why prose above a listing may not use a third-level
      * heading. It would read as the start of the generated half and go with the

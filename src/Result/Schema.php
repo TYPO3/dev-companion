@@ -30,8 +30,8 @@ final class Schema
      * is invalid, which is the shape this whole entry stands against.
      *
      * @param array<string, mixed> $properties
-     * @param array<int, string>   $answered what a result always carries
-     * @param array<int, string>   $echo     what both carry: the caller's own
+     * @param array<int, string>   $answered what a result always contains
+     * @param array<int, string>   $echo     what both contain: the caller's own
      *                                       arguments, which claim nothing
      * @return array<string, mixed>
      */
@@ -70,7 +70,7 @@ final class Schema
             'repositoryState' => self::nullable([
                 'type' => 'string',
                 'enum' => ['installed', 'not-installed', 'undeclared'],
-                'description' => 'The state of the repository the caller stands in, which the cause does not say. '
+                'description' => 'The state of the repository the caller works in, which the cause does not say. '
                     . 'installed: packages sit below the root the discovery found, so the caller lacks no '
                     . 'install. not-installed: the repository declares TYPO3 and has no packages below it yet, so '
                     . 'this call answers once composer install has run. undeclared: nothing in the directories '
@@ -342,7 +342,7 @@ final class Schema
     /**
      * A call to make next, and what makes it the right one.
      *
-     * A brief ends on a list of them, and a commit draft carries the one that
+     * A brief ends on a list of them, and a commit draft has the one that
      * covers the workflow it drafted for (`D-ANS-117`). The `when` is a fragment
      * read after the tool name, so it opens with the arguments to pass.
      *
@@ -392,7 +392,7 @@ final class Schema
             'whenToUse' => self::string(),
             'domains' => self::listOf(self::string()),
             'base' => ['type' => 'boolean', 'description' => 'Whether every change in one of its domains runs this suite. typo3_task_guide makes these the checks of a brief whatever the task turns out to be. The others can fail on the same paths and need a reason of their own.'],
-            'verifies' => ['type' => 'boolean', 'description' => 'Whether a run says anything about the change. False for an install, a dispatcher, a listing and a suite that serves an instance to look at. False too for a suite that asks git for its files, where the checkout this server reads is a git worktree: it reads nothing there and reports SUCCESS. A report of what ran and what did not owes those no line.'],
+            'verifies' => ['type' => 'boolean', 'description' => 'Whether a run says anything about the change. False for an install, a dispatcher, a listing and a suite that serves an instance to look at. False too for a suite that asks git for its files, where the checkout this server reads is a git worktree: it reads nothing there and reports SUCCESS. A report of what ran and what did not needs no line for those.'],
             'versions' => self::nullableString('The TYPO3 majors whose runTests.sh has this suite, where that is not all of them. Null means every covered version.'),
         ], ['suite', 'command', 'runs', 'targeted', 'base', 'verifies', 'versions']);
     }
@@ -400,7 +400,7 @@ final class Schema
     /**
      * What each word of a query reaches on its own, as a miss reports it.
      *
-     * The same shape wherever it answers, and which field carries it is what
+     * The same shape wherever it answers, and which field contains it is what
      * says where the count ran. A number from inside a filter reads as a fact
      * about the corpus otherwise, which is the miss `D-ANS-016` corrected.
      *
@@ -433,7 +433,7 @@ final class Schema
     }
 
     /**
-     * A reference to a Forge issue, in the one shape every answer carries it in.
+     * A reference to a Forge issue, in the one shape every answer gives it in.
      *
      * Four sites named the same five fields: a relation, an issue the prose
      * cites, and the issues a change's trailers name. A caller that reads two
@@ -459,8 +459,8 @@ final class Schema
     /**
      * A reference to a change on the review server, in one shape.
      *
-     * `typo3_gerrit_lookup`'s cherry-pick provenance is not this: it carries a
-     * patch set where this carries a state, which is a different claim about a
+     * `typo3_gerrit_lookup`'s cherry-pick provenance is not this: it names a
+     * patch set where this names a state, which is a different claim about a
      * different thing.
      *
      * @return array<string, array<string, mixed>>
@@ -476,7 +476,7 @@ final class Schema
 
     /**
      * The majors a catalog entry has a check on, the same since/until the hints
-     * carry, so a client reads one model rather than two.
+     * contain, so a client reads one model rather than two.
      *
      * @return array<string, mixed>
      */
@@ -516,7 +516,7 @@ final class Schema
     }
 
     /**
-     * A tool's output schema with the `owed` list every answer carries, added
+     * A tool's output schema with the `owed` list every answer contains, added
      * here so no tool can declare it in other words.
      *
      * @param array<string, mixed>|null $schema
@@ -531,7 +531,7 @@ final class Schema
             self::string(),
             'What the caller has to do with this answer that no field states beside the value it is about: '
                 . 'the next call, a command to run first, a boundary on what to reuse. A notice that this '
-                . 'server is stale or behind its repository opens the list. Empty where nothing is owed.',
+                . 'server is stale or behind its repository opens the list. Empty where nothing is due.',
         )];
         $schema['required'] = [...(array) ($schema['required'] ?? []), 'owed'];
 

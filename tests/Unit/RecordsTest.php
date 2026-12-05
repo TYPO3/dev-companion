@@ -14,7 +14,7 @@ use TYPO3\DevCompanion\Upkeep\Sources;
 /**
  * What the records claim about the code they name.
  *
- * A backticked name this repository owns is a claim that the thing exists now,
+ * A backticked name this repository defines is a claim that the thing exists now,
  * and four guards already say that of four kinds. A tool in `ToolNamingTest`, a
  * test method and a requirement id in `DecisionsTest`, a decision id and a test
  * in `bin/cli requirements:check`. This is the fifth, a member of one of this

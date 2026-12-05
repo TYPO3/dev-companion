@@ -42,7 +42,7 @@ quoted the commands as subjects of findings instead.
   all of them. Rejected: a run of everything, which breaks the instruction the
   user gave. Rejected: a run of nothing, which is what the runs measured.
   Rejected: a question to the user per command, which the answer could not have
-  formed before `typo3_project_describe` carried `runs`.
+  formed before `typo3_project_describe` had `runs`.
 
 ## Assumed
 
@@ -55,7 +55,7 @@ quoted the commands as subjects of findings instead.
 ## Wrong if
 
 - A run reports a checkout modified by a command marked `check`. The
-  classification would then be a promise the declaration cannot carry. What
+  classification would then be a promise the declaration cannot keep. What
   remains is to name the command and let the user decide. Or the reverse.
   Reviews that now run the checks report the same findings they read out of CI
   files. Then the runs cost time and settled nothing, and the base's three-way
@@ -64,12 +64,12 @@ quoted the commands as subjects of findings instead.
 ## Since then
 
 A session went to look for the first **Wrong if** instead of a wait for it, on
-2026-08-02, and the classification did carry it. The reader took a declared line
-as the tool in front of it. So `phpstan analyse && php-cs-fixer fix` and four
-shapes like it answered `check` while they rewrote the sources. The **Assumed**
-was true per tool and broke on the line. A chain is the convention in a
-`package.json`, where `tsc --noEmit && vite build` is one script. The reader
-reads every command on a line now.
+2026-08-02, and the classification did contain it. The reader took a declared
+line as the tool in front of it. So `phpstan analyse && php-cs-fixer fix` and
+four shapes like it answered `check` while they rewrote the sources. The
+**Assumed** was true per tool and broke on the line. A chain is the convention
+in a `package.json`, where `tsc --noEmit && vite build` is one script. The
+reader reads every command on a line now.
 `ProjectTest::aCommandThatWritesIsNeverReportedAsACheck` limits the writers to
 never get that answer. That makes a wait for a run that reports a modified
 checkout unnecessary. The decision stands. What was wrong was the read, not that
@@ -85,7 +85,7 @@ the code it pointed at. Neither **Wrong if** covers it. The classification was
 right, and the checkout came back unmodified because nothing ran at all. What it
 shows is that the property answers what a command does to the sources and never
 whether it can start here. That is the second question
-[D-ANS-086](../answers/ans-086-the-project-answer-carries-the-bound-that-stops-a-command.md)
+[D-ANS-086](../answers/ans-086-the-project-answer-has-the-bound-that-stops-a-command.md)
 puts into the same answer. The decision stands. What was absent is a number
 beside the property rather than a different read of it.
 

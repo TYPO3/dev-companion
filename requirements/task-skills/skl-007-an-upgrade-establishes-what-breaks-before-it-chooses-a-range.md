@@ -12,8 +12,8 @@ testedBy:
 
 # R-SKL-007 — An upgrade establishes what breaks before it chooses a range
 
-**What a package owes the TYPO3 majors it declares, and the ones it is meant to
-declare, is work in a fixed order.**
+**What a package needs for the TYPO3 majors it declares, and the ones it is
+meant to declare, is work in a fixed order.**
 
 The session establishes what breaks from the sweep before it chooses a range.
 The dependency solver resolves the range rather than an assertion. The lowest

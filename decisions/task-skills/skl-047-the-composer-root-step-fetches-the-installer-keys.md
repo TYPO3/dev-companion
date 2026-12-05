@@ -52,7 +52,7 @@ the manifest under construction is there to install.
   interpreter into `php-versions` and into step 2. `D-KNW-088` put what a
   Composer installation generates onto `project-build-and-scripts` and
   `public-assets`, which step 5 already names.
-- **Convergence is not what carries this.** `bin/cli feedback:list` reports 13
+- **Convergence is not what supports this.** `bin/cli feedback:list` reports 13
   open on 2026-08-18, all from one directory and one debrief, so the evidence is
   the checkout rather than a second session.
 
@@ -70,8 +70,8 @@ the manifest under construction is there to install.
   ask.** `Result\Unsupported` is one class for every tool that reads an
   installation. So a route there attaches to every unanswerable answer rather
   than to the moment before an install. `D-ANS-083` took the one pointer that
-  answer carried back out. `D-ANS-061` decided on three sessions that a tool
-  named in an answer is not the lever. What owns the moment is the workflow
+  answer brought back out. `D-ANS-061` decided on three sessions that a tool
+  named in an answer is not the lever. What covers the moment is the workflow
   step, which is where `R-KNW-072` put the interpreter and where this puts the
   keys.
 - **Not a new hint, and not a document.** The gap was a route to one statement,
@@ -97,21 +97,21 @@ the manifest under construction is there to install.
   and the answer belongs in the step's own prose.
 - The hint turns out to answer for an extension repository and not for the
   sitepackage-plus-distribution shape the report built. So the step routes to a
-  statement that is true beside the question. Then the corpus owes a second hint
-  and this is step 1a.
-- A session follows the id and finds the manual carried something the hint does
-  not. Then the step's first source did work and only its second was circular.
+  statement that is true beside the question. Then the corpus needs a second
+  hint and this is step 1a.
+- A session follows the id and finds the manual had something the hint does not.
+  Then the step's first source did work and only its second was circular.
 
 ## Since then
 
 The manual half came out with the circular half, because a measure rather than
 an assumption settled the third **Wrong if**. Three queries about the
-installer's block return six page titles whose best carries 37% of the query's
+installer's block return six page titles whose best has 37% of the query's
 weight. The one page whose title covers the question documents the project shape
 and contains none of the keys. A query for them by name returns nothing, because
 that index is page titles and no page has a key as its title.
 
 Two things turned up beside the step and stay as they are. The manifest's
-extension metadata, which another hint owns, and Composer's own plugin
+extension metadata, which another hint covers, and Composer's own plugin
 configuration, which nothing here covers. So the step says so rather than points
 at a source that would not answer.

@@ -42,7 +42,7 @@ final class UnresolvedList
      *
      * Nonzero says there is something to do, which is how `bin/cli todo:next` knows
      * the todo that starts here is still the next thing. Not a failure: a
-     * repository nobody owes anything to is the good outcome and exits 0.
+     * repository with nothing left to do is the good outcome and exits 0.
      */
     public function __invoke(OutputInterface $output): int
     {
@@ -86,7 +86,7 @@ final class UnresolvedList
         $standing = Unresolved::decisions();
         $total = count(Decisions::all());
         $unread = array_values(array_filter($standing, static fn(array $d): bool => !$d['revisited']));
-        // The ones a reader is still owed. A decision a test declares gets its
+        // The ones a reader still has to read. A decision a test declares gets its
         // read when somebody changes the behaviour, because the failure prints
         // the entry — so what waits for a session is the entry nothing fires on
         // (`D-DOC-054`).

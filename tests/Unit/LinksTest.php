@@ -115,7 +115,7 @@ final class LinksTest extends TestCase
 
     /**
      * A link in the wrong markup resolves, so the check above passes on it and
-     * the reader is what finds it. Two pages carried a group listing written
+     * the reader is what finds it. Two pages had a group listing written
      * that way from the conversion until 2026-08-12.
      */
     #[Test]
@@ -172,7 +172,7 @@ final class LinksTest extends TestCase
      * no check until the front page had six of them.
      */
     #[Test]
-    public function aReStructuredTextPathIsFoundInEveryShapeThatCarriesOne(): void
+    public function aReStructuredTextPathIsFoundInEveryShapeThatHasOne(): void
     {
         $directory = sys_get_temp_dir() . '/links-' . bin2hex(random_bytes(6));
         mkdir($directory);

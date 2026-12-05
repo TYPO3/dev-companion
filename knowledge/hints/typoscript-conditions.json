@@ -44,7 +44,7 @@
         "since": 13
       },
       {
-        "text": "The event carries the controller instead, and the record is $event->getController()->page.",
+        "text": "The event has the controller instead, and the record is $event->getController()->page.",
         "until": 12
       },
       "The frontend's half of the list is assembled where the page is prepared for rendering, and IncludeTreeConditionMatcherVisitor::initializeExpressionMatcherWithVariables() completes it — that is where the request is wrapped, the aspects are added and the three variables are unset again."

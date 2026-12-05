@@ -11,7 +11,7 @@ status: open
 its judgement as a map of its halves onto those siblings. It gets no second walk
 down the ladder.**
 
-Such a summary carries no lever of its own. Every subject in it is a subject
+Such a summary has no lever of its own. Every subject in it is a subject
 somewhere else too. A judgement of it as a report produces what the ladder's
 preamble names: a gap with a fourth entry written next to three that exist.
 
@@ -23,7 +23,7 @@ preamble names: a gap with a fourth entry written next to three that exist.
   to cover, and each is the whole subject of a named sibling filed within six
   minutes of it:
 
-  | Half of the summary                        | The sibling that owns it                            |
+  | Half of the summary                        | The sibling that covers it                          |
   | ------------------------------------------ | --------------------------------------------------- |
   | `f:if` needs an explicit `f:then`          | `003448`, with the working markup; `003000`         |
   | preview data is the record, not TypoScript | `002926`, `002928`, `002930`, `002745`              |
@@ -32,7 +32,7 @@ preamble names: a gap with a fourth entry written next to three that exist.
 
 - Two of those four are already judged, and by another card than this one. The
   record variable is
-  [`D-KNW-014`](../knowledge/knw-014-the-record-a-v14-preview-template-is-handed-is-a-subject-this-server-owns.md),
+  [`D-KNW-014`](../knowledge/knw-014-the-record-a-v14-preview-template-is-handed-is-a-subject-this-server-covers.md),
   step 1a, with `todo/progress/2026-08-02-133246` for `002745`. The Fluid half
   and the functional-test half await a judgement, with their own cards in
   `todo/open/`.
@@ -49,7 +49,8 @@ preamble names: a gap with a fourth entry written next to three that exist.
   measured on a hint probe rather than on the manual.
 - This entry established nothing about TYPO3, on purpose. Whether an `f:else`
   really forces an explicit `f:then`, and what `project-extension-tests` already
-  says about a primed database, is the research `003448` and `003003` owe.
+  says about a primed database, is the research `003448` and `003003` still
+  need.
 
 ## Decided
 

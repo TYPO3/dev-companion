@@ -33,7 +33,7 @@ docs.typo3.org opens it at a page that is not there. The render warns about it.
 
 The renderer needs the namespace, the `class` on `extension` and the `title` on
 `project`. The deployment that publishes the manual sets `version`, so a
-repository carries `local`.
+repository contains `local`.
 
 `interlink-shortcode` is the name every permalink and every other manual reaches
 this one by. For an extension it is the Composer name. A render without it
@@ -45,10 +45,10 @@ the edit link and the project header: `edit-on-github`,
 wants none of them leaves them out. Two more attributes switch on a check the
 render otherwise skips. `check-headline-anchors="true"` warns about every
 headline without a label of its own. `confval-fields` lists the fields a
-`confval` may carry, separated by commas, and warns about every other field.
+`confval` may have, separated by commas, and warns about every other field.
 
 Two files that look like this one are not the template. A core system
-extension's `guides.xml` points `edit-on-github` at `typo3/typo3` and carries
+extension's `guides.xml` points `edit-on-github` at `typo3/typo3` and sets
 `typo3-core-preferred`. That is the core repository's arrangement, not an
 extension's. An extension whose manual predates the current renderer still ships
 `Settings.cfg`. That file configures the renderer the project replaced, and a
@@ -108,8 +108,8 @@ renderer skips a chapter directory that no `toctree` names.
 ## The two conventional files
 
 Every page includes `Includes.rst.txt`, and it contains what has to appear on
-all of them. It is optional for an extension. The official manuals all carry
-one, which is why the include line stands at the top of `Index.rst` above.
+all of them. It is optional for an extension. The official manuals all have one,
+which is why the include line stands at the top of `Index.rst` above.
 
 `Sitemap.rst` is a nearly empty file the renderer fills while it runs. A hidden
 `toctree` at the foot of `Index.rst` lists it.

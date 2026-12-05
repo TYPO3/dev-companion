@@ -24,13 +24,13 @@ other tool had already answered. It grepped a 1400-line script instead.
   of them sounds like a script lookup, and the session says so itself. It cannot
   report whether the tool would have answered, because it never made the call.
 - Three of the four have an answer now, and not from this tool.
-  [`D-KNW-068`](../knowledge/knw-068-looking-at-a-backend-change-is-a-suite-the-core-already-carries.md)
+  [`D-KNW-068`](../knowledge/knw-068-looking-at-a-backend-change-is-a-suite-the-core-already-has.md)
   put the prepare and browser suites into `test-suite-hints.json` with what each
   prints. It says that the containerised run passes nothing through, and what
   `PLAYWRIGHT_USE_EXISTING_INSTANCE` does.
-- The fourth has none, and this tool would not have carried it either. The
-  document it answers from has no section on the browser suites at all. Asked
-  the session's own four questions, it matches one, on the word "arguments".
+- The fourth has none, and this tool would not have had it either. The document
+  it answers from has no section on the browser suites at all. Asked the
+  session's own four questions, it matches one, on the word "arguments".
 
 ## Decided
 
@@ -53,7 +53,7 @@ other tool had already answered. It grepped a 1400-line script instead.
 - **Nobody can demand a name back either.** A description names one to hand a
   caller on as much as to tell itself apart, and the string does not say which
   it does. `typo3_gerrit_lookup` names the three tools its answer composes with,
-  and none of the three owes it a mention.
+  and none of the three has to mention it.
 - **What checks a pair is a row.**
   `ScopeTest::theToolsACallerCannotChooseBetweenNameEachOther` takes one per
   direction, so a pair somebody notices costs a line, and what made it a pair
@@ -80,9 +80,9 @@ other tool had already answered. It grepped a 1400-line script instead.
 
 - That the name is not the whole of the problem. The session read it as one kind
   of question and its description offered nothing to correct that. So the
-  description is where the cheap repair is. Whether a tool that answers from one
-  document earns a name beside `typo3_rule_lookup` at all is a larger question
-  this does not settle.
+  description is where the simple repair is. Whether a tool that answers from
+  one document needs a name beside `typo3_rule_lookup` at all is a larger
+  question this does not settle.
 
 ## Wrong if
 

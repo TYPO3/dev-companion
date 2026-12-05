@@ -33,7 +33,7 @@ routes and taken the tool. Its first **Wrong if** has since happened.
 - The bot protection appears nowhere in the description.
   `ForgeLookup::UNREACHABLE` names it, which a caller reads once the tracker has
   already refused them.
-- `.checkouts/main/AGENTS.md` lines 11 to 15, read on 2026-08-27, still carry
+- `.checkouts/main/AGENTS.md` lines 11 to 15, read on 2026-08-27, still state
   the recipe and its Anubis caveat verbatim. Forge is the only entry of that
   Context list which hands out a route that works; Gerrit stands there as two
   URLs.
@@ -72,7 +72,7 @@ routes and taken the tool. Its first **Wrong if** has since happened.
 
 - A session reports that it went around `typo3_forge_lookup` again once the
   first sentence says what `curl` cannot do. Then what wins is the file that
-  arrives in the context rather than anything the tool list carries, and no
+  arrives in the context rather than anything the tool list contains, and no
   lever remains on this side. The maintainer declined the core patch that would
   have corrected it at its source on 2026-08-27 as out of scope, which is what
   revoked
@@ -91,7 +91,7 @@ second. A session had the core's `AGENTS.md` in context and never called
 and what the two share is a file read into every session in a core checkout.
 
 The second first sentence stands. It names the two things that file does not
-carry and the session guessed at. Those are whether the fix owes a changelog
+state and the session guessed at. Those are whether the fix needs a changelog
 entry, and the branches a `Releases:` trailer takes.
 `typo3_commit_message_guide` already answered the second. The first stood in a
 document no bugfix brief reached. So the `bugfix` change type gained the item

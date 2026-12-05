@@ -112,7 +112,7 @@ cannot re-run sixty-seven. A session with all of them in hand closes whatever is
 easiest.
 
 A judgement goes into ``decisions/``. :doc:`judging` and
-`D-FBK-012 <../../decisions/feedback/fbk-012-the-queue-comes-first-and-the-sighting-hands-over-one.md>`_
+`D-FBK-012 <../../decisions/feedback/fbk-012-the-queue-comes-first-and-the-sighting-gives-one.md>`_
 say how. ``bin/cli feedback:list`` still prints all open feedback, for whoever
 wants the overview.
 

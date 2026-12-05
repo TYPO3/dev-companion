@@ -36,8 +36,8 @@ that answers everything.
   read of records. A grep for
   `removeAll|DefaultRestriction|enableFields|LanguageAspect| PageRepository|VersionState`
   over the whole corpus returns a single hit, and that one is about
-  `excludeDoktypes` in a menu processor. The umbrella hid the gap because it
-  carried the vocabulary for it.
+  `excludeDoktypes` in a menu processor. The umbrella hid the gap because it had
+  the vocabulary for it.
 
 ## Decided
 
@@ -83,8 +83,8 @@ that answers everything.
 
 The first **Wrong if** fired, and the split is what showed it. The corpus went
 from 66 hints to 120 on 2026-08-03 and `general.json` grew with it, from 19
-entries to 38. Every one of them still carried `any`, because a split inherits
-the tag of its origin. The share does not move. General has 38 of 120 hints and
+entries to 38. Every one of them still had `any`, because a split inherits the
+tag of its origin. The share does not move. General has 38 of 120 hints and
 supplies 37 of 59 matches over the scenario prompts, 63% as before. 17 of 31
 answers consist of it alone.
 

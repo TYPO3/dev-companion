@@ -63,7 +63,7 @@ session reports the boundaries hint as three sentences it would not fetch again.
 ## Wrong if
 
 - A review reads the change twice within the hour and reports nothing new,
-  session after session. Then the paragraph costs a call and buys nothing, and
+  session after session. Then the paragraph costs a call and gains nothing, and
   the condition is what to sharpen.
 - A session fetches `system-extension-boundaries` and still reports it as
   generic. Then the two facts are not what a reviewer needs at that boundary.

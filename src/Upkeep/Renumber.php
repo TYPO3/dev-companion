@@ -40,7 +40,7 @@ final class Renumber
         $root = (string) (realpath($root) ?: $root);
         $file = (string) realpath($file);
 
-        // The entry the caller named rather than the id it carries: two files
+        // The entry the caller named rather than the id it has: two files
         // claim one id after a rebase, which is the only state this exists for,
         // and the caller is the one who knows which of them moves.
         $from = Decisions::read($file)['id'];
@@ -106,8 +106,8 @@ final class Renumber
      * both were reachable at its commit. One the branch added arrived when the
      * other entry was already on `main` under that number, so it means the
      * entry that moves. The comparison is the line rather than a diff hunk. A
-     * file `main` does not carry is the branch's whole, and a line its version
-     * does not carry is one the branch wrote.
+     * file `main` does not have is the branch's whole, and a line its version
+     * does not contain is one the branch wrote.
      *
      * Where git cannot answer, no `main`, no repository, nothing moves and
      * every mention comes back in the report, which is what this did before.
@@ -266,7 +266,7 @@ final class Renumber
 
     /**
      * Every decision file a caller's argument names. A path names itself, an id
-     * names each file that carries it, and a bare file name names the one with
+     * names each file that has it, and a bare file name names the one with
      * that name.
      *
      * More than one comes back only in the state this class exists for: two

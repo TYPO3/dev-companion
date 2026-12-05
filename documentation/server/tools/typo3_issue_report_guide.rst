@@ -17,9 +17,9 @@ reports use. The checks name what the tracker would render wrong and a Bug
 without its TYPO3 Version. They also name a category or target version the
 project does not have. The same call searches the tracker for issues that match
 searchFor, the subject by default, and lists them as possible duplicates. Every
-draft carries the tag dev-companion. typo3_forge_lookup reads issues that
-already exist, and settles a negative this search leaves open. Answers from:
-knowledge, network.
+draft has the tag dev-companion. typo3_forge_lookup reads issues that already
+exist, and settles a negative this search leaves open. Answers from: knowledge,
+network.
 
 .. facts::
 
@@ -63,7 +63,7 @@ Takes
     # your own words answers that spelling.
     category: string  # optional
     # One of: Must have, Should have, Could have, Won't have this time. Left out,
-    # the form keeps its default, Should have, which nearly every report carries.
+    # the form keeps its default, Should have, which nearly every report has.
     priority: string  # optional
     # The form's Target version, by the name the form shows, such as
     # next-patchlevel. It is the schedule's call, so set it where you take the fix
@@ -113,10 +113,10 @@ Answers with
       query: string
       # One of: answered, empty, unavailable.
       status: string
-      # How many issues matched, which may be more than the list carries.
+      # How many issues matched, which may be more than the list contains.
       total: integer
-    # Issues that carry every word of the search. Empty is not a negative: a wording
-    # reaches only the issues worded that way.
+    # Issues that contain every word of the search. Empty is not a negative: a
+    # wording reaches only the issues worded that way.
     possibleDuplicates:
       - # The issue number; typo3_forge_lookup with issue reads it whole.
         issue: integer
@@ -142,7 +142,7 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
 Answered
@@ -406,7 +406,7 @@ Called with:
             - WARNING: A backtick renders as a backtick. Inline code is @Foo::bar()@.
             - WARNING: A line that starts with ## is a nested list item in Textile. A heading is h2. or h3.
             - ERROR: A Bug does not go without its TYPO3 Version: the major you saw it on. Pass typo3Version.
-            - WARNING: 12802 issues match "Something renders wrong". Read them before you file this one.
+            - WARNING: 12803 issues match "Something renders wrong". Read them before you file this one.
 
             Possible duplicates:
             - #90544 · Bug · Closed · Cleanup AssetCollector · https://forge.typo3.org/issues/90544
@@ -450,7 +450,7 @@ Called with:
                 "duplicateSearch": {
                     "query": "Something renders wrong",
                     "status": "answered",
-                    "total": 12802
+                    "total": 12803
                 },
                 "possibleDuplicates": [
                     {
@@ -548,7 +548,7 @@ Called with:
                     {
                         "level": "warning",
                         "code": "possible-duplicates",
-                        "message": "12802 issues match \"Something renders wrong\". Read them before you file this one."
+                        "message": "12803 issues match \"Something renders wrong\". Read them before you file this one."
                     }
                 ],
                 "urlOwed": "Nothing was filed: open the link, read the form, submit.",

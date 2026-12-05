@@ -24,7 +24,7 @@ and its mechanism was not.
   throwaway functional tests to learn one configuration value. The task had to
   raise a real publisher failure rather than stub one.
 - **Read in `.checkouts/` on 2026-09-09.**
-  `typo3/sysext/core/Configuration/DefaultConfiguration.php` carries
+  `typo3/sysext/core/Configuration/DefaultConfiguration.php` has
   `'filesystemPublishingType' => 'link'` on `main` and on `14.3` alike.
   `PublishingConfiguration::__construct()` falls back to `'auto'` only where
   neither an argument nor that setting supplies a value. It resolves `'auto'` to
@@ -56,7 +56,7 @@ and its mechanism was not.
   an `auto` resolution in play, which the checkout says it is not. The judging
   run that reads a checkout is what keeps that out, the same rule that kept the
   one-paragraph body rule out of `D-KNW-155`.
-- The card carries `normal`. One session, and what it cost was two throwaway
+- The card has `normal`. One session, and what it cost was two throwaway
   functional tests and a wrong first hypothesis rather than the task.
 
 ## Assumed
@@ -76,8 +76,8 @@ and its mechanism was not.
 
 Written on 2026-09-09 as `core/testing/exercising-asset-publishing`, and it
 moved a ranking on the way in. The word "throwaway" is rare in this corpus and
-`core/testing/proving-a-rendering` owns it. So two uses of it here dropped that
-page's sections below the floor. A query that had handed the page over whole
-handed one section instead. The word came out. `D-ANS-002` names corpus length
-as one of the three things the matcher computes a rank from. This is the first
-recorded case of a new page that changes another's answer.
+`core/testing/proving-a-rendering` covers it. So two uses of it here dropped
+that page's sections below the floor. A query that had handed the page over
+whole handed one section instead. The word came out. `D-ANS-002` names corpus
+length as one of the three things the matcher computes a rank from. This is the
+first recorded case of a new page that changes another's answer.

@@ -44,7 +44,7 @@ Answers with
     query: string
     # The TYPO3 major the answer is for, stated by the caller or read from the
     # installation. Null means every covered version is in the answer and each entry
-    # carries its own range.
+    # states its own range.
     targetVersion: integer or null  # optional
     # How many system extensions matched. Zero means the name is not one of them on
     # the versions asked about, not that no such package exists.
@@ -70,7 +70,7 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
 Answered
@@ -79,7 +79,7 @@ Answered
 Derived by ``bin/cli tools:index``, and ``bin/cli tools:check`` checks it, the
 same as everything above this heading. This tool reads nothing an installation
 contains. What reaches its answer is the bundled knowledge and which TYPO3
-major the caller is on. So what comes back stands in a file rather than in a
+major the caller is on. So what comes back is in a file rather than in a
 recording from one machine's checkout. Answered against the core checkout this
 repository writes below .fixtures/, which declares TYPO3 14.3.0.
 

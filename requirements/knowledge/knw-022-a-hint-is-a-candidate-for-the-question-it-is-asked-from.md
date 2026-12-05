@@ -12,7 +12,7 @@ testedBy:
 # R-KNW-022 — A hint is a candidate for the question it is asked from
 
 **A hint is a candidate for the question its subject comes up in, not only for
-the one that carries its category's name.**
+the one that has its category's name.**
 
 Domains withhold whole categories before the matcher scores anything. So a
 category whose vocabulary is the vocabulary of somebody who already knows the

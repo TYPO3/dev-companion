@@ -17,11 +17,12 @@ service-not-found at request time» is the sentence a caller arrives with. It wa
 the one thing the matcher could not see. The matcher scores both, the curated
 vocabulary above the prose, so a phrase somebody anticipated still decides. This
 does not withdraw
-[`R-KNW-002`](knw-002-a-hint-carries-the-words-its-subject-is-asked-about-in.md).
+[`R-KNW-002`](knw-002-a-hint-contains-the-words-its-subject-is-asked-about-in.md).
 It removes its cost, which was that the author had to foresee every phrase. The
 corollary of a wider match is an answer to everything, so this requirement keeps
-the other half too. A term the corpus does not carry lowers what any answer can
-cover. So a query about a subject nobody wrote down still misses, and the index
+the other half too. A term the corpus does not contain lowers what any answer
+can cover. So a query about a subject nobody wrote down still misses, and the
+index
 [`R-ANS-006`](../answers/ans-006-a-miss-says-what-there-would-have-been-to-find.md)
 requires answers it.
 

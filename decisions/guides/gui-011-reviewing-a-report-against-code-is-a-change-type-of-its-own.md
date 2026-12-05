@@ -51,10 +51,10 @@ that writes no file picked it and got a review of a diff.
 - **A triage wins the skeleton where both stand confirmed.** "Review this old
   bug report" is the call this entry came from, and the review arm is the answer
   that was wrong.
-- **The arm carries only what the intent does not**, which is the same
-  arrangement the other two have. The triage intent has what a triage must
-  contain. The skeleton has the premise, the read of nearby tests, and what the
-  triage did not reach.
+- **The arm has only what the intent does not**, which is the same arrangement
+  the other two have. The triage intent has what a triage must contain. The
+  skeleton has the premise, the read of nearby tests, and what the triage did
+  not reach.
 - **Reaching it took a second change, and it is `D-SKL-023`'s.** A core-scoped
   intent drops to weak where nothing says the work is the core's. Neither
   "Triage an old open core bug report" nor "Forge 15984" said so.

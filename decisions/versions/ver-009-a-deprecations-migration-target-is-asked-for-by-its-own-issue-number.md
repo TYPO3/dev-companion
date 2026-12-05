@@ -60,7 +60,7 @@ for weeks while the session that needed it settled each entry by hand.
   typo3_migration_availability tool the report asks for.** Both would have the
   server read a Migration section, take the replacement identifier out of prose
   and answer with a version. The caller already has that answer as a query. What
-  earns a tool is the round trips it takes off the caller (`D-FBK-027`), and
+  justifies a tool is the round trips it takes off the caller (`D-FBK-027`), and
   this one is at one.
 - **The number is what the words name, not the identifier.** An identifier
   reaches the pair where the core spelled it, and the report is right that it
@@ -80,8 +80,8 @@ for weeks while the session that needed it settled each entry by hand.
 - That 14 is representative. The 28 in 75 came from one major. Nobody has
   measured whether the core paired entries this way on 13, or will on 15.
 - That a caller with a deprecation in hand has its issue number. Every entry
-  this tool returns carries `issue`, so the assumption is that the caller reads
-  its own previous answer.
+  this tool returns has `issue`, so the assumption is that the caller reads its
+  own previous answer.
 
 ## Wrong if
 
@@ -103,8 +103,8 @@ for weeks while the session that needed it settled each entry by hand.
 ## Since then
 
 The words landed in `skills/base.md`'s deprecation sweep, with the compatibility
-document named for the case where no sibling exists. What it does not carry is
-the caveat the first **Wrong if** names, that the pair lands together. A session
+document named for the case where no sibling exists. What it does not say is the
+caveat the first **Wrong if** names, that the pair lands together. A session
 re-measured two of the four on 2026-08-23 and neither fired. The sibling is not
 a coincidence of 14, and the lower majors pair at a higher rate. The
 short-number collision is still exactly one on every covered branch.

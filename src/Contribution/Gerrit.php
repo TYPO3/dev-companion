@@ -87,7 +87,7 @@ final class Gerrit implements ChangeProvider
      *
      * `message:` is what asks the question, `Resolves:` and `Related:` are
      * where the issue number sits. But it is not the whole of the answer. The
-     * index behind that operator also carries the change's own number. So a
+     * index behind that operator also contains the change's own number. So a
      * query for issue 88556 comes back with change 88556 as well, whatever that
      * change is about. Five of seven calls in one session were that
      * (`feedback/2026-08-05-033826`). Every one of them was a MERGED core
@@ -116,7 +116,7 @@ final class Gerrit implements ChangeProvider
                 // Read to decide this and handed back by a change read by name
                 // alone. What a caller asked here is which changes exist. The
                 // message is the 0.9 KB a hit grows by (`D-ANS-100`) on an
-                // answer that carries up to 25 of them, `D-ANS-112`.
+                // answer that contains up to 25 of them, `D-ANS-112`.
                 $change['message'] = null;
                 $named[] = $change;
             }
@@ -137,7 +137,7 @@ final class Gerrit implements ChangeProvider
      * The question a triage opens with is neither handle: whether anybody has an
      * open change on a file, and whether anybody ever tried this fix.
      * `feedback/2026-08-24-110833` answered both with calls it composed itself,
-     * because a core clone carries what landed and says nothing about what is
+     * because a core clone contains what landed and says nothing about what is
      * open (`D-ANS-100`).
      *
      * The boundary is the issue search's, and the commit message is outside it.
@@ -217,7 +217,7 @@ final class Gerrit implements ChangeProvider
      *                      it last moved
      * @param int $maxSize insertions plus deletions, 0 for no bound
      * @param int $minCodeReview the lowest Code-Review vote the change must
-     *                           carry, 0 for no bound
+     *                           contain, 0 for no bound
      * @return array{status: 'answered'|'empty'|'unavailable', query: string, changes: list<array<string, mixed>>, dropped: int, more: bool, cause: ?string, read: int, complete: bool}
      */
     public function backlog(
@@ -383,7 +383,7 @@ final class Gerrit implements ChangeProvider
      * alternation, so a page is a handful of calls. The changes come back for
      * the whole batch and sort onto the issues their commit messages name.
      *
-     * That last part is why the batch is not cheaper than it looks. The index
+     * That last part is why the batch costs more than it looks. The index
      * behind `message:` matches a change's own number as well, so a query for
      * twelve issues answers changes that belong to none of them. That is the
      * same false positive `changesForIssue()` drops, and the same rule drops it
@@ -405,7 +405,7 @@ final class Gerrit implements ChangeProvider
         foreach (array_chunk(array_values($wanted), self::BATCHED) as $batch) {
             $query = implode(' OR ', array_map(static fn(string $number): string => 'message:' . $number, $batch));
             foreach ($this->search($query, self::MOST, self::CURRENT_COMMIT)['changes'] as $change) {
-                // What a row carries is the number, so a change without one is
+                // What a row has is the number, so a change without one is
                 // no handle and nothing to report a row as having.
                 if (($change['number'] ?? 0) < 1) {
                     continue;
@@ -426,10 +426,10 @@ final class Gerrit implements ChangeProvider
     /**
      * Whether this change's commit message really names the issue.
      *
-     * Two places carry the number without meaning it. The `Reviewed-on:`
+     * Two places contain the number without meaning it. The `Reviewed-on:`
      * trailer a merged change gains ends in the change's own number. That is
      * exactly the false positive above in the clothes of the evidence that
-     * would clear it. Any other URL in the message can carry digits. Both go
+     * would clear it. Any other URL in the message can contain digits. Both go
      * before the read of the message, so what remains is prose and trailers.
      * `Resolves: #88556`, `Related: #88556`, an issue named in a sentence.
      *
@@ -464,14 +464,14 @@ final class Gerrit implements ChangeProvider
     }
 
     /**
-     * The same answer for the one handle a checkout hands over: a commit.
+     * The same answer for the one handle a checkout gives: a commit.
      *
      * A session on old issues has hashes out of `git log` and nothing else,
      * and `change:` refuses one. `change:cc880c67777` answers HTTP 400 `Invalid
      * change format`, which reads here as a review server with no answer at all
      * (`D-ANS-106`). `commit:` takes it, short as a caller pastes it, and what
      * it names is one change. The siblings the query after it finds are the
-     * backports, which is the set the question "which branches carry this fix"
+     * backports, which is the set the question "which branches have this fix"
      * is about.
      *
      * @return Answer
@@ -488,8 +488,8 @@ final class Gerrit implements ChangeProvider
      * No filter here: a caller who names a change has named it, and the answer
      * is that change whatever its commit message says. The second query is what
      * makes the handles answer the same set, `D-ANS-080`. The comments are one
-     * further call only where the change says it carries one, `D-ANS-079`.
-     * Every change carries its relation chain, `D-ANS-094`, the issues its
+     * further call only where the change says it has one, `D-ANS-079`.
+     * Every change has its relation chain, `D-ANS-094`, the issues its
      * message names, `D-ANS-098`, its `Releases:` branches, `D-ANS-106`, and
      * its paths, `D-ANS-112`. The log comes in on every call, `D-ANS-121`.
      *
@@ -700,7 +700,7 @@ final class Gerrit implements ChangeProvider
      * number, which is the one that would be wrong most often.
      *
      * A trailer that names no number names no issue. The current patch set of
-     * change 91563 carries the line `Resolves: #` with nothing after it. An
+     * change 91563 has the line `Resolves: #` with nothing after it. An
      * issue nobody can look up is worse than none.
      *
      * @return list<array<string, mixed>>
@@ -716,7 +716,7 @@ final class Gerrit implements ChangeProvider
             preg_match_all('~#(\d+)~', $line[2], $found);
             foreach ($found[1] as $number) {
                 // The first trailer that names an issue is the claim in the
-                // answer, which is `Resolves:` where a message carries both.
+                // answer, which is `Resolves:` where a message has both.
                 // The core writes what it closes above what it touches.
                 $named[(int) $number] ??= [
                     'issue' => (int) $number,
@@ -737,7 +737,7 @@ final class Gerrit implements ChangeProvider
      *
      * A letter is unreadable where a path is not, and the change beside it
      * already answers `NEW` and `MERGED` under the same word. So this is
-     * `action` and it stands in full. A file the patch set only edits carries
+     * `action` and it is spelled in full. A file the patch set only edits has
      * no status at all, which is why `modified` has no letter here.
      */
     private const ACTIONS = ['A' => 'added', 'D' => 'deleted', 'R' => 'renamed', 'C' => 'copied', 'W' => 'rewritten'];
@@ -833,16 +833,16 @@ final class Gerrit implements ChangeProvider
     /**
      * The comments left on one change, oldest first.
      *
-     * Its own endpoint, because no query option carries them. What comes back
+     * Its own endpoint, because no query option returns them. What comes back
      * is a file to a list of comments, and `/PATCHSET_LEVEL` is the file a
-     * comment on the change itself sits under. Each one carries the thread it
+     * comment on the change itself sits under. Each one names the thread it
      * is in and what that thread stands at, off the reply relation that is
      * already here (`D-ANS-111`). Nothing here decides whether a question has
      * its answer. The state, the reply it is under and the patch set it sits on
      * go over and the reviewer reads them. A thread somebody resolved can still
      * contain an open question (`D-ANS-079`).
      *
-     * @param int $count what the change says it carries, so the call is made
+     * @param int $count what the change says it has, so the call is made
      *                   only where there is something to fetch
      * @return list<array<string, mixed>>|null null where it could not be read
      */
@@ -946,11 +946,11 @@ final class Gerrit implements ChangeProvider
     }
 
     /**
-     * Each link of a chain with who owns it, what its labels stand at, and
+     * Each link of a chain with its owner, what its labels stand at, and
      * where Verified rejects it, the jobs core-ci failed.
      *
      * One query for every link, because the endpoint the chain comes from
-     * carries neither. A session read the labels of thirteen links with
+     * returns neither. A session read the labels of thirteen links with
      * thirteen calls, and the owner the checkout skill decides on with two
      * more (`D-ANS-182`). Where that query does not answer, a link keeps the
      * chain's own fields and says so with null.
@@ -1010,11 +1010,11 @@ final class Gerrit implements ChangeProvider
      * The changes this one stands on and the changes that stand on it, child
      * first.
      *
-     * Its own endpoint, because no query option carries the relation. By the
+     * Its own endpoint, because no query option returns the relation. By the
      * change number, because `/changes/<Change-Id>/…/related` answered 404
      * `Multiple changes found` on 2026-08-21 for a backport pair. Nothing in
      * the change payload says beforehand whether there is a chain. So every
-     * change pays for this, and an empty one is the ordinary answer rather than
+     * change costs this call, and an empty one is the ordinary answer rather than
      * a failure. The two revision numbers per entry are the patch set in the
      * chain and the one that change stands at now. They are one apart on a
      * merged entry already, `D-ANS-094`.
@@ -1140,10 +1140,10 @@ final class Gerrit implements ChangeProvider
      * The review log, fetched on every change read by name and handed on only
      * where the caller asked for it. The same change is 57.9 KB with it.
      *
-     * What it carries that the labels do not is why a vote is gone. Gerrit
+     * What it has that the labels do not is why a vote is gone. Gerrit
      * writes "Outdated Votes: * Code-Review+1 (copy condition: …)" into the
      * message of the upload that dropped it. The label state afterwards looks
-     * like a change nobody has voted on, `D-ANS-079`. What it carries that no
+     * like a change nobody has voted on, `D-ANS-079`. What it has that no
      * other payload does is the conflict report below. That is why a change
      * read by name asks for it whatever the caller wanted the log for,
      * `D-ANS-121`. A search and the enumeration read too many changes to ask
@@ -1157,7 +1157,7 @@ final class Gerrit implements ChangeProvider
      * The report matches on this rather than on the "Cherry Picked from branch
      * …" line above it. A rebase through the web UI writes the same list under
      * "Patch Set N was rebased". That is 13 of the 39 reports the core project
-     * carries, `D-ANS-121`.
+     * has, `D-ANS-121`.
      */
     private const CONFLICTED = 'The following files contain Git conflicts:';
 
@@ -1165,8 +1165,8 @@ final class Gerrit implements ChangeProvider
      * The tag Gerrit puts on an account that is a machine.
      *
      * Read off the account rather than off a list of names, which is what
-     * `Forge::BOTS` has to be. The tracker's journal carries no such field, and
-     * `o=DETAILED_ACCOUNTS` carries this one. The `autogenerated:gerrit:*` tag
+     * `Forge::BOTS` has to be. The tracker's journal has no such field, and
+     * `o=DETAILED_ACCOUNTS` returns this one. The `autogenerated:gerrit:*` tag
      * `D-ANS-079` names is a different fact. Those messages are the uploader's
      * own. They are where the copy condition that dropped a vote stands, which
      * is what the fetch of the log is for.
@@ -1183,7 +1183,7 @@ final class Gerrit implements ChangeProvider
 
     /**
      * @param string $options what this query asks for beyond the current
-     *                        revision, as the query string carries it
+     *                        revision, as the query string spells it
      * @return Answer
      */
     private function search(string $query, int $limit, string $options = ''): array
@@ -1203,7 +1203,7 @@ final class Gerrit implements ChangeProvider
      *                  the first page — the review server offers no offset in
      *                  any other form
      * @param string $options everything this query asks for beyond the change
-     *                        itself, as the query string carries it
+     *                        itself, as the query string spells it
      * @return Answer
      */
     private function page(string $query, int $take, int $skip, string $options): array
@@ -1302,7 +1302,7 @@ final class Gerrit implements ChangeProvider
             'patchSet' => $patchSet,
             'commit' => is_string($entry['current_revision'] ?? null) ? $entry['current_revision'] : '',
             'project' => $project,
-            // Every row carries the account id. The name, the username and
+            // Every row has the account id. The name, the username and
             // the address come with `o=DETAILED_ACCOUNTS`, which a change read
             // by name asks for (`D-ANS-182`).
             'owner' => self::owner($entry['owner'] ?? null),
@@ -1310,7 +1310,7 @@ final class Gerrit implements ChangeProvider
             // The five fields the review server sends unasked and this server
             // dropped until `D-ANS-107`. Size, whether it still merges and how
             // many threads are open are what a reviewer picks a change by.
-            // `created` is the one date `updated` beside it does not carry: an
+            // `created` is the one date `updated` beside it does not have: an
             // old change touched last week is under work.
             'created' => is_string($entry['created'] ?? null) ? $entry['created'] : '',
             'insertions' => self::counted($entry['insertions'] ?? null),
@@ -1360,7 +1360,7 @@ final class Gerrit implements ChangeProvider
             // that did not come back; the empty list is a patch set with no
             // report on it, `D-ANS-121`.
             'conflicts' => null,
-            // Read here instead, because the payload carries the two fields
+            // Read here instead, because the payload has the two fields
             // whatever the query asked for.
             'cherryPickOf' => self::cherryPickOf($entry, $project),
         ];
@@ -1369,8 +1369,8 @@ final class Gerrit implements ChangeProvider
     /**
      * Where a person reads one change.
      *
-     * The path names the project where the payload carries one, because that is
-     * the form Gerrit redirects to. Where it carries none the number stands
+     * The path names the project where the payload has one, because that is
+     * the form Gerrit redirects to. Where it has none the number stands
      * alone and the review server resolves it. A path that names no project
      * renders a page about nothing. A claim of one this side does not know is
      * the same answer in a fact's clothes, `D-ANS-103`.
@@ -1387,7 +1387,7 @@ final class Gerrit implements ChangeProvider
     }
 
     /**
-     * Who owns a change, in the fields the review server sent for the account.
+     * Who the owner of a change is, in the fields the review server sent for the account.
      *
      * @return array{name: string, username: string, email: string, accountId: int}
      */
@@ -1424,7 +1424,7 @@ final class Gerrit implements ChangeProvider
      * What each label stands at, who put it there, and whether that is enough.
      *
      * Two payloads fill this and they arrive apart. `submit_records` is on
-     * every row the review server sends and carries the state of each label the
+     * every row the review server sends and has the state of each label the
      * submit rule names. `o=DETAILED_LABELS` adds the voters at 0.9 KB a row,
      * so a search does not ask for it, `D-ANS-107`. So a search answers the
      * states with `votes` null, and a change read by name answers both.
@@ -1434,7 +1434,7 @@ final class Gerrit implements ChangeProvider
      * from here. Verified runs -1 to +2 on review.typo3.org, so no threshold
      * off the values would be right.
      *
-     * @return list<array<string, mixed>>|null null where the row carried neither
+     * @return list<array<string, mixed>>|null null where the row had neither
      */
     private static function labels(mixed $labels, mixed $records): ?array
     {
@@ -1454,7 +1454,7 @@ final class Gerrit implements ChangeProvider
             }
         }
         // Every label the voters name and every label a rule names, because
-        // either payload can carry one the other does not.
+        // either payload can have one the other does not.
         $named = [...array_keys(is_array($labels) ? $labels : []), ...array_keys($states)];
 
         $answer = [];
@@ -1503,7 +1503,7 @@ final class Gerrit implements ChangeProvider
                 'voter' => is_string($vote['name'] ?? null) ? $vote['name'] : '',
                 'value' => isset($vote['value']) && is_numeric($vote['value']) ? (int) $vote['value'] : 0,
                 // Empty on a reviewer with no vote, since nothing was
-                // cast to carry a date.
+                // cast to contain a date.
                 'on' => is_string($vote['date'] ?? null) ? $vote['date'] : '',
             ];
         }
@@ -1545,7 +1545,7 @@ final class Gerrit implements ChangeProvider
      *
      * A change from the web **Cherry pick** action can land with the markers in
      * a shipped file. Every other field of the answer reads as a healthy new
-     * patch set. The change payload carries no such field, no revision carries
+     * patch set. The change payload has no such field, no revision has
      * one either, and only the message says it (`D-ANS-121`).
      *
      * Compared with the patch set the message is about, which is the whole of
@@ -1590,9 +1590,9 @@ final class Gerrit implements ChangeProvider
     /**
      * The change and the patch set this one was cherry-picked from.
      *
-     * Two fields the payload carries unasked, which is why this comes from here
+     * Two fields the payload returns unasked, which is why this comes from here
      * rather than out of the log beside it. It is provenance and not a warning.
-     * 133 of 400 recent merged core changes carry it and 17 of those ever
+     * 133 of 400 recent merged core changes have it and 17 of those ever
      * conflicted, `D-ANS-121`.
      *
      * @param array<string, mixed> $entry

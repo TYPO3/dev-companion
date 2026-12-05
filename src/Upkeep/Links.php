@@ -34,9 +34,9 @@ final class Links
      * The same thing in reStructuredText, which `documentation/` uses and the
      * rest of this corpus does not, `D-DOC-029`.
      *
-     * Five forms carry a path. An embedded URI, which is the form of a link
+     * Five forms contain a path. An embedded URI, which is the form of a link
      * that leaves the published tree and the only one `Site` rewrites. A
-     * `:doc:`, which names another page and carries no extension. A directive,
+     * `:doc:`, which names another page and has no extension. A directive,
      * which takes its path as its argument. And a card's `:href:` and `:src:`,
      * which are options rather than arguments. `:ref:` names a label rather
      * than a path, so `deadLabels()` is what reads it.
@@ -146,7 +146,7 @@ final class Links
      *
      * `feedback:archive` moves a report and cannot see a link another branch
      * writes to it in the same window. Whichever of the two merges second
-     * carries a link to a file that moved. The repair is the same every time:
+     * has a link to a file that moved. The repair is the same every time:
      * the path gains `archive/`, `D-DOC-064`.
      */
     private static function archived(string $against, string $path): ?string
@@ -281,7 +281,7 @@ final class Links
      *
      * A label is reachable from anywhere, so this is the one check here that
      * cannot run a file at a time. The answer to a reference in one page is a
-     * line in another. That is also what the reference buys over the markdown
+     * line in another. That is also what the reference gives over the markdown
      * it replaces. That could only ever point at a file and hope the heading
      * was still in it.
      *

@@ -12,9 +12,9 @@ use TYPO3\DevCompanion\Tests\Support\Decision;
 use TYPO3\DevCompanion\Upkeep\Checkouts;
 
 /**
- * What a core checkout carries beyond what `checkouts:update` put there.
+ * What a core checkout has beyond what `checkouts:update` put there.
  *
- * `tools:record` refuses one that carries anything, because the record is
+ * `tools:record` refuses one that has anything, because the record is
  * evidence about the checkout that command makes — `D-DOC-034`. What can be
  * wrong here is the read of git's answer, so that is what this test checks. The git
  * call itself is the seam a test hands a runner to.
@@ -29,11 +29,11 @@ final class CheckoutsTest extends TestCase
 
     #[Decision('D-DOC-034')]
     #[Test]
-    public function everyEntryGitReportsIsCarried(): void
+    public function everyEntryGitReportsIsListed(): void
     {
         // What `composer install` leaves in a core checkout, as git reported it
-        // in .checkouts/14.3 on 2026-08-18. All six stand in the ignore list.
-        // That is why the status call carries --ignored and why a plain one
+        // in .checkouts/14.3 on 2026-08-18. All six are in the ignore list.
+        // That is why the status call has --ignored and why a plain one
         // calls this tree clean — `D-DOC-034`.
         $this->answering(0, "!! .cache/\n!! bin/\n!! index.php\n!! typo3/sysext/core/bin/\n!! typo3temp/\n!! vendor/\n");
 
@@ -44,7 +44,7 @@ final class CheckoutsTest extends TestCase
     }
 
     #[Test]
-    public function aCheckoutAsTheCommandMakesItCarriesNothing(): void
+    public function aCheckoutAsTheCommandMakesItHasNothingBeyondTheIndex(): void
     {
         $this->answering(0, '');
 
@@ -56,7 +56,7 @@ final class CheckoutsTest extends TestCase
     public function aGitThatCannotAnswerReportsNoDifference(): void
     {
         // Not a repository, or no git at all. Either way git found nothing to
-        // carry, and a refusal on that would stop a record over a question
+        // report, and a refusal on that would stop a record over a question
         // nobody asked — `D-DOC-034`.
         $this->answering(128, "fatal: not a git repository\n");
 
@@ -65,7 +65,7 @@ final class CheckoutsTest extends TestCase
 
     #[Decision('D-DOC-034')]
     #[Test]
-    public function bothKindsOfChangeAreCarried(): void
+    public function bothKindsOfChangeAreListed(): void
     {
         // A tracked file somebody edited breaks the record exactly as an
         // installed console does: neither is in what checkouts:update makes —

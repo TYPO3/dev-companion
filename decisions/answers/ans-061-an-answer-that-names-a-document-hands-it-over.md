@@ -33,7 +33,7 @@ in hand. They read none of the three.
 - The same session names the page it wanted and never found, "what each change
   type owes". It is a section of the document whose uri the session had in hand.
   `feedback/2026-08-07-132446` is the failed query for that section, from the
-  same review, and it carried `alsoInHints: documentation-changelog`, which the
+  same review, and it had `alsoInHints: documentation-changelog`, which the
   session saw twice and passed over.
 - Re-run here on 2026-08-07. Both of that feedback's queries still return
   `Release Targets` with the uri and the `alsoInHints` id attached. They never
@@ -68,8 +68,8 @@ in hand. They read none of the three.
 ## Wrong if
 
 - A session reports that it read a guide because an answer named it, and still
-  reassembles the procedure by hand. That would say the handover has to carry
-  the body rather than the name.
+  reassembles the procedure by hand. That would say the handover has to have the
+  body rather than the name.
 - A report calls a tool that inlines the whole document too long to read. That
   would say the section cut is right and only its label was wrong.
 - A later debrief from a client that renders resources reports the same miss,
@@ -98,7 +98,7 @@ one, on a build rather than a review. The name was in front of it all along.
 
 The tool whose subject is one page names no page. A walk over the shelf cost a
 session under a client that defers three calls, where the answer it already had
-carried the ids.
+had the ids.
 
 The second **Assumed** was then met, by the first session on record to act on a
 document named in an answer.

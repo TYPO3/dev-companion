@@ -42,8 +42,8 @@ and no server, and a person wrote the entry by hand.
   this package whole, so it ignores itself the way a published skill does
   (`D-DIS-010`). So the absolute `cwd` never reaches a commit, and the install
   prints no `HOST_SPECIFIC` line for this client.
-- The entry carries no `type`. Neither page documents one, and the measured
-  plugin worked without it.
+- The entry has no `type`. Neither page documents one, and the measured plugin
+  worked without it.
 - The maintainer asked for this shape in the session that recorded the first
   feedback.
 

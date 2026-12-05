@@ -12,10 +12,10 @@ testedBy:
 **What the published descriptions cost together stays inside the listing budget
 a client gives all of them at once.**
 
-A description's own skill does not pay for it. The client reads every skill's
-metadata in one attachment against one character budget. Where that runs out it
-drops whole descriptions rather than shortens them. So a sentence added to one
-description comes off the skill that ends up listed by its name alone. No
+The cost of a description does not fall on its own skill. The client reads every
+skill's metadata in one attachment against one character budget. Where that runs
+out it drops whole descriptions rather than shortens them. So a sentence added
+to one description comes off the skill that ends up listed by its name alone. No
 warning reaches the session it happened to.
 
 ## From

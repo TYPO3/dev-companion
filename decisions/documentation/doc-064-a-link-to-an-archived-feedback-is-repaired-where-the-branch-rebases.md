@@ -15,7 +15,7 @@ archive path. `bin/cli links:repair` writes it, and so does `todo:home` on the
 rebased tree.**
 
 `feedback:archive` runs before the link that breaks exists, so the move cannot
-carry its own repair. The rebase is the first moment one tree contains both.
+have its own repair. The rebase is the first moment one tree contains both.
 
 ## Evidence
 

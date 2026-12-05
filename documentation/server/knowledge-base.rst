@@ -77,7 +77,7 @@ what the reader can check:
   `D-KNW-011 <../../decisions/knowledge/knw-011-a-rule-that-names-a-defect-names-its-correction.md>`_.
 
 * **The strength of the claim and its source.**
-  `D-KNW-043 <../../decisions/knowledge/knw-043-a-rule-carries-the-strength-of-its-claim-and-its-source.md>`_.
+  `D-KNW-043 <../../decisions/knowledge/knw-043-a-rule-has-the-strength-of-its-claim-and-its-source.md>`_.
 
 `D-KNW-175 <../../decisions/knowledge/knw-175-a-statement-names-the-condition-a-reader-can-check.md>`_
 records the first two and the feedback they came from.

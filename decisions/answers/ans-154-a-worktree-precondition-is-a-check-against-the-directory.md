@@ -49,11 +49,11 @@ have none.
 - **The git-backed warnings stay as they are.** Their axis is the gitdir and
   their words already sit on it, and one report names them as what saved it.
 - **Nothing here learns one machine's add-on.** The report asks for none, and
-  this server cannot see by construction what a `.ddev/` git ignores carries.
+  this server cannot see by construction what a `.ddev/` git ignores has.
 - **Written on the spot.** It changes the words in
   `knowledge/test-suite-hints.json`, touches no `src/`, no schema and no skill,
   and needed no lookup about TYPO3. The report supplies the false case, and the
-  answer already carried the true axis in its first sentence.
+  answer already had the true axis in its first sentence.
 
 ## Assumed
 

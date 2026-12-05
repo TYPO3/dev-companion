@@ -14,7 +14,7 @@ coveredBy:
   - RecordLookupTest::aTableTheInstallationHasNoTcaForIsRefusedRatherThanRead
   - RecordLookupTest::askingForTheCountLeavesTheRowsUnread
   - RecordLookupTest::everyCountSaysItWasReadWithoutBackendPermissions
-  - RecordLookupTest::theColumnsARowCarriesBeyondItsFixedShapeAreTheCallers
+  - RecordLookupTest::theColumnsARowHasBeyondItsFixedShapeAreTheCallers
   - RecordLookupTest::theRowsComeBackBesideTheCountThatSaysHowManyThereAre
   - RecordLookupTest::theRowsDepartingFromTheColumnsDefaultAreNamedBesideIt
   - RecordLookupTest::theTablesItWillReadAreListedWithoutOneBeingNamed
@@ -25,7 +25,7 @@ coveredBy:
 # D-AUD-018 — Records are read and the boundary is the TCA the installation has
 
 **`typo3_record_lookup` reads any table this installation has TCA for, and the
-columns a row carries beside its fixed shape are the caller's to name.**
+columns a row has beside its fixed shape are the caller's to name.**
 
 A grouped answer says which rows depart from the column's default, which is the
 half of a distribution that decides something.
@@ -44,11 +44,11 @@ have refused every one of them.
   of the replacement layout. The others are the one `header_layout` row it
   exposed, the `header_link` distribution per CType, and two page listings for a
   render baseline.
-- The single exception is what the distribution was worth. One row of 137
-  carried a header layout no other row did; it is the site's only `h1`. The
-  session says a header partial trimmed to a fixed `h2`, which every other
-  signal justified, would have demoted it. Neither the CSS nor the browser suite
-  would have caught that.
+- The single exception is what the distribution was worth. One row of 137 had a
+  header layout no other row did; it is the site's only `h1`. The session says a
+  header partial trimmed to a fixed `h2`, which every other signal justified,
+  would have demoted it. Neither the CSS nor the browser suite would have caught
+  that.
 - The shape was already half here. `groupBy` shipped on 2026-09-02
   ([`D-ANS-141`](../answers/ans-141-a-distribution-is-one-call-rather-than-one-per-value.md))
   and answers the distribution. What a caller could not point it at was the
@@ -70,17 +70,17 @@ have refused every one of them.
   store, and none of those has one. `pages`, `tt_content`, the user tables and
   what a dependency brings are all in. The extension a listing reports for each
   is attribution rather than admission.
-- **What a row carries beside its fixed shape is the caller's to name.**
-  `columns` takes a list, and the tool checks each name against what TYPO3
-  derives for the table, the way it checks a filter's columns. So a name goes
-  into the SQL as an identifier only after the table has said it has it. The
-  fixed shape stays: uid, pid, the `ctrl` label, the timestamps and the two
-  flags. So a caller that names nothing sees what it saw before.
-- **A grouped answer carries `groupDefault` and `departing`.** The TCA default
-  of the grouped column, and the uid and pid of the rows that do not carry it.
-  The list stops at one page of the record list. A distribution says what a
-  table has and not which of it is the exception, and the exception is what a
-  cleanup breaks.
+- **What a row has beside its fixed shape is the caller's to name.** `columns`
+  takes a list, and the tool checks each name against what TYPO3 derives for the
+  table, the way it checks a filter's columns. So a name goes into the SQL as an
+  identifier only after the table has said it has it. The fixed shape stays:
+  uid, pid, the `ctrl` label, the timestamps and the two flags. So a caller that
+  names nothing sees what it saw before.
+- **A grouped answer has `groupDefault` and `departing`.** The TCA default of
+  the grouped column, and the uid and pid of the rows that do not have it. The
+  list stops at one page of the record list. A distribution says what a table
+  has and not which of it is the exception, and the exception is what a cleanup
+  breaks.
 - **A column with no TCA default says that** rather than answers with an empty
   list. Nothing departs from a default that does not exist, and an empty list
   would read as if every row were the convention.
@@ -111,8 +111,8 @@ have refused every one of them.
 
 ## Wrong if
 
-- An answer carries something an installation would not want reported onwards, a
-  password hash, a session, a personal detail out of `fe_users`. The sentence
+- An answer contains something an installation would not want reported onwards,
+  a password hash, a session, a personal detail out of `fe_users`. The sentence
   about the shell user's access turns out not to be the whole caveat.
 - A caller names so many columns that the answer is a table dump, which would
   make `columns` a thing to cap rather than to honour.

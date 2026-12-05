@@ -4,7 +4,7 @@ title: 'A change answer names the issues its commit message resolves'
 date: 2026-08-24
 status: open
 coveredBy:
-  - GerritTest::aChangeCarriesTheIssuesItsCommitMessageNames
+  - GerritTest::aChangeListsTheIssuesItsCommitMessageNames
   - GerritTest::aTrailerWithNoNumberBehindItNamesNoIssue
   - GerritTest::anIssueSearchAsksForNoneOfTheReview
   - GerritTest::theCommitMessageIsReadByBothFormsAndHandedBackByAChangeReadByName
@@ -14,13 +14,13 @@ coveredBy:
 # D-ANS-098 — A change answer names the issues its commit message resolves
 
 **`typo3_gerrit_lookup` answers a change with the Forge issues its commit
-message names. Each carries the subject, tracker and status `R-ANS-029` asks of
-any record an answer names.**
+message names. Each has the subject, tracker and status `R-ANS-029` asks of any
+record an answer names.**
 
-The message is what joins a patch to the tracker, and the answer carries
-neither. A session that walks from a change to the issue behind it reads the
-subject and finds one issue number in it or none. It has no way to see that the
-message names a second.
+The message is what joins a patch to the tracker, and the answer has neither. A
+session that walks from a change to the issue behind it reads the subject and
+finds one issue number in it or none. It has no way to see that the message
+names a second.
 
 ## Evidence
 
@@ -30,16 +30,15 @@ message names a second.
   whole chain hung on a second `Resolves:` line it nearly missed. It asks for a
   list of the issues a commit message names, the way the relation chain stands.
 - The walk was shorter than the session took it. Change 95375, the patch under
-  review, carries `Resolves: #110493`, `Related: #110331` and `Related: #107080`
-  in its own commit message, measured on 2026-08-24. The first call named the
-  issue that ended the walk, and the session reached it through two further
-  lookups.
+  review, has `Resolves: #110493`, `Related: #110331` and `Related: #107080` in
+  its own commit message, measured on 2026-08-24. The first call named the issue
+  that ended the walk, and the session reached it through two further lookups.
 - Re-run on 2026-08-24. `change: "95015"` answers subject, status, branch, patch
   set 4, commit `db06bbcc89f`, the fetch ref, both labels, comments and chain.
-  Its seventeen data fields carry no commit message and no issue number. Neither
+  Its seventeen data fields have no commit message and no issue number. Neither
   `Resolves:` line is in any answer this tool gives, so the report's own account
   of where it read them cannot be right.
-- The review log is not the other way to it. `messages` on 95015 carries no line
+- The review log is not the other way to it. `messages` on 95015 has no line
   that names an issue, so a request for the 20.7 KB log answers a different
   question.
 - One option on the query the tool already makes. `Gerrit::change()` asks
@@ -54,8 +53,8 @@ message names a second.
   `/issues.json?issue_id=…&status_id=*`, which answered #110493, #110331 and
   #107080 with tracker, status and subject in 0.25 seconds and 5.4 KB on
   2026-08-24. That is the read `R-ANS-029` rests on for the relations.
-- A trailer without a number is in the wild. The current patch set of 91563
-  carries the line `Resolves: #` with nothing after it.
+- A trailer without a number is in the wild. The current patch set of 91563 has
+  the line `Resolves: #` with nothing after it.
 - The skill covers the other case only. `typo3-core-patch-review` has the
   reviewer read `Resolves:` and `Change-Id:` off the commit message in front of
   it. That is right where the patch is in a checkout. 95015 and 90176 were never
@@ -85,12 +84,12 @@ message names a second.
   message in the answer is prose the caller can read on the review page anyway.
 - `Resolves:` and `Related:` are told apart, because they are different claims:
   what the patch closes, and what it touches.
-- Each issue carries the subject, tracker and status `R-ANS-029` demands, filled
-  by the one bulk read that already fills a relation. A bare number is the
-  failure that requirement exists against, and an answer here with numbers alone
-  would write it a second time.
-- Every change the answer carries, siblings included — the loop that already
-  fills `comments` and `chain`.
+- Each issue has the subject, tracker and status `R-ANS-029` demands, filled by
+  the one bulk read that already fills a relation. A bare number is the failure
+  that requirement exists against, and an answer here with numbers alone would
+  write it a second time.
+- Every change the answer has, siblings included — the loop that already fills
+  `comments` and `chain`.
 - The `change` form alone. An issue search already knows the issue, and it reads
   the message there to drop the false positives the index answers with.
 - A trailer that names no number names no issue. The empty one drops out rather
@@ -104,7 +103,7 @@ message names a second.
   `Resolves:` and `Related:`, and an issue named in a sentence of the message is
   not counted here.
 - That the second host is worth its call on the change path. It is 0.25 seconds
-  measured once, against a lookup that already pays for comments and chain.
+  measured once, against a lookup that already reads comments and chain.
 - That the issues named is enough. Nothing yet shows a session that acts on an
   issue number this server put in front of it. That is `D-ANS-068`'s own
   assumption about a named document.
@@ -116,7 +115,7 @@ message names a second.
 - The tracker read fails often enough that the issues come back as numbers
   anyway, which would put this back where `R-ANS-029` started.
 - A session reads the issues in the answer and calls `typo3_forge_lookup` on
-  each of them regardless, which would say the filled fields buy nothing.
+  each of them regardless, which would say the filled fields give nothing.
 - The change answer grows past what a review session can read, so that the
   issues need a request rather than come with the answer.
 - A walk still costs four calls because what it needed was the other direction,

@@ -16,7 +16,7 @@ about the variable the corpus already describes. It goes to the queue as step
 [`D-KNW-020`](knw-020-what-a-preview-template-is-handed-is-stated-on-both-majors.md)
 states how a template reads a field off the record: the container branch, and
 the five relational TCA types. A session that declares the variable with
-`f:argument` needs the class name instead, and no statement carries one.
+`f:argument` needs the class name instead, and no statement has one.
 
 ## Evidence
 
@@ -37,8 +37,8 @@ the five relational TCA types. A session that declares the variable with
   `RecordFieldTransformer` line 184 builds the second for a link column with
   `TypolinkParameter::createFromTypolinkParts()`.
 - The `f:argument` half is not readable from a core checkout. 14.3 pins
-  `typo3fluid/fluid: ^5.3.1` and carries no `ArgumentViewHelper` of its own. So
-  a session has to read what that ViewHelper validates and when in an
+  `typo3fluid/fluid: ^5.3.1` and has no `ArgumentViewHelper` of its own. So a
+  session has to read what that ViewHelper validates and when in an
   installation's `vendor/`, the reach `D-KNW-014` already needed for
   `getByPath()`.
 - One debrief rather than a domain. All 17 open feedback come from one directory
@@ -101,5 +101,5 @@ object for `array` unless it is traversable, which this one is not. Read from
 the release the major pins rather than from an installation, because that is a
 source the next session can produce.
 
-The third **Wrong if** moved: the set does grow, so the statements carry a bound
+The third **Wrong if** moved: the set does grow, so the statements have a bound
 per column rather than one for the set.

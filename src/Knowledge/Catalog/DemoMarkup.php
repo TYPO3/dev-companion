@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace TYPO3\DevCompanion\Knowledge\Catalog;
 
 /**
- * The markup a styleguide demo carries for one component.
+ * The markup a styleguide demo has for one component.
  *
  * The styleguide wraps each copyable example in `sg:example`, so what a demo
  * says about a component is those blocks rather than the page around them. Two
  * callers read it. The component answer, where an installed styleguide replaces
  * the snapshot markup. And `bin/cli components:check`, which digests what each
- * checkout carries so a rewrite that leaves every class name in place shows up
+ * checkout contains so a rewrite that leaves every class name in place shows up
  * (D-CAT-001).
  */
 final class DemoMarkup
@@ -20,7 +20,7 @@ final class DemoMarkup
      * The names one demo file has, newest spelling first.
      *
      * The styleguide renamed its templates from `.html` to `.fluid.html`, so an
-     * entry records one spelling and a checkout of an older major carries the
+     * entry records one spelling and a checkout of an older major has the
      * other. Said here once rather than as a field on each of the entries. The
      * rename is one fact about a release, not one fact per component.
      *
@@ -36,14 +36,14 @@ final class DemoMarkup
     }
 
     /**
-     * Every copyable example that carries this component, page chrome left out,
+     * Every copyable example that contains this component, page chrome left out,
      * at most four. A demo whose examples name no component of that root class
      * answers with all of them; one that wraps nothing in `sg:example` answers
      * with none.
      *
      * `$selector` is the hand-kept index's say over which of them shows the
      * component. The root class does not decide that on its own, `D-CAT-003`. A
-     * selection narrows, never widens. Where no example carries the selector,
+     * selection narrows, never widens. Where no example contains the selector,
      * none comes back rather than the first match as a stand-in. The caller
      * keeps the hand-kept markup and says it is a fallback.
      *
@@ -60,7 +60,7 @@ final class DemoMarkup
                 continue;
             }
             $all[] = $clean;
-            if (self::carries($clean, $rootClass)) {
+            if (self::contains($clean, $rootClass)) {
                 $matching[] = $clean;
             }
         }
@@ -69,7 +69,7 @@ final class DemoMarkup
         if ($selector !== null && $selector !== '') {
             $chosen = array_values(array_filter(
                 $chosen,
-                static fn(string $example): bool => self::carries($example, $selector),
+                static fn(string $example): bool => self::contains($example, $selector),
             ));
         }
 
@@ -82,10 +82,10 @@ final class DemoMarkup
      *
      * A custom element goes by its tag and everything else by a class
      * attribute. So a demo that renders the component through a ViewHelper
-     * carries none of it. That is what tells the digest apart from the markup
+     * contains none of it. That is what tells the digest apart from the markup
      * it contains.
      */
-    public static function carries(string $markup, string $rootClass): bool
+    public static function contains(string $markup, string $rootClass): bool
     {
         if (str_starts_with($rootClass, 'typo3-')) {
             return str_contains($markup, '<' . $rootClass);

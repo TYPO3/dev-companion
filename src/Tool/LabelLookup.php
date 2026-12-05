@@ -39,7 +39,7 @@ final class LabelLookup extends ReadOnlyTool
     private const NOTHING_MATCHED = 'No language resource files found';
 
     /**
-     * The source-language rule, carried here because this is where the caller
+     * The source-language rule, stated here because this is where the caller
      * still is when it decides — `R-ANS-015`.
      *
      * Both sessions that wrote German into a source XLF had called this tool.
@@ -87,7 +87,7 @@ final class LabelLookup extends ReadOnlyTool
         return [
             'type' => 'object',
             'properties' => [
-                'query' => ['type' => 'string', 'minLength' => 1, 'description' => 'Words from the label text or its trans-unit id, for example "save document" or "labels.title". Several words match on their own, whatever their case and order. A label has to carry every one of them, in its text or in its id. When none carries all of them, the answer says how far each word reaches on its own.'],
+                'query' => ['type' => 'string', 'minLength' => 1, 'description' => 'Words from the label text or its trans-unit id, for example "save document" or "labels.title". Several words match on their own, whatever their case and order. A label has to contain every one of them, in its text or in its id. When none contains all of them, the answer says how far each word reaches on its own.'],
                 'extension' => ['type' => 'string', 'description' => 'Restrict the search to the extension that contains the code at hand.'],
                 'resource' => ['type' => 'string', 'description' => 'Restrict the search to the exact XLF resource the code at hand already uses, for example "EXT:my_sitepackage/Resources/Private/Language/Backend/Import.xlf". A match from another resource is not a reuse candidate. Where no label in it reaches the query, the answer names the resources that do contain one. So you replace a guessed path with one that exists.'],
                 'limit' => ['type' => 'integer', 'minimum' => 1, 'maximum' => 200, 'default' => 25, 'description' => 'Maximum number of labels to return.'],
@@ -102,7 +102,7 @@ final class LabelLookup extends ReadOnlyTool
             'query' => Schema::string(),
             'matchCount' => Schema::integer(),
             'answeredBy' => Schema::answeredBy(self::answersFrom()),
-            'terms' => Schema::termCounts('How many labels each word of the query reaches on its own, inside the extension and the resource the call named. That says where to narrow when the query as a whole reaches none. A label answers the query only where it carries every word.'),
+            'terms' => Schema::termCounts('How many labels each word of the query reaches on its own, inside the extension and the resource the call named. That says where to narrow when the query as a whole reaches none. A label answers the query only where it contains every word.'),
             'termCountsWithoutTheNarrowing' => Schema::termCounts('The same words counted outside the resource, inside the extension the call named or the resource implies. Returned only where a word reaches there and nothing inside the resource, which makes the resource what emptied this answer rather than the words.'),
             'resourceOwed' => Schema::string('Where the call named no resource, what makes a match reusable and the call to make once the consuming code\'s resource is known. Empty where the call named one.'),
             'resources' => Schema::listOf(Schema::string(), 'The resources that contain a label with every word of the query. Returned where the call named a resource and no label at all in it reaches the query. So you replace a guessed path with one that exists. Empty means no resource contains such a label.'),
@@ -228,7 +228,7 @@ final class LabelLookup extends ReadOnlyTool
 
         // The console returned everything with any of the words; the query
         // asked for the labels with all of them.
-        $labels = LabelSearch::carryingEvery($candidates, $terms);
+        $labels = LabelSearch::matchingEvery($candidates, $terms);
         $termCounts = LabelSearch::perTermCounts($candidates, $terms);
 
         $total = count($labels);
@@ -266,7 +266,7 @@ final class LabelLookup extends ReadOnlyTool
             $lines = [sprintf(
                 'No label in %s %s. This is an answer about your installation rather than about TYPO3 in general.',
                 $resource !== '' ? $resource : ($instance['root'] ?? 'the installation'),
-                count($terms) > 1 ? 'carries all of ' . LabelSearch::quoted($terms) : sprintf('matches "%s"', $query)
+                count($terms) > 1 ? 'contains all of ' . LabelSearch::quoted($terms) : sprintf('matches "%s"', $query)
             )];
 
             // Every count above ran after the resource narrowed the labels. So
@@ -292,7 +292,7 @@ final class LabelLookup extends ReadOnlyTool
                 );
                 $outside = $emptied === [] ? [] : $reaching;
                 $elsewhere = array_values(array_unique(array_filter(array_column(
-                    LabelSearch::carryingEvery($beforeTheResource, $terms),
+                    LabelSearch::matchingEvery($beforeTheResource, $terms),
                     'resource',
                 ))));
                 sort($elsewhere);
@@ -345,7 +345,7 @@ final class LabelLookup extends ReadOnlyTool
                 'answeredBy' => $answeredBy,
             ];
             // Each field is present where a count ran and absent where there
-            // was nothing to count against. So which of the two carries a count
+            // was nothing to count against. So which of the two has a count
             // is what says which side of the resource it stands on.
             // `R-ANS-002`, for the client that renders the data and drops the
             // text.

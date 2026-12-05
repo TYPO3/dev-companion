@@ -48,25 +48,25 @@ ladder, on a hint that already exists, and it waits in the queue as
   pattern. That is the immediate symptom when a caller takes the file over and
   writes only what the corpus names.
 - The reported project is on this machine and matches its account.
-  `/home/benji/projects/ext-guidedtour/.ddev/config.yaml` carries `type: typo3`
-  and `omit_containers: [db]`, and its `config/system/settings.php` carries
+  `/home/benji/projects/ext-guidedtour/.ddev/config.yaml` has `type: typo3` and
+  `omit_containers: [db]`, and its `config/system/settings.php` has
   `'driver' => 'pdo_sqlite'`. Its `additional.php` is the generated file, with
   the marker line and the `DB` section removed by hand.
 - This run cannot read the other half here. Whether DDEV writes that `DB`
   section when the project omits its database container is a property of DDEV's
   generator. This run read one generated file and started nothing.
 - An earlier entry read the boundary this way.
-  [`D-KNW-010`](knw-010-what-the-core-reads-from-the-environment-is-a-subject-this-server-owns.md)
+  [`D-KNW-010`](knw-010-what-the-core-reads-from-the-environment-is-a-subject-this-server-covers.md)
   reads `doesNotCover`'s "Running an installation: server and container setup,
   deployment, backups" as a limit on the operation of an installation. It is no
   limit on what its configuration files contain. The four DDEV statements sit in
   `project-configuration-files` on that read, and
-  [`R-KNW-032`](../../requirements/knowledge/knw-032-project-configuration-states-who-owns-which-file.md)
+  [`R-KNW-032`](../../requirements/knowledge/knw-032-project-configuration-states-who-controls-which-file.md)
   covers them.
 
 ## Decided
 
-- Step 1a, and queued rather than closed. The hint that would carry both facts
+- Step 1a, and queued rather than closed. The hint that would have both facts
   exists and is in reach. So the repair is a rewrite of statements in
   `knowledge/hints/project.json` and not a new subject.
 - Not step 4 on its own. The wording that offers the switch-off as a clean
@@ -97,13 +97,13 @@ ladder, on a hint that already exists, and it waits in the queue as
 ## Wrong if
 
 - The todo establishes that DDEV omits the `DB` section where the project omits
-  the database container. Then the corpus owes only the four-sections half of
+  the database container. Then the corpus needs only the four-sections half of
   `R-KNW-060`, and the collision it describes is a mistake of the session that
   reported.
 - A session reads the rewritten statement and disables settings management for a
   database-less installation anyway. That is step 4 and a rewrite, not a gap.
 - DDEV ships a generator that reads the installation's own driver. The statement
-  would then carry a version boundary rather than a limit.
+  would then have a version boundary rather than a limit.
 - The next report of this comes from a session that never asked about
   `config/system/`. The answer would have to arrive from the question of what
   the environment declares, which is the route `feedback/2026-08-03-154501`
@@ -113,9 +113,9 @@ ladder, on a hint that already exists, and it waits in the queue as
 
 A session read DDEV itself, which is what the first and third **Wrong if** asked
 for. That is the template and the two functions beside it, at the tag and in the
-binary installed here. The database block carries no condition. Nothing on that
-path reads the container list or the driver the installation runs on. So DDEV
-does write it for a database-less project, as the session described. The one
+binary installed here. The database block has no condition. Nothing on that path
+reads the container list or the driver the installation runs on. So DDEV does
+write it for a database-less project, as the session described. The one
 generated file the entry read was the template rather than a sample.
 
 The rewrite states one thing differently. Both ways out end the collision, so
@@ -131,8 +131,8 @@ calls it.
 
 A later session read it against DDEV's own source and the session was right.
 What this entry found is what stops the write for a project DDEV recognises.
-DDEV decides a call earlier whether it recognises one at all. `D-KNW-085`
-carries that. What this entry settles stands: what DDEV generates, and what its
+DDEV decides a call earlier whether it recognises one at all. `D-KNW-085` has
+that. What this entry settles stands: what DDEV generates, and what its
 generator cannot configure.
 
 ## Since then

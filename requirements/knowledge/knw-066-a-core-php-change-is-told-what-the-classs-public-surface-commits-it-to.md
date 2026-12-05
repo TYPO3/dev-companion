@@ -18,14 +18,14 @@ in a core checkout reports it. No core class has to override the method, so the
 unit, functional, coding-guidelines and static-analysis runs are all green on
 the draft that breaks.
 
-The answer owes the consequence in the direction the session meets it. What the
-wider signature gains is one call site. What it costs is `[!!!]`, a Breaking
+The answer must give the consequence in the direction the session meets it. What
+the wider signature gains is one call site. What it costs is `[!!!]`, a Breaking
 changelog entry and the release managers' decision about the target branch. A
-fix that two maintained release lines owe cannot carry the signature change at
-all. The additive shape and a final class or method first are the two moves that
-avoid it, and the second is itself a breaking change.
+fix that two maintained release lines need cannot include the signature change
+at all. The additive shape and a final class or method first are the two moves
+that avoid it, and the second is itself a breaking change.
 
-The answer sits in two places, because the path cannot carry it. A session that
+The answer sits in two places, because the path cannot state it. A session that
 asks reaches `public-api-surface`. The development skill asks a session that
 does not, where the blast radius already stands before the change.
 

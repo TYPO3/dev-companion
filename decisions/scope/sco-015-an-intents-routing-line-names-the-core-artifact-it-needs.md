@@ -32,7 +32,7 @@ core's own call.
   answers `scope: "extension"` and still leads with
   `typo3_test_run_guide, for the targeted invocation form`.
 - **The filter fired and this line cleared it.** The same answer's
-  `typo3_commit_message_guide` entry carries the outside-core wording, so
+  `typo3_commit_message_guide` entry has the outside-core wording, so
   `Scope::isCoreOnly()` ran over the list; `for the targeted invocation form`
   names no marker.
 - **The unmarked candidate masked the marked one.** `TaskGuide` adds a candidate
@@ -63,8 +63,8 @@ core's own call.
   out from the suite.
 - **The other three go to the queue**, because their repair is `src/`. The two
   `typo3_commit_message_guide` lines may not simply drop: the caller still needs
-  that tool, in the project wording the generic candidate carries. So the
-  core-only filter has to run before the deduplication rather than after it.
+  that tool, in the project wording the generic candidate has. So the core-only
+  filter has to run before the deduplication rather than after it.
 
 ## Assumed
 
@@ -86,7 +86,7 @@ core's own call.
 The queued half landed the same day. `TaskGuide::nextTools()` drops the
 core-only candidates before it keeps one entry per tool. So a line the check
 recognises leaves the generic candidate for that tool in place, and the four
-lines carry their artefact now. An extension deprecation brief gets the project
+lines have their artefact now. An extension deprecation brief gets the project
 wording where it got `workflow="core"` before.
 
 One route of this shape was not an intent's. `Result\Prose` opened every

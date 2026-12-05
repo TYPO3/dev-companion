@@ -32,7 +32,7 @@ The registry is not reconstructed from the files the packages ship.
 ## Decided
 
 - The container is the source where it comes up complete, and the files are the
-  fallback. The answer carries which of the two answered plus what the fallback
+  fallback. The answer states which of the two answered plus what the fallback
   leaves out. A failsafe container is never handed on as a result; it is a
   reason to fall back.
 - Against a console command in a package of our own, for now. It would reach the

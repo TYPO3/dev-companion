@@ -8,7 +8,7 @@ status: open
 # D-FBK-009 — A todo nobody can start waits where it says why
 
 **A todo blocked on an answer this repository cannot produce leaves the queue
-for `todo/waiting/` and carries the question it waits on.**
+for `todo/waiting/` and has the question it waits on.**
 
 Until now it went to the end of the queue. `D-FBK-007` decided that, and for a
 todo whose question merely awaits its ask it is still right. Last is also a
@@ -48,7 +48,7 @@ the order and looks like the least important thing in the repository.
 
 - That a session can tell the two cases apart at the commit. A question that
   merely awaits its ask goes last, one that nobody here can answer waits.
-  Nothing checks it, and the cheap mistake is the wrong one. A todo parked in
+  Nothing checks it, and the easy mistake is the wrong one. A todo parked in
   `waiting/` is out of every session's way. That is exactly what a session that
   does not want to work it would choose.
 
@@ -69,8 +69,8 @@ The first **Wrong if** fired on the number and stands struck. `waiting/` has six
 where this entry named two or three as the point at which the directory has
 become where todos rot. It has not.
 
-Two of the six went to the maintainer and the answer was *wait*, so each carries
-a different question from the one it arrived with. This entry did not anticipate
+Two of the six went to the maintainer and the answer was *wait*, so each has a
+different question from the one it arrived with. This entry did not anticipate
 that state, and the seven-day visit is what asked both. One waits on nothing of
 its own and says so. What it needs is the skill that blocks its sibling, which
 is the shape closest to rot, and it is one todo of six. So the number is a proxy

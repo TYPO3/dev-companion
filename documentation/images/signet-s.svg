@@ -3,7 +3,7 @@
   <!-- Every colour sits on its own shape, as a var() with a hex fallback: a
        page that declares the tokens gets its own ink, and this file still
        renders on its own. Nothing colours it from a <style> or from the root,
-       and no comment in here may carry a double dash, which is what makes an
+       and no comment in here may contain a double dash, which is what makes an
        SVG malformed and a reference to it draw nothing. -->
   <!-- S - drawn at 16, where one unit is one pixel, and for the favicon.
        Stroke 1, rounding 0.5, gap 1. A one-pixel stroke is centred on a half

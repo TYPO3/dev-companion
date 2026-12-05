@@ -39,7 +39,8 @@ Read four things before the first change:
 
   A todo that serves a decision is usually that entry's **Wrong if** in one
   sentence. The entry itself says what evidence would settle it. A todo that
-  serves a requirement says what must be true, and often names the test that would check it.
+  serves a requirement says what must be true, and often names the test that
+  would check it.
 
 * **What the code does now**, not what the todo says it does. Read the class,
   the check or the corpus the step names, and the test that covers it today. In
@@ -184,10 +185,10 @@ back: every seven days, ``bin/cli todo:waiting`` prints what waits. The answer
 moves a todo back into the queue.
 
 Either way, the todo keeps its file. The session leaves it ready for a cold
-start. Its paragraph contains the open question in the words of the ask, and what
-the read already established. A question asked once and answered nowhere costs
-one session. A question derived again each time the todo comes up costs every
-session.
+start. Its paragraph contains the open question in the words of the ask, and
+what the read already established. A question asked once and answered nowhere
+costs one session. A question derived again each time the todo comes up costs
+every session.
 
 Put what comes back into the file it belongs in:
 
@@ -202,8 +203,8 @@ What the commit leaves
 ----------------------
 
 The commit message says what you read and what it showed. That is not a report
-of effort. The next session's cheapest source is a commit that says where the
-answer came from:
+of effort. The source that costs the next session least is a commit that says
+where the answer came from:
 
 * A statement bound to a version names the checkout it came from.
 * A decision corrected in place names what disproved it.

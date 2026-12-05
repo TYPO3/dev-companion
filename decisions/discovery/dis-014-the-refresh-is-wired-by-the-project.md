@@ -28,7 +28,7 @@ here.
   into `CLAUDE.md` and `AGENTS.md` — markdown the user writes in as well.
 - What this installer shares with a user is `.mcp.json`, `.codex/config.toml`
   and eleven more. JSON and TOML, merged by key and by section, with every field
-  it does not own kept: `carriedOver()` and `rewrittenTomlSection()`,
+  it does not own kept: `keptFromBefore()` and `rewrittenTomlSection()`,
   `D-AUD-005` and `D-AUD-006`. The skills go into a directory per skill,
   replaced whole, beside skills the project wrote itself.
 - Boost's `SkillWriter::sync()` takes the names the caller tracked, `array_diff`
@@ -59,7 +59,8 @@ here.
   never set up.
 - The fence is not taken, because there is nothing to fence. Where this package
   shares a file the format has keys, and a merge by them keeps more than a text
-  block would. Where it owns the bytes it owns a whole directory.
+  block would. Where it is the only writer of the bytes, it is so for a whole
+  directory.
 - The sweep needs nothing. It read as the gap this package most clearly had. It
   is in `publishSkills()` and
   `InstallerTest::codexUpdateRemovesSkillsTrackedByThePreviousCentralState`
@@ -80,7 +81,7 @@ here.
 ## Wrong if
 
 - A project wires the hook and `composer update` starts to fail for something
-  this package owns. That is a `.codex/config.toml` section it refuses to
+  this package writes. That is a `.codex/config.toml` section it refuses to
   rewrite, or a skills directory it cannot remove. Then a dev tool blocks
   dependency work. The documented line has to be one that cannot fail the run,
   or it comes out of the documentation.

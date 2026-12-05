@@ -37,7 +37,7 @@ cost without a tag.
   all 75.
 - The cap is what stops the one call today rather than the tag. `limit` tops out
   at 50, and the answer says `75 changelog entries — showing the first 50`.
-- The covered majors size what one call would have to carry. 128 deprecations at
+- The covered majors size what one call would have to have. 128 deprecations at
   12, 63 at 13, 75 at 14, and 128, 105 and 99 breakings beside them. The other
   two types are larger — 217 and 221 features at 12 and 14 — and no feedback has
   asked for either whole.
@@ -61,8 +61,8 @@ cost without a tag.
 - **A sweep of one major comes back whole in one call.** The boundary is the
   narrower set. A version and a type together are a set of about a hundred
   entries that a caller on an upgrade sweep wants all of. The whole changelog is
-  not. Which mechanism carries it is the todo's step, and 128 is the largest set
-  the covered majors put under it.
+  not. Which mechanism has it is the todo's step, and 128 is the largest set the
+  covered majors put under it.
 - **The feedback's own suggestion is not the shape.** A list-valued `tag`
   returns the union in one call. The union of the eleven is the enumeration less
   three entries and roughly the same payload. The caller still composes the list
@@ -75,7 +75,7 @@ cost without a tag.
   the runtime half of, and this entry leaves it there.
 - Recorded here rather than against `D-SKL-003`, because what changes is what
   the tool can return. That entry's second **Assumed** priced the composition
-  and is what the measurement above answers, so it carries the read and not the
+  and is what the measurement above answers, so it has the read and not the
   decision.
 
 ## Assumed
@@ -111,5 +111,5 @@ where two filters narrow. The schema decides it. The SDK validates the arguments
 before a tool runs, so a maximum that depends on the other fields has no
 declaration. Then the validator refuses the call the ceiling exists for before
 the tool sees it. Or it is a clamp that contradicts the number the schema
-states. The number carries the largest set the covered majors put under a
-version and a type, with room for a major that still collects entries.
+states. The number has the largest set the covered majors put under a version
+and a type, with room for a major that still collects entries.

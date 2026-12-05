@@ -10,30 +10,30 @@ coveredBy:
 # D-EVI-009 — A run is read against its own trace
 
 **`bin/cli scenarios:check` names every tool a run's evidence quotes that its
-own trace does not carry, and reports it rather than fails on it.**
+own trace does not contain, and reports it rather than fails on it.**
 
 A recorded run contains the claim and what backs it in one file, and until now
 only a reader compared the two.
 
 ## Evidence
 
-- `REVIEW-03`'s second outcome carries the defect written out by hand. Two hints
+- `REVIEW-03`'s second outcome has the defect written out by hand. Two hints
   stand quoted as `typo3_hint_lookup`, `typo3_task_guide` returned them, and no
   such call happened. A judge found that; nothing here would have.
 - The same read over the three recorded runs finds nothing else, so what it
   prints today is one line.
 - `REVIEW-01` and `REVIEW-02` quote their tools under the names their traces
-  carry, which is what the read is silent on.
+  contain, which is what the read is silent on.
 
 ## Decided
 
-- The tools a run's evidence quotes and its trace does not carry print under the
-  table, outside the exit code and outside `Scenarios::problems()`.
+- The tools a run's evidence quotes and its trace does not contain print under
+  the table, outside the exit code and outside `Scenarios::problems()`.
 - It reports because the two cases read alike from here. A judgment that quotes
   a call the session never made, and one that names a tool in order to say it
   never ran. `REVIEW-03` is the second and points at the first.
 - Rejected: a block on it as a problem. That fails the suite on a judgment that
-  does its job. The cheapest repair is to drop the tool's name from the sentence
+  does its job. The simplest repair is to drop the tool's name from the sentence
   a reader needs.
 
 ## Assumed

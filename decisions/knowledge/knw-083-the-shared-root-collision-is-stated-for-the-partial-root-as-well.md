@@ -9,7 +9,7 @@ coveredBy:
 
 # D-KNW-083 — The shared-root collision is stated for the partial root as well
 
-**The corpus states that `partialRootPaths` carries the same name collision as
+**The corpus states that `partialRootPaths` has the same name collision as
 `layoutRootPaths`, and names `Header/Header` as the one a sitepackage hits.**
 
 `sitepackage-templates` warned about the layout root alone, so a reader who
@@ -24,7 +24,7 @@ followed it subdivided `Layouts/` and put its own
   frontend and every page with a `text` element answered HTTP 500. It paid three
   calls, a directory diff of the two partial roots among them, to find out why.
 - The collision is in the tree on every covered major, read in `.checkouts/` at
-  the branch heads this worktree carries.
+  the branch heads this worktree has.
   `typo3/sysext/fluid_styled_content/Resources/Private/Partials/Header/`
   contains `All`, `Date`, `Header` and `SubHeader` on 12.4, 13.4, 14.3 and
   `main`. They are bare `.html` on the first two, `.fluid.html` on the others.
@@ -41,7 +41,7 @@ followed it subdivided `Layouts/` and put its own
   and `10 = {$styles.templates.partialRootPath}`, unchanged across the covered
   majors. So an extension that adds `20` wins over both.
 - The general rule was already stated and does not answer this.
-  `fluid-templates` carries that `TemplatePaths::resolveFileInPaths()` walks the
+  `fluid-templates` states that `TemplatePaths::resolveFileInPaths()` walks the
   root paths backwards and that the highest integer key wins — `D-KNW-052`. That
   says which file renders once somebody suspects two. It does not say that the
   core ships a partial under the name a content element frame has.
@@ -56,16 +56,16 @@ followed it subdivided `Layouts/` and put its own
   partial half was absent rather than misplaced. One sentence in the same hint
   is what the reader who followed the layout advice would have read.
 - Closed in this run rather than queued, on `D-KNW-082`'s read of the same line.
-  The checkout read the ladder owes a feedback that claims something about TYPO3
-  happened here, on all four branches and named by file above. Nothing in
-  `src/`, in a schema or in a skill moves.
+  The checkout read the ladder requires for a feedback that claims something
+  about TYPO3 happened here, on all four branches and named by file above.
+  Nothing in `src/`, in a schema or in a skill moves.
 - This is the second judgement to take that exception in two days, both on this
   hint. This entry records it rather than acts on it. A third would be evidence
   that the line `documentation/records/judging.rst` draws is in the wrong place,
   and one more case is not.
-- The statement carries no version boundary. What differs across the majors is
-  the file name extension. A template addresses a partial by name, so the
-  collision is the same on all of them.
+- The statement has no version boundary. What differs across the majors is the
+  file name extension. A template addresses a partial by name, so the collision
+  is the same on all of them.
 - The hint gains no `appliesTo` needle. The session that reported reached the
   hint, and a needle added on a delivery that worked is a guess about a reader
   nobody has seen.
@@ -92,5 +92,5 @@ followed it subdivided `Layouts/` and put its own
   describes moved with it.
 - A session subdivides its partial root as told and still collides, because the
   directory name it chose is one another extension in the project ships. Then
-  what the statement owes is how to pick the name, not that it has to be its
-  own.
+  what the statement must state is how to pick the name, not that it has to be
+  its own.

@@ -40,8 +40,8 @@ Takes
     # The answer withholds components nobody verified there. A class the query names
     # still gets an answer where somebody verified the class list alone there.
     # Defaults to the version of the installation this server started in. Where
-    # there is none, the whole catalog comes back and every entry carries the
-    # versions somebody verified it on.
+    # there is none, the whole catalog comes back and every entry names the versions
+    # somebody verified it on.
     targetVersion: string  # optional
 
 Answers with
@@ -51,8 +51,8 @@ Answers with
 
     query: string or null  # optional
     # The TYPO3 major the answer is for, stated by the caller or read from the
-    # installation. Null means the answer withheld nothing and every entry carries
-    # the versions somebody verified it on.
+    # installation. Null means the answer withheld nothing and every entry names the
+    # versions somebody verified it on.
     targetVersion: integer or null  # optional
     # How many components are true on the target version. Ones withheld for it are
     # in withheld, not here.
@@ -82,7 +82,7 @@ Answers with
         markup: string  # optional
         examples: [string]  # optional
         # Primary Sass source in the core checkout; null for a web component that
-        # carries its own styles.
+        # contains its own styles.
         sassPath: string or null
         # Every Sass source the component spans. A component can spread across
         # several files.
@@ -163,9 +163,9 @@ Answers with
         # covered version.
         verifiedOn: string
     # Custom elements the query named that a styleguide demo writes on the target
-    # version. An element carries its own position, so where one exists it is the
-    # way in and a class is the way round it. Only what a demo writes is here: the
-    # core declares many more and the rest are the backend's own.
+    # version. An element has its own position, so where one exists it is the way in
+    # and a class is the way round it. Only what a demo writes is here: the core
+    # declares many more and the rest are the backend's own.
     elements:
       - # The custom element the query named.
         tag: string
@@ -209,7 +209,7 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
 Answered
@@ -1006,7 +1006,7 @@ Called with:
                     {
                         "name": "panel",
                         "title": "Panels",
-                        "summary": "Collapsible titled container with header, body, footer. Type variants (feature, important, breaking, deprecation) carry semantic emphasis.",
+                        "summary": "Collapsible titled container with header, body, footer. Type variants (feature, important, breaking, deprecation) give semantic emphasis.",
                         "rootClass": "panel",
                         "sassPath": "Build/Sources/Sass/component/_panel.scss",
                         "sassPaths": [

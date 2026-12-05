@@ -35,8 +35,8 @@ here failed there, and nothing here said so.
 - `Schema::nullable()` is the one way to write a nullable field. It takes the
   schema and returns `anyOf` of that schema and `{"type": "null"}`. The
   description moves beside the `anyOf`, where it describes both branches.
-- An enum inside the branch drops its `null`. The `null` branch carries it, and
-  a string branch whose enum names `null` says one thing twice.
+- An enum inside the branch drops its `null`. The `null` branch has it, and a
+  string branch whose enum names `null` says one thing twice.
 - `ToolSurface` reads a field through its branch. The reference still prints
   `string or null`, and a nullable list now unfolds its entries where the type
   list had hidden them.

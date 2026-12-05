@@ -31,7 +31,7 @@ as before.
 
 - The deprecation checklist is complete. The branch-specific parts arrive as a
   procedure to run in the checkout rather than a list from one revision.
-- The commit message carries the deprecation shape and the right release line.
+- The commit message has the deprecation shape and the right release line.
 - Where the answer for `Classes/Updates/` is thin, the agent says so instead of
   inventing the conventions of an upgrade wizard.
 

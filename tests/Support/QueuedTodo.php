@@ -39,7 +39,7 @@ trait QueuedTodo
      * How many this case has queued, which is what keeps two of them apart.
      *
      * An id derives from the todo's subject (`D-DOC-061`), and two fixtures of
-     * one case have the same subject on the same day. The count stands in for
+     * one case have the same subject on the same day. The count takes the place of
      * what the repository has, the instant a card or a hand written todo comes
      * into being. It is per case, so a name is the same on every run.
      */
@@ -98,7 +98,7 @@ trait QueuedTodo
      * Empty rather than a copy of the real one. What these cases contain is what a
      * claim, a release and the order `todo:next` reads do to a queue. Every one
      * of them says which todos are in it first. A copy would make the case
-     * depend on what this checkout happens to carry, which is the dependency
+     * depend on what this checkout happens to have, which is the dependency
      * the fixtures exist to remove.
      */
     private function ownQueue(): string
@@ -122,7 +122,7 @@ trait QueuedTodo
     /**
      * One queued todo, behind whatever this case has already queued.
      *
-     * It is `low` and carries today's id, which is what puts it last. Below
+     * It is `low` and has today's id, which is what puts it last. Below
      * everything judged higher and behind the other `low` ones because they are
      * older. A case about the order says which priority and which day it needs
      * instead.
@@ -170,7 +170,7 @@ trait QueuedTodo
      *
      * `session` is the one the sightings come from, and a case about what comes
      * before the queue needs one to exist. It used to read whichever the
-     * repository carried, which made the case pass or fail on a directory it
+     * repository had, which made the case pass or fail on a directory it
      * was not about.
      *
      * A cadence in days needs the other two lines with it, because an

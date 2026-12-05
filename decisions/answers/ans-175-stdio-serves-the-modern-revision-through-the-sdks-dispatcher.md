@@ -67,7 +67,7 @@ a host that reads the extension there found no skills.
 
 ## Wrong if
 
-- An SDK release carries php-sdk#537. Then the class and the header switch in
+- An SDK release has php-sdk#537. Then the class and the header switch in
   `Factory` go, and `Entrypoint` takes the SDK's transport again.
   `aClientOpeningWithServerDiscoverIsServedTheModernRevision` then shows whether
   the release answers a notification with an error.

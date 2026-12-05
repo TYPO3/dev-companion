@@ -50,7 +50,7 @@ write somewhere else is not.
 - Several clients document a private per-project scope, so "one of eleven" is no
   longer the argument against a write there.
 - Somebody wants both, a shared entry for the team and a private one for their
-  own checkout. That is the choice the rejected argument would have carried.
+  own checkout. That is the choice the rejected argument would have given.
 
 ## Since then
 

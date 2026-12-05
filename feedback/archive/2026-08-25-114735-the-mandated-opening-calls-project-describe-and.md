@@ -13,7 +13,7 @@ directory: /home/benji/projects/typo3-cms
 Trimmed on 2026-08-27. The half asking that `typo3_test_run_guide`'s description
 carry the characters "runTests.sh" is answered: it has opened with
 "Build/Scripts/runTests.sh" since 2026-08-08, and the reading is in
-[`D-ANS-117`](../decisions/answers/ans-117-the-commit-draft-names-the-workflow-that-owns-the-commit.md).
+[`D-ANS-117`](../decisions/answers/ans-117-the-commit-draft-names-the-workflow-that-covers-the-commit.md).
 What is left is below.
 
 ## Observation

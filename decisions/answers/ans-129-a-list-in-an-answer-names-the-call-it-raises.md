@@ -15,7 +15,7 @@ that tool and the argument to pass. It does so beside the list rather than in a
 description nobody reads twice.**
 
 A caller reaches for a tool at a moment of doubt, and the moments that cost this
-server's callers most carried no doubt at all.
+server's callers most had no doubt at all.
 
 ## Evidence
 
@@ -39,13 +39,13 @@ server's callers most carried no doubt at all.
   tables an extension defines or extends, and `typo3_flexform_lookup` where it
   lists a bound structure. It does so in the text, which is what the caller
   reads, and in the field description, which is what a client keeps.
-- The sentence carries the argument. "This tool exists" is what a tool list
-  already says; what a caller in flow lacks is the call itself.
+- The sentence has the argument. "This tool exists" is what a tool list already
+  says; what a caller in flow lacks is the call itself.
 - One sentence per list rather than per entry, and the FlexForm one is a
   constant because two blocks list a bound structure.
 - Against a field in the schema that names the next call. It would be a required
   field on every path for a sentence that is the same every time. The two places
-  a caller reads are the ones that carry it instead.
+  a caller reads are the ones that have it instead.
 
 ## Assumed
 

@@ -14,7 +14,7 @@ testedBy:
 
 The report answers a checklist item, so it is the one place a session cannot
 pass by. The lookup's name there is what turns a surface into a call. A session
-disposes of a surface that lists only the half somebody already thought of from
+settles a surface that lists only the half somebody already thought of from
 whatever the reader brought with them. The documentation surface stood for two
 things and listed one, and every item under it was the changelog's.
 

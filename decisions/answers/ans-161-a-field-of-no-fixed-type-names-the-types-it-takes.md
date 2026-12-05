@@ -39,7 +39,7 @@ printed `object` for a field that never contains one.
 - `ToolSurface` prints every branch of an `anyOf`, so the reference says
   `string or number or boolean or null` where it said `object`.
 - `ToolContractTest::everyFieldSaysWhatItIs` walks both schemas of every tool
-  and fails by path on a field that carries a description alone.
+  and fails by path on a field that has a description alone.
 
 ## Assumed
 

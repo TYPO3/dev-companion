@@ -22,7 +22,7 @@ administrator's installation.
 - `feedback/2026-08-24-205113`, a review of Gerrit change 93079 in a core
   checkout. Four questions, all about resolved configuration.
   `LOG/writerConfiguration`, which caches `SYS/caching/cacheConfigurations` puts
-  in the `pages` group, which `SYS/passwordPolicies` entries carry a `generator`
+  in the `pages` group, which `SYS/passwordPolicies` entries have a `generator`
   key. And what `BE/passwordPolicy` and `FE/passwordPolicy` default to. A read
   of the shipped default file answered all four.
 - The session did not reject the tool. Its account is that
@@ -39,8 +39,8 @@ administrator's installation.
   returned ten `nextTools`, of which the two from the `audit` intent were
   `typo3_project_describe` and `typo3_extension_describe`.
 - The same tool already has a route for the neighbour shape. The `diagnosis`
-  intent has carried "`typo3_configuration_lookup`, for what this installation
-  has configured where the shipped default says otherwise" since `D-SKL-065`.
+  intent has named "`typo3_configuration_lookup`, for what this installation has
+  configured where the shipped default says otherwise" since `D-SKL-065`.
 - **The enumeration half of the feedback is already answered.** The probe reads
   the path with `ArrayUtility::getValueByPath`, which returns whatever sits at
   the path, subtree included. Read in `.checkouts/13.4` on 2026-08-26, where a
@@ -52,8 +52,8 @@ administrator's installation.
   as one of three subjects for it, which is the session's second question
   verbatim.
 - `skills/base.md` names the tool, in the paragraph **What each runtime lookup
-  adds after the extension answer**, which every published skill carries a copy
-  of. Its frame is the `typo3_extension_describe` call of step 2, a call a core
+  adds after the extension answer**, which every published skill has a copy of.
+  Its frame is the `typo3_extension_describe` call of step 2, a call a core
   patch review does not make. It stands before the diff has raised a question.
   The session read it there and reports it as read too early to bind.
 - The review checklist has no configuration surface.
@@ -105,5 +105,5 @@ administrator's installation.
   is not installed. Then the line belongs to the intent's project half rather
   than to the core reviews the feedback came from.
 - A session asks for a path above a leaf and reports that it got one value back.
-  Then the enumeration half was not answered and the tool owes the shape after
-  all.
+  Then the enumeration half was not answered and the tool must still give the
+  shape after all.

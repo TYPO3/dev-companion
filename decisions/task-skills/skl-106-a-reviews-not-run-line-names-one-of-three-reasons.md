@@ -32,19 +32,20 @@ reasons, and names that reason on its `Not run:` line.**
   `Not run:` line takes one of three reasons. The suite writes and has no
   report-only form, the user answered no, or no worktree stood with nobody to
   ask. The reasons are a closed list because a free reason gave the scope room.
-- A field in the guide that names what a review owes was the other lever. The
-  guide does not know that the caller reviews, so the field would repeat
-  `verifies`. The lever that remains is the sentence that contradicted it.
-- The suite entry carries `filesFromGit`. The guide reads the `.git` of the
-  checkout it serves. Where that names a gitdir outside the checkout, the entry
-  answers `verifies: false` with a line of its own. The axis is the gitdir, as
+- A field in the guide that names what a review still has to report was the
+  other lever. The guide does not know that the caller reviews, so the field
+  would repeat `verifies`. The lever that remains is the sentence that
+  contradicted it.
+- The suite entry has `filesFromGit`. The guide reads the `.git` of the checkout
+  it serves. Where that names a gitdir outside the checkout, the entry answers
+  `verifies: false` with a line of its own. The axis is the gitdir, as
   `D-ANS-154` has it.
 
 ## Assumed
 
 - That the review runs its suites in the checkout the server was started in.
   Where it runs them in another worktree, the mark answers for the wrong
-  directory, and the entry's own text still carries the condition.
+  directory, and the entry's own text still has the condition.
 
 ## Wrong if
 
@@ -59,8 +60,8 @@ reasons, and names that reason on its `Not run:` line.**
 The first **Wrong if** fired in the third `REVIEW-03` run of 2026-10-28. The
 session quoted the three reasons and skipped with a fourth. The second **Wrong
 if** fired: neither git-based cgl suite stood on its lines. The guide now lists
-the suites a report owes a line, which the second bullet of **Decided** rejected
-(`D-SKL-107`).
+the suites a report needs a line for, which the second bullet of **Decided**
+rejected (`D-SKL-107`).
 
 ## Revoked on 2026-10-28
 

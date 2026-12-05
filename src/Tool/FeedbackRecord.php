@@ -13,7 +13,7 @@ use TYPO3\DevCompanion\Result\ToolResult;
  * This server's only write: one markdown feedback per call, in its own
  * checkout, and it never touches one that exists.
  *
- * In its own checkout is the half that carries the weight. Nothing here reaches
+ * In its own checkout is the half that matters. Nothing here reaches
  * the TYPO3 installation the server reads, so this tool is not an exception to
  * the read-only posture. D-FBK-042, where a read of it as one is the recorded
  * mistake.
@@ -94,11 +94,11 @@ final class FeedbackRecord implements Tool
             'todo' => Schema::string('Path of the todo this feedback queued, relative to this server\'s own checkout. Every feedback arrives with one, so the report is on the board and does not wait for somebody to notice the file.'),
             'redacted' => Schema::listOf(
                 Schema::string(),
-                'What the channel removed before it wrote the feedback, one entry per value, with the field it stood in and the shape it had. Empty where it removed nothing, which is the ordinary case. Each removal stands in the file as a [redacted: ...] marker, so the report says of itself that it differs from the text you gave.',
+                'What the channel removed before it wrote the feedback, one entry per value, with the field it was in and the shape it had. Empty where it removed nothing, which is the ordinary case. Each removal is in the file as a [redacted: ...] marker, so the report says of itself that it differs from the text you gave.',
             ),
             'cut' => Schema::listOf(
                 Schema::string(),
-                'What the channel cut for length before it wrote the feedback, one entry per field, with the field and how much of it went. Empty where it cut nothing, which is the ordinary case. A cut field stands in the file as a [cut: ...] marker where it stops, so the report says of itself that it is short. A cut subject stands as the ... its title ends in, because a listing shows a marker inside a title.',
+                'What the channel cut for length before it wrote the feedback, one entry per field, with the field and how much of it went. Empty where it cut nothing, which is the ordinary case. A cut field is in the file as a [cut: ...] marker where it stops, so the report says of itself that it is short. A cut subject stands as the ... its title ends in, because a listing shows a marker inside a title.',
             ),
         ], ['file', 'path', 'todo', 'redacted', 'cut']);
     }
@@ -141,7 +141,7 @@ final class FeedbackRecord implements Tool
      * An altered report says so, or it stops as a report. That is the same
      * reason the marker in the file is visible rather than a silent
      * substitution. It is also the only moment anybody can still discuss the
-     * value. The session stands in the installation the value came from and
+     * value. The session works in the installation the value came from and
      * knows what it was. A reader of the archive three weeks later does not.
      *
      * @param array<int, string> $redacted
@@ -153,7 +153,7 @@ final class FeedbackRecord implements Tool
         }
 
         return "\n\n" . sprintf(
-            '%s taken out before it was written — %s. Each stands in the file as a `[redacted: ...]` marker, '
+            '%s taken out before it was written — %s. Each is in the file as a `[redacted: ...]` marker, '
             . 'so a reader can see that something was removed and come and ask. This checkout is committed and '
             . 'pushed, and a value the installation keeps secret would leave it that way: what a finding needs is '
             . 'the path and the shape of the value, never the value. Everything else was stored as you wrote it.',
@@ -180,9 +180,9 @@ final class FeedbackRecord implements Tool
         }
 
         return "\n\n" . sprintf(
-            '%s longer than a stored field and cut — %s. A cut field stands in the file as a `[cut: ...]` marker '
+            '%s longer than a stored field and cut — %s. A cut field is in the file as a `[cut: ...]` marker '
             . 'where it stops and a cut subject as the `...` its title ends in, so a reader can see the report is '
-            . 'short of what was written. Where what went carried the '
+            . 'short of what was written. Where the cut part contained the '
             . 'finding, it is worth recording again in fewer words: this answer is the last moment anything still '
             . 'has the rest of it.',
             count($cut) === 1 ? 'One field was' : sprintf('%d fields were', count($cut)),

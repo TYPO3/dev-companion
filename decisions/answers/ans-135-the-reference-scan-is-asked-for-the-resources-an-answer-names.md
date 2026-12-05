@@ -37,16 +37,16 @@ times include the console call, which is the larger part of what remains.
 
 ## Decided
 
-- `Labels::all()` carries `absolute` and `implicitReferences` per label and
-  resolves no reference.
+- `Labels::all()` has `absolute` and `implicitReferences` per label and resolves
+  no reference.
 - `LabelLookup::resourceDiagnostics()` asks `LabelReference::find()` for the
   resources it is about to report, once the query has matched and the limit has
   cut.
 
-What this buys is not the factor above but the shape of the cost. It grows with
+What this gives is not the factor above but the shape of the cost. It grows with
 the answer, which `limit` bounds, rather than with the installation, which
-nothing bounds. A project with a thousand XLF files pays what a stock
-installation pays.
+nothing bounds. A project with a thousand XLF files costs what a stock
+installation costs.
 
 ## Assumed
 
@@ -60,4 +60,4 @@ installation pays.
   saves goes with it.
 - The walk and the read become the cost rather than the containments: a project
   whose sources outgrow its label files. Then what has to go is the read of
-  every file, and a narrower resource set buys nothing more.
+  every file, and a narrower resource set gains nothing more.

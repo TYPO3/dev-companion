@@ -75,7 +75,7 @@ final class ToolNamingTest extends TestCase
                 self::assertNotContains(
                     $segment,
                     self::EMPTY_SEGMENTS,
-                    $name . ' carries "' . $segment . '", which separates it from nothing'
+                    $name . ' has "' . $segment . '", which separates it from nothing'
                 );
             }
         }
@@ -235,7 +235,7 @@ final class ToolNamingTest extends TestCase
     private function skillFiles(): array
     {
         // A skill is its SKILL.md and what that loads on demand, and nothing
-        // else the directory happens to carry.
+        // else the directory happens to have.
         $skills = Finder::create()->files()->in(dirname(__DIR__, 2) . '/skills')->depth(1)->name('SKILL.md');
         $references = Finder::create()->files()->in(dirname(__DIR__, 2) . '/skills')->depth(2)->path('references/')->name('*.md');
 

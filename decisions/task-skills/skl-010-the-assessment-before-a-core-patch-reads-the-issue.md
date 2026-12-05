@@ -53,7 +53,7 @@ the checkout the feedback came from.
 - The changelog route to the same fact misses. `typo3_changelog_lookup` with
   `cache busting resource ViewHelper` at version 13 matches nothing and says
   which words reach what. The entry's title names `versionNumberInFilename` and
-  its body carries the session's words
+  its body has the session's words
   ([`D-ANS-030`](../answers/ans-030-the-changelog-matcher-runs-over-the-title-it-prints.md)).
   The issue's relations are the route that works here, which is why the step is
   the Forge call rather than a changelog query.
@@ -67,16 +67,16 @@ the checkout the feedback came from.
 
 - The two calls go into the assessment step of `typo3-core-patch-development`,
   where the review skill already has them. A session reads them for what the
-  description does not carry: the status and target version as they stand today,
+  description does not have: the status and target version as they stand today,
   the relations, and the notes.
-- The session makes the Gerrit call before it writes code. Its cheapest outcome
-  is the one that cancels the work, and it costs one request.
-- Three assessment rungs the order does not carry come with them. A session
+- The session makes the Gerrit call before it writes code. Its least costly
+  outcome is the one that cancels the work, and it costs one request.
+- Three assessment rungs the order does not have come with them. A session
   checks a deferred decision against today's API before it treats its blocker as
-  still there. The argument that carries a bugfix is the same inconsistency
+  still there. The argument that supports a bugfix is the same inconsistency
   inside one version, which is what separates a defect from a wish. The session
   establishes the blast radius while it assesses, because it decides the change
-  type and what the entry owes.
+  type and what the entry needs.
 - **The venue is the skill and not `typo3_task_guide`, which is what the
   feedback asked for.** The guide answers one call and returns a checklist. A
   session has to read an order that decides what it commits to in sequence, and
@@ -103,7 +103,7 @@ the checkout the feedback came from.
   order exists to prevent.
 - `typo3_gerrit_lookup` answers `empty` on every issue a session takes on,
   because a core issue worth a fix is usually one nobody has pushed for. Then
-  the call buys nothing and `D-FBK-027` refuses it.
+  the call gains nothing and `D-FBK-027` refuses it.
 - The rungs read as a checklist and a session skips them as one. A skill that
   grows a sentence per feedback is no longer an order. The three added here are
   the first that came from a single report.
@@ -118,8 +118,8 @@ issue. The three rungs are paragraphs that close it rather than a reference
 beside it. A session reads a reference once and reads this in sequence.
 
 Two of the seven steps in the feedback are not in the change and neither is a
-slip. One was already carried in the skill's own words. The other is no fourth
-rung on purpose. This **Wrong if** says a skill that grows a sentence per
-feedback is no longer an order. What the tracker answer names is the author of
-each note rather than of the issue. A second session reporting an assessment
-formed on the reporter's standing is what would make it one.
+slip. One was already in the skill's own words. The other is no fourth rung on
+purpose. This **Wrong if** says a skill that grows a sentence per feedback is no
+longer an order. What the tracker answer names is the author of each note rather
+than of the issue. A second session reporting an assessment formed on the
+reporter's standing is what would make it one.

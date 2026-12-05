@@ -4,9 +4,9 @@ title: "A guide's checks describe the draft it returned"
 status: tested
 testedBy:
   - CommitMessageTest::aPlaceholderHandedBackIsStillAnUnansweredField
-  - CommitMessageTest::aTrailerTheDraftCarriesIsNotAlsoReportedAsMissing
+  - CommitMessageTest::aTrailerTheDraftHasIsNotAlsoReportedAsMissing
   - CommitMessageTest::neitherPlaceholderCouldBeReadAsAnAnswer
-  - CommitMessageTest::theDraftNeverCarriesAReleaseTheCallerDidNotName
+  - CommitMessageTest::theDraftNeverHasAReleaseTheCallerDidNotName
 ---
 
 # R-GUI-001 — A guide's checks describe the draft it returned
@@ -14,9 +14,9 @@ testedBy:
 **The checks a guide returns describe the draft it returns.**
 
 The checks never report a trailer the tool adds itself as absent. What the draft
-cannot know it carries as a placeholder rather than as a default. A placeholder
+cannot know it states as a placeholder rather than as a default. A placeholder
 handed back in a message to check is that same unanswered field, and the checks
-report it again. The returned draft still carries it, so the checks still name
+report it again. The returned draft still contains it, so the checks still name
 it.
 
 ## From

@@ -169,12 +169,12 @@ Answers with
     # Empty where sections was not passed, which is the whole orientation.
     withheld:
       - section: string
-        # What that part of the answer would have carried.
+        # What that part of the answer would have contained.
         carries: string
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
 Answered
@@ -234,15 +234,15 @@ Called with:
             Rules plus a working draft and a check, including 72-character body wrapping. workflow="project" serves the same conventions for a repository without Forge issues or release branches. The user-invoked prompt commit_message exposes the same guide.
             Tools: typo3_commit_message_guide, typo3_rule_lookup
             Source: typo3://guides/core/contribution/commit-messages (core)
-            ## How the comments and docblocks a patch carries have to read
-            Ten rules, each with a rejected sentence and its replacement: say what is, name who acts, one thought per sentence, and seven more. Whether a comment is owed at all is the codebase's own rule.
+            ## How the comments and docblocks in a patch have to read
+            Ten rules, each with a rejected sentence and its replacement: say what is, name who acts, one thought per sentence, and seven more. Whether a comment is needed at all is the codebase's own rule.
             Tools: typo3_rule_lookup, typo3_task_guide
             Source: typo3://guides/any/writing/the-prose-a-patch-carries (any)
-            ## The changelog entry a core patch owes: which type, which directory a backport goes into, and what checks the file
-            Curated prose, with the skeleton in the documentation-changelog hint: which of the four types a change owes, and which release directory the file goes in, keyed on the branches the patch reaches. It names the core's template and the command that writes the file.
+            ## The changelog entry a core patch needs: which type, which directory a backport goes into, and what checks the file
+            Curated prose, with the skeleton in the documentation-changelog hint: which of the four types a change needs, and which release directory the file goes in, keyed on the branches the patch reaches. It names the core's template and the command that writes the file.
             Tools: typo3_rule_lookup, typo3_hint_lookup
             Source: typo3://guides/core/contribution/changelog (core)
-            ## What a new core issue carries: the fields of a Bug, where the area comes from, who sets the target version, and the markup the description renders as
+            ## What a new core issue contains: the fields of a Bug, where the area comes from, who sets the target version, and the markup the description renders as
             Curated prose for writing a report: the trackers, the fields of a Bug, the order a report is written in, and the Textile markup the description renders as. typo3_issue_report_guide drafts and checks the issue and opens the filled-in form. Filing it needs an account and stays the caller's.
             Tools: typo3_issue_report_guide, typo3_rule_lookup, typo3_forge_lookup
             Source: typo3://guides/core/contribution/reporting-an-issue (core)
@@ -278,7 +278,7 @@ Called with:
             Where the styleguide lives per major, what its listing settles, and the two ways a demo is misread: an example does not mark its required parts, and the classes in its template are not the whole component.
             Tools: typo3_rule_lookup, typo3_component_lookup
             Source: typo3://guides/any/backend/using-the-styleguide (any)
-            ## Which route a package's own CSS or JavaScript takes into a page, and what proves it still carries
+            ## Which route a package's own CSS or JavaScript takes into a page, and what proves it still arrives
             Every route a package's CSS or JavaScript takes into a page, with its check: the backend import map, PageRenderer calls, TypoScript includeCSS, the AssetCollector, and the later ViewHelpers. It ends with what to do after a rebuild renamed or dropped a file.
             Tools: typo3_rule_lookup, typo3_hint_lookup
             Source: typo3://guides/any/assets/how-an-asset-reaches-a-page (any)
@@ -314,7 +314,7 @@ Called with:
             How the pages to capture are chosen from the content that exists, why the baseline is captured twice, which cache keeps the old compiled Fluid, and how the diffs are read. It requests nothing and flushes nothing.
             Tools: typo3_rule_lookup, typo3_record_lookup
             Source: typo3://guides/any/testing/proving-a-rendering-held (any)
-            ## Reporting a security defect in TYPO3: who receives it, what the report carries, and what is not done with it in the meantime
+            ## Reporting a security defect in TYPO3: who receives it, what the report contains, and what is not done with it in the meantime
             TYPO3's published policy, from SECURITY.md and the security team's pages, for the core and for extensions alike. It rates no finding.
             Tools: typo3_rule_lookup
             Source: typo3://guides/any/security/reporting-a-vulnerability (any)
@@ -330,7 +330,7 @@ Called with:
             The skills this server publishes, one resource per workflow: the order of the steps, with the lookup that answers each fact. bin/typo3-dev-companion install writes the same files into the client's own skills directory.
             Tools: typo3_task_guide
             Source: typo3://skill/typo3-backend-module-development/SKILL.md, typo3://skill/typo3-content-element-development/SKILL.md, typo3://skill/typo3-development-installation/SKILL.md, typo3://skill/typo3-distribution-content/SKILL.md, typo3://skill/typo3-extension-documentation/SKILL.md, typo3://skill/typo3-extension-health/SKILL.md, typo3://skill/typo3-extension-patch-review/SKILL.md, typo3://skill/typo3-extension-asset-build/SKILL.md, typo3://skill/typo3-extension-testing/SKILL.md, typo3://skill/typo3-extension-upgrade/SKILL.md, typo3://skill/typo3-sitepackage-development/SKILL.md (any)
-            ## The core's own task workflows: saying what an open issue still claims, getting a patch under review into a checkout, writing a patch and carrying it to review, and reviewing somebody else's patch set
+            ## The core's own task workflows: saying what an open issue still claims, getting a patch under review into a checkout, writing a patch and taking it to review, and reviewing somebody else's patch set
             The same shape, with steps that stop at the core repository: the Forge issue, the patch set ref, runTests.sh, the changelog entry and the Gerrit push. A triage writes a verdict only, and a checkout stops at conflicts the patch does not decide.
             Tools: typo3_task_guide
             Source: typo3://skill/typo3-core-issue-triage/SKILL.md, typo3://skill/typo3-core-patch-checkout/SKILL.md, typo3://skill/typo3-core-patch-development/SKILL.md, typo3://skill/typo3-core-patch-review/SKILL.md (core)
@@ -367,13 +367,13 @@ Called with:
             Tools: typo3_snapshot_scope
             Source: knowledge/catalog/meta.json (any)
             ## What the installation you are working in supplies: backend component contracts, labels, icons, backend modules, Fluid namespaces, effective configuration, the columns TYPO3 derives for a table beside what its database has, the services its container assembles, and the data structure one of its flex fields resolves to
-            Answered by that installation, across its active packages, project extensions included. Its console answers where a command exists. Where none does, or where the command carries less, TYPO3 boots in a subprocess and its container answers. Package files answer where neither works. Label reuse is limited to the XLF resource of the consuming code. Every answer names its source.
+            Answered by that installation, across its active packages, project extensions included. Its console answers where a command exists. Where none does, or where the command returns less, TYPO3 boots in a subprocess and its container answers. Package files answer where neither works. Label reuse is limited to the XLF resource of the consuming code. Every answer names its source.
             Tools: typo3_component_lookup, typo3_label_lookup, typo3_icon_lookup, typo3_backend_module_lookup, typo3_fluid_namespace_list, typo3_configuration_lookup, typo3_schema_lookup, typo3_service_lookup, typo3_flexform_lookup
             Source: the discovered TYPO3 installation — read from the installation being worked in, not from a bundled snapshot. (any)
             ## What is in a table of one of this project's own extensions
             The rows and their counts: per page, live, hidden or deleted, with uid, label, timestamps and flags, narrowed by exact values. Only the tables of this project's own extensions are read. Every answer says it used the shell user's database access, not a backend user's permissions.
             Tools: typo3_record_lookup
-            Source: the discovered installation, booted, with one grouped count and one row read against its database. What a row carries is fixed here rather than composed by the caller. (project)
+            Source: the discovered installation, booted, with one grouped count and one row read against its database. What a row contains is fixed here rather than composed by the caller. (project)
             ## The project around the installation: its extensions, its sites and their sets, its own commands, the environment it declares and what that environment runs by itself, and what one of those extensions registers
             Read from the repository's files — composer.json, package.json, config/sites, .github/workflows and .ddev — so it answers on a fresh clone. It states the declared commands, the PHP and Node versions each place declares, and the DDEV hooks and pull recipes. Per extension: its tables, content elements, modules, icons, site sets, services, middlewares and Fluid namespaces. It describes and does not rate.
             Tools: typo3_project_describe, typo3_extension_describe
@@ -394,7 +394,7 @@ Called with:
             - TYPO3 v13 (13.4, lts)
             - TYPO3 v14 (14.3, lts)
             - TYPO3 v15 (main, development)
-            A statement that is not true on all of them carries the range it is true on. Pass targetVersion to have the ones that do not apply left out; without it, the version of the installation being read decides, and where there is none nothing is filtered.
+            A statement that is not true on all of them states the range it is true on. Pass targetVersion to have the ones that do not apply left out; without it, the version of the installation being read decides, and where there is none nothing is filtered.
 
             Deliberately not covered — and this list is the boundary: a subject that is not on it is in scope, so a thin answer to it is a gap in the knowledge base rather than a limit of it. Record one with typo3_feedback_record instead of going elsewhere.
             ## Your git state: changed files, branch, working tree, commit message, history
@@ -412,7 +412,7 @@ Called with:
             ## Whether an uncatalogued component or CSS class exists on your branch
             The searchable index is a curated subset, not every class in backend.css. Without an installation, the curated entries fall back to one pinned core snapshot.
             Instead: The component answer names its source and the snapshot revision. Inspect the installed backend CSS or the target checkout for a class outside the index.
-            ## Gerrit beyond what an anonymous read answers: the hunks of a patch set, a draft comment nobody published, what CI did beyond the line its bot posted, and anything a private change carries
+            ## Gerrit beyond what an anonymous read answers: the hunks of a patch set, a draft comment nobody published, what CI did beyond the line its bot posted, and anything a private change contains
             The review API is read without a credential, so drafts and private changes are out of reach. The hunks are read in the checkout, not over the API. Nothing here writes to Gerrit.
             Instead: typo3_gerrit_lookup answers the change, its patch set, paths, votes, comments and fetch ref. Voting, commenting and uploading stay yours, and typo3://guides/core/contribution/gerrit-workflow covers them.
             ## What someone else's extension does: the API, the options and the documentation of a package the core does not ship
@@ -436,7 +436,7 @@ Called with:
             - Taking a Forge issue on, before believing what it describes → typo3_forge_lookup for the issue and its comments, again with query in its own words for duplicates, then typo3_gerrit_lookup with the number for an existing patch
             - Before writing a patch for a file, or asking whether a fix was attempted before → typo3_gerrit_lookup with path, and open for the changes under review, then with query in the words of a commit message
             - Starting a review session without a change in hand: the oldest, the small, the nearly voted, mine, or the ones I voted on → typo3_gerrit_lookup with backlog "oldest" or "stale" and its filters, then with change for the one picked
-            - Asking which branches carry the fix a commit hash names → typo3_gerrit_lookup with commit: the change, its backports by Change-Id, and the branches each Releases: trailer claims
+            - Asking which branches contain the fix a commit hash names → typo3_gerrit_lookup with commit: the change, its backports by Change-Id, and the branches each Releases: trailer claims
             - Reviewing a TYPO3 core patch rather than a project or an extension → typo3_gerrit_lookup for the change, typo3_rule_lookup per obligation, typo3_changelog_lookup for precedent, typo3_test_run_guide with the paths, then typo3_commit_message_guide with workflow="core"
             - Settling a finding on what a rendering contains rather than on a diff: TypoScript defaults, lib.parseFunc, or a PHP change to the request pipeline, an error handler or a page renderer caller → typo3_rule_lookup with documentId="core/testing/proving-a-rendering"
             - Settling a finding on what a change costs at runtime → typo3_rule_lookup with documentId="core/testing/timing-a-code-path"
@@ -508,7 +508,7 @@ Called with:
 
             {
                 "purpose": "A development companion for coding agents working with TYPO3, for three audiences: the core contributor, the extension author and the site developer. It establishes the project and installation the agent works in, supplies current, version-bound TYPO3 knowledge, and hands task workflows to the skills that own them. A scope answer describes what is present and does not treat it as correct. The server also answers what is registered in the installation it was started in. Where that installation does not boot or does not exist, the bundled knowledge and the installed packages answer, and the answer says which. Every answer says which TYPO3 versions it applies to and which kind of work it belongs to.",
-                "instructions": "Start every task with typo3_project_describe. It answers the TYPO3 version, the project's own extensions, its sites, and the commands the repository declares. A check you recommend that the repository does not declare is a wrong answer however sensible it sounds. Then call typo3_task_guide for the workflow the task belongs to. Call it again at the first test, check, commit or shipped file the task did not name. Not every task ends in a patch. It also answers a triage of the backlog, whether a report still reproduces, and what a fix costs. What changed, which branch you are on, whether a path still exists, and how the core implements something are yours to read in the checkout.\n\nWhat to call for what:\n- backend markup or a CSS class: typo3_component_lookup with the targetVersion\n- a backend icon identifier: typo3_icon_lookup\n- a label, added or reworded: typo3_label_lookup with the XLF resource the code at hand uses; a match elsewhere is not reusable\n- what a version broke, deprecated or added, on a major you have not built on lately: typo3_changelog_lookup\n- the commit message, yours as much as the core's, and its branches: typo3_commit_message_guide\n- the whole procedure, not one fact out of it: typo3_rule_lookup with a documentId typo3_project_describe lists\n\nActivate the typo3-* skill that covers the task: it makes these calls.\n\ntargetVersion or the version the server read filters the answers, and a statement that is not true on every covered line carries its range.\n\nQuery this server in English whatever language you speak with the user. Its match is lexical, so a query in another language reaches only the loanwords. Translate the subject before you call, and the answer back.\n\ntypo3_server_scope says what it covers, by which tool, and which installation it reads.",
+                "instructions": "Start every task with typo3_project_describe. It answers the TYPO3 version, the project's own extensions, its sites, and the commands the repository declares. A check you recommend that the repository does not declare is a wrong answer however sensible it sounds. Then call typo3_task_guide for the workflow the task belongs to. Call it again at the first test, check, commit or shipped file the task did not name. Not every task ends in a patch. It also answers a triage of the backlog, whether a report still reproduces, and what a fix costs. What changed, which branch you are on, whether a path still exists, and how the core implements something are yours to read in the checkout.\n\nWhat to call for what:\n- backend markup or a CSS class: typo3_component_lookup with the targetVersion\n- a backend icon identifier: typo3_icon_lookup\n- a label, added or reworded: typo3_label_lookup with the XLF resource the code at hand uses; a match elsewhere is not reusable\n- what a version broke, deprecated or added, on a major you have not built on lately: typo3_changelog_lookup\n- the commit message, yours as much as the core's, and its branches: typo3_commit_message_guide\n- the whole procedure, not one fact out of it: typo3_rule_lookup with a documentId typo3_project_describe lists\n\nActivate the typo3-* skill that covers the task: it makes these calls.\n\ntargetVersion or the version the server read filters the answers, and a statement that is not true on every covered line states its range.\n\nQuery this server in English whatever language you speak with the user. Its match is lexical, so a query in another language reaches only the loanwords. Translate the subject before you call, and the answer back.\n\ntypo3_server_scope says what it covers, by which tool, and which installation it reads.",
                 "covers": [
                     {
                         "topic": "Contribution rules and review readiness",
@@ -577,8 +577,8 @@ Called with:
                         "scope": "core"
                     },
                     {
-                        "topic": "How the comments and docblocks a patch carries have to read",
-                        "depth": "Ten rules, each with a rejected sentence and its replacement: say what is, name who acts, one thought per sentence, and seven more. Whether a comment is owed at all is the codebase's own rule.",
+                        "topic": "How the comments and docblocks in a patch have to read",
+                        "depth": "Ten rules, each with a rejected sentence and its replacement: say what is, name who acts, one thought per sentence, and seven more. Whether a comment is needed at all is the codebase's own rule.",
                         "tools": [
                             "typo3_rule_lookup",
                             "typo3_task_guide"
@@ -587,8 +587,8 @@ Called with:
                         "scope": "any"
                     },
                     {
-                        "topic": "The changelog entry a core patch owes: which type, which directory a backport goes into, and what checks the file",
-                        "depth": "Curated prose, with the skeleton in the documentation-changelog hint: which of the four types a change owes, and which release directory the file goes in, keyed on the branches the patch reaches. It names the core's template and the command that writes the file.",
+                        "topic": "The changelog entry a core patch needs: which type, which directory a backport goes into, and what checks the file",
+                        "depth": "Curated prose, with the skeleton in the documentation-changelog hint: which of the four types a change needs, and which release directory the file goes in, keyed on the branches the patch reaches. It names the core's template and the command that writes the file.",
                         "tools": [
                             "typo3_rule_lookup",
                             "typo3_hint_lookup"
@@ -597,7 +597,7 @@ Called with:
                         "scope": "core"
                     },
                     {
-                        "topic": "What a new core issue carries: the fields of a Bug, where the area comes from, who sets the target version, and the markup the description renders as",
+                        "topic": "What a new core issue contains: the fields of a Bug, where the area comes from, who sets the target version, and the markup the description renders as",
                         "depth": "Curated prose for writing a report: the trackers, the fields of a Bug, the order a report is written in, and the Textile markup the description renders as. typo3_issue_report_guide drafts and checks the issue and opens the filled-in form. Filing it needs an account and stays the caller's.",
                         "tools": [
                             "typo3_issue_report_guide",
@@ -688,7 +688,7 @@ Called with:
                         "scope": "any"
                     },
                     {
-                        "topic": "Which route a package's own CSS or JavaScript takes into a page, and what proves it still carries",
+                        "topic": "Which route a package's own CSS or JavaScript takes into a page, and what proves it still arrives",
                         "depth": "Every route a package's CSS or JavaScript takes into a page, with its check: the backend import map, PageRenderer calls, TypoScript includeCSS, the AssetCollector, and the later ViewHelpers. It ends with what to do after a rebuild renamed or dropped a file.",
                         "tools": [
                             "typo3_rule_lookup",
@@ -778,7 +778,7 @@ Called with:
                         "scope": "any"
                     },
                     {
-                        "topic": "Reporting a security defect in TYPO3: who receives it, what the report carries, and what is not done with it in the meantime",
+                        "topic": "Reporting a security defect in TYPO3: who receives it, what the report contains, and what is not done with it in the meantime",
                         "depth": "TYPO3's published policy, from SECURITY.md and the security team's pages, for the core and for extensions alike. It rates no finding.",
                         "tools": [
                             "typo3_rule_lookup"
@@ -815,7 +815,7 @@ Called with:
                         "scope": "any"
                     },
                     {
-                        "topic": "The core's own task workflows: saying what an open issue still claims, getting a patch under review into a checkout, writing a patch and carrying it to review, and reviewing somebody else's patch set",
+                        "topic": "The core's own task workflows: saying what an open issue still claims, getting a patch under review into a checkout, writing a patch and taking it to review, and reviewing somebody else's patch set",
                         "depth": "The same shape, with steps that stop at the core repository: the Forge issue, the patch set ref, runTests.sh, the changelog entry and the Gerrit push. A triage writes a verdict only, and a checkout stops at conflicts the patch does not decide.",
                         "tools": [
                             "typo3_task_guide"
@@ -898,7 +898,7 @@ Called with:
                     },
                     {
                         "topic": "What the installation you are working in supplies: backend component contracts, labels, icons, backend modules, Fluid namespaces, effective configuration, the columns TYPO3 derives for a table beside what its database has, the services its container assembles, and the data structure one of its flex fields resolves to",
-                        "depth": "Answered by that installation, across its active packages, project extensions included. Its console answers where a command exists. Where none does, or where the command carries less, TYPO3 boots in a subprocess and its container answers. Package files answer where neither works. Label reuse is limited to the XLF resource of the consuming code. Every answer names its source.",
+                        "depth": "Answered by that installation, across its active packages, project extensions included. Its console answers where a command exists. Where none does, or where the command returns less, TYPO3 boots in a subprocess and its container answers. Package files answer where neither works. Label reuse is limited to the XLF resource of the consuming code. Every answer names its source.",
                         "tools": [
                             "typo3_component_lookup",
                             "typo3_label_lookup",
@@ -919,7 +919,7 @@ Called with:
                         "tools": [
                             "typo3_record_lookup"
                         ],
-                        "source": "the discovered installation, booted, with one grouped count and one row read against its database. What a row carries is fixed here rather than composed by the caller.",
+                        "source": "the discovered installation, booted, with one grouped count and one row read against its database. What a row contains is fixed here rather than composed by the caller.",
                         "scope": "project"
                     },
                     {
@@ -978,7 +978,7 @@ Called with:
                         "instead": "The component answer names its source and the snapshot revision. Inspect the installed backend CSS or the target checkout for a class outside the index."
                     },
                     {
-                        "topic": "Gerrit beyond what an anonymous read answers: the hunks of a patch set, a draft comment nobody published, what CI did beyond the line its bot posted, and anything a private change carries",
+                        "topic": "Gerrit beyond what an anonymous read answers: the hunks of a patch set, a draft comment nobody published, what CI did beyond the line its bot posted, and anything a private change contains",
                         "why": "The review API is read without a credential, so drafts and private changes are out of reach. The hunks are read in the checkout, not over the API. Nothing here writes to Gerrit.",
                         "instead": "typo3_gerrit_lookup answers the change, its patch set, paths, votes, comments and fetch ref. Voting, commenting and uploading stay yours, and typo3://guides/core/contribution/gerrit-workflow covers them."
                     },
@@ -1059,7 +1059,7 @@ Called with:
                         "call": "typo3_gerrit_lookup with backlog \"oldest\" or \"stale\" and its filters, then with change for the one picked"
                     },
                     {
-                        "when": "Asking which branches carry the fix a commit hash names",
+                        "when": "Asking which branches contain the fix a commit hash names",
                         "call": "typo3_gerrit_lookup with commit: the change, its backports by Change-Id, and the branches each Releases: trailer claims"
                     },
                     {
@@ -1398,7 +1398,7 @@ Called with:
 
             {
                 "purpose": "A development companion for coding agents working with TYPO3, for three audiences: the core contributor, the extension author and the site developer. It establishes the project and installation the agent works in, supplies current, version-bound TYPO3 knowledge, and hands task workflows to the skills that own them. A scope answer describes what is present and does not treat it as correct. The server also answers what is registered in the installation it was started in. Where that installation does not boot or does not exist, the bundled knowledge and the installed packages answer, and the answer says which. Every answer says which TYPO3 versions it applies to and which kind of work it belongs to.",
-                "instructions": "Start every task with typo3_project_describe. It answers the TYPO3 version, the project's own extensions, its sites, and the commands the repository declares. A check you recommend that the repository does not declare is a wrong answer however sensible it sounds. Then call typo3_task_guide for the workflow the task belongs to. Call it again at the first test, check, commit or shipped file the task did not name. Not every task ends in a patch. It also answers a triage of the backlog, whether a report still reproduces, and what a fix costs. What changed, which branch you are on, whether a path still exists, and how the core implements something are yours to read in the checkout.\n\nWhat to call for what:\n- backend markup or a CSS class: typo3_component_lookup with the targetVersion\n- a backend icon identifier: typo3_icon_lookup\n- a label, added or reworded: typo3_label_lookup with the XLF resource the code at hand uses; a match elsewhere is not reusable\n- what a version broke, deprecated or added, on a major you have not built on lately: typo3_changelog_lookup\n- the commit message, yours as much as the core's, and its branches: typo3_commit_message_guide\n- the whole procedure, not one fact out of it: typo3_rule_lookup with a documentId typo3_project_describe lists\n\nActivate the typo3-* skill that covers the task: it makes these calls.\n\ntargetVersion or the version the server read filters the answers, and a statement that is not true on every covered line carries its range.\n\nQuery this server in English whatever language you speak with the user. Its match is lexical, so a query in another language reaches only the loanwords. Translate the subject before you call, and the answer back.\n\ntypo3_server_scope says what it covers, by which tool, and which installation it reads.",
+                "instructions": "Start every task with typo3_project_describe. It answers the TYPO3 version, the project's own extensions, its sites, and the commands the repository declares. A check you recommend that the repository does not declare is a wrong answer however sensible it sounds. Then call typo3_task_guide for the workflow the task belongs to. Call it again at the first test, check, commit or shipped file the task did not name. Not every task ends in a patch. It also answers a triage of the backlog, whether a report still reproduces, and what a fix costs. What changed, which branch you are on, whether a path still exists, and how the core implements something are yours to read in the checkout.\n\nWhat to call for what:\n- backend markup or a CSS class: typo3_component_lookup with the targetVersion\n- a backend icon identifier: typo3_icon_lookup\n- a label, added or reworded: typo3_label_lookup with the XLF resource the code at hand uses; a match elsewhere is not reusable\n- what a version broke, deprecated or added, on a major you have not built on lately: typo3_changelog_lookup\n- the commit message, yours as much as the core's, and its branches: typo3_commit_message_guide\n- the whole procedure, not one fact out of it: typo3_rule_lookup with a documentId typo3_project_describe lists\n\nActivate the typo3-* skill that covers the task: it makes these calls.\n\ntargetVersion or the version the server read filters the answers, and a statement that is not true on every covered line states its range.\n\nQuery this server in English whatever language you speak with the user. Its match is lexical, so a query in another language reaches only the loanwords. Translate the subject before you call, and the answer back.\n\ntypo3_server_scope says what it covers, by which tool, and which installation it reads.",
                 "excludedTools": {
                     "names": [],
                     "ignored": [],

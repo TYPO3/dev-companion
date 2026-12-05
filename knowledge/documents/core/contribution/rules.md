@@ -1,6 +1,6 @@
 ---
 description: >-
-  The rules a reviewer judges a core patch by: what one change contains, which tests it owes, and what a reviewer looks at.
+  The rules a reviewer judges a core patch by: what one change contains, which tests it needs, and what a reviewer looks at.
 whenToUse: >-
   Before you write or review a patch to the TYPO3 core, to know what makes it ready to merge.
 hints: []
@@ -58,24 +58,24 @@ policy.
 ## Documentation
 
 - A patch changes documentation in two repositories, and only one of them is the
-  core. The core carries the changelog and the manuals of the system extensions,
-  below `typo3/sysext/<extension>/Documentation/`. A change to what one of those
-  extensions does carries its manual pages in the same patch.
+  core. The core contains the changelog and the manuals of the system
+  extensions, below `typo3/sysext/<extension>/Documentation/`. A change to what
+  one of those extensions does includes its manual pages in the same patch.
 - The manuals that document the framework itself are not in the core repository.
   Those are TYPO3 Explained, TypoScript Explained, the TCA Reference and the
   Fluid ViewHelper Reference. The TYPO3-Documentation GitHub organisation
   maintains them, and a pull request there changes them, never the patch.
 - For those manuals, the patch supplies the changelog entry.
   `Documentation/Changelog/Howto.rst` names the documentation team as one of the
-  readers the changelog exists for. It points at the workflow that carries the
-  entries over. Without an entry, the documentation team does not learn of the
-  change.
+  readers the changelog exists for. It points at the workflow that copies the
+  entries into those manuals. Without an entry, the documentation team does not
+  learn of the change.
 - So a page outside the core repository does not free the patch from a
   documentation change. The change becomes a follow-up in that other repository.
   A review that finds the page the patch makes false names it, so somebody can
   make that change.
 - A bug fix that makes a documented sentence false is not the casual one that
-  owes no entry. The casual bug fix is the one nothing outside the code has to
+  needs no entry. The casual bug fix is the one nothing outside the code has to
   learn about. For such a fix, use `Important`, because the other three types
   cannot reach a release line.
 

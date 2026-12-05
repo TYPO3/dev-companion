@@ -76,7 +76,7 @@ final class ProseCheck
         // STE's voice and verb rules, as upper bounds: "is read" can be an
         // adjective, and a regex cannot tell. Per file, so a sweep has its
         // worklist — `D-DOC-070`.
-        foreach (['passive' => 'carry a passive form', 'ing' => 'carry an -ing form of a verb'] as $key => $what) {
+        foreach (['passive' => 'contain a passive form', 'ing' => 'contain an -ing form of a verb'] as $key => $what) {
             usort($measured, static fn(array $a, array $b): int => $b[$key] <=> $a[$key]);
             Voice::heading($output, sprintf(
                 'At most %d of %d sentences %s',
@@ -91,8 +91,8 @@ final class ProseCheck
 
         // The other half, and the one nothing counted: what a client gets at
         // connect. It stands beside the corpus rather than folded into it,
-        // because the number a reader wants here is the weight — a caller pays
-        // for all of it before it has asked anything — and not which of 578
+        // because the number a reader wants here is the weight — a caller spends
+        // tokens on all of it before it has asked anything — and not which of 578
         // markdown files is worst.
         $payload = Prose::payloadOverTheMeasure();
         Voice::heading($output, sprintf(
@@ -158,7 +158,7 @@ final class ProseCheck
         $titles = Prose::titles();
         $joined = array_values(array_filter($titles, static fn(array $title): bool => $title['joined']));
         Voice::heading($output, sprintf(
-            '%d titles carry more than one thing, %d of them joining two claims outright',
+            '%d titles state more than one thing, %d of them joining two claims outright',
             count($titles),
             count($joined),
         ));

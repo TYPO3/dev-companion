@@ -12,12 +12,12 @@ typo3_rule_lookup with documentId "core/contribution/changelog". Answers "what
 did this version deprecate", "what changed about X", "which release introduced
 Y". This is the first stop when you build on a major you have not built on
 recently. What separates a current answer from a two-major-old one stands here
-and almost nowhere else. A deprecation carries the version it stops to work in
+and almost nowhere else. A deprecation names the version it stops to work in
 where the entry states one, and the rule that answers the rest beside it. The
 tool reads the entries from docs.typo3.org, which renders them after every
 merge. So a version you have not installed and a change merged today are both in
 reach. Where docs.typo3.org does not answer, it reads the core package on disk.
-An entry has to carry every word of the query; narrow further with type and
+An entry has to contain every word of the query; narrow further with type and
 version. A version and a type with the query omitted list whole under a raised
 limit. That is the deprecation sweep of one major in a single call. A method or
 class you found in the code is a query of its own. An identifier reaches the
@@ -40,17 +40,18 @@ Takes
 
 .. code-block:: yaml
 
-    # Words the entry has to carry, matched against its file name and the words that
-    # name spells. Where no entry carries all of them by name, the search reads the
-    # title inside the file as well. That reaches a method name the file name leaves
-    # out. A class, method or constant name reaches the entries that write it in
-    # their text. So you ask for a removed API by the identifier you have, in any
-    # spelling: bare, qualified by its class, or fully qualified. The issue number
-    # is among the words a file name carries. So a deprecation's own number reaches
-    # every entry filed under it, the Feature that announced the replacement with
-    # its release version among them. When nothing carries all of them there either,
-    # the answer names the largest part of the query that does reach entries. That
-    # is what to ask again with. Omit to list a version or a type as a whole.
+    # Words the entry has to contain, matched against its file name and the words
+    # that name spells. Where no entry contains all of them by name, the search
+    # reads the title inside the file as well. That reaches a method name the file
+    # name leaves out. A class, method or constant name reaches the entries that
+    # write it in their text. So you ask for a removed API by the identifier you
+    # have, in any spelling: bare, qualified by its class, or fully qualified. The
+    # issue number is among the words of a file name. So a deprecation's own number
+    # reaches every entry filed under it, the Feature that announced the replacement
+    # with its release version among them. When nothing contains all of them there
+    # either, the answer names the largest part of the query that does reach
+    # entries. That is what to ask again with. Omit to list a version or a type as a
+    # whole.
     query: string  # optional
     # One of: breaking, deprecation, feature, important. Restrict to one kind of
     # change. Breaking and deprecation are what affects code you have.
@@ -61,21 +62,21 @@ Takes
     # The same as version, under the word the other tools take. Where a call passes
     # both, version answers.
     targetVersion: string  # optional
-    # Leave out the entries that carry any of these index tags. A package that ships
-    # no PHP sweeps with PHP-API here, because those entries are about calls it
-    # cannot make.
+    # Leave out the entries with any of these index tags. A package that ships no
+    # PHP sweeps with PHP-API here, because those entries are about calls it cannot
+    # make.
     excludeTags: [string]  # optional
-    # Restrict to entries that carry any of these index tags, together with tag
-    # where both are passed. A package sweeps the major once with the kinds of file
-    # it ships, for example TypoScript, TSConfig, Fluid, YAML and Frontend, rather
-    # than reads every entry.
+    # Restrict to entries with any of these index tags, together with tag where both
+    # are passed. A package sweeps the major once with the kinds of file it ships,
+    # for example TypoScript, TSConfig, Fluid, YAML and Frontend, rather than reads
+    # every entry.
     tags: [string]  # optional
     # Restrict to entries with this index tag. "ext:form" is the system extension a
     # change is in. "FullyScanned" or "NotScanned" is what the Extension Scanner has
     # a matcher for. "PHP-API", "TCA", "Backend" and "Frontend" are the surface.
     # This bounds one question inside a version and a type. The sweep of a major
     # does not need it. That version and type come back whole under a raised limit,
-    # and every entry carries its own tags to read by. The changelog says nothing
+    # and every entry lists its own tags to read by. The changelog says nothing
     # about which third-party extension a change affects, so an extension key of
     # your own matches no tag.
     tag: string  # optional
@@ -97,15 +98,15 @@ Answers with
 .. code-block:: yaml
 
     query: string
-    # Entries that carry every word of the query and the tag, before the limit.
+    # Entries that contain every word of the query and the tag, before the limit.
     matchCount: integer  # optional
     # Where the query matched. "name" is the entry names. "body" is where no name
-    # carried it and the inside of the file did. That is the title as the file
+    # contained it and the inside of the file did. That is the title as the file
     # states it, or an identifier the text writes. A body match can name the
     # identifier and not be about it, so read the title of each. Returned where the
-    # answer carries entries.
+    # answer contains entries.
     matchedIn: string  # optional
-    # Every index tag the entries of this version and type carry, with the ones
+    # Every index tag the entries of this version and type have, with the ones
     # already filtered by among them. Returned where the call named a tag, so you
     # replace a tag that matched nothing with one that exists.
     tags: [string]  # optional
@@ -126,7 +127,7 @@ Answers with
         # An issue number can reach several, a Breaking and the Feature beside it.
         name: string
         # What to write instead, as the entry's own Migration section states it,
-        # code blocks included. Carried where the call reached one entry: by its
+        # code blocks included. Returned where the call reached one entry: by its
         # name, or by any query that matched one. A sweep of seventy-five is a list
         # of titles and not seventy-five migrations. Empty on every entry of a
         # longer answer, and on an entry whose file states no migration.
@@ -159,8 +160,8 @@ Answers with
     filesRead: integer  # optional
     # What each word of the query reaches on its own, inside the version and the
     # type the call named. A word at 0 is the one that emptied the answer: a
-    # misspelt word, or nothing here carries its name. Returned on a miss that
-    # carried words. These are counts and not a query; termSubsets is what you ask
+    # misspelt word, or nothing here contains its name. Returned on a miss that
+    # named words. These are counts and not a query; termSubsets is what you ask
     # outright.
     termCounts:  # optional
       - # The word, lowercased as the search used it.
@@ -182,11 +183,11 @@ Answers with
     termSubsets:  # optional
       - # Words of the query, as a query to ask again with.
         terms: [string]
-        # Entries that carry every word of this subset, inside the same version and
-        # type.
+        # Entries that contain every word of this subset, inside the same version
+        # and type.
         matchCount: integer
     # When a deprecation stops to work where the entry itself does not say. Returned
-    # where the answer carries a deprecation.
+    # where the answer contains a deprecation.
     removalRule: string  # optional
     # The versions this installation ships changelog entries for, newest first.
     # Empty where no installation was found.
@@ -211,7 +212,7 @@ Answers with
       # What stopped it, in the words the attempt produced.
       reason: string
       # One of: installed, not-installed, undeclared. The state of the repository
-      # the caller stands in, which the cause does not say. installed: packages sit
+      # the caller works in, which the cause does not say. installed: packages sit
       # below the root the discovery found, so the caller lacks no install.
       # not-installed: the repository declares TYPO3 and has no packages below it
       # yet, so this call answers once composer install has run. undeclared: nothing
@@ -238,10 +239,10 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
-The answer carries exactly one of these sets of fields:
+The answer has exactly one of these sets of fields:
 
 - ``query``, ``matchCount``, ``entries``, ``versions``, ``answeredBy``
 - ``query``, ``unsupported``
@@ -250,14 +251,14 @@ Answered
 --------
 
 Recorded on 2026-12-05 by ``bin/cli tools:record``. Of two working directories,
-because what this server answers depends on the one a client stands in. Neither
+because what this server answers depends on the one a client is in. Neither
 fills the whole surface. Answered against core-checkout, TYPO3 14.3.11-dev, the
 14.3 core checkout below .checkouts/. Its console is out of reach:
 <installation> has no TYPO3 console — none of bin/typo3, vendor/bin/typo3
 exists. Its dependencies are not installed — vendor/autoload.php is not there
 either, and composer install writes both. Answered against composer-project,
 TYPO3 14.3.0, the installation this repository writes below .fixtures/. Its
-console answers. The tools that declare ``answeredBy`` carry an answer from
+console answers. The tools that declare ``answeredBy`` give an answer from
 each, under a heading that names which. Every other answer comes from the first
 alone, because nothing in it would differ. Nothing checks what is below this
 heading; everything above it is derived from the class that answers the call,
@@ -283,7 +284,7 @@ From the 14.3 core checkout
 
         .. code-block:: text
 
-            1 changelog entry carrying "ext_tables.php":
+            1 changelog entry with "ext_tables.php":
             - 14.3 Deprecation: ext_tables.php in extensions (#109438) — removed in v15.0
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109438-ExtTablesPhpInExtensions.html — PHP-API, NotScanned, ext:core
 
@@ -493,7 +494,7 @@ From the fixture installation
 
         .. code-block:: text
 
-            1 changelog entry carrying "ext_tables.php":
+            1 changelog entry with "ext_tables.php":
             - 14.3 Deprecation: ext_tables.php in extensions (#109438) — removed in v15.0
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109438-ExtTablesPhpInExtensions.html — PHP-API, NotScanned, ext:core
 
@@ -704,7 +705,7 @@ From the 14.3 core checkout
             - 14.2 Deprecation: BackendUserAuthentication::recordEditAccessInternals() and $errorMsg (#108568)
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108568-BackendUserAuthenticationRecordEditAccessInternals.html — PHP-API, FullyScanned, ext:core
 
-            Read the file for the description and the migration, or ask again with the name of one entry as the query, such as "Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount". That reaches the one entry and carries its migration section whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you.
+            Read the file for the description and the migration, or ask again with the name of one entry as the query, such as "Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount". That reaches the one entry and returns its migration section whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you.
             An entry marked manual is what docs.typo3.org renders today, after every merge, and it links by URL. For a major that is not released yet it is still being written. An identifier search reaches it by the PHP classes and methods it names, and by no other identifier.
             A deprecated API keeps working until the next major release. An entry that states a removal version overrides that, and some state one more than a major away. An empty removal is what the entry states, not a promise that no removal is planned.
 
@@ -1218,7 +1219,7 @@ From the 14.3 core checkout
                 ],
                 "removalRule": "A deprecated API keeps working until the next major release. An entry that states a removal version overrides that, and some state one more than a major away. An empty removal is what the entry states, not a promise that no removal is planned.",
                 "owed": [
-                    "Read the file for the description and the migration, or ask again with the name of one entry as the query, such as \"Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount\". That reaches the one entry and carries its migration section whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you."
+                    "Read the file for the description and the migration, or ask again with the name of one entry as the query, such as \"Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount\". That reaches the one entry and returns its migration section whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you."
                 ]
             }
 
@@ -1273,7 +1274,7 @@ From the fixture installation
             - 14.2 Deprecation: BackendUserAuthentication::recordEditAccessInternals() and $errorMsg (#108568)
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108568-BackendUserAuthenticationRecordEditAccessInternals.html — PHP-API, FullyScanned, ext:core
 
-            Read the file for the description and the migration, or ask again with the name of one entry as the query, such as "Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount". That reaches the one entry and carries its migration section whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you.
+            Read the file for the description and the migration, or ask again with the name of one entry as the query, such as "Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount". That reaches the one entry and returns its migration section whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you.
             An entry marked manual is what docs.typo3.org renders today, after every merge, and it links by URL. For a major that is not released yet it is still being written. An identifier search reaches it by the PHP classes and methods it names, and by no other identifier.
             A deprecated API keeps working until the next major release. An entry that states a removal version overrides that, and some state one more than a major away. An empty removal is what the entry states, not a promise that no removal is planned.
 
@@ -1717,7 +1718,7 @@ From the fixture installation
                 ],
                 "removalRule": "A deprecated API keeps working until the next major release. An entry that states a removal version overrides that, and some state one more than a major away. An empty removal is what the entry states, not a promise that no removal is planned.",
                 "owed": [
-                    "Read the file for the description and the migration, or ask again with the name of one entry as the query, such as \"Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount\". That reaches the one entry and carries its migration section whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you."
+                    "Read the file for the description and the migration, or ask again with the name of one entry as the query, such as \"Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount\". That reaches the one entry and returns its migration section whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you."
                 ]
             }
 
@@ -1741,7 +1742,7 @@ From the 14.3 core checkout
 
         .. code-block:: text
 
-            No changelog entry in this installation carries all of "quantumflux".
+            No changelog entry in this installation contains all of "quantumflux".
             A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with targetVersion; whether a core patch of your own needs an entry is typo3_rule_lookup with documentId "core/contribution/changelog".
             15.0, 14.3, 14.3.x, 14.2, 14.1, 14.0, 13.4, 13.4.x, 13.3, 13.2, 13.1, 13.0, 12.4, 12.4.x, 12.3, 12.2, 12.1, 12.0 are read from docs.typo3.org — what it renders today, after every merge, which for a major that is not released yet is still being written. This installation ships 14.3, 14.3.x, 14.2, 14.1, 14.0, 13.4, 13.4.x, 13.3 and older.
 
@@ -1851,7 +1852,7 @@ From the fixture installation
 
         .. code-block:: text
 
-            No changelog entry in this installation carries all of "quantumflux".
+            No changelog entry in this installation contains all of "quantumflux".
             A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with targetVersion; whether a core patch of your own needs an entry is typo3_rule_lookup with documentId "core/contribution/changelog".
             15.0, 14.3, 14.3.x, 14.2, 14.1, 14.0, 13.4, 13.4.x, 13.3, 13.2, 13.1, 13.0, 12.4, 12.4.x, 12.3, 12.2, 12.1, 12.0 are read from docs.typo3.org — what it renders today, after every merge, which for a major that is not released yet is still being written. This installation ships 14.3 and older.
 

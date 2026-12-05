@@ -6,12 +6,12 @@ status: open
 coveredBy:
   - KnowledgeTest::theBootRunIsOrderedInTheDocument
   - ScopeTest::everyKnowledgeDocumentIsAnnouncedByTheScope
-  - SkillTest::theBootStepNamesTheGuideThatCarriesTheRun
+  - SkillTest::theBootStepNamesTheGuideThatContainsTheRun
 ---
 
 # D-KNW-095 — The installation procedure is a document and the hints keep the facts
 
-**The procedure this server already carries in `installation-boot` and
+**The procedure this server already has in `installation-boot` and
 `installation-setup` becomes a document below
 `knowledge/documents/project/installation/`, and the hints keep their facts.**
 
@@ -28,9 +28,9 @@ hint ids.
   Only the third is this entry's.
 - The first is `D-ANS-085`, decided against `feedback/2026-08-18-070333` and in
   hand on a branch of its own. It names `guides` among the fields the answer
-  owes wherever the server finds a project root. Re-run on 2026-08-18 against
-  this branch, `bin/typo3-dev-companion` over stdio from a directory with that
-  repository's `composer.json` and `.ddev/config.yaml`. It answers the
+  must have wherever the server finds a project root. Re-run on 2026-08-18
+  against this branch, `bin/typo3-dev-companion` over stdio from a directory
+  with that repository's `composer.json` and `.ddev/config.yaml`. It answers the
   `unsupported` object, seven searched directories and no `guides` key.
 - The second is `feedback/2026-08-18-074226`, which reports it on its own and
   has its own card. `D-ANS-070` already states that the call that reads a
@@ -108,8 +108,8 @@ hint ids.
 - The document reads as the skill's two sections rewritten. Then what earned it
   was the skill's shape rather than the corpus's, and the lever is the skill.
 - The guides list grows the entry and a session on a fresh clone still assembles
-  the procedure by hand. Then delivery was the whole of it and `D-ANS-085`
-  carried this report already.
+  the procedure by hand. Then delivery was the whole of it and `D-ANS-085` had
+  this report already.
 - Nobody can write one document without a branch per environment. Then this is a
   statement per environment rather than a procedure, and it belongs where the
   hints are.
@@ -117,14 +117,14 @@ hint ids.
 ## Since then
 
 Written as one document rather than two, and what settled that is which branch
-the corpus carries as a run. One hint opened with the four steps in order and
-was the only entry that did. The other branch's order exists in a skill and
-nowhere else, and a copy of it would have been the second **Wrong if**. The
-third shape that skill forks on is the other half. A repository that declares an
-environment and no procedure runs both, so a document per branch would leave it
-with both to read.
+the corpus has as a run. One hint opened with the four steps in order and was
+the only entry that did. The other branch's order exists in a skill and nowhere
+else, and a copy of it would have been the second **Wrong if**. The third shape
+that skill forks on is the other half. A repository that declares an environment
+and no procedure runs both, so a document per branch would leave it with both to
+read.
 
 One thing moved that nothing asked for. The matcher computes a term's weight
-over the sections in front of the query. So eight more of them carried an
-earlier recorded query over the coverage floor. Both halves that entry bought
-are still bought, on the other call.
+over the sections in front of the query. So eight more of them had an earlier
+recorded query over the coverage floor. Both halves that entry bought are still
+bought, on the other call.

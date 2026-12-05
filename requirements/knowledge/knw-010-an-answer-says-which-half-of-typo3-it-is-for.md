@@ -13,8 +13,8 @@ testedBy:
 **An answer says where it works when it works only in half of TYPO3.**
 
 The icon identifiers are the backend registry's, so every `typo3_icon_lookup`
-answer carries that sentence, in the text and in the data. It does not carry it
-only where the query happens to sound like frontend work. A tool that gets a
+answer contains that sentence, in the text and in the data. It does not contain
+it only where the query happens to sound like frontend work. A tool that gets a
 query and not a task cannot tell the two apart. The hint that describes the same
 registry states the same boundary. A list of backend APIs reads as "here is how
 you render an icon" to whoever writes a page template.

@@ -23,10 +23,10 @@ caller has to supply first.
 The caller who needs the layer is the one who has not yet decided that the
 question involves a browser. A session that verifies an element from the HTML it
 curled does not ask for Playwright. It asks whether the page came out right, and
-that is the point at which the layer is still cheap to choose.
+that is the point at which the layer is still easy to choose.
 
-So the answers such a question does reach owe the crossing, and so do the
-prompts this repository measures itself with. A scenario that asks for the
+So the answers such a question does reach must make the crossing, and so must
+the prompts this repository measures itself with. A scenario that asks for the
 outcome, a smoke test before a deployment, browser coverage after a regression,
 has to reach the cell as well.
 

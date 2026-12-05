@@ -27,5 +27,5 @@ in the skill, beside the obligation it serves, rather than in a reference.**
 
 ## Wrong if
 
-- A second review reports the passage as a cost on a patch that owed no entry.
-- A session that owed a precedent reads the passage and still misses it.
+- A second review reports the passage as a cost on a patch that needed no entry.
+- A session that needed a precedent reads the passage and still misses it.

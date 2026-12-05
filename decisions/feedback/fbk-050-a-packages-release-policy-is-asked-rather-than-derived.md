@@ -25,7 +25,7 @@ sent a fix to an unsupported line.
   through `BP_16_0` in the remote refs and read `git log --merges`. It wrote
   that "which of these branches is still alive", "master first" and "never fix
   directly on a maintenance branch" are policy rather than history. Git answered
-  and the answer did not carry the policy.
+  and the answer did not have the policy.
 - What a derived answer would have said is the wrong thing. The session nearly
   proposed a cherry-pick into `BP_15_0` and below, which have no support at all.
   It names what stopped it: the Node version each branch pins in CI, not any
@@ -35,7 +35,7 @@ sent a fix to an unsupported line.
   `doesNotCover` entry in `knowledge/server-scope.json`, "Your git state:
   changed files, branch, working tree, commit message, history". `D-FBK-037`
   declined a tool that reads git for a reason that is true here too: git is
-  local, documented, and answers the first time. `D-FBK-038` carries that half
+  local, documented, and answers the first time. `D-FBK-038` has that half
   forward unchanged.
 - The rule the session needed exists nowhere.
   `bin/cli hints:probe "release branch and backport policy for a project package"`
@@ -43,14 +43,14 @@ sent a fix to an unsupported line.
   and a TER release, and none is about it.
 - Every occurrence of "backport" in `knowledge/` is the core's own process. The
   changelog directory a backport goes into, the Change-Id a backport on a
-  release branch keeps, the browser baseline an older line carries. For a
-  package that is not the core the word appears nowhere, and the core's rule is
-  the one an agent carries in by default.
-- No skill owns the phase where the cost was paid. `typo3-extension-cleanup` is
-  the skill that carries results through to committed changes and names no
+  release branch keeps, the browser baseline an older line has. For a package
+  that is not the core the word appears nowhere, and the core's rule is the one
+  an agent brings in by default.
+- No skill covers the phase where the cost was paid. `typo3-extension-cleanup`
+  is the skill that takes results through to committed changes and names no
   branch, no push and no release line. The draft `typo3-extension-patch-review`
   stops at the verdict and routes there for the change itself.
-- `skills/base.md` stops one step short in the paragraph that owns this. "What
+- `skills/base.md` stops one step short in the paragraph that covers this. "What
   this server does not know" says which branch you are on is yours to establish.
   It does not say that which branch a fix belongs on is the repository's policy
   and derivable from nothing here.
@@ -68,8 +68,8 @@ sent a fix to an unsupported line.
 ## Decided
 
 - Step 1a, the knowledge, and the absent statement is a negative one: that no
-  source here carries a package's release policy. Its ground is this repository
-  rather than TYPO3, so it owes nothing to `.checkouts/` or the manual.
+  source here has a package's release policy. Its ground is this repository
+  rather than TYPO3, so it depends on nothing in `.checkouts/` or the manual.
 - The half that asks `typo3_project_describe` to report a policy inferred from
   branches and tags stays out. It is the inference the session made, and a
   coincidence saved it. A field with it would make the same mistake with this
@@ -89,8 +89,7 @@ sent a fix to an unsupported line.
   a statement rather than an order of steps. There is no TYPO3-wide convention
   for a package's release lines to write down.
 - The feedback stays open until the commit that writes the rule archives it. The
-  card that served it carries the next step instead of the judgement it asked
-  for.
+  card that served it has the next step instead of the judgement it asked for.
 
 ## Assumed
 
@@ -107,14 +106,14 @@ sent a fix to an unsupported line.
 
 ## Wrong if
 
-- A session reads a release policy out of a file this server already opens, a
-  `CONTRIBUTING.md`, a `.github` config, and pays for the read. Then the
-  declined half was real, and what was wrong was the inference from refs rather
-  than a report of what a file declares.
+- A session reads a release policy out of a file this server already opens, such
+  as a `CONTRIBUTING.md` or a `.github` config. It spends a call on the read.
+  Then the declined half was real, and what was wrong was the inference from
+  refs rather than a report of what a file declares.
 - The rule arrives and the session pushes to a maintenance branch anyway. Then
   it is step 4, wording, and a rule stated where the task passes was not enough.
-- A session gets the rule, asks, and the maintainer answers that it stands in
-  the repository. Then the question is a step this server made necessary.
+- A session gets the rule, asks, and the maintainer answers that it is in the
+  repository. Then the question is a step this server made necessary.
 - A task that lands a change in a package turns out not to run under
   `typo3-extension-cleanup`. Then the placement is wrong and the rule reaches
   nobody, which is step 2 arrived at in advance.

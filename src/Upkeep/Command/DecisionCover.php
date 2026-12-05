@@ -13,7 +13,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
 
 /**
  * Writes each entry's `coveredBy` from the `#[Decision]` attributes the tests
- * carry.
+ * declare.
  *
  * The tie has to be readable from both ends. A session in a red test needs the
  * entry that rested on it. A reader of the entry needs the test that would
@@ -23,7 +23,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  */
 #[AsCommand(
     name: 'decisions:cover',
-    description: 'write coveredBy in each entry from the #[Decision] attributes the tests carry',
+    description: 'write coveredBy in each entry from the #[Decision] attributes the tests declare',
 )]
 final class DecisionCover
 {

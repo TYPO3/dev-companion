@@ -22,13 +22,13 @@ that were also `low`.
 - The board on 2026-08-03: 48 cards, **30** still the generic text `todo:sync`
   writes, **44** at `low`, four at `normal`, none higher. 53 open feedback, 175
   archived, 95 of 135 decisions still `open`.
-- 35 of the 53 carry one directory, `/home/benji/projects/typo3-cms`, in two
-  task clusters. `feedback/2026-08-01-115220` is a session that proposes the
-  skill the other sessions kept to describe; it sat two days at `low`.
+- 35 of the 53 have one directory, `/home/benji/projects/typo3-cms`, in two task
+  clusters. `feedback/2026-08-01-115220` is a session that proposes the skill
+  the other sessions kept to describe; it sat two days at `low`.
   `feedback/2026-08-02-144357` says the same thing from the creation side. Each
   had its judgement alone or not at all.
-- Nothing offered that reading. `directory:` stands in every feedback and the
-  listing did not carry it. So `bin/cli feedback:list` printed 53 paths newest
+- Nothing offered that reading. `directory:` is in every feedback and the
+  listing did not have it. So `bin/cli feedback:list` printed 53 paths newest
   first. No session could see that 35 of them came from one checkout without a
   grep of the front matter.
 - The rule that produced the non-answer is *the answer names the gap, not the
@@ -36,21 +36,21 @@ that were also `low`.
   about TYPO3. That reason is exact for step 1a and reaches nothing on 1b. There
   the evidence is runs, transcripts and skill descriptions, all of it in this
   repository. `D-SKL-005` was first written as *establish whether a core review
-  earns a skill* with the corpus that answers it unread on the same board.
+  needs a skill* with the corpus that answers it unread on the same board.
 
 ## Decided
 
 - `bin/cli feedback:list` groups by the directory each feedback came from,
   largest group first, marks the ones no todo names, and prints the model. The
   look at the siblings has to be one call or it will not happen.
-  `Channel::all()` carries `directory` for it, which is a field added to a
-  declared shape rather than a renamed one.
+  `Channel::all()` has `directory` for it, which is a field added to a declared
+  shape rather than a renamed one.
 - `judging.md` opens the ladder with that look and splits *the answer names the
   gap, not the fix* by which step it is about. It says that the judgement sets
   the priority. `todo/readme.md` says the same from the other end: a judged card
   that is still `low` is somebody's decision, not an absence.
-- Where several cards are one gap, one carries the work and names the rest in
-  its `**Serves:**` line. Four core cards became two on this entry's day.
+- Where several cards are one gap, one has the work and names the rest in its
+  `**Serves:**` line. Four core cards became two on this entry's day.
 
 ## Assumed
 
@@ -62,8 +62,8 @@ that were also `low`.
 
 ## Wrong if
 
-- The board fills with `high` again. A priority everything carries orders
-  nothing, and the rule then bought a second word for `low`.
+- The board fills with `high` again. A priority everything has orders nothing,
+  and the rule then bought a second word for `low`.
 - A 1b judgement decides a tool or a skill that the research afterwards shows
   was the wrong shape. Then a decision before the research cost what the
   withheld answer protected, and `D-SKL-005`'s own **Wrong if** is where it

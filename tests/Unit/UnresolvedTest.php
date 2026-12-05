@@ -80,7 +80,7 @@ final class UnresolvedTest extends TestCase
      */
     #[Decision('D-DOC-038')]
     #[Test]
-    public function aJudgedEntryCarriesTheDayItWasDecidedOn(): void
+    public function aJudgedEntryHasTheDayItWasDecidedOn(): void
     {
         $reading = Unresolved::requirements();
         $requirements = Requirements::all();
@@ -92,7 +92,7 @@ final class UnresolvedTest extends TestCase
             self::assertSame(
                 $requirements[$entry['id']]['judged'],
                 $entry['judged'],
-                $entry['id'] . ' is read out with a judgement its file does not carry',
+                $entry['id'] . ' is read out with a judgement its file does not contain',
             );
         }
     }
@@ -101,7 +101,7 @@ final class UnresolvedTest extends TestCase
      * `open` is two states and the report separates them, so the flag that
      * separates them has to be the file's own. A read that settles the **Wrong
      * if** neither way leaves a **Since then** where it changed something and a
-     * `readings:` date where it changed nothing. Half the open entries carry
+     * `readings:` date where it changed nothing. Half the open entries have
      * one of the two. Counted as unread, the pile reads as untouched and the
      * oldest named is one somebody has already been back to.
      *
@@ -137,7 +137,7 @@ final class UnresolvedTest extends TestCase
      *
      * Whoever makes a test fail reads the entry it names, because the failure
      * prints it. So `tested` is what narrows a listing of 155 to the 35 a session
-     * can still owe — `D-DOC-054`.
+     * can still need — `D-DOC-054`.
      */
     #[Decision('D-DOC-054')]
     #[Test]

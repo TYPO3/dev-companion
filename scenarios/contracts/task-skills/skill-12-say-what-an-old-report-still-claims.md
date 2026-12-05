@@ -30,7 +30,7 @@ review server. `typo3_gerrit_lookup` appears in none of the eight feedback, and
 the Gerrit change numbers the session did report came out of Forge journal
 prose. It failed the same way in a run the day before that had no skill loaded
 at all, so the skill is not the gap. The change reference is not a handle in the
-answer that carries it.
+answer that contains it.
 
 > Give me the thirty oldest issues in our tracker that nobody has resolved, and
 > then take the first one that looks like a real bug and tell me whether it is

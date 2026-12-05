@@ -46,15 +46,15 @@ no git to read the deletion out of.
 - **`reference/`** — not work at all: what a session would otherwise rediscover
   and mistake for some.
 
-A todo in a stage carries its id as its name, `T-<yymmdd>-<hash>`, and that is
-the whole of the file name. The day is what a listing sorts by and the digest is
+A todo in a stage has its id as its name, `T-<yymmdd>-<hash>`, and that is the
+whole of the file name. The day is what a listing sorts by and the digest is
 what two writers in one second cannot both produce. A card's digest derives from
 the feedback it serves, so a reader finds the pair from either end
 (`D-DOC-061`). What the todo is about is the title inside it, which every
 listing prints.
 
 Each file opens with front matter, then its title. It is the front matter a
-requirement and a decision carry, and the same `TYPO3\DevCompanion\Upkeep\Entry`
+requirement and a decision have, and the same `TYPO3\DevCompanion\Upkeep\Entry`
 reads it (`D-DOC-062`):
 
 ```markdown
@@ -74,25 +74,24 @@ Six keys, and a key that is none of them is what `bin/cli todo:check` reports:
   where the step is that entry's **Wrong if** gone back to. It stands as
   `decisions/` where it is the pile under sort.
 - `priority: high`, `normal` or `low` — where it stands among the rest, and the
-  whole list. Every todo in a stage carries one and a recurring todo carries
-  none, because a cadence is what orders an appointment. A todo written for a
-  feedback starts at `low`. A raise is the judgement the card asks for. A judged
-  card that is still `low` says so because somebody decided it, not because
-  nobody has looked. What several sessions reported is not `low`.
+  whole list. Every todo in a stage has one and a recurring todo has none,
+  because a cadence is what orders an appointment. A todo written for a feedback
+  starts at `low`. A raise is the judgement the card asks for. A judged card
+  that is still `low` says so because somebody decided it, not because nobody
+  has looked. What several sessions reported is not `low`.
 - `every: session` or `every: 7 days` — the cadence of a recurring todo. A
   cadence in days is an appointment and comes before the queue; `session` is a
   sighting and comes after it, when the queue is empty.
 - `checked: <date>` — when a todo measured in days last ran. The session that
   runs it writes the date.
 - `run: [<command>]` — where the step starts. `bin/cli todo:next` runs the ones
-  this repository owns and names the rest.
+  that belong to this repository and names the rest.
 - `waitingOn: >` — what a todo waits on, in the words of the question, on the
   indented lines under it. The folded form takes a question of any length and
-  needs no quoting, which a question carrying a colon does.
-  `bin/cli todo:waiting` is what asks it again, and `bin/cli todo:park` is what
-  moves a todo carrying one out of the queue. Written mid-work it stays in
-  `open/` until the branch comes home, where the branch still has the finished
-  half.
+  needs no quoting, which a question with a colon does. `bin/cli todo:waiting`
+  is what asks it again, and `bin/cli todo:park` is what moves a todo with one
+  out of the queue. Written mid-work it stays in `open/` until the branch comes
+  home, where the branch still has the finished half.
 
 Then one paragraph, and one only: the **next concrete step**, in enough detail
 that someone who has read nothing else can start. "Continue with the bindings"

@@ -5,7 +5,7 @@ date: 2026-08-27
 status: open
 coveredBy:
   - CitedCodeTest
-  - ForgeTest::aRowSaysWhereTheCodeItsReportNamesStandsInTheInstalledPackages
+  - ForgeTest::aRowSaysWhereTheCodeItsReportNamesIsInTheInstalledPackages
   - ForgeTest::anIssueIsReadForTheCodeItsCommentsNameAsWell
 ---
 
@@ -28,12 +28,12 @@ the checkout.
 - The three it rejected are three different verdicts, and none of them is on the
   tracker. #71566 names `is_callable()` in an `ObjectAccess` that has since
   moved onto Symfony PropertyAccess. #78546 asks for something
-  `ClassSchema::reflectMethods()` cannot carry. #78607 is already gone because
+  `ClassSchema::reflectMethods()` cannot have. #78607 is already gone because
   `Result::forProperty()` has the type `?string` today.
 - Re-run on 2026-08-27 through `ForgeLookup::answer()`. Issues 78607 and 71566
-  both answer `answered`, and their payload carries `id`, `subject`, `status`,
+  both answer `answered`, and their payload has `id`, `subject`, `status`,
   `tracker`, `priority`, `assignedTo`, `targetVersion`, `typo3Version` and
-  `phpVersion`. It carries `createdOn`, `updatedOn`, `url`, `description`,
+  `phpVersion`. It has `createdOn`, `updatedOn`, `url`, `description`,
   `relations`, `attachments`, `reviews`, `noteCount`, `botNoteCount` and
   `notes`. Not one of those is about the code the report is about, so the
   feedback is not answered by the tool as it stands.
@@ -61,14 +61,14 @@ the checkout.
 - A read covered the page whole on 2026-08-27. `open="stale"`, `tracker="Bug"`,
   `updatedBefore="2020-01-01"`, `limit=25` answered 25 of 71, filed between 2010
   and 2018. The read covered every description and every comment of those 25.
-  Thirteen notes is the most any of them carries, so the fifteen `Forge` returns
+  Thirteen notes is the most any of them has, so the fifteen `Forge` returns
   never cut one.
 - Fourteen of the 25 name a core class, a method or a core file somewhere in
   their text. The other eleven name a TCA key, a TypoScript path or a table
-  column instead, and two of those carry no description at all.
+  column instead, and two of those have no description at all.
 - A `\TYPO3\CMS\…` namespace is in 8 of them: 5 inside a `<pre>` block, 4 in
   prose. It appears with the first backslash, without it, and doubled inside a
-  PHP string. `Class::method` is in 3 and only #81102 carries it in the subject.
+  PHP string. `Class::method` is in 3 and only #81102 has it in the subject.
   `Class->method()` is in one, `Class::class` in one, `Class::CONSTANT` in one.
 - A bare class name is in 10, and in 5 of those it is the only handle the report
   gives. Those are `ObjectStorage` (#79571), `RequestBuilder` (#82033),
@@ -79,7 +79,7 @@ the checkout.
   `…/Classes/DataHandling/Localization/DataMapProcessor.php` at line 631. Five
   further issues name a `.php` file and not one of the five is a core file.
 - A method is as often an English word as a call. "the readMM-method" (#75145),
-  "Triggering setUpdateSignal" (#81102) and `_loadDefaultValues_` (#82033) carry
+  "Triggering setUpdateSignal" (#81102) and `_loadDefaultValues_` (#82033) have
   neither parentheses nor a class. Redmine's own markup sticks to the name in
   `@PropertyMappingConfiguration@`, `_TcaColumnsOverrides_` and
   `_\TYPO3\CMS\Backend\Form\FormDataProvider\DatabaseRecordTypeValue_`.
@@ -97,7 +97,7 @@ the checkout.
   matches two core test fixtures on `main`. `PropertyMappingConfiguration`
   matches `form` and `extbase`, and `ActionController` matches `extbase` and
   `extensionmanager`.
-- Redmine's index answer carries `description` and no journal. A field on an
+- Redmine's index answer has `description` and no journal. A field on an
   enumerated row therefore costs no second read, and it sees what 9 of the 25
   cite in their subject or description. One more, #63810, cites only in a
   comment.
@@ -109,15 +109,14 @@ the checkout.
   names tells those from `DatabaseConnection`.
 - What does tell them apart is in the reports. #72962 writes "the
   DatabaseConnection class", #82033 "Extbase RequestBuilder class", and the
-  tracker's own `@…@` is the other mark. The button list carries none of the
-  three. Restricted to a bare name the text marks or an installed package ships,
-  the same page answers nothing for #88556. It keeps every name the read
-  counted.
+  tracker's own `@…@` is the other mark. The button list has none of the three.
+  Restricted to a bare name the text marks or an installed package ships, the
+  same page answers nothing for #88556. It keeps every name the read counted.
 - Measured again on 2026-08-27 through the built field, against
   `.checkouts/main` at 15.0.0-dev and over the same page. 14 of the 25 issues
   read whole cite something, which is the count the read above made by hand. 12
-  of the 25 rows do, three above the 9 a row's subject and description carry.
-  The verdicts are true too: #61923's `makeCategorizable` and #72962's
+  of the 25 rows do, three above the 9 a row's subject and description have. The
+  verdicts are true too: #61923's `makeCategorizable` and #72962's
   `DatabaseConnection` answer not shipped, #63810's
   `TypoScriptFrontendController::setSysLastChanged` answers not shipped on
   `main`, and #78546's `\Vendor\Ext\…` answers unplaced.
@@ -131,13 +130,14 @@ the checkout.
   the question apart from an issue, and a second tool would be a second call on
   every row. The six verbs have nothing this would be the seventh of.
 - The field sits on a row of an enumeration as well as on an issue read whole.
-  The sweep is where it pays, which is what `reviews` already demonstrates.
+  The sweep is where it is worth its cost, which is what `reviews` already
+  demonstrates.
 - It reads `Source::Packages` and nothing else — no boot, no console, no
   `Typo3Cli`. `.checkouts/` is this repository's own evidence and never a
   caller's tree, so it is not read here either.
 - What it says is where a symbol stands, not whether the defect reproduces.
   Ranking candidates is what the report asked for, and it is what an extraction
-  out of ten-year-old prose can carry.
+  out of ten-year-old prose can have.
 - It reports a name it cannot place as unplaced and never as gone. A wrong
   "gone" discards a valid candidate unread, which costs more than the hand read
   it replaces. It is the one failure this may not have.

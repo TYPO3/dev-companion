@@ -81,8 +81,8 @@ final class TestRunGuide extends ReadOnlyTool
             'invocation' => Schema::object([
                 'preconditions' => Schema::listOf(Schema::string(), 'What has to be true before any suite runs: the container the script starts, and the vendor/ and bin/ the checkout may not have. This is the question a caller has at the moment it starts to check for vendor/bin/phpunit by hand. The shell\'s PHP is not the interpreter the answer is about.'),
                 'beforeYouRun' => Schema::string('The one note about lost work rather than about a suite. '
-                    . 'It says what a run can take with it, and what to do before you start one. Carried by '
-                    . 'typo3_task_guide as well, because that is the call that hands over a command first.'),
+                    . 'It says what a run can take with it, and what to do before you start one. '
+                    . 'typo3_task_guide returns it as well, because that call gives a command first.'),
                 'notes' => Schema::listOf(Schema::string()),
                 'options' => Schema::listOf(Schema::object([
                     'option' => Schema::string(),
@@ -177,7 +177,7 @@ final class TestRunGuide extends ReadOnlyTool
         $verifying = array_column(array_filter($hints, static fn(array $hint): bool => $hint['verifies']), 'suite');
 
         $blocks = [];
-        $owed = [];
+        $due = [];
         // The other half of the same answer. The suites below are for the paths
         // that can run them. The paths that cannot stand by name rather than
         // read the answer as theirs.
@@ -185,7 +185,7 @@ final class TestRunGuide extends ReadOnlyTool
             $blocks[] = Scope::outsideCoreAmong($outside) . ' Build/Scripts/runTests.sh is not there, so no suite '
                 . 'below is about ' . (count($outside) === 1 ? 'that path' : 'those paths') . '. '
                 . self::OUTSIDE_THE_CORE;
-            $owed[] = self::OUTSIDE_THE_CORE;
+            $due[] = self::OUTSIDE_THE_CORE;
         }
         // A call that named no path answers from the core root, and every
         // command below says so itself. A named path that nothing could place
@@ -252,7 +252,7 @@ final class TestRunGuide extends ReadOnlyTool
         } else {
             $base = array_column(array_filter($hints, static fn(array $hint): bool => $hint['base']), 'suite');
             if ($base !== [] && $domains !== []) {
-                $owed[] = sprintf(
+                $due[] = sprintf(
                     'Every change in these domains runs %s, and typo3_task_guide makes %s its checks. The rest can '
                     . 'fail on these paths and needs a reason of its own.',
                     self::named($base),
@@ -263,7 +263,7 @@ final class TestRunGuide extends ReadOnlyTool
                     . 'can fail on these paths and needs a reason of its own.',
                     self::named($base),
                     count($base) === 1 ? 'it' : 'them',
-                    $ranked ? 'Each carries base below.' : (count($base) === 1 ? 'It comes first.' : 'They come first.'),
+                    $ranked ? 'Each has base below.' : (count($base) === 1 ? 'It comes first.' : 'They come first.'),
                 );
             }
             // A list rather than a mark on every entry. A review built its Not
@@ -287,8 +287,8 @@ final class TestRunGuide extends ReadOnlyTool
                 if (!$hint['verifies']) {
                     $block[] = $hint['filesFromGit']
                         ? 'Verifies nothing here: this checkout is a git worktree, so the suite reads no file and '
-                            . 'reports SUCCESS. A report owes it no Not run line.'
-                        : 'Verifies nothing: a run says nothing about the change, so a report owes it no Not run line.';
+                            . 'reports SUCCESS. A report needs no Not run line for it.'
+                        : 'Verifies nothing: a run says nothing about the change, so a report needs no Not run line for it.';
                 }
                 if ($hint['targeted'] !== null) {
                     $block[] = 'Targeted run while iterating:';
@@ -307,7 +307,7 @@ final class TestRunGuide extends ReadOnlyTool
             $browser = array_filter($hints, static fn(array $hint): bool => str_starts_with($hint['suite'], 'e2e'));
             if ($browser !== []) {
                 $blocks[] = self::BROWSER_CHECK_GUIDE;
-                $owed[] = self::withoutHeading(self::BROWSER_CHECK_GUIDE);
+                $due[] = self::withoutHeading(self::BROWSER_CHECK_GUIDE);
             }
 
             // A functional suite says whether it passed and not what it
@@ -316,7 +316,7 @@ final class TestRunGuide extends ReadOnlyTool
             $functional = array_filter($hints, static fn(array $hint): bool => str_starts_with($hint['suite'], 'functional'));
             if ($functional !== []) {
                 $blocks[] = self::RENDERING_PROBE_GUIDE;
-                $owed[] = self::withoutHeading(self::RENDERING_PROBE_GUIDE);
+                $due[] = self::withoutHeading(self::RENDERING_PROBE_GUIDE);
             }
         }
 
@@ -335,10 +335,10 @@ final class TestRunGuide extends ReadOnlyTool
             'verifying' => $verifying,
             'verifyingOwed' => $verifying === [] ? '' : self::VERIFYING_OWED,
             'invocation' => TestSuiteHints::invocation(),
-        ], [...$owed, self::withoutHeading(self::SCRIPTS_GUIDE)]);
+        ], [...$due, self::withoutHeading(self::SCRIPTS_GUIDE)]);
     }
 
-    /** A guide block as the data carries it, where no heading stands above a list entry. */
+    /** A guide block as the data contains it, where no heading is above a list entry. */
     private static function withoutHeading(string $guide): string
     {
         return substr($guide, strpos($guide, "\n") + 1);
@@ -350,7 +350,7 @@ final class TestRunGuide extends ReadOnlyTool
      *
      * A session ran the functional suite on belog, which has unit tests alone.
      * It filtered the output to the summary and read FAILURE as a regression
-     * (`D-GUI-032`). Only a core checkout carries typo3/sysext, so nothing
+     * (`D-GUI-032`). Only a core checkout contains typo3/sysext, so nothing
      * else is looked in.
      *
      * @param array<int, string> $paths
@@ -408,7 +408,7 @@ final class TestRunGuide extends ReadOnlyTool
      *
      * A review told to change nothing got `-s build` first and worked out by
      * hand that it regenerates the committed JavaScript (`R-ANS-034`). The word
-     * is the one the data carries, so a caller who reads the text filters on
+     * is the one the data contains, so a caller who reads the text filters on
      * the same value as one who reads `runs`.
      */
     private static function runsLine(string $runs): string
@@ -475,7 +475,7 @@ final class TestRunGuide extends ReadOnlyTool
     public const BROWSER_CHECK_GUIDE = "## Looking at it rather than asserting it\n"
         . 'The suites above start a browser and stop there. The rest is one call away — typo3_rule_lookup with '
         . "documentId \"any/testing/browser-check\", which needs no resource list.\n"
-        . '- The instance `-s e2e-prepare` installs is a styleguide and carries no content beyond the components '
+        . '- The instance `-s e2e-prepare` installs is a styleguide and contains no content beyond the components '
         . 'it demonstrates. Where the defect needs content, the installation that has it is the one to look at, '
         . 'and a browser in a container reaches a running DDEV site over `ddev_default` rather than over '
         . "`host.docker.internal`.\n"
@@ -483,11 +483,11 @@ final class TestRunGuide extends ReadOnlyTool
         . 'lands in the next commit.';
 
     /**
-     * The page a functional suite hands the caller over to, named where that
+     * The page a functional suite sends the caller to, named where that
      * suite is.
      *
      * A review of a PHP diff read the gate that names this page for TypoScript
-     * and skipped it. It then built the same harness by hand over six container
+     * and skipped it. It then built the same harness itself, in six container
      * rounds (`D-KNW-122`). A suite answers whether it passed. A finding about
      * a render turns on what came out. That is the other question, and the one
      * a caller contains at the moment it writes the test.

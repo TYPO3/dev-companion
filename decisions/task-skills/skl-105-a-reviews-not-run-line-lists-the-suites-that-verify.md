@@ -31,7 +31,7 @@ coveredBy:
 
 ## Decided
 
-- The mark is data on the entry, because the guide owns the list and a skill
+- The mark is data on the entry, because the guide covers the list and a skill
   that names suites goes stale. It defaults to true, so an entry states it only
   where it is false. The text says it beside the command.
 - `build`, `build-css`, `cglGit` and `cglHeaderGit` keep the mark. Each fails on

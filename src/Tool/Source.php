@@ -60,7 +60,7 @@ enum Source: string
      * The sentence appended to every tool description.
      *
      * Uniform and short on purpose. Every client reads it in every session and
-     * pays for it in tokens each time. So it carries the names and leaves what
+     * spends tokens on it each time. So it gives the names and leaves what
      * they mean to typo3_server_scope, which a caller calls once and by choice.
      *
      * @param array<int, self> $sources

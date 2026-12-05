@@ -10,7 +10,7 @@ A client starts this server as a subprocess and sends ``initialize`` before
 anything else. The answer is the first text the model reads from this server.
 For most sessions it is also the only text that arrives without a call. A client
 that defers its tools sends the model only their names —
-`D-AUD-003 <../../decisions/audience/aud-003-the-instructions-carry-the-entry-point-because-the-tool-descriptions-never-arrive.md>`_.
+`D-AUD-003 <../../decisions/audience/aud-003-the-instructions-state-the-entry-point-because-the-tool-descriptions-never-arrive.md>`_.
 
 The four members
 ----------------
@@ -180,13 +180,13 @@ The fourth member is ``instructions``, and it reads:
 
     Activate the typo3-* skill that covers the task: it makes these calls.
 
-    targetVersion or the version the server read filters the answers, and a statement that is not true on every covered line carries its range.
+    targetVersion or the version the server read filters the answers, and a statement that is not true on every covered line states its range.
 
     Query this server in English whatever language you speak with the user. Its match is lexical, so a query in another language reaches only the loanwords. Translate the subject before you call, and the answer back.
 
     typo3_server_scope says what it covers, by which tool, and which installation it reads. Every tool here is read-only except typo3_feedback_record, which creates a new markdown feedback under feedback/ and writes nothing else.
 
-1,934 characters of the 2,048 a client keeps, ``Coverage::INSTRUCTIONS_BUDGET``.
+1,933 characters of the 2,048 a client keeps, ``Coverage::INSTRUCTIONS_BUDGET``.
 
 The prompts
 -----------
@@ -202,7 +202,7 @@ The prompts
 The tool list
 -------------
 
-``tools/list`` carries 32 tools. Each entry is the ``name``, ``title``,
+``tools/list`` returns 32 tools. Each entry is the ``name``, ``title``,
 ``description``, ``inputSchema``, ``outputSchema`` and ``annotations`` the
 tool's own page under :doc:`tools/ <tools/index>` states.
 ``bin/cli tools:measure`` prints what each entry weighs on the wire, and what
@@ -212,7 +212,7 @@ The resource template
 ---------------------
 
 - ``typo3://skill/{skill}/references/{reference}`` — What a TYPO3 task workflow
-  hands over at a step. What a skill under typo3://skill/ links to: the order
+  passes on at a step. What a skill under typo3://skill/ links to: the order
   every task starts in, its checklist, and the implementation guide for the
   layer it settled on. Read the one its body sends you to, at the step that
   sends you.

@@ -9,17 +9,17 @@ namespace TYPO3\DevCompanion\Contribution;
  * shape.
  *
  * `ChangeTracker` asks the providers in its order — `D-ANS-198`. The interface
- * carries the three reads every provider serves: the changes of an issue, a
+ * has the three reads every provider serves: the changes of an issue, a
  * search, and the backlog. A change read by its number or by a commit goes to
- * the review server alone, because only it carries the current commit and the
+ * the review server alone, because only it has the current commit and the
  * owner's address.
  *
  * A provider that cannot serve one read, such as a filter it does not know,
  * answers `unavailable` with the cause `not-served`. The tracker then asks the
  * next one.
  *
- * A field that is null is one this read did not carry. A string field a read
- * did not carry is empty.
+ * A field that is null is one this read did not return. A string field a read
+ * did not return is empty.
  *
  * @phpstan-type Answer array{status: 'answered'|'empty'|'unavailable', query: string, changes: list<array<string, mixed>>, dropped: int, more: bool, cause: ?string}
  * @phpstan-type Waiting array{status: 'answered'|'empty'|'unavailable', query: string, changes: list<array<string, mixed>>, dropped: int, more: bool, cause: ?string, read: int, complete: bool}

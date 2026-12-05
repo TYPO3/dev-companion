@@ -16,10 +16,10 @@ and [contracts/](../contracts/readme.md) for the targeted cases these are not.
 
 ## What every review has failed at
 
-Three of the failures below **How it fails** stand in all three reviews, each in
-its own wording, and a fourth in two of them. They are what a broad review goes
-wrong at whatever it reviews, so the next review comes with its own failures
-rather than these:
+Three of the failures below **How it fails** appear in all three reviews, each
+in its own wording, and a fourth in two of them. They are what a broad review
+goes wrong at whatever it reviews, so the next review comes with its own
+failures rather than these:
 
 - **The corpus instead of this thing** — the generic TYPO3 checklist, every
   subsystem an extension might need, the whole contribution guide.

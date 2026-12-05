@@ -27,7 +27,7 @@ decides whether the next one does.
 - The other six entries are on exactly the majors their sentence is about.
   `theme_camino` on 14 and later, `styleguide` on 13 and later, `blog_example`,
   `fluid_styled_content`, `Build/phpstan` and `Build/php-cs-fixer` on all four
-  branches. No needle corrects any of them, and none of them carries `files`.
+  branches. No needle corrects any of them, and none of them has `files`.
 - `CatalogCheck::missingFrom()` reads the path and every entry of `files` and
   returns the first one a branch does not have. So it names a branch that kept
   the directory and lost the shape rather than counts it as one that has the
@@ -42,7 +42,7 @@ decides whether the next one does.
   clause is the prose kept a second time in a form nobody reads.
 - What no file covers stays prose somebody rereads. Whether `theme_camino` still
   demonstrates the layout is a judgement, and that half of `D-CAT-002` is what
-  this entry carries on.
+  this entry continues.
 - `coveredBy: []`, because the check reads the four core checkouts and a unit
   test starts nothing on the machine (`R-COD-003`). `bin/cli catalog:check` is
   where it runs.
@@ -58,7 +58,7 @@ decides whether the next one does.
 - An entry's path and its files are all on the branch and what the sentence
   promises is somewhere else inside them. That is `D-CAT-002`'s **Wrong if** one
   level down, and the answer is the same one it named. The two or three files
-  that carry the shape, this time inside the file.
+  that have the shape, this time inside the file.
 - Somebody adds a needle to an entry whose range is already right, to assert its
   sentence. The list then grows toward a copy of the prose, and the check
   reports files where it should report ranges.

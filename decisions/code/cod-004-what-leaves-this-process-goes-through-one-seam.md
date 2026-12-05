@@ -72,11 +72,11 @@ instead of an arrangement of the real thing.
 - `Todo::useDirectory()` is the same seam for the queue. The cases that exercise
   claims and releases write into a `todo/` of their own below the system
   temporary directory. A todo's path is relative to the root that directory sits
-  in, so the redirect carries the root with it.
+  in, so the redirect keeps the root with it.
 - Rejected: a test that reads the other tests and fails where one starts a
   process. A session wrote it, it worked, and the session took it out. The rule
   is the practice rather than something a check polices, and the seams are what
-  make the asked-for shape the cheaper one to write.
+  make the asked-for shape the easier one to write.
 
 ## Assumed
 

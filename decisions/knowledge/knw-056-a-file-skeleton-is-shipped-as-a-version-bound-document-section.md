@@ -26,7 +26,7 @@ description to reconstruct from at all.
   `typo3://core/{id}` serves the whole document uncut beside it.
 - The scope has a place already, and this stretches nothing.
   `Documents::isCoreOnly()` reads it off the `covers` entry that names the
-  document, and those entries already carry `scope`. So a document that answers
+  document, and those entries already have `scope`. So a document that answers
   for an extension is a topic declared with that scope. That all five documents
   today are the core's own is the subjects their writers chose.
 - One file fits a section and a file with its prose does not.
@@ -39,10 +39,9 @@ description to reconstruct from at all.
   against `11.2`, and `beStrictAboutTestsThatDoNotTestAnything`. Line 9 and
   `main` are identical. A caller on the older line handed the newer file gets a
   schema URL for a PHPUnit it does not have.
-- A document is the one part of the corpus with no bound at all. A hint carries
-  `since` and `until`, a catalog entry carries them, and `TestSuiteHints`
-  filters by the target major. `Documents` reads a title and its sections and
-  nothing else.
+- A document is the one part of the corpus with no bound at all. A hint has
+  `since` and `until`, a catalog entry has them, and `TestSuiteHints` filters by
+  the target major. `Documents` reads a title and its sections and nothing else.
 
 ## Decided
 
@@ -54,7 +53,7 @@ description to reconstruct from at all.
   budget fits one of the two. A file that outgrows the budget is one the corpus
   does not ship, rather than a reason to raise it.
 - The document itself declares the bound per section and `Documents::sections()`
-  reads it. So one place carries it and a renamed heading cannot unbind a file
+  reads it. So one place has it and a renamed heading cannot unbind a file
   without a word of it. This session rejected a sidecar that maps heading to
   range for that. It is the same statement in a place that can disagree with the
   first.

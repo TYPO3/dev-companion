@@ -19,8 +19,8 @@ leave up. The exit code is still the one from before the wait. The banner and
 the exit code then both say the opposite of what happened. The URL printed above
 them is dead by the time anybody reads it.
 
-The entry says in as many words that `CI=true` does not stand in for a terminal.
-The note that declares `CI=true` says the same from its side. That note is for
+The entry says in as many words that `CI=true` does not replace a terminal. The
+note that declares `CI=true` says the same from its side. That note is for
 scripted and non-interactive runs. So a session that has set it has already
 answered the question the suite is about to fail on. It reads the failure as
 something it did wrong.
@@ -37,7 +37,7 @@ run killed earlier, a wait that failed or a wrapper that ended, leaves
 `ac-web-<suffix>` and `ac-phpfpm-<suffix>` up with the instance still served. A
 session that reads the outcome as unconditional reports a live instance as gone.
 
-The invocation notes carry both ways out, because a session that needs an
+The invocation notes contain both ways out, because a session that needs an
 instance that stays up has no other. The way through is a terminal from
 util-linux `script`, and stdin from something that stays open and never writes.
 The way back is the container runtime. `docker ps` says what a run left behind,

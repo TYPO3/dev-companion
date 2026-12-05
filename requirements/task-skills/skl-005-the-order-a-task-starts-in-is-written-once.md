@@ -20,7 +20,7 @@ testedBy:
 
 # R-SKL-005 — The order a task starts in is written once
 
-**One page states the order a task starts in, and every published skill carries
+**One page states the order a task starts in, and every published skill contains
 it.**
 
 It is the installation and its commands, the extension and what it ships, and
@@ -28,7 +28,7 @@ the workflow. Then the conventions of each subsystem in scope, and the
 deprecations of the installed core over what that extension ships. Only then the
 checkout.
 
-One of those steps carries a condition, and it names what makes the step empty
+One of those steps has a condition, and it names what makes the step empty
 rather than optional. The session skips the deprecation sweep where the change
 touches no TYPO3 API. A deprecation is a statement about API the package calls,
 and a change that calls none leaves the sweep empty before it runs. Which side a
@@ -49,13 +49,13 @@ the paragraph that grants it least carefully. This is the one instruction of it
 that has to survive into a document written later. A step passed over in silence
 looks the same as one the session dropped.
 
-The workflow step carries none. The session runs it in every session, this
-skill's own tasks included. The brief comes from the caller's paths as well as
-the task text, and no skill knows those paths. So a skill that covers the task
-is not that brief, and a skipped step costs the hints and core checks the paths
-match. Where the guide's own answer named the skill, that costs one call for an
-answer already in the session. That is the price of a step there is nothing to
-decide about.
+The workflow step has none. The session runs it in every session, this skill's
+own tasks included. The brief comes from the caller's paths as well as the task
+text, and no skill knows those paths. So a skill that covers the task is not
+that brief, and a skipped step costs the hints and core checks the paths match.
+Where the guide's own answer named the skill, that costs one call for an answer
+already in the session. That is the price of a step there is nothing to decide
+about.
 
 A skill states what it adds to that order, never a second copy of the order
 itself. The base also separates the two kinds of lookup, so a session does not
@@ -117,10 +117,10 @@ makes a non-Composer install work. One was a font download that keeps the file
 on the site's own host. Three recorded `REVIEW-02` runs in two repositories
 (2026-07-31) extended it again. They executed no project-owned command of the
 ten and five on offer, and said so nowhere in their answers. `D-EVI-003` decided
-separately and afterwards what those runs owed: two of the fifteen were checks,
-and a session runs a check. The `REVIEW-02` run in an extension that declares
-two majors against an installation a major behind (2026-07-31) extended it once
-more. It called `typo3_changelog_lookup` four times and never once with
+separately and afterwards what those runs had to do: two of the fifteen were
+checks, and a session runs a check. The `REVIEW-02` run in an extension that
+declares two majors against an installation a major behind (2026-07-31) extended
+it once more. It called `typo3_changelog_lookup` four times and never once with
 `type: deprecation`. It reported the frontend surface as free of superglobal
 access with 24 call sites in 11 files against a controller the installed core
 marks deprecated. It named the one deprecated API it found because a ViewHelper
@@ -132,7 +132,7 @@ answered one of them in a single call (`D-ANS-010`, re-run 2026-08-02). The
 sweep's own bound came last. Two models swept one sitepackage on the same day
 with word queries the step told them to derive. Neither got anything back
 (`feedback/2026-07-31-194459`, `feedback/2026-07-31-194819`). `D-SKL-003`
-carries the re-run and what the two bounds return. The step after the lookups
+records the re-run and what the two bounds return. The step after the lookups
 came from the other kind of session. `feedback/2026-08-01-003933` built a
 content element in `site-new`, guessed at the `f:if` branch contract and changed
 the markup until the user corrected it. The base's one sentence for an exhausted

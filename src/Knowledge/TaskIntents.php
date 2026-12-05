@@ -12,8 +12,8 @@ use TYPO3\DevCompanion\Search\Text;
  *
  * A task brief is the first tool an agent calls. So it has to know that
  * "deprecate a method" is one of the most rule-heavy change types in the core
- * and not just a cleanup. Each intent carries the checklist items, checks, and
- * follow-up tools that apply. It carries the query that pulls the matched rule
+ * and not just a cleanup. Each intent has the checklist items, checks, and
+ * follow-up tools that apply. It has the query that pulls the matched rule
  * sections out of the knowledge documents.
  */
 final class TaskIntents
@@ -26,7 +26,7 @@ final class TaskIntents
     private const PATCH = 'patch';
 
     /**
-     * The page every task that writes files owes, whatever it writes.
+     * The page every task that writes files needs, whatever it writes.
      *
      * Not an intent's `owes`, because no intent covers it. What it is about is a
      * property of any write at all. A line in each write intent would be the
@@ -268,7 +268,7 @@ final class TaskIntents
         // changes one. A task in the words of the defect rather than of the
         // work confirms no intent, *add the missing language parameter to
         // getMovedRecordsFromPages* confirmed none. A brief that knows it is a
-        // core change owes the caller the workflow that covers it anyway
+        // core change must give the caller the workflow that covers it anyway
         // (`D-SKL-082`). `audit` and `triage` do not reach here. Both confirm
         // their own intent, so `changesNothing` is true above.
         $patch = self::declared(self::PATCH, 'skillCore');
@@ -312,9 +312,9 @@ final class TaskIntents
     {
         $named = self::covering($intents, $coreWork ? 'guideCore' : 'guide', $changesNothing);
 
-        // A procedure a kind of work owes is not the write-up of it, so it
+        // A procedure a kind of work needs is not the write-up of it, so it
         // stands beside the intent rather than confirms a second one. The
-        // browser check is the case. A backend module owes it and no task text
+        // browser check is the case. A backend module needs it and no task text
         // says "browser". Wider words on the intent to reach it put a second
         // checklist and a second skill into the brief. That is what `D-SKL-051`
         // measured and refused (`D-ANS-140`).
@@ -322,9 +322,9 @@ final class TaskIntents
             if ($changesNothing && $intent['changesNothing'] !== true) {
                 continue;
             }
-            foreach ($intent['owes'] as $owed) {
-                if (!in_array($owed, $named, true)) {
-                    $named[] = $owed;
+            foreach ($intent['owes'] as $needed) {
+                if (!in_array($needed, $named, true)) {
+                    $named[] = $needed;
                 }
             }
         }

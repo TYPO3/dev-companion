@@ -9,13 +9,13 @@ Search or read the official live TYPO3 documentation for a covered TYPO3 line.
 It searches four manuals: TYPO3 Explained, TypoScript Explained, the TCA
 Reference and the Fluid ViewHelper Reference. It matches the page title, the
 heading, the path and the names each declares. Search with several short English
-queries; every result carries a canonical URL, with the anchor of the heading
-where one answered. Pass one of those URLs back as page with the same
-targetVersion to receive that page as text, headings and code examples included.
-A query that names a Fluid tag such as f:if gets its answer from the ViewHelper
-reference alone. Ask without the prefix for the other manuals' Fluid chapters.
-This reaches docs.typo3.org, unlike the bundled convention lookups. Answers
-from: network.
+queries; every result has a canonical URL, with the anchor of the heading where
+one answered. Pass one of those URLs back as page with the same targetVersion to
+receive that page as text, headings and code examples included. A query that
+names a Fluid tag such as f:if gets its answer from the ViewHelper reference
+alone. Ask without the prefix for the other manuals' Fluid chapters. This
+reaches docs.typo3.org, unlike the bundled convention lookups. Answers from:
+network.
 
 .. facts::
 
@@ -31,11 +31,11 @@ Takes
 .. code-block:: yaml
 
     # Short search queries in English. Pass alternatives separately, for example
-    # ["page title event", "page title provider"]. A call carries queries or page,
+    # ["page title event", "page title provider"]. A call passes queries or page,
     # never both.
     queries: [string]  # optional
     # Canonical page URL returned by an earlier search, read as text. Pass it with
-    # the same targetVersion. A call carries queries or page, never both.
+    # the same targetVersion. A call passes queries or page, never both.
     page: string  # optional
     # Covered TYPO3 version whose official manual must answer, for example "13.4" or
     # "14". There is no fallback to another release.
@@ -43,7 +43,7 @@ Takes
     # How many pages come back per query.
     limit: integer  # optional
 
-The call carries exactly one of these sets of arguments:
+The call has exactly one of these sets of arguments:
 
 - ``queries``
 - ``page``
@@ -81,16 +81,16 @@ Answers with
         documentTitle: string
         documentVersion: string
         # The heading that answered, where the question reached the page through
-        # one; then the URL carries its anchor. Otherwise the page title.
+        # one; then the URL has its anchor. Otherwise the page title.
         section: string
         # Short route into the source, empty only when the tool could not read the
         # result page after its index matched.
         excerpt: string
         # The selected page as text in page mode; empty in search mode.
         content: string
-        # Share of the query's weight this page carries, 0 to 1, for the query it
-        # answers. Below 0.5 the page carries some words of the question and not its
-        # subject, and the answer says so above the results. The page comes back
+        # Share of the query's weight this page covers, 0 to 1, for the query it
+        # answers. Below 0.5 the page contains some words of the question and not
+        # its subject, and the answer says so above the results. The page comes back
         # anyway. Over a table of contents the page that answers a three-word
         # question covers about a third of it. Null in page mode, where the call
         # searched for nothing.
@@ -152,7 +152,7 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
 Answered

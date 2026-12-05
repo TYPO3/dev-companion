@@ -49,10 +49,10 @@ final class HintProbe
         }
 
         // What each word of the query is worth, before any hint comes up. A
-        // term weighs by how few of the candidates carry it, so this is where a
-        // common word shows as the cheap one — and where the statement somebody
+        // term weighs by how few of the candidates contain it, so this is where a
+        // common word shows as the weak one — and where the statement somebody
         // has just written into the corpus shows what it cost every query
-        // carrying that word.
+        // with that word.
         $weights = $result['matchedHints'][0]['matchedOn']['weights'];
         if ($weights !== []) {
             arsort($weights);
@@ -100,7 +100,7 @@ final class HintProbe
         }
 
         if (count($matchedOn['terms']) === count($matchedOn['weights'])) {
-            return 'admitted by carrying every term of the query';
+            return 'admitted because it contains every term of the query';
         }
 
         return sprintf(

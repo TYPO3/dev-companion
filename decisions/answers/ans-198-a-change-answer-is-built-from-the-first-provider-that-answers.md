@@ -22,9 +22,9 @@ of the six ways in Forger serves, measured against its API on 2026-11-27.
 - `/api/v1/changes` takes `q`, `path`, `status`, `branch`, `owner`, `maxLines`,
   the date filters, `sort` and one review `list`. It answered 843 open changes
   with their votes, sizes and owners in one read.
-- A change read by number carries its files, issues, `Releases:` branches,
-  review log, comment threads, chain and conflicts. It carries no commit hash
-  and no address of the owner.
+- A change read by number has its files, issues, `Releases:` branches, review
+  log, comment threads, chain and conflicts. It has no commit hash and no
+  address of the owner.
 - `q` with the commit hash of change 95437, whole or abbreviated, answered 0.
 - Forger names no reviewer and no voter. Its open changes include those in
   progress, 76 of the first 100, and no filter leaves them out.
@@ -33,7 +33,7 @@ of the six ways in Forger serves, measured against its API on 2026-11-27.
 
 ## Decided
 
-- `ChangeProvider` carries the three reads both hosts serve: the changes of an
+- `ChangeProvider` has the three reads both hosts serve: the changes of an
   issue, a search, and the backlog. A change read by name and by commit stays a
   method of `ChangeTracker` that asks `Gerrit`. The checkout skill compares the
   commit with `HEAD` and the owner's address against `git config`.
@@ -66,6 +66,6 @@ A session on 2026-11-27 read change 87873 by its number and reported four fields
 as what kept it right. `fetch.remote` sent the fetch to the review server, where
 the checkout's `origin` has no `refs/changes`. `mergeable` predicted the
 conflict, `chain` named the change above it, and the owner's `email` said the
-change was the user's. Forger carries no owner address, so the last of these is
-the evidence for the boundary this entry draws. A change read by name stays with
-the review server.
+change was the user's. Forger has no owner address, so the last of these is the
+evidence for the boundary this entry draws. A change read by name stays with the
+review server.

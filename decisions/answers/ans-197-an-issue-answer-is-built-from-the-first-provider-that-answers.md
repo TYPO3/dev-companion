@@ -27,10 +27,9 @@ can rebuild the answer from the data of any provider.
 - On 2026-11-27, Forger answered an issue list in 0.13 seconds. Its newest issue
   and change were minutes behind review.typo3.org. The same issue list from
   forge.typo3.org answered nothing in 20 seconds.
-- A read of one issue on Forger carries the description and the comments with a
-  bot flag. It also carries the relations, the files and the changes with their
-  state. The tracker needs a journal read and a review-server query for the
-  same.
+- A read of one issue on Forger has the description and the comments with a bot
+  flag. It also has the relations, the files and the changes with their state.
+  The tracker needs a journal read and a review-server query for the same.
 - Forger takes one value per filter. `category[]` answers
   `The parameter "category" takes a single value.` Several numbers in `q` find
   the issues that mention them: "99203 105953" answered neither of the two.
@@ -41,9 +40,9 @@ can rebuild the answer from the data of any provider.
 
 ## Decided
 
-- The provider owns the reads and the host's quirks. The tracker owns what a
-  caller sees: the handles, the citations, the cited code, the counts, and the
-  sentences about them. So two providers answer in one shape.
+- The provider answers for the reads and the host's quirks. The tracker answers
+  for what a caller sees: the handles, the citations, the cited code, the
+  counts, and the sentences about them. So two providers answer in one shape.
 - The tracker asks the next provider where a read did not answer. For one issue
   it asks on a miss too, because an index can be minutes behind.
 - One answer comes from one provider. The reads that fill it go to the provider

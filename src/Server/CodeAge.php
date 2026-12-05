@@ -46,9 +46,9 @@ final class CodeAge
     }
 
     /**
-     * Whether the checkout carries other code than it did at the start.
+     * Whether the checkout contains other code than it did at the start.
      *
-     * One stat per file below `src/`, which is a few milliseconds and cheaper
+     * One stat per file below `src/`, which is a few milliseconds and costs less
      * than a cache that could itself go stale.
      */
     public static function isStale(): bool

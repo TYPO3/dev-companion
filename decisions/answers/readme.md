@@ -1,6 +1,6 @@
 # Answers — what a lookup returns, and what decides it
 
-What a lookup retrieves, what it withholds, and what a caller may read into a result that carries nothing. The constants that rank a lookup live here too. They come from one afternoon's corpus, and the corpus can grow out of them.
+What a lookup retrieves, what it withholds, and what a caller may read into a result that contains nothing. The constants that rank a lookup live here too. They come from one afternoon's corpus, and the corpus can grow out of them.
 
 See [the decisions readme](../readme.md) for how a session writes an entry and when it adds one.
 
@@ -11,7 +11,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-194`][D-ANS-194] — The whole orientation stays under what Claude Code keeps in context · 2026-10-30
 - [`D-ANS-193`][D-ANS-193] — A feature task is asked for the extension that already does it · 2026-10-29
 - [`D-ANS-190`][D-ANS-190] — A PHP identifier reaches a manual changelog entry through its listing · 2026-10-28
-- [`D-ANS-191`][D-ANS-191] — What an answer owes the caller stands in the data · 2026-10-28
+- [`D-ANS-191`][D-ANS-191] — What an answer must tell the caller is in the data · 2026-10-28
 - [`D-ANS-192`][D-ANS-192] — A changelog sweep is compared with the paths the caller gives · 2026-10-28
 - [`D-ANS-185`][D-ANS-185] — A test run answer opens on the base suites · 2026-10-26
 - [`D-ANS-186`][D-ANS-186] — A document read whole answers with the scope it declares · 2026-10-26
@@ -21,7 +21,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-184`][D-ANS-184] — A notification before the session is answered by nothing · 2026-10-22
 - [`D-ANS-180`][D-ANS-180] — A backlog larger than a page is read by topic or by page · 2026-10-21
 - [`D-ANS-181`][D-ANS-181] — The stale end reads when a person last commented · 2026-10-21
-- [`D-ANS-182`][D-ANS-182] — A chain link says who owns it and which job failed it · 2026-10-21
+- [`D-ANS-182`][D-ANS-182] — A chain link says who is responsible for it and which job failed it · 2026-10-21
 - [`D-ANS-183`][D-ANS-183] — A page of several ViewHelpers answers with the one the query names · 2026-10-21
 - [`D-ANS-176`][D-ANS-176] — A PHP that lacks a required extension is refused by every call · 2026-10-11
 - [`D-ANS-177`][D-ANS-177] — A property answers from what its manual states of it · 2026-10-11
@@ -45,44 +45,44 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-158`][D-ANS-158] — A declared class, method or command is reached by its own name · 2026-09-15
 - [`D-ANS-159`][D-ANS-159] — A page is worth its title and its best heading · 2026-09-15
 - [`D-ANS-151`][D-ANS-151] — The file list on a change answer is asked for rather than sent · 2026-09-09
-- [`D-ANS-152`][D-ANS-152] — The core answer's npm entries say which dispatcher owns them · 2026-09-09
+- [`D-ANS-152`][D-ANS-152] — The core answer's npm entries say which dispatcher runs them · 2026-09-09
 - [`D-ANS-153`][D-ANS-153] — The route to prior art runs through the review server · 2026-09-09
 - [`D-ANS-154`][D-ANS-154] — A worktree precondition is a check against the directory · 2026-09-09
 - [`D-ANS-142`][D-ANS-142] — The area a word names is resolved from the extension it is the key of · 2026-09-04
 - [`D-ANS-143`][D-ANS-143] — What a tool refuses is said to the caller that sent it · 2026-09-04
 - [`D-ANS-144`][D-ANS-144] — A declared property is reached by its own name · 2026-09-04
-- [`D-ANS-145`][D-ANS-145] — The answer that hands over a command carries what a run can take · 2026-09-04
-- [`D-ANS-146`][D-ANS-146] — What a brief still owes is said before the brief · 2026-09-04
-- [`D-ANS-147`][D-ANS-147] — What a session acts on is a fact the answer carried · 2026-09-04
+- [`D-ANS-145`][D-ANS-145] — The answer that gives a command has what a run can take · 2026-09-04
+- [`D-ANS-146`][D-ANS-146] — What a brief still needs is said before the brief · 2026-09-04
+- [`D-ANS-147`][D-ANS-147] — What a session acts on is a fact the answer had · 2026-09-04
 - [`D-ANS-148`][D-ANS-148] — The project answer names a kind of file no declared command checks · 2026-09-04
 - [`D-ANS-149`][D-ANS-149] — What an extension renders is a second question from what it registers · 2026-09-04
 - [`D-ANS-150`][D-ANS-150] — A guide says which kind of work it is for · 2026-09-04
-- [`D-ANS-132`][D-ANS-132] — The domain answer carries the form a module imports · 2026-09-02
+- [`D-ANS-132`][D-ANS-132] — The domain answer has the form a module imports · 2026-09-02
 - [`D-ANS-133`][D-ANS-133] — A describe field is a file's own declaration · 2026-09-02
 - [`D-ANS-135`][D-ANS-135] — The reference scan is asked for the resources an answer names · 2026-09-02
 - [`D-ANS-136`][D-ANS-136] — The Fluid namespace source is chosen by the installed version · 2026-09-02
 - [`D-ANS-137`][D-ANS-137] — Three argument names meant two things each · 2026-09-02
 - [`D-ANS-138`][D-ANS-138] — The hint corpus dilutes its outliers as it grows · 2026-09-02
-- [`D-ANS-139`][D-ANS-139] — Three tools hand over less than they read · 2026-09-02
-- [`D-ANS-140`][D-ANS-140] — A kind of work names the procedure it owes · 2026-09-02
+- [`D-ANS-139`][D-ANS-139] — Three tools give less than they read · 2026-09-02
+- [`D-ANS-140`][D-ANS-140] — A kind of work names the procedure it requires · 2026-09-02
 - [`D-ANS-141`][D-ANS-141] — A distribution is one call rather than one per value · 2026-09-02
 - [`D-ANS-127`][D-ANS-127] — Knowledge that yields a judgement is delivered where the work finishes · 2026-09-01
-- [`D-ANS-128`][D-ANS-128] — An answer's index buys recovery and its foot is read last · 2026-09-01
+- [`D-ANS-128`][D-ANS-128] — An answer's index gives recovery and its foot is read last · 2026-09-01
 - [`D-ANS-129`][D-ANS-129] — A list in an answer names the call it raises · 2026-09-01
-- [`D-ANS-130`][D-ANS-130] — A hint answer says how much of the question it carries · 2026-09-01
+- [`D-ANS-130`][D-ANS-130] — A hint answer says how much of the question it has · 2026-09-01
 - [`D-ANS-131`][D-ANS-131] — An icon answer says whose picture the identifier already is · 2026-09-01
 - [`D-ANS-134`][D-ANS-134] — Static label references warn and never hide a resource · 2026-09-01
 - [`D-ANS-126`][D-ANS-126] — The runnable form of a declared command is a field · 2026-08-28
 - [`D-ANS-114`][D-ANS-114] — A page read whole names the hints it declares · 2026-08-27
-- [`D-ANS-115`][D-ANS-115] — A phrasing a requirement rests on is carried by the hint's own vocabulary · 2026-08-27
+- [`D-ANS-115`][D-ANS-115] — A phrasing a requirement rests on is given by the hint's own vocabulary · 2026-08-27
 - [`D-ANS-116`][D-ANS-116] — A duplicate check reads the recent end of the backlog · 2026-08-27
-- [`D-ANS-117`][D-ANS-117] — The commit draft names the workflow that owns the commit · 2026-08-27
+- [`D-ANS-117`][D-ANS-117] — The commit draft names the workflow that covers the commit · 2026-08-27
 - [`D-ANS-118`][D-ANS-118] — A permalink identifier is resolved from the inventories the manual lookup already reads · 2026-08-27
 - [`D-ANS-119`][D-ANS-119] — A permalink identifier is every inventory name that is not a page · 2026-08-27
 - [`D-ANS-120`][D-ANS-120] — A manual is reached by a listed shortcode or by a core package name · 2026-08-27
-- [`D-ANS-121`][D-ANS-121] — A change answer says whether its patch set carries conflict markers · 2026-08-27
+- [`D-ANS-121`][D-ANS-121] — A change answer says whether its patch set has conflict markers · 2026-08-27
 - [`D-ANS-122`][D-ANS-122] — A backlog row says whether the code its report cites is still there · 2026-08-27
-- [`D-ANS-123`][D-ANS-123] — An issue answer carries the issues its prose cites · 2026-08-27
+- [`D-ANS-123`][D-ANS-123] — An issue answer has the issues its prose cites · 2026-08-27
 - [`D-ANS-124`][D-ANS-124] — A first-hit assertion rests on the hint's own vocabulary · 2026-08-27
 - [`D-ANS-125`][D-ANS-125] — One reviews field means the changes the review server has · 2026-08-27
 - [`D-ANS-110`][D-ANS-110] — A changelog miss with no re-query names the manual and the rules · 2026-08-26
@@ -100,7 +100,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-100`][D-ANS-100] — The review server is searched by words and by path · 2026-08-24
 - [`D-ANS-101`][D-ANS-101] — A concentrated search is more than one match · 2026-08-24
 - [`D-ANS-102`][D-ANS-102] — The project answer says whether the installed tree matches the lock · 2026-08-24
-- [`D-ANS-103`][D-ANS-103] — An id an answer names carries the URL that reaches it · 2026-08-24
+- [`D-ANS-103`][D-ANS-103] — An id an answer names has the URL that reaches it · 2026-08-24
 - [`D-ANS-104`][D-ANS-104] — The maintained release lines are placed where a task names a branch · 2026-08-24
 - [`D-ANS-096`][D-ANS-096] — An outside source is read in the form it publishes · 2026-08-23
 - [`D-ANS-091`][D-ANS-091] — The project answer leaves the second call to the instructions · 2026-08-21
@@ -108,7 +108,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-093`][D-ANS-093] — A major's deprecations come back in one call · 2026-08-21
 - [`D-ANS-094`][D-ANS-094] — A change answer names the relation chain the change sits in · 2026-08-21
 - [`D-ANS-095`][D-ANS-095] — A flex field is answered with the data structure the installation resolves · 2026-08-21
-- [`D-ANS-086`][D-ANS-086] — The project answer carries the bound that stops a command · 2026-08-19
+- [`D-ANS-086`][D-ANS-086] — The project answer has the bound that stops a command · 2026-08-19
 - [`D-ANS-087`][D-ANS-087] — The project answer stays whole because a call is what costs · 2026-08-19
 - [`D-ANS-088`][D-ANS-088] — The orientation answer is asked for by section · 2026-08-19
 - [`D-ANS-089`][D-ANS-089] — A person is a filter on the backlog · 2026-08-19
@@ -117,9 +117,9 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-084`][D-ANS-084] — A curated phrase crosses the domain gate · 2026-08-18
 - [`D-ANS-085`][D-ANS-085] — The project answer is read from the repository's own files · 2026-08-18
 - [`D-ANS-083`][D-ANS-083] — The unsupported answer is the whole diagnostic · 2026-08-17
-- [`D-ANS-079`][D-ANS-079] — A change answer carries its votes and its comments · 2026-08-14
+- [`D-ANS-079`][D-ANS-079] — A change answer has its votes and its comments · 2026-08-14
 - [`D-ANS-080`][D-ANS-080] — A change answer names the siblings that share its Change-Id · 2026-08-14
-- [`D-ANS-077`][D-ANS-077] — The module answer carries the resolved navigation component and each module's routes · 2026-08-12
+- [`D-ANS-077`][D-ANS-077] — The module answer has the resolved navigation component and each module's routes · 2026-08-12
 - [`D-ANS-078`][D-ANS-078] — The icon lookup validates a list of identifiers in one call · 2026-08-12
 - [`D-ANS-074`][D-ANS-074] — A path-narrowed suite list names what it withheld · 2026-08-11
 - [`D-ANS-075`][D-ANS-075] — The hint index is ordered by the rank the matcher already computed · 2026-08-11
@@ -127,12 +127,12 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-071`][D-ANS-071] — The environment answer names the project and what its files serve · 2026-08-10
 - [`D-ANS-072`][D-ANS-072] — A tool description says which questions it takes · 2026-08-10
 - [`D-ANS-073`][D-ANS-073] — What can take a patch and where this one goes are two readings · 2026-08-10
-- [`D-ANS-068`][D-ANS-068] — A change answer carries the ref that fetches the patch set · 2026-08-09
+- [`D-ANS-068`][D-ANS-068] — A change answer has the ref that fetches the patch set · 2026-08-09
 - [`D-ANS-070`][D-ANS-070] — A document is handed over by the call that reads it · 2026-08-09
 - [`D-ANS-064`][D-ANS-064] — An issue answer contains what a triage needs · 2026-08-08
 - [`D-ANS-065`][D-ANS-065] — The manual index is the inventory each manual publishes · 2026-08-08
 - [`D-ANS-066`][D-ANS-066] — One handle serves every read of one Fetch · 2026-08-08
-- [`D-ANS-069`][D-ANS-069] — A backlog row carries the review server and not the journal · 2026-08-08
+- [`D-ANS-069`][D-ANS-069] — A backlog row has the review server and not the journal · 2026-08-08
 - [`D-ANS-060`][D-ANS-060] — A bare word in `appliesTo` reaches a path segment · 2026-08-07
 - [`D-ANS-061`][D-ANS-061] — An answer that names a document hands it over · 2026-08-07
 - [`D-ANS-062`][D-ANS-062] — An anonymous read cannot tell a restricted change from an absent one · 2026-08-07
@@ -146,20 +146,20 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-048`][D-ANS-048] — A tool declares what can answer it, and both readers render that · 2026-08-04
 - [`D-ANS-049`][D-ANS-049] — An answer from outside is cached where the caller cannot change it · 2026-08-04
 - [`D-ANS-050`][D-ANS-050] — A curated needle matches the word it is · 2026-08-04
-- [`D-ANS-051`][D-ANS-051] — A manual result carries how much of the question it covers · 2026-08-04
+- [`D-ANS-051`][D-ANS-051] — A manual result has how much of the question it covers · 2026-08-04
 - [`D-ANS-052`][D-ANS-052] — The configuration lookup answers for the installation as it stands · 2026-08-04
 - [`D-ANS-053`][D-ANS-053] — A rejected call names the argument that was not understood · 2026-08-04
 - [`D-ANS-033`][D-ANS-033] — The review server is read anonymously · 2026-08-03
-- [`D-ANS-035`][D-ANS-035] — The matcher entry is owed to what the changelog tag claims · 2026-08-03
+- [`D-ANS-035`][D-ANS-035] — The matcher entry follows what the changelog tag claims · 2026-08-03
 - [`D-ANS-036`][D-ANS-036] — A query in Fluid tags is searched in the book for them · 2026-08-03
-- [`D-ANS-037`][D-ANS-037] — A compound rule query is owed the section its score prefers · 2026-08-03
+- [`D-ANS-037`][D-ANS-037] — A compound rule query gets the section its score prefers · 2026-08-03
 - [`D-ANS-038`][D-ANS-038] — The tracker is searched by words as well as read by number · 2026-08-03
 - [`D-ANS-039`][D-ANS-039] — The Extbase fork is delivered by the content-element intent · 2026-08-03
 - [`D-ANS-040`][D-ANS-040] — A boundary guard is asked with a query that clears the floor · 2026-08-03
-- [`D-ANS-041`][D-ANS-041] — The changelog title is read where the file names carry nothing · 2026-08-03
+- [`D-ANS-041`][D-ANS-041] — The changelog title is read where the file names have nothing · 2026-08-03
 - [`D-ANS-042`][D-ANS-042] — An identifier reaches the changelog entries whose body names it · 2026-08-03
 - [`D-ANS-043`][D-ANS-043] — A miss is answered in data · 2026-08-03
-- [`D-ANS-044`][D-ANS-044] — The environment answer carries the lifecycle it declares · 2026-08-03
+- [`D-ANS-044`][D-ANS-044] — The environment answer has the lifecycle it declares · 2026-08-03
 - [`D-ANS-045`][D-ANS-045] — The Classes section reports every directory below it · 2026-08-03
 - [`D-ANS-046`][D-ANS-046] — A manual result covers the question it is returned for · 2026-08-03
 - [`D-ANS-047`][D-ANS-047] — A word behind a namespace prefix is searched as itself · 2026-08-03
@@ -182,7 +182,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-021`][D-ANS-021] — The manual lookup says why a short query ranks better · 2026-08-02
 - [`D-ANS-022`][D-ANS-022] — The matcher takes a hyphenated compound apart, measured over the corpus first · 2026-08-02
 - [`D-ANS-024`][D-ANS-024] — A rule reaches only the task that already names its subject · 2026-08-02
-- [`D-ANS-025`][D-ANS-025] — A query a hint carries whole is not diluted out of it · 2026-08-02
+- [`D-ANS-025`][D-ANS-025] — A query a hint has whole is not diluted out of it · 2026-08-02
 - [`D-ANS-026`][D-ANS-026] — The ViewHelper reference is indexed · 2026-08-02
 - [`D-ANS-028`][D-ANS-028] — A two-letter query word is searched for · 2026-08-02
 - [`D-ANS-029`][D-ANS-029] — The scanner matcher is stated on the route a removal takes · 2026-08-02
@@ -200,7 +200,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-ANS-194]: ans-194-the-whole-orientation-stays-under-what-claude-code-keeps-in-context.md
 [D-ANS-193]: ans-193-a-feature-task-is-asked-for-the-extension-that-already-does-it.md
 [D-ANS-190]: ans-190-a-php-identifier-reaches-a-manual-changelog-entry-through-its-listing.md
-[D-ANS-191]: ans-191-what-an-answer-owes-the-caller-stands-in-the-data.md
+[D-ANS-191]: ans-191-what-an-answer-must-tell-the-caller-is-in-the-data.md
 [D-ANS-192]: ans-192-a-changelog-sweep-is-compared-with-the-paths-the-caller-gives.md
 [D-ANS-185]: ans-185-a-test-run-answer-opens-on-the-base-suites.md
 [D-ANS-186]: ans-186-a-document-read-whole-answers-with-the-scope-it-declares.md
@@ -210,7 +210,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-ANS-184]: ans-184-a-notification-before-the-session-is-answered-by-nothing.md
 [D-ANS-180]: ans-180-a-backlog-larger-than-a-page-is-read-by-topic-or-by-page.md
 [D-ANS-181]: ans-181-the-stale-end-reads-when-a-person-last-commented.md
-[D-ANS-182]: ans-182-a-chain-link-says-who-owns-it-and-which-job-failed-it.md
+[D-ANS-182]: ans-182-a-chain-link-says-who-is-responsible-for-it-and-which-job-failed-it.md
 [D-ANS-183]: ans-183-a-page-of-several-viewhelpers-answers-with-the-one-the-query-names.md
 [D-ANS-176]: ans-176-a-php-that-lacks-a-required-extension-is-refused-by-every-call.md
 [D-ANS-177]: ans-177-a-property-answers-from-what-its-manual-states-of-it.md
@@ -234,44 +234,44 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-ANS-158]: ans-158-a-declared-class-method-or-command-is-reached-by-its-own-name.md
 [D-ANS-159]: ans-159-a-page-is-worth-its-title-and-its-best-heading.md
 [D-ANS-151]: ans-151-the-file-list-on-a-change-answer-is-asked-for-rather-than-sent.md
-[D-ANS-152]: ans-152-the-core-answers-npm-entries-say-which-dispatcher-owns-them.md
+[D-ANS-152]: ans-152-the-core-answers-npm-entries-say-which-dispatcher-runs-them.md
 [D-ANS-153]: ans-153-the-route-to-prior-art-runs-through-the-review-server.md
 [D-ANS-154]: ans-154-a-worktree-precondition-is-a-check-against-the-directory.md
 [D-ANS-142]: ans-142-the-area-a-word-names-is-resolved-from-the-extension-it-is-the-key-of.md
 [D-ANS-143]: ans-143-what-a-tool-refuses-is-said-to-the-caller-that-sent-it.md
 [D-ANS-144]: ans-144-a-declared-property-is-reached-by-its-own-name.md
-[D-ANS-145]: ans-145-the-answer-that-hands-over-a-command-carries-what-a-run-can-take.md
-[D-ANS-146]: ans-146-what-a-brief-still-owes-is-said-before-the-brief.md
-[D-ANS-147]: ans-147-what-a-session-acts-on-is-a-fact-the-answer-carried.md
+[D-ANS-145]: ans-145-the-answer-that-gives-a-command-has-what-a-run-can-take.md
+[D-ANS-146]: ans-146-what-a-brief-still-needs-is-said-before-the-brief.md
+[D-ANS-147]: ans-147-what-a-session-acts-on-is-a-fact-the-answer-had.md
 [D-ANS-148]: ans-148-the-project-answer-names-a-kind-of-file-no-declared-command-checks.md
 [D-ANS-149]: ans-149-what-an-extension-renders-is-a-second-question-from-what-it-registers.md
 [D-ANS-150]: ans-150-a-guide-says-which-kind-of-work-it-is-for.md
-[D-ANS-132]: ans-132-the-domain-answer-carries-the-form-a-module-imports.md
+[D-ANS-132]: ans-132-the-domain-answer-has-the-form-a-module-imports.md
 [D-ANS-133]: ans-133-a-describe-field-is-a-files-own-declaration.md
 [D-ANS-135]: ans-135-the-reference-scan-is-asked-for-the-resources-an-answer-names.md
 [D-ANS-136]: ans-136-the-fluid-namespace-source-is-chosen-by-the-installed-version.md
 [D-ANS-137]: ans-137-three-argument-names-meant-two-things-each.md
 [D-ANS-138]: ans-138-the-hint-corpus-dilutes-its-outliers-as-it-grows.md
-[D-ANS-139]: ans-139-three-tools-hand-over-less-than-they-read.md
-[D-ANS-140]: ans-140-a-kind-of-work-names-the-procedure-it-owes.md
+[D-ANS-139]: ans-139-three-tools-give-less-than-they-read.md
+[D-ANS-140]: ans-140-a-kind-of-work-names-the-procedure-it-requires.md
 [D-ANS-141]: ans-141-a-distribution-is-one-call-rather-than-one-per-value.md
 [D-ANS-127]: ans-127-knowledge-that-yields-a-judgement-is-delivered-where-the-work-finishes.md
-[D-ANS-128]: ans-128-an-answers-index-buys-recovery-and-its-foot-is-read-last.md
+[D-ANS-128]: ans-128-an-answers-index-gives-recovery-and-its-foot-is-read-last.md
 [D-ANS-129]: ans-129-a-list-in-an-answer-names-the-call-it-raises.md
-[D-ANS-130]: ans-130-a-hint-answer-says-how-much-of-the-question-it-carries.md
+[D-ANS-130]: ans-130-a-hint-answer-says-how-much-of-the-question-it-has.md
 [D-ANS-131]: ans-131-an-icon-answer-says-whose-picture-the-identifier-already-is.md
 [D-ANS-134]: ans-134-static-label-references-warn-and-never-hide-a-resource.md
 [D-ANS-126]: ans-126-the-runnable-form-of-a-declared-command-is-a-field.md
 [D-ANS-114]: ans-114-a-page-read-whole-names-the-hints-it-declares.md
-[D-ANS-115]: ans-115-a-phrasing-a-requirement-rests-on-is-carried-by-the-hints-own-vocabulary.md
+[D-ANS-115]: ans-115-a-phrasing-a-requirement-rests-on-is-given-by-the-hints-own-vocabulary.md
 [D-ANS-116]: ans-116-a-duplicate-check-reads-the-recent-end-of-the-backlog.md
-[D-ANS-117]: ans-117-the-commit-draft-names-the-workflow-that-owns-the-commit.md
+[D-ANS-117]: ans-117-the-commit-draft-names-the-workflow-that-covers-the-commit.md
 [D-ANS-118]: ans-118-a-permalink-identifier-is-resolved-from-the-inventories-the-manual-lookup-already-reads.md
 [D-ANS-119]: ans-119-a-permalink-identifier-is-every-inventory-name-that-is-not-a-page.md
 [D-ANS-120]: ans-120-a-manual-is-reached-by-a-listed-shortcode-or-by-a-core-package-name.md
-[D-ANS-121]: ans-121-a-change-answer-says-whether-its-patch-set-carries-conflict-markers.md
+[D-ANS-121]: ans-121-a-change-answer-says-whether-its-patch-set-has-conflict-markers.md
 [D-ANS-122]: ans-122-a-backlog-row-says-whether-the-code-its-report-cites-is-still-there.md
-[D-ANS-123]: ans-123-an-issue-answer-carries-the-issues-its-prose-cites.md
+[D-ANS-123]: ans-123-an-issue-answer-has-the-issues-its-prose-cites.md
 [D-ANS-124]: ans-124-a-first-hit-assertion-rests-on-the-hints-own-vocabulary.md
 [D-ANS-125]: ans-125-one-reviews-field-means-the-changes-the-review-server-has.md
 [D-ANS-110]: ans-110-a-changelog-miss-with-no-re-query-names-the-manual-and-the-rules.md
@@ -289,7 +289,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-ANS-100]: ans-100-the-review-server-is-searched-by-words-and-by-path.md
 [D-ANS-101]: ans-101-a-concentrated-search-is-more-than-one-match.md
 [D-ANS-102]: ans-102-the-project-answer-says-whether-the-installed-tree-matches-the-lock.md
-[D-ANS-103]: ans-103-an-id-an-answer-names-carries-the-url-that-reaches-it.md
+[D-ANS-103]: ans-103-an-id-an-answer-names-has-the-url-that-reaches-it.md
 [D-ANS-104]: ans-104-the-maintained-release-lines-are-placed-where-a-task-names-a-branch.md
 [D-ANS-096]: ans-096-an-outside-source-is-read-in-the-form-it-publishes.md
 [D-ANS-091]: ans-091-the-project-answer-leaves-the-second-call-to-the-instructions.md
@@ -297,7 +297,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-ANS-093]: ans-093-a-majors-deprecations-come-back-in-one-call.md
 [D-ANS-094]: ans-094-a-change-answer-names-the-relation-chain-the-change-sits-in.md
 [D-ANS-095]: ans-095-a-flex-field-is-answered-with-the-data-structure-the-installation-resolves.md
-[D-ANS-086]: ans-086-the-project-answer-carries-the-bound-that-stops-a-command.md
+[D-ANS-086]: ans-086-the-project-answer-has-the-bound-that-stops-a-command.md
 [D-ANS-087]: ans-087-the-project-answer-stays-whole-because-a-call-is-what-costs.md
 [D-ANS-088]: ans-088-the-orientation-answer-is-asked-for-by-section.md
 [D-ANS-089]: ans-089-a-person-is-a-filter-on-the-backlog.md
@@ -306,9 +306,9 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-ANS-084]: ans-084-a-curated-phrase-crosses-the-domain-gate.md
 [D-ANS-085]: ans-085-the-project-answer-is-read-from-the-repositorys-own-files.md
 [D-ANS-083]: ans-083-the-unsupported-answer-is-the-whole-diagnostic.md
-[D-ANS-079]: ans-079-a-change-answer-carries-its-votes-and-its-comments.md
+[D-ANS-079]: ans-079-a-change-answer-has-its-votes-and-its-comments.md
 [D-ANS-080]: ans-080-a-change-answer-names-the-siblings-that-share-its-change-id.md
-[D-ANS-077]: ans-077-the-module-answer-carries-the-resolved-navigation-component-and-each-modules-routes.md
+[D-ANS-077]: ans-077-the-module-answer-has-the-resolved-navigation-component-and-each-modules-routes.md
 [D-ANS-078]: ans-078-the-icon-lookup-validates-a-list-of-identifiers-in-one-call.md
 [D-ANS-074]: ans-074-a-path-narrowed-suite-list-names-what-it-withheld.md
 [D-ANS-075]: ans-075-the-hint-index-is-ordered-by-the-rank-the-matcher-already-computed.md
@@ -316,12 +316,12 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-ANS-071]: ans-071-the-environment-answer-names-the-project-and-what-its-files-serve.md
 [D-ANS-072]: ans-072-a-tool-description-says-which-questions-it-takes.md
 [D-ANS-073]: ans-073-what-can-take-a-patch-and-where-this-one-goes-are-two-readings.md
-[D-ANS-068]: ans-068-a-change-answer-carries-the-ref-that-fetches-the-patch-set.md
+[D-ANS-068]: ans-068-a-change-answer-has-the-ref-that-fetches-the-patch-set.md
 [D-ANS-070]: ans-070-a-document-is-handed-over-by-the-call-that-reads-it.md
 [D-ANS-064]: ans-064-an-issue-answer-contains-what-a-triage-needs.md
 [D-ANS-065]: ans-065-the-manual-index-is-the-inventory-each-manual-publishes.md
 [D-ANS-066]: ans-066-one-handle-serves-every-read-of-one-fetch.md
-[D-ANS-069]: ans-069-a-backlog-row-carries-the-review-server-and-not-the-journal.md
+[D-ANS-069]: ans-069-a-backlog-row-has-the-review-server-and-not-the-journal.md
 [D-ANS-060]: ans-060-a-bare-word-in-appliesto-reaches-a-path-segment.md
 [D-ANS-061]: ans-061-an-answer-that-names-a-document-hands-it-over.md
 [D-ANS-062]: ans-062-an-anonymous-read-cannot-tell-a-restricted-change-from-an-absent-one.md
@@ -335,20 +335,20 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-ANS-048]: ans-048-a-tool-declares-what-can-answer-it-and-both-readers-render-that.md
 [D-ANS-049]: ans-049-an-answer-from-outside-is-cached-where-the-caller-cannot-change-it.md
 [D-ANS-050]: ans-050-a-curated-needle-matches-the-word-it-is.md
-[D-ANS-051]: ans-051-a-manual-result-carries-how-much-of-the-question-it-covers.md
+[D-ANS-051]: ans-051-a-manual-result-has-how-much-of-the-question-it-covers.md
 [D-ANS-052]: ans-052-the-configuration-lookup-answers-for-the-installation-as-it-stands.md
 [D-ANS-053]: ans-053-a-rejected-call-names-the-argument-that-was-not-understood.md
 [D-ANS-033]: ans-033-the-review-server-is-read-anonymously.md
-[D-ANS-035]: ans-035-the-matcher-entry-is-owed-to-what-the-changelog-tag-claims.md
+[D-ANS-035]: ans-035-the-matcher-entry-follows-what-the-changelog-tag-claims.md
 [D-ANS-036]: ans-036-a-query-in-fluid-tags-is-searched-in-the-book-for-them.md
-[D-ANS-037]: ans-037-a-compound-rule-query-is-owed-the-section-its-score-prefers.md
+[D-ANS-037]: ans-037-a-compound-rule-query-gets-the-section-its-score-prefers.md
 [D-ANS-038]: ans-038-the-tracker-is-searched-by-words-as-well-as-read-by-number.md
 [D-ANS-039]: ans-039-the-extbase-fork-is-delivered-by-the-content-element-intent.md
 [D-ANS-040]: ans-040-a-boundary-guard-is-asked-with-a-query-that-clears-the-floor.md
-[D-ANS-041]: ans-041-the-changelog-title-is-read-where-the-file-names-carry-nothing.md
+[D-ANS-041]: ans-041-the-changelog-title-is-read-where-the-file-names-have-nothing.md
 [D-ANS-042]: ans-042-an-identifier-reaches-the-changelog-entries-whose-body-names-it.md
 [D-ANS-043]: ans-043-a-miss-is-answered-in-data.md
-[D-ANS-044]: ans-044-the-environment-answer-carries-the-lifecycle-it-declares.md
+[D-ANS-044]: ans-044-the-environment-answer-has-the-lifecycle-it-declares.md
 [D-ANS-045]: ans-045-the-classes-section-reports-every-directory-below-it.md
 [D-ANS-046]: ans-046-a-manual-result-covers-the-question-it-is-returned-for.md
 [D-ANS-047]: ans-047-a-word-behind-a-namespace-prefix-is-searched-as-itself.md
@@ -371,7 +371,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-ANS-021]: ans-021-the-manual-lookup-says-why-a-short-query-ranks-better.md
 [D-ANS-022]: ans-022-the-matcher-takes-a-hyphenated-compound-apart-measured-over-the-corpus-first.md
 [D-ANS-024]: ans-024-a-rule-reaches-only-the-task-that-already-names-its-subject.md
-[D-ANS-025]: ans-025-a-query-a-hint-carries-whole-is-not-diluted-out-of-it.md
+[D-ANS-025]: ans-025-a-query-a-hint-has-whole-is-not-diluted-out-of-it.md
 [D-ANS-026]: ans-026-the-viewhelper-reference-is-indexed.md
 [D-ANS-028]: ans-028-a-two-letter-query-word-is-searched-for.md
 [D-ANS-029]: ans-029-the-scanner-matcher-is-stated-on-the-route-a-removal-takes.md

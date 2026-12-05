@@ -68,13 +68,13 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
 Not answered
 ------------
 
 And deliberately: it answers with the feedback somebody else wrote. That differs
-in every checkout and carries the tool names that were current on the day of
+in every checkout and contains the tool names that were current on the day of
 each feedback. One recorded title ends in a tool name cut to length, which reads
 to ``ToolNamingTest`` as a tool this server does not have.

@@ -3,7 +3,7 @@
     "id": "sitepackage",
     "path": "typo3/sysext/theme_camino",
     "package": "typo3/theme-camino",
-    "reference": "A sitepackage worked out in full: one template root with Pages/, Content/ and ContentPreviews/, a site set carrying its TypoScript, page TSconfig, settings and labels, backend layouts, and its content elements registered as record types of tt_content.",
+    "reference": "A sitepackage worked out in full: one template root with Pages/, Content/ and ContentPreviews/, a site set with its TypoScript, page TSconfig, settings and labels, backend layouts, and its content elements registered as record types of tt_content.",
     "caveat": "Read it, do not depend on it: it is the theme of one release line and is announced to move out of the core into a repository of its own.",
     "hint": "sitepackage-layout",
     "since": 14

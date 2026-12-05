@@ -21,10 +21,10 @@ two answered and what the fallback leaves out.
 
 Nothing boots in this process. A container that came up without essential
 configuration is core-only and looks complete, so the server never hands it on
-as a result. It is a reason to read the files and to say why. `answeredBy`
-carries the source in the one vocabulary every tool uses: `installation` for the
-booted registry, `packages` for the files. Where it is `packages` the answer
-states the limitation in its text rather than only in its data.
+as a result. It is a reason to read the files and to say why. `answeredBy` gives
+the source in the one vocabulary every tool uses: `installation` for the booted
+registry, `packages` for the files. Where it is `packages` the answer states the
+limitation in its text rather than only in its data.
 
 Without it, the parsed registry poses as the registry. It is exact for what a
 file declares and blind to everything a package builds at runtime. So a review

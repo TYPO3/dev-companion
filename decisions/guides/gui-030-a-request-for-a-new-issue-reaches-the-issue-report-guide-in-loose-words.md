@@ -27,8 +27,8 @@ The maintainer asked on 2026-10-15 whether "schreib mir ein issue" finds
   offered the check of an old issue for the write of a new one.
 - `typo3_rule_lookup` put `any/security/reporting-a-vulnerability` first for
   "prepare an issue" and "prepare a bug report". The search weighs heading,
-  title and body, and only that page carried "prepare". Its `whenToUse` takes no
-  part in the score.
+  title and body, and only that page contained "prepare". Its `whenToUse` takes
+  no part in the score.
 - After the change, every request in
   `KnowledgeTest::aRequestForANewIssueReachesTheIssueReportGuide` matches
   `reporting`, and the page on a core bug report ranks first. "report a security
@@ -56,7 +56,7 @@ The maintainer asked on 2026-10-15 whether "schreib mir ein issue" finds
   report on forge", comes back without the triage skill. Then the subject words
   go back to `match`, and `reporting` wins by another rule.
 - A forward run shows that an agent picks `typo3_issue_report_guide` from its
-  description alone. Then the phrases cost upkeep and buy no call.
+  description alone. Then the phrases cost upkeep and gain no call.
 
 ## Since then
 

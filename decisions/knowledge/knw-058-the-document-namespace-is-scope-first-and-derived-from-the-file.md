@@ -22,8 +22,8 @@ to every client under a prefix that says the opposite.
   page is about the setup of a package, and the core's own harness is a
   different one. The prefix states the scope and states it wrongly.
 - The scope was already declared twice before that. `Documents::isCoreOnly()`
-  reads it from the `covers` row, and the file name carries it as a word
-  somebody chose to include.
+  reads it from the `covers` row, and the file name has it as a word somebody
+  chose to include.
 - Nothing in the resource layer resists a path. `ResourceHandler` takes
   everything after `typo3://core/` as the id, so a segmented one already
   resolves. What stops it is `depth(0)` in `Documents::documents()` and the
@@ -31,17 +31,17 @@ to every client under a prefix that says the opposite.
 - That `depth(0)` is a guard rather than an oversight. `Paths::documents()`
   records why. A place in the directory is what publishes a file, and a readme
   beside the corpus became `typo3://core/readme` with nobody's decision.
-- The rename reaches prose rather than code. The URIs stand in the corpus, in
+- The rename reaches prose rather than code. The URIs appear in the corpus, in
   skills and in `server-scope.json`, and `bin/cli links:check` and
   `ToolNamingTest` are what find the ones a sweep misses.
-- A resource **name** may not carry the path. `Mcp\Schema\ResourceDefinition`
+- A resource **name** may not contain the path. `Mcp\Schema\ResourceDefinition`
   limits one to alphanumerics, underscores and hyphens and rejects the
   definition outright, so the server does not start. Only the URI is free-form,
   which is what the protocol addresses a resource by.
 - The move found a document with the wrong scope. `commit-messages` declared
   that it is true everywhere and is the core's process throughout: `Resolves:`,
   `Change-Id:`, the changelog files, the Security Team. So the move corrected
-  the label rather than carried it into a directory.
+  the label rather than moved it into a directory.
 
 ## Decided
 
@@ -71,7 +71,7 @@ to every client under a prefix that says the opposite.
   protocol will not take the path there. The URI keeps its segments, and that is
   the identifier anything outside this checkout addresses a document by.
 - A core document withheld outside the core now leaves a hole where that
-  document used to transfer. The name of the tool that owns the subject fills
+  document used to transfer. The name of the tool that covers the subject fills
   the hole rather than a shortened copy of the page. `D-DOC-013` already settled
   that the commit conventions are one measure and it is
   `typo3_commit_message_guide`.

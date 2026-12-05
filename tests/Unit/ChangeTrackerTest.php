@@ -97,7 +97,7 @@ final class ChangeTrackerTest extends TestCase
         self::assertSame(Forger::HOST, $tracker->source());
     }
 
-    /** Only the review server carries the current commit and the owner's address. */
+    /** Only the review server has the current commit and the owner's address. */
     #[Test]
     public function aChangeReadByNameComesFromTheReviewServer(): void
     {

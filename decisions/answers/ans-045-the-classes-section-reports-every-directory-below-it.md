@@ -62,10 +62,10 @@ caller who trusts the promise never learns there was more to open.
 - The whitelist goes, and the boundary is that no directory below `Classes/` and
   no PHP file under it is absent from the answer. This entry settles that
   because it is about this answer's shape rather than about TYPO3.
-- Which shape carries it belongs to the todo. A row per directory, the
-  feedback's `Other` bucket for a name that matches nothing known, a total
-  beside the breakdown. All three satisfy the line above, and the tool is where
-  the work weighs them against each other.
+- Which shape has it belongs to the todo. A row per directory, the feedback's
+  `Other` bucket for a name that matches nothing known, a total beside the
+  breakdown. All three satisfy the line above, and the tool is where the work
+  weighs them against each other.
 - **Queued rather than closed on the spot.** Both halves touch `src/` and the
   declared `outputSchema`, which
   [judging.md](../../documentation/records/judging.rst) puts on the reviewed
@@ -82,8 +82,8 @@ caller who trusts the promise never learns there was more to open.
 ## Assumed
 
 - That a row per top-level directory stays readable where there are seventy of
-  them. The rendered line joins the kinds with commas, so `core` would carry a
-  long one, and the `Other` bucket is the cheaper shape.
+  them. The rendered line joins the kinds with commas, so `core` would have a
+  long one, and the `Other` bucket is the smaller shape.
 - That the counts themselves are right. `Extension::countPhpFiles()` walks the
   subtree, `D-ANS-008` settled that it says so, and nothing here disputes a
   number.
@@ -113,7 +113,7 @@ audit needed. The audit went past a directory and never learned there was one to
 open. The total is there because the check that found the gap was a count. A sum
 of forty-six rows by hand is not that check. The **Assumed** section's fear is
 real and this entry accepts it. One extension's line names seventy-one things,
-and the cheaper shape buys that back at the price of the names.
+and the smaller shape gives that back at the price of the names.
 
 ## Since then
 

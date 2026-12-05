@@ -40,7 +40,7 @@ recording that lands in a commit from wherever it last ran.
   `typo3_backend_module_lookup` 755 → 192, `typo3_icon_lookup` 1,021 → 723,
   `typo3_label_lookup` 747 → 527. A site installation has a real TCA and a real
   module tree behind it, and the fixture has what its writer gave it.
-- What it buys is the three pages that had no second answer at all.
+- What it gives is the three pages that had no second answer at all.
   `typo3_changelog_lookup` 765 → 892, `typo3_extension_describe` 870 → 969,
   `typo3_project_describe` 212 → 296.
 - The directory goes 13,933 → 12,721 lines, and not all of that is this. The
@@ -65,7 +65,7 @@ recording that lands in a commit from wherever it last ran.
   has issued, titles that name the fixture, one extension called `acme_events`.
   An answer recorded here is true of this installation and of nothing else. So a
   changelog entry a reader could take for TYPO3's own is the one thing it must
-  not carry.
+  not contain.
 - The heading says which root a reader looks at, and `describeRoot` names the
   fixture first and names it as one. `D-DOC-006` is why that is not decoration.
 - `FixtureTest` checks the fixture, which moves the line `D-DOC-006` drew by

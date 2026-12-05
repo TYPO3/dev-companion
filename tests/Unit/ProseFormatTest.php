@@ -120,8 +120,8 @@ final class ProseFormatTest extends TestCase
                 $line = str_replace($root, '', implode(' ', $command));
                 $this->ran[] = $line;
 
-                foreach ($answers as $carries => $said) {
-                    if (str_contains($line, $carries)) {
+                foreach ($answers as $phrase => $said) {
+                    if (str_contains($line, $phrase)) {
                         return ['ok' => true, 'exitCode' => 0, 'output' => $said, 'error' => ''];
                     }
                 }
@@ -146,11 +146,11 @@ final class ProseFormatTest extends TestCase
     /**
      * @return array<int, string>
      */
-    private function matching(string $carries): array
+    private function matching(string $phrase): array
     {
         return array_values(array_filter(
             $this->ran,
-            static fn(string $line): bool => str_contains($line, $carries),
+            static fn(string $line): bool => str_contains($line, $phrase),
         ));
     }
 }

@@ -33,7 +33,7 @@ tool list. It finished and never learned whether there was anything to read.
   resource is chosen by the host application or by the user rather than by the
   model mid-task. So a client that renders no list leaves the session nothing to
   find, and that is the half this side is blindest to.
-- [`D-AUD-003`](aud-003-the-instructions-carry-the-entry-point-because-the-tool-descriptions-never-arrive.md)
+- [`D-AUD-003`](aud-003-the-instructions-state-the-entry-point-because-the-tool-descriptions-never-arrive.md)
   is the same shape one surface over. A session whose every criterion the
   conformance skill's body would have met never loaded it, and all thirty-five
   of its calls went through Bash.
@@ -42,7 +42,7 @@ tool list. It finished and never learned whether there was anything to read.
 
 - The judgement is **step 1b**, the shape is absent. The index exists as
   `typo3://guides` and nothing a session *calls* enumerates it.
-- **Taken on**: the instructions say that the corpus carries prose documents,
+- **Taken on**: the instructions say that the corpus contains prose documents,
   what they are for, and how to address one. That is where a session that never
   calls a scope tool still reads it.
 - The instructions name the index and not the documents one by one. A list that
@@ -115,10 +115,10 @@ named there, fails on the budget: it cost 1153 characters where 27 were free.
 
 ## Since then
 
-Two readings carried this out and established nothing beyond it. The line is one
-clause rather than a paragraph, because the `instructions` carry a budget a
-first draft went over by 75 characters. And both contracts the first read named
-exist. Every answer `Result\Prose` renders closes with the pages its excerpts
-came from. The two core patch skills name the workflow document at their push
-and fetch steps. `SkillTest::everyResourceASkillNamesIsOneTheServerServes`
-requires every uri in a published skill to name a document this server serves.
+Two readings did this out and established nothing beyond it. The line is one
+clause rather than a paragraph, because the `instructions` have a budget a first
+draft went over by 75 characters. And both contracts the first read named exist.
+Every answer `Result\Prose` renders closes with the pages its excerpts came
+from. The two core patch skills name the workflow document at their push and
+fetch steps. `SkillTest::everyResourceASkillNamesIsOneTheServerServes` requires
+every uri in a published skill to name a document this server serves.

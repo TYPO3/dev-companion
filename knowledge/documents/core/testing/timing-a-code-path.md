@@ -11,10 +11,10 @@ hints:
 
 What a change costs at runtime is not in the diff. A review that has to address
 performance asks whether the patch is slower or faster than its parent. The
-checkout has no number, and a guess from the code carries no weight. What
-settles it is a temporary functional test that calls the path many times and
-prints what one call cost. `core/testing/proving-a-rendering` is the same
-harness for what a rendering contains. This page is for how long a call takes.
+checkout has no number, and a guess from the code proves nothing. What settles
+it is a temporary functional test that calls the path many times and prints what
+one call cost. `core/testing/proving-a-rendering` is the same harness for what a
+rendering contains. This page is for how long a call takes.
 
 ## The Probe
 
@@ -43,7 +43,7 @@ public function probe(): void
 ```
 
 `hrtime(true)` counts nanoseconds and never moves backwards, which `microtime()`
-can. The call before the loop is the warm-up. The first call pays for the
+can. The call before the loop is the warm-up. The first call spends time on the
 container, the TCA and every cache the path fills. None of that is the path. The
 division gives one number a reader can compare. The count is high enough that
 the loop takes much longer than one read of the clock.
@@ -60,8 +60,8 @@ parent, measured by the same probe in the same instance.
 Run the probe on the patch. Then move the checkout to the parent and run it
 again. For a change fetched from the review server the parent is `FETCH_HEAD~1`.
 `git stash` contains the probe while `git switch` moves the tree under it. Run
-each side more than once, because a single run carries the noise of the machine.
-A difference smaller than the spread between two runs of one side is no
+each side more than once, because a single run contains the noise of the
+machine. A difference smaller than the spread between two runs of one side is no
 difference.
 
 ```bash

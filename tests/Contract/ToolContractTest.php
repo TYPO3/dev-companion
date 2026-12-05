@@ -103,7 +103,7 @@ final class ToolContractTest extends TestCase
      * `AGENTS.md` names for a title that repeats its statement.
      */
     #[Test]
-    public function everyToolCarriesATitleAPersonReadsAtAGlance(): void
+    public function everyToolHasATitleAPersonReadsAtAGlance(): void
     {
         foreach (Registry::definitions() as $definition) {
             $name = $definition['name'];
@@ -128,7 +128,7 @@ final class ToolContractTest extends TestCase
      */
     #[Decision('D-AUD-019')]
     #[Test]
-    public function everyHintSubjectStandsInTheTextAClientSearchesAToolBy(): void
+    public function everyHintSubjectIsInTheTextAClientSearchesAToolBy(): void
     {
         $searchable = '';
         foreach (Registry::definitions() as $definition) {
@@ -410,7 +410,7 @@ final class ToolContractTest extends TestCase
     }
 
     /**
-     * A tool the text sends the caller to stands in the data as well. Claude
+     * A tool the text sends the caller to is in the data as well. Claude
      * Code hands the model the data half alone, so a call named only in the
      * text reaches no session there (`D-EVI-011`). A sentence about one value
      * stands beside it, and the rest in `owed`.
@@ -421,7 +421,7 @@ final class ToolContractTest extends TestCase
     #[Decision('D-ANS-191')]
     #[DataProvider('toolCalls')]
     #[Test]
-    public function everyToolTheTextNamesStandsInTheData(string $name, array $arguments): void
+    public function everyToolTheTextNamesIsInTheData(string $name, array $arguments): void
     {
         $result = Registry::call($name, $arguments);
         $data = (string) json_encode($result->data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
@@ -575,9 +575,9 @@ final class ToolContractTest extends TestCase
 
     /**
      * One place builds the unsupported answer, so no path can reach the shape
-     * without a reason to hand over. typo3_extension_describe reported every
+     * without a reason to give. typo3_extension_describe reported every
      * miss as unanswerable, even against an installation that had just listed
-     * its packages. The constant it filled from carried the value —
+     * its packages. The constant it filled from had the value —
      * `D-ANS-005`.
      */
     #[Requirement('R-ANS-001')]

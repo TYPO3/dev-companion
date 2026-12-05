@@ -11,7 +11,7 @@ use TYPO3\DevCompanion\Http\Cache;
  * answers first — `D-ANS-198`.
  *
  * Forger answers the lists in a tenth of a second. The review server answers
- * what Forger does not carry: a change read by its number or by a commit, and
+ * what Forger does not return: a change read by its number or by a commit, and
  * a backlog filtered on a person or on a vote. One answer comes from one
  * provider, and `source()` names it.
  *

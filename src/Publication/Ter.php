@@ -13,7 +13,7 @@ use TYPO3\DevCompanion\Http\Fetch;
  * `ext_emconf.php` reads the same before and after a release (`D-FBK-051`).
  * Read only and without a credential. The versions endpoint declares `security:
  * []` in the TER's own OpenAPI schema. A publication, a transfer and a deletion
- * stay the maintainer's, through Tailor and the token it carries.
+ * stay the maintainer's, through Tailor and the token it has.
  *
  * Nothing stays between calls. This one is a single read per key, at the moment
  * the caller is about to change what it reports. So a store could only ever
@@ -26,7 +26,7 @@ final class Ter
     /**
      * What the registry accepts as an extension key, in its own words. The
      * pattern and the two lengths the `/extension/{key}/versions` route
-     * declares. Kept here so a composer package name, which carries a slash and
+     * declares. Kept here so a composer package name, which contains a slash and
      * a dash, gets the answer "wrong kind of name". Not a read the host answers
      * `400` to.
      */

@@ -32,7 +32,7 @@ aborts on nothing. "The Pre-Commit Hook" in `core/testing/scripts` says both.**
   abort sentence is corrected. Both are true on every covered line, so neither
   has a bound.
 - What CI sees is said from the script rather than from the pipeline. A fresh
-  clone carries no ignored folder, which is all the sentence claims.
+  clone has no ignored folder, which is all the sentence claims.
 
 ## Wrong if
 

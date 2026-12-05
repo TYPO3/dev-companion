@@ -9,8 +9,8 @@ Return hints for TYPO3 core paths or task topics, grouped by section. A hint is
 a convention at the code itself: what to write at a path, which idiom a
 subsystem uses, what a finding costs. A procedure in steps is typo3_rule_lookup
 instead. That is the commit message conventions, the changelog entry a change
-owes, the Gerrit push and amend workflow, the setup of an extension manual. The
-checklist a change owes, with the hints its paths match beside it, is
+needs, the Gerrit push and amend workflow, the setup of an extension manual. The
+checklist a change needs, with the hints its paths match beside it, is
 typo3_task_guide. Where the paths read as a project or third-party extension the
 hints still come back, because the conventions transfer. The "Backend CSS" and
 "Backend TypeScript and JavaScript" sections describe the TYPO3 backend
@@ -51,7 +51,7 @@ Takes
     # missed by name rather than guess at it in other words.
     id: string  # optional
     # Ask for several hints by their ids in one call, where a brief or a skill names
-    # more than one. The answer carries each of them whole, in the order given,
+    # more than one. The answer gives each of them whole, in the order given,
     # together with id where both are passed.
     ids: [string]  # optional
     # The TYPO3 version the answer has to be true for, for example "13.4" or "14".
@@ -59,14 +59,14 @@ Takes
     # needs for another major it declares included. Defaults to every major this
     # repository declares typo3/cms-core for, or to the installation this server
     # started in where there is no declaration. Where there is neither, nothing
-    # filters and every statement carries the versions it is true for.
+    # filters and every statement names the versions it is true for.
     targetVersion: string  # optional
     # Maximum number of hints.
     limit: integer  # optional
     # Ask for the index of the ids beside it on a call that names an id. The answer
     # withholds it there by default. A caller who names an id has already chosen,
-    # and the list was two thirds of what such an answer carried. A call that
-    # matches by paths or task carries it either way, and so does an id that matched
+    # and the list was two thirds of what such an answer contained. A call that
+    # matches by paths or task returns it either way, and so does an id that matched
     # nothing.
     availableHints: boolean  # optional
 
@@ -89,7 +89,7 @@ Answers with
         scope: string
     # The TYPO3 major this repository runs — stated by the caller, or read from
     # the installation. Null means no version filtered anything and every statement
-    # carries its own range. Where the repository serves several majors,
+    # names its own range. Where the repository serves several majors,
     # targetVersions is what the answer is true for.
     targetVersion: integer or null  # optional
     # Every TYPO3 major the answer is true for. One entry is the ordinary case.
@@ -143,7 +143,7 @@ Answers with
             # wherever somebody writes TYPO3: an API that throws throws in a
             # sitepackage too.
             scope: string or null
-    # How much of the task the closest hint above carries, between 0 and 1, where 1
+    # How much of the task the closest hint above covers, between 0 and 1, where 1
     # is every word of it. A hint answers on its own from 0.5. Below that it is here
     # because it claims one of the paths you named or a phrase somebody anticipated.
     # That is not the same as an answer to the question. Six well-formed hints that
@@ -155,7 +155,7 @@ Answers with
     # first. What the limit cut stands before what matched too little to return.
     # That order is the matcher's, so it contains where a query matched, which is
     # every call except one that names an id. An id that matched nothing lists every
-    # id there is, in corpus order. An id that matched carries this empty unless the
+    # id there is, in corpus order. An id that matched leaves this empty unless the
     # call asked for it, and availableHintsWithheld says how many stay out.
     availableHints:
       - # Pass this as id to ask for the hint outright.
@@ -169,7 +169,7 @@ Answers with
     availableHintsWithheld: integer
     # Knowledge documents that declare themselves the long form of a hint above. A
     # hint is the convention in short and the document is the same subject at
-    # length. Where it hands over a file it is the file itself.
+    # length. Where it gives a file, it is the file itself.
     documents:
       - uri: string
         # The returned hint this document is the long form of.
@@ -177,7 +177,7 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
 Answered
@@ -186,7 +186,7 @@ Answered
 Derived by ``bin/cli tools:index``, and ``bin/cli tools:check`` checks it, the
 same as everything above this heading. This tool reads nothing an installation
 contains. What reaches its answer is the bundled knowledge and which TYPO3
-major the caller is on. So what comes back stands in a file rather than in a
+major the caller is on. So what comes back is in a file rather than in a
 recording from one machine's checkout. Answered against the core checkout this
 repository writes below .fixtures/, which declares TYPO3 14.3.0.
 
@@ -215,7 +215,7 @@ Called with:
             Domains: php (a hint outside these domains is shown only where the task names its own vocabulary)
 
             Hints:
-            The closest of these carries 0% of your question. Each got here by claiming a path you named or a phrase this corpus anticipated, rather than by being about what you asked. So these hints are the nearest subjects and not the answer. The next call is typo3_documentation_lookup with queries ["your question"] and targetVersion "14".
+            The closest of these covers 0% of your question. Each got here by claiming a path you named or a phrase this corpus anticipated, rather than by being about what you asked. So these hints are the nearest subjects and not the answer. The next call is typo3_documentation_lookup with queries ["your question"] and targetVersion "14".
 
             ### PHP
 
@@ -239,7 +239,7 @@ Called with:
             - Where EXT:workspaces is loaded, a non-admin user without live access and in no workspace works in workspace -99. DataHandler writes that id into t3ver_wsid, an unsigned integer column.
             - MariaDB rejects the value with SQLSTATE 22003, and SQLite stores it. So the test passes on SQLite and fails on MariaDB. A fixture for an editor in live sets workspace_perms to 1 on the user's group row.
             - With EXT:workspaces loaded, workspace_perms defaults to 0 on be_users and on be_groups. So a fixture user whose rows omit the column has no live access. [TYPO3 v13 and newer]
-            - DataHandler scenarios extend AbstractDataHandlerActionTestCase instead of FunctionalTestCase; it carries the scenario setup those tests share. It lives in typo3/sysext/core/Tests/Functional/DataScenarios/, which is the core's own test tree — an extension writes an ordinary FunctionalTestCase and primes its records with CSV fixtures.
+            - DataHandler scenarios extend AbstractDataHandlerActionTestCase instead of FunctionalTestCase; it contains the scenario setup those tests share. It lives in typo3/sysext/core/Tests/Functional/DataScenarios/, which is the core's own test tree — an extension writes an ordinary FunctionalTestCase and primes its records with CSV fixtures.
 
             What matched above is a guess at your words. The rest of these domains, closest first, requestable by id:
             - environment-placeholders — %env() in a YAML Configuration (PHP)
@@ -307,7 +307,7 @@ Called with:
             - php-value-checks — Testing a Value Rather Than Its Falsiness (PHP)
             - content-element-preview — The Backend Preview of a Content Element (Fluid)
             - core-database-platforms — The Core's Own Database Platforms (PHP)
-            - core-exception-codes — The Exception Code Every Core Throw Carries (PHP)
+            - core-exception-codes — The Exception Code Every Core Throw Has (PHP)
             - extension-declarative-files — The Files an Extension Is Configured By (PHP)
             - install-tool-password — The Install Tool Password Is a Value of Its Own (PHP)
             - extension-repository-tests — The Instance an Extension Suite Builds Itself (PHP)
@@ -333,14 +333,14 @@ Called with:
             - extension-repository-dependencies — What Such a Repository Commits, and What It Vendors (PHP)
             - initial-content-references — What Survives the Import, and What Points at a Stranger (PHP)
             - environment-variables — What TYPO3 Reads From the Environment (PHP)
-            - content-element-shape — What a Content Element Owns (PHP)
+            - content-element-shape — What a Content Element Stores (PHP)
             - datahandler-relations — What a Datamap Does to a Relation Field (PHP)
             - tca-datetime-storage — What a Datetime Column Stores, and When It Is Null (PHP)
             - installation-exception-output — What a Failing Installation Writes Down and What It Only Displays (PHP)
             - frontend-render-pipeline-state — What a Frontend Request Fills and Clears in PageRenderer (PHP)
             - page-not-found-within-a-site — What a Not-Found Means When the Site Was Matched (PHP)
-            - record-system-properties — What a Record Object Carries, and What Moved Into _system (PHP)
-            - content-element-record-row — What a Row Handed to lib.contentElement Must Carry (PHP)
+            - record-system-properties — What a Record Object Contains, and What Moved Into _system (PHP)
+            - content-element-record-row — What a Row Handed to lib.contentElement Must Contain (PHP)
             - typoscript-conditions — What a TypoScript Condition Is Handed (TypoScript)
             - tca-inline-children — What an Inline Child Table Needs (PHP)
             - site-search — What indexed_search Indexes Without a Crawler (PHP)
@@ -498,7 +498,7 @@ Called with:
                                 "scope": null
                             },
                             {
-                                "text": "DataHandler scenarios extend AbstractDataHandlerActionTestCase instead of FunctionalTestCase; it carries the scenario setup those tests share. It lives in typo3/sysext/core/Tests/Functional/DataScenarios/, which is the core's own test tree — an extension writes an ordinary FunctionalTestCase and primes its records with CSV fixtures.",
+                                "text": "DataHandler scenarios extend AbstractDataHandlerActionTestCase instead of FunctionalTestCase; it contains the scenario setup those tests share. It lives in typo3/sysext/core/Tests/Functional/DataScenarios/, which is the core's own test tree — an extension writes an ordinary FunctionalTestCase and primes its records with CSV fixtures.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
@@ -836,7 +836,7 @@ Called with:
                     },
                     {
                         "id": "core-exception-codes",
-                        "title": "The Exception Code Every Core Throw Carries",
+                        "title": "The Exception Code Every Core Throw Has",
                         "category": "PHP"
                     },
                     {
@@ -966,7 +966,7 @@ Called with:
                     },
                     {
                         "id": "content-element-shape",
-                        "title": "What a Content Element Owns",
+                        "title": "What a Content Element Stores",
                         "category": "PHP"
                     },
                     {
@@ -996,12 +996,12 @@ Called with:
                     },
                     {
                         "id": "record-system-properties",
-                        "title": "What a Record Object Carries, and What Moved Into _system",
+                        "title": "What a Record Object Contains, and What Moved Into _system",
                         "category": "PHP"
                     },
                     {
                         "id": "content-element-record-row",
-                        "title": "What a Row Handed to lib.contentElement Must Carry",
+                        "title": "What a Row Handed to lib.contentElement Must Contain",
                         "category": "PHP"
                     },
                     {
@@ -1164,7 +1164,7 @@ Called with:
             ## Building Assets in a Project Extension
             Binding for work outside the TYPO3 core — a project repository or a distributed extension. In the core it is context for what such a repository has to do, and no condition of a patch.
             Hints:
-            - An extension owns its asset source, build tool and generated output; installing it into TYPO3 does not attach its Sass or TypeScript to the core's Build/Sources pipelines. Put only browser-consumable output below Resources/Public/ and keep the source where the extension's own package scripts name it.
+            - An extension is responsible for its asset source, build tool and generated output; installing it into TYPO3 does not attach its Sass or TypeScript to the core's Build/Sources pipelines. Put only browser-consumable output below Resources/Public/ and keep the source where the extension's own package scripts name it.
             - Decide whether generated assets are committed. If they are, source and output change together; if they are not, the project deployment has to run the build. The extension's package.json and CI are the executable record of that decision.
             - The public-assets hint covers how Resources/Public files are published and referenced. The extension-declarative-files hint covers Configuration/JavaScriptModules.php for backend JavaScript import maps; neither implies a particular bundler.
             - For a patch to the TYPO3 backend itself, css-source-build-boundaries and backend-typescript describe the core's source trees and generated pairs; those paths and commands do not transfer to an extension.
@@ -1174,7 +1174,7 @@ Called with:
             ## CSS Source and Build Boundaries
             Hints:
             - Treat Build/Sources/Sass/ as the source of truth when a Sass source exists.
-            - This is the core's asset pipeline. A project extension owns a separate build; see extension-asset-build.
+            - This is the core's asset pipeline. A project extension has a separate build; see extension-asset-build.
             - Do not hand-edit generated public CSS as the only change.
             - Not every asset comes out of the Sass build. The CKEditor CSS is built through Build/rollup/ckeditor.js, so a change there is not picked up by a CSS build and looks like nothing happened.
             - Verify generated assets are in sync when public assets are committed.
@@ -1183,13 +1183,13 @@ Called with:
             ## CSS Component Structure
             Hints:
             - The backend stylesheet is a set of bundles. Each top-level entry file under Build/Sources/Sass/ without a leading underscore — backend.scss, dashboard.scss, adminpanel.scss, form.scss, workspace.scss and a few more — compiles to one generated public CSS file. Everything else is a partial named _name.scss and reaches a bundle only through an @import.
-            - A partial is compiled only once something imports it. There is no glob and no index file. That is the step a new partial is forgotten at — the file exists, the Sass build passes, and none of it is in the output. Wire a foundational, reusable component into _minimal.scss and an app-specific one into backend.scss or whichever bundle owns the feature.
+            - A partial is compiled only once something imports it. There is no glob and no index file. That is the step a new partial is forgotten at — the file exists, the Sass build passes, and none of it is in the output. Wire a foundational, reusable component into _minimal.scss and an app-specific one into backend.scss or whichever bundle contains the feature.
             - The backend bundle has two layers. _minimal.scss is the base — the Bootstrap foundation plus TYPO3's own foundational partials, component/buttons, badges, panel, table, nav, modal and the scaffold/* layout. backend.scss is the application layer: it imports _minimal, then the backend-specific partials, the element/* custom-element styles and the typo3/* glue.
             - The folders under Build/Sources/Sass/ each own a concern: component/ contains one partial per component, component/forms/ the form controls, component/scaffold/ the topbar, toolbar, module menu and sidebar, element/ the custom elements named after their host element, dashboard/ and module/ the area styles, variables/ and mixins/ the tokens and helpers. libs/ and typo3/ are third-party and legacy glue — no new component styles go there.
             - Prefer focused component partials in the existing Sass structure.
-            - Name a partial after the class root it owns, _badges.scss for .badge. One partial owns one component; a component spread across partials is one nobody can find.
-            - Keep selectors close to the owning UI component.
-            - Use forms, scaffold, dashboard, and element folders for their owning concerns instead of creating broad global styles.
+            - Name a partial after the class root it styles, _badges.scss for .badge. One partial styles one component; a component spread across partials is one nobody can find.
+            - Keep selectors close to the UI component they style.
+            - Use forms, scaffold, dashboard, and element folders for the concerns they are named after instead of creating broad global styles.
             - Document a component's canonical markup in a // Markup: block at the top of its partial, and let the styleguide demo mirror that markup.
             - The Sass layer uses @import, not the Dart Sass @use/@forward module system. Follow the existing import style and ordering rather than introducing the newer one in one file.
 
@@ -1267,7 +1267,7 @@ Called with:
                         "scope": "extension",
                         "hints": [
                             {
-                                "text": "An extension owns its asset source, build tool and generated output; installing it into TYPO3 does not attach its Sass or TypeScript to the core's Build/Sources pipelines. Put only browser-consumable output below Resources/Public/ and keep the source where the extension's own package scripts name it.",
+                                "text": "An extension is responsible for its asset source, build tool and generated output; installing it into TYPO3 does not attach its Sass or TypeScript to the core's Build/Sources pipelines. Put only browser-consumable output below Resources/Public/ and keep the source where the extension's own package scripts name it.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
@@ -1310,7 +1310,7 @@ Called with:
                                 "scope": null
                             },
                             {
-                                "text": "This is the core's asset pipeline. A project extension owns a separate build; see extension-asset-build.",
+                                "text": "This is the core's asset pipeline. A project extension has a separate build; see extension-asset-build.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
@@ -1360,7 +1360,7 @@ Called with:
                                 "scope": null
                             },
                             {
-                                "text": "A partial is compiled only once something imports it. There is no glob and no index file. That is the step a new partial is forgotten at — the file exists, the Sass build passes, and none of it is in the output. Wire a foundational, reusable component into _minimal.scss and an app-specific one into backend.scss or whichever bundle owns the feature.",
+                                "text": "A partial is compiled only once something imports it. There is no glob and no index file. That is the step a new partial is forgotten at — the file exists, the Sass build passes, and none of it is in the output. Wire a foundational, reusable component into _minimal.scss and an app-specific one into backend.scss or whichever bundle contains the feature.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
@@ -1388,21 +1388,21 @@ Called with:
                                 "scope": null
                             },
                             {
-                                "text": "Name a partial after the class root it owns, _badges.scss for .badge. One partial owns one component; a component spread across partials is one nobody can find.",
+                                "text": "Name a partial after the class root it styles, _badges.scss for .badge. One partial styles one component; a component spread across partials is one nobody can find.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
                                 "scope": null
                             },
                             {
-                                "text": "Keep selectors close to the owning UI component.",
+                                "text": "Keep selectors close to the UI component they style.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
                                 "scope": null
                             },
                             {
-                                "text": "Use forms, scaffold, dashboard, and element folders for their owning concerns instead of creating broad global styles.",
+                                "text": "Use forms, scaffold, dashboard, and element folders for the concerns they are named after instead of creating broad global styles.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
@@ -1764,7 +1764,7 @@ Called with:
             - php-value-checks — Testing a Value Rather Than Its Falsiness (PHP)
             - content-element-preview — The Backend Preview of a Content Element (Fluid)
             - core-database-platforms — The Core's Own Database Platforms (PHP)
-            - core-exception-codes — The Exception Code Every Core Throw Carries (PHP)
+            - core-exception-codes — The Exception Code Every Core Throw Has (PHP)
             - extension-declarative-files — The Files an Extension Is Configured By (PHP)
             - install-tool-password — The Install Tool Password Is a Value of Its Own (PHP)
             - extension-repository-tests — The Instance an Extension Suite Builds Itself (PHP)
@@ -1790,14 +1790,14 @@ Called with:
             - extension-repository-dependencies — What Such a Repository Commits, and What It Vendors (PHP)
             - initial-content-references — What Survives the Import, and What Points at a Stranger (PHP)
             - environment-variables — What TYPO3 Reads From the Environment (PHP)
-            - content-element-shape — What a Content Element Owns (PHP)
+            - content-element-shape — What a Content Element Stores (PHP)
             - datahandler-relations — What a Datamap Does to a Relation Field (PHP)
             - tca-datetime-storage — What a Datetime Column Stores, and When It Is Null (PHP)
             - installation-exception-output — What a Failing Installation Writes Down and What It Only Displays (PHP)
             - frontend-render-pipeline-state — What a Frontend Request Fills and Clears in PageRenderer (PHP)
             - page-not-found-within-a-site — What a Not-Found Means When the Site Was Matched (PHP)
-            - record-system-properties — What a Record Object Carries, and What Moved Into _system (PHP)
-            - content-element-record-row — What a Row Handed to lib.contentElement Must Carry (PHP)
+            - record-system-properties — What a Record Object Contains, and What Moved Into _system (PHP)
+            - content-element-record-row — What a Row Handed to lib.contentElement Must Contain (PHP)
             - typoscript-conditions — What a TypoScript Condition Is Handed (TypoScript)
             - tca-inline-children — What an Inline Child Table Needs (PHP)
             - site-search — What indexed_search Indexes Without a Crawler (PHP)
@@ -2181,7 +2181,7 @@ Called with:
                     },
                     {
                         "id": "core-exception-codes",
-                        "title": "The Exception Code Every Core Throw Carries",
+                        "title": "The Exception Code Every Core Throw Has",
                         "category": "PHP"
                     },
                     {
@@ -2311,7 +2311,7 @@ Called with:
                     },
                     {
                         "id": "content-element-shape",
-                        "title": "What a Content Element Owns",
+                        "title": "What a Content Element Stores",
                         "category": "PHP"
                     },
                     {
@@ -2341,12 +2341,12 @@ Called with:
                     },
                     {
                         "id": "record-system-properties",
-                        "title": "What a Record Object Carries, and What Moved Into _system",
+                        "title": "What a Record Object Contains, and What Moved Into _system",
                         "category": "PHP"
                     },
                     {
                         "id": "content-element-record-row",
-                        "title": "What a Row Handed to lib.contentElement Must Carry",
+                        "title": "What a Row Handed to lib.contentElement Must Contain",
                         "category": "PHP"
                     },
                     {

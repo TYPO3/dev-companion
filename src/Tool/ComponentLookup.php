@@ -46,7 +46,7 @@ final class ComponentLookup extends ReadOnlyTool
             'type' => 'object',
             'properties' => [
                 'query' => ['type' => 'string', 'description' => 'Component name, class, or topic, for example badge, card, search box, or input-group. Omit to list the catalog.'],
-                'targetVersion' => ['type' => 'string', 'description' => 'The TYPO3 version the markup has to be true for, for example "13.4" or "14". The answer withholds components nobody verified there. A class the query names still gets an answer where somebody verified the class list alone there. Defaults to the version of the installation this server started in. Where there is none, the whole catalog comes back and every entry carries the versions somebody verified it on.'],
+                'targetVersion' => ['type' => 'string', 'description' => 'The TYPO3 version the markup has to be true for, for example "13.4" or "14". The answer withholds components nobody verified there. A class the query names still gets an answer where somebody verified the class list alone there. Defaults to the version of the installation this server started in. Where there is none, the whole catalog comes back and every entry names the versions somebody verified it on.'],
             ],
         ];
     }
@@ -55,7 +55,7 @@ final class ComponentLookup extends ReadOnlyTool
     {
         return Schema::object([
             'query' => Schema::nullableString(),
-            'targetVersion' => Schema::nullable(['type' => 'integer', 'description' => 'The TYPO3 major the answer is for, stated by the caller or read from the installation. Null means the answer withheld nothing and every entry carries the versions somebody verified it on.']),
+            'targetVersion' => Schema::nullable(['type' => 'integer', 'description' => 'The TYPO3 major the answer is for, stated by the caller or read from the installation. Null means the answer withheld nothing and every entry names the versions somebody verified it on.']),
             'matchCount' => Schema::integer('How many components are true on the target version. Ones withheld for it are in withheld, not here.'),
             'components' => Schema::listOf(Schema::object([
                 'name' => Schema::string(),
@@ -70,7 +70,7 @@ final class ComponentLookup extends ReadOnlyTool
                 'dataAttributes' => Schema::listOf(Schema::string(), 'The data attributes the component\'s own JavaScript module reads off its markup, derived from that module in the installed packages. The classes style it and these drive it, and a wrong one fails silently in a browser rather than throws. Empty for a component no module drives. Empty too for every component where the bundled catalog answered, because the tool reads the module from the installation or not at all.'),
                 'markup' => Schema::string('Canonical markup of the component.'),
                 'examples' => Schema::listOf(Schema::string()),
-                'sassPath' => Schema::nullableString('Primary Sass source in the core checkout; null for a web component that carries its own styles.'),
+                'sassPath' => Schema::nullableString('Primary Sass source in the core checkout; null for a web component that contains its own styles.'),
                 'sassPaths' => Schema::listOf(Schema::string(), 'Every Sass source the component spans. A component can spread across several files.'),
                 'demoPath' => Schema::nullableString('Styleguide demo in the core checkout, if there is one.'),
                 'matchedIn' => Schema::listOf(Schema::string(), 'Where the query matched: name, keywords, sub-component classes, description.'),
@@ -92,7 +92,7 @@ final class ComponentLookup extends ReadOnlyTool
             'elements' => Schema::listOf(Schema::object([
                 'tag' => Schema::string('The custom element the query named.'),
                 'source' => Schema::string('The TypeScript file that declares it in the core.'),
-            ] + Schema::verifiedOn(), ['tag', 'source', 'verifiedOn']), 'Custom elements the query named that a styleguide demo writes on the target version. An element carries its own position, so where one exists it is the way in and a class is the way round it. Only what a demo writes is here: the core declares many more and the rest are the backend\'s own.'),
+            ] + Schema::verifiedOn(), ['tag', 'source', 'verifiedOn']), 'Custom elements the query named that a styleguide demo writes on the target version. An element has its own position, so where one exists it is the way in and a class is the way round it. Only what a demo writes is here: the core declares many more and the rest are the backend\'s own.'),
             'checklist' => Schema::object([
                 'title' => Schema::string(),
                 'intro' => Schema::string(),
@@ -108,7 +108,7 @@ final class ComponentLookup extends ReadOnlyTool
      *
      * Its own block rather than a line beside the component, and with no
      * markup. So a caller cannot read a covered class as a covered component,
-     * `D-CAT-006`. It does carry where the class sits, because a name on its
+     * `D-CAT-006`. It does say where the class sits, because a name on its
      * own is what let `table-fit` land on the table it belongs around,
      * `D-CAT-008`.
      *
@@ -151,7 +151,7 @@ final class ComponentLookup extends ReadOnlyTool
     /**
      * The elements the query named, said as the way in they are.
      *
-     * An element carries its own position and its own contract, so a caller who
+     * An element has its own position and its own contract, so a caller who
      * has one does not need a class placed for them. That is why this stands
      * above the classes in the answer rather than beside them (`D-CAT-009`).
      *
@@ -348,7 +348,7 @@ final class ComponentLookup extends ReadOnlyTool
             }
 
             $lines[] = $c['sassPaths'] === []
-                ? 'Sass source: none — this is a web component and carries its styles in its element source.'
+                ? 'Sass source: none — this is a web component and keeps its styles in its element source.'
                 : (($c['_installed'] ?? false) ? 'Curated Sass source path' : 'Sass source')
                     . (count($c['sassPaths']) > 1 ? 's' : '') . ': ' . implode(', ', $c['sassPaths']);
             $lines[] = 'Styleguide demo: ' . ($c['demoPath'] ?? 'none (not a styleguide component)');

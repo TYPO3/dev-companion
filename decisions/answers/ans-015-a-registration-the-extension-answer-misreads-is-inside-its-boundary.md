@@ -9,8 +9,8 @@ coveredBy:
 
 # D-ANS-015 — A registration the extension answer misreads is inside its boundary
 
-**`typo3_extension_describe` answers the registrations an extension carries. One
-it reports wrongly or never reaches is a defect inside that boundary, not an
+**`typo3_extension_describe` answers the registrations an extension has. One it
+reports wrongly or never reaches is a defect inside that boundary, not an
 argument about where the boundary runs.**
 
 A conformance audit reports eight things it had to establish elsewhere and draws
@@ -39,12 +39,12 @@ side. Two are registrations.
   [`D-ANS-011`](ans-011-a-scope-answer-states-what-a-manifest-declares.md), from
   the same directory 25 minutes earlier. This one pairs the project's declared
   `^8.4` against a runtime 8.3.23 that bash read, which is a declaration against
-  the effective number. `feedback/2026-07-31-193611` carries that half and has a
+  the effective number. `feedback/2026-07-31-193611` has that half and has a
   card of its own.
 - The German-label claim is not true.
-  `Configuration/Sets/Printworks/settings.definitions.yaml` carries English
-  labels throughout — "Company details", "Template root path" — and last changed
-  on 2026-07-30 11:39, a day before the report. The XLF half has its answer: the
+  `Configuration/Sets/Printworks/settings.definitions.yaml` has English labels
+  throughout — "Company details", "Template root path" — and last changed on
+  2026-07-30 11:39, a day before the report. The XLF half has its answer: the
   extension answer names all three files with "source-language de, no
   translations beside it", shipped in `fc80db8` (2026-07-31 02:08).
 - `printworkssitepackage_catalogue` and `printworkssitepackage_teaser` are

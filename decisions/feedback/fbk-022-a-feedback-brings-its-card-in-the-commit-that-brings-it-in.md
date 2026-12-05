@@ -43,8 +43,8 @@ where the repair belongs, because that is the moment the pair comes apart.
   and a hook that blocks a commit it cannot repair is worse than the drift.
 - Rejected: the card from `typo3_feedback_record`, which would remove the step
   instead of guard it. `src/Feedback/` is the channel both halves share and
-  `src/Upkeep/`, which owns what a todo is, already reads it. A card from there
-  would make that a cycle.
+  `src/Upkeep/`, which covers what a todo is, already reads it. A card from
+  there would make that a cycle.
 
 ## Assumed
 

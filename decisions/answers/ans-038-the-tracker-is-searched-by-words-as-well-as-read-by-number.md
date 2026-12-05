@@ -33,7 +33,7 @@ sessions took between the two: the search for the issues nobody had linked.
   `feedback/2026-08-02-144511` and `145217`, whose task text was "find similar
   issues". Both used `/search.json?q=<terms>&issues=1`, and neither could have
   reached it from an issue number.
-- `relations[]` answers a narrower question. It carries what a person linked:
+- `relations[]` answers a narrower question. It has what a person linked:
   #105403 names #99203 and #105953, and `145217` reached #100696 through them.
   So it cannot see an issue nobody linked, which is what a duplicate is until
   somebody recognises it.
@@ -52,12 +52,12 @@ sessions took between the two: the search for the issues nobody had linked.
 - Built, and as a second way into `typo3_forge_lookup` rather than as a tool of
   its own. One subject, one verb, and `lookup` is already the verb whose answer
   is the entries that match, with nothing as a legitimate one.
-  `typo3_gerrit_lookup` carries the same exclusive pair, stated where the caller
+  `typo3_gerrit_lookup` has the same exclusive pair, stated where the caller
   composes the call (`D-ANS-012`).
 - The boundary is identity and triage state per hit: issue number, subject,
-  tracker, status and the URL a person reads it at. The description is not
-  carried — a caller that wants the issue reads it by number, which is the other
-  half of the same tool.
+  tracker, status and the URL a person reads it at. The description is not had —
+  a caller that wants the issue reads it by number, which is the other half of
+  the same tool.
 - Nothing here ranks the hits. The order is the tracker's own and the answer
   says which query produced it. So a caller with a narrow set asks again in
   other words rather than concludes that nobody reported anything else.
@@ -107,16 +107,16 @@ arrived as a relation of a hit. What settled it was the ninth call, an
 enumeration that answered all 26 open issues of that area at once.
 
 Re-run, the empty query offers two things to do next and neither is the
-enumeration, while the enumeration carries the pointer the other way. So the
+enumeration, while the enumeration has the pointer the other way. So the
 cross-reference stands only in the direction where the caller is not stuck.
 
 ## Since then
 
 Written on 2026-08-24. The miss of a search now names the enumeration as a call
-to compose, in the caller's own words. The area's description carries the
-duplicate question beside the browse questions it already had. The test checks
-it through the registry, which is what the reader seam is for. The tool builds
-its own client, so a test of its text half had nowhere to hand a transport in.
+to compose, in the caller's own words. The area's description has the duplicate
+question beside the browse questions it already had. The test checks it through
+the registry, which is what the reader seam is for. The tool builds its own
+client, so a test of its text half had nowhere to hand a transport in.
 
 The feedback next to it is half of this rewrite. It reports four words that
 answer nothing where one of them answers five, and asks for a statement of the
@@ -137,12 +137,12 @@ answers it, which is what the feedback asked for in the first place.
 
 ## Since then
 
-**The miss delivers what the empty answer owed and promises more than the call
-it names can carry.** A session that wanted to know whether a defect was on the
-tracker before it filed one tried three wordings. It got three empties, and had
-a negative it could not rely on. It asked for the enumeration by name and for an
-empty answer that says what it does and does not establish. The two sections
-above built both, before the judgement.
+**The miss delivers what the empty answer was due and promises more than the
+call it names can have.** A session that wanted to know whether a defect was on
+the tracker before it filed one tried three wordings. It got three empties, and
+had a negative it could not rely on. It asked for the enumeration by name and
+for an empty answer that says what it does and does not establish. The two
+sections above built both, before the judgement.
 
 Re-run in the feedback's own words, the empty answer now opens with "which is
 not that nobody reported it". It counts each word, names the narrowest, and
@@ -158,7 +158,7 @@ that the answer drop the rarest word itself. Measured the same day: every
 three-word subset of that query answers 1 to 6 issues, and none of them is
 90056. The word "highlight" alone answers 420 without it. The wording that
 reached it, "pagetree search clear selected", is the issue's own vocabulary,
-which no subset of the first query carries. So the zero answer stays as
-`f1e047d1` built it, the per-term counts and the backlog route, and the
-suggestion has its answer in the measure.
+which no subset of the first query has. So the zero answer stays as `f1e047d1`
+built it, the per-term counts and the backlog route, and the suggestion has its
+answer in the measure.
 

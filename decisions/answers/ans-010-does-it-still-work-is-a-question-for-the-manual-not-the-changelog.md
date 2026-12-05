@@ -29,12 +29,12 @@ correct answer is "still supported".
   `backend layout` returns the two pages that do answer it, first and second. A
   read of the TSconfig one with `page` settles it in that call. The manual
   documents `identifier` as what the page content DataProcessor addresses a
-  column by, "a more meaningful representation than just colPos". `colPos`
-  carries the content elements. The session read `GridColumn.php` in the
-  installed core by hand and still recorded the finding as unverified.
+  column by, "a more meaningful representation than just colPos". `colPos` has
+  the content elements. The session read `GridColumn.php` in the installed core
+  by hand and still recorded the finding as unverified.
 - `bin/cli hints:probe "BackendLayout"` reaches nothing about backend layouts,
-  and neither `knowledge/` nor `skills/` carries the words at all. That is not
-  the gap. The manual owns this subject and answers it, so there is nothing to
+  and neither `knowledge/` nor `skills/` has the words at all. That is not the
+  gap. The manual covers this subject and answers it, so there is nothing to
   write here, only something to point at.
 - The routing block pointed the other way. It routed `typo3_changelog_lookup`
   for "before asking what a version changed **or whether an API is still
@@ -108,11 +108,10 @@ correct answer is "still supported".
 The skill half landed as a sentence on the sweep rather than as a step of its
 own, and two things settled that. The sweep can state its query set before it
 opens a file, while a version-behaviour question has none until the read raises
-it. So a sixth step would be a call every task pays for with nothing to put in
-it. And the failure was not an unasked question but an empty changelog read as
-its answer, which belongs on the step that produced the silence. The base
-carries it, which reaches every published skill through the copy the installer
-writes.
+it. So a sixth step would be a call every task spends with nothing to put in it.
+And the failure was not an unasked question but an empty changelog read as its
+answer, which belongs on the step that produced the silence. The base has it,
+which reaches every published skill through the copy the installer writes.
 
 ## Since then
 
@@ -123,8 +122,8 @@ quotes the order back: it had read the routing and never called it. So the order
 reached it and did not fire at the moment the silence arrived. That says where
 the sentence stands rather than what it says.
 
-The third is the sharper half: the silence was not genuine. The changelog
-carries the entry that answers the load-bearing question of that review, and the
+The third is the sharper half: the silence was not genuine. The changelog has
+the entry that answers the load-bearing question of that review, and the
 reported query returns it.
 
 ## Since then
@@ -132,8 +131,8 @@ reported query returns it.
 The first **Wrong if** fired in half, and the corpus rather than the routing
 decides the half. A session followed the routing and read the class by hand
 anyway. Re-run, the two shapes come apart. A ViewHelper's name returns the
-reference page that carries the answer whole. Three forms of a PHP identifier
-return index and reference pages that name the method nowhere.
+reference page that has the answer whole. Three forms of a PHP identifier return
+index and reference pages that name the method nowhere.
 
 The tool's own header says why. It matches page titles and section paths, never
 the text of a page, and no page has a PHP identifier as its title. So the entry

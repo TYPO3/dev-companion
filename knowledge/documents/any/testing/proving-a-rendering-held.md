@@ -31,14 +31,14 @@ of them show markup this site never emits. You also miss the element that
 appears once.
 
 `typo3_record_lookup` with `table="tt_content"` and `groupBy="CType"` is that
-list in one call. It names every element type in use and how many rows carry it.
+list in one call. It names every element type in use and how many rows use it.
 One page per value is the floor.
 
 Group by the columns the change reads as well. A frame that branches on
 `frame_class`, `header_layout` or `layout` renders a different document per
 value. The answer names the uid and pid of the rows that depart from the
 column's TCA default. **Capture those pages first.** A value one row in a
-hundred carries is invisible in a distribution. A branch written for the common
+hundred has is invisible in a distribution. A branch written for the common
 value is the code most likely to drop that row.
 
 Which URL a page id becomes is the same question the condition page answers,
@@ -57,7 +57,7 @@ extra capture gives the current answer.
 
 Two sources account for most of it. A site with
 `security.frontend.enforceContentSecurityPolicy` on emits a nonce per request.
-So every inline script and style carries a value that differs every time.
+So every inline script and style contains a value that differs every time.
 Anything a page renders from the clock is the other source.
 
 ## What Has to Run Between the Two Captures
@@ -77,7 +77,7 @@ Where the change added or removed a package, run `extension:setup` after the
 Composer step and before the capture. It applies the schema changes and imports
 the static data the new packages bring. A flush does neither.
 
-An asset URL carries a cache-busting segment from the file's own modification
+An asset URL contains a cache-busting segment from the file's own modification
 time. So it moves when the file moves, and a flush does not touch it. A changed
 stylesheet shows up in the diff as one changed URL, which is a difference the
 change explains.

@@ -16,11 +16,11 @@ stand aligned.**
 The compact `| --- |` form is not used, and neither is anything that would make
 a cell span lines.
 
-Both forms render identically, so the compact one looks like the cheaper choice.
-It is cheaper only for whoever writes it once. Readers meet the file many times
-in the state the writer left it. That is in a diff, in an editor with no
-preview, in a terminal, and as text a model receives. Unaligned, a row is a run
-of words with pipes in it, and a reader has to count out which cell a value
+Both forms render identically, so the compact one looks like the choice that
+costs less. It is easier only for whoever writes it once. Readers meet the file
+many times in the state the writer left it. That is in a diff, in an editor with
+no preview, in a terminal, and as text a model receives. Unaligned, a row is a
+run of words with pipes in it, and a reader has to count out which cell a value
 belongs to.
 
 ## Evidence
@@ -38,9 +38,9 @@ belongs to.
   listing does not undo it.
 - A cell that will not fit on a line means the content is not a table. It
   becomes a list — `- **term** — what it is`, wrapped like prose. What a table
-  buys over a list is a column a reader can scan down, and multi-line cells take
-  exactly that away. The rows no longer sit on one level and what remains is the
-  border characters. Aligning first is what makes this visible, since an
+  gives over a list is a column a reader can scan down, and multi-line cells
+  take exactly that away. The rows no longer sit on one level and what remains
+  is the border characters. Aligning first is what makes this visible, since an
   unaligned table hides how wide it really is.
 - The multi-line forms stand rejected rather than unavailable. Pandoc grid
   tables solve it and GitHub does not render them. `<br>` renders everywhere and
@@ -63,7 +63,7 @@ belongs to.
 ## Since then
 
 Both halves of the **Wrong if** fired, read as a sweep on 2026-08-22. Of 19
-tables, 18 carry a row whose pipes stand in a different column from the
+tables, 18 have a row whose pipes are in a different column from the
 separator's; the alignment drifted wherever somebody edited a cell. The widest
 cells are the mapping tables of `D-FBK-021`. By this entry's second **Decided**
 bullet they are a list rather than a table, and nothing said so where the writer

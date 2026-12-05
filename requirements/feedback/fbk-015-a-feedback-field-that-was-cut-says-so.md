@@ -10,8 +10,8 @@ testedBy:
 
 # R-FBK-015 — A feedback field that was cut says so
 
-**A field cut for length carries a marker where the cut fell, and the answer
-names the field and how much of it went.**
+**A field cut for length has a marker where the cut fell, and the answer names
+the field and how much of it went.**
 
 The archive keeps a session's report because the report is the evidence, so a
 report that differs from what the session wrote says so. That is the ground the
@@ -21,15 +21,15 @@ cut falls on a character count, mid-word, and takes with it every sign that the
 sentence went anywhere. Read months later, a report that stopped short and a
 report that ended are the same file.
 
-The channel owes both halves, because they reach different readers. The marker
-is for whoever judges the feedback, who was not there. The answer is for the
-session that wrote it. That session is the last thing anywhere that still has
-the part that went. It can record it again in fewer words while it does.
+The channel must give both halves, because they reach different readers. The
+marker is for whoever judges the feedback, who was not there. The answer is for
+the session that wrote it. That session is the last thing anywhere that still
+has the part that went. It can record it again in fewer words while it does.
 
 A field that is exactly as long as it may be gets no marker. Nothing came off
 it, and a marker there says of the report something that is not true.
 
-The subject carries the `...` its title ends in instead of a marker, because a
+The subject contains the `...` its title ends in instead of a marker, because a
 listing shows a title. Like every other field, it must also mark the cut in the
 answer. That is the half that reaches the session that still has the line
 ([`D-FBK-049`](../../decisions/feedback/fbk-049-a-stored-field-states-the-cap-it-is-cut-at.md)).

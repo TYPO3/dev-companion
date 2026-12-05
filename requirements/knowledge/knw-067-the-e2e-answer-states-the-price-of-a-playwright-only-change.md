@@ -36,11 +36,11 @@ The price is what belongs beside the command. A session that reads "the whole
 suite is what this costs" budgets for it in one step. One that reads a way
 around it goes to look for the way around.
 
-Where the local commands stay, they carry what they need. They run on the host,
+Where the local commands stay, they bring what they need. They run on the host,
 where the browsers are an `npm --prefix=Build run playwright:install` of their
 own. `Build/package.json` keeps that script beside `playwright:run` on every
-branch that carries the suites. The containerised path runs the Playwright image
-and never asks for it.
+branch that contains the suites. The containerised path runs the Playwright
+image and never asks for it.
 
 ## From
 

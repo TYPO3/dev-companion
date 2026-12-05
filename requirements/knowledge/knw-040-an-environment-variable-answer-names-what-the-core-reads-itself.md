@@ -21,7 +21,7 @@ encryption key and the database credentials included, as the project's own
 variables from what a live installation reads. That is where the belief that the
 core reads them comes from.
 
-Where the version boundary of an assignment moves, the answer carries it. An
+Where the version boundary of an assignment moves, the answer states it. An
 encryption key set from an extension stands against the majors it still boots
 on.
 

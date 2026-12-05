@@ -38,7 +38,7 @@ while it still runs over the data with the shell user's database access.
 - **The answer is counts.** `COUNT(*)` per table, broken down by `pid` and by
   the state the enable fields put a row in — present, hidden, deleted. The query
   selects no column of any row, so there is no field value for an answer to
-  carry.
+  contain.
 - **The verb is `lookup`.** A table goes in, the groupings that match come out,
   and a table with no rows is a legitimate answer rather than a failure. The
   subject is the record because that is what the caller asks about.
@@ -57,7 +57,7 @@ while it still runs over the data with the shell user's database access.
   take it would move `doesNotCover` from "no row is read" to "these columns of a
   row are read". There, every further column is a judgement of its own.
 - Rejected: a count over any TCA table with the access the answer states. It
-  buys `pages` and `tt_content` and costs a head count of the people in an
+  gives `pages` and `tt_content` and costs a head count of the people in an
   installation.
 
 ## Assumed
@@ -67,8 +67,8 @@ while it still runs over the data with the shell user's database access.
   rather than the number, which is the half the content-element skill already
   took.
 - That a project-owned table is the one a caller asks about. The relaunch case
-  is that shape. A site developer who asks how much content a page carries is
-  not, and the tool refuses that question.
+  is that shape. A site developer who asks how much content a page has is not,
+  and the tool refuses that question.
 - That `COUNT(*)` grouped by `pid` costs nothing worth a guard. It is one query
   per table and the storage engine answers it and reads no row.
 
@@ -79,8 +79,8 @@ while it still runs over the data with the shell user's database access.
 - The count arrives and changes nothing, because the gap was the sentence that
   connects a number to the backend-module question rather than the number.
 - A group turns out to be a field value after all. A `pid` is a page, and an
-  installation whose storage folders carry client names has its structure in the
-  answer.
+  installation whose storage folders contain client names has its structure in
+  the answer.
 
 ## Revoked on 2026-09-01
 

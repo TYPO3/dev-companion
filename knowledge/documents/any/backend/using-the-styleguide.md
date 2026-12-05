@@ -45,8 +45,8 @@ installation does not have.
 
 ## What an Example States, and What It Does Not
 
-**An example shows every part a component can have.** A table demo carries a
-caption, a head, a foot and a control column. A card demo carries an image, a
+**An example shows every part a component can have.** A table demo has a
+caption, a head, a foot and a control column. A card demo has an image, a
 header, a body and a footer. None of that says which parts make the component
 and which the author added to show it off. The styleguide shows no minimal form
 beside the full one.

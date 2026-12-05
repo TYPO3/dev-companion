@@ -30,8 +30,8 @@ not read. It had nothing to search on once phpunit had refused.
   passes `"$@"` to the phpunit command. `getopts` stops at the first non-option
   word. So `-s functional -d sqlite <path> -- --filter x` leaves
   `<path> -- --filter x` for phpunit and phpunit reads `--filter` as a test
-  file. Only the option letters differ across the four, `12.4` and `13.4` carry
-  `g`, `13.4` carries `t:` as well. The parse is the same on all of them.
+  file. Only the option letters differ across the four, `12.4` and `13.4` have
+  `g`, `13.4` has `t:` as well. The parse is the same on all of them.
 - Nothing in `knowledge/` or `skills/` says it. Searched on 2026-08-24. The one
   note about the separator is "Everything after `--` is handed to the underlying
   tool unchanged". That describes the form that works and says nothing about a
@@ -45,13 +45,13 @@ not read. It had nothing to search on once phpunit had refused.
 - The description was not a channel. The session that reported had the tool as a
   bare name in a deferred list and never fetched its schema. So the first line
   it asks for a rewrite of was outside its context,
-  [`D-AUD-003`](../audience/aud-003-the-instructions-carry-the-entry-point-because-the-tool-descriptions-never-arrive.md).
+  [`D-AUD-003`](../audience/aud-003-the-instructions-state-the-entry-point-because-the-tool-descriptions-never-arrive.md).
 - A skill that did not open named the tool at the step the task passed.
   `skills/typo3-core-patch-review/SKILL.md` sends the verification step to
   `typo3_test_run_guide` and says to take the commands from it and never from
   memory. `feedback/2026-08-24-122413`, from the same debrief a minute later,
   reports three skills that match the request word for word and none that
-  activates. That card carries the activation question.
+  activates. That card has the activation question.
 
 ## Decided
 
@@ -63,12 +63,12 @@ not read. It had nothing to search on once phpunit had refused.
   lost the container run never loaded the description.
   [`D-AUD-011`](../audience/aud-011-the-instructions-index-the-question-each-tool-answers.md)
   speaks for the name, and `D-AUD-009` already rewrote this tool's first
-  sentence for the same read. The two questions already there pay for a third
-  one description claims.
+  sentence for the same read. The two questions already there justify a
+  third one description claims.
 - Queued rather than closed on the spot. The note states what the core's own
   script does. [judging.rst](../../documentation/records/judging.rst) puts
   anything that needs a lookup in TYPO3 into a todo however small. The read
-  above is that lookup and the card carries it, so what remains is the wording.
+  above is that lookup and the card has it, so what remains is the wording.
 - The statement is unbound. The parser is the same on all four covered branches,
   so no `since` and no `until`.
 - A test that names this entry checks the note, as with the two notes beside it.

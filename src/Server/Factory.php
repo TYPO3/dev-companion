@@ -42,7 +42,7 @@ final class Factory
      * How much of a session's context a resource is worth, on the scale the
      * spec gives `annotations.priority`. 1 is "most important", which means
      * required in effect, and 0 is entirely optional. A picker sorts by it, so
-     * what carries the meaning is the order rather than the number.
+     * what gives the meaning is the order rather than the number.
      *
      * The index says what all the others are and is the one to take where a
      * picker takes only one. Below it, what is true whatever the caller works on
@@ -85,7 +85,7 @@ final class Factory
             // The two schemas as the SDK spells them. A tool declares them as
             // JSON Schema and `tests/Contract/` is what checks it against that. The
             // shape below is the SDK's read of the same thing, and nothing
-            // between here and the tool carries it.
+            // between here and the tool passes it on.
             /** @var array{type: 'object', properties: array<string, mixed>, required: array<string>|null} $inputSchema */
             $inputSchema = $definition['inputSchema'];
             /** @var array{type: 'object', properties?: array<string, mixed>, required?: array<string>|null, additionalProperties?: array<string, mixed>|bool, description?: string}|null $outputSchema */
@@ -115,7 +115,7 @@ final class Factory
 
         // Where the channel it ends in is, which is what `Registry` gates the
         // two feedback tools on. A session that cannot record a feedback has no
-        // use for the questions. A prompt rather than a tool. A tool stands in
+        // use for the questions. A prompt rather than a tool. A tool is in
         // the model's list from the first call, and the session would learn
         // while it still works that a debrief comes, `D-FBK-048`.
         if (Channel::isAvailable()) {
@@ -169,7 +169,7 @@ final class Factory
      * `resources.subscribe` for every server. This one sends no log message
      * and no resource update, and the 2026-07-28 revision deprecates logging.
      * Completion it does: the two arguments of the `commit_message` prompt
-     * with a closed set carry a provider. The extensions the builder folds in
+     * with a closed set have a provider. The extensions the builder folds in
      * on its own, `D-ANS-166`.
      */
     private static function capabilities(): ServerCapabilities
@@ -266,7 +266,7 @@ final class Factory
         return new ResourceTemplate(
             uriTemplate: ResourceHandler::SKILL_REFERENCE_TEMPLATE,
             name: 'typo3-skill-reference',
-            title: 'What a TYPO3 task workflow hands over at a step',
+            title: 'What a TYPO3 task workflow passes on at a step',
             description: 'What a skill under typo3://skill/ links to: the order every task starts in, its '
                 . 'checklist, and the implementation guide for the layer it settled on. Read the one its body '
                 . 'sends you to, at the step that sends you.',

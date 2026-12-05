@@ -26,11 +26,11 @@ size and reduced loses the pixel grid the flat fills sit on.
 ## What It Leaves Free, and What the Core Varies
 
 The framed page is one motif among several, not the pattern. Of those 115 icons,
-17 carry the frame path the text elements share. Of those 17, 6 carry the header
-bar inside it. The core draws the rest as their own thing. An accordion is a
-stack of panels, and a carousel is two frames that overlap. A form is a page
-with a blue button at its foot. An idea is a yellow bulb with no page under it
-at all.
+17 contain the frame path the text elements share. Of those 17, 6 contain the
+header bar inside it. The core draws the rest as their own thing. An accordion
+is a stack of panels, and a carousel is two frames that overlap. A form is a
+page with a blue button at its foot. An idea is a yellow bulb with no page under
+it at all.
 
 The palette is wider than those elements suggest. It separates one icon from its
 neighbour as much as the outline does. Beside the greys — `#FFF`, `#CCC`,

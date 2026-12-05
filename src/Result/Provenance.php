@@ -12,7 +12,7 @@ use TYPO3\DevCompanion\Knowledge\Versions;
  * What a component answer says about where it came from.
  *
  * The component lookup and the catalog scope answer the same question from two
- * sides. One hands over entries, the other reports what the catalog is worth.
+ * sides. One gives entries, the other reports what the catalog is worth.
  * So the provenance, the version range per entry and what a target version left
  * out stand once for both.
  */
@@ -143,7 +143,7 @@ final class Provenance
     }
 
     /**
-     * The provenance every catalog answer carries. So a client can tell a miss
+     * The provenance every catalog answer has. So a client can tell a miss
      * on an old snapshot from a miss on the branch it works on.
      *
      * @return array<string, string>
@@ -163,7 +163,7 @@ final class Provenance
             // this snapshot" says how to check the snapshot in the same breath.
             'verifyCommand' => $meta['verifyCommand'],
             // Both numbers were on hand and never in contrast. They travel
-            // together now, in every answer that carries the pin at all.
+            // together now, in every answer that has the pin at all.
             'installedVersion' => Instance::typo3Version(),
             'skew' => $componentsDerived || CatalogMeta::skew() === '' ? null : CatalogMeta::skew(),
         ];

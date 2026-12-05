@@ -126,7 +126,7 @@ final class SkillSurface
     /**
      * The copied file rather than a conversion of it. Indentation belongs to
      * the directive and the rendered code block drops it again, so every byte
-     * of the Markdown shows as the skill carries it.
+     * of the Markdown shows as the skill contains it.
      *
      * @return list<string>
      */

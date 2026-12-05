@@ -42,7 +42,7 @@ final class ToolHandler implements ToolHandlerInterface
         try {
             $result = Registry::call($this->name, $arguments);
         } catch (\Throwable $failure) {
-            // What a tool refuses stands in the refusal, and an escape out of
+            // What a tool refuses is in the refusal, and an escape out of
             // this method loses it. The SDK answers a thrown exception with the
             // JSON-RPC error -32603 "Error while executing tool" and nothing
             // else. So a caller who can fix the argument hears only that

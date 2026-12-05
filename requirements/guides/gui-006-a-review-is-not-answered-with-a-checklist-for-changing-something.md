@@ -23,7 +23,7 @@ intent of the same name are the shape it gets instead. A task that describes a
 review reaches it without the type stated.
 
 A review is not the only work that writes no file. `D-GUI-008` added
-`operations` beside it for the boot of an installation. That one owes neither
+`operations` beside it for the boot of an installation. That one needs neither
 the patch steps nor the review's "report what the review did not reach". So the
 skeleton forks three ways rather than two.
 

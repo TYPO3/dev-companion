@@ -10,12 +10,12 @@ is the value as it is at runtime after every extension has had its say, not the
 shipped default. Use it for configuration whose assembled shape matters, such as
 SYS/formEngine/formDataGroup, SYS/caching/cacheConfigurations, or SYS/fluid. Ask
 it for one form data group, SYS/formEngine/formDataGroup/tcaDatabaseRecord, and
-the answer also carries the order the providers run in. The installation
-resolves that order from the depends and before each declares, and it decides
-whether one provider sees what another wrote. It answers for the installation as
-it stands, in the environment it is in. A value that has to resolve under
-another environment is the project's own console, one run per environment. That
-is a variable set, or a development-environment marker absent. Answers from:
+the answer also gives the order the providers run in. The installation resolves
+that order from the depends and before each declares, and it decides whether one
+provider sees what another wrote. It answers for the installation as it stands,
+in the environment it is in. A value that has to resolve under another
+environment is the project's own console, one run per environment. That is a
+variable set, or a development-environment marker absent. Answers from:
 installation.
 
 .. facts::
@@ -45,7 +45,7 @@ Answers with
     configurationPath: string
     # Whether the installation has a value at that path. Present only where the call
     # asked one. False is a statement about an installation, and where there was
-    # none to ask, unsupported stands in place of this answer.
+    # none to ask, unsupported replaces this answer.
     found: boolean  # optional
     # The effective runtime value, of whatever shape the configuration has.
     value: string or number or boolean or null or array or object  # optional
@@ -76,7 +76,7 @@ Answers with
       # What stopped it, in the words the attempt produced.
       reason: string
       # One of: installed, not-installed, undeclared. The state of the repository
-      # the caller stands in, which the cause does not say. installed: packages sit
+      # the caller works in, which the cause does not say. installed: packages sit
       # below the root the discovery found, so the caller lacks no install.
       # not-installed: the repository declares TYPO3 and has no packages below it
       # yet, so this call answers once composer install has run. undeclared: nothing
@@ -103,10 +103,10 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
-The answer carries exactly one of these sets of fields:
+The answer has exactly one of these sets of fields:
 
 - ``configurationPath``, ``found``, ``answeredBy``
 - ``configurationPath``, ``unsupported``
@@ -115,14 +115,14 @@ Answered
 --------
 
 Recorded on 2026-12-05 by ``bin/cli tools:record``. Of two working directories,
-because what this server answers depends on the one a client stands in. Neither
+because what this server answers depends on the one a client is in. Neither
 fills the whole surface. Answered against core-checkout, TYPO3 14.3.11-dev, the
 14.3 core checkout below .checkouts/. Its console is out of reach:
 <installation> has no TYPO3 console — none of bin/typo3, vendor/bin/typo3
 exists. Its dependencies are not installed — vendor/autoload.php is not there
 either, and composer install writes both. Answered against composer-project,
 TYPO3 14.3.0, the installation this repository writes below .fixtures/. Its
-console answers. The tools that declare ``answeredBy`` carry an answer from
+console answers. The tools that declare ``answeredBy`` give an answer from
 each, under a heading that names which. Every other answer comes from the first
 alone, because nothing in it would differ. Nothing checks what is below this
 heading; everything above it is derived from the class that answers the call,

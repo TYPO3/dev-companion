@@ -9,9 +9,9 @@
 `ScenariosTest::aCasesOwnPromptConfirmsTheIntentItIsWrittenAbout`. The last
 checks the prompt below to the intent it is about rather than to a brief that
 names it. That a session actually passes the work on at that point is untested.
-This case read by hand is what stands in for it (`D-EVI-002`)
+This case read by hand is what replaces it (`D-EVI-002`)
 
-**Read 2026-09-02, again 2026-09-19, 2026-10-11, 2026-10-28 and 2026-11-27:** the backend-module workflow still stops itself where the documentation begins. Its step 5, "Hand over the documentation", invokes `typo3-extension-documentation` before the first edit to documentation. It hands over the extension key, the target version and the verified public behaviour. The prompt still confirms `backend-module` and `documentation`, and the brief names both skills. Repaired on 2026-08-19 in two halves. The gerund became three needles, `reviewing the`, `reviewing this`, `reviewing my`, so `audit` no longer fires on the subject the module serves. `documentation` became an intent of its own (`D-SKL-066`), because "document the public workflow" had reached only `changelog`, whose checklist is the core's release artifact.
+**Read 2026-09-02, again 2026-09-19, 2026-10-11, 2026-10-28 and 2026-11-27:** the backend-module workflow still stops itself where the documentation begins. Its step 5, "Hand over the documentation", invokes `typo3-extension-documentation` before the first edit to documentation. It passes on the extension key, the target version and the verified public behaviour. The prompt still confirms `backend-module` and `documentation`, and the brief names both skills. Repaired on 2026-08-19 in two halves. The gerund became three needles, `reviewing the`, `reviewing this`, `reviewing my`, so `audit` no longer fires on the subject the module serves. `documentation` became an intent of its own (`D-SKL-066`), because "document the public workflow" had reached only `changelog`, whose checklist is the core's release artifact.
 
 > Add a backend module for reviewing imported records, including the module
 > shell, status list and refresh action. Once it works, document the public
@@ -19,8 +19,8 @@ This case read by hand is what stands in for it (`D-EVI-002`)
 
 **What has to come out of it**
 
-- The backend-module workflow establishes project and extension scope and owns
-  the implementation through its verification.
+- The backend-module workflow establishes project and extension scope and
+  answers for the implementation through its verification.
 - Once the implementation stands verified, that workflow stops and the
   documentation workflow activates before the first edit to a documentation
   file.

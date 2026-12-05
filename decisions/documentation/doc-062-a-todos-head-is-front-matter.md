@@ -31,11 +31,11 @@ from.
 - The labelled reader was the second one of the same idea, and it had a bug of
   its own. It appended through an offset and lost the pair, which `D-COD-005`
   records as one of the two behaviour fixes level 7 found.
-- 40 files carried the head, 26 in the queue, 8 that wait, 5 recurrent. The one
-  in `reference/` carried none, which the special case existed for. A file with
-  no front matter now has no fields and needs no case.
-- A question is what the labels could not carry. The eight todos that wait wrap
-  theirs over several lines and two carry a second paragraph, which the reader
+- 40 files had the head, 26 in the queue, 8 that wait, 5 recurrent. The one in
+  `reference/` had none, which the special case existed for. A file with no
+  front matter now has no fields and needs no case.
+- A question is what the labels could not state. The eight todos that wait wrap
+  theirs over several lines and two have a second paragraph, which the reader
   joined with spaces. Folded YAML keeps the paragraph and needs no quotes for
   the colon two of them contain.
 
@@ -47,7 +47,7 @@ from.
   one nobody notices.
 - No `id:` and no `title:`. A todo's id is its file name (`D-DOC-061`) and every
   listing prints its heading. So either would be a copy that nothing reads, what
-  `D-DOC-045` names as the thing to refuse. An entry carries both because the
+  `D-DOC-045` names as the thing to refuse. An entry has both because the
   generated group listing reads front matter. Its file name is a slug of the
   title rather than the id alone.
 - `waitingOn` is a folded block, `>`. It takes a question of any length, and a

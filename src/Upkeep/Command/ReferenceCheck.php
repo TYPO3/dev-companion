@@ -16,7 +16,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  * Whether every worked example is still where the catalog records it.
  *
  * A reference entry promises a shape rather than a path. So its range derives
- * from the files that carry that shape and not from the directory around them
+ * from the files that have that shape and not from the directory around them
  * (`D-CAT-007`).
  */
 #[AsCommand(
@@ -39,7 +39,7 @@ final class ReferenceCheck
      * A directory that moved leaves an answer that points at nothing, and the
      * caller reads the miss as "I looked in the wrong place". Where the
      * directory alone would claim a major the shape is not on, the entry names
-     * the files that carry it in `files`. A version has the example when it has
+     * the files that have it in `files`. A version has the example when it has
      * all of them, `D-CAT-007`.
      *
      * @param array<int, array<string, mixed>> $references
@@ -95,7 +95,7 @@ final class ReferenceCheck
      *
      * The path comes first, so an entry that names no files reads exactly as it
      * did before. `files` is what the entry adds when its sentence promises a
-     * shape. The two or three files that carry it, named from the checkout
+     * shape. The two or three files that have it, named from the checkout
      * root. Half of what a suite consists of sits beside the directory rather
      * than inside it.
      *

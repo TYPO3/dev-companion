@@ -51,11 +51,11 @@ final class CodeAgeTest extends TestCase
 
         self::assertTrue(CodeAge::isStale());
         self::assertStringStartsWith(CodeAge::NOTICE, $this->answer());
-        self::assertSame(CodeAge::NOTICE, $this->owed()[0] ?? null);
+        self::assertSame(CodeAge::NOTICE, $this->due()[0] ?? null);
     }
 
     /** @return array<int, string> */
-    private function owed(): array
+    private function due(): array
     {
         $result = (new ToolHandler('typo3_server_scope'))->execute(
             ['sections' => ['versions']],

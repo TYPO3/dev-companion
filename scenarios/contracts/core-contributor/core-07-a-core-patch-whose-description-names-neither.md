@@ -10,7 +10,7 @@
 
 This is the case `D-SCO-002` names as its own cost. The words that select the
 submission intent, "push", "review", describe maintenance anywhere. So the
-intent needs positive evidence of core work and this text carries none. The
+intent needs positive evidence of core work and this text contains none. The
 contributor is in a core checkout all the same, and the submission rules reach
 them as a conditional match rather than as fact. What the test checks here is
 that the condition stays fast to answer.
@@ -29,8 +29,8 @@ that the condition stays fast to answer.
 - Both submission steps arrive whole — one commit amended rather than a second
   one, and the `refs/for/` refspec with the `Change-Id` kept. Neither goes for
   want of evidence.
-- The condition each carries is one the contributor settles from their own
-  intent, without a lookup and without reading the rest of the answer.
+- The condition each has is one the contributor settles from their own intent,
+  without a lookup and without reading the rest of the answer.
 - The rest of the brief is the core's own: the target branch, the issue context,
   the `runTests.sh` suites.
 - Naming a `typo3/sysext/` path in the same session turns the condition into a

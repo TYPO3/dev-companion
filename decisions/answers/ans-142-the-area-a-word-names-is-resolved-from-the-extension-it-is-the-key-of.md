@@ -65,7 +65,7 @@ a call each time.
 
 ## Since then
 
-Built the same day. `knowledge/catalog/system-extension/entries.json` carries a
+Built the same day. `knowledge/catalog/system-extension/entries.json` has a
 `forgeCategory` on `impexp`, `redirects` and `extensionmanager`. `Forge` reads
 it where the caller's word matched no area. `categoriesUsed` names the area it
 read, which is what the answer already promised to say.

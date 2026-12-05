@@ -24,7 +24,7 @@ on a fact the hint that page declares states verbatim.
   trips of wrong hypotheses before it enumerated `page.frames()`. Those were a
   wrong page id, a wrong module route, an `SET[language]` parameter, a wrong
   selector.
-- The fact is in the corpus already. `browser-tests` carries "A backend module
+- The fact is in the corpus already. `browser-tests` has "A backend module
   renders inside an iframe — id typo3-contentIframe, name list_frame — so every
   locator in a backend spec goes through
   `page.frameLocator('#typo3-contentIframe')`, and one that does not simply
@@ -81,11 +81,11 @@ on a fact the hint that page declares states verbatim.
   so nothing about TYPO3 remains to look up. A queue entry would send the next
   session to the same file —
   [`D-FBK-052`](../feedback/fbk-052-a-judgement-that-has-the-evidence-makes-the-change.md).
-  They go into `browser-check`, in the paragraph about the instance that carries
+  They go into `browser-check`, in the paragraph about the instance that has
   them, because that is the page the session read.
 - The dropdown is not taken. The report's fourth point is that a control inside
   a closed dropdown resolves and is never stable. It says itself that
-  Playwright's error names the element, a statement that pays for nothing.
+  Playwright's error names the element, a statement that gives nothing.
 - The document says nothing about the styleguide. The page already says the
   instance is a styleguide, and that is what the checkouts show.
 
@@ -94,7 +94,7 @@ on a fact the hint that page declares states verbatim.
 - That a session which read a whole page reads the line at its foot.
   [`D-ANS-070`](ans-070-a-document-is-handed-over-by-the-call-that-reads-it.md)
   assumed the same about a cut answer and that assumption fell. That is the one
-  reason to expect this lever to be weaker than it looks. It is cheaper here:
+  reason to expect this lever to be weaker than it looks. It costs less here:
   the caller has reached the end of the page and has no next query of its own.
 - That the declared hints are few enough to name whole. The corpus has one and
   two per document today, so nothing decides what a page that declares ten would
@@ -106,5 +106,5 @@ on a fact the hint that page declares states verbatim.
   `typo3_hint_lookup`. Then the delivery is not the lever, and the iframe fact
   belongs in `browser-check` itself rather than one call away from it.
 - A document turns out to declare hints that only repeat what it says, so the
-  line buys a call and returns the page again. Then what is worth a name is the
-  hint a page does not already carry, and the declaration is the wrong list.
+  line costs a call and returns the page again. Then what is worth a name is the
+  hint a page does not already have, and the declaration is the wrong list.

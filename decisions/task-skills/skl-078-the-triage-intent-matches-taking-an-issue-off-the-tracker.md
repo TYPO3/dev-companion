@@ -19,7 +19,7 @@ branch, work it off", got `skills: []`.
 ## Evidence
 
 - The other gate failed first. `Scope::isCoreWork()` matched each of its markers
-  with `str_contains`, which made every marker carry its own boundary. The
+  with `str_contains`, which made every marker have its own boundary. The
   tracker stood as `'forge '`, and the space at the end that keeps "forget" out
   is where the comma of "from Forge," sits. Read with `Text::containsWord()`,
   which the intent matcher beside it already uses, the brief reads as `core`. "I
@@ -28,13 +28,13 @@ branch, work it off", got `skills: []`.
   the same list. Bare `forge` in `match` routed all six briefs that take work
   off the tracker, and five more with it. "report a bug on Forge", "file an
   issue in Forge" and "write a new forge issue" got `typo3-core-issue-triage`.
-  Those are `reporting`'s job, which no published skill owns. "fix Forge 15984
+  Those are `reporting`'s job, which no published skill covers. "fix Forge 15984
   in the FormEngine" and "implement what Forge 98765 asks for" came out as
   briefs that change nothing. They lacked the deprecation sweep, the test
   coverage and the commit message step.
 - "from forge" and "off forge" moved the six and nothing else on that list. The
   three briefs that file kept `reporting` alone. The two patch briefs kept the
-  checklist a patch owes while `forge` still matched them weakly. That is the
+  checklist a patch needs while `forge` still matched them weakly. That is the
   "Possibly also" line and the conditional items.
 
 ## Decided
@@ -50,8 +50,8 @@ branch, work it off", got `skills: []`.
 ## Assumed
 
 - The preposition applies outside this list. It comes off twenty-one briefs
-  written for the measurement and off the one the feedback carried. It does not
-  come off a corpus of real requests, which this repository does not have.
+  written for the measurement and off the one the feedback had. It does not come
+  off a corpus of real requests, which this repository does not have.
 - A brief that files, routed to the triage skill, is a cost rather than a bonus.
   The triage workflow is about the backlog, and nobody has reported that they
   reached it from a report they wrote.

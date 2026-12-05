@@ -39,19 +39,19 @@ the first thing an editor sees.
   `<div class="element-preview-content">`. `FluidBasedContentPreviewRenderer` is
   exactly such a listener — it renders the template with `record` assigned and
   calls `$event->setPreviewContent()`, and touches nothing else.
-- What the header already carries is four things rather than one, so the copy
-  the feedback reports is one case of a shape. `element-preview-header-status`
-  (the hidden-header notice when `header_layout` is `100`), `-date`, `-header`
-  (the schema's label field, linked to the edit form) and `-subheader`. A
-  template that repeats `{record.subheader}` or `{record.date}` makes the same
-  mistake as one that repeats `{record.header}`.
-  `renderPageModulePreviewFooter()` is the same story below the content.
+- What the header already has is four things rather than one, so the copy the
+  feedback reports is one case of a shape. `element-preview-header-status` (the
+  hidden-header notice when `header_layout` is `100`), `-date`, `-header` (the
+  schema's label field, linked to the edit form) and `-subheader`. A template
+  that repeats `{record.subheader}` or `{record.date}` makes the same mistake as
+  one that repeats `{record.header}`. `renderPageModulePreviewFooter()` is the
+  same story below the content.
 - The split is not version-bound, which is what decides whether the statement
   needs a `since`. On `.checkouts/13.4` `GridColumnItem::getPreview()` has
   `renderPageModulePreviewHeader()` at line 78, the event after it and
   `wrapPageModulePreview()` at line 96. The 13.4 renderer builds the same four
   header parts. So one statement is true on both majors — unlike the one
-  [`D-KNW-014`](knw-014-the-record-a-v14-preview-template-is-handed-is-a-subject-this-server-owns.md)
+  [`D-KNW-014`](knw-014-the-record-a-v14-preview-template-is-handed-is-a-subject-this-server-covers.md)
   queues, which is `since 14`.
 - Nothing below `knowledge/` or `skills/` says it. `bin/cli hints:probe` reaches
   nothing on "backend preview element header already rendered default renderer"
@@ -117,13 +117,13 @@ The research ran again on both checkouts and the split is true. The header
 renders before the event dispatch, the listener's value is the content only, and
 the wrap is the same between the majors. The four header parts are the same
 four, built from different sources, and neither difference is visible to a
-template. So the statement carries no `since`.
+template. So the statement has no `since`.
 
 The narrow case the second **Wrong if** names did not show up for the table in
 play. The statement stands so another table's preview has cover rather than a
 contradiction. The footer stands with the header, because the same template
 cannot reach it. The probe still reached nothing once the statement was in,
-because the hint carried no preview vocabulary at all.
+because the hint had no preview vocabulary at all.
 
 ## Revoked on 2026-08-02
 

@@ -9,7 +9,7 @@ coveredBy:
 
 # D-KNW-059 — One place spells how a document is addressed
 
-**`Documents` owns the resource prefix and the conversion both ways, and no
+**`Documents` covers the resource prefix and the conversion both ways, and no
 other class in `src/` writes a document URI of its own.**
 
 The prefix moved from `typo3://core/` to `typo3://guides/` in one commit, and
@@ -34,7 +34,7 @@ literals in classes that had no business with it.
 ## Decided
 
 - `Documents::URI_PREFIX`, `Documents::uri()` and `Documents::idOf()`. The
-  corpus owns its own address, because the tools and the answer shapes need it
+  corpus covers its own address, because the tools and the answer shapes need it
   and neither may ask the adapter.
 - ResourceHandler::DOCUMENT_PREFIX is gone rather than kept as an alias. Two
   names for one constant is the thing this entry is about.

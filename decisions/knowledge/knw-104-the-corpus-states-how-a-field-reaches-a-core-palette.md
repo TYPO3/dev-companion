@@ -14,7 +14,7 @@ why the concatenation fails in silence. The rule is unbound, the new shape that
 broke it bound.**
 
 The gap is
-[`D-KNW-103`](knw-103-how-an-extension-adds-a-field-to-a-core-palette-is-a-subject-this-server-owns.md),
+[`D-KNW-103`](knw-103-how-an-extension-adds-a-field-to-a-core-palette-is-a-subject-this-server-covers.md),
 and what closes it is a statement in `tca.json` rather than the per-version TCA
 dump the feedback asked for.
 
@@ -24,15 +24,14 @@ dump the feedback asked for.
   `executePositionedStringInsertion()` and `removeDuplicatesForInsertion()` are
   byte for byte identical on `.checkouts/12.4`, `13.4`, `14.3` and `main`. A
   diff of the three bodies against `14.3` on 2026-08-18 read that. So the call
-  carries no bound.
+  has no bound.
 - What the call does to a palette that exists is the half that survives a new
   shape. It trims `", \t\n\r\0\x0B"` off the end of core's string before it
   joins the insertion on with `', '`. So a string with no comma at the end
   cannot fuse the appended item onto core's last one. The call deduplicates the
-  insertion against what the palette already carries, and exempts
-  `--linebreak--` from that by name. That is what lets one call add a line break
-  and a field at once. It is what leaves two line breaks where two overrides
-  each add one.
+  insertion against what the palette already has, and exempts `--linebreak--`
+  from that by name. That is what lets one call add a line break and a field at
+  once. It is what leaves two line breaks where two overrides each add one.
 - The call creates a palette that does not exist rather than refuses it.
   `$paletteData = &$GLOBALS['TCA'][$table]['palettes'][$palette]` auto-vivifies,
   and the only guard is that the table is in `$GLOBALS['TCA']`. So a palette
@@ -46,8 +45,8 @@ dump the feedback asked for.
 - The new shape goes far past `tt_content`'s `frames`. Counted on 2026-08-18
   over every shipped `Configuration/TCA/*.php` below `typo3/sysext`, with the
   fixtures under `Tests/` left out. Of the palettes that declare a `showitem`,
-  38 of 73 carried a per-field label on `12.4` and 35 of 97 on `13.4`. Against
-  that stand 5 of 110 on `14.3` and on `main`. Those five are the short form —
+  38 of 73 had a per-field label on `12.4` and 35 of 97 on `13.4`. Against that
+  stand 5 of 110 on `14.3` and on `main`. Those five are the short form —
   `starttime;core.db.general:starttime` — and every `LLL:EXT:` path left on
   `14.3` is in a functional-test fixture.
 - The end comma moved per palette rather than per version, which is why the hint
@@ -66,10 +65,10 @@ dump the feedback asked for.
   subject is a palette on a core table, `pages` as much as `tt_content`, while
   `content-elements` is the registration of a record type. `D-KNW-030` makes a
   hint one question.
-- `appliesTo` carries `tt_content palette` beside the bare `palette` and
-  `showitem`. Without it the own query of the session that reported put
-  `content-elements` first, which answers a different question. With it the
-  answer returns both and the palette statement leads.
+- `appliesTo` has `tt_content palette` beside the bare `palette` and `showitem`.
+  Without it the own query of the session that reported put `content-elements`
+  first, which answers a different question. With it the answer returns both and
+  the palette statement leads.
 - The rule is unbound and the new shape is `since: 14`. An `until: 13`
   counterpart says the append works there and is the thing that breaks on the
   upgrade. A caller on an LTS is the one who can still act on it.

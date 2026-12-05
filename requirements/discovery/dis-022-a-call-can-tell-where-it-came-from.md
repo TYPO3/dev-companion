@@ -24,7 +24,7 @@ working directory and `Instance` walks up from it, which
 [`R-DIS-001`](dis-001-discovery-belongs-to-the-stdio-entrypoint-alone.md)
 restricts to that one caller. `TYPO3_DEV_COMPANION_ROOT` states it outright
 instead. Nothing in the protocol replaces either. `roots` was the candidate and
-now carries a deprecation, which
+now has a deprecation, which
 [`D-DIS-006`](../../decisions/discovery/dis-006-the-installation-stays-worked-out-from-the-directory-the-server-was-started-in.md)
 records. Should one arrive, the mechanism may change; this may not.
 

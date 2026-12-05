@@ -31,21 +31,21 @@ reached neither the file name nor the words derived from it.
 
 ## Decided
 
-- In `LabelSearch::carryingEvery()`, which both searches go through. `D-DIS-003`
+- In `LabelSearch::matchingEvery()`, which both searches go through. `D-DIS-003`
   and `R-ANS-004` exist against a second matcher for the changelog. One rule
   serves both, and the answer means what the description says.
-- The matcher compares only a term that carries a separator that way. A query
+- The matcher compares only a term that has a separator that way. A query
   without one behaves exactly as it did, and nothing this matched before matches
   less.
 - Not by a split of the term into words. `labels.save_document` is one thing a
-  caller asks for. Three terms joined by "carries every" would also match a
-  label that happens to carry the three words apart.
+  caller asks for. Three terms joined by "has every" would also match a label
+  that happens to have the three words apart.
 
 ## Assumed
 
 - The separators removed from the haystack too make the comparison work. That
   lets a term span what were two words there: `esphp` reaches `ExtTablesPhp`.
-  Only a term that already carries a separator can reach that. So the cost has a
+  Only a term that already has a separator can reach that. So the cost has a
   bound: how rarely such a term is also a fragment of something else.
 
 ## Wrong if

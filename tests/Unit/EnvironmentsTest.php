@@ -274,7 +274,7 @@ final class EnvironmentsTest extends TestCase
 
         return [
             // No connection options at all: `sqliteManualConfigurationOptions`
-            // carries the driver alone, and there is no service for a host to
+            // has the driver alone, and there is no service for a host to
             // name.
             'sqlite is a file, so no container is started' => [
                 'sqlite',
@@ -355,7 +355,7 @@ final class EnvironmentsTest extends TestCase
             self::assertSame(
                 Environments::project($branch),
                 str_replace('.', '-', 'typo3-mcp-e-site-' . $branch),
-                'a DDEV project name carries a character DDEV does not take',
+                'a DDEV project name contains a character DDEV does not take',
             );
         }
     }
@@ -393,7 +393,7 @@ final class EnvironmentsTest extends TestCase
             self::assertMatchesRegularExpression(
                 '/^[a-z0-9-]+$/',
                 $name,
-                'a DDEV project name carries a character DDEV does not take',
+                'a DDEV project name contains a character DDEV does not take',
             );
         }
     }
@@ -429,7 +429,7 @@ final class EnvironmentsTest extends TestCase
     /**
      * `scenarios/readme.md` says an `E-SITE` is an installation whose console
      * has `language:domain:search`, and the base distribution does not require
-     * the extension that carries it. A build that dropped this step would look
+     * the extension that has it. A build that dropped this step would look
      * finished and answer nothing the label lookup asks — `D-EVI-004`.
      */
     #[Decision('D-EVI-004')]
@@ -448,7 +448,7 @@ final class EnvironmentsTest extends TestCase
      * The build requires the project's own extension out of `packages/`,
      * creates its table and then fills it, in that order.
      *
-     * A base distribution owns no package. So an installation made here
+     * A base distribution has no package. So an installation made here
      * answered nothing about what this project registers. The one call
      * `typo3_record_lookup` exists for had nowhere to go on record —
      * `D-EVI-010`.
@@ -660,7 +660,7 @@ final class EnvironmentsTest extends TestCase
     {
         // What DDEV writes for a project on omit_containers: [db]. The block
         // names a container that is not there, and it merges over the
-        // connection settings.php carries. So the installation talks to
+        // connection settings.php has. So the installation talks to
         // nothing, and the backend refuses every login with no reason.
         $path = sys_get_temp_dir() . '/typo3-mcp-environment-' . bin2hex(random_bytes(6));
         mkdir($path . '/config/system', 0777, true);
@@ -709,7 +709,7 @@ final class EnvironmentsTest extends TestCase
             substr_count($written, ']'),
             'the file it left behind does not parse',
         );
-        self::assertStringNotContainsString('#ddev-generated', $written, 'DDEV owns it and regenerates the block');
+        self::assertStringNotContainsString('#ddev-generated', $written, 'DDEV writes it and regenerates the block');
         // The three sections DDEV knows and this does not: without the trusted
         // hosts pattern TYPO3 refuses the host name the router forwards.
         self::assertStringContainsString("'GFX' =>", $written);

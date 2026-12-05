@@ -22,10 +22,10 @@ this settles.
 ## Evidence
 
 - `typo3_documentation_lookup` was the only tool of the twenty-two in the
-  recording whose page never carried an answer. The one call in the table asked
-  for TYPO3 999, so the page showed `status: "unavailable"`, an empty `results`
-  and `version-not-covered`. Both modes the description documents, a search and
-  a canonical URL handed back as `page`, had no illustration.
+  recording whose page never contained an answer. The one call in the table
+  asked for TYPO3 999, so the page showed `status: "unavailable"`, an empty
+  `results` and `version-not-covered`. Both modes the description documents, a
+  search and a canonical URL handed back as `page`, had no illustration.
 - The premise that a live call makes CI depend on the host is false in the sense
   that matters. Driven with `https_proxy` pointed at a closed port, the search
   answers `status: unavailable` with `cause: source-not-answering` in 0.1
@@ -53,8 +53,8 @@ this settles.
   validates. That is why `D-DOC-006` put the table in one place.
 - This entry took neither option the todo offered, and both fail for the same
   reason. A call the contract test skips by name and a second table only
-  `tools:record` reads each buy independence from a host. The measurement says
-  that independence is not needed, and each pays for it in the one currency this
+  `tools:record` reads each give independence from a host. The measurement says
+  that independence is not needed, and each costs it in the one currency this
   table exists to save.
 - Two calls rather than one, because the second's argument is the first's
   answer. `documentation: search` asks two queries at 14.3 and
@@ -62,9 +62,9 @@ this settles.
   is the two-step the tool's description tells a client to make.
 - `limit: 3`. Each result costs another request to somebody else's host, and
   three results show the shape of a list as well as six do.
-- 14.3 stands in both calls literally, like every other argument in the table.
-  It is the newest released covered line and the one `tools:record` answers
-  against, and the page URL carries the version in it either way.
+- 14.3 is in both calls literally, like every other argument in the table. It is
+  the newest released covered line and the one `tools:record` answers against,
+  and the page URL contains the version in it either way.
 
 ## Assumed
 

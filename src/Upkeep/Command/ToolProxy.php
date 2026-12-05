@@ -127,7 +127,7 @@ final class ToolProxy
     /**
      * One JSON-RPC message with the named halves gone: `structuredContent`
      * from a `tools/call` result, `outputSchema` from every tool of a
-     * `tools/list` result. A message that carries neither comes back as it is.
+     * `tools/list` result. A message that contains neither comes back as it is.
      *
      * @param list<string> $without
      */

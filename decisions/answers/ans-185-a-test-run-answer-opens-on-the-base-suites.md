@@ -11,7 +11,7 @@ coveredBy:
 
 **`typo3_test_run_guide` marks each suite with `base` and lists the base suites
 of the given paths first, where no query ranks the list. One sentence before the
-suites names them as the checks `typo3_task_guide` hands over.**
+suites names them as the checks `typo3_task_guide` gives.**
 
 ## Evidence
 

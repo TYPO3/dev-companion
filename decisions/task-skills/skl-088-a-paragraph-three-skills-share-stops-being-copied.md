@@ -21,7 +21,7 @@ the order because that is what the file's title names.
   characters stands identically in two of them, the 356 characters that hand a
   vulnerability over in `typo3-core-issue-triage` and
   `typo3-core-patch-development`. Nothing else stands twice, the pointer at the
-  base aside, which every skill carries by contract.
+  base aside, which every skill has by contract.
 - Two more are close and not identical. Those are the severity bands the two
   patch reviews share, and the paragraph on the form of a report that
   `typo3-extension-health` shares with `typo3-extension-patch-review`.

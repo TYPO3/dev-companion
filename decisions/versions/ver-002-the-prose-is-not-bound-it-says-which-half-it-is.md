@@ -9,12 +9,12 @@ coveredBy: []
 
 # D-VER-002 — The prose is not bound; it says which half it is
 
-**The prose carries no version bound and says so in every answer, with
+**The prose has no version bound and says so in every answer, with
 `typo3_hint_lookup` and `targetVersion` named as where the bound form is.**
 
-The architecture hints now carry `since`/`until` on every statement that changed
+The architecture hints now have `since`/`until` on every statement that changed
 inside the covered range. The markdown documents below `knowledge/` are the long
-form of the same subjects and carry nothing. The event listener attribute, the
+form of the same subjects and have nothing. The event listener attribute, the
 Fluid file extension, the backend tokens and the translation domains all stand
 there as the shape, with no range.
 
@@ -22,8 +22,7 @@ there as the shape, with no range.
 
 - No bound mechanism for prose. It would need per-bullet metadata in markdown, a
   parser, a renderer and a test, for a corpus a caller reads whole rather than
-  filters. The same statements already carry a bound where a caller acts on
-  them.
+  filters. The same statements already have a bound where a caller acts on them.
 - Every prose answer says so instead, in one sentence from
   `Tools::renderSections()`, and names `typo3_hint_lookup` with `targetVersion`
   as where the bound form is. One sentence in one place, so a caller who learns
@@ -57,7 +56,7 @@ command, and does not run it.
 The class this entry left open arrived as a section whose body is a file the
 caller writes out verbatim. Both properties this rested on fail there. The
 document is where the caller acts rather than a long form of something bound
-elsewhere. No hint carries the file for the range to sit on. The remedy that
+elsewhere. No hint has the file for the range to sit on. The remedy that
 absorbed the **Wrong if** in August does not apply either. A command could come
 out of the prose because its range already lived on a suite, and a file has
 nowhere to go.

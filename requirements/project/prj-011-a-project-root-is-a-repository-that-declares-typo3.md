@@ -16,7 +16,7 @@ testedBy:
 declares TYPO3, and the walk claims no other.**
 
 Three declarations say it. The root is a TYPO3 package itself, it requires one
-of TYPO3's own `typo3/cms-*` packages, or it carries the `extra.typo3/cms` block
+of TYPO3's own `typo3/cms-*` packages, or it has the `extra.typo3/cms` block
 TYPO3's Composer installer reads. Each is a decision somebody wrote down, which
 a directory with a `composer.json` is not. The search walks up twelve
 directories from wherever the client started the server. So a rule that admits

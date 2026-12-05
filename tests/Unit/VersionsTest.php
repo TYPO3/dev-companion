@@ -80,7 +80,7 @@ final class VersionsTest extends TestCase
     }
 
     #[Test]
-    public function theOneVersionFactTheCodeCarriesIsOneOfTheDeclaredVersions(): void
+    public function theOneVersionFactTheCodeHasIsOneOfTheDeclaredVersions(): void
     {
         // D-DIS-004 puts the version translation domains arrived in into the
         // code rather than the knowledge base. The answer below it stays back
@@ -242,16 +242,16 @@ final class VersionsTest extends TestCase
     #[Decision('D-VER-005')]
     #[Test]
     #[DataProvider('theProseLookupsAndAQueryEachAnswers')]
-    public function proseSaysWhereARangeItDoesNotCarryLives(string $tool, string $query): void
+    public function proseSaysWhereARangeItDoesNotStateLives(string $tool, string $query): void
     {
-        // A section carries its own range since `D-VER-005`, so the sentence no
-        // longer stands in for a bound. Two ranges are still somewhere else,
+        // A section has its own range since `D-VER-005`, so the sentence no
+        // longer replaces a bound. Two ranges are still somewhere else,
         // and a caller sent to the wrong one goes nowhere. A runTests.sh
         // command has its bound in the suite in test-suite-hints.json, a
         // convention in the statement in the hints.
         $text = Registry::call($tool, ['query' => $query, 'task' => $query])->text;
 
-        self::assertStringContainsString('A section carries the range it is true for', $text);
+        self::assertStringContainsString('A section states the range it is true for', $text);
         self::assertStringContainsString('typo3_hint_lookup with targetVersion', $text);
         self::assertStringContainsString('typo3_test_run_guide with targetVersion', $text);
     }
@@ -308,7 +308,7 @@ final class VersionsTest extends TestCase
 
         // The task intents answer the same question about the same caller and
         // wrote it as coreOnly: true. That is the same axis in a second
-        // vocabulary. A boolean cannot carry the value a third audience would
+        // vocabulary. A boolean cannot store the value a third audience would
         // need. One name, one enforced value, both corpora.
         foreach (TaskIntents::load() as $intent) {
             if ($intent['scope'] !== null) {
@@ -431,7 +431,7 @@ final class VersionsTest extends TestCase
      */
     #[Decision('D-SKL-108')]
     #[Test]
-    public function aReviewOwesTheBreakingChangesOfADeclaredMajorAboveTheInstalledOne(): void
+    public function aReviewNeedsTheBreakingChangesOfADeclaredMajorAboveTheInstalledOne(): void
     {
         $root = $this->composerProject('vendor', '14.3.5');
         file_put_contents($root . '/composer.json', json_encode([
@@ -443,11 +443,11 @@ final class VersionsTest extends TestCase
 
         $review = Registry::call('typo3_task_guide', ['task' => 'Review this extension', 'changeType' => 'audit']);
 
-        $owed = sprintf(TaskGuide::BREAKING_ABOVE_INSTALLED, 'v15', '"15"');
-        self::assertContains($owed, $review->data['owed']);
-        self::assertStringContainsString($owed, $review->text);
+        $due = sprintf(TaskGuide::BREAKING_ABOVE_INSTALLED, 'v15', '"15"');
+        self::assertContains($due, $review->data['owed']);
+        self::assertStringContainsString($due, $review->text);
 
-        // A change owes the sweep already, and a range at or below the
+        // A change is due the sweep already, and a range at or below the
         // installed major is what the installed core shows.
         $change = Registry::call('typo3_task_guide', ['task' => 'Add a content element', 'changeType' => 'feature']);
         self::assertStringNotContainsString('which the installation does not run', $change->text);
@@ -485,7 +485,7 @@ final class VersionsTest extends TestCase
     {
         // What `bin/cli versions:check` asks of the Fluid constraint in each
         // core checkout, and the reason D-VER-003 needs no engine axis. The pin
-        // is what makes the TYPO3 major carry the engine. So a constraint that
+        // is what ties the TYPO3 major to the engine. So a constraint that
         // no longer pins has to stand apart from one that never did. Asked over
         // engine majors rather than covered TYPO3 ones, which is the point of a
         // question per major instead of a parse of a range.
@@ -561,13 +561,13 @@ final class VersionsTest extends TestCase
      * version each one admits.
      *
      * `D-VER-004` names the way `D-ANS-082`'s assumption failed one level up.
-     * So it owes the same corpus: every `require.php` in the four checkouts and
+     * So it needs the same corpus: every `require.php` in the four checkouts and
      * their vendor trees, read on 2026-08-18. Every expectation is
      * composer/semver's own answer for that form rather than a read of it.
      *
      * The last four are not in that corpus and are the shapes `D-ANS-082` is
      * wrong if this misreads. Three answer, and the hyphen range does not. A
-     * wrong floor carries the answer's authority where an absent one costs a
+     * wrong floor has the answer's authority where an absent one costs a
      * sentence, so it stays unread the way `D-VER-004` left it.
      *
      * @return iterable<string, array{string, ?string}>
@@ -576,7 +576,7 @@ final class VersionsTest extends TestCase
     {
         yield 'the commonest of all, a bare lower bound' => ['>=8.2', '8.2'];
         yield 'the same one minor down' => ['>=8.1', '8.1'];
-        yield 'a lower bound carrying a patch level' => ['>=8.4.1', '8.4'];
+        yield 'a lower bound with a patch level' => ['>=8.4.1', '8.4'];
         yield 'a lower bound at a major on its own' => ['>=7.0', '7.0'];
         yield 'a caret' => ['^8.1', '8.1'];
         yield 'the newest one in the corpus' => ['^8.5', '8.5'];
@@ -625,7 +625,7 @@ final class VersionsTest extends TestCase
     {
         // Why this exists at all. `admits()` reasons in majors, so the pair the
         // session had, `^8.3` declared against a core that requires `^8.2`, is
-        // a difference it cannot carry. Both are TYPO3-major 8 to it, and both
+        // a difference it cannot express. Both are TYPO3-major 8 to it, and both
         // would be the same answer.
         self::assertSame(Versions::admits('^8.3', 8), Versions::admits('^8.2', 8));
         self::assertNotSame(Versions::floor('^8.3'), Versions::floor('^8.2'));

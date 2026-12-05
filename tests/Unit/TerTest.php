@@ -20,8 +20,8 @@ use TYPO3\DevCompanion\Tool\Registry;
  * published, this is not a key, and the registry did not answer.
  *
  * Nothing here reaches that host. The seam is `Ter::useReader()`, and a
- * transport is a body without a status. So the one thing it cannot stand in for
- * is the `404` an unknown key gets. That mapping stands in `Ter::versions()`
+ * transport is a body without a status. So the one thing it cannot replace
+ * is the `404` an unknown key gets. That mapping is in `Ter::versions()`
  * and the `ToolCalls` entry for it drives it live.
  */
 final class TerTest extends TestCase

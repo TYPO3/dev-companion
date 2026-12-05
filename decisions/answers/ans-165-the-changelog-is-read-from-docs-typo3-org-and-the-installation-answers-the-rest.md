@@ -36,13 +36,12 @@ nobody pulled today.
   every major from 7 to 15, with `type`, `issue`, `typo3-version`, `title`,
   `path` and `tags` per entry. Beside every page it publishes the page as
   Markdown at the page's own URL with `.md` for `.html`, the way `D-ANS-157`
-  reads a manual page. Its front matter carries the same fields and a `rendered`
+  reads a manual page. Its front matter has the same fields and a `rendered`
   timestamp, and its body is the rendered one. The Forge issue is a link, the
   Migration its own `##` section, and code is fenced.
-- Every listing and every page carries an `ETag` and answers `If-None-Match`
-  with a 304 and no body. So a process keeps what it read and asks
-  docs.typo3.org per call whether it moved. A render after a merge is in the
-  next answer.
+- Every listing and every page has an `ETag` and answers `If-None-Match` with a
+  304 and no body. So a process keeps what it read and asks docs.typo3.org per
+  call whether it moved. A render after a merge is in the next answer.
 - What it costs against `.checkouts/13.4` with docs.typo3.org up: the four
   covered listings are ~70 KB compressed. A cold call with three shown entries
   is 275 ms. A call that revalidates the four listings and the shown pages is
@@ -71,14 +70,14 @@ nobody pulled today.
   from docs.typo3.org, also for an entry the installation listed. They come from
   the RST only where docs.typo3.org did not answer.
 - **The identifier search stays on disk.** It reads the body of every entry in
-  the narrowed set, `D-ANS-042`, and the listing carries no body. The answer
-  says it reaches the entries the installation ships.
+  the narrowed set, `D-ANS-042`, and the listing has no body. The answer says it
+  reaches the entries the installation ships.
 - **Without an installation docs.typo3.org answers alone**, and the answer says
   that nothing comes from disk. The unsupported answer remains for the case
   where neither answers, and its reason names both.
 - **The kept copy is per process and revalidated per call.** `D-ANS-049` keeps a
-  store off the disk, and a server process lives a session. What the caller pays
-  for a listing that did not move is one round trip and no payload.
+  store off the disk, and a server process lives a session. What the caller
+  spends for a listing that did not move is one round trip and no payload.
 - **A server that gives nothing at all is not asked again in this process.** A
   404 for one major is an answer, and the next major is asked for. The two are
   told apart by whether a body came back at all.
@@ -104,8 +103,8 @@ nobody pulled today.
   `knowledge/versions.json` does not cover. Then that major is neither read from
   docs.typo3.org nor, above the installed one, on disk. The raise of that file
   is what closes it.
-- A checkout on `main` carries an entry docs.typo3.org does not list yet, and
-  the answer hides it. That is a change in review, and the caller who wrote it
+- A checkout on `main` has an entry docs.typo3.org does not list yet, and the
+  answer hides it. That is a change in review, and the caller who wrote it
   knows.
 - An entry's `tags` in the listing differ from the `.. index::` line of its
   file. Then the tag filter disagrees with what the same entry shows from disk,

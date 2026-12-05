@@ -48,10 +48,10 @@ primed, and the failure looks like a broken query rather than an empty table.
   says so in those words. `$initializeDatabase = true` is a property a test
   class may turn off.
 - Where the statement lands is a question the word counts already narrow.
-  `core-tests` is 212 words and its `appliesTo` already carries
-  `importCSVDataSet`, `dataset` and `csv`. `project-extension-tests` is 947,
-  which is past the 544-word ceiling `todo/progress/2026-08-02-163000` measured,
-  so text added there answers fewer queries than it costs.
+  `core-tests` is 212 words and its `appliesTo` already has `importCSVDataSet`,
+  `dataset` and `csv`. `project-extension-tests` is 947, which is past the
+  544-word ceiling `todo/progress/2026-08-02-163000` measured, so text added
+  there answers fewer queries than it costs.
 - The other halves of this feedback have owners.
   [`D-FBK-021`](../feedback/fbk-021-a-summary-feedback-is-judged-against-its-series-not-on-its-own.md)
   maps the series: the live-database inserts are the subject of `003216`, the
@@ -98,8 +98,8 @@ primed, and the failure looks like a broken query rather than an empty table.
   extension never reaches it. The gap was then a placement, step 2, and the hint
   it landed on is the evidence.
 - `003929` writes the same premise while it states the per-class database model.
-  The corpus then carries it twice, in two hints, and neither says which is the
-  one to correct.
+  The corpus then has it twice, in two hints, and neither says which is the one
+  to correct.
 
 ## Since then
 

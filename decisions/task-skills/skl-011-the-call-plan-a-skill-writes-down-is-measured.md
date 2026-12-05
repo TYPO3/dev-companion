@@ -42,7 +42,7 @@ moved under it on the day a session followed it.
   sections and drops `## Deprecations`, which `deprecation` alone returns first
   at 100%. `## Summary Line` goes with it. Four subjects dilute the share each
   section covers below `Documents::MIN_COVERAGE`, which is
-  [`D-ANS-037`](../answers/ans-037-a-compound-rule-query-is-owed-the-section-its-score-prefers.md)'s
+  [`D-ANS-037`](../answers/ans-037-a-compound-rule-query-gets-the-section-its-score-prefers.md)'s
   mechanism reached from the query's side rather than the document's.
 - The ground moved the same day the feedback arrived. `D-ANS-037`'s **Since
   then** put the document title into `Documents::FIELD_WEIGHTS` at weight 2 on
@@ -71,13 +71,13 @@ moved under it on the day a session followed it.
 - **The session-level suppression the feedback offers is not built.** It would
   make `typo3_rule_lookup` remember a caller between calls, and
   [`D-FBK-020`](../feedback/fbk-020-a-session-is-charged-per-call-so-the-calls-are-what-is-budgeted.md)
-  says what a session pays: the round trip. Returning *already returned for
+  says what a session spends: the round trip. Returning *already returned for
   query X* keeps the round trip and saves the tokens, which is the half that was
   not the cost.
 - **Naming the sibling sections in the answer is not built either.** One call
-  already returns them, and the answer already carries the hint footer that
-  points sideways. What the feedback asked the tool to compensate for was the
-  advice, and the advice is what changed.
+  already returns them, and the answer already has the hint footer that points
+  sideways. What the feedback asked the tool to compensate for was the advice,
+  and the advice is what changed.
 
 ## Assumed
 
@@ -85,10 +85,9 @@ moved under it on the day a session followed it.
   `typo3-commit-messages`. The measure covered breaking, changelog, deprecation
   and review readiness, and no sweep put every pair of that document through the
   search.
-- That no other skill carries the same assertion. `per obligation` reaches only
-  this skill and the routing line above, and neither
-  `typo3-core-patch-development` nor `base.md` states a call count for a rule
-  query.
+- That no other skill has the same assertion. `per obligation` reaches only this
+  skill and the routing line above, and neither `typo3-core-patch-development`
+  nor `base.md` states a call count for a rule query.
 - That a reviewer reads *length is the limit* as a limit. Nothing measures
   whether the rewrite changes how many calls the next REVIEW-03 run makes.
 
@@ -101,7 +100,7 @@ moved under it on the day a session followed it.
   the deprecation rules absent. Then the review read *length is the limit* as
   permission rather than as a bound, and the sentence needs the count back.
 - A sweep of the prose corpus finds the shared-document pair is peculiar to
-  `typo3-commit-messages`. Its sections are short and its headings carry the
+  `typo3-commit-messages`. Its sections are short and its headings have the
   subject words. Then this is one document's property written as a rule.
 - The next skill sentence that states a retrieval behaviour turns out stale the
   same way. Then the lesson is not this wording but that a skill may not state

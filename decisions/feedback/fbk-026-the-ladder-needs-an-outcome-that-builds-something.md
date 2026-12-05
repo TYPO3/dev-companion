@@ -18,14 +18,14 @@ exists to decide exactly that.
 ## Evidence
 
 - The page opened with the statement that a feedback "is *not* a work item" and
-  closed with six answers, four autonomous. The two that could carry a new
+  closed with six answers, four autonomous. The two that could have a new
   capability hedge it. Step 1b ended "Both are queued rather than closed on the
   spot: a tool and a skill are contracts". *Queued* described the change as "too
   large for the spot", which is a size rather than a kind.
 - The ladder's preamble named step 1 as the guess a lazy judgement makes. "the
   guess is always step one, which is why gaps get a fourth entry written next to
   three that already exist". Read as written, the most expensive rung is the
-  suspect one and every cheaper answer is the diligent one.
+  suspect one and every less costly answer is the diligent one.
 - What that produced is measurable and is in `D-FBK-025`. 44 of 48 cards at
   `low`, 30 of them without a judgement. And 35 open feedback from one checkout
   that describe two skills nobody had decided to build.
@@ -40,10 +40,10 @@ exists to decide exactly that.
 
 - A seventh answer, **taken on**, and it is autonomous. `decisions/` records
   that the thing gets built, what its boundary is and what would falsify the
-  boundary. The card carries the first step at a priority the judgement sets,
-  and the feedback stays open until the commit that ships it archives it. What
-  waits is what nobody here can establish, what the tool answers about TYPO3,
-  what the skill says. That is research rather than a question upward.
+  boundary. The card has the first step at a priority the judgement sets, and
+  the feedback stays open until the commit that ships it archives it. What waits
+  is what nobody here can establish, what the tool answers about TYPO3, what the
+  skill says. That is research rather than a question upward.
 - *Queued* is repair of something that exists; *taken on* is a capability that
   does not. The old wording made them one rung apart in size.
 - What justifies building is the corpus rather than the ask. Two sessions that
@@ -52,7 +52,7 @@ exists to decide exactly that.
   repository exactly as much as a judgement run guesses about TYPO3.
 - *Proposed* now has to say what building would have cost and what the corpus
   behind it weighs. It is the outcome that looks like diligence from every
-  angle, and it was the cheapest one to reach.
+  angle, and it was the easiest one to reach.
 
 ## Assumed
 
@@ -80,6 +80,6 @@ than the decision. Nothing got built, which is the mechanism as it catches
 itself one step before the cost rather than one step after.
 
 The second fired in the letter: two of the four rest on one session each. What
-each carries instead is an account of what the corpus does not cover, which is
-not the ask this entry warned about. Four in 208 is not a corpus that no longer
+each has instead is an account of what the corpus does not cover, which is not
+the ask this entry warned about. Four in 208 is not a corpus that no longer
 tells anything apart.

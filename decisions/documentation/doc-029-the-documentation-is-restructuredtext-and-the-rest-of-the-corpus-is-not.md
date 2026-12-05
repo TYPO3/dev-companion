@@ -12,7 +12,7 @@ coveredBy:
   - SiteTest::aReferenceInsideTheCorpusIsNotRewritten
   - SiteTest::everyDirectoryOfTheDocumentationHasItsOwnPage
   - SiteTest::everyReferenceIntoAnotherPageIsAnsweredByALabel
-  - ToolAnswersTest::everyCallOnAPageCarriesItsArgumentsAndItsAnswers
+  - ToolAnswersTest::everyCallOnAPageHasItsArgumentsAndItsAnswers
   - ToolSurfaceTest::theIndexReachesEveryToolAndTheDirectoryContainsNoOther
 ---
 
@@ -64,8 +64,8 @@ and landed the reader at the top of a page instead.
   rewrites neither. The renderer resolves both, so the only link it touches is
   the embedded form, which is the only one that can leave the tree. `relative()`
   and the branch that dropped the fragment went with that.
-- Every tool page carries a label of its own name, and every section of
-  `answer-sources` carries `answer-sources-<source>`. A reference is global in
+- Every tool page has a label of its own name, and every section of
+  `answer-sources` has `answer-sources-<source>`. A reference is global in
   reStructuredText, so a label says which page it belongs to.
 - The rail is a `toctree` in each `index`, written by hand for the four sections
   and by `ToolSurface` for the tools. `automatic-menu` derived the same thing
@@ -74,7 +74,7 @@ and landed the reader at the top of a page instead.
 - `Wrap` gets a second document reader rather than exceptions in the first. The
   two markups break on different things, and what may rewrap in reStructuredText
   is the smaller set. A heading is a line and the rule under it, a directive
-  owns its indent, a table stands drawn to a column.
+  sets its indent, a table stands drawn to a column.
 - `Rst` has the emission: the underline per level, the directive, the literal,
   the two roles. Two generators write pages, and an underline character is
   exactly the convention that drifts under an agreement rather than a
@@ -87,7 +87,7 @@ and landed the reader at the top of a page instead.
   `documentation/records/judging.rst` in the repository sees the references as
   literal text. `D-DOC-026` says the site is the documentation, and this rests
   on it.
-- That two markups in one prose corpus cost less than they buy. Everything that
+- That two markups in one prose corpus cost less than they give. Everything that
   reads the corpus, `Links`, `Prose`, `Wrap`, `prose:format`, now branches on
   the extension. A session that writes in both switches between them.
 

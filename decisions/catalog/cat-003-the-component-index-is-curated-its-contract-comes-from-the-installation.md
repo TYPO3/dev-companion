@@ -61,17 +61,17 @@ before it trusted the markup and classes it already had.
 
 The second half happened and the extractor was the wrong place to look. Run over
 all entries against two checkouts, five demos hand back scaffold as the
-installed markup. Every one of them carries the root class correctly, so there
-is nothing to be stricter about. `demoSelector` is the entry's say instead, with
-the same `carries()` check as the root class. It narrows and never widens. A
-selector no example carries derives nothing, and the answer keeps the bundled
-markup as a fallback rather than reverts to the scaffold.
+installed markup. Every one of them has the root class correctly, so there is
+nothing to be stricter about. `demoSelector` is the entry's say instead, with
+the same `contains()` check as the root class. It narrows and never widens. A
+selector no example has derives nothing, and the answer keeps the bundled markup
+as a fallback rather than reverts to the scaffold.
 
 ## Since then
 
 A selector cannot fix four of the five. They name the component nowhere outside
 the demo layout, so a selected example would only move which scaffold the answer
-hands over. `demoDerives` is what says the demo shows the component nowhere
+returns. `demoDerives` is what says the demo shows the component nowhere
 copyable. It is a second field rather than a `demoSelector` of `false`, which
 would be two rules read off one place. The check does not read an entry that
 derives nothing at all, so its demo is not among its `sourceFiles`. The

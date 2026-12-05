@@ -10,7 +10,7 @@ coveredBy:
 # D-SKL-099 — A document of a review is the report in its own order
 
 **A document the caller asks for after a core review takes the shape of the
-report section of `typo3-core-patch-review`. No guide of its own carries that
+report section of `typo3-core-patch-review`. No guide of its own has that
 shape.**
 
 ## Evidence
@@ -40,10 +40,10 @@ shape.**
 - **Closed on the spot.** The change is one sentence in a published skill, and
   it needs no lookup about TYPO3. The maintainer asked for the todos to be
   worked in the same session.
-- **Rejected: a guide such as `core/review/the-review-report`.** The skill owns
-  the order it reports in, which its closing paragraph says. A guide would be a
-  second copy of the same ranks and fields, and the first of the two to go
-  stale. That is the reason `D-SKL-074` rejected a clause per skill.
+- **Rejected: a guide such as `core/review/the-review-report`.** The skill
+  covers the order it reports in, which its closing paragraph says. A guide
+  would be a second copy of the same ranks and fields, and the first of the two
+  to go stale. That is the reason `D-SKL-074` rejected a clause per skill.
 - **Rejected: `typo3_task_guide` naming that guide for `audit`.** No guide
   exists to name, and the brief already names the skill.
 

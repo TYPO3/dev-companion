@@ -10,8 +10,8 @@ revokedBy: D-GUI-010
 
 **The commit workflow is an argument that defaults to `core`.**
 
-A commit message carries no paths, and its subject text describes the change
-rather than the repository it lands in.
+A commit message has no paths, and its subject text describes the change rather
+than the repository it lands in.
 
 `typo3_commit_message_guide` now takes `workflow: "core" | "project"`. Every
 other tool that draws this line derives it — `Scope::of()` reads the paths and
@@ -19,8 +19,8 @@ the task text. This one does not.
 
 ## Decided
 
-- An argument, with `core` as the default. A commit message carries no paths.
-  The one thing it does carry, the subject text, describes the change, not the
+- An argument, with `core` as the default. A commit message has no paths. The
+  one thing it does have, the subject text, describes the change, not the
   repository it lands in. An inference from it would be a guess from prose,
   which is exactly what R-SCO-001 exists to stop.
 

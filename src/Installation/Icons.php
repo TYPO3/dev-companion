@@ -110,7 +110,7 @@ final class Icons
                 'category' => self::category($identifier),
                 'aliasOf' => null,
                 // The file the registry resolves it to, which is the only
-                // attribution a runtime registration carries.
+                // attribution a runtime registration has.
                 'source' => is_string($source) && $source !== '' ? $source : 'runtime',
             ];
         }
@@ -190,7 +190,7 @@ final class Icons
      * Drops the memoized registry.
      *
      * Called at the end of every tool call, for the reason `Registry::call`
-     * carries. It sits on the runtime read, so it goes when that goes. Also
+     * states. It sits on the runtime read, so it goes when that goes. Also
      * what a recording and a test move between two installations with.
      */
     public static function forget(): void

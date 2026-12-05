@@ -17,7 +17,7 @@ rather than at build time. That version is targetVersion, or the installation
 this server started in where the call states none. State one when the work is on
 another branch than the installed one. It computes a reference from a path and
 reads no label: whether the installation already registers one to reuse, and
-under which id, is typo3_label_lookup. The answer also carries the specifier a
+under which id, is typo3_label_lookup. The answer also gives the specifier a
 backend JavaScript module imports that domain under, which is the same value in
 the form that module needs. Answers from: knowledge.
 
@@ -66,14 +66,14 @@ Answers with
     domainOnNewerVersions: string or null  # optional
     # The specifier a backend JavaScript module imports the same domain under:
     # import labels from '~labels/<domain>', read with labels.get(). Returned where
-    # the answer carries a domain, and absent where it carries none. The import map
-    # prefix arrived with the domains themselves, so there is nothing to write on a
-    # version below them.
+    # the answer has a domain, and absent where it has none. The import map prefix
+    # arrived with the domains themselves, so there is nothing to write on a version
+    # below them.
     moduleImport: string or null  # optional
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
 Answered

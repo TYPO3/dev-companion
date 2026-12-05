@@ -14,7 +14,7 @@ than a list of commands.**
 The code, then the schema, then the wizards, then the caches, with what is
 irreversible named before the first step that is.
 
-The knowledge carries it. The guide composes it with what the project scope and
+The knowledge contains it. The guide composes it with what the project scope and
 the changelog lookup already know.
 
 ## From

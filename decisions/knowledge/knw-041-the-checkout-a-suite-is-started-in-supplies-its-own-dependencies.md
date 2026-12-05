@@ -68,8 +68,8 @@ worktree starts without dependencies.
   cost is the four round trips `D-FBK-027` measures by. It stays under the false
   green of `D-KNW-036` because this failure is loud: the run stops and the
   message is on screen.
-- The research above stands here so that the todo does not pay for it again.
-  What the todo still owes is the run rather than the sources.
+- The research above stands here so that the todo does not redo it. What the
+  todo still has to do is the run rather than the sources.
 - It goes into the corpus rather than into `typo3-core-patch-development`. A
   skill is a copy in somebody else's project that no release corrects, and this
   is a fact about a versioned script.
@@ -94,7 +94,7 @@ worktree starts without dependencies.
   statement names a command that does not work at the place of need. Checked on
   the same worktree and it does not.
 - A session reads the note, runs the install in a normal checkout that already
-  had one, and pays the long install for nothing. That would mean the condition
+  had one, and runs the long install for nothing. That would mean the condition
   stood as a step rather than as a precondition. This is the one still open. The
   corpus and the document say "once, in a checkout that has no `vendor/`", and
   nothing checks that a reader hears it that way.
@@ -107,6 +107,6 @@ not a step, due again only after the manifest changed.
 
 What arrived beside it came from a session rather than from this entry. A vendor
 directory that exists and predates a manifest change, which surfaces as an
-exception that names a class plainly in its file. The document carries that
-symptom now and names the cheap command rather than another install. Nothing
-reports the failure the bullet describes.
+exception that names a class plainly in its file. The document has that symptom
+now and names the short command rather than another install. Nothing reports the
+failure the bullet describes.

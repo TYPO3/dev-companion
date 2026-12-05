@@ -6,7 +6,7 @@ See [the requirements readme](../readme.md) for how a session writes an entry an
 
 - [`R-ANS-001`][R-ANS-001] — "Could not ask" never looks like "does not exist"
 - [`R-ANS-002`][R-ANS-002] — The reason is in the data, not only in the text
-- [`R-ANS-003`][R-ANS-003] — A component answer carries its source and its version
+- [`R-ANS-003`][R-ANS-003] — A component answer names its source and its version
 - [`R-ANS-004`][R-ANS-004] — A tool implements the query language it documents
 - [`R-ANS-005`][R-ANS-005] — A console that answered "none" has answered
 - [`R-ANS-006`][R-ANS-006] — A miss says what there would have been to find
@@ -15,7 +15,7 @@ See [the requirements readme](../readme.md) for how a session writes an entry an
 - [`R-ANS-008b`][R-ANS-008b] — A short term is not the prefix of a longer word
 - [`R-ANS-009`][R-ANS-009] — The instructions say when to call the lookups that come first
 - [`R-ANS-010`][R-ANS-010] — A component answers the query that names it
-- [`R-ANS-011`][R-ANS-011] — A content element is answered by what it owns
+- [`R-ANS-011`][R-ANS-011] — A content element is answered by what belongs to it
 - [`R-ANS-012`][R-ANS-012] — An answer that cannot read something says so
 - [`R-ANS-013`][R-ANS-013] — The instructions fit what a client keeps
 - [`R-ANS-014`][R-ANS-014] — A registration is answered wherever it is declared
@@ -47,7 +47,7 @@ See [the requirements readme](../readme.md) for how a session writes an entry an
 
 [R-ANS-001]: ans-001-could-not-ask-never-looks-like-does-not-exist.md
 [R-ANS-002]: ans-002-the-reason-is-in-the-data-not-only-in-the-text.md
-[R-ANS-003]: ans-003-a-component-answer-carries-its-source-and-its-version.md
+[R-ANS-003]: ans-003-a-component-answer-names-its-source-and-its-version.md
 [R-ANS-004]: ans-004-a-tool-implements-the-query-language-it-documents.md
 [R-ANS-005]: ans-005-a-console-that-answered-none-has-answered.md
 [R-ANS-006]: ans-006-a-miss-says-what-there-would-have-been-to-find.md
@@ -56,7 +56,7 @@ See [the requirements readme](../readme.md) for how a session writes an entry an
 [R-ANS-008b]: ans-008b-a-short-term-is-not-the-prefix-of-a-longer-word.md
 [R-ANS-009]: ans-009-the-instructions-say-when-to-call-the-lookups-that-come-first.md
 [R-ANS-010]: ans-010-a-component-answers-the-query-that-names-it.md
-[R-ANS-011]: ans-011-a-content-element-is-answered-by-what-it-owns.md
+[R-ANS-011]: ans-011-a-content-element-is-answered-by-what-belongs-to-it.md
 [R-ANS-012]: ans-012-an-answer-that-cannot-read-something-says-so.md
 [R-ANS-013]: ans-013-the-instructions-fit-what-a-client-keeps.md
 [R-ANS-014]: ans-014-a-registration-is-answered-wherever-it-is-declared.md

@@ -18,7 +18,7 @@ use TYPO3\DevCompanion\Upkeep\Fixture;
  * Resolving one `type=flex` column through the installation that would resolve
  * it.
  *
- * There is no real TYPO3 here, so what the installations below carry is a
+ * There is no real TYPO3 here, so what the installations below have is a
  * `FlexFormTools` that answers rather than one that resolves. The probe is the
  * real one, and this test checks what it does with the answer. The record it got
  * reaches the resolution. The exception is the answer where nothing resolved.
@@ -85,7 +85,7 @@ final class FlexFormLookupTest extends TestCase
         self::assertSame(['input', 'section'], array_column($sheet['fields'], 'type'));
         self::assertTrue($sheet['fields'][0]['required']);
 
-        // A section carries its container types and their fields, which is the
+        // A section has its container types and their fields, which is the
         // one nested level a data structure has.
         $containers = $sheet['fields'][1]['containers'];
         self::assertSame(['slide'], array_column($containers, 'container'));
@@ -131,7 +131,7 @@ final class FlexFormLookupTest extends TestCase
         self::assertStringContainsString('The resolution said:', $result->text);
 
         // And what to retry with: the keys the column declares and the column
-        // that carries the record type.
+        // that has the record type.
         self::assertSame(['default', 'acme_teaser', 'acme_map'], $result->data['declaration']['keys']);
         self::assertSame('CType', $result->data['declaration']['recordTypeField']);
         self::assertStringContainsString('pass that column in record', $result->text);

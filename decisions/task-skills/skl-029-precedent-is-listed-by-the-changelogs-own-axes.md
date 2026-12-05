@@ -22,19 +22,19 @@ at all.
 
 - `feedback/2026-08-08-224429` reviewed Gerrit change 95179, a BUGFIX that makes
   stdWrap's `override` apply the value `0`. Its question was whether such a
-  change owes an Important entry on an LTS line.
+  change needs an Important entry on an LTS line.
   `typo3_changelog_lookup(query: "stdWrap override")` came back empty. The
   session settled it with
   `ls Documentation/Changelog/13.4.x/ | grep -i important`, a read of the file,
   and `git log --all --grep 106401`.
 - Re-run on 2026-08-09 from `/home/benji/projects/typo3-cms` through
-  `bin/typo3-dev-companion`. The query answers the same: no entry carries both
+  `bin/typo3-dev-companion`. The query answers the same: no entry has both
   words, "stdwrap" reaches 43 entries and "override" 22.
 - The same call with `type: important`, `version: 13.4` and no query returns 20
   entries in one call.
   `13.4.x Important: Treat 0 as a defined value for nullable datetime fields (#106401)`
-  is eighth among them. It carries the stated title and the index tags, which
-  the session's `ls` did not print.
+  is eighth among them. It has the stated title and the index tags, which the
+  session's `ls` did not print.
 - The session names that call itself. It did not make it because
   `skills/base.md` step 5 teaches the mode with no query. That step is the
   deprecation sweep, framed on `type: deprecation` throughout. That step has a
@@ -74,19 +74,19 @@ at all.
   of what the core did of that kind. An open major is not, and there the tag is
   the bound `D-SKL-003` already established.
 - **Indexing the changelog by the commit keyword is not the route.** The source
-  the tool reads carries no commit. So the keyword would have to come from a
+  the tool reads has no commit. So the keyword would have to come from a
   checkout most callers do not have or from a Forge round trip per entry. A
   reviewer needs it for the handful of entries its read picked rather than for
   all of them.
 - **`skills/base.md` is not where the answer lives.** Generalising step 5 would
-  put a listing every task pays for into a sweep that step already conditions
+  put a listing that costs every task into a sweep that step already conditions
   and bounds.
 
 ## Assumed
 
-- That the Forge tracker states the change kind the commit keyword carries.
-  Verified on #106401 alone, which is a coincidence rather than a rule. It is
-  what the todo reads before the step sends a reviewer there.
+- That the Forge tracker states the change kind the commit keyword has. Verified
+  on #106401 alone, which is a coincidence rather than a rule. It is what the
+  todo reads before the step sends a reviewer there.
 - That a reviewer who has the type and the line can pick the precedent out of a
   listing by title. That is what the session did with 20 file names and no
   titles at all.
@@ -94,7 +94,7 @@ at all.
 ## Wrong if
 
 - A review lists a type and a version, gets the cap back, and argues from the
-  nearest entry it happened to see. Then the listing owes the tag on every line
+  nearest entry it happened to see. Then the listing needs the tag on every line
   rather than on an open major, and the step says so.
 - A third session with the reworded bullet still settles precedent by grep. Then
   the words were not what cost the first two, and the skill is not where the
@@ -114,6 +114,6 @@ instead. Measured over 128 changelog entries read twice, from the tracker and
 from the keyword of the commit that added the file. The two agree on 101 and the
 disagreement runs both ways. So the tracker answers what type the reporter
 filed, and the commit answers what the change was. A review that argues an
-earlier fix of this kind owed an entry reads the second. The security entries
+earlier fix of this kind needed an entry reads the second. The security entries
 have no tracker answer at all. The source returns 401, which reads as an outage
 and is permanent, and the step says so in one sentence.

@@ -14,7 +14,7 @@ testedBy:
 **An answer that says something is not here names the tool that has it.**
 
 An absence reads as a dead end, and the caller goes to look by hand. There
-nothing checks what it finds against the checkout it stands in.
+nothing checks what it finds against the checkout it is in.
 
 ## From
 

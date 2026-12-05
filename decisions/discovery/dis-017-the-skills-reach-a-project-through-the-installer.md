@@ -50,7 +50,7 @@ and the answer is nothing further.
 - Rejected first is the vendored shape. A guard on the feedback channel on a
   path nothing else exercises is new code. `R-SCO-009` says those two tools are
   never part of the use of this server.
-- Rejected with it is the collision the other two carry. A project that has both
+- Rejected with it is the collision the other two have. A project that has both
   the installer's `.claude/skills/typo3-*` and a plugin's copy has twelve
   descriptions twice. Only the installed half is in the record `R-DIS-025`
   digests, so the plugin's copy goes stale and nothing watches it.
@@ -68,5 +68,5 @@ and the answer is nothing further.
   declines to support.
 - A marketplace becomes how Claude Code users find TYPO3 tools at all, and this
   package is absent from where they look.
-- The published skills no longer have the plugin's shape. Then the cheap shape
-  above is no longer cheap and the price this entry rests on is out of date.
+- The published skills no longer have the plugin's shape. Then the simple shape
+  above is no longer simple and the price this entry rests on is out of date.

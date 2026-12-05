@@ -34,21 +34,21 @@ before its date.
   `sitepackage-layout` and `frontend-page-rendering`. Neither reaches `extbase`
   or `frontend-records`. The word records, as in "how to render a list of
   records in a content element", brings `frontend-records` back. The words that
-  bring `extbase` back are the ones its `appliesTo` carries: extbase, plugin,
+  bring `extbase` back are the ones its `appliesTo` has: extbase, plugin,
   repository, pagination, flexform.
 - Neither hint is generally unreachable. `bin/cli hints:coverage` reports no
   hint its own title misses and 44 of 66 that no scenario prompt reaches.
   `extbase`, `frontend-records` and `content-elements` are in none of those
   lists. This is one query shape, not the coverage gap that command counts.
 - The hint that does fire says nothing about it. `content-elements` runs to
-  fifteen hints and opens on what the element owns: fields on `tt_content`, a
+  fifteen hints and opens on what the element has: fields on `tt_content`, a
   child table with `type=inline`, a reference, a container. None of the fifteen
   names Extbase, a repository or a controller.
 - The task guide sets the question aside by hand. The `content-element` intent
-  in `knowledge/task-intents.json` carries a condition. It reads "only if the
-  task adds or changes a content element rather than the page or the plugin
-  around it". Its checklist repeats the same four shapes the hint carries.
-- The skill that was active carries the same four and no fifth.
+  in `knowledge/task-intents.json` has a condition. It reads "only if the task
+  adds or changes a content element rather than the page or the plugin around
+  it". Its checklist repeats the same four shapes the hint has.
+- The skill that was active has the same four and no fifth.
   `typo3-content-element-development` opens its architecture section with
   "Choose the content model first" and lists `tt_content` fields, an inline
   child table, references and a container.
@@ -118,7 +118,7 @@ before its date.
 ## Revoked on 2026-08-03
 
 By the delivery this entry queued. The statement was the finding, and it no
-longer described this server the moment the intent started to carry the fork.
+longer described this server the moment the intent started to have the fork.
 Everything above it stays. The probe contrast, the hints that name no
 controller, and the reason the placement stayed open are why the successor looks
 the way it does. `D-ANS-039` applies from here, with a **Wrong if** that is a

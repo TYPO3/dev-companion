@@ -56,7 +56,7 @@ dropped. That is five review findings and an HTTP 500 on every page.
   pointer states is a consequence about TYPO3, and
   `documentation/records/judging.rst` puts a lookup on the todo side of that
   line. Nothing in `src/`, in a declared schema or in a skill moves.
-- The six formula statements are the scope. The 31 references that already carry
+- The six formula statements are the scope. The 31 references that already have
   a reason stay as they are. Nothing established here says a pointer with a
   reason fails, and `content-element-preview` is a case against a rewrite of
   them all.
@@ -65,7 +65,7 @@ dropped. That is five review findings and an HTTP 500 on every page.
   is worse than the list it replaced. The reader who follows it arrives at the
   contradiction.
 - No requirement yet. What must be true from now on is what the counter-case
-  leaves open. Does a neighbour reference owe a consequence at all, or only
+  leaves open. Does a neighbour reference need a consequence at all, or only
   where the neighbour guards a failure. A requirement that asserts it today
   would be one sentence ahead of its evidence.
 - The card goes up to `normal`. The cost has a measure and the report names the
@@ -106,4 +106,4 @@ column with no records does render quietly. What throws is the other path, where
 nobody declared the identifier at all. That is the path the session that
 reported was on. So the pointer warns about the trap the reader walks into
 rather than the one beside it. Both are statements of their own now, and what an
-undeclared column costs carries a version bound the old sentence did not have.
+undeclared column costs has a version bound the old sentence did not have.

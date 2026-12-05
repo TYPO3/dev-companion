@@ -13,7 +13,7 @@ coveredBy:
 subject spends its weight on everything else.**
 
 The page the session was after is in the index and has been all along. What sank
-it is that `Record API` is the cheapest thing in a query that carries it. Three
+it is that `Record API` is the least costly thing in a query that has it. Three
 calls came back `answered` with six results each, in the shape a good answer
 has.
 
@@ -37,12 +37,12 @@ has.
   have nothing to do with the subject. `has` reached `PasswordHasBeenResetEvent`
   through the compound split, `get` reached `getText` and `getEnv`, and `acces`
   reached `RecordAccessGrantedEvent`.
-- The name of the thing asked about is the cheapest half of every query. Over
-  those 1230 pages, 635 carry `api`, which weighs 0.66, because `ApiOverview` is
-  a path segment of most of TYPO3 Explained. 32 carry `record`, which weighs
-  3.65. Every further word outweighs both — `acces` 16 pages at 4.34, `get` 5 at
-  5.51, `has` 3 at 6.02, `relati` 1 at 7.11. So each word the session added
-  moved the answer further from the page it wanted.
+- The name of the thing asked about is the least costly half of every query.
+  Over those 1230 pages, 635 have `api`, which weighs 0.66, because
+  `ApiOverview` is a path segment of most of TYPO3 Explained. 32 have `record`,
+  which weighs 3.65. Every further word outweighs both — `acces` 16 pages at
+  4.34, `get` 5 at 5.51, `has` 3 at 6.02, `relati` 1 at 7.11. So each word the
+  session added moved the answer further from the page it wanted.
 - `record.header` contributed the term `record` and nothing else.
   `TermSearch::terms()` keeps a dot inside a word, and `stem()` cuts anything
   over six characters to six. So the most specific thing the session knew
@@ -55,23 +55,23 @@ has.
   after the rank, for the pages it has already chosen. So no query has ever met
   the text of a page.
 - Nothing in the answer distinguishes these three calls from good ones. `status`
-  was `answered` each time, with six results that carry titles, canonical URLs
+  was `answered` each time, with six results that have titles, canonical URLs
   and excerpts. The session had no way to see that the one term that names its
   subject had contributed least of all.
 
 ## Decided
 
 - **Step 4 of the ladder, wording.** The rule the session needed is here and
-  reached it. "Several short English queries" stands in the tool description, in
-  the `queries` description, and in six skills. It did not take, because nothing
-  says what "short" buys. The index is a table of contents, and a longer query
+  reached it. "Several short English queries" is in the tool description, in the
+  `queries` description, and in six skills. It did not take, because nothing
+  says what "short" gains. The index is a table of contents, and a longer query
   re-aims rather than refines.
 - **The suggestion fails on its premise and stands on what it is after.** The
   index has the page, so the feedback shrinks to the two round trips, which is
   the part that is real.
 - **Step 1a was not the answer, and a check settled that rather than an
   assumption.** `bin/cli hints:probe` reaches `frontend-records` and
-  `fluid-templates` for these queries, and neither carries the Record API's
+  `fluid-templates` for these queries, and neither has the Record API's
   accessors. That is a knowledge gap about TYPO3, and it is not what this
   feedback reports. The session got its answer from the manual page in the end,
   and what it lost was the two calls before it. A `knowledge/` entry that copies
@@ -116,7 +116,7 @@ has.
   sentence about which words to keep rather than about how many.
 - The same three queries reach *Record objects* after somebody retitles the page
   upstream. Then this was a title that did not match its subject rather than a
-  property of the search. One page's wording carried the whole finding.
+  property of the search. One page's wording had the whole finding.
 
 ## Since then
 
@@ -138,5 +138,5 @@ rank correctly from it and reported the same miss. So the wording arrived, the
 session took it, and it did not save the call.
 
 What it does not confirm is the sentence after it. This entry expected the index
-to be next and page bodies to be what a table of contents cannot carry. Two of
+to be next and page bodies to be what a table of contents cannot have. Two of
 those three queries have no page body to match either.

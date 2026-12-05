@@ -11,8 +11,8 @@ status: open
 its visit left. `revoked` stays what a **Wrong if** that fired leaves.**
 
 Nine entries were in one situation, the gap they named has its fill, and they
-closed out two ways. So a listing showed four carried-out decisions among the
-dead ends.
+closed out two ways. So a listing showed four completed decisions among the dead
+ends.
 
 ## Evidence
 
@@ -20,8 +20,8 @@ dead ends.
   [`decisions.rst`](../../documentation/records/decisions.rst) says the status
   names the last dated section. A visit that settles the **Wrong if** changes
   it, and a visit that settles neither leaves it and adds a **Since then**.
-- Four entries carried a `Revoked on` under a `Confirmed on` whose **Wrong if**
-  had its visit and had not fired. `D-KNW-072`, `D-KNW-074`, `D-KNW-103` and
+- Four entries had a `Revoked on` under a `Confirmed on` whose **Wrong if** had
+  its visit and had not fired. `D-KNW-072`, `D-KNW-074`, `D-KNW-103` and
   `D-ANS-029`. Three of them open that section with the same sentence — "By the
   work this entry queued".
 - Five entries in the same situation stayed confirmed: `D-KNW-027`, `D-KNW-065`,
@@ -35,7 +35,7 @@ dead ends.
   [`writing-a-decision.rst`](../../documentation/records/writing-a-decision.rst)
   keeps the revoked entries in a run of their own "because mixed into the rest
   they looked exactly like something to build on". So the four read as dead ends
-  and the visit each carries stood as withdrawn.
+  and the visit each has stood as withdrawn.
 
 ## Decided
 
@@ -43,10 +43,10 @@ dead ends.
   stands; what the work did is not a reason to withdraw it.
 - Where the `Confirmed on` already named the successor, the `Revoked on` section
   goes. `D-KNW-072` names `D-KNW-073` in the visit itself, so a conversion would
-  say one thing twice. Where only the revocation carried the pointer, it becomes
-  a **Since then** and keeps it.
-- A **Since then** carries no date, so `Decisions::datedLines()` does not read
-  it and the status still names the `Confirmed on` above it. No check changes.
+  say one thing twice. Where only the revocation contained the pointer, it
+  becomes a **Since then** and keeps it.
+- A **Since then** has no date, so `Decisions::datedLines()` does not read it
+  and the status still names the `Confirmed on` above it. No check changes.
 - **Where a revoked entry has a part that is still true, a decision that covers
   that part is what records it, and `revokedBy` names it.** `D-DIS-002` left the
   DDEV half to the queue and `D-DIS-007` took it; `D-KNW-006` answered
@@ -69,30 +69,29 @@ dead ends.
 - That the four readings were as complete as their `Confirmed on` says. Each was
   reread here for whether a **Wrong if** fired, not repeated against the
   checkouts.
-- That no entry needs a third state for "carried out". Nine were enough to see
-  the split and none of them wanted a word `confirmed` does not have.
+- That no entry needs a third state for "completed". Nine were enough to see the
+  split and none of them wanted a word `confirmed` does not have.
 
 ## Wrong if
 
 - A reader takes a confirmed entry whose statement says "X is missing from the
-  corpus" for a live gap and writes X a second time. The state would then carry
-  a claim the title should carry, and the title sweep would not have been
-  enough.
+  corpus" for a live gap and writes X a second time. The state would then make a
+  claim the title should make, and the title sweep would not have been enough.
 - A revoked entry turns up whose `Revoked on` names a part that is still true
   and no decision records it. Four do today, `D-CAT-002`, `D-KNW-002`,
   `D-SCO-001` and `D-SCO-004`, and `todo/open/2026-08-23-120000` is what reads
-  them. If that visit finds nobody owes a decision after all, this bullet is
+  them. If that visit finds nobody needs a decision after all, this bullet is
   where the rule is too strict.
-- A session writes a `Revoked on` for work it carried out anyway. The rule would
-  then be one nobody applies at the moment of need, and a report over the dated
-  sections is the lever that remains.
+- A session writes a `Revoked on` for work it did anyway. The rule would then be
+  one nobody applies at the moment of need, and a report over the dated sections
+  is the lever that remains.
 
 ## Since then
 
 The four revocations had their read against the repository and two wanted a
-successor; both now name one. A requirement carries the other two, so the rule
-is one word too narrow. What carries a part that survives is an entry of either
-kind. `revokedBy` names it only where that entry is a decision, because the
-field takes one decision id. A requirement whose test reads the sentence the
+successor; both now name one. A requirement has the other two, so the rule is
+one word too narrow. What keeps a part that survives is an entry of either kind.
+`revokedBy` names it only where that entry is a decision, because the field
+takes one decision id. A requirement whose test reads the sentence the
 revocation kept is the stronger carrier. One entry belongs on neither list: its
 revocations replace the mechanism whole.

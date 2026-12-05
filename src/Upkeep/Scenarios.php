@@ -13,9 +13,9 @@ use TYPO3\DevCompanion\Paths;
  *
  * Two kinds live there and only one of them runs forward. An open forward
  * review below scenarios/forward/ asks for a review of the repository and
- * nothing more. It carries a `Status today`, and is what a recorded run
+ * nothing more. It has a `Status today`, and is what a recorded run
  * answers. A targeted contract case below scenarios/contracts/ names one task
- * shape so a test can check its routing. It carries a `Contract` state
+ * shape so a test can check its routing. It has a `Contract` state
  * instead, and serves inspection only. Both are the same file shape, which is
  * why they parse through the same code and differ in one label.
  *
@@ -40,7 +40,7 @@ use TYPO3\DevCompanion\Paths;
  *   failure condition hit is `covered`; some is `partial`; none is `gap`. A
  *   verdict a run could state for itself would be the one field nobody could
  *   check.
- * - The run carries a digest of the criteria it stood against. Edit the prompt
+ * - The run has a digest of the criteria it stood against. Edit the prompt
  *   or a criterion and the digest stops to match. That is the run's way to say
  *   it predates the thing it claims to answer, rather than silently answers the
  *   old question.
@@ -50,7 +50,7 @@ final class Scenarios
     /**
      * The vocabularies a scenario uses, read out of the tables that define
      * them. The environments in scenarios/readme.md, the marks a forward review
-     * carries in scenarios/forward/readme.md, and the contract states in
+     * has in scenarios/forward/readme.md, and the contract states in
      * scenarios/contracts/readme.md.
      *
      * Each stands where somebody who writes that kind of case reads it. A copy
@@ -374,7 +374,7 @@ final class Scenarios
     }
 
     /**
-     * The tools a run's evidence quotes that its own trace does not carry.
+     * The tools a run's evidence quotes that its own trace does not contain.
      *
      * A run has the claim and what backs it in one file, and nothing read the
      * two against each other. REVIEW-03 quotes two hints as `typo3_hint_lookup`
@@ -463,7 +463,7 @@ final class Scenarios
         // A tool name says a lookup happened, never what the question was, and
         // most of what a judge reads a run on is the difference: one query per
         // surface or one broad one, the version a lookup got, whether a
-        // returned id was followed. So each call carries the arguments it was
+        // returned id was followed. So each call has the arguments it was
         // made with, `{}` where it takes none, read out of the transcript with
         // the name.
         foreach (is_array($run['toolTrace'] ?? null) ? $run['toolTrace'] : [] as $index => $call) {

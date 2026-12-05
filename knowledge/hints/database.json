@@ -20,7 +20,7 @@
       "DefaultTcaSchema::enrich() adds the columns and indexes that TCA implies to the tables parsed from ext_tables.sql, and creates the MM tables. SchemaMigrator calls it directly. No event or listener sits between the two, so a change to a derived column is a change to this class.",
       "A column that ext_tables.sql declares wins. Every add in DefaultTcaSchema is guarded by isColumnDefinedForTable() or isIndexDefinedForTable(). So a changed derived type reaches only a column that no ext_tables.sql declares, and a core table that still declares the column keeps its old type.",
       {
-        "text": "Only the field types category, datetime, slug, json and uuid derive a column. Every other column of an extension table stands in ext_tables.sql.",
+        "text": "Only the field types category, datetime, slug, json and uuid derive a column. Every other column of an extension table needs a line in ext_tables.sql.",
         "until": 12
       },
       {

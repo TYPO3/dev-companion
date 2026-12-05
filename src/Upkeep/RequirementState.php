@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace TYPO3\DevCompanion\Upkeep;
 
 /**
- * Whether a requirement stands in the code, and whether a test checks it.
+ * Whether a requirement is in the code, and whether a test checks it.
  *
- * Two of the three stand in the front matter and the third derives, which is
+ * Two of the three are in the front matter and the third derives, which is
  * why this is not simply the `status` field. A requirement that says it is
  * `tested` and names no test has no test. None of the three is an error,
  * because whether an entry is worth the work is a judgement, `D-FBK-001`.
@@ -24,7 +24,7 @@ enum RequirementState: string
     case Tested = 'tested';
 
     /**
-     * The states the front matter may carry. `untested` is never one of
+     * The states the front matter may state. `untested` is never one of
      * them. It is what a claim of `tested` turns out to be when the entry names
      * no test. An entry may not claim it of itself.
      *

@@ -59,7 +59,7 @@ asks what applies to each. Read against `Scope`, the question was which half of
 ## Wrong if
 
 - Two paths of different audience turn out to be rare in recorded sessions. The
-  common case is one path against prose that disagrees with it. Then the cheap
+  common case is one path against prose that disagrees with it. Then the simple
   answer is enough: a call whose signals disagree names both audiences and
   applies neither silently. That is `META-03`'s second required outcome without
   the first.
@@ -70,7 +70,7 @@ The statement describes a call that returns one boolean over the whole call, and
 `D-SCO-008` opens with the line that that call is gone. Its successor answers a
 case of the `Knowledge\Scope` enum per path — `D-KNW-005` — so nothing here
 reads as a claim about today. The order the entry established is what
-`D-SCO-005` carries and `R-SCO-001` states.
+`D-SCO-005` has and `R-SCO-001` states.
 
 Nothing disproved it. The entry stayed `open` while the API under it changed
 twice, which a read of the corpus for the names it spells found.

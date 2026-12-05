@@ -9,10 +9,10 @@ coveredBy: []
 # D-SKL-068 — An audit's list is established against the work already in flight
 
 **`typo3-extension-health` establishes per item, before it shows the list, what
-the repository already carries unmerged. The surface it asks is wider than the
-open pull requests.**
+the repository already has unmerged. The surface it asks is wider than the open
+pull requests.**
 
-The skill owns the gate at which the maintainer agrees to a list. A list that
+The skill covers the gate at which the maintainer agrees to a list. A list that
 proposes work already done on a branch nobody merged is one a maintainer cannot
 agree to. Nothing between the write of the list and its display asks the
 question.
@@ -23,9 +23,9 @@ question.
   its v14 release. The run mapped 23 open pull requests against its 17 items and
   reported item 2 as untouched by any of them. The maintainer then named a
   branch it had not looked at. `git branch -a` turned up 13 pushed branches with
-  no pull request at all. One of them carried item 2 already fixed. It had the
-  same diagnosis the run had reached on its own and the test the run had found
-  absent. That branch also carried two v14 defects the audit had not found.
+  no pull request at all. One of them had item 2 already fixed. It had the same
+  diagnosis the run had reached on its own and the test the run had found
+  absent. That branch also had two v14 defects the audit had not found.
 - What the skill says today. Steps 5 to 7 write the list, show it and keep it in
   the session; steps 8 to 12 work it off. `pull request` appears in step 11,
   which asks the maintainer where the commits land. It appears in the closing
@@ -33,10 +33,10 @@ question.
   `typo3-extension-patch-review`. Neither is the question, and no step between 5
   and 6 asks it.
 - The audit brief is silent too. The `audit` intent in
-  `knowledge/task-intents.json` carries six checklist items. What a change
-  removes, what a core removal owes, the two `runTests.sh` checks. Then the
-  finding gate, the declared checks, and each finding handed over with its
-  consequence. None of them names work that exists.
+  `knowledge/task-intents.json` has six checklist items. What a change removes,
+  what a core removal needs, the two `runTests.sh` checks. Then the finding
+  gate, the declared checks, and each finding handed over with its consequence.
+  None of them names work that exists.
 - **The same failure got its decision once already, one audience over.**
   `D-SKL-008` and `R-SKL-014` put the issue and the review server into the core
   patch review. The third recorded `REVIEW-03` run had judged a patch as a
@@ -89,7 +89,7 @@ question.
   about the repository rather than a state on every item.
 - A session drops a finding because a branch claims to fix it. An unmerged
   branch is a claim and not a fix. The checklist's *What a dropped candidate
-  owes* is the bar it would have to clear.
+  needs* is the bar it would have to clear.
 - A recorded run follows the method the skill ends up with and reports a landed
   branch as outstanding, or an outstanding one as landed. That would say the
   method belongs where a release can correct it rather than in a published file.

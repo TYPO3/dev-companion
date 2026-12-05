@@ -20,7 +20,7 @@ namespace TYPO3\DevCompanion\Search;
 final class TermSearch
 {
     /**
-     * Words that carry no topic signal.
+     * Words that give no topic signal.
      *
      * The two-letter ones are here because MIN_LENGTH is two: until it was, the
      * floor did this list's work for every word that short. "if" is not one of
@@ -47,7 +47,7 @@ final class TermSearch
      * tolerance turns into noise. Measured over the hint corpus: "fal", the
      * File Abstraction Layer, prefix-matched seven hints through "fallback" and
      * "false" and the right one once. And a term weighs by how few documents
-     * carry it. So an accident that lands in exactly one document becomes the
+     * contain it. So an accident that lands in exactly one document becomes the
      * strongest term in the query. "ist", which occurs in no hint as a word at
      * all, outweighed everything in "die Beschriftung im Frontend ist falsch"
      * and decided the answer.
@@ -67,7 +67,7 @@ final class TermSearch
      * One character is where it stops. A single letter is a whole word in the
      * corpus as readily as in the query. The `f` of `f:if` matches the `f` of
      * every other ViewHelper written out. So it separates nothing, and whatever
-     * happens to spell it out carries it.
+     * happens to spell it out contains it.
      */
     private const MIN_LENGTH = 2;
 
@@ -108,7 +108,7 @@ final class TermSearch
      * is not prose there. The `or` of `f:or` is the name of a ViewHelper and
      * the `core` of `EXT:core` is an extension key. `f:or` and `f:then` had no
      * term left at all — `D-ANS-047`. MIN_LENGTH drops the prefix itself, which
-     * is every namespace the corpora carry.
+     * is every namespace the corpora contain.
      *
      * @return array<int, string>
      */
@@ -151,11 +151,11 @@ final class TermSearch
         $total = count($documents);
         $weights = [];
         foreach ($terms as $term) {
-            $carrying = 0;
+            $frequency = 0;
             foreach ($documents as $document) {
                 foreach ($document as $text) {
-                    if (self::carries($text, $term)) {
-                        ++$carrying;
+                    if (self::contains($text, $term)) {
+                        ++$frequency;
                         break;
                     }
                 }
@@ -165,7 +165,7 @@ final class TermSearch
                 continue;
             }
 
-            // A term nothing carries counts as if the square root of the corpus
+            // A term nothing contains counts as if the square root of the corpus
             // contained it. That is halfway between the rarest term there is and no
             // term at all. Nothing can cover it, so what it does is lower the
             // coverage of everything else, and the fraction decides which way
@@ -174,29 +174,29 @@ final class TermSearch
             // answers that. A full weight let one unknown word sink a query the
             // corpus does answer. Nobody wrote "upload", and the storage hint
             // was no longer the answer to "file upload storage configuration".
-            $weights[$term] = $carrying === 0
+            $weights[$term] = $frequency === 0
                 ? log($total) / 2
-                : log($total / $carrying);
+                : log($total / $frequency);
         }
 
         return $weights;
     }
 
     /**
-     * Returns [score, weight covered, the field that carried each term]. A term
-     * counts by what it says, by the weight of the field that carries it, and
+     * Returns [score, weight covered, the field that contained each term]. A term
+     * counts by what it says, by the weight of the field that contains it, and
      * against how much other text stands around it. The strongest field wins,
      * so a term in both the title and the body counts once.
      *
      * That strongest field is the third number's whole content. A caller that
      * learns what matched a result learns which words of the query reached the
-     * document and where. The terms it does not carry are the ones absent from
+     * document and where. The terms it does not contain are the ones absent from
      * it. To work that out anywhere else means to decide the same tie a second
      * time.
      *
      * The covered weight is the second number because it answers a different
      * question than the score. The score ranks, and the coverage says whether
-     * the document is about the query at all. Which field carried the term is a
+     * the document is about the query at all. Which field contained the term is a
      * rank signal and on purpose not an aboutness one. A rare word anywhere in
      * a document is evidence that it is about it. A demotion of that to a
      * quarter of a title hit dropped "my extension service is not found at
@@ -221,7 +221,7 @@ final class TermSearch
             $strongest = null;
             foreach ($fieldWeights as $field => $fieldWeight) {
                 $text = $document[$field] ?? '';
-                if (!self::carries($text, (string) $term)) {
+                if (!self::contains($text, (string) $term)) {
                     continue;
                 }
                 $diluted = self::dilution($text, $undilutedWords);
@@ -243,15 +243,15 @@ final class TermSearch
     }
 
     /**
-     * Whether the text carries the term: as a word prefix from
+     * Whether the text contains the term: as a word prefix from
      * PREFIX_FROM_LENGTH characters up, as a whole word below it.
      *
      * A term is what stem() left of a query word, so the prefix is the whole
      * point of it. The search reads "deprecated" as "deprec" and reaches the
      * "Deprecations" section because the match runs past its own end. That is
-     * why this is `Text::startsWord()` and carriesWord() beside it is not.
+     * why this is `Text::startsWord()` and containsWord() beside it is not.
      */
-    public static function carries(string $text, string $term): bool
+    public static function contains(string $text, string $term): bool
     {
         // stem() leaves a name with a dot or an underscore whole, so it is the
         // word it names rather than the start of one: `format.html` is not
@@ -275,7 +275,7 @@ final class TermSearch
      * opposite reason. Nobody truncated these, so a pattern that runs past its
      * own end matches a word it only starts. `D-ANS-050`.
      */
-    public static function carriesWord(string $text, string $word): bool
+    public static function containsWord(string $text, string $word): bool
     {
         if (strlen($word) >= self::PREFIX_FROM_LENGTH) {
             return Text::containsWord($text, $word);
@@ -308,7 +308,7 @@ final class TermSearch
     {
         // A name with a dot or an underscore has no forms to share a stem, and
         // shortened it is the prefix of its neighbours: `form.textfield` was
-        // `form.t`, which `form.textarea` carries as well — `D-ANS-179`.
+        // `form.t`, which `form.textarea` contains as well — `D-ANS-179`.
         if (strpbrk($word, '._') !== false) {
             return $word;
         }

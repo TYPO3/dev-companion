@@ -8,7 +8,7 @@ revokedBy: D-ANS-005
 
 # D-ANS-001 — The unanswered result keeps its shape and gains a reason
 
-**The unavailable case keeps the result shape every other answer has and carries
+**The unavailable case keeps the result shape every other answer has and states
 its reason in an `unavailable` object, with `found` null rather than false.**
 
 Two feedback asked that the unavailable case no longer look like an empty one.
@@ -18,17 +18,17 @@ no reader takes as "no source had it".
 
 ## Decided
 
-- The shape stays, an `unavailable` object carries the reason, and `found` is
-  null rather than false when the tool asked nothing. A field a schema requires
-  has to be present on every path through the tool. Keys dropped in one case
-  would make the declared output schema a shape a client cannot rely on. That is
-  the same defect one level up.
+- The shape stays, an `unavailable` object has the reason, and `found` is null
+  rather than false when the tool asked nothing. A field a schema requires has
+  to be present on every path through the tool. Keys dropped in one case would
+  make the declared output schema a shape a client cannot rely on. That is the
+  same defect one level up.
 
 ## Assumed
 
 - A caller that reads `unavailable.reason` is better off than one that has to
-  interpret an enum value. So a rename of `nothing` buys little and breaks every
-  client that already matches on it.
+  interpret an enum value. So a rename of `nothing` gains little and breaks
+  every client that already matches on it.
 
 ## Wrong if
 
@@ -41,8 +41,8 @@ no reader takes as "no source had it".
 
 The session found no client that has met this shape at all. It read both
 recorded runs, the open feedback and the archive for a miss reported as a fact,
-and none carries one. The reason is not that clients handle it — every session
-since came from a directory whose installation was reachable, so the shape never
+and none has one. The reason is not that clients handle it — every session since
+came from a directory whose installation was reachable, so the shape never
 appeared.
 
 The server still answers as this entry decided, driven over stdio from an empty

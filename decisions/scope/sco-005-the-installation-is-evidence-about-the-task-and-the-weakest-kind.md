@@ -40,8 +40,8 @@ signals, and the installation this server started in is one of them.
 
 - A core contributor runs their client from a site installation that has the
   core checked out somewhere else. Or they pass paths relative to the system
-  extension directory they stand in. Both then read as extension work, and the
-  way out is to say `typo3/sysext/` once.
+  extension directory they are in. Both then read as extension work, and the way
+  out is to say `typo3/sysext/` once.
 - `TYPO3_DEV_COMPANION_ROOT` points at a site installation for the label and
   icon lookups while the questions are about the core. The variable now moves
   the boundary too, which it was not introduced to do.
@@ -54,7 +54,7 @@ back `project`. The two are separate now: `Instance::startedIn()` walks up from
 where the server started, and the variable keeps only what the server reads. Its
 back half stands too. Inside a core checkout a `Classes/` path is one a
 contributor typed from the system extension directory. So the package layout
-counts only where the session does not stand in the core, which mirrors the gate
+counts only where the session does not are in the core, which mirrors the gate
 `Build/Sources/` already had. No order changed.
 
 ## Confirmed on 2026-08-22
@@ -63,4 +63,4 @@ A session read the statement against `Scope::of()`, and the order is as written.
 `Instance::startedIn()` is the last `match`, below every marker, below what the
 installation knows the path as, and below both layout gates. Both **Wrong if**
 have been gone back to in the two sections above, and the three tests this entry
-names still stand in `ScopeTest`.
+names still are in `ScopeTest`.

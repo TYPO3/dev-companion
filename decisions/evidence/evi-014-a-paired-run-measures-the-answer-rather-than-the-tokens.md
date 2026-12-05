@@ -27,12 +27,12 @@ against the output, it says the two sessions did not attempt the same thing.
   | 2    | 36,887,788 | 23,386,875 | 1.58  |
 
 - Cache read is 53% of the cost-equivalent in all four, output 31%, and fresh
-  input under one percent. A session pays its whole context again on each turn,
-  so the total follows the turns and the context they carry, which `D-FBK-020`
-  already states.
+  input under one percent. A session is charged for its whole context again on
+  each turn. So the total follows the turns and the context they contain, which
+  `D-FBK-020` already states.
 - The tool results of the larger run came to about 80,000 tokens over 138 calls,
-  against 36.5 million read back. What a call returns is not what a session pays
-  for.
+  against 36.5 million read back. What a call returns is not what a session is
+  charged for.
 - The second pair did different work. The run with this server declared three
   backend layouts, moved seven pages onto them, and left the theme out of its
   package. The run without it reused the theme's layouts and required the theme.
@@ -44,12 +44,12 @@ against the output, it says the two sessions did not attempt the same thing.
 ## Decided
 
 - **A pair of runs reports what each session produced, and no claim about
-  tokens.** Nothing here says this server makes a session cheaper, and nothing
+  tokens.** Nothing here says this server makes a session cost less, and nothing
   says it makes one dearer.
 - **`AGENTS.md` and `D-FBK-020` claim round trips for one question, not the
-  price of a session.** A tool earns its place where a question costs four calls
-  and a trap. A reader who turns that into a saving over a whole session states
-  something this repository has never measured.
+  price of a session.** A tool justifies its place where a question costs four
+  calls and a trap. A reader who turns that into a saving over a whole session
+  states something this repository has never measured.
 - A measurement of the round trips needs one question, a settled answer, and the
   calls each side takes to reach it. The task has to be the same on both sides,
   which a free-form scenario cannot contain.

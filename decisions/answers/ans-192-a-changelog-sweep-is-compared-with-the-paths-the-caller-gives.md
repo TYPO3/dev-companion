@@ -11,8 +11,8 @@ coveredBy:
 
 **`typo3_changelog_lookup` takes `paths`, the caller's own PHP. It keeps the
 entries that name a class this PHP imports or writes fully qualified. It also
-keeps the entries that name no class. Each entry carries `touches`: the class
-and the files that use it.**
+keeps the entries that name no class. Each entry has `touches`: the class and
+the files that use it.**
 
 ## Evidence
 
@@ -27,8 +27,8 @@ and the files that use it.**
   and 7 name no class. Breaking-110702 came back with `ImageInfoService.php` as
   the file.
 - **A method name is the wrong key.** Every humped word of the code against
-  every identifier of an entry matched 19 entries, and `makeInstance` alone
-  carried several of them. The class names matched 17 and kept 110702.
+  every identifier of an entry matched 19 entries, and `makeInstance` alone had
+  several of them. The class names matched 17 and kept 110702.
 - **A class match cannot see 7 of the 41.** Those entries name no PHP class:
   jQuery, a TSconfig option, the PHP minimum. So the answer keeps them, and the
   text says to read them against the rest of the code.
@@ -43,7 +43,7 @@ and the files that use it.**
   match by one rule.
 - **Relative paths resolve against the directory the session started in**, which
   `Instance::startedFrom()` returns. An absolute path is taken as it is.
-- **The text shows three files per class**, and the data carries every one.
+- **The text shows three files per class**, and the data has every one.
   `GeneralUtility` is in 32 files of the measured package.
 
 ## Assumed

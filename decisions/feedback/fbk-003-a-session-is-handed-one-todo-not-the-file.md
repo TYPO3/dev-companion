@@ -16,8 +16,8 @@ nonzero exit of the todo's own command decide what is due.
 The command existed to spare a session four files, and it replaced them with one
 text of its own that was nearly as long. What it costs to hand an agent context
 it did not ask for is not zero. The file it read from had grown to match. Items
-carried three moves each, with the move behind the paragraph that explains why
-the order is what it is.
+had three moves each, with the move behind the paragraph that explains why the
+order is what it is.
 
 ## Evidence
 
@@ -39,9 +39,9 @@ the order is what it is.
   command's exit code. It lets the feedback cease to be the next thing the
   moment the last one has its judgement, with no edit to the file. With that, a
   todo that recurs is a todo with a cadence rather than a kind of section. So
-  `**Standing:** feedback | backlog | by hand` became fields any todo can carry
+  `**Standing:** feedback | backlog | by hand` became fields any todo can have
   and the three special cases in the dispatcher went with it. One paragraph is
-  one step, and the six items that carried more became ten.
+  one step, and the six items that had more became ten.
 
 ## Assumed
 
@@ -86,5 +86,5 @@ what puts an item *into* the queue, so the sighting first means two decisions
 and no work. The directory it decides over grows from every session everywhere
 while one session judges a handful. `next` now asks in three groups: what has a
 clock, then the queue, then the sightings once the queue is empty. The sighting
-hands over five rather than the directory, because five judgements are the
-number somebody can disagree with before the commit.
+gives five rather than the directory, because five judgements are the number
+somebody can disagree with before the commit.

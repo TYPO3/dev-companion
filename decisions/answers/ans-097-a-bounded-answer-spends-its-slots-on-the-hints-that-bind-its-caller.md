@@ -10,19 +10,19 @@ coveredBy:
 
 # D-ANS-097 — A bounded answer spends its slots on the hints that bind its caller
 
-**Where an answer carries only the strongest few hints, one that declares a
-scope the call's paths are not ranks below one that declares theirs.**
+**Where an answer has only the strongest few hints, one that declares a scope
+the call's paths are not ranks below one that declares theirs.**
 
 `D-KNW-007` decided that no declared scope filters anything, and it decided it
-for an answer that lists what it matched. A brief carries four hints per group
-of paths, and there the same hint takes a place from one that binds the caller.
+for an answer that lists what it matched. A brief has four hints per group of
+paths, and there the same hint takes a place from one that binds the caller.
 
 ## Evidence
 
 - `feedback/2026-08-24-100427` re-run on 2026-08-24 against the corpus as it is,
   with the two paths and the task text it names. Both paths count as `core`, and
-  the brief carries `extension-asset-build` (`scope: extension`),
-  `public-assets` (none), `project-build-and-scripts` (`scope: project`) and
+  the brief has `extension-asset-build` (`scope: extension`), `public-assets`
+  (none), `project-build-and-scripts` (`scope: project`) and
   `backend-typescript` (`scope: core`). The session used the fourth.
 - What it left is what the paths name. `omittedHints` is `backend-ui` and
   `javascript-unit-tests`, both `scope: core`: six hints matched, and the slice
@@ -93,10 +93,10 @@ of paths, and there the same hint takes a place from one that binds the caller.
 
 ## Since then
 
-**Built on 2026-08-24, and the payload moved.** The core call carries four hints
-and names two in the omitted list. The extension call carries the harness hint
-and leaves the core one there. So the third **Wrong if** stands settled and the
-two above it do not, because both turn on a later caller's report.
+**Built on 2026-08-24, and the payload moved.** The core call has four hints and
+names two in the omitted list. The extension call has the harness hint and
+leaves the core one there. So the third **Wrong if** stands settled and the two
+above it do not, because both turn on a later caller's report.
 
 What the tier demotes is what the notice above a block has something to say
 about, so the order and the notice answer one question. The rule that nothing

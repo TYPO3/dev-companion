@@ -25,7 +25,7 @@ final class ProjectDescribe extends ReadOnlyTool
     /**
      * What the answer says where nothing has installed below the root yet.
      *
-     * Said rather than left to the three fields that go quiet. `typo3Version:
+     * Said rather than left to the three fields that say nothing. `typo3Version:
      * null` is what a root with no readable core answers and `extensions: []`
      * is what a project with no extensions of its own answers. So neither of
      * them tells a caller that the install has not happened (`D-ANS-085`). It
@@ -41,7 +41,7 @@ final class ProjectDescribe extends ReadOnlyTool
     /**
      * How many drifted packages the text names before it says how many it left
      * out. A lock a rebase moved drifts by more packages than a reader can use.
-     * The data beside the text carries every one of them.
+     * The data beside the text contains every one of them.
      */
     private const LOCK_PACKAGES_LISTED = 10;
 
@@ -53,7 +53,7 @@ final class ProjectDescribe extends ReadOnlyTool
      * for itself which kind of checkout it is true for. So a test that reads the
      * part about the caller's own project splits the text here.
      */
-    public const GUIDES_INTRO = 'Whole procedures this server carries, each one typo3_rule_lookup with that '
+    public const GUIDES_INTRO = 'Whole procedures this server has, each one typo3_rule_lookup with that '
         . 'documentId — no resource list needed, and none of them is answered by a search over sections. Read the '
         . 'one whose sentence names the work you are about to do:';
 
@@ -75,7 +75,7 @@ final class ProjectDescribe extends ReadOnlyTool
 
     public static function description(): string
     {
-        return 'Describe the repository this server started in and the TYPO3 installation it has made. It answers the TYPO3 and PHP constraints, with the floor the installed core requires and how the PHP numbers stand to each other. It says whether the install is what composer.lock names. It lists the extensions that are its own rather than TYPO3\'s, and the sites it configures with the sets each depends on. It lists the commands composer.json and every package.json declare, each marked check, change or unknown. It says whether their interpreter clears the PHP bound the install wrote. It describes the environment it runs in, with its PHP, hooks and pull recipes, and which Node its npm commands run on. It lists its patched dependencies and the guides this server carries. Read from files alone — no console, no database — so it answers on a fresh clone as well. Before composer install has run, installed says so and four fields wait for it: typo3Version, corePhpConstraint, installedPhpBound and extensions. Call it first, before you boot the project and before you recommend or run a check. A check this repository does not declare does not exist here. The ones marked check are what a task told not to change files may run. What one of the extensions it lists registers — its tables, content elements, backend modules and icons — is typo3_extension_describe.';
+        return 'Describe the repository this server started in and the TYPO3 installation it has made. It answers the TYPO3 and PHP constraints, with the floor the installed core requires and how the PHP numbers stand to each other. It says whether the install is what composer.lock names. It lists the extensions that are its own rather than TYPO3\'s, and the sites it configures with the sets each depends on. It lists the commands composer.json and every package.json declare, each marked check, change or unknown. It says whether their interpreter clears the PHP bound the install wrote. It describes the environment it runs in, with its PHP, hooks and pull recipes, and which Node its npm commands run on. It lists its patched dependencies and the guides this server has. Read from files alone — no console, no database — so it answers on a fresh clone as well. Before composer install has run, installed says so and four fields wait for it: typo3Version, corePhpConstraint, installedPhpBound and extensions. Call it first, before you boot the project and before you recommend or run a check. A check this repository does not declare does not exist here. The ones marked check are what a task told not to change files may run. What one of the extensions it lists registers — its tables, content elements, backend modules and icons — is typo3_extension_describe.';
     }
 
     public static function inputSchema(): array
@@ -106,10 +106,10 @@ final class ProjectDescribe extends ReadOnlyTool
             'phpConstraint' => Schema::nullableString('What composer.json requires of PHP. What the project declares, not what runs it — see environment.'),
             'coreConstraint' => Schema::nullableString('What it requires of typo3/cms-core.'),
             'corePhpConstraint' => Schema::nullableString('What the installed typo3/cms-core requires of PHP, out of that package\'s own composer.json — the lowest a package here may declare it supports. Neither of the other two PHP numbers: not what this project declares, and not what environment.php runs. Not derivable from the TYPO3 major either — v13.4 and v14.3 both require ^8.2, v12.4 requires ^8.1. Null where the tool found no core package to read.'),
-            'installedPhpBound' => Schema::nullableString('The lowest PHP the packages installed below this root accept, read out of composer/platform_check.php below the vendor directory this project declares. The one number here that is not a declaration: composer install writes it over every package it installed, and the autoloader includes it. So an interpreter under it aborts there before any command\'s own tool starts. The commands list marks what each one does to the sources and says nothing about that. No manifest field carries it, and a fixer required for development alone raises it above everything this project itself declares. Null means no bound: Composer leaves the file out where nothing requires a PHP version and deletes it where platform-check is off. Null is also what nothing installed yet answers, which installed is what says.'),
+            'installedPhpBound' => Schema::nullableString('The lowest PHP the packages installed below this root accept, read out of composer/platform_check.php below the vendor directory this project declares. The one number here that is not a declaration: composer install writes it over every package it installed, and the autoloader includes it. So an interpreter under it aborts there before any command\'s own tool starts. The commands list marks what each one does to the sources and says nothing about that. No manifest field states it, and a fixer required for development alone raises it above everything this project itself declares. Null means no bound: Composer leaves the file out where nothing requires a PHP version and deletes it where platform-check is off. Null is also what nothing installed yet answers, which installed is what says.'),
             'phpRelation' => Schema::nullable([
                 'type' => 'object',
-                'description' => 'How the four PHP numbers above stand to each other, which none of them says on its own. Derived from the constraints, the bound and the environment as the files spell them. Nothing ran on any of these versions, so this is what the project claims and not evidence that any of it works. Null where phpConstraint names no floor: the project requires no PHP, or spells it in a way this will not claim to read. A constraint it cannot read costs this object rather than buys a wrong relation. installedPhpBound stands on its own either way.',
+                'description' => 'How the four PHP numbers above stand to each other, which none of them says on its own. Derived from the constraints, the bound and the environment as the files spell them. Nothing ran on any of these versions, so this is what the project claims and not evidence that any of it works. Null where phpConstraint names no floor: the project requires no PHP, or spells it in a way this will not claim to read. A constraint it cannot read costs this object rather than give a wrong relation. installedPhpBound stands on its own either way.',
                 'properties' => [
                     'floor' => Schema::string('The lowest PHP phpConstraint admits, as major.minor. What the project promises to run on, and the number to compare its own commands with.'),
                     'coreFloor' => Schema::nullableString('The same, read off corePhpConstraint. Null where the tool found no core package to read one from.'),
@@ -133,17 +133,17 @@ final class ProjectDescribe extends ReadOnlyTool
                         'workflow' => Schema::string('The workflow file, relative to the project root.'),
                         'from' => ['type' => 'string', 'enum' => ['node-version', 'node-version-file', 'none'], 'description' => 'Which input the step sets Node up by. none: it states neither, so the runner image\'s own Node is what runs — a version this repository does not decide.'],
                         'states' => Schema::string('The value as the workflow writes it, empty where from is none.'),
-                        'version' => Schema::nullableString('The version that value names outright. Null where it does not. That is a ${{ }} expression, a matrix entry, a file that names it, an lts alias, or a range that takes the newest. Not resolved — the workflow is one file for you to read, and a resolved wrong number would carry this answer\'s authority.'),
+                        'version' => Schema::nullableString('The version that value names outright. Null where it does not. That is a ${{ }} expression, a matrix entry, a file that names it, an lts alias, or a range that takes the newest. Not resolved — the workflow is one file for you to read, and a resolved wrong number would have this answer\'s authority.'),
                     ], ['workflow', 'from', 'states', 'version']), 'Every actions/setup-node step below .github/workflows/, one entry per distinct statement rather than per job. A matrix of five jobs on the same version is one fact. Empty means no workflow here sets Node up, so nothing states which Node CI runs these commands on.'),
                     'relation' => Schema::nullable([
                         'type' => 'object',
                         'description' => 'How those numbers stand to each other, in the same three words phpRelation uses. Null where neither .nvmrc nor engines.node names a version this will read. There is then nothing this repository declares to compare the others with, and the numbers above still stand.',
                         'properties' => [
                             'declared' => Schema::string('The Node this repository declares for itself, and what the other two stand against.'),
-                            'declaredBy' => Schema::string('Which file that came from, relative to the project root — the nvmrcIn or the enginesIn above. The .nvmrc wins where both state one: the pin is what a version manager selects and therefore what a run executes on. engines.node is a range, and only its lowest version could stand in a comparison.'),
+                            'declaredBy' => Schema::string('Which file that came from, relative to the project root — the nvmrcIn or the enginesIn above. The .nvmrc wins where both state one: the pin is what a version manager selects and therefore what a run executes on. engines.node is a range, and only its lowest version could take part in a comparison.'),
                             'nvmrcAgainstEngines' => Schema::nullable(['type' => 'string', 'enum' => [Project::BELOW, Project::SAME, Project::ABOVE], 'description' => 'Where the pin sits against the lowest version engines.node admits. below: the pinned Node is one this package says it does not run on. Null where either is absent or spelled in a way this will not read.']),
                             'inEnvironment' => Schema::nullable(['type' => 'string', 'enum' => [Project::BELOW, Project::SAME, Project::ABOVE], 'description' => 'Where the Node the environment states sits against declared. Null where no environment states one.']),
-                            'ci' => Schema::nullableString('The Node the workflows set up, where they all state the same one. Null where none states a version outright, or where they disagree. Which of them applies is then the workflow\'s own condition, and ci above carries each statement.'),
+                            'ci' => Schema::nullableString('The Node the workflows set up, where they all state the same one. Null where none states a version outright, or where they disagree. Which of them applies is then the workflow\'s own condition, and ci above contains each statement.'),
                             'inCi' => Schema::nullable(['type' => 'string', 'enum' => [Project::BELOW, Project::SAME, Project::ABOVE], 'description' => 'Where that version sits against declared. The comparison takes the segments both spell, so an .nvmrc with a major and a workflow with a patch level agree wherever the major does. The release difference inside one major is a thing no file here states.']),
                         ],
                         'required' => ['declared', 'declaredBy', 'nvmrcAgainstEngines', 'inEnvironment', 'ci', 'inCi'],
@@ -155,12 +155,12 @@ final class ProjectDescribe extends ReadOnlyTool
                 'type' => 'object',
                 'description' => 'The environment this repository configures to run itself in, read from that environment\'s own files. Null means nothing here configures one that this server reads, and it reads .ddev/config.yaml and TYPO3_DEV_COMPANION_CONSOLE. So the commands below run wherever the caller runs them.',
                 'properties' => [
-                    'via' => ['type' => 'string', 'enum' => ['ddev', 'override'], 'description' => 'ddev: the repository carries a .ddev/config.yaml. override: nothing in the files says so, and TYPO3_DEV_COMPANION_CONSOLE names a command that reaches this installation somewhere other than the caller\'s own shell.'],
+                    'via' => ['type' => 'string', 'enum' => ['ddev', 'override'], 'description' => 'ddev: the repository has a .ddev/config.yaml. override: nothing in the files says so, and TYPO3_DEV_COMPANION_CONSOLE names a command that reaches this installation somewhere other than the caller\'s own shell.'],
                     'php' => Schema::nullableString('The PHP that environment runs, where its files state it. Null is not "none": a DDEV project that states no php_version gets the default of the installed DDEV. An environment named by TYPO3_DEV_COMPANION_CONSOLE states its version nowhere this server can read, and typo3_server_scope reports the version the console actually answers on.'),
                     'node' => Schema::nullableString('The Node that environment runs, where its files state one — nodejs_version in the .ddev configuration. Null where they state none, and then the installed DDEV\'s own default applies. The node object above compares it with what this repository declares.'),
                     'source' => Schema::string('Where this comes from: the .ddev config file that states the version last, or TYPO3_DEV_COMPANION_CONSOLE.'),
                     'project' => Schema::nullableString('The DDEV project name, which is what every ddev command takes and what names the containers: ddev-<project>-web and ddev-<project>-db. Where no file states it, DDEV uses the directory name and so does this. Null where the environment is not DDEV.'),
-                    'hostnames' => Schema::listOf(Schema::string(), 'The hostnames those files declare for the site: <project>.ddev.site, every additional_hostnames entry with the same top-level domain, and every additional_fqdns entry as written. What the configuration declares, not what runs. The ports the router binds and its address on the container network are not in these files, and `ddev describe -j` is what carries them. Empty where the environment is not DDEV.'),
+                    'hostnames' => Schema::listOf(Schema::string(), 'The hostnames those files declare for the site: <project>.ddev.site, every additional_hostnames entry with the same top-level domain, and every additional_fqdns entry as written. What the configuration declares, not what runs. The ports the router binds and its address on the container network are not in these files, and `ddev describe -j` is what returns them. Empty where the environment is not DDEV.'),
                     'entered' => ['type' => 'boolean', 'description' => 'True when this server already runs inside that environment. Then its shell is that environment and a declared command needs nothing in front of it.'],
                     'running' => Schema::nullable(['type' => 'boolean', 'description' => 'Whether that DDEV project runs now, as "ddev describe -j" answers, which starts nothing. A tool that answers from the installation needs it up. False means "ddev start" in this repository comes first. Null where the environment is not DDEV, or where no ddev on this machine answered.']),
                     'hooks' => Schema::listOf(Schema::object([
@@ -196,7 +196,7 @@ final class ProjectDescribe extends ReadOnlyTool
                 'path' => Schema::nullableString('The database file the same file names for pdo_sqlite, as the container sees it. Null for a server database, and where the file names no path as a literal.'),
             ], ['driver', 'source', 'path'], 'The database driver as the configuration files state it, read as text and never run. On pdo_sqlite the database is a file the connection names, so a database client of the environment, such as ddev mysql, has nothing to connect to. Null where neither file names a driver as a literal.')),
             'commands' => Schema::listOf(Schema::object([
-                'command' => Schema::string('As this repository declares it, run from the project root. Where environment is not null, it runs inside that environment rather than in the caller\'s shell. An npm script declared below the root carries the --prefix that points npm at the manifest that declares it. So two manifests with a build script are two commands you can tell apart.'),
+                'command' => Schema::string('As this repository declares it, run from the project root. Where environment is not null, it runs inside that environment rather than in the caller\'s shell. An npm script declared below the root has the --prefix that points npm at the manifest that declares it. So two manifests with a build script are two commands you can tell apart.'),
                 'source' => Schema::string('The manifest that declares it, relative to the project root: composer.json, package.json, or Build/package.json where the repository keeps its frontend build one directory down.'),
                 'invocation' => Schema::string('The same command as you run it from where you stand, which is what to paste. Where this repository configures a DDEV project and this server is not already inside it, it is the declared command with DDEV in front. That is "ddev composer <name>" for a composer script and "ddev exec <command>" for the rest. It is the declared command unchanged everywhere else, under TYPO3_DEV_COMPANION_CONSOLE too, which reaches this installation\'s console rather than an arbitrary script.'),
                 'declares' => Schema::string('The body the manifest declares for it, lines joined with &&.'),
@@ -209,7 +209,7 @@ final class ProjectDescribe extends ReadOnlyTool
                 'description' => Schema::string('What the patch is for, where composer.json says.'),
                 'file' => Schema::string('The patch file, relative to the project root.'),
             ], ['package', 'description', 'file']), 'Patches from extra.patches. A patched package does not behave as its version says.'),
-            'guides' => Schema::listOf(Schema::guideReference(), 'The whole procedures this server carries, named here because this is the call every task starts with. This server also serves them as typo3://guides resources, and a client that lists no resources renders none of them. Four sessions in one week finished without any knowledge that they exist. Each is one typo3_rule_lookup call by documentId, which needs no resource list. A search over sections answers a question and never hands one of these over whole.'),
+            'guides' => Schema::listOf(Schema::guideReference(), 'The whole procedures this server has, named here because this is the call every task starts with. This server also serves them as typo3://guides resources, and a client that lists no resources renders none of them. Four sessions in one week finished without any knowledge that they exist. Each is one typo3_rule_lookup call by documentId, which needs no resource list. A search over sections answers a question and never gives one of these whole.'),
             'newProjectLine' => Schema::nullable(Schema::object([
                 'major' => Schema::integer(),
                 'branch' => Schema::string('The branch of that line, as typo3_server_scope lists it.'),
@@ -399,7 +399,7 @@ final class ProjectDescribe extends ReadOnlyTool
     }
 
     /**
-     * The whole procedures this server carries, named where every task starts.
+     * The whole procedures this server has, named where every task starts.
      *
      * They come as `typo3://guides` resources and a client that lists no
      * resources renders none of them. `typo3_server_scope` is the call an agent
@@ -471,14 +471,14 @@ final class ProjectDescribe extends ReadOnlyTool
     }
 
     private const UPGRADE_CHECK = 'It is not an upgrade check: nothing else these extensions ship was read for a '
-        . 'deprecation, and typo3_changelog_lookup is what answers that. typo3_extension_describe carries the same '
+        . 'deprecation, and typo3_changelog_lookup is what answers that. typo3_extension_describe gives the same '
         . 'verdict beside everything one extension registers.';
 
     /**
      * Which files the repository's own extensions ship that core has stopped to
      * read, volunteered rather than left to a second call.
      *
-     * `typo3_extension_describe` carries the same verdict for the extension a
+     * `typo3_extension_describe` gives the same verdict for the extension a
      * caller names, and a session that never makes that call never sees it,
      * `D-ANS-009`, `D-GUI-012`. So it arrives with the orientation, for the
      * extensions inside the repository, which are the ones somebody here can
@@ -670,7 +670,7 @@ final class ProjectDescribe extends ReadOnlyTool
         }
         if (count($lock['packages']) > self::LOCK_PACKAGES_LISTED) {
             $lines[] = sprintf(
-                '- and %d more, left out of this list and carried whole in the data beside it.',
+                '- and %d more, left out of this list and listed whole in the data beside it.',
                 count($lock['packages']) - self::LOCK_PACKAGES_LISTED,
             );
         }
@@ -817,7 +817,7 @@ final class ProjectDescribe extends ReadOnlyTool
         return sprintf(
             'They are run in the DDEV project this repository configures, not in the shell you have: "ddev composer '
                 . '<name>" for a composer script, "ddev exec <command>" for the rest. Run one directly and it runs on '
-                . 'whatever PHP this machine carries%s, which is not what the project is built for.',
+                . 'whatever PHP this machine has%s, which is not what the project is built for.',
             $environment['php'] === null ? '' : ' rather than on ' . $environment['php'],
         ) . self::startable($bound, $environment['php'], 'that project');
     }
@@ -938,7 +938,7 @@ final class ProjectDescribe extends ReadOnlyTool
             };
         } elseif ($environment !== null && $environment['via'] === Typo3Cli::VIA_DDEV) {
             $sentences[] = 'That DDEV project states no nodejs_version, so the default of the installed DDEV applies '
-                . 'and these files do not carry it.';
+                . 'and these files do not state it.';
         }
 
         $sentences[] = 'All of it read from these files. Nothing was run to find it out, and the Node your own shell '
@@ -1012,7 +1012,7 @@ final class ProjectDescribe extends ReadOnlyTool
 
         return sprintf(
             'That project is named %s, so its containers are ddev-%s-web and ddev-%s-db, and its files serve it at '
-                . '%s. What they do not carry is what a browser needs beyond the name: the ports the router binds '
+                . '%s. What they do not state is what a browser needs beyond the name: the ports the router binds '
                 . 'and its address on the container network come from "ddev describe -j" and "docker inspect".',
             (string) $environment['project'],
             (string) $environment['project'],

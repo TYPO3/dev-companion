@@ -67,7 +67,7 @@ The second case is a count rather than a row, and it is open.
 `feedback/2026-08-31-233952` asks that a describe answer say how many rows a
 declared table contains. A count reads no field of any row and still runs over
 the data with the shell user's access. So which side it is on is the question
-`todo/waiting/T-260831-029e.md` carries.
+`todo/waiting/T-260831-029e.md` has.
 
 ## Since then
 

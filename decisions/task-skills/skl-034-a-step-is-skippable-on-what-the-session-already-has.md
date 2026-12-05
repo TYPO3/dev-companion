@@ -29,8 +29,8 @@ stand measured against it and neither made the distinction, in either direction.
   `feedback/archive/2026-08-04-055715`, a php-cs-fixer setup in
   `/home/benji/projects/ext-guidedtour`. It loaded the schema in the same
   `ToolSearch` batch as the scope tools and never called it. Its stated reason
-  is coverage rather than route. The skill's own reference "carries the workflow
-  for this exact layer" and "I assumed task_guide would restate that".
+  is coverage rather than route. The skill's own reference "has the workflow for
+  this exact layer" and "I assumed task_guide would restate that".
 - **The second, after publication.** The 2026-08-10 core patch review
   `D-SKL-033` names, transcript `d7b5b468-5ef2-4e9e-81df-27a4afbdce07` in
   `/home/benji/projects/typo3-cms`. It activated `typo3-core-patch-review` from

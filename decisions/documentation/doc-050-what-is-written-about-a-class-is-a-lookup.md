@@ -35,7 +35,7 @@ is the same bond read before one.
 
 - One subject for both corpora, `Upkeep\Entries`, because "what do the records
   say about this" is one question. Which corpus an entry sits in is what the
-  answer carries rather than what the caller asks.
+  answer contains rather than what the caller asks.
 - A backticked class name is the reach. It is what `RecordsTest` already checks,
   so a name in the answer resolves or the suite goes red.
 - A test class is in the list with the entries it checks where a reader can take
@@ -62,4 +62,4 @@ is the same bond read before one.
 - Readers take the listing as what will break. It says what names the class,
   which is neither what runs over it nor what a change would falsify.
 - Nobody runs it. Then the need is a check that fails rather than a command that
-  answers. This entry is the record of the cheaper thing tried first.
+  answers. This entry is the record of the simpler thing tried first.

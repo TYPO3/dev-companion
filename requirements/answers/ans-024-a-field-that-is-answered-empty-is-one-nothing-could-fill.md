@@ -10,8 +10,8 @@ testedBy:
 
 # R-ANS-024 — A field that is answered empty is one nothing could fill
 
-**A record answers a field empty because the source did not carry it, never
-because the tool skipped the call that would have carried it.**
+**A record answers a field empty because the source did not contain it, never
+because the tool skipped the call that would have supplied it.**
 
 A reader takes an empty key as a fact about the thing: no area, nobody assigned,
 nothing has moved since the filing. Where the value exists one call away, the

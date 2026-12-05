@@ -10,7 +10,7 @@ coveredBy:
 
 # D-DOC-030 — The front page is a landing page, in the theme's marketing layout
 
-**`documentation/readme.rst` stands in the theme's `marketing` layout: a run of
+**`documentation/readme.rst` uses the theme's `marketing` layout: a run of
 bands, each with one claim, with the four sections as cards at the foot.**
 
 [`D-DOC-026`](doc-026-the-site-is-the-documentation-and-the-readme-stays-out-of-it.md)
@@ -35,20 +35,19 @@ has to read to the end of.
 - An unresolved `:href:` on a teaser fails the render. Measured on 2026-08-12
   with one pointed at a tool page that does not exist. The theme's finish step
   named both occurrences and `bin/cli documentation:preview` exited 1.
-- The statements are the ones the page already carried. The three sources, the
+- The statements are the ones the page already had. The three sources, the
   fallback, the trust boundary, the English rule and the feedback loop move into
   bands rather than get a rewrite. The four sections stay last.
 
 ## Decided
 
-- The page carries no reStructuredText section heading of its own. A band's
-  title is its argument, because a heading inside a directive is not a section;
+- The page has no reStructuredText section heading of its own. A band's title is
+  its argument, because a heading inside a directive is not a section;
   reStructuredText parses those at document level. The one `h1` is the title of
   the document.
 - The six questions a session no longer searches for are a `grid` of teasers.
-  Each carries the question as its name and a link to the tool page that answers
-  it. A tool name is what the reader learns on that page, not what gets them to
-  it.
+  Each has the question as its name and a link to the tool page that answers it.
+  A tool name is what the reader learns on that page, not what gets them to it.
 - What the server will not do is a `grid` of its own, one card per promise. It
   reads, it starts nothing, it stays where it started, it takes queries in
   English. Those were four paragraphs a visitor read past.

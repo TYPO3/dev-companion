@@ -22,8 +22,8 @@ often became a journal of its own applications.
   of the corpus — sit below a dated heading. 564 sections, 522 of them
   confirmations and 42 revocations.
 - The median section is 23 lines, 115 run past 40, the longest is 354.
-- Two entries are journals: `D-FBK-018` carries 20 sections and 1 485 lines of
-  them, `D-FBK-021` ten. Every strengths feedback went onto the first, which
+- Two entries are journals: `D-FBK-018` has 20 sections and 1 485 lines of them,
+  `D-FBK-021` ten. Every strengths feedback went onto the first, which
   `documentation/records/judging.rst` rules out in as many words: "There is no
   journal beside the archive".
 - `D-DOC-041` counted this per entry and reported it, on 2026-08-22. Six days
@@ -43,8 +43,8 @@ often became a journal of its own applications.
   that moved. What does not fit is not prose to trim. It is a finding that
   belongs in `Decided`, in `Wrong if`, or in an entry of its own.
 - **A status change keeps its section.** A move to `confirmed` or `revoked`
-  changes what a reader may build on, so the first one earns its twelve lines.
-  Every later visit to the same entry is a date.
+  changes what a reader may build on, so the first one justifies its twelve
+  lines. Every later visit to the same entry is a date.
 - **A strengths visit goes to the entry whose boundary it is about.**
   `D-FBK-018` keeps only what it learned about its own rule.
 - **Both forms count as a return to the entry.** `Decisions::revisited()` read
@@ -68,8 +68,8 @@ often became a journal of its own applications.
 - The sweep ends and sections run past the measure again, which would say the
   cap is under what a finding costs rather than over it.
 - A date in `readings:` stands for a visit that did change something, because a
-  date is cheaper than a sentence. That is the failure mode the twelve lines
-  exist to make affordable.
+  date takes less work than a sentence. That is the failure mode the twelve
+  lines exist to make affordable.
 
 ## Since then
 

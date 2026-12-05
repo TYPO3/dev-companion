@@ -182,7 +182,7 @@ final class Typo3Cli
         // succeeded through it and stayed in memory. `ddev start` changed
         // nothing until the process ended. What it costs is one `ddev describe
         // -j` per call while the project is down, 0.25s there. That is what a
-        // failed resolution already pays on that path.
+        // failed resolution already costs on that path.
         if (self::$caveat !== '') {
             return $invocation;
         }
@@ -362,7 +362,7 @@ final class Typo3Cli
      * The code travels base64-encoded inside an `eval`, and that is not
      * decoration. `ddev exec` joins its arguments and hands the line to bash,
      * so a payload travels through one shell whose quotes nobody controls from
-     * here. An encoded one carries no character that shell could act on.
+     * here. An encoded one contains no character that shell could act on.
      *
      * @return array{ok: bool, exitCode: int, output: string, error: string}
      */
@@ -476,7 +476,7 @@ final class Typo3Cli
         ];
     }
 
-    /** Returns the decoded payload, or null when the output carries none. */
+    /** Returns the decoded payload, or null when the output contains none. */
     private static function decode(string $output): mixed
     {
         $output = trim($output);
@@ -510,7 +510,7 @@ final class Typo3Cli
      * Discovery is a chain, a binary at a known path, then DDEV, then an
      * interpreter that satisfies the platform. Every link is something about a
      * machine this server does not control. When one breaks nothing remains to
-     * try, and five tools go quiet over a layout its owner could have described
+     * try, and five tools return nothing over a layout its owner could have described
      * in a sentence. TYPO3_DEV_COMPANION_CONSOLE="ddev exec .build/bin/typo3".
      * Lando, a compose stack, a container this server has never heard of are
      * then all one setting rather than a feature request.
@@ -822,7 +822,7 @@ final class Typo3Cli
      * requirement.
      *
      * The manifest alone was not enough, and the base distribution is why. Its
-     * `composer.json` carries `"platform": {}` and no `require.php` at all. The
+     * `composer.json` has `"platform": {}` and no `require.php` at all. The
      * PHP bound lives in the packages it pulls in, not in the file that pulls
      * them. So this read `null`, every interpreter satisfied it, and host PHP
      * 8.3 passed for an installation whose dependencies require 8.5.0.
@@ -885,7 +885,7 @@ final class Typo3Cli
     {
         $candidates = [PHP_BINARY];
 
-        // A machine that carries several interpreters names them by version.
+        // A machine that has several interpreters names them by version.
         if ($required !== null && preg_match('/^(\d+)\.(\d+)/', $required, $matches) === 1) {
             $major = (int) $matches[1];
             for ($minor = (int) $matches[2]; $minor <= (int) $matches[2] + 4; ++$minor) {

@@ -35,7 +35,7 @@ final class ServerScope extends ReadOnlyTool
 
     /**
      * The parts of this answer a caller can ask for by name, each with what it
-     * contains, in the order the payload carries them.
+     * contains, in the order the payload lists them.
      *
      * The names are the payload's own field names. So a caller that asks again
      * for one of them names the field it already has rather than a word
@@ -174,7 +174,7 @@ final class ServerScope extends ReadOnlyTool
             ], ['state', 'repository', 'revision', 'behind', 'checkedAt', 'lastAnswered', 'reason', 'variable']),
             'withheld' => Schema::listOf(Schema::object([
                 'section' => Schema::string(),
-                'carries' => Schema::string('What that part of the answer would have carried.'),
+                'carries' => Schema::string('What that part of the answer would have contained.'),
             ], ['section', 'carries']), 'The parts this call did not ask for. A field named here is absent from this answer rather than empty, so a narrowed answer does not read as the whole one. Empty where sections was not passed, which is the whole orientation.'),
         ], ['purpose', 'excludedTools', 'withheld']);
     }
@@ -227,7 +227,7 @@ final class ServerScope extends ReadOnlyTool
             foreach (Versions::covered() as $version) {
                 $lines[] = '- TYPO3 v' . $version['major'] . ' (' . $version['branch'] . ', ' . $version['status'] . ')';
             }
-            $lines[] = 'A statement that is not true on all of them carries the range it is true on. Pass targetVersion '
+            $lines[] = 'A statement that is not true on all of them states the range it is true on. Pass targetVersion '
                 . 'to have the ones that do not apply left out; without it, the version of the installation being read '
                 . 'decides, and where there is none nothing is filtered.';
         }
@@ -260,11 +260,11 @@ final class ServerScope extends ReadOnlyTool
         // rather than in a failed tool call. Read once, and both halves of the
         // answer come from these locals. `reason()` and `caveat()` each
         // re-enter `resolve()`, which no longer remembers a failed or caveated
-        // resolution (`R-DIS-009`). So every read of the console state pays a
+        // resolution (`R-DIS-009`). So every read of the console state costs a
         // `ddev describe -j` of its own while the project is down. This answer
         // made six of them, 2.648s against `.environments/e-site-13.4` with its
         // project down on 2026-08-04. Two remain, 0.869s there. A failed
-        // resolution carries no caveat and a successful one carries no reason,
+        // resolution has no caveat and a successful one has no reason,
         // so only one of the two runs. Neither is reachable from outside
         // `Typo3Cli` without a second resolution. Nothing changes where the
         // resolution stays in memory: one describe, 0.002s on the second call.
@@ -425,7 +425,7 @@ final class ServerScope extends ReadOnlyTool
      * A section left out is absent rather than empty. An empty `covers` reads
      * as a server that covers nothing, which is the failure
      * `installationReport()` below stands against in its own field. What names
-     * the difference is `withheld`, which every answer carries.
+     * the difference is `withheld`, which every answer contains.
      *
      * @param array{purpose: string, instructions: string, covers: array<int, mixed>, doesNotCover: array<int, mixed>, checkoutDiscovery: array<int, mixed>, routing: array<int, mixed>} $coverage
      * @param list<string> $sections
@@ -469,7 +469,7 @@ final class ServerScope extends ReadOnlyTool
     }
 
     /**
-     * The sections this call asked for, in the order the answer carries them.
+     * The sections this call asked for, in the order the answer lists them.
      *
      * No name is the whole answer. That is the default because this is the tool
      * for a caller who does not yet know what the server covers. One that
@@ -503,9 +503,9 @@ final class ServerScope extends ReadOnlyTool
     private static function withheld(array $sections): array
     {
         $withheld = [];
-        foreach (self::SECTIONS as $section => $carries) {
+        foreach (self::SECTIONS as $section => $content) {
             if (!in_array($section, $sections, true)) {
-                $withheld[] = ['section' => $section, 'carries' => $carries];
+                $withheld[] = ['section' => $section, 'carries' => $content];
             }
         }
 
@@ -565,7 +565,7 @@ final class ServerScope extends ReadOnlyTool
      *
      * The two reasons are one fact to a client: the tool is in the list it got.
      * Which of the two it is says what somebody has to change, and that is what
-     * the sentence below carries. A startup warning on stderr says it too, and
+     * the sentence below states. A startup warning on stderr says it too, and
      * a client is free to show that to nobody.
      *
      * @return array<int, string>

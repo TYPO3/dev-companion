@@ -20,11 +20,11 @@ payload on a rank of neighbours nobody had asked about.
 
 - `feedback/2026-08-11-055257` counts it: one exploratory call, which was the
   right shape, and three existence checks after it. Each answered
-  `exactMatch: true`; `actions-open` carried 22 suggestions with it.
+  `exactMatch: true`; `actions-open` had 22 suggestions with it.
 - The cost is this server's own rule. The `instructions` the server sends at
   initialize say to call this tool before the session chooses or emits a backend
   icon identifier. Four skills repeat it. So a change that touches three icons
-  pays three calls because we told it to. That is `D-FBK-027`'s "paid
+  costs three calls because we told it to. That is `D-FBK-027`'s "paid
   repeatedly" in its sharpest form: the repetition is not the session's habit,
   it is our instruction.
 - The tool has no shape for it. `query` is one string, and
@@ -37,15 +37,15 @@ payload on a rank of neighbours nobody had asked about.
 - The same change answers the repeated `scope` paragraph the feedback also
   reports, and not a drop of it. It is on every answered lookup on purpose. The
   tool gets a query rather than a task. So an identifier handed over without it
-  is usable in a frontend template, where it is wrong. One call carries one copy
-  of it.
+  is usable in a frontend template, where it is wrong. One call has one copy of
+  it.
 
 ## Decided
 
 - Built, as a list-valued argument beside `query` rather than as a second tool.
   The subject and the source are the same; what differs is the shape of the
   answer, which is what an argument is for.
-- A validation answers per identifier and carries no rank for the ones that hit.
+- A validation answers per identifier and has no rank for the ones that hit.
   What the installation registers is the answer, and neighbours of a correct
   identifier are noise.
 - A miss keeps its suggestions. `D-ANS-016` is why. An identifier the

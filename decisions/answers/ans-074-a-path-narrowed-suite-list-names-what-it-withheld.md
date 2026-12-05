@@ -36,7 +36,7 @@ name this server has.
 - [`R-ANS-030`](../../requirements/answers/ans-030-a-bound-on-an-answer-is-asked-for-and-never-applied-by-default.md)
   already states the rule on another payload. A caller asks for a bound, and the
   answer counts what it left out either way. The `paths` argument is the ask;
-  the count is the half this answer does not carry.
+  the count is the half this answer does not have.
 
 ## Decided
 
@@ -49,15 +49,15 @@ name this server has.
   domain names and a number is one line.
 - The condition sits where the narrower list does. A caller that reads the tool
   description once and then keeps an answer for the rest of a session is the
-  case this answers. So the answer is what has to carry it.
+  case this answers. So the answer is what has to have it.
 - Queued rather than closed on the spot. `src/Tool/TestRunGuide.php` builds the
   block, and the counterpart in `outputSchema()` is a contract, which
   [judging.md](../../documentation/records/judging.rst) puts on the reviewed
   side of the line.
 - Priority `normal`, set here: one session and one report, against a change that
-  needs nothing established first because `R-ANS-030` already carries the rule.
-  What keeps it off `high` is that the answer was correct and the session paid
-  two greps rather than shipped something wrong.
+  needs nothing established first because `R-ANS-030` already has the rule. What
+  keeps it off `high` is that the answer was correct and the session paid two
+  greps rather than shipped something wrong.
 
 ## Assumed
 
@@ -87,7 +87,7 @@ TypeScript path at `targetVersion: 15.0`, `typo3_test_run_guide` says: "Narrowed
 to the typescript domain(s) the given paths touch. … No given path reached php,
 fluid, typoscript, xliff, docs and css, which leaves 20 suites out. A path
 landing in one of those domains means calling again." Named by domain and
-counted, never listed. `withheld` carries the same two fields in the data half.
+counted, never listed. `withheld` has the same two fields in the data half.
 
 All three **Wrong if** wait on a session and none has reported. No feedback
 since 2026-08-11 describes a path set that grew mid-session, reads the withheld

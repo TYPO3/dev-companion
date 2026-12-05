@@ -12,7 +12,7 @@ their judgements against the premise it withdraws. It gets no walk down the
 ladder on its own.**
 
 Only a judgement that used the withdrawn claim as evidence moves. The ladder is
-still owed once, for the correction's own lever, and that lever is rarely the
+still due once, for the correction's own lever, and that lever is rarely the
 subject the earlier notes were about.
 
 ## Evidence
@@ -31,16 +31,16 @@ subject the earlier notes were about.
   move a judgement that took the claim as evidence rather than as the report it
   came in. Three siblings, three answers.
 - `002926` — archived on 2026-08-02. Its judgement is the **Since then** of
-  [`D-AUD-003`](../audience/aud-003-the-instructions-carry-the-entry-point-because-the-tool-descriptions-never-arrive.md)
+  [`D-AUD-003`](../audience/aud-003-the-instructions-state-the-entry-point-because-the-tool-descriptions-never-arrive.md)
   and
-  [`R-SKL-010`](../../requirements/task-skills/skl-010-a-skills-description-names-every-side-of-what-it-owns.md),
+  [`R-SKL-010`](../../requirements/task-skills/skl-010-a-skills-description-names-every-side-of-what-it-covers.md),
   and it rests on the descriptions themselves.
   `typo3-content-element-development` opened on "frontend content elements" and
   reached `previews` ninth of eleven. The task was a backend preview the same
   skill covers in as many words. That came off the files here, and
-  `SkillTest::aBackendPreviewTaskMatchesTheSkillThatOwnsTheElement` checks the
+  `SkillTest::aBackendPreviewTaskMatchesTheSkillThatCoversTheElement` checks the
   rewrite. The withdrawal moves the sentence about what the session called, not
-  the result, and it stands in that entry.
+  the result, and it is in that entry.
 - `003533` — judged as
   [`D-KNW-017`](../knowledge/knw-017-a-verification-question-is-routed-to-the-layer-that-verifies-it.md),
   step 3, on four hint probes against this repository. That entry already
@@ -98,7 +98,7 @@ subject the earlier notes were about.
 - A feedback filed after this reports a skill as never activated from a window
   that began at a summary, and does not say so. The prompt is then not the
   lever, and the tool's parameters are the next placement.
-- The added sentence buys a hedge on everything, and debriefs arrive unable to
+- The added sentence gives a hedge on everything, and debriefs arrive unable to
   say what happened in their own session. "If none activated, say so — that is a
   result" is what that costs. `D-AUD-003` and `R-SKL-010` both came from a
   report of exactly that shape.

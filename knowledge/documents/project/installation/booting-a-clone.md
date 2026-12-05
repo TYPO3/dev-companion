@@ -10,11 +10,11 @@ hints:
 
 # Booting a Clone Into a Running Installation
 
-The repository carries the code and the configuration. The installation is
-everything else. To boot one, you supply what the clone does not carry. Each
+The repository contains the code and the configuration. The installation is
+everything else. To boot one, you supply what the clone does not contain. Each
 step decides what the next one can be, so the order matters.
 
-## What the Clone Does Not Carry
+## What the Clone Does Not Contain
 
 The database, the files the storages point at, and everything below `var/`. None
 of the three is in version control. So a clone answers nothing until they
@@ -23,7 +23,7 @@ arrive, and you read in the repository what supplies them.
 comes from. It reports the hooks bound to each stage, with the command each
 runs.
 
-The environment configuration file carries the lifecycle whole. A start of the
+The environment configuration file contains the whole lifecycle. A start of the
 environment runs it whether or not you read it.
 
 Where that lifecycle exists, follow it as the procedure. A command you run
@@ -69,7 +69,7 @@ writes nothing. So the first start in a clone leaves no
 The second start is therefore a step of the boot and not a repair. A
 project-owned `additional.php` is the other way out, and it is there from the
 first request. `typo3_hint_lookup` with the id `project-configuration-files`
-says who owns that file and what it costs to take it over.
+says who is responsible for that file and what it costs to take it over.
 
 ## Where the Data Comes From
 
@@ -142,7 +142,7 @@ requires the base's host, scheme and port. So a request that arrives on the
 local host matches no site. The installation answers its own root with a
 page-not-found rather than with the page tree.
 
-A base that is a bare path carries no host requirement and matches every host.
+A base that is a bare path has no host requirement and matches every host.
 `%env()` in the base is the other way one configuration serves two environments.
 
 Above that sits the host check. TYPO3 refuses an `HTTP_HOST` that does not match

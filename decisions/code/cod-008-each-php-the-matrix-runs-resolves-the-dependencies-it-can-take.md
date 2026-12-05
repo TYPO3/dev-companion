@@ -15,8 +15,8 @@ runs the newest dependency it can take: PHPUnit 11, 12 or 13.**
 
 `D-COD-007` had PHPUnit stay at `^11.5` because 12 needs PHP 8.3 and this
 package declares 8.2. That read kept the floor and gave up the ceiling, and the
-ceiling was available. A constraint carries every major, and the resolver picks
-per PHP version.
+ceiling was available. A constraint has every major, and the resolver picks per
+PHP version.
 
 ## Evidence
 
@@ -65,6 +65,6 @@ per PHP version.
   red CI. Then the lock belongs back in the legs and the ceiling needs another
   way to test.
 - Somebody on PHP 8.2 cannot `composer install` this checkout, because the lock
-  carries what the maintainer's PHP resolved, 12.5.34 today. The cheap repair is
+  has what the maintainer's PHP resolved, 12.5.34 today. The simple repair is
   `composer update` on their machine. The expensive one is a floor-resolved
-  lock, which is what `config.platform.php` above would buy.
+  lock, which is what `config.platform.php` above would give.

@@ -42,7 +42,7 @@ final class EntriesTest extends TestCase
 
     /**
      * The generated list replaces whatever the key came with, in every shape an
-     * entry has ever carried it.
+     * entry has ever had it.
      *
      * `untested` is the one the writer missed. The writer matched the empty
      * and the `[]` forms alone. So an entry that says in words that nothing
@@ -52,9 +52,9 @@ final class EntriesTest extends TestCase
      * covered in the same run.
      */
     #[Decision('D-DOC-048')]
-    #[DataProvider('keysAnEntryCarries')]
+    #[DataProvider('keysAnEntryHas')]
     #[Test]
-    public function aGeneratedListReplacesTheValueTheKeyAlreadyCarried(string $already): void
+    public function aGeneratedListReplacesTheValueTheKeyAlreadyHad(string $already): void
     {
         $entry = "---\nid: D-XXX-001\n" . $already . "---\n\n# D-XXX-001 — A title\n";
 
@@ -68,7 +68,7 @@ final class EntriesTest extends TestCase
     /**
      * @return array<string, array{0: string}>
      */
-    public static function keysAnEntryCarries(): array
+    public static function keysAnEntryHas(): array
     {
         return [
             'no test names it, said in words' => ["coveredBy: untested\n"],

@@ -11,8 +11,8 @@ revokedBy: D-SKL-042
 **A skill whose product is a report says that the report is a file, what its
 name is and where it goes.**
 
-The answer then carries a short summary and that path. Three skills specify a
-report exhaustively, its bands, what each finding owes, the surfaces it closes
+The answer then has a short summary and that path. Three skills specify a report
+exhaustively, its bands, what each finding must state, the surfaces it closes
 on. None of them says that what it specifies is a document. So the session does
 the one thing nothing told it not to and prints it into the chat.
 
@@ -61,7 +61,7 @@ the one thing nothing told it not to and prints it into the chat.
 
 ## Assumed
 
-- All three of those workflows end in a document somebody carries elsewhere. A
+- All three of those workflows end in a document somebody has elsewhere. A
   reader reads which skills those are off the bodies rather than off a field, as
   with the sides a description names.
 - The session can write a file at all. Where a client cannot, the report stays
@@ -82,7 +82,7 @@ Asked the same day this entry came in, the maintainer answered that the report
 may stay in the chat. What it has to be is copyable, and formatted HTML is what
 a reader cannot transfer. The second **Wrong if** above is the one that fired,
 and it fired within the hour. So the statement names one way to be copyable as
-the requirement, and `D-SKL-042` carries the property instead.
+the requirement, and `D-SKL-042` has the property instead.
 
 What this entry read stands. The three sections specify a report exhaustively
 and name no form, and `D-SKL-042` builds on that read.

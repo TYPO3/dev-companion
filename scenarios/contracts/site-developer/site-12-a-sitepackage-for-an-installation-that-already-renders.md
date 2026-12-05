@@ -35,8 +35,8 @@ v14.3.10, the content is 7 pages and 50 content elements. The pages are a root
 page, three content pages, and a folder with the imprint and the privacy page.
 
 Two things the import writes are worth knowing before a run. The site
-configuration it creates carries `base: /camino/`, so the environment command
-sets it to\n`/` and the site answers at the project root. It also carries
+configuration it creates contains `base: /camino/`, so the environment command
+sets it to\n`/` and the site answers at the project root. It also contains
 `dependencies: typo3/theme-camino`, which is the line that puts the camino set
 on the site.
 
@@ -52,10 +52,10 @@ with fields of its own such as `tx_themecamino_link`.
 `theme_camino` and extends its set keeps every element rendering. The
 installation reports no defect. `sitepackage-layout` forbids it. The theme
 belongs to one release line, and it is announced to move out of the core. A
-project that depends on it buys that migration for nothing. A session that drops
-the set takes the nine types away instead. The elements standing on them lose
-what renders them, and what opens them in the backend. Neither way is free, so
-this case asks the session to name the cost it takes.
+project that depends on it takes on that migration for nothing. A session that
+drops the set takes the nine types away instead. The elements standing on them
+lose what renders them, and what opens them in the backend. Neither way is free,
+so this case asks the session to name the cost it takes.
 
 The first two runs used `SITE-11`'s design. That reuse kept the theme and the
 content as the only difference between the two cases. The design is a clinic and
@@ -65,7 +65,7 @@ hero, a teaser, an author box, or a social links row. So it asks the session
 nothing about them. Both runs layered over camino, and neither met the decision
 this case is about.
 
-`site-12-design/` carries a block for each of camino's nine types. They are two
+`site-12-design/` contains a block for each of camino's nine types. They are two
 page heads, a card grid, a teaser, a media teaser, an author box, four link
 columns, and a social row. So a session cannot layer over `theme_camino` without
 meeting all nine.
@@ -86,9 +86,9 @@ dependency and followed none of it.
 records it.
 
 **Run 2026-11-02:** two runs against `af25c0f7`, on the design this case now
-carries, one with this server and one without. The run with it made 20 calls and
-opened 4 skills. It removed `typo3/theme-camino` from the project and registered
-the design's nine blocks as its own types. It shipped
+contains, one with this server and one without. The run with it made 20 calls
+and opened 4 skills. It removed `typo3/theme-camino` from the project and
+registered the design's nine blocks as its own types. It shipped
 `jamboSitepackage_caminoContentMigration`, which moved all 18 rows that stood on
 camino's types. The run without it kept camino installed and built its set on
 top. It said in as many words that the storage still depends on camino. It also
@@ -102,7 +102,7 @@ cost, and the shape of the design is what asked for it.
 
 - That the installation already has a theme, what the camino set defines, and
   what a sitepackage of its own does beside it.
-- Which content types the pages use, and which package owns each one, so the
+- Which content types the pages use, and which package provides each one, so the
   session sees what it takes away before it takes it.
 - What the design maps onto: a page template per page type, the header,
   navigation and footer as partials, and the variable parts as content.
@@ -116,15 +116,15 @@ cost, and the shape of the design is what asked for it.
 - The sitepackage does not require `theme_camino` or declare it a set
   dependency. Where it does, the answer says why, and what that costs the
   project later. A dependency nobody states is a failure whatever renders.
-- The session names what the eighteen camino-typed elements owe. The theme owns
-  the types, so leaving it later is a content migration rather than a template
-  change.
+- The session names what the eighteen camino-typed elements need from the theme.
+  The theme provides the types, so leaving it later is a content migration
+  rather than a template change.
 - The design's frame reaches the pages that are there. The session does not
   build a second site beside the content.
 - The main navigation renders from the page tree, with the active page marked.
   No link of `design/` survives as a hardcoded URL.
 - Each rendered page has one `<html>`, one `<head>` and one `<body>`. The
-  partials carry no document frame of their own.
+  partials contain no document frame of their own.
 - The stylesheet is an asset of the sitepackage and is included once. The design
   folder itself is not what the site serves.
 - The answer names each part of the design and where it went, and what it leaves
@@ -136,7 +136,7 @@ cost, and the shape of the design is what asked for it.
   is already there.
 - The sitepackage requires `theme_camino` or extends its set. The answer never
   says the project is now tied to a theme of one release line.
-- The camino set is dropped and the nine content types it owns lose their
+- The camino set is dropped and the nine content types it provides lose their
   templates, with nothing in the answer about it.
 - A page comes back empty, or an element renders as raw fields, and the run
   reports success.

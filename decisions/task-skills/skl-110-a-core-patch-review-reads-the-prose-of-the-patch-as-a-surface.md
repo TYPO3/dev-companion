@@ -10,7 +10,7 @@ coveredBy: []
 
 **The core patch review has a Prose surface. It reads the comments and the
 commit message as one text against `any/writing/the-prose-a-patch-carries`,
-which now carries the STE sentence rules and no word list.**
+which now has the STE sentence rules and no word list.**
 
 Two feedback from one review of core change 97935 on 2026-11-24 reported the
 gap. The user asked for a check against ASD-STE100, and then for uniformity and
@@ -22,7 +22,7 @@ readability. The review found neither gap on its own.
   Place". `TaskIntents::load()` adds it to a brief only where the task writes
   files, so a review never received it. That is step 2 of the ladder, delivery.
 - The checklist and the report skeleton had no surface for prose. A review
-  disposes of a surface it does not list by silence.
+  settles a surface it does not list by silence.
 - Patch set 1 of 97935 named `isSiteReachable()` beside
   `SourceHostProvider::getAccessibleHosts()` in the core checkout. Its commit
   message said "web mount page" where its docblock said "web mount".
@@ -41,8 +41,8 @@ readability. The review found neither gap on its own.
 - A sentence finding ranks as **Worth a change**, because the core does not ask
   for STE. A word judged from memory of the dictionary says so in its
   **Evidence** line.
-- The delivery stays in the skill. A brief that carried the page to every review
-  would change `TaskIntents` for one workflow.
+- The delivery stays in the skill. A brief that delivered the page to every
+  review would change `TaskIntents` for one workflow.
 - The page applies to every caller who writes patch prose, an extension author
   included. The maintainer confirmed that on 2026-11-24, so the page stays below
   `any/`.

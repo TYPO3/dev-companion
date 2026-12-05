@@ -19,7 +19,7 @@ use TYPO3\DevCompanion\Paths;
  *
  * Read from the files rather than through reflection. The records name a
  * private member as readily as a public one. A load of every class to ask about
- * it is a cost a check pays on every run.
+ * it is a cost a check has on every run.
  */
 final class Sources
 {
@@ -61,7 +61,7 @@ final class Sources
      *
      * Read from the text rather than through reflection, for the reason the
      * rest of this class is. A load of every test class to ask about it is a
-     * cost a check pays on every run.
+     * cost a check has on every run.
      *
      * @return array<string, list<string>>
      */

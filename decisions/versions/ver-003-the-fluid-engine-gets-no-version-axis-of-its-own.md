@@ -8,7 +8,7 @@ status: confirmed
 # D-VER-003 — The Fluid engine gets no version axis of its own
 
 **Fluid gets no version axis of its own. Each covered branch pins the engine in
-its `composer.json`, so `since`/`until` on the TYPO3 major already carries it.**
+its `composer.json`, so `since`/`until` on the TYPO3 major already has it.**
 
 A feedback said Fluid has no empty array literal, and a note of that turned out
 to need three engines rather than one. Fluid's major is not the TYPO3 major, and
@@ -20,7 +20,7 @@ no Fluid statement had a version bound.
 - No second axis. Each covered branch pins the engine in its own
   `composer.json`: 12.4 on `^2.15.0`, 13.4 on `^4.6.1`, 14.3 and main on
   `^5.3.1`. So the Fluid major is a function of the TYPO3 major, and `since` /
-  `until` on the TYPO3 major already carries it. A caller who asks with a
+  `until` on the TYPO3 major already has it. A caller who asks with a
   `targetVersion` asks about an engine, whether they know it or not.
 - To verify such a statement means to fetch the engine, not to read the
   checkouts. `.checkouts/` has no `vendor/`, and `typo3fluid/fluid` is a
@@ -44,7 +44,7 @@ no Fluid statement had a version bound.
 
 The four constraints are still what this recorded, 12.4 `^2.15.0`, 13.4
 `^4.6.1`, 14.3 and main `^5.3.1`. Each pins one engine major, so the TYPO3 major
-still carries the engine. The first half of **Wrong if** is no longer a promise.
+still has the engine. The first half of **Wrong if** is no longer a promise.
 `bin/cli catalog:check` reads `typo3fluid/fluid` out of every covered checkout's
 `composer.json` and fails on a branch that admits two majors or none. Nothing
 checks the second half, and nothing can from here. Only the throwaway-directory

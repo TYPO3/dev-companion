@@ -38,7 +38,7 @@ checkout and nobody can derive it from it.
   issue and the message alone, and nothing said to open the issue.
 - `grep` over `skills/` on 2026-08-03: `typo3-core-patch-development` names
   Gerrit throughout and routes to `typo3_rule_lookup` for the workflow, never to
-  either lookup. `typo3-core-patch-review` carried the word Gerrit in its
+  either lookup. `typo3-core-patch-review` had the word Gerrit in its
   description and nowhere in its body.
 - **The two identifiers are different numbers and a swap of them does not
   fail.** Measured the same day against this patch, whose Forge issue is 110359
@@ -47,8 +47,8 @@ checkout and nobody can derive it from it.
   tests", MERGED on `master` in 2021. It searches commit messages for the string
   and something from 2021 contains it. `typo3_forge_lookup` given 95070 answers
   `answered` with issue 95070, "Stabilize flaky acceptance tests", closed
-  against 11.4. Neither payload carries anything that says the number belonged
-  to the other tool.
+  against 11.4. Neither payload has anything that says the number belonged to
+  the other tool.
 
 ## Decided
 
@@ -58,10 +58,10 @@ checkout and nobody can derive it from it.
   surface as unassessed rather than leaves it absent.
 - The skill states which number belongs to which lookup, that a swap answers
   rather than fails, and the check that catches one. The change that comes back
-  carries the subject of the commit under review or the number was wrong. It
-  also states the crosswalk, because each identifier names the other. The
-  `Resolves:` line is the Forge number and the issue's notes carry the review
-  URL that ends in the change number.
+  has the subject of the commit under review or the number was wrong. It also
+  states the crosswalk, because each identifier names the other. The `Resolves:`
+  line is the Forge number and the issue's notes have the review URL that ends
+  in the change number.
 - An answer of nothing is a result the review states. A patch not yet pushed has
   no change, and a silent surface there is indistinguishable from one nobody
   asked about.
@@ -76,7 +76,7 @@ checkout and nobody can derive it from it.
 
 - That a core patch under review usually has an issue worth a read. The corpus
   says the message names one, since `Resolves:` is a must. It does not say that
-  the issue carries more than its subject, and #110359's description is empty.
+  the issue has more than its subject, and #110359's description is empty.
 - That a read of an unanswered reviewer comment is worth a round trip on most
   patches. The run this came from found a change nobody had commented on.
 
@@ -84,7 +84,7 @@ checkout and nobody can derive it from it.
 
 - Both lookups answer nothing on most reviewed patches, because a review of
   one's own change usually happens before the push. Two calls that report
-  `empty` every time buy the caller nothing and are what `D-FBK-027` refuses.
+  `empty` every time give the caller nothing and are what `D-FBK-027` refuses.
 - The issue turns out to be thinner than the commit message on most patches, so
   the step adds a round trip and no finding. #110359's empty description is the
   first data point and it points that way.
@@ -99,8 +99,8 @@ checkout and nobody can derive it from it.
 
 A measure of the second assumption on 2026-08-14 found the round trip is not
 what it cost. A review of change 93319 asked the lookup for the unanswered
-comment this entry put on the checklist. The answer carries no comment, no vote
-and no label. So the surface routed to a tool that has never been able to answer
-it. The session fetched the NoteDB meta ref and read it as git history instead,
+comment this entry put on the checklist. The answer has no comment, no vote and
+no label. So the surface routed to a tool that has never been able to answer it.
+The session fetched the NoteDB meta ref and read it as git history instead,
 which took it two calls it worked out for itself. `D-ANS-079` is the judgement
 and the change answer is what grows.

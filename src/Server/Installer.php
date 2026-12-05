@@ -42,8 +42,8 @@ final class Installer
     public const REFRESHED = 'The task skills here were stale and have just been refreshed; reload any you loaded. ';
     /**
      * What a directory this package writes says to git about itself. Everything
-     * below it, this file included, so the directory is invisible and it owes
-     * no line to anybody else's file.
+     * below it, this file included, so the directory is invisible and it needs
+     * no line in anybody else's file.
      */
     private const IGNORE_ALL = "*\n";
     /**
@@ -66,8 +66,8 @@ final class Installer
      * table in `documentation/usage/installing.rst`. It is the whole of what
      * makes a shareable entry possible. A plain relative path would resolve
      * against the working directory the client spawns the process in, which the
-     * MCP specification does not define. `.mcp.json` carries no such value even
-     * though Claude Code expands one. `${CLAUDE_PROJECT_DIR}` stands in the
+     * MCP specification does not define. `.mcp.json` has no such value even
+     * though Claude Code expands one. `${CLAUDE_PROJECT_DIR}` is in the
      * spawned server's environment rather than in the client's own.
      */
     private const WORKSPACE = '${workspaceFolder}';
@@ -228,7 +228,7 @@ final class Installer
     /**
      * The skills this server publishes, which is also where a skill starts to
      * exist for its readers. `knowledge/task-intents.json` routes a task to the
-     * skill that covers it, and a name this does not carry is one nobody can
+     * skill that covers it, and a name this does not contain is one nobody can
      * load.
      *
      * It is the directory rather than a list beside it. A list is a second
@@ -264,7 +264,7 @@ final class Installer
      *
      * It covers what decides the published bytes. Each skill's own files, and
      * `skills/base.md`, which goes into every one of them as a copy. The
-     * `.gitignore` each published directory carries is a constant of this class
+     * `.gitignore` each published directory has is a constant of this class
      * and moves only when this class does.
      */
     public static function digest(): string
@@ -460,7 +460,7 @@ final class Installer
     }
 
     /**
-     * The same read of a published copy, which carries a `.gitignore` the
+     * The same read of a published copy, which has a `.gitignore` the
      * source has not.
      */
     private static function publishedDigest(string $copy): string
@@ -753,7 +753,7 @@ final class Installer
             );
         }
         $target[self::SERVER] = $this->jsonServer($mcp['shape'] ?? null, $mcp['root'] ?? null)
-            + $this->carriedOver($existing);
+            + $this->keptFromBefore($existing);
 
         return $this->message($this->writeJson($path, $configuration), $path);
     }
@@ -769,7 +769,7 @@ final class Installer
      *
      * @return array<array-key, mixed>
      */
-    private function carriedOver(mixed $existing): array
+    private function keptFromBefore(mixed $existing): array
     {
         if (!is_array($existing)) {
             return [];
@@ -856,7 +856,7 @@ final class Installer
      * DDEV comes before the variable because it is not only a way to name the
      * path. The entry has to start the container's PHP, which sees the project
      * directory rather than the host. A `${...}` expanded to a host path would
-     * name a directory that container has never had. The launcher stands in
+     * name a directory that container has never had. The launcher sits in
      * front of `ddev exec` for the stream's sake — `D-DIS-037`.
      *
      * @param ?string $root what this client resolves to the project root, null
@@ -937,7 +937,7 @@ final class Installer
      *
      * The two lines this package writes are `command` and `args`. Everything else
      * in the section is the caller's, `env` above all. It is the only place a
-     * TOML client can carry `TYPO3_DEV_COMPANION_EXCLUDE_TOOLS`, and the
+     * TOML client can pass `TYPO3_DEV_COMPANION_EXCLUDE_TOOLS`, and the
      * `install` meant to keep the entry current deleted it (`D-AUD-006`).
      *
      * @param int $number which line of the file the section header is, so a
@@ -968,7 +968,7 @@ final class Installer
         }
 
         // Each of the two goes back where the caller has it, so the section
-        // keeps its order. One the section does not carry goes under the
+        // keeps its order. One the section does not contain goes under the
         // header, which is where a section this writes from scratch has it.
         $ours = $this->ownTomlLines($key);
         $unwritten = $ours;
@@ -990,7 +990,7 @@ final class Installer
     /**
      * The key a line in a section assigns, null where it assigns none.
      *
-     * A blank line and a comment carry no key and stay as they are. Every other
+     * A blank line and a comment have no key and stay as they are. Every other
      * line has to be a whole `key = value`. This path rewrites two lines of a
      * section and keeps the rest as copies. A value that continues on the next
      * line would come across without the key that opens it. A refusal is what
@@ -1102,7 +1102,7 @@ final class Installer
         $target = $this->project . '/' . $skillsPath . '/' . $skill;
         $this->removeDirectory($target);
         $this->copyDirectory($source, $target);
-        // The order every skill starts in, written once and carried into each
+        // The order every skill starts in, written once and copied into each
         // of them. A copy rather than a shared file, because a published skill
         // lands in somebody else's project on its own. A reference that points
         // out of its own directory would resolve here and nowhere it is in use.
@@ -1201,7 +1201,7 @@ final class Installer
             return;
         }
         // The finder walks a directory before what is in it, so in reverse it
-        // hands over the deepest entry first. That is the order for a removal
+        // returns the deepest entry first. That is the order for a removal
         // of the entries. A symlink to a directory goes as a link rather than
         // as a descent, the way the walk itself leaves it alone.
         $entries = Finder::create()->in($path)->ignoreDotFiles(false)->ignoreVCS(false)->reverseSorting();

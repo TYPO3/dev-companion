@@ -69,11 +69,11 @@ tried and how it failed, and none of it says the state changes.
 - Step 2 of the ladder, delivery. The sentence exists and reached one tool; the
   session's first call was a different one. Not step 1a, since nothing about
   TYPO3 needs a source, and not 1b, since no answer lacks a shape.
-- **That** `Result\Unsupported` says which state the repository the caller
-  stands in is in, and the boundary is the state rather than the fields. What
-  comes out of an installed tree stays withheld, so `D-ANS-085`'s last
-  **Decided** is true. `cause: no-installation` is still the whole of what those
-  tools answer about the installation.
+- **That** `Result\Unsupported` says which state the repository the caller works
+  in is in, and the boundary is the state rather than the fields. What comes out
+  of an installed tree stays withheld, so `D-ANS-085`'s last **Decided** is
+  true. `cause: no-installation` is still the whole of what those tools answer
+  about the installation.
 - `R-ANS-001` is not touched. What it forbids beside `unsupported` is a count to
   read as a count and a flag to read as a fact. And an empty list in place of a
   result. A statement about the precondition is none of those, and it claims
@@ -88,7 +88,7 @@ tried and how it failed, and none of it says the state changes.
 - Rejected: the feedback's first half read as a request to answer without an
   installation. The entry its query wanted is an installed-side body match, and
   the measurement above is what says so.
-- Not decided here: which field carries the state and whether the remedy has the
+- Not decided here: which field has the state and whether the remedy has the
   form of one. Nor whether `settings.root` gains a sentence beside the variable
   name. Those are the todo's.
 
@@ -115,14 +115,14 @@ tried and how it failed, and none of it says the state changes.
   is the way `R-PRJ-011` says this goes wrong.
 - A caller reads the state as an instruction and installs a repository it was
   not asked to install. Then the refusal has become a prescription, and what the
-  answer owes is the state rather than the remedy.
+  answer must give is the state rather than the remedy.
 
 ## Since then
 
 The three questions this entry left to the todo settled on 2026-08-25, in the
-change that carried it out. `repositoryState` is the field that carries the
-state, beside `cause` and nullable. It is `installed`, `not-installed`,
-`undeclared`, and null where a named root that failed left nothing searched.
+change that settled it. `repositoryState` is the field that has the state,
+beside `cause` and nullable. It is `installed`, `not-installed`, `undeclared`,
+and null where a named root that failed left nothing searched.
 `Instance::project()` serves as it stands, and `Instance::packages()` decides
 which of the first two a repository is in. So a checkout that declares nothing
 about TYPO3 gets `undeclared`, which is the second **Wrong if**.

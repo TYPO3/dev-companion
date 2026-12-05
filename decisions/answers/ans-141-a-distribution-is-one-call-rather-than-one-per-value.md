@@ -20,8 +20,8 @@ fourth on the same query rather than a call per value.**
   grouped by one column. The counts-only mode is what made thirteen affordable
   at all.
 - The probe already groups: by `pid`, and by the delete and disable columns
-  where the table has them. The page distribution the answer carries is that
-  group read one way.
+  where the table has them. The page distribution the answer has is that group
+  read one way.
 - `where` takes exact equality and no operator, which `D-AUD-017` keeps. What
   the session could not ask was not a range but a distribution, and those are
   different asks.
@@ -32,9 +32,9 @@ fourth on the same query rather than a call per value.**
   on the same grouped read. It combines with `where`, which narrows the count.
 - The column has to belong to the table the way a filter's columns do. A column
   the table does not have comes back as such rather than as an empty result.
-- A value nothing carries is not in the answer. The distribution is what the
-  table contains, and a caller reads a status no row has off its absence. That
-  is how that session found the two statuses no content element can select.
+- A value nothing has is not in the answer. The distribution is what the table
+  contains, and a caller reads a status no row has off its absence. That is how
+  that session found the two statuses no content element can select.
 - One column and not several. Two would be a cross-tabulation, which is a
   different answer with a different shape, and no session has asked for it.
 
@@ -43,7 +43,7 @@ fourth on the same query rather than a call per value.**
 - That the grouped read costs what the ungrouped one did. It is one more column
   in the `GROUP BY` of a query that already had three. Nothing measured it on a
   table larger than the one reported.
-- That the caller wants the states beside the total. Every group carries live,
+- That the caller wants the states beside the total. Every group has live,
   hidden and deleted because the page distribution does. A distribution that
   counted deleted rows silently into the total would be the wrong number.
 

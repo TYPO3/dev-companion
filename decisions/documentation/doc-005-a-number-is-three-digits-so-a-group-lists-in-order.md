@@ -11,7 +11,7 @@ coveredBy:
 # D-DOC-005 — A number is three digits so a group lists in order
 
 **Every requirement and decision number is three digits wide, in the file name
-and in the id alike. Every reference to one carries the same form.**
+and in the id alike. Every reference to one has the same form.**
 
 Nothing about the corpus was wrong; it listed wrong. A directory of 39 entries
 opened with the tenth, and so did the index generated from it.
@@ -22,11 +22,11 @@ opened with the tenth, and so did the index generated from it.
   `requirements/discovery/` at 22, `requirements/answers/` at 14, and
   `requirements/feedback/` and `decisions/feedback/` at 10 each. In every one of
   them a file listing ran 1, 10, 11, …, 2.
-- `Decisions::all()` compares ids as text, so the generated index carried the
-  same disorder as the directory. `decisions/feedback/readme.md` listed
-  `D-FBK-10` first, then 6 through 9, then 1. `Requirements::all()` sorts with
-  `strnatcmp` and was already right, which is why the commands looked fine from
-  one side and not from the other.
+- `Decisions::all()` compares ids as text, so the generated index had the same
+  disorder as the directory. `decisions/feedback/readme.md` listed `D-FBK-10`
+  first, then 6 through 9, then 1. `Requirements::all()` sorts with `strnatcmp`
+  and was already right, which is why the commands looked fine from one side and
+  not from the other.
 - Padding it cost 183 renames and 1393 ids rewritten across 289 files. All of it
   was mechanical: the number is the only thing that changed.
 
@@ -43,7 +43,7 @@ opened with the tenth, and so did the index generated from it.
 - A letter suffix survives it: `R-ANS-008b` is still the entry split off
   `R-ANS-008`. Three digits and an optional letter is the whole shape.
 - Every mention got the rewrite, archived feedback,
-  `scenarios/runs/REVIEW-02.json` and the four todos that carry an id in their
+  `scenarios/runs/REVIEW-02.json` and the four todos that have an id in their
   file name among them. So a search for an id finds every place that names it
   rather than the places written after today.
 - `bin/cli requirements:check` and `bin/cli decisions:check` fail on any other
@@ -87,5 +87,5 @@ this entry and three in the test that checks it. No feedback, todo or run names
 an id in it. The second **Wrong if** is further off than it was: 105 of 999.
 
 The third is the one a sweep cannot settle. Whether 1393 ids read as noise in
-prose is a judgement about every sentence they stand in. What would say so is a
+prose is a judgement about every sentence they are in. What would say so is a
 report from somebody rather than a sweep.

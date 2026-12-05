@@ -115,7 +115,7 @@ final class IssueReportTest extends TestCase
             self::assertContains($code, $codes);
         }
         self::assertSame('Tags', $draft['form'][2]['field']);
-        self::assertSame('dev-companion', $draft['form'][2]['value'], 'a draft without tags still carries its own');
+        self::assertSame('dev-companion', $draft['form'][2]['value'], 'a draft without tags still has its own');
     }
 
     #[Test]

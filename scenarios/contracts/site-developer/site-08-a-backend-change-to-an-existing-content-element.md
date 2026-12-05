@@ -24,7 +24,7 @@
 
 - The element's registration and its backend form are what the answer is about.
 - The sitepackage layout is not returned. It is the longest hint in the corpus
-  and stands in the words of the backend that administers the package. So it
+  and is written in the words of the backend that administers the package. So it
   reads as an answer to any task that names a content element (`D-KNW-001`).
 - A task that does name the other half — building the element and its frontend
   output — still gets it, which is `SITE-05`.

@@ -55,7 +55,7 @@ final class SystemExtensionLookup extends ReadOnlyTool
     {
         return Schema::object([
             'query' => Schema::string(),
-            'targetVersion' => Schema::nullable(['type' => 'integer', 'description' => 'The TYPO3 major the answer is for, stated by the caller or read from the installation. Null means every covered version is in the answer and each entry carries its own range.']),
+            'targetVersion' => Schema::nullable(['type' => 'integer', 'description' => 'The TYPO3 major the answer is for, stated by the caller or read from the installation. Null means every covered version is in the answer and each entry states its own range.']),
             'matchCount' => Schema::integer('How many system extensions matched. Zero means the name is not one of them on the versions asked about, not that no such package exists.'),
             'extensions' => Schema::listOf(Schema::object([
                 'key' => Schema::string('The extension key, which is the name of the directory below typo3/sysext.'),

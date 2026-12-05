@@ -33,7 +33,7 @@
     ],
     "hints": [
       {
-        "text": "A site set is how a system extension ships TypoScript. It is a directory Configuration/Sets/<SetName>/ whose config.yaml carries a composer-style name (\"typo3/fluid-styled-content\"), an optional label, and an optional dependencies list naming other sets by that same name.",
+        "text": "A site set is how a system extension ships TypoScript. It is a directory Configuration/Sets/<SetName>/ whose config.yaml contains a composer-style name (\"typo3/fluid-styled-content\"), an optional label, and an optional dependencies list naming other sets by that same name.",
         "since": 13
       },
       {
@@ -49,15 +49,15 @@
         "since": 14
       },
       {
-        "text": "A fragment is therefore only whole while the set that declares the rest is a dependency. Drop that dependency and what reaches the router is the fragment alone: EnhancerFactory refuses it with exception 1537298284, \"Enhancer type cannot be empty\", and every request of the site answers HTTP 500. Nothing in the route-enhancers.yaml says which set it is completing, so the dependency is what carries that and the file cannot be read without it.",
+        "text": "A fragment is therefore only whole while the set that declares the rest is a dependency. Drop that dependency and what reaches the router is the fragment alone: EnhancerFactory refuses it with exception 1537298284, \"Enhancer type cannot be empty\", and every request of the site answers HTTP 500. Nothing in the route-enhancers.yaml says which set it is completing, so only the dependency states that, and the file cannot be read without it.",
         "since": 14
       },
       {
-        "text": "A key config.yaml carries that SetDefinition has no parameter for is fatal rather than ignored. YamlSetDefinitionProvider::createDefinition() spreads the parsed file into that readonly constructor, so PHP's \\Error comes back as InvalidSetException whose message ends in \"Invalid properties: <key>\". The set is then dropped and every site depending on it answers HTTP 500, so one stray key in one set is a whole frontend down rather than one feature missing. SetDefinition's constructor is the list of what may be written, and the files above are how the longer values arrive.",
+        "text": "A key in config.yaml that SetDefinition has no parameter for is fatal rather than ignored. YamlSetDefinitionProvider::createDefinition() spreads the parsed file into that readonly constructor, so PHP's \\Error comes back as InvalidSetException whose message ends in \"Invalid properties: <key>\". The set is then dropped and every site depending on it answers HTTP 500, so one stray key in one set is a whole frontend down rather than one feature missing. SetDefinition's constructor is the list of what may be written, and the files above are how the longer values arrive.",
         "since": 13
       },
       {
-        "text": "The routes key stays with the site and no set can carry one. A static route — robots.txt, a text file, an asset, a page rendered to a fixed path — is an entry under routes in config/sites/<identifier>/config.yaml, which the StaticRouteResolver middleware answers from before the page is resolved. A local environment can answer it first: what DDEV's generated nginx does to /robots.txt is project-configuration-files.",
+        "text": "The routes key stays with the site and no set can contain one. A static route — robots.txt, a text file, an asset, a page rendered to a fixed path — is an entry under routes in config/sites/<identifier>/config.yaml, which the StaticRouteResolver middleware answers from before the page is resolved. A local environment can answer it first: what DDEV's generated nginx does to /robots.txt is project-configuration-files.",
         "since": 13
       },
       {
@@ -78,7 +78,7 @@
         "text": "What a set contributes is overridden by what the installation was created with: typo3 setup --create-site leaves a welcome page object behind that is read after every set, and installation-setup says where that object sits on each major and how to be rid of it.",
         "since": 13
       },
-      "site-set-settings is what replaces constants, and it is why a site's own values are kept in one place: settings.yaml and the inline settings key are alternatives rather than layers, so the first backend save drops what was written inline. site-set-labels-and-layouts is what a set declares beside TypoScript, and a page layout column it ships without an identifier is a column the frontend template cannot reach. site-set-migration is the registration the move leaves behind in ext_localconf.php, which nothing reports and no scanner sees. development-installation-page-object is where a set carrying a page object comes from at all, for a package that ships none and still has to be looked at in a browser."
+      "site-set-settings is what replaces constants, and it is why a site's own values are kept in one place: settings.yaml and the inline settings key are alternatives rather than layers, so the first backend save drops what was written inline. site-set-labels-and-layouts is what a set declares beside TypoScript, and a page layout column it ships without an identifier is a column the frontend template cannot reach. site-set-migration is the registration the move leaves behind in ext_localconf.php, which nothing reports and no scanner sees. development-installation-page-object is where a set with a page object comes from at all, for a package that ships none and still has to be looked at in a browser."
     ]
   },
   {
@@ -112,7 +112,7 @@
         "since": 13
       },
       {
-        "text": "A setting's label and description stand in the set's labels.xlf, under settings.<key> and settings.description.<key>, and a category's under categories.<category>. settings.definitions.yaml carries no label of its own.",
+        "text": "A setting's label and description are in the set's labels.xlf, under settings.<key> and settings.description.<key>, and a category's under categories.<category>. settings.definitions.yaml contains no label of its own.",
         "since": 13
       }
     ]
@@ -141,7 +141,7 @@
         "until": 13
       },
       {
-        "text": "A page layout the set ships in page.tsconfig declares its columns under mod.web_layout.BackendLayouts, and every column needs an explicit `identifier`: that identifier is what the frontend template addresses as {content.<identifier>}. Leaving it out is accepted where a generated identifier still stands in and refused where it does not, and no template can name that column either way — page-content-areas has what each of the two costs.",
+        "text": "A page layout the set ships in page.tsconfig declares its columns under mod.web_layout.BackendLayouts, and every column needs an explicit `identifier`: that identifier is what the frontend template addresses as {content.<identifier>}. Leaving it out is accepted where a generated identifier still replaces it and refused where it does not, and no template can name that column either way — page-content-areas has what each of the two costs.",
         "since": 14
       }
     ]
@@ -170,7 +170,7 @@
         "since": 13
       },
       {
-        "text": "That set ships the routing with it: a PageType enhancer mapping sitemap.xml onto that type, and the Sitemap enhancer whose StaticValueMapper carries the sitemap name in the path.",
+        "text": "That set ships the routing with it: a PageType enhancer mapping sitemap.xml onto that type, and the Sitemap enhancer whose StaticValueMapper puts the sitemap name in the path.",
         "since": 14
       },
       "A sitemap of a record table beside the pages is record-xml-sitemap, and it is where the address of each row can point at a page that renders no record.",

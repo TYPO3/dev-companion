@@ -51,9 +51,9 @@ that says what that file is for, went out before the answer took shape.
 
 - A form in the wild answers false for a major it does serve. That shows up as a
   statement absent from an answer rather than as an error. Or a repository
-  declares a range far wider than it tests, and the answer then carries
-  statements for majors nobody maintains. The second one is worth a watch. The
-  declaration is a promise, and this now treats it as one.
+  declares a range far wider than it tests, and the answer then has statements
+  for majors nobody maintains. The second one is worth a watch. The declaration
+  is a promise, and this now treats it as one.
 
 ## Confirmed on 2026-08-02
 

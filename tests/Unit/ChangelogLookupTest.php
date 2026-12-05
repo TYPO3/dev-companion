@@ -57,7 +57,7 @@ final class ChangelogLookupTest extends TestCase
      */
     #[Decision('D-ANS-139')]
     #[Test]
-    public function oneEntryCarriesItsMigrationAndASweepCarriesNone(): void
+    public function oneEntryHasItsMigrationAndASweepHasNone(): void
     {
         Instance::discoverFrom($this->installationWithAMigrationSection());
 
@@ -93,7 +93,7 @@ final class ChangelogLookupTest extends TestCase
 
         $result = Registry::call('typo3_changelog_lookup', ['query' => 'getTemporaryImageWithText']);
 
-        // Breaking-101955 has a title about image generation and carries the
+        // Breaking-101955 has a title about image generation and has the
         // method in a list of what it removed. Deprecation-46770 is the older
         // markup, single backticks and no :php: role — `D-ANS-042`.
         self::assertSame(2, $result->data['matchCount']);
@@ -127,7 +127,7 @@ final class ChangelogLookupTest extends TestCase
     #[Test]
     public function aWordThatIsAlsoWrittenAsCodeIsNotAnIdentifier(): void
     {
-        // `crop()` is a real method and the index does not carry it. An
+        // `crop()` is a real method and the index does not have it. An
         // identifier is a name with a hump or an underscore. Without that rule
         // every entry that writes `preview` or `file` would answer the word —
         // `D-ANS-042`.
@@ -159,7 +159,7 @@ final class ChangelogLookupTest extends TestCase
     }
 
     /**
-     * The only entry that carries the word is in a system extension the query
+     * The only entry that has the word is in a system extension the query
      * never mentioned, and the answer says so.
      *
      * `extendToSubpages` is the TCA column and the natural word for inherited
@@ -257,7 +257,7 @@ final class ChangelogLookupTest extends TestCase
      * back, and the call that answers it — `D-VER-009`.
      *
      * The number is a word of every file name under it, so the siblings come
-     * back off the names. The version each carries is what says whether the
+     * back off the names. The version each has is what says whether the
      * replacement is on the lower declared major.
      */
     #[Test]
@@ -283,7 +283,7 @@ final class ChangelogLookupTest extends TestCase
      *
      * `feedback/2026-08-19-094403` composed that sweep out of eleven tag calls
      * and reached 72 of the 75 deprecations of 14. That cost 1.7 times the
-     * payload of the one call that lists them. So `limit` carries the largest
+     * payload of the one call that lists them. So `limit` has the largest
      * set the covered majors put under a version and a type. That is the 128
      * deprecations of 12 counted in `.checkouts/12.4` on 2026-08-21.
      */
@@ -311,16 +311,16 @@ final class ChangelogLookupTest extends TestCase
         $tags = array_column($result->data['entries'], 'tags');
         self::assertCount(
             30,
-            array_filter($tags, static fn(array $carried): bool => in_array('ext:form', $carried, true)),
+            array_filter($tags, static fn(array $listed): bool => in_array('ext:form', $listed, true)),
         );
     }
 
     /**
      * Sixty deprecations across two minors of one major, which is over the fifty
-     * a single answer used to carry.
+     * a single answer used to have.
      *
-     * Half of them carry `ext:form` and half `ext:core`, because what the
-     * answer has to carry per entry is the tag a sweep reads by.
+     * Half of them have `ext:form` and half `ext:core`, because what the
+     * answer has to have per entry is the tag a sweep reads by.
      */
     private function installationWithSixtyDeprecationsOfOneMajor(): string
     {

@@ -5,14 +5,14 @@ date: 2026-08-24
 status: open
 coveredBy:
   - KnowledgeTest::aMatchedOpeningIsNamedForWhatItIs
-  - KnowledgeTest::aPageRecordCarriesWhatTheSearchMeasured
+  - KnowledgeTest::aPageRecordHasWhatTheSearchMeasured
   - KnowledgeTest::onlyMoreThanOneMatchedSectionHandsThePageOver
 ---
 
 # D-ANS-101 — A concentrated search is more than one match
 
-**`typo3_rule_lookup` hands over a whole page only where more than one section
-matched. The record it returns carries the score and the coverage that search
+**`typo3_rule_lookup` gives a whole page only where more than one section
+matched. The record it returns has the score and the coverage that search
 measured.**
 
 [`D-ANS-076`](ans-076-a-search-matching-one-page-answers-with-the-page.md) made
@@ -30,8 +30,8 @@ has established that one word landed somewhere.
 - One term reached it. `TermSearch::terms("signed-off-by")` is `["signed"]`.
   `meaningful()` keeps the hyphen as a word character, so the trailer is one
   word, and `stem()` cuts a word over six characters to six.
-- One section of the corpus's 124 carries a word that starts `signed`: "a
-  browser tab that is signed in", under `Which URL Is Requested`. Its weight is
+- One section of the corpus's 124 has a word that starts `signed`: "a browser
+  tab that is signed in", under `Which URL Is Requested`. Its weight is
   `log(124/1)`, 4.82. A one-term query has full coverage or none, so
   `Documents::MIN_COVERAGE` has nothing to cut.
 - The number the session ranked the answer by is not a number.
@@ -72,8 +72,8 @@ has established that one word landed somewhere.
   query with `score: 48, coverage: 1.0` on the same unrelated page. That asserts
   a strong match where the constant only failed to deny one.
 - Below the floor the answer is the cut, with the offer to read the page whole
-  that `Prose::sections()` already carries. Nothing stays withheld; the answer
-  no longer pushes the page.
+  that `Prose::sections()` already has. Nothing stays withheld; the answer no
+  longer pushes the page.
 - The `documentId` path reports zero on both halves of the pair, and the schema
   says what that zero is: no search ranked this record. Nothing is nullable, so
   no client that reads a number gets null. The `coverage: 1.0` that asserted a
@@ -98,9 +98,9 @@ has established that one word landed somewhere.
 
 ## Wrong if
 
-- A query with one strong match gets a cut and the caller pays the second call
+- A query with one strong match gets a cut and the caller spends the second call
   `D-ANS-076` removed. Then the floor is on the wrong quantity and the score is
-  what should carry it.
+  what should have it.
 - A caller acts on the coverage of a whole-page answer and it is still not that
   search's. Then one more place than this reached builds the record.
 - The trailer query still answers with an unrelated page once the floor is in.
@@ -109,4 +109,4 @@ has established that one word landed somewhere.
   it goes.
 - The floor hides the answer to a rare exact term, a class name that occurs in
   one section and nowhere else. A count cannot tell that from this query, and a
-  session that reports it says the score had to carry the decision after all.
+  session that reports it says the score had to have the decision after all.

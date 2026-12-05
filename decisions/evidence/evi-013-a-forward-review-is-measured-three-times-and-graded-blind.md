@@ -33,10 +33,10 @@ the next change answered one run.
   | `REVIEW-03` | 9 of 9                    | none               |
 
 - Each miss of `REVIEW-01` fell in a different run: met 1 in the third, met 4 in
-  the second. Most passes carry a doubt, so a stricter judge moves them.
+  the second. Most passes have a doubt, so a stricter judge moves them.
 - Outside the criteria, one of nine runs cited line numbers past the end of a
   file. One cited a hint as `typo3_hint_lookup` that `typo3_task_guide` had
-  carried.
+  returned.
 
 ## Decided
 

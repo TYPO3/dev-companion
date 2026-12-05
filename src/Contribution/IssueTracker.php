@@ -128,9 +128,9 @@ final class IssueTracker
     /**
      * One issue, with the decision about it.
      *
-     * An index that does not carry the number may be minutes behind the
+     * An index that does not contain the number may be minutes behind the
      * tracker. So a miss asks the next provider too, and the answer is a miss
-     * only where none carries it.
+     * only where none contains it.
      *
      * @return array{status: 'answered'|'empty'|'unavailable', url: string, issue: ?array<string, mixed>, cause: ?string}
      */
@@ -425,7 +425,7 @@ final class IssueTracker
     /**
      * The person a name means, out of the people a provider found for it.
      *
-     * Only a name carried whole decides. Half of "Andreas Kießling" is four
+     * Only a name matched whole decides. Half of "Andreas Kießling" is four
      * other people called Andreas. A name that reaches two of them resolves to
      * neither and answers with both, because two people merged into one backlog
      * is a wrong answer nothing about it says is wrong.
@@ -447,9 +447,9 @@ final class IssueTracker
      * own spelling. Its areas and its people are both such a list.
      *
      * Nobody types "RTE (rtehtmlarea + ckeditor)". They type "rte", and they
-     * type "backend ui" for a name that carries neither word whole. So the
-     * words match one at a time and at a word boundary. Every word carried
-     * wins and one word carried is the fallback.
+     * type "backend ui" for a name that contains neither word whole. So the
+     * words match one at a time and at a word boundary. Every word matched
+     * wins and one word matched is the fallback.
      *
      * @param array<string, int> $entries
      * @return list<string>
@@ -462,13 +462,13 @@ final class IssueTracker
     }
 
     /**
-     * The entries that carry every word, which is how a provider narrows the
+     * The entries that contain every word, which is how a provider narrows the
      * people it knows to the ones a name means.
      *
      * @param array<string, int> $entries
      * @return array<string, int>
      */
-    public static function carrying(array $entries, string $words): array
+    public static function containingEvery(array $entries, string $words): array
     {
         return array_intersect_key($entries, array_flip(self::matching($entries, $words)[0]));
     }
@@ -491,13 +491,13 @@ final class IssueTracker
         $any = [];
         foreach (array_keys($entries) as $name) {
             $name = (string) $name;
-            $carried = 0;
+            $matched = 0;
             foreach ($terms as $term) {
-                $carried += Text::containsWord($name, $term) ? 1 : 0;
+                $matched += Text::containsWord($name, $term) ? 1 : 0;
             }
-            if ($carried === count($terms)) {
+            if ($matched === count($terms)) {
                 $all[] = $name;
-            } elseif ($carried > 0) {
+            } elseif ($matched > 0) {
                 $any[] = $name;
             }
         }
@@ -545,7 +545,7 @@ final class IssueTracker
     /**
      * The issues these records name, filled with what decides whether to read
      * one: the relations they stand against, and the citations an issue's prose
-     * carries.
+     * contains.
      *
      * One bulk read for everything handed in (`D-ANS-064`). A citation stays
      * only where the read answered for the number. Three digits in a sentence
@@ -775,7 +775,7 @@ final class IssueTracker
      * server's answer, and the reverse is true too. An empty list means neither
      * has one — `D-ANS-125`. Once per change number.
      *
-     * @param list<array<string, mixed>> $named what the notes carry
+     * @param list<array<string, mixed>> $named what the notes contain
      * @param list<array{change: int, status: string, url: string}> $changes
      * @return list<array<string, mixed>>
      */
@@ -812,7 +812,7 @@ final class IssueTracker
     }
 
     /**
-     * The issues the report and the comments cite, which no relation carries.
+     * The issues the report and the comments cite, which no relation records.
      *
      * A relation is somebody's triage and a citation is the writer's own claim
      * about prior art (`D-ANS-123`). A number already on file as a relation
@@ -856,7 +856,7 @@ final class IssueTracker
     /**
      * The issue numbers one text cites, in the two forms people write them in.
      *
-     * A URL is the rare form. 5 of 200 open bugs read on 2026-08-27 carried
+     * A URL is the rare form. 5 of 200 open bugs read on 2026-08-27 contained
      * one, against 29 of them with Redmine's own `#NNNN`. That form binds to
      * what an issue number is, because a TYPO3 exception code is ten digits
      * (`D-ANS-123`).
@@ -916,7 +916,7 @@ final class IssueTracker
                     'url' => $number > 0 ? Gerrit::HOST . '/c/' . $number : Gerrit::HOST,
                 ];
                 // Only where the note names one change. A note naming two
-                // carries a change id belonging to neither of them for certain.
+                // contains a change id that belongs to neither of them for certain.
                 if ($changeId !== '' && count($numbers) === 1) {
                     $review['changeId'] = $changeId;
                 }
@@ -934,7 +934,7 @@ final class IssueTracker
     /**
      * The change numbers and the change id one note names.
      *
-     * A review URL carries the number in two shapes — `review.typo3.org/1186`
+     * A review URL has the number in two shapes — `review.typo3.org/1186`
      * from before the move to the current server, and
      * `review.typo3.org/c/Packages/TYPO3.CMS/+/38419` since. A URL with neither
      * is a query rather than a change, and a match on digits anywhere in it

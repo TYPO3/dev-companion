@@ -17,12 +17,12 @@ that recorded a deleted feedback saw only that the file was gone. That reads as
 lost, so the agent reports the same gap again and drops a request that needed a
 code change in silence. `typo3_feedback_list` reads the archived feedback back
 whole, with the commit that archived it as the answer. The feedback a session
-worked off before the archive existed carry that commit in their own front
+worked off before the archive existed contain that commit in their own front
 matter. One commit moved them all and says nothing about any of them.
 
 The kept file is also what makes the closed half filterable at all. A feedback
 read out of a commit was a filename, and the category, the tools and the model
-it carried went with the file.
+it contained went with the file.
 
 ## From
 

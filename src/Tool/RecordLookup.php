@@ -79,11 +79,11 @@ final class RecordLookup extends ReadOnlyTool
                     'additionalProperties' => ['anyOf' => [['type' => 'string'], ['type' => 'number'], ['type' => 'boolean']]],
                 ],
                 'count' => ['type' => 'boolean', 'description' => 'True to answer with the numbers alone and read no row. Use it where the question is how much is in there rather than what.', 'default' => false],
-                'groupBy' => ['type' => 'string', 'description' => 'One column to count per distinct value of, for example "CType", "header_layout" or "status". The answer then carries one line per value with how many rows carry it. That is the distribution a call per value asks thirteen times for. It also carries the column\'s TCA default and the uid and pid of the rows that depart from it, capped. That says whether a value is the site\'s convention or its one exception. Combines with where, which narrows the count. A column the table does not have gets an answer that says so.'],
+                'groupBy' => ['type' => 'string', 'description' => 'One column to count per distinct value of, for example "CType", "header_layout" or "status". The answer then gives one line per value with how many rows have it. That is the distribution a call per value asks thirteen times for. It also gives the column\'s TCA default and the uid and pid of the rows that depart from it, capped. That says whether a value is the site\'s convention or its one exception. Combines with where, which narrows the count. A column the table does not have gets an answer that says so.'],
                 'columns' => [
                     'type' => 'array',
                     'items' => ['type' => 'string'],
-                    'description' => 'Columns each row carries beside the ones it always has: ["CType", "frame_class", "header_layout"]. Name as many as the question needs, and typo3_schema_lookup lists what the table has. A column the table does not have gets an answer that says so rather than an empty value.',
+                    'description' => 'Columns each row returns beside the ones it always has: ["CType", "frame_class", "header_layout"]. Name as many as the question needs, and typo3_schema_lookup lists what the table has. A column the table does not have gets an answer that says so rather than an empty value.',
                 ],
                 'limit' => ['type' => 'integer', 'description' => 'How many rows to return, ordered by uid. The default is one page of the record list. Zero means every row that matches, which on a full table is the whole table in one answer.', 'minimum' => 0, 'default' => self::ROWS],
             ],
@@ -99,7 +99,7 @@ final class RecordLookup extends ReadOnlyTool
             'where' => Schema::listOf(Schema::object([
                 'column' => Schema::string(),
                 'value' => Schema::scalar('The value the column matched against, exactly as the call passed it.'),
-            ], ['column', 'value']), 'The filter the read ran under, echoed so a count reported onwards carries what it counted. A list rather than a map keyed by column, because an empty map is [] in JSON and a schema that says object refuses it. A client reads one shape either way. Empty where the read covered the whole table.'),
+            ], ['column', 'value']), 'The filter the read ran under, echoed so a count reported onwards states what it counted. A list rather than a map keyed by column, because an empty map is [] in JSON and a schema that says object refuses it. A client reads one shape either way. Empty where the read covered the whole table.'),
             'counts' => Schema::nullable(Schema::object([
                 'total' => Schema::integer('Every row that matches, whatever state it is in.'),
                 'live' => Schema::integer('Rows that are neither hidden nor deleted.'),
@@ -112,13 +112,13 @@ final class RecordLookup extends ReadOnlyTool
                 'live' => Schema::integer(),
                 'hidden' => Schema::integer(),
                 'deleted' => Schema::integer(),
-            ], ['value', 'total', 'live', 'hidden', 'deleted']), 'One entry per distinct value of the grouped column, the fullest first. A value with no rows is not here: the distribution is what the table contains, and you read a status nothing carries off its absence. Empty where groupBy was not passed.'),
+            ], ['value', 'total', 'live', 'hidden', 'deleted']), 'One entry per distinct value of the grouped column, the fullest first. A value with no rows is not here: the distribution is what the table contains, and you read a status no row has off its absence. Empty where groupBy was not passed.'),
             'groupDefault' => Schema::scalar('What the grouped column\'s TCA declares as its default, so you read a value as the convention or as a departure from it. Null where groupBy was not passed and where the column declares no default, which is not the same answer as a default of zero.'),
             'departing' => Schema::listOf(Schema::object([
                 'uid' => Schema::integer('What the backend edits the row by.'),
                 'pid' => Schema::integer(),
-                'value' => Schema::scalar('What that row carries instead of the default.'),
-            ], ['uid', 'pid', 'value']), 'The rows whose grouped column is not the TCA default, by uid, capped at one page of the record list. This is the half of a distribution that decides something. A value one row in a hundred carries is what a cleanup drops and then breaks. Empty where groupBy was not passed, where the column declares no default, and where every row carries it.'),
+                'value' => Schema::scalar('What that row has instead of the default.'),
+            ], ['uid', 'pid', 'value']), 'The rows whose grouped column is not the TCA default, by uid, capped at one page of the record list. This is the half of a distribution that decides something. A value one row in a hundred has is what a cleanup drops and then breaks. Empty where groupBy was not passed, where the column declares no default, and where every row has it.'),
             'pages' => Schema::listOf(Schema::object([
                 'pid' => Schema::integer('The page the rows sit on. Zero is the root, which is where records that belong to no page end up.'),
                 'total' => Schema::integer(),
@@ -127,7 +127,7 @@ final class RecordLookup extends ReadOnlyTool
                 'deleted' => Schema::integer(),
             ], ['pid', 'total', 'live', 'hidden', 'deleted']), 'One entry per page that contains a matched row, the fullest first. Empty where the call read no table.'),
             'records' => Schema::listOf(Schema::object([
-                'uid' => Schema::integer('What the backend edits the record by, and what a URL into it carries.'),
+                'uid' => Schema::integer('What the backend edits the record by, and what a URL into it contains.'),
                 'pid' => Schema::integer(),
                 'label' => Schema::string('The column the table names as its label in ctrl. Empty where it names none, which is a property of the table rather than of the row.'),
                 'changed' => Schema::integer('Unix time of the last change, 0 where the table has no tstamp column.'),
@@ -143,7 +143,7 @@ final class RecordLookup extends ReadOnlyTool
                 'table' => Schema::string(),
                 'extension' => Schema::string('The extension whose TCA registers it, read from the EXT: reference in its ctrl title. Empty where the title names none.'),
             ], ['table', 'extension']), 'Every table this tool will read in this installation, which is every one TCA describes.'),
-            'readWith' => Schema::string('What made the read. Every answer that carries a number or a row says it. A reader takes what you report onwards as a backend user\'s view of the table unless it says otherwise.'),
+            'readWith' => Schema::string('What made the read. Every answer that returns a number or a row says it. A reader takes what you report onwards as a backend user\'s view of the table unless it says otherwise.'),
         ], ['table', 'matchCount', 'answeredBy', 'where', 'counts', 'groups', 'groupDefault', 'departing', 'pages', 'records', 'countable', 'readWith'], ['table']);
     }
 
@@ -357,7 +357,7 @@ final class RecordLookup extends ReadOnlyTool
      * TCA is the boundary and the whole of it. A row a `ctrl` describes is a
      * record. A table nothing describes is the caches, the queues and the
      * session store, which no read here is about, `D-AUD-018`. The extension
-     * beside each one comes out of the reference every `ctrl` title carries,
+     * beside each one comes out of the reference every `ctrl` title contains,
      * the same attribution the icons and the content elements have. It says
      * whose table it is rather than decides whether the read happens.
      *
@@ -466,7 +466,7 @@ final class RecordLookup extends ReadOnlyTool
      *
      * A distribution says what the table contains and not which of it is the
      * exception, and the exception is what a cleanup breaks. One row of 137
-     * carried a header layout no other row did and was the site's only h1
+     * had a header layout no other row did and was the site's only h1
      * (`feedback/archive/2026-09-04-053618`). A column with no TCA default has
      * nothing to depart from and says that instead, `D-AUD-018`.
      *
@@ -482,7 +482,7 @@ final class RecordLookup extends ReadOnlyTool
             return ['', sprintf('%s declares no default in TCA, so no value here is a departure from one.', $groupBy)];
         }
         if ($departing === []) {
-            return ['', sprintf('Every row carries the TCA default %s.', var_export($default, true))];
+            return ['', sprintf('Every row has the TCA default %s.', var_export($default, true))];
         }
 
         return [

@@ -23,12 +23,12 @@ Each move was a diff in a page the edit had not meant to touch.
 
 - The weight moved four times on 2026-09-17, from 311,603 bytes through 311,670
   and 312,004, once per edit to `CommitMessageGuide`'s input schema. Each
-  regeneration was a diff that carried no information a reader of the page had
+  regeneration was a diff that contained no information a reader of the page had
   asked for.
 - `bin/cli tools:measure` already printed the same sums, per tool and over all
   of them, with the note on which half a client hands the model. So the page
-  carried a copy of a report, and `D-DOC-009` says a copy of a count goes stale
-  where the report does not.
+  contained a copy of a report, and `D-DOC-009` says a copy of a count goes
+  stale where the report does not.
 - The count of tools stays. It moves when a tool arrives, and that regenerates
   the tool pages and the index in the same commit. So the page's diff is the
   change a reader expects.
@@ -51,7 +51,7 @@ Each move was a diff in a page the edit had not meant to touch.
 ## Wrong if
 
 - A reader of the page wants the weight and the command is not where they look.
-  Then the page carries a rendered report the way `decisions:index` renders a
+  Then the page contains a rendered report the way `decisions:index` renders a
   listing, dated, and regenerated on purpose rather than on every edit.
 - A generated page picks up another count that moves with an edit elsewhere.
   Then the rule belongs in `ToolSurfaceTest` rather than in a decision. It is a

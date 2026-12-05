@@ -8,7 +8,7 @@ namespace TYPO3\DevCompanion\Feedback;
  * Takes a value that looks like a credential out of text a session wrote, and
  * says what it took out.
  *
- * A feedback moves from the project a session stands in into this checkout,
+ * A feedback moves from the project a session works in into this checkout,
  * which goes into a commit and a push. So a key, a password or a token pasted
  * as evidence leaves the repository it comes from. It lands in one where nobody
  * looks for it and nobody can take it back. No request to the session reaches
@@ -39,7 +39,7 @@ namespace TYPO3\DevCompanion\Feedback;
  * - A value assigned to a name that says what it is: `password`, `secret`,
  *   `token`, an API key, an encryption key. This is the half a length rule
  *   cannot see. A short password is only recognisable by the name next to it.
- * - The password in a URL that carries one, `mysqli://user:…@host`. A database
+ * - The password in a URL that contains one, `mysqli://user:…@host`. A database
  *   DSN out of an installation, which is one string and not an assignment.
  *
  * **What it does not catch on purpose**, so that what it catches is readable without
@@ -102,7 +102,7 @@ final class Redaction
      * The order is the point. A named value comes out before the length rules
      * see it. So a key assigned to its own name reports as "the value of
      * `encryptionKey`" rather than as an anonymous run of hexadecimal. The
-     * marker each rule leaves carries none of the shapes the later rules look
+     * marker each rule leaves contains none of the shapes the later rules look
      * for, so nothing comes out twice.
      */
     public static function of(string $text): self
@@ -202,7 +202,7 @@ final class Redaction
      *
      * `the install tool password: it never prints` is a sentence, and the word
      * after the colon is `it`. What tells the two apart without a dictionary is
-     * that a value carries something prose does not. A digit, a symbol, or a
+     * that a value contains something prose does not. A digit, a symbol, or a
      * capital letter that is not the first one. A password of six lowercase
      * letters walks past this, and that is the side to be wrong on. The other
      * one takes an English sentence out of a report.
@@ -220,9 +220,9 @@ final class Redaction
 
     /**
      * Whether a long run is bytes rather than one word or one character over
-     * and over. It has to carry a digit, and whatever else the shape needs.
+     * and over. It has to contain a digit, and whatever else the shape needs.
      *
-     * An encoded value carries every class of character it has at this length
+     * An encoded value contains every class of character it has at this length
      * as a matter of arithmetic. A 96-character key without one digit in it is
      * a coin that lands the same way 96 times. What does not is what the
      * alphabet alone would otherwise catch. A 64-character camel-cased

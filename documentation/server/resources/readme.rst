@@ -136,7 +136,8 @@ scheme, makes a resource a skill.
 What a picker reads
 -------------------
 
-* ``description`` — what the entry is, and a last sentence on the work it is for. The description of a document and of a skill comes from its own front
+* ``description`` — what the entry is, and a last sentence on the work it is
+  for. The description of a document and of a skill comes from its own front
   matter.
 
   Before the text of a skill stands the sentence that says the entry is a
@@ -205,7 +206,7 @@ What checks it
   each entry, under a scope that matches the sentence the server offers it
   under.
 
-* ``StdioServerTest::theResourceListCarriesWhatAPickerChoosesBy`` and
+* ``StdioServerTest::theResourceListHasWhatAPickerChoosesBy`` and
   ``StdioServerTest::aTaskWorkflowIsServedWithWhatItSendsItsReaderTo`` — the
   list and both families as they go over the wire. That includes the reference a
   body sends its reader to.

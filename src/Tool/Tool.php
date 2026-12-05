@@ -9,7 +9,7 @@ use TYPO3\DevCompanion\Result\ToolResult;
 /**
  * One tool: what a client is told about it, and what it answers.
  *
- * Everything a caller can see of a tool stands in the class that answers it.
+ * Everything a caller can see of a tool is in the class that answers it.
  * The description a client chooses it by, the arguments it takes, the shape of
  * the data it returns, and the answer itself. A description that stops to
  * describe the answer is then a change to one file rather than a drift between

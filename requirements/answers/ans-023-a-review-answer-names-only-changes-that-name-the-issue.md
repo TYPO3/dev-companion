@@ -13,7 +13,7 @@ testedBy:
 # R-ANS-023 — A review answer names only changes that name the issue
 
 **A change handed back for a Forge issue number is one whose commit message
-carries that number.**
+contains that number.**
 
 Both core skills treat a hit here as grounds to stop work. Somebody has a patch
 up, so the triage is that it is under review rather than unaddressed. A change

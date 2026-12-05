@@ -39,7 +39,7 @@ Takes
     table: string
     # The type=flex column to resolve, for example "pi_flexform".
     field: string
-    # Column values the emulated record carries, as column => value. Pass only what
+    # Column values the emulated record has, as column => value. Pass only what
     # decides which data structure applies. That is "CType" for a content element,
     # and "list_type" beside it for a plugin on TYPO3 12 and 13. Omit it for a
     # column that declares one structure and no record type.
@@ -62,7 +62,7 @@ Answers with
     # resolves to this structure without the record again. Empty where nothing
     # resolved.
     identifier: string  # optional
-    # The same identifier as an object. The default carries type, tableName,
+    # The same identifier as an object. The default contains type, tableName,
     # fieldName and dataStructureKey; a listener may return another shape entirely.
     decoded: object or null  # optional
     # Every sheet of the parsed structure, in the order it declares them.
@@ -154,7 +154,7 @@ Answers with
       # What stopped it, in the words the attempt produced.
       reason: string
       # One of: installed, not-installed, undeclared. The state of the repository
-      # the caller stands in, which the cause does not say. installed: packages sit
+      # the caller works in, which the cause does not say. installed: packages sit
       # below the root the discovery found, so the caller lacks no install.
       # not-installed: the repository declares TYPO3 and has no packages below it
       # yet, so this call answers once composer install has run. undeclared: nothing
@@ -181,10 +181,10 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
-The answer carries exactly one of these sets of fields:
+The answer has exactly one of these sets of fields:
 
 - ``table``, ``field``, ``resolved``, ``identifier``, ``sheets``, ``failure``,
   ``declaration``, ``answeredBy``
@@ -194,14 +194,14 @@ Answered
 --------
 
 Recorded on 2026-12-05 by ``bin/cli tools:record``. Of two working directories,
-because what this server answers depends on the one a client stands in. Neither
+because what this server answers depends on the one a client is in. Neither
 fills the whole surface. Answered against core-checkout, TYPO3 14.3.11-dev, the
 14.3 core checkout below .checkouts/. Its console is out of reach:
 <installation> has no TYPO3 console — none of bin/typo3, vendor/bin/typo3
 exists. Its dependencies are not installed — vendor/autoload.php is not there
 either, and composer install writes both. Answered against composer-project,
 TYPO3 14.3.0, the installation this repository writes below .fixtures/. Its
-console answers. The tools that declare ``answeredBy`` carry an answer from
+console answers. The tools that declare ``answeredBy`` give an answer from
 each, under a heading that names which. Every other answer comes from the first
 alone, because nothing in it would differ. Nothing checks what is below this
 heading; everything above it is derived from the class that answers the call,
@@ -277,7 +277,7 @@ From the fixture installation
                 container slide
                   - settings.slide.title (input) LLL:EXT:acme_events/Resources/Private/Language/locallang_db.xlf:flexform.slide.title
 
-            This went through the installation's own FlexFormTools, so it is what the backend form builds rather than what the referenced file says: a listener may have replaced it, a sheet in a file of its own is resolved, and every field is migrated and prepared. The record was emulated from the values above and no row was read. What is listed per field is what writing or reading the FlexForm needs; the rest of each field's prepared TCA is not carried.
+            This went through the installation's own FlexFormTools, so it is what the backend form builds rather than what the referenced file says: a listener may have replaced it, a sheet in a file of its own is resolved, and every field is migrated and prepared. The record was emulated from the values above and no row was read. What is listed per field is what writing or reading the FlexForm needs; the answer leaves out the rest of each field's prepared TCA.
 
     .. tab:: Data
 

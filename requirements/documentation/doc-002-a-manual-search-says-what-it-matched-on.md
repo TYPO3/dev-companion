@@ -4,8 +4,8 @@ title: 'A manual search says what it matched on'
 status: tested
 restsOn: [D-ANS-021]
 testedBy:
-  - DocumentationTest::aPageReadBackCarriesNoMatch
-  - DocumentationTest::aQuestionTheTitleDoesNotCarryReachesThePageWhoseHeadingDoes
+  - DocumentationTest::aPageReadBackHasNoMatch
+  - DocumentationTest::aQuestionTheTitleDoesNotHaveReachesThePageWhoseHeadingDoes
   - DocumentationTest::aResultNamesTheWordsOfTheQueryItWasMatchedOn
   - ToolContractTest::aToolCallAnswersWithTextAndMatchingData
 ---
@@ -18,14 +18,14 @@ testedBy:
 contents and never the text of a page. This says the answer tells the caller. A
 search that ranks on titles alone answers a five-word question in the shape it
 answers a two-word one. So the caller learns nothing from six results with
-canonical URLs and excerpts. The answer owes one of two things. Either the rule
-where the caller composes the call: words beyond the subject re-aim the search
-rather than refine it. Or the match where the answer arrives, so that a query
-whose subject contributed least shows as one.
+canonical URLs and excerpts. The answer must give one of two things. Either the
+rule where the caller composes the call: words beyond the subject re-aim the
+search rather than refine it. Or the match where the answer arrives, so that a
+query whose subject contributed least shows as one.
 
 The second answers it. Every search result names the query words the index
-carried and the field each matched in. The answer says once that page titles and
-section paths are all there is to match.
+contained and the field each matched in. The answer says once that page titles
+and section paths are all there is to match.
 
 ## From
 

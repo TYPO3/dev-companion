@@ -8,8 +8,9 @@ status: open
 # D-ANS-087 — The project answer stays whole because a call is what costs
 
 **`typo3_project_describe` still answers everything it knows in one call rather
-than lets the caller select parts.** A session pays per call. So what a
-selection saves is bytes nobody pays for, and what it risks is a second context.
+than lets the caller select parts.** A session spends one context per call. So
+what a selection saves is bytes nobody spends a context on, and what it risks is
+a second context.
 
 ## Evidence
 
@@ -45,7 +46,7 @@ recorded answers `bin/cli tools:measure` reads.
   also the honest shape. An orientation answer has topics, and a caller who asks
   for one of them knows which.
   `todo/open/2026-08-19-014500-weigh-the-scope-answer-against-what-a-caller-asks-it-for.md`
-  carries it.
+  has it.
 - **No measurement here covers a client's context window.** The measurement
   covers bytes and the call model. Whether any client truncates this answer is
   unknown, and it is the first thing that would reopen this.

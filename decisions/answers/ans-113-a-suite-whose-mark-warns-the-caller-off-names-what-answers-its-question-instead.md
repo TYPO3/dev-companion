@@ -9,7 +9,7 @@ coveredBy:
 
 # D-ANS-113 — A suite whose mark warns the caller off names what answers its question instead
 
-**A suite this server marks `runs: git` carries the way to the same answer that
+**A suite this server marks `runs: git` has the way to the same answer that
 leaves the checkout alone.**
 
 `checkGruntClean` is the only suite that answers whether the committed
@@ -36,7 +36,7 @@ and each invented the same replacement.
   branch, `-s build` inside it, then a token-level diff of the minified file
   against the branch's committed version.
 - Read on 2026-08-26 in `knowledge/test-suite-hints.json` as it stands. The
-  `checkGruntClean` entry carries `runs: git`. Its `whenToUse` ends "Run it in a
+  `checkGruntClean` entry has `runs: git`. Its `whenToUse` ends "Run it in a
   checkout whose index you can throw away, and not in one holding work of your
   own. A git worktree is not the way out". Nothing in that entry and nothing in
   `invocation.notes` names another way to the answer.
@@ -49,7 +49,7 @@ and each invented the same replacement.
   `checkGruntClean` came back on a change it does answer for, and the caveat
   stopped a run that would have staged somebody's working tree.
 - A read of `.checkouts/` on 2026-08-26 settled the feedback's second half.
-  `Build/Scripts/runTests.sh` carries `PHP_VERSION="8.5"` on main and
+  `Build/Scripts/runTests.sh` has `PHP_VERSION="8.5"` on main and
   `PHP_VERSION="8.2"` on 13.4 and on 14.3. Main's `composer.json` has required
   `^8.5` since `195d480f44` of 2026-07-16. That is 187 commits behind main,
   which is the distance the report gives for the base it ran from. The pre-raise
@@ -67,7 +67,7 @@ and each invented the same replacement.
 - Taken on rather than closed on the spot. What the document says about the core
   needs a check in `.checkouts/`. The run that judged this has read nothing
   about how `-s build` behaves from a worktree beyond one report.
-- The two feedback are one gap, so one card carries both.
+- The two feedback are one gap, so one card has both.
   `feedback/2026-08-25-110635` names `feedback/2026-08-24-205223` itself and
   reports the same replacement from another task. So the document covers the
   check of a committed artifact and the rebuild of one. The commit that writes

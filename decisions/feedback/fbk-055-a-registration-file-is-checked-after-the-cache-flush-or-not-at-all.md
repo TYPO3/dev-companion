@@ -45,8 +45,8 @@ that had already been rebuilt.**
 - **The identifier half is the first step and stands on its own.** `parent`,
   `iconIdentifier` and the labels domain each fail when a user opens the module
   and never on a read of the file. Each resolves against the installation this
-  server already asks. The feedback names it as the cheap half and it is what
-  the card carries.
+  server already asks. The feedback names it as the easy half and it is what the
+  card has.
 - The hints stay the first line and the tool is the second. A statement about
   what a key resolves to reaches a session that has not written the file; a
   check reaches one that has.

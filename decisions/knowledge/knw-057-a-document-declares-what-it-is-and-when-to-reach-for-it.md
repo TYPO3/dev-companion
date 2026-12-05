@@ -33,13 +33,12 @@ somebody remembered to write.
   expands it is prose somebody wrote by hand, which is the failure `D-KNW-008`
   named. A cell nothing routes to is in reach only by a guess at its words.
 - The relationship is already modelled once. Every entry in
-  `knowledge/catalog/reference/entries.json` carries a `hint` naming the
-  convention it is a worked example of, and `typo3_reference_list` answers with
-  it.
+  `knowledge/catalog/reference/entries.json` has a `hint` naming the convention
+  it is a worked example of, and `typo3_reference_list` answers with it.
 - A search of its body cannot find what a document is for. Eight realistic
   queries all reach the new PHPUnit document, and the lexical match decides
   which section they land on. "set up tests for my extension" lands on the
-  database credentials rather than on the file it exists to hand over.
+  database credentials rather than on the file it exists to give.
 - The corpus already declares metadata this way. A requirement, a decision and a
   todo each say at the top of the file what they are.
 
@@ -57,11 +56,11 @@ somebody remembered to write.
 - `typo3_hint_lookup` names the documents whose front matter lists the hint it
   returns. So the document declares the link once, rather than every hint that
   wants it.
-- `Documents` strips the front matter before it searches or hands over a
-  section. It describes the document rather than answers a query. Left in the
-  corpus, it matches words about a page instead of words in it.
+- `Documents` strips the front matter before it searches or returns a section.
+  It describes the document rather than answers a query. Left in the corpus, it
+  matches words about a page instead of words in it.
 - `symfony/yaml` parses it rather than a regex per key, unlike the requirement
-  and decision front matter. A description is a sentence and a sentence carries
+  and decision front matter. A description is a sentence and a sentence has
   colons.
 
 ## Assumed
@@ -74,9 +73,9 @@ somebody remembered to write.
 
 ## Wrong if
 
-- A card promises something its body does not carry, which no assertion can see.
+- A card promises something its body does not have, which no assertion can see.
 - The front matter reaches a caller as part of a section, or as part of a file a
-  section hands over.
+  section returns.
 - A document lists a hint that does not exist. Or a subject grows a document
   that no hint names and that is in reach only by a guess at its words.
 - A fourth field arrives that repeats what the coverage row or the directory

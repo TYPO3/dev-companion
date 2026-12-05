@@ -30,13 +30,13 @@ it is true wherever anybody writes TYPO3.
   `extension-asset-build`, `extension-static-analysis`, `sitepackage-layout`,
   `sitepackage-initial-content`, `installation-upgrade`, `site-sets`. Each is a
   judgement about a statement rather than a mechanical edit, which is why the
-  queue carries them rather than this commit.
+  queue has them rather than this commit.
 
 ## Decided
 
 - The pairs stay two hints, one subject each. A merge into one hint whose
-  statements carry a scope would cost each half its `appliesTo`, its `checks`
-  and its title. Those are the three things that make it findable. The corpus
+  statements have a scope would cost each half its `appliesTo`, its `checks` and
+  its title. Those are the three things that make it findable. The corpus
   already draws the line with a split. What the field adds is not the split but
   the declaration.
 - The label is symmetric and the rule is one. A declared scope gets a name where

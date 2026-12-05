@@ -6,29 +6,29 @@
 *Find a patch under review*
 
 Whether a TYPO3 core patch already exists and what state its review is in, read
-from review.typo3.org. A clone carries what landed and says nothing about what
-is open. So this tool asks the review server rather than a checkout. Six ways
-in, one per call. issue with a Forge number searches every commit message for
-it. change with a Change-Id or a change number, or commit with a hash out of a
+from review.typo3.org. A clone has what landed and says nothing about what is
+open. So this tool asks the review server rather than a checkout. Six ways in,
+one per call. issue with a Forge number searches every commit message for it.
+change with a Change-Id or a change number, or commit with a hash out of a
 checkout, reads that one change. query and path search by words in the commit
 message and by repository path, and open narrows both to what is still under
 review. backlog enumerates the open changes, oldest pushed or longest untouched,
 narrowed by size, vote state, whether they still merge, branch, date and person.
-Every change carries its identity, status, current patch set, size, age and
-label state. One read by name adds its owner, message and paths, votes,
-comments, relation chain and its Change-Id siblings. Each link of the chain
-carries its owner and its label state. Where Verified rejects a patch set, the
-answer names the core-ci jobs that failed it, each with its public log. It adds
-the Forge issues its trailers name, the other changes its review log names, and
-whether it carries conflict markers. Four of those decide what a session does
-and no checkout has them. chain, with chainedAt for the patch set each link sits
-on. mergeable, which predicts the conflict before the fetch. fetch.ref, which
-git fetch takes as it stands. And the commit message body. path is the way in
-for "does somebody already work on this file" and for "has anybody attempted
-this before". The earlier attempt comes back whatever its name was. You read the
-diff itself in a checkout: fetch.ref gets you there, and files says how much of
-the file list to carry. An empty answer says whether it means an absence, since
-a private change is invisible to an anonymous read. issue, query, path and a
+Every change gives its identity, status, current patch set, size, age and label
+state. One read by name adds its owner, message and paths, votes, comments,
+relation chain and its Change-Id siblings. Each link of the chain gives its
+owner and its label state. Where Verified rejects a patch set, the answer names
+the core-ci jobs that failed it, each with its public log. It adds the Forge
+issues its trailers name, the other changes its review log names, and whether it
+contains conflict markers. Four of those decide what a session does and no
+checkout has them. chain, with chainedAt for the patch set each link sits on.
+mergeable, which predicts the conflict before the fetch. fetch.ref, which git
+fetch takes as it stands. And the commit message body. path is the way in for
+"does somebody already work on this file" and for "has anybody attempted this
+before". The earlier attempt comes back whatever its name was. You read the diff
+itself in a checkout: fetch.ref gets you there, and files says how much of the
+file list to return. An empty answer says whether it means an absence, since a
+private change is invisible to an anonymous read. issue, query, path and a
 backlog without a person or a vote filter read Forger first, the index of
 review.typo3.org. Where Forger does not answer, they read the review server. A
 change read by name always comes from the review server. source names the host
@@ -53,8 +53,8 @@ Takes
     # message names it, which is where Resolves: and Related: put it. Not with
     # change, commit, query, path or backlog.
     issue: integer  # optional
-    # One change to read, by the Change-Id its commit message carries or by the
-    # change number a review URL ends with. For example
+    # One change to read, by the Change-Id in its commit message or by the change
+    # number a review URL ends with. For example
     # "I0f4c5b9a3e2d1c7b8a6f5e4d3c2b1a0f9e8d7c6b" or "89011". Prefer the Change-Id
     # where the commit is in front of you. It is part of the patch and it survives
     # an amend. A bare change number looks like a Forge issue number, and a
@@ -94,14 +94,14 @@ Takes
     # path; issue, change and commit ignore it.
     open: boolean  # optional
     # One of: auto, none, stat, full. How much of the file list a change read by
-    # name carries. "auto", the default, prints a line per file up to 40 of them,
+    # name returns. "auto", the default, prints a line per file up to 40 of them,
     # and beyond that a count with the top-level directories. 40 is the ninetieth
     # percentile of an open core change. So an ordinary patch keeps its list, and a
     # refactor of 137 files does not spend the answer on one. "stat" is that count
     # whatever the size, and "full" the whole list whatever the size. "none" leaves
     # it out, which is what a caller with the fetch ref in hand and git diff next
-    # wants. The data half carries the same cut as the text, and fileStat carries
-    # the count and the directories. The hunks are in none of them: the ref is what
+    # wants. The data half has the same cut as the text, and fileStat gives the
+    # count and the directories. The hunks are in none of them: the ref is what
     # reads content. Narrows change and commit; every other way in ignores it.
     files: string  # optional
     # One of: none, people, all. The review log of a change: every message its patch
@@ -112,7 +112,7 @@ Takes
     # is 57.9 KB against 14.3 KB on a change with 21 patch sets. "people" drops what
     # a service user wrote — 20 of 46 messages on that change, every one a CI
     # pipeline report. "all" keeps them. The answer says how many it dropped, and
-    # whether the current patch set carries git conflict markers, whichever you ask
+    # whether the current patch set contains git conflict markers, whichever you ask
     # for. Narrows change and commit; every other way in ignores it.
     messages: string  # optional
     # One of: oldest, stale. Enumerate the open changes of the TYPO3 core instead of
@@ -136,9 +136,9 @@ Takes
     # negativeVotes false this is "almost ready": somebody is for it and nobody
     # against.
     minCodeReview: integer  # optional
-    # Whether changes that carry a Code-Review-1 or a Verified-1 are in the answer.
-    # True, the default, keeps them. False drops both — a reviewer who objects and
-    # a pipeline that fails, the two reasons a change is not one to pick up now.
+    # Whether changes with a Code-Review-1 or a Verified-1 are in the answer. True,
+    # the default, keeps them. False drops both — a reviewer who objects and a
+    # pipeline that fails, the two reasons a change is not one to pick up now.
     negativeVotes: boolean  # optional
     # True answers only the changes that still merge into their target branch. It is
     # the review server's own last computation and not a merge run now. So it says
@@ -187,7 +187,7 @@ Takes
     # is one answer whatever this says.
     limit: integer  # optional
 
-The call carries exactly one of these sets of arguments:
+The call has exactly one of these sets of arguments:
 
 - ``issue``
 - ``change``
@@ -204,8 +204,8 @@ Answers with
     # One of: answered, empty, unavailable.
     status: string
     # The host the answer came from: https://forger.typo3.com, the index of the
-    # review server, or https://review.typo3.org itself. A change from Forger
-    # carries no commit and no address of its owner. Read it by name for both.
+    # review server, or https://review.typo3.org itself. A change from Forger has no
+    # commit and no address of its owner. Read it by name for both.
     source: string
     # The Gerrit query that answered this, so you can ask the same question again by
     # hand.
@@ -217,9 +217,9 @@ Answers with
     changes:
       - # Change number, the digits its review URL ends with.
         number: integer  # optional
-        # The Change-Id its commit message carries, empty where the server named
-        # none. It survives an amend and a rebase onto another branch, so it is what
-        # to compare the commit in front of you with. Changes that share one are the
+        # The Change-Id in its commit message, empty where the server named none. It
+        # survives an amend and a rebase onto another branch, so it is what to
+        # compare the commit in front of you with. Changes that share one are the
         # same patch on more than one branch, and change with this id reads all of
         # them.
         changeId: string  # optional
@@ -253,7 +253,7 @@ Answers with
           # agree, the change is the requester's own, and the checkout skill's rule
           # about an absent author's decisions has nothing to protect.
           email: string
-          # The review server's own account id, which every row carries.
+          # The review server's own account id, which every row has.
           accountId: integer
         # When the change last moved.
         updated: string  # optional
@@ -326,7 +326,7 @@ Answers with
         # broken rather than merely unreviewed, and nothing else in this answer says
         # so. A change created with the web Cherry pick action or rebased through it
         # can land this way. Its status, votes, comment count and subject all read
-        # as a fresh patch set. Empty means the current patch set carries none; a
+        # as a fresh patch set. Empty means the current patch set contains none; a
         # report on an earlier one is history and is not here. Null means the call
         # did not read the review log, which is a search and an enumeration.
         conflicts: [string] or null  # optional
@@ -411,21 +411,21 @@ Answers with
               # the API answers 401 for the same trace. The failing test names are
               # in it.
               log: string
-        # How many comments the change carries, which the review server states
-        # whether or not the call read them.
+        # How many comments the change has, which the review server states whether
+        # or not the call read them.
         commentCount: integer  # optional
         # How many of the threads those comments form are open, which the review
         # server states whether or not the call read them. It counts threads and not
         # comments, so it is smaller than the number of comments with the flag
         # wherever somebody replied. It is the flag as each thread's last writer
         # left it rather than a count of unanswered questions. On a change to pick
-        # up it is the work still owed to the last reviewer.
+        # up it is the work the last reviewer still waits for.
         unresolvedCommentCount: integer  # optional
         # The comments on the change, oldest first, each with the thread it is in
-        # and what that thread stands at. Empty means it carries none. Null means
-        # the call did not read them. A search asks for none, and a change lookup
-        # whose comment call did not answer says so here rather than with an empty
-        # list. Compare it with commentCount.
+        # and the state of that thread. Empty means it has none. Null means the call
+        # did not read them. A search asks for none, and a change lookup whose
+        # comment call did not answer says so here rather than with an empty list.
+        # Compare it with commentCount.
         comments:  # optional
           - # What the inReplyTo of a reply names.
             id: string
@@ -448,13 +448,13 @@ Answers with
             inReplyTo: string or null
             # The id of the comment this thread starts with, which is this comment's
             # own id where it starts one. Comments with the same one are one thread,
-            # and they stand in the order their writers wrote them.
+            # and they appear in the order their writers wrote them.
             thread: string
             # Whether the thread this comment sits in is open: the unresolved flag
             # on that thread's last comment. Gerrit stores a thread's state there
             # and counts the open ones as unresolvedCommentCount, so every comment
-            # in a thread carries the same value here. It is a flag somebody set
-            # rather than a judgement that the question has an answer.
+            # in a thread has the same value here. It is a flag somebody set rather
+            # than a judgement that the question has an answer.
             threadUnresolved: boolean
             # The comment as its writer wrote it.
             message: string
@@ -491,9 +491,9 @@ Answers with
             # is stacked on it, below is what it stands on, this is the change
             # itself. Empty where the chain does not contain the change.
             place: string
-            # Who owns the entry. A chain can mix owners, and the checkout skill's
-            # rule applies per link. Null where the read of the links did not
-            # answer.
+            # Who is the owner of the entry. A chain can mix owners, and the
+            # checkout skill's rule applies per link. Null where the read of the
+            # links did not answer.
             owner:
               # Empty where the call read the account id alone, which is a search.
               name: string
@@ -503,7 +503,7 @@ Answers with
               # skill's rule about an absent author's decisions has nothing to
               # protect.
               email: string
-              # The review server's own account id, which every row carries.
+              # The review server's own account id, which every row has.
               accountId: integer
             # What the entry's labels stand at for its current patch set, votes
             # null. Which links are red is here without a read of each. Null where
@@ -601,7 +601,7 @@ Answers with
             status: string
             # Where a person reads it.
             url: string
-            # resolves where the message carries Resolves:, related where it carries
+            # resolves where the message has Resolves:, related where it has
             # Related:. The two are different claims: what the patch closes, and
             # what it touches.
             trailer: string
@@ -610,10 +610,9 @@ Answers with
         # branches the patch belongs on, written before it went to any of them. The
         # pushed half is the changes above that share a Change-Id, one per branch
         # and each with its own status. A branch named here with no change that
-        # targets it is a backport nobody has pushed. Empty means the message
-        # carries no such trailer, which every change outside the core project is.
-        # Null means the call did not read the message, which is a search by words
-        # or path.
+        # targets it is a backport nobody has pushed. Empty means the message has no
+        # such trailer, which every change outside the core project is. Null means
+        # the call did not read the message, which is a search by words or path.
         releases: [string] or null  # optional
         # The review log, oldest first, where messages asked for it. Null otherwise,
         # which is the default and every hit a search answers.
@@ -625,9 +624,9 @@ Answers with
             # Whether a service user wrote it, read off the account rather than off
             # its name. On the core project that is the CI with a pipeline report.
             bot: boolean
-            # The message as it stands. The upload of a patch set carries the votes
-            # it dropped and the copy condition that dropped them, and nothing else
-            # writes that down.
+            # The message as it stands. The message of a patch set upload names the
+            # votes it dropped and the copy condition that dropped them, and nothing
+            # else writes that down.
             message: string
         # How many of the log a service user wrote, which messages: "people" is what
         # drops. Answered whichever value messages has. A log full of pipeline
@@ -644,7 +643,7 @@ Answers with
       # moved.
       order: string
       # How many changes the filters matched and this answer sorted, of which
-      # changes above carries at most limit. Where the two differ this is a page,
+      # changes above returns at most limit. Where the two differ this is a page,
       # and what reaches the rest of it is a narrower filter rather than a larger
       # limit.
       read: integer
@@ -677,7 +676,7 @@ Answers with
       # Where this server read the calendar, so you can read it again rather than
       # trust it.
       source: string
-      # The day of that read. This list cannot carry a branch released since. A
+      # The day of that read. This list cannot contain a branch released since. A
       # change above that targets a branch absent here is either that or a line out
       # of regular support.
       readAt: string
@@ -704,7 +703,7 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
 Answered
@@ -774,7 +773,7 @@ Called with:
                     "readAt": "2026-08-05"
                 },
                 "indistinguishable": "This server reads https://review.typo3.org without credentials, so a change that is private or work in progress is invisible to it. Such a change answers exactly like a path nothing touches, so this is either \"nobody is working on it\" or \"nobody an anonymous reader may see is\", and nothing here separates them. What is matched is the paths a change touches, so a fix for this file that landed elsewhere is not in the answer either.",
-                "readAt": "2026-12-05T14:45:26Z",
+                "readAt": "2026-12-05T20:26:39Z",
                 "unavailable": null,
                 "owed": []
             }
@@ -915,15 +914,15 @@ Called with:
 
             The issues above are what the commit message names, and a status there is the issue's own rather than this change's. Pass one to `typo3_forge_lookup` as `issue` to read it whole, which is where a maintainer said why something was closed or reassigned.
 
-            A heading above is what its thread stands at: the `unresolved` flag on the last comment in it, which is where Gerrit keeps a thread's state and what it counts beside the change. The flag on one comment is its own writer's, and the data half carries both. Neither is a judgement that a question was answered: a resolved thread can still contain one, and an unresolved thread can carry the reply that settled it. Which of them this review would otherwise make a second time is yours to read.
+            A heading above is what its thread stands at: the `unresolved` flag on the last comment in it, which is where Gerrit keeps a thread's state and what it counts beside the change. The flag on one comment is its own writer's, and the data half has both. Neither is a judgement that a question was answered: a resolved thread can still contain one, and an unresolved thread can contain the reply that settled it. Which of them this review would otherwise make a second time is yours to read.
 
             A vote a later patch set dropped is absent here rather than zero, and the copy condition that dropped it is written in the review log alone — ask again with `messages: "people"` where a label stands at nothing and you need to know whether it ever stood elsewhere.
 
-            More than one change above carries the same Change-Id. That is what a backport keeps, so they are one patch on the branches each of them names. Gerrit relates them by nothing else, and the state of one says nothing about the state of the other.
+            More than one change above has the same Change-Id. That is what a backport keeps, so they are one patch on the branches each of them names. Gerrit relates them by nothing else, and the state of one says nothing about the state of the other.
 
-            A `Releases:` line is the author's claim about which branches the patch belongs on, written before it went to any of them. What was pushed is the changes above sharing a Change-Id, one per branch and each with a status of its own — so a branch the trailer names with no change targeting it is a backport nobody has pushed, and a merged change is on its branch whatever the trailer says. Which release carries it is neither: that is the first release cut from the branch after the change merged, which this server does not read.
+            A `Releases:` line is the author's claim about which branches the patch belongs on, written before it went to any of them. What was pushed is the changes above sharing a Change-Id, one per branch and each with a status of its own — so a branch the trailer names with no change targeting it is a backport nobody has pushed, and a merged change is on its branch whatever the trailer says. Which release contains it is neither: that is the first release cut from the branch after the change merged, which this server does not read.
 
-            The branches that take a patch today, whichever one the change above targets: main is the development line, which every core change is written against first; 14.3 is in regular support until 2029-06-30; 13.4 is in regular support until 2027-12-31. Read from https://get.typo3.org/api/v1/major/ on 2026-08-05; a core clone carries no such list, since "git branch -r" reaches back to TYPO3_3-6 and says nothing about which of those is still maintained. Which of these a change belongs on is the author's claim rather than a consequence of the list — `typo3_commit_message_guide` with `workflow="core"` is what reads a `Releases:` trailer against them.
+            The branches that take a patch today, whichever one the change above targets: main is the development line, which every core change is written against first; 14.3 is in regular support until 2029-06-30; 13.4 is in regular support until 2027-12-31. Read from https://get.typo3.org/api/v1/major/ on 2026-08-05; a core clone has no such list, since "git branch -r" reaches back to TYPO3_3-6 and says nothing about which of those is still maintained. Which of these a change belongs on is the author's claim rather than a consequence of the list — `typo3_commit_message_guide` with `workflow="core"` is what reads a `Releases:` trailer against them.
 
             Compare the commit with `git rev-parse HEAD` in the checkout. Where the two differ, the checkout is not the revision under review, and a review says which of the two it read.
 
@@ -1447,13 +1446,13 @@ Called with:
                     "readAt": "2026-08-05"
                 },
                 "indistinguishable": null,
-                "readAt": "2026-12-05T14:45:26Z",
+                "readAt": "2026-12-05T20:26:39Z",
                 "unavailable": null,
                 "owed": [
                     "The paths above are what the current patch set touches, and they are the argument the work after this takes: `typo3_hint_lookup` for the conventions of each subsystem in the list, `typo3_test_run_guide` for the suites that can fail on them. What is not here is the diff — the hunks are what a fetch is for, and a shortlist is triaged without fetching anything.",
                     "The issues above are what the commit message names, and a status there is the issue's own rather than this change's. Pass one to `typo3_forge_lookup` as `issue` to read it whole, which is where a maintainer said why something was closed or reassigned.",
                     "A vote a later patch set dropped is absent here rather than zero, and the copy condition that dropped it is written in the review log alone — ask again with `messages: \"people\"` where a label stands at nothing and you need to know whether it ever stood elsewhere.",
-                    "A `Releases:` line is the author's claim about which branches the patch belongs on, written before it went to any of them. What was pushed is the changes above sharing a Change-Id, one per branch and each with a status of its own — so a branch the trailer names with no change targeting it is a backport nobody has pushed, and a merged change is on its branch whatever the trailer says. Which release carries it is neither: that is the first release cut from the branch after the change merged, which this server does not read.",
+                    "A `Releases:` line is the author's claim about which branches the patch belongs on, written before it went to any of them. What was pushed is the changes above sharing a Change-Id, one per branch and each with a status of its own — so a branch the trailer names with no change targeting it is a backport nobody has pushed, and a merged change is on its branch whatever the trailer says. Which release contains it is neither: that is the first release cut from the branch after the change merged, which this server does not read.",
                     "Which of these a change belongs on is the author's claim rather than a consequence of the list — `typo3_commit_message_guide` with `workflow=\"core\"` is what reads a `Releases:` trailer against them.",
                     "Compare the commit with `git rev-parse HEAD` in the checkout. Where the two differ, the checkout is not the revision under review, and a review says which of the two it read.",
                     "The fetch goes to the review server rather than to `origin`: a core clone fetches from the GitHub mirror, where `refs/changes/…` does not exist. `git switch --detach FETCH_HEAD` is what puts the checkout on the patch set afterwards.",
@@ -1578,13 +1577,13 @@ Called with:
 
             An entry chained at an earlier patch set than it stands at now has moved on since the stack was built on it. Read it by its number rather than acting on the patch set the chain names.
 
-            A heading above is what its thread stands at: the `unresolved` flag on the last comment in it, which is where Gerrit keeps a thread's state and what it counts beside the change. The flag on one comment is its own writer's, and the data half carries both. Neither is a judgement that a question was answered: a resolved thread can still contain one, and an unresolved thread can carry the reply that settled it. Which of them this review would otherwise make a second time is yours to read.
+            A heading above is what its thread stands at: the `unresolved` flag on the last comment in it, which is where Gerrit keeps a thread's state and what it counts beside the change. The flag on one comment is its own writer's, and the data half has both. Neither is a judgement that a question was answered: a resolved thread can still contain one, and an unresolved thread can contain the reply that settled it. Which of them this review would otherwise make a second time is yours to read.
 
             A vote a later patch set dropped is absent here rather than zero, and the copy condition that dropped it is written in the review log alone — ask again with `messages: "people"` where a label stands at nothing and you need to know whether it ever stood elsewhere.
 
-            A `Releases:` line is the author's claim about which branches the patch belongs on, written before it went to any of them. What was pushed is the changes above sharing a Change-Id, one per branch and each with a status of its own — so a branch the trailer names with no change targeting it is a backport nobody has pushed, and a merged change is on its branch whatever the trailer says. Which release carries it is neither: that is the first release cut from the branch after the change merged, which this server does not read.
+            A `Releases:` line is the author's claim about which branches the patch belongs on, written before it went to any of them. What was pushed is the changes above sharing a Change-Id, one per branch and each with a status of its own — so a branch the trailer names with no change targeting it is a backport nobody has pushed, and a merged change is on its branch whatever the trailer says. Which release contains it is neither: that is the first release cut from the branch after the change merged, which this server does not read.
 
-            The branches that take a patch today, whichever one the change above targets: main is the development line, which every core change is written against first; 14.3 is in regular support until 2029-06-30; 13.4 is in regular support until 2027-12-31. Read from https://get.typo3.org/api/v1/major/ on 2026-08-05; a core clone carries no such list, since "git branch -r" reaches back to TYPO3_3-6 and says nothing about which of those is still maintained. Which of these a change belongs on is the author's claim rather than a consequence of the list — `typo3_commit_message_guide` with `workflow="core"` is what reads a `Releases:` trailer against them.
+            The branches that take a patch today, whichever one the change above targets: main is the development line, which every core change is written against first; 14.3 is in regular support until 2029-06-30; 13.4 is in regular support until 2027-12-31. Read from https://get.typo3.org/api/v1/major/ on 2026-08-05; a core clone has no such list, since "git branch -r" reaches back to TYPO3_3-6 and says nothing about which of those is still maintained. Which of these a change belongs on is the author's claim rather than a consequence of the list — `typo3_commit_message_guide` with `workflow="core"` is what reads a `Releases:` trailer against them.
 
             Compare the commit with `git rev-parse HEAD` in the checkout. Where the two differ, the checkout is not the revision under review, and a review says which of the two it read.
 
@@ -2323,12 +2322,12 @@ Called with:
                     "readAt": "2026-08-05"
                 },
                 "indistinguishable": null,
-                "readAt": "2026-12-05T14:45:26Z",
+                "readAt": "2026-12-05T20:26:40Z",
                 "unavailable": null,
                 "owed": [
                     "The issues above are what the commit message names, and a status there is the issue's own rather than this change's. Pass one to `typo3_forge_lookup` as `issue` to read it whole, which is where a maintainer said why something was closed or reassigned.",
                     "A vote a later patch set dropped is absent here rather than zero, and the copy condition that dropped it is written in the review log alone — ask again with `messages: \"people\"` where a label stands at nothing and you need to know whether it ever stood elsewhere.",
-                    "A `Releases:` line is the author's claim about which branches the patch belongs on, written before it went to any of them. What was pushed is the changes above sharing a Change-Id, one per branch and each with a status of its own — so a branch the trailer names with no change targeting it is a backport nobody has pushed, and a merged change is on its branch whatever the trailer says. Which release carries it is neither: that is the first release cut from the branch after the change merged, which this server does not read.",
+                    "A `Releases:` line is the author's claim about which branches the patch belongs on, written before it went to any of them. What was pushed is the changes above sharing a Change-Id, one per branch and each with a status of its own — so a branch the trailer names with no change targeting it is a backport nobody has pushed, and a merged change is on its branch whatever the trailer says. Which release contains it is neither: that is the first release cut from the branch after the change merged, which this server does not read.",
                     "Which of these a change belongs on is the author's claim rather than a consequence of the list — `typo3_commit_message_guide` with `workflow=\"core\"` is what reads a `Releases:` trailer against them.",
                     "Compare the commit with `git rev-parse HEAD` in the checkout. Where the two differ, the checkout is not the revision under review, and a review says which of the two it read.",
                     "The fetch goes to the review server rather than to `origin`: a core clone fetches from the GitHub mirror, where `refs/changes/…` does not exist. `git switch --detach FETCH_HEAD` is what puts the checkout on the patch set afterwards.",
@@ -2396,7 +2395,7 @@ Called with:
             Verified: needs a vote
             Code-Review: needs a vote
 
-            The branches that take a patch today, whichever one the change above targets: main is the development line, which every core change is written against first; 14.3 is in regular support until 2029-06-30; 13.4 is in regular support until 2027-12-31. Read from https://get.typo3.org/api/v1/major/ on 2026-08-05; a core clone carries no such list, since "git branch -r" reaches back to TYPO3_3-6 and says nothing about which of those is still maintained. Which of these a change belongs on is the author's claim rather than a consequence of the list — `typo3_commit_message_guide` with `workflow="core"` is what reads a `Releases:` trailer against them.
+            The branches that take a patch today, whichever one the change above targets: main is the development line, which every core change is written against first; 14.3 is in regular support until 2029-06-30; 13.4 is in regular support until 2027-12-31. Read from https://get.typo3.org/api/v1/major/ on 2026-08-05; a core clone has no such list, since "git branch -r" reaches back to TYPO3_3-6 and says nothing about which of those is still maintained. Which of these a change belongs on is the author's claim rather than a consequence of the list — `typo3_commit_message_guide` with `workflow="core"` is what reads a `Releases:` trailer against them.
 
             The fetch goes to the review server rather than to `origin`: a core clone fetches from the GitHub mirror, where `refs/changes/…` does not exist. `git switch --detach FETCH_HEAD` is what puts the checkout on the patch set afterwards.
 
@@ -2602,7 +2601,7 @@ Called with:
                     "readAt": "2026-08-05"
                 },
                 "indistinguishable": null,
-                "readAt": "2026-12-05T14:45:27Z",
+                "readAt": "2026-12-05T20:26:40Z",
                 "unavailable": null,
                 "owed": [
                     "Age is a candidate and never a finding. The oldest changes are regularly the largest and the ones that no longer merge, so maxSize and mergeable are what turn this order into a shortlist — and what a change is actually waiting on is read by passing its number back as change, which answers the votes with their voters and the comments with their threads.",

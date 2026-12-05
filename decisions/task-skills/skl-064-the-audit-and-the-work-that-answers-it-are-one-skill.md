@@ -28,13 +28,13 @@ save.
   for 162. The new review skill's own list of its five section headings came out
   for 44. That left the twelve at 3408 and the entry at 350. Publishing one
   skill put the listing at 3759 and both at 3966.
-- `typo3-core-patch-checkout` stayed as it was, deliberately, though it carries
-  the third clause. `D-SKL-026`'s **Since then** records a session that no
-  longer activated it after the last cut of that clause. The requests it lists
-  are what went back in.
+- `typo3-core-patch-checkout` stayed as it was, deliberately, though it has the
+  third clause. `D-SKL-026`'s **Since then** records a session that no longer
+  activated it after the last cut of that clause. The requests it lists are what
+  went back in.
 - **The gap is structural rather than a wording.** A ratchet set to what twelve
   descriptions cost forbids a thirteenth at any length, and the merge frees 232
-  of the 350 one costs. Merging one pair buys one publication and leaves the
+  of the 350 one costs. Merging one pair gives one publication and leaves the
   next skill at the same wall.
 - The two bodies were already a cycle. The cleanup skill's step 2 invoked the
   audit and its step 13 invoked it again for the re-check. The audit named the
@@ -47,7 +47,7 @@ save.
 ## Decided
 
 - One skill, `typo3-extension-health`. Its name comes from neither half. A
-  domain named by one of its halves sends the other to whichever skill carries a
+  domain named by one of its halves sends the other to whichever skill has a
   word of it. That is the reason the description names both and the reason the
   name names neither.
 - The gate survives as a step rather than as a skill boundary. The report half
@@ -89,4 +89,4 @@ save.
   publication. The question `D-SKL-026` left open, which skills a 200k session
   should see, is the one somebody has to answer.
 - A published skill turns out to have been wrong in a way a baseline run would
-  have shown. That is what `D-SKL-035` buys and what these two did not.
+  have shown. That is what `D-SKL-035` gives and what these two did not.

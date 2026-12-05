@@ -23,7 +23,7 @@ task down. It is how this repository spells the id of the hint it wanted.
   with `content-element` matches nothing and returns 40 hints as the index.
 - The keyword half. `ArchitectureHints::scoreKeywords()` looks for the pattern
   in the query rather than the query in the hint. A pattern of bare words goes
-  through `TermSearch::carries()`, which anchors it at a word boundary. So the
+  through `TermSearch::contains()`, which anchors it at a word boundary. So the
   search looks for the `appliesTo` pattern `content element` verbatim, and a
   hyphen in the query is a miss.
 - The term half. `TermSearch::terms()` splits on `[^\p{L}\p{N}_.-]+`, so a
@@ -51,12 +51,12 @@ task down. It is how this repository spells the id of the hint it wanted.
   is the standing evidence that a wider match trades a miss for a wrong hit
   unless a measurement over the corpus comes first.
 - Not [`D-ANS-006`](ans-006-an-identifier-is-found-however-it-is-spelled.md).
-  That rule is in `LabelSearch::carryingEvery()`. It removes separators so the
+  That rule is in `LabelSearch::matchingEvery()`. It removes separators so the
   search finds an identifier in every spelling, and neither the hint terms nor
   the `appliesTo` patterns go through it.
-- Not the reason for the feedback. The hint the query missed carries no answer
-  to it either — that is
-  [`D-KNW-014`](../knowledge/knw-014-the-record-a-v14-preview-template-is-handed-is-a-subject-this-server-owns.md).
+- Not the reason for the feedback. The hint the query missed has no answer to it
+  either — that is
+  [`D-KNW-014`](../knowledge/knw-014-the-record-a-v14-preview-template-is-handed-is-a-subject-this-server-covers.md).
   This is what the same query would still have cost after that gap closes.
 
 ## Assumed
@@ -68,7 +68,7 @@ task down. It is how this repository spells the id of the hint it wanted.
 ## Wrong if
 
 - The measurement finds the compounds are rare and the wider match moves an
-  answer that was right. Then the corpus side is the cheaper half. The
+  answer that was right. Then the corpus side is the less costly half. The
   `appliesTo` of the hints that name a compound gains the hyphenated spelling,
   and the matcher stays as it is.
 - Splitting on the hyphen costs an identifier. `tt_content`, `list_type` and

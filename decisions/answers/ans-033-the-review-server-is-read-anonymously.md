@@ -23,22 +23,22 @@ shape of the answer and the boundary it stops at.
 - Verified live while building. `issue: 110348` answers with change 95040,
   `[TASK] Deprecate AssetCollector media handling`, MERGED on `main`;
   `change: 89011` resolves to the phpunit raise of 2025-04-09.
-- `issue: 105403` answers **empty**, and the checkout the call came from carries
-  a patch for exactly that issue. That patch went up `%private`, which an
+- `issue: 105403` answers **empty**, and the checkout the call came from has a
+  patch for exactly that issue. That patch went up `%private`, which an
   anonymous read cannot see. The empty answer is therefore about the review
   server rather than about the world. A caller that reads it as "nobody has
   fixed this" took a true statement the wrong way.
 - The second crawler is what showed there should be one. `Manual\Documentation`
-  carried a `curl` block, and this source started as a copy of it before either
-  saw use.
+  had a `curl` block, and this source started as a copy of it before either saw
+  use.
 
 ## Decided
 
 - Anonymous, and read-only. The tool asks for no credential and stores none. So
-  what a reviewer sees, what a private change carries, and every vote and CI
-  result stay outside. `server-scope.json` names those rather than the sentence
-  it carried before, "The server talks to nothing over the network". That had
-  not been true since the manual index arrived.
+  what a reviewer sees, what a private change has, and every vote and CI result
+  stay outside. `server-scope.json` names those rather than the sentence it had
+  before, "The server talks to nothing over the network". That had not been true
+  since the manual index arrived.
 - Three answers, not two. `answered`, `empty` where the server answered and
   knows nothing, and `unavailable` split into `source-not-answering` and
   `source-not-parseable`. A captive portal returns 200 with HTML, and a skip to
@@ -69,11 +69,11 @@ shape of the answer and the boundary it stops at.
 
 - A run reads an empty answer as "no patch exists" and acts on it. The sentence
   is in the tool's own text and in this entry. If a caller still reads it that
-  way, the answer needs to carry the private-change caveat as data rather than
-  as prose.
+  way, the answer needs to have the private-change caveat as data rather than as
+  prose.
 - The review server starts to rate-limit or require a credential for the
   searches this makes. Then the tool answers `source-not-answering` so often
-  that the call buys nothing, which is `D-FBK-027`'s own **Wrong if**.
+  that the call gives nothing, which is `D-FBK-027`'s own **Wrong if**.
 - A second host needs a fetch policy this one cannot express. `Http\Fetch` has
   one timeout pair and one agent for everybody. The first host that needs
   otherwise is where that turns from a policy into an obstacle.
@@ -86,6 +86,6 @@ that exists on the server. Neither half of the answer said which one that is. A
 review of a superseded revision is wrong in every finding after it, and nothing
 let the session notice.
 
-The option that carries it works over the same anonymous path this entry
-settled, verified on three handles with no credential. So the second **Wrong
-if** did not fire. The cost is one option and a larger body.
+The option that has it works over the same anonymous path this entry settled,
+verified on three handles with no credential. So the second **Wrong if** did not
+fire. The cost is one option and a larger body.

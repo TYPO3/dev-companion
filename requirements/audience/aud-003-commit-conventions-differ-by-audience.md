@@ -20,7 +20,7 @@ only. A site or extension repository has its own workflow, and the guide has to
 work there without trailers that mean nothing in it.
 
 What it writes there is what the caller passed. `Resolves:` and `Related:` are
-the trailer names a TYPO3 repository on GitHub carries its own issue numbers in.
+the trailer names a TYPO3 repository on GitHub uses for its own issue numbers.
 So the guide writes an issue the caller hands it out in either workflow. To
 demand no trailer is not to add none, and every sentence that describes the
 project workflow says which of the two it means (`D-GUI-017`).

@@ -21,7 +21,7 @@ different tests, and one file shape hid it.
   implementation. A status list with a refresh action, a carousel with inline
   children. The one recorded forward run, `EXT-04` on 2026-07-30, met all five
   criteria it stood against. It produced six defects none of them measured,
-  which is what a prompt that already contains the answer buys. Five prompts
+  which is what a prompt that already contains the answer gives. Five prompts
   also named one project on one machine, so nobody else could run them.
 
 ## Decided
@@ -58,7 +58,7 @@ commit. `ScenariosTest::everyContractCaseNamesItsTests` fails when a rename
 takes a named test away. What nothing schedules is the read by hand that seven
 of them fall back on where **Tested by** says `untested`. Those are `CORE-04`,
 `CORE-06`, `EXT-01`, `SITE-01`, `SITE-08`, `SKILL-07` and `SKILL-09`. Two of
-those carry weight already. `D-EVI-002` rests on `SKILL-07` read by hand, and
+those have weight already. `D-EVI-002` rests on `SKILL-07` read by hand, and
 `SKILL-09` says in as many words that it is what measures the rest. That residue
 is the todo behind this read, not a correction to this entry.
 
@@ -69,7 +69,7 @@ A cadence reads the residue rather than a count:
 Two of the seven wait on knowledge and on a decision, which the
 session-recurring backlog already brings round. The other five wait on what a
 session does, which no test here reaches. On the first read four stood and
-`SITE-01` did not. The boundary it asks for stands in neither `covers` nor
+`SITE-01` did not. The boundary it asks for is in neither `covers` nor
 `doesNotCover`, which a session queued. Rejected: each proxy tied to a digest of
 the file it replaces. That fires on the better trigger and is a build rather
 than a cadence.

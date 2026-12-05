@@ -7,7 +7,7 @@ status: open
 
 # D-SKL-049 — The gate at the end of a workflow waits for its corrections
 
-**A closing gate that names what a build workflow still owes waits on the three
+**A closing gate that names what a build workflow still needs waits on the three
 corrections its own sightings produced. Whether to write it is the maintainer's
 answer.**
 
@@ -42,7 +42,7 @@ next day, and no session has met any of the corrections yet.
   what this repository runs and records is a repository review
   ([AGENTS.md](../../AGENTS.md)). What was re-read on 2026-08-18 is the section
   itself. Its other four bullets are present, correct and undisputed by the
-  feedback, and the browser bullet now carries both guide ids.
+  feedback, and the browser bullet now has both guide ids.
 - The corpus is one session. `bin/cli feedback:list` on 2026-08-18 reports 13
   open feedback, all of them from `/home/benji/projects/site-demo` and all from
   one build.
@@ -52,15 +52,15 @@ next day, and no session has met any of the corrections yet.
   *because* of it. Its own suggestion names "the order, the obligations, the
   terminal check". So the session that asks for a gate is also the one that says
   what a gate may not cost.
-- The repository already carries both halves of the question.
+- The repository already has both halves of the question.
   [writing-a-skill.rst](../../documentation/contributing/writing-a-skill.rst)
   says judgment keeps a checklist and construction does not.
   [`D-SKL-010`](skl-010-the-assessment-before-a-core-patch-reads-the-issue.md)
-  carries *the rungs read as a checklist and are skipped as one* as its own
-  **Wrong if**. `R-SKL-020` is a terminal stop already in a workflow, for the
-  step that publishes. The skill in question also ships
-  `references/checklist.md`, read before writing code, which
-  `feedback/2026-08-17-212600` calls the most useful document of the build.
+  has *the rungs read as a checklist and are skipped as one* as its own **Wrong
+  if**. `R-SKL-020` is a terminal stop already in a workflow, for the step that
+  publishes. The skill in question also ships `references/checklist.md`, read
+  before writing code, which `feedback/2026-08-17-212600` calls the most useful
+  document of the build.
 
 ## Decided
 
@@ -68,8 +68,8 @@ next day, and no session has met any of the corrections yet.
   was present, correct, delivered into an active skill and read. What the
   feedback names as the gap is the form a workflow has. That is the design as
   the price rather than a gap, a delivery, a routing entry or a wording.
-- **Proposed, so it waits for an answer.** The card carries the question and
-  stays with the feedback, which keeps `D-FBK-017`'s invariant.
+- **Proposed, so it waits for an answer.** The card has the question and stays
+  with the feedback, which keeps `D-FBK-017`'s invariant.
 - **The recommendation is to wait, and this entry names the trigger.**
   `D-SKL-044`'s first **Wrong if** is a session that fetches one id and stops
   with the corrected step in front of it. `D-SKL-045`'s is a session that ships
@@ -77,8 +77,8 @@ next day, and no session has met any of the corrections yet.
   gate's case made on a corrected file.
 - **Rejected: writing the gate now.** It would be the fourth intervention
   against three sightings, three of which landed on 2026-08-18 and none of which
-  a session has met. Afterwards nothing could say which of the four carried a
-  session past the step. The credit for the cheap corrections would go to the
+  a session has met. Afterwards nothing could say which of the four had a
+  session past the step. The credit for the low-cost corrections would go to the
   expensive one or the other way round.
 - **Rejected: an archive on the three corrections.** The pattern claim is the
   half only this file reports. An archive would tell the session that its
@@ -110,7 +110,7 @@ next day, and no session has met any of the corrections yet.
   question.
 - The answer comes back that the maintainer wants the gate. It lands as one
   closing sentence that points at the reference the skill already ships. What
-  waited was then cheaper than the weight this entry gives it.
+  waited was then less costly than the weight this entry gives it.
 - A gate lands later and a session reports that it skipped it as a list. That is
   `D-SKL-010`'s **Wrong if** by way of this entry, and it would make the
   deferral right for a reason this entry does not give.
@@ -129,5 +129,5 @@ gone, and `feedback/2026-08-17-212218` is archived with this answer. The first
 
 `D-SKL-074`'s first **Wrong if** fired on 2026-10-16 and 2026-10-21 and reopened
 the gate for the report half. The maintainer answered with a one-line form
-rather than a closing list. It stands in the report sections of the two skills
-the sessions wrote from, which is the third **Wrong if**'s shape.
+rather than a closing list. It is in the report sections of the two skills the
+sessions wrote from, which is the third **Wrong if**'s shape.

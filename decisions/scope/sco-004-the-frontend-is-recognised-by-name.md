@@ -28,7 +28,7 @@ the second one is one.
 
 - Words are enough here although R-SCO-001 says they are not for `outsideCore`.
   The difference is what a wrong answer costs. A withheld category leaves a
-  caller with a pointer to docs.typo3.org. The wrong direction hands over four
+  caller with a pointer to docs.typo3.org. The wrong direction gives four
   confident instructions to rewrite a theme that works.
 - Naming the categories `Backend CSS` and `Backend TypeScript` is worth the
   churn in every rendered answer. A caller reads a category label on every hit,
@@ -59,7 +59,7 @@ escape. The second asserts the clause in the notice and then calls with it. A
 notice that offers an escape and a notice that apologises for one are the same
 string to everything except a caller who tries it.
 
-`R-SCO-004` carries the withheld categories, and nobody owes a successor
-decision. It names the two categories as the backend interface's. It says the
-answer withholds them with the reason where a task names the frontend, which is
-this entry's statement. The two tests above are among the five that check it.
+`R-SCO-004` has the withheld categories, and nobody needs a successor decision.
+It names the two categories as the backend interface's. It says the answer
+withholds them with the reason where a task names the frontend, which is this
+entry's statement. The two tests above are among the five that check it.

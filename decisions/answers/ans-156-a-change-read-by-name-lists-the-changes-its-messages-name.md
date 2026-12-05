@@ -23,7 +23,7 @@ them was a number in free text.
   `/home/benji/projects/typo3-cms`, `claude-opus-5`. Three lookups, one per
   change, and a fetch of two refs for the diff.
 - **Read on `review.typo3.org` on 2026-09-15.** Changes 95814, 95817 and 95818
-  carry no topic and no hashtag. Their messages name each other by number, and
+  have no topic and no hashtag. Their messages name each other by number, and
   each one's subject is the same line. So the review server has no relation
   between them that the tool could read, and the messages are the only source.
 - **What the tool answers today.** The chain, the Change-Id siblings and the
@@ -45,7 +45,7 @@ them was a number in free text.
 - **Proposed, and waiting on an answer: `against`.** A second change to compare
   the current patch sets with. The answer is the paths that differ, with their
   sizes. One session asked, and it says the fetch it made instead was the right
-  cost. What the call would buy is the verdict before the fetch, in one call
+  cost. What the call would give is the verdict before the fetch, in one call
   instead of three. What it costs is a read per path on the review server and
   the test fixtures for both. The recommendation is to build it after the list
   above has shown whether alternatives recur, and not before.

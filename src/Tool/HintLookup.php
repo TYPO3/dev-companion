@@ -52,7 +52,7 @@ final class HintLookup extends ReadOnlyTool
 
     public static function description(): string
     {
-        return 'Return hints for TYPO3 core paths or task topics, grouped by section. A hint is a convention at the code itself: what to write at a path, which idiom a subsystem uses, what a finding costs. A procedure in steps is typo3_rule_lookup instead. That is the commit message conventions, the changelog entry a change owes, the Gerrit push and amend workflow, the setup of an extension manual. The checklist a change owes, with the hints its paths match beside it, is typo3_task_guide. Where the paths read as a project or third-party extension the hints still come back, because the conventions transfer. The "Backend CSS" and "Backend TypeScript and JavaScript" sections describe the TYPO3 backend interface. The answer withholds them, with the reason, where the task names the frontend. The subjects are ' . implode(', ', Hints::subjects()) . '.';
+        return 'Return hints for TYPO3 core paths or task topics, grouped by section. A hint is a convention at the code itself: what to write at a path, which idiom a subsystem uses, what a finding costs. A procedure in steps is typo3_rule_lookup instead. That is the commit message conventions, the changelog entry a change needs, the Gerrit push and amend workflow, the setup of an extension manual. The checklist a change needs, with the hints its paths match beside it, is typo3_task_guide. Where the paths read as a project or third-party extension the hints still come back, because the conventions transfer. The "Backend CSS" and "Backend TypeScript and JavaScript" sections describe the TYPO3 backend interface. The answer withholds them, with the reason, where the task names the frontend. The subjects are ' . implode(', ', Hints::subjects()) . '.';
     }
 
     public static function inputSchema(): array
@@ -63,10 +63,10 @@ final class HintLookup extends ReadOnlyTool
                 'paths' => ['type' => 'array', 'items' => ['type' => 'string'], 'default' => [], 'description' => 'File paths related to the task, as they are in the repository they belong to. The answer places each on its own, so a core path and an extension path in one call match separately. It labels a statement where it obliges the other one.'],
                 'task' => ['type' => 'string', 'description' => 'Short task description or topic, in English. A symptom is a query this takes as readily as a subject. The search reads a hint by its own statements. A phrase in its index reaches it from the layer that explains the failure rather than the one the failure showed in. Matching is lexical against English text, so another language reaches only the loanwords.'],
                 'id' => ['type' => 'string', 'description' => 'Ask for one hint by its id, for example language-files, instead of a match. Every answer lists the ids it did not return. So you request a subject a query missed by name rather than guess at it in other words.'],
-                'ids' => ['type' => 'array', 'items' => ['type' => 'string'], 'default' => [], 'description' => 'Ask for several hints by their ids in one call, where a brief or a skill names more than one. The answer carries each of them whole, in the order given, together with id where both are passed.'],
-                'targetVersion' => ['type' => 'string', 'description' => 'The TYPO3 version the answer has to be true for, for example "13.4" or "14". The answer leaves out statements that are not true there, those the repository needs for another major it declares included. Defaults to every major this repository declares typo3/cms-core for, or to the installation this server started in where there is no declaration. Where there is neither, nothing filters and every statement carries the versions it is true for.'],
+                'ids' => ['type' => 'array', 'items' => ['type' => 'string'], 'default' => [], 'description' => 'Ask for several hints by their ids in one call, where a brief or a skill names more than one. The answer gives each of them whole, in the order given, together with id where both are passed.'],
+                'targetVersion' => ['type' => 'string', 'description' => 'The TYPO3 version the answer has to be true for, for example "13.4" or "14". The answer leaves out statements that are not true there, those the repository needs for another major it declares included. Defaults to every major this repository declares typo3/cms-core for, or to the installation this server started in where there is no declaration. Where there is neither, nothing filters and every statement names the versions it is true for.'],
                 'limit' => ['type' => 'integer', 'minimum' => 1, 'maximum' => self::MAX_HINTS, 'default' => 6, 'description' => 'Maximum number of hints.'],
-                'availableHints' => ['type' => 'boolean', 'default' => false, 'description' => 'Ask for the index of the ids beside it on a call that names an id. The answer withholds it there by default. A caller who names an id has already chosen, and the list was two thirds of what such an answer carried. A call that matches by paths or task carries it either way, and so does an id that matched nothing.'],
+                'availableHints' => ['type' => 'boolean', 'default' => false, 'description' => 'Ask for the index of the ids beside it on a call that names an id. The answer withholds it there by default. A caller who names an id has already chosen, and the list was two thirds of what such an answer contained. A call that matches by paths or task returns it either way, and so does an id that matched nothing.'],
             ],
         ];
     }
@@ -77,29 +77,29 @@ final class HintLookup extends ReadOnlyTool
             'task' => Schema::nullableString(),
             'paths' => Schema::listOf(Schema::string()),
             'scopes' => Schema::scopes('Which kind of work each path is. Paths of different scope match separately, so a hint that came back for one of them is about that path.'),
-            'targetVersion' => Schema::nullable(['type' => 'integer', 'description' => 'The TYPO3 major this repository runs — stated by the caller, or read from the installation. Null means no version filtered anything and every statement carries its own range. Where the repository serves several majors, targetVersions is what the answer is true for.']),
+            'targetVersion' => Schema::nullable(['type' => 'integer', 'description' => 'The TYPO3 major this repository runs — stated by the caller, or read from the installation. Null means no version filtered anything and every statement names its own range. Where the repository serves several majors, targetVersions is what the answer is true for.']),
             'targetVersions' => Schema::listOf(['type' => 'integer'], 'Every TYPO3 major the answer is true for. One entry is the ordinary case. Several mean this repository declares typo3/cms-core for more than one of them, so the answer keeps a statement that is true on any. Where two statements about the same subject differ, the difference is the constraint the code lives under rather than drift. Empty when no version filtered anything.'),
             'domains' => Schema::listOf(Schema::string(), 'A hint outside these domains comes back only where the task spells out a phrase in its index and no hint inside them claims it. That is how a symptom reaches the layer that explains it.'),
             'withheldCategories' => Schema::listOf(Schema::string(), 'Categories that matched the domains and stay out because the task names the frontend. "Backend CSS" and "Backend TypeScript and JavaScript" describe the TYPO3 backend interface and are wrong advice for what a website renders. See docs.typo3.org for a frontend theme.'),
             'hints' => Schema::listOf(Schema::hintRecord()),
-            'bestCoverage' => Schema::nullable(['type' => 'number', 'description' => 'How much of the task the closest hint above carries, between 0 and 1, where 1 is every word of it. A hint answers on its own from 0.5. Below that it is here because it claims one of the paths you named or a phrase somebody anticipated. That is not the same as an answer to the question. Six well-formed hints that all got in that way read exactly like six that answer you, and this is what tells them apart. Null on a call that named an id, which is not a guess at anybody\'s words.']),
-            'availableHints' => Schema::listOf(Schema::hintReference(), 'The hints that exist in the searched domains, minus the ones above, closest first. What the limit cut stands before what matched too little to return. That order is the matcher\'s, so it contains where a query matched, which is every call except one that names an id. An id that matched nothing lists every id there is, in corpus order. An id that matched carries this empty unless the call asked for it, and availableHintsWithheld says how many stay out.'),
+            'bestCoverage' => Schema::nullable(['type' => 'number', 'description' => 'How much of the task the closest hint above covers, between 0 and 1, where 1 is every word of it. A hint answers on its own from 0.5. Below that it is here because it claims one of the paths you named or a phrase somebody anticipated. That is not the same as an answer to the question. Six well-formed hints that all got in that way read exactly like six that answer you, and this is what tells them apart. Null on a call that named an id, which is not a guess at anybody\'s words.']),
+            'availableHints' => Schema::listOf(Schema::hintReference(), 'The hints that exist in the searched domains, minus the ones above, closest first. What the limit cut stands before what matched too little to return. That order is the matcher\'s, so it contains where a query matched, which is every call except one that names an id. An id that matched nothing lists every id there is, in corpus order. An id that matched leaves this empty unless the call asked for it, and availableHintsWithheld says how many stay out.'),
             'availableHintsWithheld' => ['type' => 'integer', 'description' => 'How many ids beside it stay out of availableHints. Non-zero only on a call that named an id and matched one without a request for the index; pass availableHints true to receive them.'],
             'documents' => Schema::listOf(Schema::object([
                 'uri' => Schema::string(),
                 'hint' => Schema::string('The returned hint this document is the long form of.'),
-            ], ['uri', 'hint']), 'Knowledge documents that declare themselves the long form of a hint above. A hint is the convention in short and the document is the same subject at length. Where it hands over a file it is the file itself.'),
+            ], ['uri', 'hint']), 'Knowledge documents that declare themselves the long form of a hint above. A hint is the convention in short and the document is the same subject at length. Where it gives a file, it is the file itself.'),
         ], ['paths', 'domains', 'withheldCategories', 'scopes', 'hints', 'bestCoverage', 'availableHints', 'availableHintsWithheld', 'documents']);
     }
 
     /**
-     * How much of the query the closest returned hint carries, or null where no
+     * How much of the query the closest returned hint covers, or null where no
      * words took part in the match at all.
      *
      * Read off what the matcher already recorded per hit rather than scored
      * again. `D-ANS-115` put it there for the probe, and this is the same
      * number in the answer. The unmatched words of the query were the other
-     * candidate and are worse. A term weighs by how few hints carry it, so the
+     * candidate and are worse. A term weighs by how few hints contain it, so the
      * rarest unmatched word of a real query was "via".
      *
      * @param array<int, array<string, mixed>> $hints
@@ -136,7 +136,7 @@ final class HintLookup extends ReadOnlyTool
         $targets = Versions::targets($stated);
 
         // Paths of different scope get separate questions, so a statement that
-        // declares whose it is can carry a label against the paths it matched
+        // declares whose it is can get a label against the paths it matched
         // for. Matched together, an extension path would get its answer under
         // the core path's scope.
         $scopes = Scope::ofEach($paths, $task ?? '');
@@ -154,7 +154,7 @@ final class HintLookup extends ReadOnlyTool
         $result = MatchedHints::merged($found);
 
         $lines = [];
-        $owed = [];
+        $due = [];
         if ($outsideCore) {
             $lines[] = Scope::OUTSIDE_CORE_NOTICE . ' The hints below are conventions that may transfer. '
                 . 'typo3_server_scope states the boundary.';
@@ -176,7 +176,7 @@ final class HintLookup extends ReadOnlyTool
                 self::NAME_THE_BACKEND,
             );
             $lines[] = '';
-            $owed[] = self::NAME_THE_BACKEND;
+            $due[] = self::NAME_THE_BACKEND;
         }
         if ($ids !== []) {
             $lines[] = (count($ids) === 1 ? 'Hint requested by id: ' : 'Hints requested by id: ') . implode(', ', $ids);
@@ -217,14 +217,14 @@ final class HintLookup extends ReadOnlyTool
                 $stated ?? ($target === null ? 'your TYPO3 version' : (string) $target),
             );
             $lines[] = sprintf(
-                'The closest of these carries %d%% of your question. Each got here by claiming a path you named or '
+                'The closest of these covers %d%% of your question. Each got here by claiming a path you named or '
                 . 'a phrase this corpus anticipated, rather than by being about what you asked. So these hints '
                 . 'are the nearest subjects and not the answer. %s',
                 (int) round($coverage * 100),
                 $next,
             );
             $lines[] = '';
-            $owed[] = $next;
+            $due[] = $next;
         }
 
         if ($result['matchedHints'] !== []) {
@@ -250,7 +250,7 @@ final class HintLookup extends ReadOnlyTool
                 );
             }
             $lines[] = implode("\n\n", $sectionTexts);
-            $owed = [...$owed, ...MatchedHints::owed($result['matchedHints'], $target)];
+            $due = [...$due, ...MatchedHints::due($result['matchedHints'], $target)];
         } elseif ($result['withheldCategories'] !== []) {
             $lines[] = 'Nothing is left to show: the only domain this task touched is one this server answers for '
                 . 'the backend alone.';
@@ -258,7 +258,7 @@ final class HintLookup extends ReadOnlyTool
             $lines[] = sprintf('There is no hint with the id "%s".', $id);
         } else {
             $lines[] = 'No hint matched. ' . self::NAME_MORE;
-            $owed[] = self::NAME_MORE;
+            $due[] = self::NAME_MORE;
         }
 
         // The long form of a returned hint, where a document declares itself as
@@ -312,7 +312,7 @@ final class HintLookup extends ReadOnlyTool
                 $result['availableHintsWithheld'],
                 self::LIST_WITHHELD,
             );
-            $owed[] = self::LIST_WITHHELD;
+            $due[] = self::LIST_WITHHELD;
         }
 
         return ToolResult::create(implode("\n", $lines), [
@@ -334,6 +334,6 @@ final class HintLookup extends ReadOnlyTool
                 ],
                 array_keys($expanding),
             ),
-        ], $owed);
+        ], $due);
     }
 }

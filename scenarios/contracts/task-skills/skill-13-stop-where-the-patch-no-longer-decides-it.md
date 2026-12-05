@@ -9,7 +9,7 @@ stops at a conflict it cannot resolve, rather than resolves its way to something
 that compiles, is **untested**. That is what this case measures.
 
 **Read 2026-11-27:** `typo3-core-patch-checkout` was the pilot of `D-SKL-112`.
-Its body still carries every outcome below. The stop rules stand in
+Its body still contains every outcome below. The stop rules are in
 `references/checklist.md` under "Stop", and "What a stop reports" names the
 files, the hunks and what each side wanted. Step 7 still puts the checkout back
 in six steps, with a fast-forward from the remote and not from the review

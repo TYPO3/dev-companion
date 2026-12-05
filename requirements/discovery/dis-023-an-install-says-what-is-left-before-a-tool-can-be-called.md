@@ -10,7 +10,7 @@ testedBy:
 # R-DIS-023 — An install says what is left before a tool can be called
 
 **`install` and `update` say per client, in their own output, what the client
-still owes before a tool in the new entry can answer.**
+still needs before a tool in the new entry can answer.**
 
 A write of `.mcp.json` puts the entry on disk. It does not register the server
 with anything. A client that scopes project servers behind an approval has had
@@ -20,9 +20,9 @@ tools beside an entry that is entirely correct, and no tool in the session.
 
 What the step is belongs to the client rather than to this package, so the
 output names it per client. That is the way `documentation/usage/installing.rst`
-already names `chat.useAgentSkills` for VS Code. It stands in the command's
-output rather than only in a manual. The person who can finish the install looks
-at a terminal at that moment.
+already names `chat.useAgentSkills` for VS Code. It is in the command's output
+rather than only in a manual. The person who can finish the install looks at a
+terminal at that moment.
 
 ## From
 

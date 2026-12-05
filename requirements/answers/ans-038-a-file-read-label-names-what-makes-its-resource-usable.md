@@ -5,7 +5,7 @@ status: tested
 testedBy:
   - LabelSearchTest::aNonStandardLabelFileIsWarned
   - LabelSearchTest::aProjectSiteLabelFileIsReadBesideAnEmptyConsoleAnswer
-  - LabelSearchTest::aSiteSetLabelsFileCarriesItsImplicitReference
+  - LabelSearchTest::aSiteSetLabelsFileHasItsImplicitReference
   - LabelSearchTest::aStaticReferenceIsNamed
   - LabelSearchTest::anUnreferencedResourceStaysVisible
 ---

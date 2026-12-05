@@ -35,12 +35,11 @@ The first run of `SITE-10` on 2026-10-26, in `E-SITE` 14.3 without
 ## Decided
 
 - **Step 1 of the ladder, a wrong answer, and step 3, missing knowledge.** The
-  checklist item that the `sitepackage` intent gained the same day carried the
-  error from the hint it routes to. Both now bind `lib.fluidPage` to the camino
-  set.
-- **The tree stands in the layout hint**, beside the pointer to the theme. A
-  project without the theme is the common case for a new sitepackage.
-- **The fallback stands in `sitepackage-backend-layouts`**, bound from 13, where
+  checklist item that the `sitepackage` intent gained the same day had the error
+  from the hint it routes to. Both now bind `lib.fluidPage` to the camino set.
+- **The tree is in the layout hint**, beside the pointer to the theme. A project
+  without the theme is the common case for a new sitepackage.
+- **The fallback is in `sitepackage-backend-layouts`**, bound from 13, where
   `PageLayoutResolver` arrived.
 - **Rejected: drop the checklist item where no active package defines
   `lib.fluidPage`.** The brief does not read the installation for its checklist,
@@ -71,7 +70,7 @@ file. One asked how its own `default` stands beside the core's.
 A fourth question had its answer already. `page-variables-and-processors` says
 that PAGEVIEW hands the set's settings to the template. The run that asked never
 fetched it, because neither the skill nor the brief named it. The skill now
-names it, and the statement carries the dotted path as an example.
+names it, and the statement has the dotted path as an example.
 
 ## Since then
 
@@ -104,7 +103,7 @@ entry in the layout field. So it takes an image path or a registered icon.
 
 The first run on 13.4 found three statements written for 14. The ternary title
 chain printed the unresolved path there, so the statement now uses f:variable
-and f:if. The template name carried `.fluid.html`, which Fluid on 13.4 does not
+and f:if. The template name had `.fluid.html`, which Fluid on 13.4 does not
 read, so the extension is bound per major. And 13.4 renders an area as a list of
 records through `f:cObject`, which the hint now shows.
 

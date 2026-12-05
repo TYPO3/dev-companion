@@ -27,7 +27,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  *
  * The order is the whole content. The rebase is what makes the merge a
  * fast-forward, because `main` moved while the session ran. What the branch
- * owes `main` goes in between the rebase and `composer ci`. The rebase is what
+ * must give `main` goes in between the rebase and `composer ci`. The rebase is what
  * lets a worktree get it right, and the suite then runs on the tree that
  * merges. The worktree comes down after the merge, never before, because
  * removed early it takes the only checkout the rebase and the suite can run in.
@@ -150,7 +150,7 @@ final class TodoHome
         if (trim($dirty) !== '') {
             Voice::problem(
                 $output,
-                "has changes nobody committed, and nothing below would carry them:\n"
+                "has changes nobody committed, and nothing below would keep them:\n"
                 . self::indent(trim($dirty)) . "\n"
                 . '    Commit them on ' . $branch . ' or throw them away, then ask again.',
             );
@@ -170,7 +170,7 @@ final class TodoHome
         }
         Voice::row($output, 'rebased onto main');
 
-        self::owed($output, $path);
+        self::amendForMain($output, $path);
 
         [$green, $said] = Checkouts::run(['composer', 'ci'], $path);
         if ($green !== 0) {
@@ -210,7 +210,7 @@ final class TodoHome
     }
 
     /**
-     * What the branch owes `main`, written into the branch's own commit.
+     * What the branch must give `main`, written into the branch's own commit.
      *
      * Three things a session cannot get right and a rebased worktree can. The
      * generated listing at the foot of a group readme, and a todo left with the
@@ -222,7 +222,7 @@ final class TodoHome
      * Run in the worktree, which is where the session wrote the question. A
      * todo it finished or left needs nothing here, `D-DOC-060`.
      */
-    private static function owed(OutputInterface $output, string $path): void
+    private static function amendForMain(OutputInterface $output, string $path): void
     {
         $commands = [['todo:park'], ['requirements:index'], ['decisions:index'], ['links:repair']];
 
@@ -256,12 +256,12 @@ final class TodoHome
             ], $paths));
         }
         if ($done !== 0) {
-            Voice::problem($output, 'owes main a rewrite nothing amended onto the branch: ' . trim($said));
+            Voice::problem($output, 'main needs a rewrite nothing amended onto the branch: ' . trim($said));
 
             return;
         }
 
-        Voice::row($output, 'amended with what the branch owed main:');
+        Voice::row($output, 'amended with what main needed from the branch:');
         foreach ($paths as $one) {
             Voice::row($output, '  ' . $one);
         }

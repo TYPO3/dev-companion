@@ -16,9 +16,9 @@ corpus, rather than 12, which is its longest title.**
 was the value at which no title in the corpus is other text at all. So a page
 titled after its subject and a page with a long event class name as its title
 were worth the same. That was true for the one word they share. The class name
-wins every tie it is in, because it carries five more words a query can find.
-That is the crowd dilution exists to answer, switched off by the constant that
-should apply it.
+wins every tie it is in, because it has five more words a query can find. That
+is the crowd dilution exists to answer, switched off by the constant that should
+apply it.
 
 ## Evidence
 
@@ -29,8 +29,8 @@ should apply it.
   ordinary. That is why the docblock could say nothing here is long enough for
   dilution and be right.
 - The seven queries this repository has already committed to an answer for,
-  ranked over the live index. Not over the stub the unit tests carry. Rank of
-  the expected page at 12 and at 3. `TCA inline …` → IRRE / inline 1 and 1.
+  ranked over the live index. Not over the stub the unit tests have. Rank of the
+  expected page at 12 and at 3. `TCA inline …` → IRRE / inline 1 and 1.
   `Fluid AssetCollector css javascript ViewHelper` → Assets **17 and 12**.
   `FunctionalTestCase executeFrontendSubRequest …` → Functional tests **3 and
   1**. `Record API Fluid template access record.header` → Record objects **23
@@ -61,7 +61,7 @@ should apply it.
   rise from 79 of 258 to 114. That instrument counts a long class name as the
   better answer for the words it happens to contain. That is the failure under
   repair rather than a measure of it.
-- What it does not buy, which is the question that picked it. `Global/If.html`
+- What it does not gain, which is the question that picked it. `Global/If.html`
   is fourth and not first. Three of the ten pages with `if` have the title `if`:
   `Guide/TypoScriptFunctions/If/Index.html`, `Functions/If.html` and this one.
   `security.ifAuthenticated` is three words. So all four escape dilution, all
@@ -72,7 +72,7 @@ should apply it.
   made that a domain keyword for the hints, and nothing reads it for the
   manuals.
 - The field weights, which were the other candidate and are now measured. All
-  ten pages with `if` carry it in `title`, so a title weight scales all ten
+  ten pages with `if` have it in `title`, so a title weight scales all ten
   alike. The page titled `if` stands at 8 of 10 at reference 12 and 4 of 10 at
   reference 3. That is true under `title` 4, 6 and 8, under `path` 1, and under
   `manual` 4. Raising `title` to 8 makes the longer ViewHelper query worse — 4

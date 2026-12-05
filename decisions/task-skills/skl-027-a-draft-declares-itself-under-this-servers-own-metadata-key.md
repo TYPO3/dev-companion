@@ -32,7 +32,7 @@ The line that kept it back was the reason.
   properties not defined by the Agent Skills spec". The validator does not
   police the keys inside it.
 - The same paragraph asks for key names "reasonably unique to avoid accidental
-  conflicts", which the card that proposed this move did not carry. A plain
+  conflicts", which the card that proposed this move did not have. A plain
   `status` under `metadata` is what that sentence is about.
 - The pattern this replaced read `^status:[ \t]*draft[ \t]*$`, which agrees with
   a parser on the one line it exists for. Measured against the reader now in

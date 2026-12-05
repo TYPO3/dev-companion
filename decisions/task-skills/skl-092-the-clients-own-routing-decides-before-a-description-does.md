@@ -26,23 +26,23 @@ session made it visible and named its cause.
   the match-uniqueness check the client's own `Edit` performs, and one of them
   wrote a `use` for a class that does not exist.
 - **The cause is a harness instruction and not a judgement about any tool.** The
-  session carried an instruction to work through Bash wherever Bash can do the
-  job, edits included. `Edit` stood loaded, first-party and free to call, and
-  lost anyway.
+  session had an instruction to work through Bash wherever Bash can do the job,
+  edits included. `Edit` stood loaded, first-party and free to call, and lost
+  anyway.
 - **The order of the two costs.** A tool of this server's arrives in that client
   as a deferred name. So a call to one costs a `ToolSearch` round trip before
-  the call. The report states the consequence rather than infers it: the
-  cheapest server call cost strictly more than the grep it would have replaced.
+  the call. The report states the consequence rather than infers it: the least
+  costly server call cost strictly more than the grep it would have replaced.
 - **What the same burst shows on the knowledge side.** Three of its reports name
-  a fact as absent that this server already carries and already delivers.
+  a fact as absent that this server already has and already delivers.
   `typo3_test_run_guide` emits the note that `runTests.sh` stops to read its own
-  options at the first word that is not one. It carries the error string a
-  caller searches for, since 2026-08-24. The checkout skill's step 3 routes to
-  the page that says the change refs sit on a remote a core clone does not fetch
-  from. `bin/cli hints:probe` with the third report's own question answers with
-  the hint as top hit. It says a change to what an installation renders is
-  breaking on `main` and takes an `Important` on a maintained line. None
-  arrived. The session called none of the three tools.
+  options at the first word that is not one. It has the error string a caller
+  searches for, since 2026-08-24. The checkout skill's step 3 routes to the page
+  that says the change refs sit on a remote a core clone does not fetch from.
+  `bin/cli hints:probe` with the third report's own question answers with the
+  hint as top hit. It says a change to what an installation renders is breaking
+  on `main` and takes an `Important` on a maintained line. None arrived. The
+  session called none of the three tools.
 - **The answer side had already had two tries.** `D-SKL-038` put the two patch
   workflows into the `change` answer and then the order itself. Three sessions
   of this burst read that answer and opened no skill.
@@ -58,7 +58,7 @@ session made it visible and named its cause.
   Anything a grep over the checkout answers loses reliably, so it is the weaker
   half of this server to invest in.
 - **A session that made no call is not evidence that the answers are poor.** It
-  is ambiguous between that and a session in which no call was cheap, and the
+  is ambiguous between that and a session in which no call cost little, and the
   two are identical in a call log. Adoption read off call counts says which
   tools a session reached, never which were worth the reach.
 - `coveredBy: []` — nothing here runs over a client's routing, and a test that
@@ -66,7 +66,7 @@ session made it visible and named its cause.
 
 ## Assumed
 
-- That the instruction this session carried is one other sessions carry. It is a
+- That the instruction this session had is one other sessions have. It is a
   harness setting rather than anything this server or the core repository
   writes, and one report is what says it exists at all.
 - That a client which defers schemas charges the round trip the report
@@ -81,5 +81,5 @@ session made it visible and named its cause.
   still routes past them. Then the round trip is not what decides it and this
   entry names the wrong cause.
 - The instruction turns out to cover reads and searches alone in the clients
-  that carry it. Then writes were never routed away and this session was
+  that have it. Then writes were never routed away and this session was
   following something narrower than it read.

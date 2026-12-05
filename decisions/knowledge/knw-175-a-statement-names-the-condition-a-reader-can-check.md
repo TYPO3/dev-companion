@@ -39,7 +39,7 @@ stops the check.
   `knowledge/documents/core/contribution/changelog.md` says "the four types
   below are the whole list" and, of the title prefixes, "the whole list".
 - Nothing said the rule. `D-KNW-011` asks a rule that names a defect to name its
-  correction. `D-KNW-043` asks a rule to carry its strength and its source.
+  correction. `D-KNW-043` asks a rule to have its strength and its source.
   Neither says what a reader checks to know the rule is met.
 
 ## Decided
@@ -51,9 +51,9 @@ stops the check.
   goes to the archive.
 - The two instances stay with the two feedback that report them. Each needs a
   read outside this repository: the WCAG criterion for the focus indicator, and
-  the v14 tab labels in `.checkouts/`. A rewrite here would carry a recalled
-  ratio with a verified entry's authority. Each card points here, so the session
-  that writes the statement words it as a condition.
+  the v14 tab labels in `.checkouts/`. A rewrite here would give a recalled
+  ratio a verified entry's authority. Each card points here, so the session that
+  writes the statement words it as a condition.
 - A mechanism stays in a statement where it is the fact. `:focus-visible` is
   still the selector a stylesheet takes. The statement adds the condition the
   selector has to meet, and the mechanism alone stops at being the whole claim.
@@ -67,7 +67,7 @@ stops the check.
 ## Assumed
 
 - That the two instances are the shape rather than two accidents of wording. Two
-  of the twelve feedback from one checkout on one day carry it, from one model
+  of the twelve feedback from one checkout on one day have it, from one model
   and one task.
 - That a session reads a condition as a check to run. The feedback says the
   ratio is arithmetic over two declared values. Nothing measured a session that
@@ -93,5 +93,5 @@ tab as `core.form.tabs:<key>`, and `13.4` as the `LLL:EXT:` path to the same
 `Form/locallang_tabs.xlf`, which still resolves on `14.3`. `content-elements`
 now names the tab label beside the other two idioms. Its own list of three says
 that it is a part, and it names the changelog call that reads the whole.
-`tca-showitem` carries the silent case: `sL()` answers an empty string for an
+`tca-showitem` has the silent case: `sL()` answers an empty string for an
 unresolved `LLL:` label on every covered branch, and nothing logs it.

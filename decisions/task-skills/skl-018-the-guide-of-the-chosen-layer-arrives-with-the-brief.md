@@ -27,9 +27,9 @@ which is the file that work is for.
   "Playwright Test did not expect test() to be called here". The second cost,
   locators finding nothing inside the backend module, is `D-KNW-060` and is not
   the guide's to answer.
-- The brief already carries this shape. `D-GUI-007` puts a selection of hints
-  into it and says whose they are, and it names the skill that owns the task
-  since `b614b12`. A reference is one hop further along the same path.
+- The brief already has this shape. `D-GUI-007` puts a selection of hints into
+  it and says whose they are, and it names the skill that covers the task since
+  `b614b12`. A reference is one hop further along the same path.
 - `knowledge/task-intents.json` has `tests` and no entry for a browser layer, so
   the brief has nothing to name today. The intent that matches "playwright",
   "e2e" or "browser test" does not exist.
@@ -47,7 +47,7 @@ which is the file that work is for.
   The server composes the brief here on every call.
 - The smaller half stands. That is the three guides as a table keyed by the
   layer chosen in the step before, so selection and pointer are one act. It
-  rides along the next edit of that skill rather than earns a change of its own.
+  rides along the next edit of that skill rather than needs a change of its own.
 - Nothing here decides what the new intent matches or what its checklist says.
   That comes off the guide it points at.
 
@@ -62,8 +62,8 @@ which is the file that work is for.
 - The brief names the guide and the next browser-test session still works from
   the checklist. Then what competes is the read order of a nested activation,
   and the pointer was never the lever.
-- The intent matches tasks that are not browser work, and briefs start to carry
-  a guide nobody needs. Then the layer is not readable off a task's words.
+- The intent matches tasks that are not browser work, and briefs start to have a
+  guide nobody needs. Then the layer is not readable off a task's words.
 
 ## Since then
 
@@ -71,9 +71,9 @@ The intent landed and the brief ran. It recognizes a browser task beside the
 element one and returns the guide as its first checklist line. That took data
 and no code, since a brief already renders an intent's checklist. So the
 narrower read, a field beside `skill`, stayed unbuilt. The match list
-deliberately avoids the bare word the other intent carries. A browser task
-matches both, which is correct. What the layer adds is a guide and a served site
-rather than a different way to test.
+deliberately avoids the bare word the other intent has. A browser task matches
+both, which is correct. What the layer adds is a guide and a served site rather
+than a different way to test.
 
 Whether a brief that names a skill should withhold the hints that skill fetches
 came up as an amendment here and is not one. `D-GUI-016` settled it.

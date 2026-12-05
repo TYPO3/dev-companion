@@ -38,4 +38,4 @@ sets and the XLF files. The one that would have added something was
 with `depends` and `after`. The run judged the order off the registration in
 `ext_localconf.php` rather than asked the installation what it resolved.
 `D-SKL-069` is the judgement, and it puts the words in `skills/base.md`, which
-every published skill carries a copy of.
+every published skill contains a copy of.

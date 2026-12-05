@@ -28,9 +28,9 @@ so `Domains::detect()` found no signal at all and returned the PHP fallback.
 - The statement it lacked did not bring it in reach. The `fluid-templates` entry
   gained the branch rule and the same probe still matched nothing. The gate is
   in front of the score rather than inside it.
-- [`D-KNW-016`](knw-016-what-an-f-else-does-to-the-branch-beside-it-is-a-subject-this-server-owns.md)
+- [`D-KNW-016`](knw-016-what-an-f-else-does-to-the-branch-beside-it-is-a-subject-this-server-covers.md)
   read this the other way, *routing is not what failed*, on the strength of
-  `fluid template conditional link`. That query carries the word and reaches the
+  `fluid template conditional link`. That query has the word and reaches the
   entry at `appliesTo(14)`. Both readings are of the same corpus and only the
   second used the feedback's own words.
 - Nothing else moved. Over the 107 texts this repository has to hand, the
@@ -62,9 +62,9 @@ so `Domains::detect()` found no signal at all and returned the PHP fallback.
 
 ## Wrong if
 
-- A query that is not about Fluid carries `f:` and gets the category. A message
-  id, a shell prompt or a drive letter would do it. The symptom is a PHP or
+- A query that is not about Fluid has `f:` and gets the category. A message id,
+  a shell prompt or a drive letter would do it. The symptom is a PHP or
   TypoScript question with template conventions as its answer.
 - The Fluid category starts to win where the question is about the ViewHelper
-  class rather than the template. `fluid-templates` now carries three patterns
-  that a class-level question also carries.
+  class rather than the template. `fluid-templates` now has three patterns that
+  a class-level question also has.

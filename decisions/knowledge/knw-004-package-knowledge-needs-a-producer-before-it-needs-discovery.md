@@ -49,8 +49,8 @@ rule, a transferable convention and somebody else's package advice.
 The maintainer settled on 2026-08-02 that no third-party package contributes
 data here for now. From here the absent discovery path is a scope choice rather
 than a wait, so **Wrong if** narrows. A ready producer is no longer enough on
-its own. The todo that carried the question is gone with it, and this entry is
-where the question lives.
+its own. The todo that had the question is gone with it, and this entry is where
+the question lives.
 
 ## Confirmed on 2026-08-22
 

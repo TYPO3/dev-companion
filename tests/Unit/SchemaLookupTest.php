@@ -15,7 +15,7 @@ use TYPO3\DevCompanion\Tests\Support\Decision;
 use TYPO3\DevCompanion\Tool\Registry;
 
 /**
- * The two sides of a table answer, and what stands in for the live one where
+ * The two sides of a table answer, and what replaces the live one where
  * there is no schema to read.
  *
  * The derived side is the installation's and the live side is the database's.

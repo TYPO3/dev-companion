@@ -61,7 +61,7 @@ moment that arrives unless a person decides to bring it.
   one, so a refresh takes nothing an update would have left.
 - That two sessions which start at once in one project either write the same
   bytes or write them twice. This package's own files decide what they write,
-  not anything either session carries.
+  not anything either session has.
 
 ## Wrong if
 

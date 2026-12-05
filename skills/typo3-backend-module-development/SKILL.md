@@ -17,7 +17,7 @@ other kinds of work:
 - **A broader audit** of the extension is `typo3-extension-health`.
 
 Stop before you implement a content element or its backend preview. Stop before
-you edit files of those three skills. Hand over the extension key, the target
+you edit files of those three skills. Pass on the extension key, the target
 version and the behaviour you already verified.
 
 Keep this skill as routing only: it says which tool to ask and when. Markup,
@@ -122,12 +122,12 @@ installation, or starts the one the repository declares.
 If the user does not want that, report the module as written and not proven. Say
 which of the five you did not check.
 
-## 5. Hand over the documentation
+## 5. Pass on the documentation
 
 **When you have verified the implementation and only documentation remains, stop
 this workflow. Invoke `typo3-extension-documentation` before you edit
-documentation.** Hand over the extension key, the target version and the
-verified public behaviour. That skill selects where the documentation goes. The
+documentation.** Pass it the extension key, the target version and the verified
+public behaviour. That skill selects where the documentation goes. The
 documentation of a function the extension contains belongs to that extension,
 not to the project around it.
 

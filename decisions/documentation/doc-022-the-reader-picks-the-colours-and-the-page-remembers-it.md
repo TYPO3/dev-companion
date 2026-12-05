@@ -40,7 +40,7 @@ desktop who wanted the page light had to change the desktop.
   `data-theme` on `<html>`, and the stylesheet answers with
   `color-scheme: only light` or `only dark`.
 - Two lines run in the head, before the stylesheet's first paint, and nothing
-  else on this site does. What that buys is the frame; what it costs is the
+  else on this site does. What that gives is the frame; what it costs is the
   inline script `D-DOC-019` had removed from every page.
 - The button stands hidden and the script shows it, like the menu button:
   nothing without a script can change what it names.

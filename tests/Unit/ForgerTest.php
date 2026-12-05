@@ -63,7 +63,7 @@ final class ForgerTest extends TestCase
         self::assertSame('2026-10-19 07:27:31.000000000', $change['created']);
         self::assertSame(['Code-Review', 'Verified'], array_column($change['labels'], 'label'));
         self::assertSame('core-ci', $change['labels'][1]['votes'][0]['voter']);
-        // What Forger does not carry stays empty rather than guessed.
+        // What Forger does not have stays empty rather than guessed.
         self::assertSame('', $change['commit']);
         self::assertSame('', $change['owner']['email']);
         self::assertSame('Oli Bartsch', $change['owner']['name']);

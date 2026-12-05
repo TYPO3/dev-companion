@@ -26,13 +26,13 @@ final class IssueReport
     public const COMPLEXITIES = ['trivial', 'easy', 'medium', 'hard'];
 
     /**
-     * Every draft carries it, so the issues this server drafted are one filter
+     * Every draft has it, so the issues this server drafted are one filter
      * on the tracker. The maintainer asked for the tag on 2026-10-05, and for
      * no line in the description.
      */
     public const TAG = 'dev-companion';
 
-    /** The custom field ids a filed core issue carried on 2026-10-05. */
+    /** The custom field ids a filed core issue had on 2026-10-05. */
     private const TYPO3_VERSION = 4;
     private const PHP_VERSION = 5;
     private const TAGS = 3;
@@ -208,7 +208,7 @@ final class IssueReport
                 $query,
             )),
             'empty' => self::check('info', 'no-match', sprintf(
-                'No issue carries every word of "%s". A wording reaches only the issues worded that way. '
+                'No issue contains every word of "%s". A wording reaches only the issues worded that way. '
                     . 'typo3_forge_lookup with backlog="newest" and createdSince from the day the defect could '
                     . 'first be seen settles a negative.',
                 $query,

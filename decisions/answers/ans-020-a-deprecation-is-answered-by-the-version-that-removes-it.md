@@ -11,7 +11,7 @@ coveredBy:
 
 # D-ANS-020 — A deprecation is answered by the version that removes it
 
-**An upgrade audit decides on the removal version. The changelog answer carries
+**An upgrade audit decides on the removal version. The changelog answer has
 neither it nor the rule that would supply it where an entry is silent.**
 
 `typo3_changelog_lookup` names the entry, its tags and the file to read. What it
@@ -26,8 +26,8 @@ that would cover the rest has an exception inside the same corpus.
   `ChangelogLookup::answer()` against `.checkouts/14.3`. `query: "yaml"` with
   `version: "14.2"` returns the two `#109412` entries, each with its type,
   version, issue, title, tags and `EXT:core/…` path. Neither the rendered text
-  nor the `entries` data carries a removal version. The behaviour has not
-  changed since the feedback's date.
+  nor the `entries` data has a removal version. The behaviour has not changed
+  since the feedback's date.
 - The fact is in the file the answer points at, as prose in the Description
   section. `14.2/Deprecation-109412-FormYamlConfigurationRegistration.rst` reads
   "The TypoScript-based paths will still be loaded during the deprecation period
@@ -39,8 +39,8 @@ that would cover the rest has an exception inside the same corpus.
   The wording is free: "will be removed in", "will be removed with", "marked for
   removal in", against "TYPO3 v15", "v15" and "v15.0".
 - Where 14 states one it is v15, without exception. All 44 name v15 and no other
-  release. The two that also carry another number carry it out of a `:ref:`
-  anchor in a different sentence, not out of a removal clause.
+  release. The two that also have another number have it out of a `:ref:` anchor
+  in a different sentence, not out of a removal clause.
 - The rule that would answer the other 31 is here and does not travel with the
   answer. `bin/cli hints:probe` reaches `deprecated-apis` in
   `knowledge/architecture-hints/general.json` from any query with "deprecat" in
@@ -60,8 +60,7 @@ that would cover the rest has an exception inside the same corpus.
   `.checkouts/14.3` `ConnectionPool::migrateTableOptionsToDefaultTableOptions()`
   still migrates the key. Its tag reads
   `@deprecated since 13.4 and will be removed in v15 (or later as it does not hurt to keep them)`.
-  So "the next major" is the default and the entry is what carries the
-  exception.
+  So "the next major" is the default and the entry is what has the exception.
 
 ## Decided
 
@@ -83,14 +82,14 @@ that would cover the rest has an exception inside the same corpus.
   against.
 - **Which shape closes it is not settled here.** A parsed clause, a stated rule
   in the last paragraph, or both with the entry over the rule are three answers.
-  The choice between them is research the todo owns. The `@deprecated`
+  The choice between them is research the todo covers. The `@deprecated`
   annotation at the trigger site is a fourth source and is more exact than the
   prose in the one case checked above.
 - Recorded against a new entry rather than against
   [`D-SKL-003`](../task-skills/skl-003-a-sweep-is-bounded-by-the-changelogs-own-axes.md)
   or [`D-ANS-016`](ans-016-a-miss-names-the-query-that-would-have-hit.md). Those
-  two are about the way to the entry: the bounds a sweep carries, and what a
-  miss owes the caller. This one is about what the entry says once the caller
+  two are about the way to the entry: the bounds a sweep has, and what a miss
+  must give the caller. This one is about what the entry says once the caller
   has it, and the call that produced it hit.
 
 ## Assumed
@@ -120,10 +119,10 @@ that would cover the rest has an exception inside the same corpus.
 
 Step 2 landed and the open question was the shape. It is the clause parsed out
 of the entry **and** the rule stated once, with the entry over the rule. Every
-entry carries the field, empty where it states none, and an answer with a
-deprecation carries the rule beside it. Both stand in the data as well as in the
-text, because `R-ANS-002` stands against a client that renders the payload and
-drops the text.
+entry has the field, empty where it states none, and an answer with a
+deprecation has the rule beside it. Both are in the data as well as in the text,
+because `R-ANS-002` stands against a client that renders the payload and drops
+the text.
 
 The rule does not become a per-entry number, and that is the whole difference
 from a fourth candidate nobody proposed. A number derived from "the next major"

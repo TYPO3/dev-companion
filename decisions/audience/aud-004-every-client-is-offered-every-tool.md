@@ -22,7 +22,7 @@ was the right one at all.
 
 ## Evidence
 
-- The tool list a client pays for here is 92,189 bytes across 23 tools. The
+- The tool list a client receives here is 92,189 bytes across 23 tools. The
   three the `project` profile removed — `typo3_rule_lookup`,
   `typo3_script_lookup`, `typo3_test_run_guide` — are 2,223 of them, 2.4%. The
   profile passed as a cost decision and was not one.
@@ -70,9 +70,9 @@ was the right one at all.
   review rules as if the caller could follow them. That is the failure the
   profile aimed at. What the answer says now has to catch it rather than the
   absence of the tool.
-- The 2.4% turns out to measure the wrong thing. That is a client that pays per
-  tool rather than per byte, or one whose limit is a count. Then the argument
-  that the profile bought nothing is not true.
+- The 2.4% turns out to measure the wrong thing. That is a client that is
+  charged per tool rather than per byte, or one whose limit is a count. Then the
+  argument that the profile bought nothing is not true.
 
 ## Since then
 
@@ -80,7 +80,7 @@ Both **Wrong if** have an instance and neither says the offer should shrink. The
 first fired once. An extension repository got `runTests.sh` suites because every
 path came back `uncertain`. So what failed is the input rather than the wording,
 which `D-SCO-012` places from the root manifest. The second has its client: one
-that lists tools by name and defers their schemas, where a caller pays a name
+that lists tools by name and defers their schemas, where a caller spends a name
 rather than a description. It does not bring the profile back. The cost is per
 tool at a size the exclusion list cannot change, and what those sessions asked
 for is `D-AUD-011`.

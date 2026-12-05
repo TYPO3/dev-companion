@@ -9,8 +9,8 @@ testedBy:
 
 # R-FBK-005 — A feedback is attributed to the model that left it
 
-**A feedback carries the model that recorded it, and one without an attribution
-says so rather than carries nothing.**
+**A feedback names the model that recorded it, and one without an attribution
+says so rather than stays silent.**
 
 Much of what arrives is not about an answer but about a session. A skill whose
 steps the session loaded and did not run, a tool nothing reached for, an order
@@ -34,4 +34,4 @@ conformance skill's instructions and did not run its lookups. It came from a
 site package whose published skill was byte-identical to this repository's, base
 and checklist included. So the gap it named was not in the text the session had.
 The one thing that would have made it actionable was the one thing the feedback
-could not carry. That is which model read those steps and walked past them.
+could not contain. That is which model read those steps and walked past them.

@@ -33,7 +33,7 @@ hand reports that it noticed its own next act instead.
   17:22:40 +0200, is the newest commit to
   [`typo3-core-patch-review`](../../skills/typo3-core-patch-review/SKILL.md),
   and the feedback arrived at 18:34:20+00:00 the same day. Nobody can read from
-  here whether the copy published into that project carried `db92a9ea`.
+  here whether the copy published into that project had `db92a9ea`.
 - **The trigger sentence names no patch and no verb the section lists.** "wir
   sollten sie hier wieder mit aufnehmen", we should take them back in here. That
   was about three tests the review had just reported as skipped for a stale
@@ -43,7 +43,7 @@ hand reports that it noticed its own next act instead.
   [`feedback/2026-08-24-225243`](../../feedback/archive/2026-08-24-225243-both-patch-skills-handle-a-linear-task-this-one.md),
   same directory and same pair of skills. "kannst du ihn fertigstellen das er
   backgeportet werden kann?", and the session reports that it invoked the patch
-  skill rather than carried on. That is "finish it", in the reader's own words.
+  skill rather than continued. That is "finish it", in the reader's own words.
 - **The first sighting is the one the section came from.**
   [`feedback/archive/2026-08-07-132559`](../../feedback/archive/2026-08-07-132559-the-review-skill-has-no-marker-for-the-point.md):
   `ColumnMap.php`, a fixture column, a functional test, seven suites and an
@@ -58,13 +58,13 @@ hand reports that it noticed its own next act instead.
   [`D-SKL-022`](skl-022-a-handoff-between-skills-is-an-instruction-rather-than-a-closing-sentence.md).
   So the sentence is now read for two properties, and both failures on record
   are readings of it.
-- **What the crossing carries could not arrive.**
+- **What the crossing has could not arrive.**
   [`D-SKL-072`](skl-072-a-workflow-handover-names-the-calls-the-next-order-restarts-with.md)'s
   three calls hang off the crossing. So the deprecation sweep the session names
-  as its concrete cost was unreachable whether or not the published copy carried
+  as its concrete cost was unreachable whether or not the published copy had
   them. It states the exemption in that clause's own terms and did not run the
   sweep.
-- **The session owed the sweep, and [`base.md`](../../skills/base.md) already
+- **The session needed the sweep, and [`base.md`](../../skills/base.md) already
   says so.** Step 5 skips only where the change touches no TYPO3 API. It reads
   which side a change falls on off the files it touches "and never off the task
   it started as". A functional test that renders the frontend is on the ordinary
@@ -73,8 +73,8 @@ hand reports that it noticed its own next act instead.
 - **The act was observable, and the probe is what it is not.** The review skill
   permits a scratch probe that writes files. It says the boundary is that the
   session does not edit the patch under review and puts the tree back. That
-  sentence stands in the verification section, and the feedback reports the
-  crossing as having nothing that tells a probe from rework.
+  sentence is in the verification section, and the feedback reports the crossing
+  as having nothing that tells a probe from rework.
 - **The strength is the same boundary from the other side.** The same session
   reports that the checklist's dropped-candidate rule and the severity rubric
   changed its output. A session reads both while it forms a finding, an act it
@@ -98,8 +98,8 @@ hand reports that it noticed its own next act instead.
   inside, and it cannot observe a sentence to recognise.
 - **The clause names the probe there as what the act is not**, restored and with
   no diff left, against a change meant to survive. The discriminator is in the
-  skill already, so the crossing names where it stands rather than carrying a
-  second copy of it.
+  skill already, so the crossing names where it stands and contains no second
+  copy of it.
 - **The enumerated phrases stay.** One sighting has them fire on
   "fertigstellen". Their removal would trade a trigger that works on the
   sentences it names for one nothing has run.

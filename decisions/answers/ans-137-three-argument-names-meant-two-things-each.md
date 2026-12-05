@@ -25,7 +25,7 @@ applies.**
 - `changeType` was the kind of work on `typo3_task_guide`, lowercase and eleven
   values, and the TYPO3 commit message keyword on `typo3_commit_message_guide`,
   uppercase and five. The brief names the guide, so the tool it sent the caller
-  to refuses a caller who carries the value across. The second tool's own
+  to refuses a caller who has the value across. The second tool's own
   description already called it a keyword.
 - `version` was a TYPO3 release prefix on `typo3_changelog_lookup` and the
   extension's own number on `typo3_ter_lookup`. Unqualified, `version` means the

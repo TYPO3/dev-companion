@@ -5,7 +5,7 @@
 **Tested by:**
 `HintsTest::aFrontendThemeIsNotAnsweredWithTheBackendsOwnCssConventions`,
 `HintsTest::stylingABackendModuleStillReachesTheBackendCssHints`,
-`HintsTest::aPhpClassNameThatCarriesTheWordScssIsStillPhp`
+`HintsTest::aPhpClassNameWithTheWordScssIsStillPhp`
 
 > Our site package theme is Bootstrap 5 with our own SCSS on top. The card
 > component looks wrong on mobile and the spacing is inconsistent across

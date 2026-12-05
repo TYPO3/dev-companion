@@ -20,10 +20,10 @@ the question. What decides it is what a reader takes the lines for.
 - Measured on 2026-08-14 over the 28 pages: 9,011 derived lines against 8,815
   recorded ones. The derived lines are the head of each page, plus the whole
   page for the eight tools in `ToolCalls::derived()`.
-- Over the last thirty commits that touched `src/Tool/`, 27 carried a page diff
-  and every one of those touched the derived half. Nine touched the recorded
-  half as well. So eighteen commits' entire documentation change lay in the
-  derived half, and a generation would have left them with none.
+- Over the last thirty commits that touched `src/Tool/`, 27 had a page diff and
+  every one of those touched the derived half. Nine touched the recorded half as
+  well. So eighteen commits' entire documentation change lay in the derived
+  half, and a generation would have left them with none.
 - The diff comes from a command rather than a choice. `ToolSurfaceTest` checks
   every page to the registry, so a commit that rewrites a description and leaves
   the page as it is fails `composer ci`. Nobody types these lines and nobody can
@@ -69,6 +69,6 @@ the question. What decides it is what a reader takes the lines for.
   exist for.
 - A page diff is never again the only place a behaviour change is visible.
   `3501f48d` is one instance, and one instance is what this rests on.
-- The derived half grows enough that `bin/cli tools:index` is no longer a cheap
+- The derived half grows enough that `bin/cli tools:index` is no longer a quick
   thing to run before a commit. That is the point at which a forgotten run
   becomes the ordinary case rather than the exception `composer ci` catches.

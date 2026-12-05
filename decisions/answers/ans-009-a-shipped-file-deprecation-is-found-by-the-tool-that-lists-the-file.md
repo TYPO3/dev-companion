@@ -10,7 +10,7 @@ coveredBy:
   - ExtensionTest::theRenamedFileBesideItIsWhatSilencesTheOldOne
   - HintsTest::noHintStatesSomethingThatOnlyAppliesOnOneBranch
   - ProjectTest::theDeprecatedFilesBlockNamesEveryPredicateItLookedAt
-  - ProjectTest::theOrientationAnswerCarriesTheVerdictForTheRepositorysOwnExtensions
+  - ProjectTest::theOrientationAnswerHasTheVerdictForTheRepositorysOwnExtensions
 ---
 
 # D-ANS-009 — A shipped-file deprecation is found by the tool that lists the file
@@ -27,7 +27,7 @@ line beside four files nothing is wrong with, and says nothing about either.
   `/home/benji/projects/bootstrap_package` today answers
   `Registration files: ext_localconf.php, ext_tables.php, ext_tables.sql, ext_emconf.php, Configuration/Services.yaml, Configuration/JavaScriptModules.php`.
   The two predicates are in the answer as a file listing, and
-  `ext_localconf.php` beside them carries nothing.
+  `ext_localconf.php` beside them has nothing.
 - Both predicates are true, read at their trigger sites in `.checkouts/14.3`.
   `Configuration\Extension\ExtTablesFactory` raises `E_USER_DEPRECATED` in
   `createCacheEntry()` and in `loadSingleExtTablesFiles()` for every active
@@ -41,17 +41,17 @@ line beside four files nothing is wrong with, and says nothing about either.
   true, and the Composer majority would misread it. `bootstrap_package` declares
   neither field, so both fire for the extension under review.
 - The `extension-files` hint of `knowledge/architecture-hints/php.json` already
-  carries `#108345` whole, bound `since 14 until 14`. It names
-  `failOnDeprecation` as what surfaces it, which is how the session that
-  reported it found it. `#109438` is in `knowledge/` nowhere: `ext_tables.php`
-  occurs once, as an `appliesTo` string, and `bin/cli hints:probe` reaches that
-  hint whose text is silent on the file.
+  has `#108345` whole, bound `since 14 until 14`. It names `failOnDeprecation`
+  as what surfaces it, which is how the session that reported it found it.
+  `#109438` is in `knowledge/` nowhere: `ext_tables.php` occurs once, as an
+  `appliesTo` string, and `bin/cli hints:probe` reaches that hint whose text is
+  silent on the file.
 - `typo3_changelog_lookup` answers `ext_tables.php` with `#109438` today, which
   it did not on the report's date — `D-ANS-006`. That closes the retrieval half
   and not this one. A reviewer with no rule that says the file matters has no
   reason to type its name into a changelog.
 - The extension-key sweep `feedback/2026-07-31-172753-…` asked for would not
-  have reached either entry. Both carry the tags `ext:core` and `NotScanned`,
+  have reached either entry. Both have the tags `ext:core` and `NotScanned`,
   because both describe what core does with any extension's files rather than an
   API that extension calls.
 
@@ -62,7 +62,7 @@ line beside four files nothing is wrong with, and says nothing about either.
   `outputSchema`, and the predicates needed the checkouts. Those are the two
   things `documentation/records/judging.rst` puts on the far side of that line.
 - Step 2 for the `ext_emconf.php` half: the rule is here, complete and bound,
-  and the answer that names the file does not carry it. Step 1a then step 2 for
+  and the answer that names the file does not have it. Step 1a then step 2 for
   the `ext_tables.php` half, since the statement it would deliver does not
   exist.
 - Not step 1b. No verb and no skill is absent. `typo3_extension_describe`
@@ -80,7 +80,7 @@ line beside four files nothing is wrong with, and says nothing about either.
 ## Wrong if
 
 - ~~The statement turns out unwritable where it has to go. A hint binds by major
-  integer, because `since` and `until` carry `12` to `15` across all of
+  integer, because `since` and `until` have `12` to `15` across all of
   `knowledge/`. `#109438` is true from 14.3, so `since: 14` is false for 14.0 to
   14.2. `HintsTest::noHintStatesSomethingThatOnlyAppliesOnOneBranch` forbids the
   minor in the text.~~ Answered on 2026-08-02, in the read below. A statement
@@ -93,12 +93,12 @@ line beside four files nothing is wrong with, and says nothing about either.
 ## Since then
 
 Step 1a landed and the first **Wrong if** did not bite. It assumed a mid-major
-arrival would be a new imprecision, and it is the one the corpus already
-carries. The statement next to it binds to the whole major and has been green
-all along. So the entry consists of two statements. The deprecation binds to one
-major, reads at both trigger sites and says that a cached request raises
-nothing. The removal binds to the next, where the class is gone and a
-registration left there is lost without a report.
+arrival would be a new imprecision, and it is the one the corpus already has.
+The statement next to it binds to the whole major and has been green all along.
+So the entry consists of two statements. The deprecation binds to one major,
+reads at both trigger sites and says that a cached request raises nothing. The
+removal binds to the next, where the class is gone and a registration left there
+is lost without a report.
 
 ## Confirmed on 2026-08-03
 
@@ -125,8 +125,8 @@ covers, with no message and no log entry.
 
 ## Since then
 
-One read carried this entry out and established nothing beyond it. Two shapes
-were open and it is the sentence: the block closes with the coverage stated once
+One read settled this entry and established nothing beyond it. Two shapes were
+open and it is the sentence: the block closes with the coverage stated once
 rather than a line per file.
 
 The orientation answer volunteers the verdict for the extensions inside the

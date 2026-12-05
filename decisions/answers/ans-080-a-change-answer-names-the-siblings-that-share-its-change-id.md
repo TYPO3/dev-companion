@@ -13,7 +13,7 @@ coveredBy:
 # D-ANS-080 — A change answer names the siblings that share its Change-Id
 
 **`typo3_gerrit_lookup` answers a change with its own Change-Id and with the
-other changes that carry it, whichever handle the caller named it by.** A
+other changes that have it, whichever handle the caller named it by.** A
 backport is a change of its own on the release branch, linked to the original by
 that id and by nothing else. Which of the two handles a reviewer has decides
 today whether the answer names it.
@@ -33,11 +33,11 @@ today whether the answer names it.
   on two branches.
 - One query stands behind both. `Gerrit::change()` asks `change:<the argument>`,
   so the handle decides the answer. The id is in the number-form response
-  already: `q=change:95169` carries `change_id`, which `Gerrit::change_()` drops
+  already: `q=change:95169` has `change_id`, which `Gerrit::change_()` drops
   before it builds the entry.
-- Nothing else in the payload relates them. Measured on 2026-08-14, 93202
-  carries no `cherry_pick_of_change` and no topic, so the Change-Id is the whole
-  of the link.
+- Nothing else in the payload relates them. Measured on 2026-08-14, 93202 has no
+  `cherry_pick_of_change` and no topic, so the Change-Id is the whole of the
+  link.
 - The second query cost 0.07 seconds against review.typo3.org on 2026-08-14.
 - The corpus states the relation and cannot deliver it.
   `knowledge/documents/core/contribution/gerrit-workflow.md` says a backport
@@ -59,7 +59,7 @@ today whether the answer names it.
   fetch of `refs/changes/69/95169/2` in its 2026-08-12 section. Tests check the
   two forge fields the report asks to keep. `ForgeLookup::outputSchema()`
   requires `subject` and `reviews`, and
-  `ForgeTest::aReviewChangeIsLiftedOutOfTheProseThatCarriesIt` asserts the
+  `ForgeTest::aReviewChangeIsLiftedOutOfTheProseThatContainsIt` asserts the
   entries with their change numbers and patch sets. Both reproduce. Issue 109254
   still has the title *No link resolving in RTE table caption* against a patch
   titled *figcaption*.
@@ -74,11 +74,11 @@ today whether the answer names it.
   form of the `change` parameter and not the other. The lever is the answer side
   of the tool the session called, which is where `D-ANS-068` put the same
   diagnosis for the fetch ref.
-- The change entry carries its Change-Id. It is in the response already and
-  costs no call. It is the handle that reaches the sibling, the forge journal
-  and the patch after an amend.
+- The change entry has its Change-Id. It is in the response already and costs no
+  call. It is the handle that reaches the sibling, the forge journal and the
+  patch after an amend.
 - Both handles answer the same set. Named by id the siblings are in the answer
-  today and unlabelled; named by number they are absent, and that path pays one
+  today and unlabelled; named by number they are absent, and that path costs one
   query more.
 - The sibling's name in the answer belongs to the work. Whether it is a field on
   each change or a list beside them, and what the text half says, follows the
@@ -116,15 +116,15 @@ today whether the answer names it.
   label was noise.
 - The Change-Id on its own turns out to be enough, because a session that
   receives it asks the second query itself. The answer would then never have had
-  to carry the pair.
+  to have the pair.
 - A change with siblings on several supported lines makes the answer longer than
   the question. Then a review lookup needs a bound where it has none today.
 
 ## Since then
 
 Built on 2026-08-14 as a field of each change entry, read from what every
-response carries. The siblings are entries rather than a structure beside them.
-A backport is a change with its own number, patch set, commit and fetch ref, and
+response has. The siblings are entries rather than a structure beside them. A
+backport is a change with its own number, patch set, commit and fetch ref, and
 anything narrower would answer half of it.
 
 A change named by its number costs the second query whether it has a sibling or

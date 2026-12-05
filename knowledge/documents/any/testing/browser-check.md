@@ -17,7 +17,7 @@ it needs an installation that can show the case at all.
 Look at both sides. The backend is the half people skip, because every request
 to check something names the frontend. No frontend screenshot shows what an
 editor gets. That is the entry in the element wizard and the preview a record
-draws in the page module. It is also the badges a record carries when nothing
+draws in the page module. It is also the badges a record shows when nothing
 declares its type.
 
 ## Which Installation Shows It
@@ -25,7 +25,7 @@ declares its type.
 The core ships a suite that installs the instance its own browser tests run
 against. It publishes that instance on a local port and leaves it up.
 `typo3_test_run_guide` names it and prints what it costs. That instance is a
-styleguide: it demonstrates components, and it carries no content of its own
+styleguide: it demonstrates components, and it contains no content of its own
 beyond them.
 
 You enter the backend on it as `admin` with the password `password`.
@@ -59,7 +59,7 @@ network the router is already on:
 docker run --rm --network ddev_default <image> <command>
 ```
 
-The router joins `ddev_default` and carries each project's hostname as a network
+The router joins `ddev_default` and gives each project's hostname as a network
 alias on it. So `https://<project>.ddev.site` resolves inside the container, and
 you configure nothing further.
 

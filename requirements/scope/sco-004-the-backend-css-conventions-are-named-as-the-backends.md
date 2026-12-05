@@ -4,7 +4,7 @@ title: "The backend CSS conventions are named as the backend's"
 status: tested
 testedBy:
   - HintsTest::aFrontendThemeIsNotAnsweredWithTheBackendsOwnCssConventions
-  - HintsTest::aPhpClassNameThatCarriesTheWordScssIsStillPhp
+  - HintsTest::aPhpClassNameWithTheWordScssIsStillPhp
   - HintsTest::stylingABackendModuleStillReachesTheBackendCssHints
   - ScopeTest::aCoreContributorOnFrontendLosesTheBackendUiSections
   - ScopeTest::theNoticeNamesTheWordsThatBringTheBackendUiSectionsBack

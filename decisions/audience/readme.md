@@ -8,7 +8,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-AUD-019`][D-AUD-019] — A lookup's description names the subjects it covers · 2026-09-17
 - [`D-AUD-018`][D-AUD-018] — Records are read and the boundary is the TCA the installation has · 2026-09-04
 - [`D-AUD-014`][D-AUD-014] — A description opens with what the caller's own route cannot do · 2026-08-27
-- [`D-AUD-015`][D-AUD-015] — What decides whether to call a tool stands in its description · 2026-08-27
+- [`D-AUD-015`][D-AUD-015] — What decides whether to call a tool is in its description · 2026-08-27
 - [`D-AUD-012`][D-AUD-012] — The second call of the entry point is an imperative · 2026-08-19
 - [`D-AUD-011`][D-AUD-011] — The instructions index the question each tool answers · 2026-08-18
 - [`D-AUD-010`][D-AUD-010] — The content model is answered and the records stay with the installation · 2026-08-12
@@ -18,14 +18,14 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-AUD-006`][D-AUD-006] — The server reports the exclusion that happened · 2026-08-04
 - [`D-AUD-007`][D-AUD-007] — The prose documents are named where a session already looks · 2026-08-04
 - [`D-AUD-004`][D-AUD-004] — Every client is offered every tool · 2026-08-02
-- [`D-AUD-003`][D-AUD-003] — The instructions carry the entry point, because the tool descriptions never arrive · 2026-07-31
+- [`D-AUD-003`][D-AUD-003] — The instructions state the entry point, because the tool descriptions never arrive · 2026-07-31
 - [`D-AUD-001`][D-AUD-001] — The outward description stays core-first until there is non-core knowledge · 2026-07-29
 
 [D-AUD-020]: aud-020-how-the-core-implements-something-is-read-in-the-checkout.md
 [D-AUD-019]: aud-019-a-lookups-description-names-the-subjects-it-covers.md
 [D-AUD-018]: aud-018-records-are-read-and-the-boundary-is-the-tca-the-installation-has.md
 [D-AUD-014]: aud-014-a-description-opens-with-what-the-callers-own-route-cannot-do.md
-[D-AUD-015]: aud-015-what-decides-whether-to-call-a-tool-stands-in-its-description.md
+[D-AUD-015]: aud-015-what-decides-whether-to-call-a-tool-is-in-its-description.md
 [D-AUD-012]: aud-012-the-second-call-of-the-entry-point-is-an-imperative.md
 [D-AUD-011]: aud-011-the-instructions-index-the-question-each-tool-answers.md
 [D-AUD-010]: aud-010-the-content-model-is-answered-and-the-records-stay-with-the-installation.md
@@ -35,7 +35,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-AUD-006]: aud-006-the-server-reports-the-exclusion-that-happened.md
 [D-AUD-007]: aud-007-the-prose-documents-are-named-where-a-session-already-looks.md
 [D-AUD-004]: aud-004-every-client-is-offered-every-tool.md
-[D-AUD-003]: aud-003-the-instructions-carry-the-entry-point-because-the-tool-descriptions-never-arrive.md
+[D-AUD-003]: aud-003-the-instructions-state-the-entry-point-because-the-tool-descriptions-never-arrive.md
 [D-AUD-001]: aud-001-the-outward-description-stays-core-first-until-there-is-non-core-knowledge.md
 
 ### Revoked, and kept as the record

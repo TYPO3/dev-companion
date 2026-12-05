@@ -54,4 +54,4 @@ rewrote it and closed the list of reasons.
 
 The maintainer allowed a review to skip a suite to finish faster. So a headless
 review may skip one, and the time budget this entry ruled out is a reason it
-names. `D-SKL-109` carries what stands: no worktree without the question.
+names. `D-SKL-109` has what stands: no worktree without the question.

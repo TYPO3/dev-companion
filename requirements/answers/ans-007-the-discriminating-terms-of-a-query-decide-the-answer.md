@@ -13,7 +13,7 @@ testedBy:
 **The terms that separate one section from the rest score a query, not term
 overlap.**
 
-A word half the knowledge base carries decides nothing, and a term matches as a
+A word half the knowledge base contains decides nothing, and a term matches as a
 word rather than as a substring. Which of the two corpora has a subject, the
 prose or the hints, is not the caller's problem. `typo3_rule_lookup` names the
 hints that match the same query.

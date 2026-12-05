@@ -11,8 +11,8 @@ testedBy:
 
 # R-ANS-034 — A suite an answer offers says what running it does to the checkout
 
-**Every test suite this server hands over carries what a run of it does to the
-checkout, in the values a declared command already carries.**
+**Every test suite this server offers states what a run of it does to the
+checkout, in the values a declared command already has.**
 
 A task told not to change files runs the checks that hand the code back as they
 found it and no others (`D-EVI-003`). It reads that off `runs` on every command
@@ -26,7 +26,7 @@ the working tree. The answer reads it off the suite's body in
 `Build/Scripts/runTests.sh` and never runs it. The text half says it beside the
 command, because that is where a caller about to paste one reads.
 
-The name does not carry it and never will. `build` regenerates the committed
+The name does not say it and never will. `build` regenerates the committed
 JavaScript and `lintTypescript` reads it, one word each. `checkGruntClean` is a
 check by its name and runs `git add *` over the working tree.
 
@@ -36,5 +36,5 @@ check by its name and runs `git add *` over the working tree.
 the tree under review untouched. The answer offered it `-s build` first. It
 established by hand that the suite rewrites tracked files, and built a detached
 worktree to run it in. It found `checkGruntClean` in a read of
-`Build/Scripts/runTests.sh`, and never in an answer. `D-ANS-099` carries the
+`Build/Scripts/runTests.sh`, and never in an answer. `D-ANS-099` records the
 measurements, the three suites that run git and what the values are.

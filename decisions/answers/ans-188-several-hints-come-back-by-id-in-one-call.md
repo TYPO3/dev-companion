@@ -17,7 +17,7 @@ way.**
 
 - [`2026-10-26-134303-hint-lookup`](../../feedback/archive/2026-10-26-134303-hint-lookup-takes-one-id-per-call-the.md).
   A run with `typo3-sitepackage-development` made six calls by id, each with the
-  same envelope of target version, domains and withheld index. A session pays
+  same envelope of target version, domains and withheld index. A session spends
   one context per call (`D-FBK-020`).
 
 ## Decided

@@ -23,8 +23,8 @@ an id from a count of what exists collides between worktrees.
   `D-ANS-115` by hand at merge time.
 - Todos go out in batches, three that run, so a counted id collides more often
   than a decision's does, not less.
-- The cards from that run carry `2026-08-27-001800` and `2026-08-27-001900`.
-  They are a minute apart by luck: `typo3_feedback_record` writes a card per
+- The cards from that run have `2026-08-27-001800` and `2026-08-27-001900`. They
+  are a minute apart by luck: `typo3_feedback_record` writes a card per
   feedback, and two agents that record in one second collide.
 
 ## Decided

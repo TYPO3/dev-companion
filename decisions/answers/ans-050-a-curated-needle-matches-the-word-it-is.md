@@ -5,7 +5,7 @@ date: 2026-08-04
 status: open
 coveredBy:
   - HintsTest::aBriefNamesTheHintsItLeftBehind
-  - HintsTest::aBriefNamesTheSkillThatOwnsTheWork
+  - HintsTest::aBriefNamesTheSkillThatCoversTheWork
   - HintsTest::aCompoundIsFoundWhicheverWayTheCallerJoinsIt
   - TermSearchTest::aNeedleThatRunsIntoASeparatorIsLeftAsItWas
   - TermSearchTest::aStemRunsPastItsOwnEndAndACuratedWordDoesNot
@@ -18,8 +18,8 @@ an inflection, and `Text::startsWord()` keeps the prefix rule for the stems.**
 
 `test` matched "testimonials", so the guide read "build a testimonials content
 element with a custom backend preview" as test coverage. Since
-[`D-SKL-013`](../task-skills/skl-013-the-guide-names-the-skill-that-owns-the-task.md)
-it named `typo3-extension-testing` ahead of the skill that owns the task. That
+[`D-SKL-013`](../task-skills/skl-013-the-guide-names-the-skill-that-covers-the-task.md)
+it named `typo3-extension-testing` ahead of the skill that covers the task. That
 entry's second **Wrong if** is this one, and `feedback/2026-08-01-003356`'s own
 task is the case.
 
@@ -40,7 +40,7 @@ task is the case.
   `lit`+"erals", where the TypeScript keyword puts "Fluid Conditions, Escaping
   and Array Literals" in TypeScript. `php`+"stan" and +"unit". `drop`+"ping",
   where the drag-and-drop pattern of the accessibility hint reads "dropping
-  support for". One of the 12 is a true match the rule does not carry: `cache`
+  support for". One of the 12 is a true match the rule does not have: `cache`
   reaches "Cacheable", whose hint that title still reaches.
 - **The 94 are one thing.** `-s`, `-es`, `-e`, `-d`, `-ed`, `-ing` — labels,
   translations, icons, tests, testing, booting, pushing, seeding. `deprecat` is
@@ -74,8 +74,8 @@ task is the case.
   from it. `-able`, `-er` and `-ers` are outside the line because that is where
   the measurement put them, not because grammar does.
 - **The prefix rule keeps a name of its own.** `startsWord()` is the method as
-  it was, and `TermSearch::carries()` is its caller, because a term is a stem by
-  construction. `carriesWord()` beside it is the same length floor over the word
+  it was, and `TermSearch::contains()` is its caller, because a term is a stem by
+  construction. `containsWord()` beside it is the same length floor over the word
   rule, for the curated patterns that go through the same door.
 - **So the answer to "needle or corpus" is both, and they are different
   questions.** Whether a needle may run past its end is the needle's own
@@ -93,9 +93,9 @@ task is the case.
   of the same question.
 - **The corpus was not edited.** The check
   [`D-ANS-022`](ans-022-the-matcher-takes-a-hyphenated-compound-apart-measured-over-the-corpus-first.md)
-  made, whether the cheaper half is the vocabulary, comes out the same way here.
-  One needle in the whole of it is a stem. A mark on the other 1231 as words
-  would have to keep step with every one somebody writes afterwards.
+  made, whether the less costly half is the vocabulary, comes out the same way
+  here. One needle in the whole of it is a stem. A mark on the other 1231 as
+  words would have to keep step with every one somebody writes afterwards.
 
 ## Assumed
 
@@ -124,6 +124,6 @@ task is the case.
   `Hints::scoreKeywords()` and nowhere else. So a second caller that matches a
   curated word against paths would get the sentence rule silently.
 - The line between an inflection and a derivation turns out to be the wrong one
-  to draw. A corpus where `-able` or `-er` carries the subject would want the
-  end list as the needle's property after all. That is the corpus edit this
-  entry decided against.
+  to draw. A corpus where `-able` or `-er` has the subject would want the end
+  list as the needle's property after all. That is the corpus edit this entry
+  decided against.

@@ -8,7 +8,7 @@ coveredBy:
   - ToolAnswersTest::everyRecordedAnswerIsJson
   - ToolAnswersTest::everyRecordedPageSaysWhichDayItWasAnsweredOn
   - ToolAnswersTest::everyToolTheTableDrivesHasARecordedAnswer
-  - ToolAnswersTest::theRecordingCarriesNobodysDirectoryLayout
+  - ToolAnswersTest::theRecordingHasNobodysDirectoryLayout
 ---
 
 # D-DOC-006 — A recording says what it is of
@@ -48,7 +48,7 @@ and stale a week later.
 - Absolute paths stand as `<repository>`, `<installation>` and `<home>`, before
   the cut rather than after it. A path chopped in the middle is no longer a
   string a substitution recognises. The page ships inside this package and would
-  otherwise carry one machine's directory layout into every checkout.
+  otherwise contain one machine's directory layout into every checkout.
 - The call table moves to `Upkeep\ToolCalls`, which both the recording and
   `ToolContractTest` read. Two tables would drift, and the recording would then
   illustrate calls nothing validates.

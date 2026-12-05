@@ -98,7 +98,7 @@ trait TemporaryInstallation
         return $root;
     }
 
-    /** What Composer leaves behind at a root that carried only its manifest. */
+    /** What Composer leaves behind at a root that had only its manifest. */
     private function installPackagesInto(string $root): void
     {
         mkdir($root . '/vendor/typo3/cms-core', 0o777, true);

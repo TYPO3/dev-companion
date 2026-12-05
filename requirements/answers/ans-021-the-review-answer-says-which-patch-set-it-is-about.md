@@ -10,7 +10,7 @@ testedBy:
 
 # R-ANS-021 — The review answer says which patch set it is about
 
-**A change read from the review server carries the patch set that is current and
+**A change read from the review server names the patch set that is current and
 the commit it is.**
 
 A change is a series of patch sets, and a checkout is one commit. Without the

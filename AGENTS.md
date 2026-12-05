@@ -44,7 +44,7 @@ src/Server/CodeAge.php  # whether the running process is older than the code in 
 src/Server/Upstream.php  # whether the checkout is behind the repository it comes from
 src/Server/PhpExtensions.php  # which extension composer.json requires the running PHP lacks
 src/Tool/          # one class per tool: its description, its schemas, its answer
-src/Tool/Tool.php  # the interface each one implements; ReadOnlyTool carries the annotations
+src/Tool/Tool.php  # the interface each one implements; ReadOnlyTool has the annotations
 src/Tool/Registry.php  # every tool this server has, and the only place one is switched on
 src/Result/        # what a tool hands back, and what several of them build one from
 src/Knowledge/     # what this package knows about TYPO3: read from knowledge/, or computed where a rule is applied rather than looked up
@@ -92,8 +92,8 @@ requirements/      # what must be true, and the tests that check it: one per fil
 decisions/         # what a change assumed, and what would show it to be wrong: one per file
 todo/              # the order of the work: one todo per file, and where a file sits is the stage it is in
 todo/open/         # the queue, read by the priority in each head and then by the day in each id
-todo/waiting/      # what nothing here can start, carrying the question it is blocked on
-documentation/     # what the server is and how a procedure is carried out; published whole as the site; reStructuredText, where everything around it is markdown — D-DOC-029
+todo/waiting/      # what nothing here can start, with the question it is blocked on
+documentation/     # what the server is and how to do a procedure; published whole as the site; reStructuredText, where everything around it is markdown — D-DOC-029
 documentation/usage/   # having this server answer in somebody's own project
 documentation/server/  # what it can be asked and where each answer comes from
 documentation/contributing/  # working on the server itself: the commands, the session, the skills, the words
@@ -117,7 +117,7 @@ one and `Upkeep\Cli` for the other, by way of the console application it builds.
 A command declares what it does, its name and what it takes beside the code that
 does it, never in `bin/`.
 
-## Where a session starts, and what it owes the next one
+## Where a session starts, and what it leaves for the next one
 
     bin/cli todo:next
 
@@ -162,18 +162,18 @@ what it asks and what the file says afterwards.
 
 Several sessions at once use `bin/cli todo:claim <n>`, one worktree and one
 branch each, and `bin/cli todo:home <id>` brings one of them back.
-`bin/cli todo:drop <id>` gives one back unmerged. All three carry their step out
+`bin/cli todo:drop <id>` gives one back unmerged. All three run their step
 rather than print it, so none of them is a reason to read anything first.
 
 The worktree that stands on a todo's branch says that somebody has that todo in
-hand. So `todo:next` in that worktree hands over that todo rather than the front
-of the queue. Every command that hands out work passes over it.
+hand. So `todo:next` in that worktree gives that todo rather than the front of
+the queue. Every command that hands out work passes over it.
 [documentation/records/working-todos-in-parallel.rst](documentation/records/working-todos-in-parallel.rst)
 says what that costs and what still collides.
 
 ## How a session reads
 
-A session pays one context per call, not one per token. The number of calls is
+A session spends one context per call, not one per token. The number of calls is
 the budget, and what one call returns is nearly free — `D-FBK-020` has the
 counts.
 
@@ -197,7 +197,7 @@ rewrite prose this afternoon. A metaphor invented for one sentence is a second
 word for something that has one. Everyone who reads it has to decode it, and it
 names nothing anybody can search for.
 
-**A name carries one claim, and names its own subject.** A reader meets a name
+**A name states one claim, and names its own subject.** A reader meets a name
 where nothing else stands. That is a failure list, a directory of hundreds of
 entries, a listing in a client. So a reader who has not opened the file has to
 know from the name what it means. A name stops that in three ways, and each is a
@@ -251,15 +251,16 @@ ends when what it added is there **and** what it made unnecessary is gone.
 
 None of that licenses a smaller API. Where a framework offers several ways in,
 take the one its own documentation and tests treat as the main path. Take it
-even where that means more files. A cheaper variant that needs an extra nudge to
-behave is not the smaller change: the nudge is the added concept. Say which way
-in is the main one and which one you propose; do not decide it for brevity.
+even where that means more files. A variant that looks easier but needs an extra
+nudge to behave is not the smaller change: the nudge is the added concept. Say
+which way in is the main one and which one you propose; do not decide it for
+brevity.
 
 ## Prose
 
 Short and precise, everywhere: `knowledge/`, the tool descriptions, this file,
-`documentation/`, a commit message. Every reader pays per token, and half of
-them are machines.
+`documentation/`, a commit message. Every token costs each reader, and half of
+the readers are machines.
 
 This repository writes in ASD-STE100, Simplified Technical English —
 `D-DOC-070`. The rules below are the STE rules this corpus keeps, with the ones
@@ -284,8 +285,8 @@ above the heading it names. A path that leaves the tree is an embedded link
   `knowledge/documents/` are the procedures. A longer sentence is two points.
 - A sentence names who acts: the test, the check, the session, the caller, the
   server. "The rule applies" says nothing about what checks it.
-- A verb stands in the present tense and in a finite form. The -ing form is for
-  a name (`working-a-todo.rst`) and for nothing else. "A session settles the
+- A verb is in the present tense and in a finite form. The -ing form is for a
+  name (`working-a-todo.rst`) and for nothing else. "A session settles the
   question", not "the settlement of the question is the session's". A common
   adjective such as "missing" or "existing" stays. A stiffer word in its place
   makes the sentence harder to read.
@@ -332,21 +333,21 @@ adopted it whole, with the numbers in front of them.
 
 ### Comments
 
-A comment earns its lines when it says what the code cannot. That is why this
+A comment is worth its lines when it says what the code cannot. That is why this
 and not the obvious alternative, what somebody measured, what breaks if somebody
 changes it back. Delete everything else. The prose rules apply to a comment too.
 
 - A comment that restates the line under it is noise. Where the code is unclear,
   fix the name, not a sentence that explains the name.
-- No docblock that repeats the signature. `@param` and `@return` earn their line
-  where they say an array's shape and nowhere else.
-- The reason lives in one place. Where a decision or a requirement carries it,
+- No docblock that repeats the signature. `@param` and `@return` are worth a
+  line where they say an array's shape and nowhere else.
+- The reason lives in one place. Where a decision or a requirement states it,
   the comment names the id and does not retell it.
 - Length is a symptom here too. Six paragraphs above a private method is usually
   a decision nobody has written down as one.
 
 `bin/cli prose:check` counts what that costs: the sentences over the measure,
-worst file first, and the sentences that carry a passive or an -ing form. It
+worst file first, and the sentences that have a passive or an -ing form. It
 fails on two of them. One is the bold sentence a requirement or a decision opens
 with: a reader who stops after it must know what the entry settled. The other is
 a sentence over its measure in a directory a sweep has brought to it: `skills/`
@@ -365,7 +366,7 @@ somebody wrote — `D-DOC-035`.
 
 The last thing it counts is the tables with a cell no line fits. A cell that
 does not fit on a line means the content is a list rather than a table. What a
-table buys over a list is a column a reader can scan — `D-DOC-001`. It is a
+table gives over a list is a column a reader can scan — `D-DOC-001`. It is a
 report because only a reader can say whether a cell can shrink. The exception
 has to say so where the writer takes it.
 
@@ -384,7 +385,7 @@ diff to look at before it is a diff to make.
 
 The command pads a table to the width of each column's widest cell. So a reader
 can scan a column in the file as it stands, not only where something renders it.
-Both forms render the same, which made the compact one look like the cheaper
+Both forms render the same, which made the compact one look like the simpler
 choice.
 
 ## Tool names
@@ -414,7 +415,7 @@ write and says so, because one word for both reads as a hole in the posture —
 `scope` and `describe` are the pair a caller confuses. A scope answers for a
 source and states the boundary of what a caller can ask it. A describe answers
 for one thing the caller named and states what that thing is. `D-SCO-010` says
-why the two project and extension tools carry the second.
+why the two project and extension tools have the second.
 
 **A new tool names the tool a caller might have called instead**, and that one
 names it back. Which two those are comes from a read of the descriptions rather
@@ -434,7 +435,7 @@ the segment separates nothing.
 
 A tool is one class in `src/Tool/`, and it implements
 `TYPO3\DevCompanion\Tool\Tool`. Its name, what it takes, what shape it answers
-in, and the answer itself stand in one file. So a description cannot go stale
+in, and the answer itself are in one file. So a description cannot go stale
 against the answer it describes unless somebody edits the two apart.
 `TYPO3\DevCompanion\Tool\Registry` is the list of them, and the only place that
 switches a tool on. Nothing else belongs below `src/Tool/`. What more than one
@@ -451,7 +452,7 @@ the tool declares. So a field a schema requires has to be present on every path
 through the tool, misses included. Add fields rather than rename them. A record
 shape more than one tool answers with belongs in
 `TYPO3\DevCompanion\Result\Schema`, so a client reads one model rather than two.
-A sentence that tells the caller what to do stands in the data too. It takes a
+A sentence that tells the caller what to do is in the data too. It takes a
 `<value>Owed` field beside the one value it is about, and `owed` otherwise —
 `D-ANS-191`.
 
@@ -480,7 +481,7 @@ bin/cli knowledge:format <path>   # only that part of it
   followed. Do not add one to introduce a style nobody has written in yet: that
   is a reformat of the whole tree in a rule's clothes.
 - **A session checks a version this repository pins against the day's release**
-  when it touches the file that carries it. Those files are node and the actions
+  when it touches the file that states it. Those files are node and the actions
   in `.github/workflows/`, the libraries in `composer.json`, and a
   `.ddev/config.yaml` where a checkout has one. The session raises one that is
   behind, or writes the reason it stays beside it. It asks before a raise nobody
@@ -526,13 +527,12 @@ bin/cli knowledge:format <path>   # only that part of it
   drives both entrypoints as subprocesses: `bin/typo3-dev-companion` over
   JSON-RPC, `bin/cli` by the commands that only read.
 - `UpkeepCommandTest` checks `src/Upkeep/Command/` and the console against each
-  other. The console registers every class in the directory and carries no
-  command that is not one of them. Each command has a `<subject>:<verb>` name
-  and describes itself. What a command declares on the parameters of its
-  `__invoke` is what the console binds. That last one fails quietly, because the
-  console reads those parameters at one moment only. A command it stops asking
-  keeps every argument in its signature while it refuses the caller who passes
-  one.
+  other. The console registers every class in the directory and has no command
+  that is not one of them. Each command has a `<subject>:<verb>` name and
+  describes itself. What a command declares on the parameters of its `__invoke`
+  is what the console binds. That last one fails quietly, because the console
+  reads those parameters at one moment only. A command it stops asking keeps
+  every argument in its signature while it refuses the caller who passes one.
 - Every path this repository writes between its own files resolves.
   `bin/cli links:check` reads them, and `LinksTest` fails the suite on a rename
   that misses a reference, before the next reader does. The test skips the
@@ -564,10 +564,10 @@ bin/cli knowledge:format <path>   # only that part of it
   requirement's other test reads three hundred surfaces, and a hint about
   backend CSS names the core and nothing else, correctly.
 - A behaviour worth a rule in `knowledge/` is worth a test. A rank that must
-  prefer one match over another earns one. So does an answer that must say "no
+  prefer one match over another needs one. So does an answer that must say "no
   match" instead of a guess, and a catalog field that must stay usable.
 - `FeedbackTest` writes real feedback below `feedback/` and removes them again.
-  A leftover file carries `phpunit-feedback-fixture` in its text.
+  A leftover file contains `phpunit-feedback-fixture` in its text.
 
 `bin/cli checkouts:update` creates the core checkouts a session verifies a
 knowledge change against:
@@ -633,7 +633,7 @@ says what a requirement is and what its three states mean.
 [documentation/records/writing-a-requirement.rst](documentation/records/writing-a-requirement.rst)
 gives its sections.
 [documentation/records/decisions.rst](documentation/records/decisions.rst) says
-what a decision carries that a commit message cannot, and what `open`,
+what a decision records that a commit message cannot, and what `open`,
 `confirmed` and `revoked` promise a reader.
 [documentation/records/writing-a-decision.rst](documentation/records/writing-a-decision.rst)
 gives its sections, and what a later session adds to the foot.
@@ -684,7 +684,7 @@ for.
 
 A person who wants to know what the commit did reads the commit message. Write
 it for them: plain English, and only as long as that answer needs. The diff
-carries the detail, so the message does not have to.
+shows the detail, so the message does not have to.
 
 - Split changes into small, single-purpose commits. Commit as soon as you have
   verified each part.
@@ -700,10 +700,10 @@ carries the detail, so the message does not have to.
   and reaches no commit message.
 - **Every commit has a body of one or two sentences.** It states the decision
   behind the change, and what matters that the code does not show. It leaves out
-  what the diff shows, such as which class now carries what. That is the rule
+  what the diff shows, such as which class now does what. That is the rule
   `typo3_commit_message_guide` gives every caller — `D-GUI-029`.
-- Where a decision or a requirement carries the reason, the body names the id
-  and repeats nothing from it.
+- Where a decision or a requirement gives the reason, the body names the id and
+  repeats nothing from it.
 - The prose rule applies here too: one point per sentence. A subject nobody
   understands without the diff open is too short. Nothing measures a commit
   message, so you check all of it by a reread before `git commit`.
@@ -712,8 +712,8 @@ carries the detail, so the message does not have to.
 - **No trailer names the tool or the session that wrote the commit.** Not
   `Co-Authored-By: Claude`, not `Claude-Session:`, not a generated-with line. An
   agent's client instructs it to add them, and this file overrides that
-  instruction. The person whose name the commit carries authors it, and a
-  session link resolves for the one client it came from.
+  instruction. The person whose name is on the commit authors it, and a session
+  link resolves for the one client it came from.
 - Commit only the files you changed yourself in this session. The tree may
   already contain unrelated modifications or staged changes from someone else.
   Leave them alone.
@@ -760,7 +760,7 @@ is the word anything machine-readable uses.
   packages and TYPO3 version are active.
   [documentation/server/asking-the-installation.rst](documentation/server/asking-the-installation.rst)
   says in which order the server asks the three, how it delivers the probe, and
-  what a fallback owes the caller.
+  what a fallback must tell the caller.
 - Nothing derives the installation from `getcwd()` on its own. `Instance` walks
   up from a directory somebody handed it, and keeps it private and null until
   then. `Server\Entrypoint` is the only thing that hands one in. An endpoint
@@ -773,15 +773,15 @@ is the word anything machine-readable uses.
 - Never start something on the caller's machine as a side effect of a lookup.
   The server reports a stopped DDEV project with the command that would fix it.
 - Add new rules or scripts to `knowledge/` first. Promote a workflow that recurs
-  to a tool only when it has earned it. **What earns it is the round trips it
-  takes off the caller.** A session pays one context per call (`D-FBK-020`). So
-  a question that costs it four calls and a trap is worth a tool that answers it
-  in one.
+  to a tool only when it is worth it. **What makes it worth it is the round
+  trips it takes off the caller.** A session spends one context per call
+  (`D-FBK-020`). So a question that costs it four calls and a trap is worth a
+  tool that answers it in one.
 - The Forge issue is that question. It answers 403, then 200 with a challenge
   page, then JSON whose decision sits in a field nobody would guess. The cost
   moves here permanently, and that is the trade rather than the objection. A
-  fact the caller reads once from its own checkout does not earn it. Neither
-  does a lookup that would report `unavailable` so often that the call buys
+  fact the caller reads once from its own checkout does not justify it. Neither
+  does a lookup that would report `unavailable` so often that the call gives
   nothing (`D-FBK-027`).
 - Verify facts against the core checkouts below `.checkouts/` before you write
   them into `knowledge/`, and bind what is not true on all of them. The
@@ -795,10 +795,10 @@ is the word anything machine-readable uses.
 ### Which versions an answer applies to
 
 The knowledge base covers more than one TYPO3. A statement that is not true on
-all of them says so **as data, not as prose**. It carries `since` and `until`,
-never a version number in the sentence, and `VersionsTest` enforces that. The
-writer verifies a bound statement on both sides of its boundary, and the commit
-message names both branches. That is evidence nobody can reconstruct later.
+all of them says so **as data, not as prose**. It has `since` and `until`, never
+a version number in the sentence, and `VersionsTest` enforces that. The writer
+verifies a bound statement on both sides of its boundary, and the commit message
+names both branches. That is evidence nobody can reconstruct later.
 `knowledge/versions.json` declares the versions the knowledge covers, and
 nothing else does.
 

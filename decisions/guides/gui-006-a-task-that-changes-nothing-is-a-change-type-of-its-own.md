@@ -46,7 +46,7 @@ kinds of change as well. So a review fell through to the patch checklist.
 - Rejected: an answer that acknowledges the skill and routes to it, which is
   what the feedback suggested. The tool is reachable without a skill and cannot
   see what the client loaded. So that half is the question the two `D-SKL-001`
-  cards in `waiting/` carry, and nothing here answers it.
+  cards in `waiting/` contain, and nothing here answers it.
 
 ## Assumed
 
@@ -64,7 +64,7 @@ kinds of change as well. So a review fell through to the patch checklist.
   answer is then to move that needle to `matchWeak` with a condition, rather
   than to give up the shape.
 - A session that has the conformance skill loaded reports the two as copies of
-  each other again. What this hands over should be the difference from a patch
+  each other again. What this passes on should be the difference from a patch
   brief rather than a second audit workflow. If it reads as one, the question is
   `D-SKL-001`'s.
 

@@ -23,7 +23,7 @@ with what that costs, in the text and in the data. A lookup that fails repeats
 it where the error alone does not say it. The report states the cost as what the
 boot cannot reach, the runtime the project declares and the services it brings.
 It never states it as a list of tools. Which answer meets that limit is a
-property of the installation rather than of the tool asked. The report carries
+property of the installation rather than of the tool asked. The report names
 **both** steps that end the state, the start and the call after it. An answer
 from the weaker source does not change where it stands. So a caller told only to
 start the project acts on that and works on from what it just had to stop to

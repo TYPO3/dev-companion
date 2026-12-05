@@ -10,7 +10,7 @@ testedBy:
 # R-KNW-065 — Booting a declared installation is answered as its own subject
 
 **A task that boots the installation a repository already declares gets what a
-clone still owes it as its answer.**
+clone still needs as its answer.**
 
 That is five things. The schema an imported database is behind on, and the
 caches the dump brought with it. The backend user nobody has the password for,

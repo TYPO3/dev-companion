@@ -42,7 +42,7 @@ final class Documentation
      * The other roles this searches: what a manual declares under its own
      * name, with the anchor of the section that documents it.
      *
-     * The TCA reference is a handful of large pages that carry hundreds of
+     * The TCA reference is a handful of large pages that contain hundreds of
      * properties as sections. So nothing in its table of contents has the name
      * `columnsOverrides`. A query that names that property reached six pages
      * that never mention it — `D-ANS-144`. TYPO3 Explained declares the
@@ -55,14 +55,14 @@ final class Documentation
      */
     private const DECLARED = ['std:confval', 'php:class', 'php:interface', 'php:method', 'std:console:command'];
 
-    /** What a console command's display name carries in front of the command. */
+    /** What a console command's display name has in front of the command. */
     private const CONSOLE = 'vendor/bin/typo3 ';
 
     /**
      * What a declared name has to look like before a query word may reach it:
      * an inner capital, an underscore, a dot, or a colon between two words.
      *
-     * A property named like an English word is one every prose question carries
+     * A property named like an English word is one every prose question contains
      * by accident — `template`, `title`, `default`. To admit those put three of
      * the seven ranked questions of `D-ANS-032` behind sections nobody asked
      * for. Written the way code is, it is the subject rather than a word of the
@@ -76,7 +76,7 @@ final class Documentation
      * knows. "Assets" says little, `ApiOverview/Assets/Index.html` says where
      * it belongs. The manual is the third thing a caller names without the
      * intent to name a page. A question about TCA belongs in the TCA reference
-     * before it belongs in any page of another manual that carries the word.
+     * before it belongs in any page of another manual that contains the word.
      *
      * @var array<string, int>
      */
@@ -88,7 +88,7 @@ final class Documentation
      * four manuals index and a path to seven. So a path weighs less than a
      * title by design.
      *
-     * It was 12, longer than any title the rendered navigation carried, so no
+     * It was 12, longer than any title the rendered navigation had, so no
      * title was ever diluted and the field length did nothing. Not below 3
      * either. `Fluid ViewHelper Reference` is three words and the other three
      * books are two. A smaller reference weighs the books by the length of
@@ -99,7 +99,7 @@ final class Documentation
     /**
      * The headings of a page, which the inventory lists with the anchor of
      * each. A page is worth its title and its best heading, so a question the
-     * title does not carry reaches the page whose section does. What the
+     * title does not contain reaches the page whose section does. What the
      * heading is worth beside the title, and what it does to the seven ranked
      * questions, is `D-ANS-159`.
      */
@@ -114,7 +114,7 @@ final class Documentation
     /**
      * The front matter every Markdown page opens with, and the body after it.
      *
-     * It carries the title the manual states, the manual, the version and the
+     * It has the title the manual states, the manual, the version and the
      * permalink. A body that does not open with it is not a page: the 404 the
      * host renders is HTML, and so is a challenge page with a 200 in front of
      * it (`D-ANS-034`).
@@ -146,7 +146,7 @@ final class Documentation
     /**
      * The ViewHelpers a manual lists in `viewhelpers.json`, by the path of the
      * page that documents each, per base — `D-ANS-178`. A page can document
-     * several: `Global/Form/Select` carries the select, its option and its
+     * several: `Global/Form/Select` contains the select, its option and its
      * optgroup.
      *
      * @var array<string, array<string, list<array<string, mixed>>>>
@@ -243,7 +243,7 @@ final class Documentation
 
         // The score weighs every manual against every other manual's pages.
         // What makes a term worth something is how few of all the pages there
-        // are carry it, in a title, a path or a heading.
+        // are contain it, in a title, a path or a heading.
         $searchable = array_map(
             static fn(array $page): array => $page['searchable'] + ['headings' => implode("\n", $page['headings'])],
             array_values($pages),
@@ -289,7 +289,7 @@ final class Documentation
                 // The reported match is the one of the question the page stays
                 // for. So it is the words of that query rather than of
                 // whichever one came last. The coverage is that query's too:
-                // the share of its weight this page carries. The score has
+                // the share of its weight this page has. The score has
                 // always returned it and this lookup dropped it in the
                 // destructure. It labels rather than filters — `D-ANS-051`.
                 $pages[$key]['score'] = $relative;
@@ -303,7 +303,7 @@ final class Documentation
         uasort($candidates, static fn(array $left, array $right): int => $right['score'] <=> $left['score']);
         $results = [];
         foreach (array_slice($candidates, 0, $limit) as $candidate) {
-            // An anchor names a section, and only the rendered page carries
+            // An anchor names a section, and only the rendered page contains
             // the ids a section is found by. So a property is read from the
             // HTML, and a page from what the host publishes it as.
             $url = $candidate['url'];
@@ -468,7 +468,7 @@ final class Documentation
             }
             $seen[$url] = true;
             // It sits under the path of the page it is a section of. So it
-            // stands in its chapter the way a page does, and the anchor's own
+            // sits in its chapter the way a page does, and the anchor's own
             // slug adds no words to match against.
             $declared[] = ['title' => $title, 'path' => (string) strtok($object['uri'], '#'), 'url' => $url, 'role' => $object['role']];
         }
@@ -543,7 +543,7 @@ final class Documentation
 
     /**
      * The pages of one manual, each with the title the host published it under
-     * and the headings it carries.
+     * and the headings it contains.
      *
      * Null is a manual that did not answer and has not answered before, which
      * is `Inventory`'s whole error vocabulary. An empty list is a book that
@@ -592,11 +592,11 @@ final class Documentation
 
     /**
      * The page's score with its best heading added, and that heading where it
-     * carries the question better than the page's own title does.
+     * matches the question better than the page's own title does.
      *
-     * The heading is scored as a title, over the terms the page carries
+     * The heading is scored as a title, over the terms the page contains
      * nowhere else, and the page takes the best one. The best rather than the
-     * sum, because a long page carries a heading for every word of a question
+     * sum, because a long page has a heading for every word of a question
      * and would win on length. The section comes back only where the heading
      * outscores the page, so a question the title answers sends the caller to
      * the page and not into it.
@@ -609,7 +609,7 @@ final class Documentation
     private static function withHeading(array $headings, array $weights, array $page): array
     {
         [$score, $covered, $matched] = $page;
-        // Only the terms the page carries nowhere yet. A heading that repeats
+        // Only the terms the page contains nowhere yet. A heading that repeats
         // the title's word says nothing the title did not, and a page with
         // more sections would win on repetition.
         $remaining = array_diff_key($weights, $matched);
@@ -637,7 +637,7 @@ final class Documentation
     }
 
     /**
-     * The one manual a query names by the namespace prefix it carries.
+     * The one manual a query names by the namespace prefix it contains.
      *
      * `f:` is the Fluid namespace prefix, which a session that reports what a
      * template did writes instead of the word Fluid. It is a domain keyword for
@@ -660,7 +660,7 @@ final class Documentation
      * The same text with the compound names in it taken apart.
      *
      * Both sides need it, and for the same reason. The search reads a table of
-     * contents — page titles and paths — and no page carries the name of the
+     * contents — page titles and paths — and no page contains the name of the
      * class it documents. A caller arrives with the words that are in the code:
      * `AssetCollector`, `FunctionalTestCase`, `executeFrontendSubRequest`.
      * Split, those reach the pages whose names are "Assets" and "Functional
@@ -680,7 +680,7 @@ final class Documentation
 
     /**
      * What matched the page, in the order of the query's words. The stem each
-     * came down to, and the field of the table of contents that carried it. A
+     * came down to, and the field of the table of contents that contained it. A
      * word of the query that is not here reached the page nowhere, which is
      * what tells an aimed answer from a confident one (`R-DOC-002`).
      *
@@ -868,7 +868,7 @@ final class Documentation
      *
      * The front matter writes the title as a double-quoted YAML scalar, which
      * `json_decode` reads. The first heading is the same title with the
-     * markup of its subject in it, and stands in where the front matter
+     * markup of its subject in it, and replaces it where the front matter
      * states none.
      *
      * @return array{string, string}
@@ -1019,7 +1019,7 @@ final class Documentation
                 continue;
             }
             if ($node->tagName === 'dd' && (isset($paired[$node]) || !self::isLeaf($xpath, $node))) {
-                // Either the term above already carries it, or it is a wrapper
+                // Either the term above already contains it, or it is a wrapper
                 // whose own children this loop reaches on their own. A print of
                 // its `textContent` would be every one of them a second time.
                 continue;
@@ -1063,7 +1063,7 @@ final class Documentation
      * dropped. That is worse than a drop of both, and it cost a review the
      * default of `nullable` per `dbType` (`feedback/2026-08-07-132457`).
      *
-     * Only a definition that is one value comes up here. A `dd` that carries
+     * Only a definition that is one value comes up here. A `dd` that contains
      * paragraphs, a nested list or another definition list stays where it is
      * and prints as its own blocks. A term joined to a page of prose is not a
      * pair.
@@ -1088,7 +1088,7 @@ final class Documentation
     }
 
     /**
-     * Whether an element carries text rather than blocks of its own.
+     * Whether an element contains text rather than blocks of its own.
      *
      * What makes a `dd` a value is that nothing inside it is one of the things
      * this reader prints separately.
@@ -1102,7 +1102,7 @@ final class Documentation
      * The elements a query matches, and nothing else.
      *
      * `DOMXPath::query()` answers `false` on a query it cannot compile, and a
-     * list that may contain a namespace node. Neither carries an element's text or
+     * list that may contain a namespace node. Neither contains an element's text or
      * its tag name. So what leaves here is elements or nothing, and a caller
      * reads one case instead of three.
      *

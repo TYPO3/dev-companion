@@ -33,7 +33,7 @@
     ],
     "hints": [
       {
-        "text": "A locale-prefixed file whose file element declares no target-language is read as a default-language template: XliffLoader::parseXliff1() decides that on the attribute alone, takes every unit from <source> and discards the <target> wording. Nothing is raised, logged or deprecated, so the symptom is a maintained German file whose labels render in English. XliffParser no longer decides it and carries a deprecation of its own, so reading that class answers a different question.",
+        "text": "A locale-prefixed file whose file element declares no target-language is read as a default-language template: XliffLoader::parseXliff1() decides that on the attribute alone, takes every unit from <source> and discards the <target> wording. Nothing is raised, logged or deprecated, so the symptom is a maintained German file whose labels render in English. XliffParser no longer decides it and has a deprecation of its own, so reading that class answers a different question.",
         "since": 14
       },
       {
@@ -56,7 +56,7 @@
       "Correct a source file that is not English in place rather than beside it: it keeps its path and it keeps its unit ids, and its wording becomes English. The wording that was there moves into the locale-prefixed file next to it — de.locallang.xlf for a German source — whose file element declares source-language=\"en\" target-language=\"de\" and points original= at the source path, and where each unit repeats the id with the English text as <source> and the wording it replaced as <target>.",
       "Adding an en.-prefixed file is never the correction. The unprefixed file is read as the default locale, and default is the fallback of every other locale, so the non-English wording keeps surfacing everywhere a locale has no translation of its own — while en.locallang.xlf is reached only by the en locale itself. The core ships no en.-prefixed language file outside one test fixture.",
       "The XLIFF linter symfony/translation ships is what these files are checked with, and a TYPO3 installation already has the package: it validates against the XLIFF schema rather than only parsing the XML. Its requireStrictFileNames constructor argument defaults to true, which is Symfony's own locale-suffix convention — messages.de.xlf — so at the default it rejects every locale-prefixed file with a mismatch between the file name and the target-language attribute. Pass false.",
-      "Schema validity is the whole of what that linter establishes. That a translation declares target-language at all, that a source file is authored in English, and that a translation carries no unit its source has dropped are checks the project owns.",
+      "Schema validity is the whole of what that linter establishes. That a translation declares target-language at all, that a source file is authored in English, and that a translation contains no unit its source has dropped are checks the project must make itself.",
       "Two neighbours: translation-domain for how a label is referenced, label-retirement for one that is no longer used.",
       {
         "text": "A unit a JavaScript module consumes arrives there later than it arrives in PHP — the l10n cache and a year-long browser cache sit between the file and the module. javascript-labels is that subject.",
@@ -95,7 +95,7 @@
     ],
     "hints": [
       {
-        "text": "A module reaches a label by its translation domain: import labels from '~labels/core.bookmarks', then labels.get('groupType.global') with ICU placeholders. A key the imported bundle does not carry fails at runtime and nowhere earlier — label-provider.ts throws \"Label is not defined: <key>\". Nothing on disk answers that module name either: the backend resolves the ~labels/ import map prefix onto its language_domain route, where JavaScriptLanguageDomainProvider::createLanguageDomainResponse() builds the module per request out of LanguageService::getLabelsFromResource().",
+        "text": "A module reaches a label by its translation domain: import labels from '~labels/core.bookmarks', then labels.get('groupType.global') with ICU placeholders. A key the imported bundle does not contain fails at runtime and nowhere earlier — label-provider.ts throws \"Label is not defined: <key>\". Nothing on disk answers that module name either: the backend resolves the ~labels/ import map prefix onto its language_domain route, where JavaScriptLanguageDomainProvider::createLanguageDomainResponse() builds the module per request out of LanguageService::getLabelsFromResource().",
         "since": 14
       },
       {
@@ -107,7 +107,7 @@
         "since": 14
       },
       {
-        "text": "A browser hard reload is the second half, and it is owed after the flush rather than instead of it. The response carries Cache-Control: private with a max-age of one year, and the URL it was fetched from does not move when a label file changes: the route's cacheBustInfix is the package-dependent cache identifier hashed with JavaScriptLanguageDomain, which is the TYPO3 version, the project path and the installed package list. A flush alone leaves the page on the bundle it already has, which reads as a flush that did not help.",
+        "text": "A browser hard reload is the second half, and it comes after the flush rather than instead of it. The response sends Cache-Control: private with a max-age of one year, and the URL it was fetched from does not move when a label file changes: the route's cacheBustInfix is the package-dependent cache identifier hashed with JavaScriptLanguageDomain, which is the TYPO3 version, the project path and the installed package list. A flush alone leaves the page on the bundle it already has, which reads as a flush that did not help.",
         "since": 14
       },
       {

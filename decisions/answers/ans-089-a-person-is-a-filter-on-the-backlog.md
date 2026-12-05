@@ -4,9 +4,9 @@ title: 'A person is a filter on the backlog'
 date: 2026-08-19
 status: confirmed
 coveredBy:
-  - ForgeTest::aNameCarriedByTwoPeopleResolvesToNeitherAndAnswersWithBoth
-  - ForgeTest::aNameNoMemberCarriesIsResolvedFromTheIssuesThatNameIt
-  - ForgeTest::aNameNothingHereCarriesReadsNothing
+  - ForgeTest::aNameNoMemberHasIsResolvedFromTheIssuesThatNameIt
+  - ForgeTest::aNameNothingHereHasReadsNothing
+  - ForgeTest::aNameTwoPeopleHaveResolvesToNeitherAndAnswersWithBoth
   - ForgeTest::aPersonIsResolvedAgainstTheProjectsOwnMembers
   - ForgeTest::aRowSaysWhoFiledIt
   - ForgeTest::theStatusIsWhatPutsWhatAPersonAlreadyFiledInReach
@@ -59,15 +59,15 @@ question with the same shape.
   wins over a word this afternoon's prose would prefer. What a person has filed
   over the years is mostly closed: 617 of Frank Nägler's 621.
 - **The tool resolves a name from the project's members first, and from the
-  issues that carry it second.** The membership list is the only public place
-  the tracker answers a name and an id together. The search covers the quarter
-  of reporters outside it, and it is the step the session that reported it took
-  by hand.
-- **Only a name carried whole resolves.** This is where a person parts from an
-  area. Half of "backend ui" is still the backend, and half of "Andreas
-  Kießling" is four other people called Andreas. The partial match came first
-  and answered that call with those four while the fallback that would have
-  found him never ran.
+  issues that have it second.** The membership list is the only public place the
+  tracker answers a name and an id together. The search covers the quarter of
+  reporters outside it, and it is the step the session that reported it took by
+  hand.
+- **Only a whole name resolves.** This is where a person parts from an area.
+  Half of "backend ui" is still the backend, and half of "Andreas Kießling" is
+  four other people called Andreas. The partial match came first and answered
+  that call with those four while the fallback that would have found him never
+  ran.
 - **A name that reaches two people resolves to neither and answers with both.**
   Two people merged into one backlog is a wrong answer nothing about it says is
   wrong. A word that reaches three areas is one question about a subsystem.
@@ -106,7 +106,7 @@ question with the same shape.
   is about, and what would settle it is where that name should have come from.
 - A session passes `reportedBy` and reads the count as a person's total and
   never notices `status`. Then the default is the wrong one for the person
-  filters and the argument should carry a different one when a name arrives.
+  filters and the argument should have a different one when a name arrives.
 - Nobody passes a person filter over the sessions that follow. Then the
   enumeration grew three arguments for a question one session asked once, and
   the answer was the sentence in `query` alone.
@@ -114,14 +114,14 @@ question with the same shape.
 ## Confirmed on 2026-08-19
 
 The first session to use it resolved a name on its first call and said which
-three things carried the answer — `feedback/archive/2026-08-19-134731`. The
-`people` block told it who the name resolved to and that nobody else was in the
-running. It reports the empty `candidates` as what made it state the count as
-fact rather than hedge it; the umlaut round-tripped. `total` beside a capped
-page let it report 621 honestly. The sentence in `status` is what made it pass
-`all`. It says an enumeration which hides the closed ones "answers 4 where the
-number is 621". It names the number the session then got, and the session asks
-that the wording stay concrete.
+three things had the answer — `feedback/archive/2026-08-19-134731`. The `people`
+block told it who the name resolved to and that nobody else was in the running.
+It reports the empty `candidates` as what made it state the count as fact rather
+than hedge it; the umlaut round-tripped. `total` beside a capped page let it
+report 621 honestly. The sentence in `status` is what made it pass `all`. It
+says an enumeration which hides the closed ones "answers 4 where the number is
+621". It names the number the session then got, and the session asks that the
+wording stay concrete.
 
 That answers the third **Wrong if** in the other direction: a session used the
 filters the day after they landed. What the same session found absent is

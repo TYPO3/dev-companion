@@ -60,13 +60,13 @@ beside the live one.
   model half, its seed half is `003216`'s, and what stays open is the lifetime
   of what the harness creates. One card exists for that.
 - Step 1a on the lifetime rather than step 2. The feedback's own query reaches
-  the sentence that would carry the clause, so neither placement nor delivery
+  the sentence that would state the clause, so neither placement nor delivery
   explains the gap. The clause does not exist.
 - Not closed on the spot, although this run did read the package. A statement
   about `typo3/testing-framework` goes on a card whatever its size, and where
   the clause lands is a measure this run did not make. `project-extension-tests`
   is 981 words against the 544-word ceiling
-  [`D-ANS-025`](../answers/ans-025-a-query-a-hint-carries-whole-is-not-diluted-out-of-it.md)
+  [`D-ANS-025`](../answers/ans-025-a-query-a-hint-has-whole-is-not-diluted-out-of-it.md)
   measured. That is the tension
   [`D-KNW-019`](knw-019-the-corpus-states-that-a-functional-test-sees-only-what-it-primed.md)
   declined to resolve there.
@@ -106,7 +106,7 @@ beside the live one.
 
 The clause landed and settles the first and third **Wrong if** in its own text.
 It opens on the suffix that tells a leftover from the live database and names
-the two cases that carry no such name.
+the two cases that have no such name.
 
 The second did not fire. The hint is shorter than when this entry measured it.
 So the clause arrived in a hint that has since got shorter rather than longer,

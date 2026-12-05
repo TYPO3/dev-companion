@@ -535,7 +535,8 @@ An entry that starts something other than this server belongs to somebody else.
 Then both commands refuse, say so and change nothing.
 
 The two commands change the command in that entry and nothing else. They keep
-everything you put beside it. That is mostly ``env``, which contains the :ref:`variables below <installing-what-the-entry-may-carry>`.
+everything you put beside it. That is mostly ``env``, which contains the
+:ref:`variables below <installing-what-the-entry-may-carry>`.
 
 In a ``.codex/config.toml`` or a ``.grok/config.toml``, they keep every line of
 the section that this package does not write. So where a value continues on the
@@ -661,7 +662,7 @@ again under ``excludedTools.ignored``.
 
 ``typo3_server_scope`` names what the variable really removed, and no answer
 sends a session to a removed tool. The server reports as gone only what is gone.
-A client cannot check such a claim, and pays for a wrong one in its
+A client cannot check such a claim, and a wrong one costs it space in its
 instructions.
 
 What comes with it
@@ -680,7 +681,8 @@ the three.
 :ref:`working-with-it-the-prompts` says how a client runs a prompt. It also says
 what Claude Code does with a summary that has a space in it.
 
-The task skills have one source, the directory ``skills/``. They contain routing and order, not a copy of tool answers. ``install`` publishes them from that
+The task skills have one source, the directory ``skills/``. They contain routing
+and order, not a copy of tool answers. ``install`` publishes them from that
 source.
 
 .. _installing-removing-it:

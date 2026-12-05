@@ -59,7 +59,7 @@ it proposed.
   is wrong on another machine and right on this one; a relative path against an
   undocumented work directory would be wrong on both.
 - Saying it is the floor and is right under every answer. That is the same
-  sentence the standalone card carries as its first option. So the two halves of
+  sentence the standalone card gives as its first option. So the two halves of
   the reported defect converge on one mechanism rather than two.
 
 ## Assumed

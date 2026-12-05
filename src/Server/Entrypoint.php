@@ -144,7 +144,7 @@ final class Entrypoint
      * publishes, put back. Said on both channels a server has at start.
      *
      * A server start is the one thing that happens in a project without a
-     * decision by anybody, so it is what carries the refresh, `D-DIS-021`.
+     * decision by anybody, so it is what triggers the refresh, `D-DIS-021`.
      * stderr gets the long form for whoever is at the terminal. The
      * instructions get the one sentence the budget has room for, because the
      * client loaded its skills before this ran. A refresh that fails leaves the

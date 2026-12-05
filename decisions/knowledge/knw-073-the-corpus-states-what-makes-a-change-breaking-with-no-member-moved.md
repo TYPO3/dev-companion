@@ -5,7 +5,7 @@ date: 2026-08-14
 status: open
 coveredBy:
   - HintsTest::aChangedRenderingIsAnsweredAsTheBreakingMoveWithNoMember
-  - HintsTest::theQuestionWhetherAnEntryIsOwedReachesTheTestThatDecidesIt
+  - HintsTest::theQuestionWhetherAnEntryIsDueReachesTheTestThatDecidesIt
 ---
 
 # D-KNW-073 — The corpus states what makes a change breaking with no member moved
@@ -14,18 +14,18 @@ coveredBy:
 branch decides between `Breaking` and `Important` where the effect is the
 same.**
 
-`breaking-without-a-moved-member` carries both halves, beside
-`public-api-surface` rather than inside it. One hint is one question, and the
-two questions are a member that moved and a member that did not.
+`breaking-without-a-moved-member` has both halves, beside `public-api-surface`
+rather than inside it. One hint is one question, and the two questions are a
+member that moved and a member that did not.
 
 ## Evidence
 
 - The sweep is
-  [`D-KNW-072`](knw-072-what-makes-a-change-breaking-without-a-member-moving-is-a-subject-this-server-owns.md)'s
+  [`D-KNW-072`](knw-072-what-makes-a-change-breaking-without-a-member-moving-is-a-subject-this-server-covers.md)'s
   **Confirmed on**, read across the four covered checkouts on the same day. It
   settled three things. The two entries the card started from are the rule.
   `Howto.rst` says "may break or **affect** third-party code". No maintained
-  line's `<lts>.x` directory has carried a Breaking entry since `8.7.x`.
+  line's `<lts>.x` directory has had a Breaking entry since `8.7.x`.
 - The two queries the feedback wrote reached nothing before and reach this hint
   alone now, `bin/cli hints:probe` on 2026-08-14. The first matches on the
   hint's own words and the second on `appliesTo` as well.
@@ -51,13 +51,13 @@ two questions are a member that moved and a member that did not.
 - The `breaking` intent's first checklist step names the second test and routes
   to the hint. It settled the question on whether anything outside the core
   calls the member, which is the wrong test for a change that calls nothing.
-- The new hint carries the exemption and `public-api-surface` keeps its flat
-  rule. A maintained line takes a breaking entry "only in rare exemptions",
-  which is `Howto.rst`'s own wording. The flat sentence beside it is about a
-  signature change, where no exemption is on record at all.
+- The new hint has the exemption and `public-api-surface` keeps its flat rule. A
+  maintained line takes a breaking entry "only in rare exemptions", which is
+  `Howto.rst`'s own wording. The flat sentence beside it is about a signature
+  change, where no exemption is on record at all.
 - No count of the sweep reaches the corpus. A hint may state no version, no
   changelog file and no count taken from a checkout, and `HintsTest` checks it.
-  The evidence belongs in a decision, where it carries its date.
+  The evidence belongs in a decision, where it has its date.
 
 ## Assumed
 
@@ -76,7 +76,7 @@ two questions are a member that moved and a member that did not.
 - The core files a change to rendered output as `Important` on `main`, outside
   the additive case the hint names. The branch would then not be what decides
   it, and the boundary would run somewhere this reading did not look.
-- A maintained line carries a Breaking entry for a rendering change again. The
+- A maintained line has a Breaking entry for a rendering change again. The
   exemption would be current rather than historical, and the hint's last two
   statements would be the wrong way round.
 - A session reaches the hint and still answers the classification from memory.
@@ -84,20 +84,20 @@ two questions are a member that moved and a member that did not.
   surface, which `D-KNW-072` named and this entry did not take.
 - A session reports the same question again in words about TCA, YAML or a
   database column. Those are the same class and the hint names them in one
-  clause. So a report would say the clause is not enough and each owes its own
+  clause. So a report would say the clause is not enough and each needs its own
   sentence.
 
 ## Since then
 
 The fourth **Wrong if** happened and took the first **Assumed** with it. A
-session reached both poles, judged the obligation itself and concluded it owed
+session reached both poles, judged the obligation itself and concluded it needed
 no entry. The hint answers that case, since its second statement names a removed
 configuration option. So what failed is the assumption that a reviewer arrives
 with the vocabulary of the effect. This one arrived with the vocabulary of the
 obligation, and its case was configuration rather than markup.
 
  The casual-bugfix bullet refused the demand on "removes nothing public". A fix
- that no longer reads a configured option passes that while it owes an entry.
+ that no longer reads a configured option passes that while it needs an entry.
  The bullet names what such a fix has to change nothing of now, with the hint
  one line above it. The section has a cap, and a first draft with both tests in
  full came back truncated, one delivery failure traded for another.

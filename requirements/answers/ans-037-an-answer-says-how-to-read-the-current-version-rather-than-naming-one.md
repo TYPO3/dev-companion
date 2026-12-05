@@ -12,13 +12,13 @@ release rather than names one. That is node, a GitHub Action, DDEV, a library.**
 
 A version in a hint is right on the day somebody writes it and wrong afterwards
 in silence. That is why a count of something that grows is not written down here
-either. What the answer carries instead is the place the caller reads it from.
+either. What the answer gives instead is the place the caller reads it from.
 That is the runtime's own release schedule, the action's repository, the
 registry the library goes to.
 
 What a TYPO3 line requires is a different statement and stays. That is a floor
-the core declares. The statement carries it as data rather than in the sentence.
-A caller told what the core requires has learned something that does not move
+the core declares. The statement gives it as data rather than in the sentence. A
+caller told what the core requires has learned something that does not move
 under them.
 
 `R-COD-004` is the same demand on this repository, and `R-SKL-029` on a

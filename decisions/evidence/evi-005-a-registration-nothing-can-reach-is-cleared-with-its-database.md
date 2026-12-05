@@ -11,7 +11,7 @@ coveredBy:
 # D-EVI-005 — A registration nothing can reach is cleared with its database
 
 **`environment:create` clears a DDEV registration whose approot is gone rather
-than refuses in its name. It uses `ddev delete`, so the database it still owns
+than refuses in its name. It uses `ddev delete`, so the database it still has
 goes too.**
 
 `D-EVI-004` made the environment creatable and left the second machine that runs

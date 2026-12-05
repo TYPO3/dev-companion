@@ -5,7 +5,7 @@ status: tested
 restsOn: [D-FBK-040]
 testedBy:
   - TodoTest::noJudgementLeavesBehindTheCardItReplaced
-  - TodoTest::theCardAJudgementReplacedIsFoundByTheStepItStillCarries
+  - TodoTest::theCardAJudgementReplacedIsFoundByTheStepItStillHas
 ---
 
 # R-FBK-014 — A judgement takes the card it replaced with it
@@ -16,7 +16,7 @@ the judgement. `bin/cli todo:check` reports the one that is.**
 The call that records a feedback gives it one card, and never a second. That
 bounds the relation one way only. A judgement that folds a feedback onto another
 todo's `serves:` arrives after the card, and nothing looks back at it. The card
-stays in the queue with the step every card carries, judge this feedback, for a
+stays in the queue with the step every card has, judge this feedback, for a
 judgement somebody has already made.
 
 Nothing about the two says they are a pair. A card takes its title from the
@@ -34,7 +34,7 @@ lost rather than found.
 
 Two cards over one feedback are not the failure. A judgement may split a
 feedback across two work items, and what is wrong is an unjudged card beside a
-judged one. That is why the signal is the step the card still carries, verbatim,
+judged one. That is why the signal is the step the card still has, verbatim,
 rather than the count.
 
 This is `R-FBK-010` from the other side. A claim says a piece of work is
@@ -52,6 +52,6 @@ feedback four decisions had already cited and another todo already served.
 
 - `TodoTest::noJudgementLeavesBehindTheCardItReplaced` for the board as it
   stands, and
-  `TodoTest::theCardAJudgementReplacedIsFoundByTheStepItStillCarries` for what
+  `TodoTest::theCardAJudgementReplacedIsFoundByTheStepItStillHas` for what
   is a pair and what is a split. That a session sees it is `bin/cli todo:check`,
   which reports what `Todo::folded()` returns.

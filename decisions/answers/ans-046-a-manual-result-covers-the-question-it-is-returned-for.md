@@ -33,7 +33,7 @@ went to its vendor tree for the answer.
 - Asked one query at a time at `limit: 10`,
   `layout root paths login screen override` ranks *LoginProvider* ninth. That is
   out of the 1419 pages the four manuals index at 14.3. Each of the six above it
-  carries exactly one of the six terms — `path`, `root`, `overri`, and `layout`
+  has exactly one of the six terms — `path`, `root`, `overri`, and `layout`
   three times.
 - *LoginProvider* is the page that answers that query.
   `ApiOverview/Backend/LoginProvider.html` says extensions extend the template,
@@ -42,9 +42,9 @@ went to its vendor tree for the answer.
   first, `login screen layout` fifth, `login form template` seventh.
 - The other two queries have no page to reach. TYPO3 Explained 14.3 writes
   `.fluid.html` 49 times and every one is the file-name caption of a code
-  example. Read as one file, the whole manual carries no `fluid-rename` and one
-  `Fluid 5` inside a version table. It carries no sentence about a file
-  extension for templates. The session read `UsingFluidInTypo3.html`,
+  example. Read as one file, the whole manual has no `fluid-rename` and one
+  `Fluid 5` inside a version table. It has no sentence about a file extension
+  for templates. The session read `UsingFluidInTypo3.html`,
   `Fluid/Versions.html`, `Fluid/Introduction.html` and both `FileStructure`
   pages whole.
 - What answers them is already on this disk.
@@ -80,7 +80,7 @@ went to its vendor tree for the answer.
 
 - **`D-ANS-021`'s first **Wrong if** fired, and the lever it named is not the
   one.** That entry expected the index itself to be next, and page bodies to be
-  what a table of contents cannot carry. Two of these three queries have no page
+  what a table of contents cannot have. Two of these three queries have no page
   body to match either. The manual shows the new file extension in 49 captions
   and explains it nowhere, so body text would have returned 49 pages that answer
   nothing.
@@ -100,7 +100,7 @@ went to its vendor tree for the answer.
   the state `D-ANS-043` stands against.
 - **The corpus sentence points at the changelog, and it is the mirror of
   `D-ANS-043`.** There a changelog miss names the manual; here the manual
-  documents a version boundary nowhere and the changelog carries it whole.
+  documents a version boundary nowhere and the changelog has it whole.
 - **This entry writes no new requirement.** `R-ANS-006` already says a miss
   names what there would have been to find and `R-ANS-018` that an absence names
   the tool that has it. What this lookup lacks is a miss to hang either on. The
@@ -118,8 +118,8 @@ went to its vendor tree for the answer.
   measures it either.
 - That the subsets are worth an offer on this corpus. On the third query the
   largest one is `layout login`, which reaches a single event page rather than
-  *LoginProvider*. So the offer buys a shorter query rather than the answer, and
-  the shorter query is what `D-ANS-021` established reaches.
+  *LoginProvider*. So the offer gives a shorter query rather than the answer,
+  and the shorter query is what `D-ANS-021` established reaches.
 - That the manual stays this way. A page that states the `.fluid.html`
   convention is one commit away upstream. It would move two of these three
   queries from a routing answer to a ranked one.
@@ -134,12 +134,11 @@ went to its vendor tree for the answer.
   result that clears on the first query is the near case. At 0.60 it survives,
   and a higher floor takes it with the collisions.
 - A feedback reports the opposite cost — a two-word query answered as a miss
-  because no page carries both of its words. Then the coverage share is the
-  wrong measure for a table of contents, whatever it is worth over prose
-  sections.
-- The miss names the changelog and it does not answer. The entry that carries
-  the boundary is in a version the installation does not ship. That is
-  `D-ANS-010`'s first **Wrong if** on this server's other corpus.
+  because no page has both of its words. Then the coverage share is the wrong
+  measure for a table of contents, whatever it is worth over prose sections.
+- The miss names the changelog and it does not answer. The entry that has the
+  boundary is in a version the installation does not ship. That is `D-ANS-010`'s
+  first **Wrong if** on this server's other corpus.
 
 ## Since then
 
@@ -149,6 +148,6 @@ floor nowhere, one clears it once, and two clear it many times at full coverage.
 
 What was not measured is the rest of the bullet those last two came from. Three
 queries reach one page and the floor leaves one. Coverage is the share of the
-query's weight a page carries, and that page carries one word of each of the
-other two. So a floor that returns them is at most a third, and a floor that
-empties the first query is above that.
+query's weight a page has, and that page has one word of each of the other two.
+So a floor that returns them is at most a third, and a floor that empties the
+first query is above that.

@@ -13,10 +13,10 @@ coveredBy: []
 the changelog, and a PHP class or member it names reaches the entry from
 docs.typo3.org.**
 
-`D-ANS-165` left the identifier search on disk, because the listing carries no
-body. Every version docs.typo3.org lists is read from it, and that is every
-covered major. So online, an identifier reached no entry of 12 to 15, whatever
-the installation shipped.
+`D-ANS-165` left the identifier search on disk, because the listing has no body.
+Every version docs.typo3.org lists is read from it, and that is every covered
+major. So online, an identifier reached no entry of 12 to 15, whatever the
+installation shipped.
 
 ## Evidence
 
@@ -49,7 +49,7 @@ the installation shipped.
 - **An answer where the index did not come in says so**, on a hit and on a miss.
   The identifier search then reached the entries on disk alone.
 - Left alone: a constant, a TCA or TypoScript key and a `$GLOBALS` path. The
-  index carries none of them, so they reach a manual entry by its title alone.
+  index has none of them, so they reach a manual entry by its title alone.
 
 ## Assumed
 
@@ -61,22 +61,21 @@ the installation shipped.
 ## Wrong if
 
 - An identifier an installed RST writes, in a version docs.typo3.org lists,
-  reaches nothing although the class index should carry it. Then the index
-  misses what the body read found, and the RST read comes back for those
-  versions.
+  reaches nothing although the class index should have it. Then the index misses
+  what the body read found, and the RST read comes back for those versions.
 - The index grows a field for constants or configuration keys. Then the **Left
   alone** bullet is a read away.
-- The cold read shows up as latency on a miss that used to be cheap.
+- The cold read shows up as latency on a miss that used to be fast.
 
 ## Since then
 
 - **render-guides#1464, merged 2026-09-24**, changes both files. A place lists
   its `members` instead of one `member`, and `role` and `use` become `inline`
-  and `code`. Each entry in `Changelog-<major>.json` now carries a `classes`
-  map. The index read took both member shapes, so the redeploy breaks nothing.
-  On 2026-09-29, docs.typo3.org still served the old shape.
-- When the listing carries `classes`, the identifiers are one field of an entry
-  the lookup already reads. At that point `classes.json` is a read too many.
+  and `code`. Each entry in `Changelog-<major>.json` now has a `classes` map.
+  The index read took both member shapes, so the redeploy breaks nothing. On
+  2026-09-29, docs.typo3.org still served the old shape.
+- When the listing has `classes`, the identifiers are one field of an entry the
+  lookup already reads. At that point `classes.json` is a read too many.
   `T-260929-c1a5` waits for that.
 
 ## Revoked on 2026-10-28

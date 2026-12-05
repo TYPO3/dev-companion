@@ -13,8 +13,8 @@ coveredBy:
 **`f:` selects the Fluid ViewHelper Reference as the manual the search runs in,
 the way `Domains::detect()` routes a hint to a category.**
 
-Ten pages of the corpus carry `if` and every one of them carries it in the
-title. Three have the title `if`, the two TypoScript function pages and
+Ten pages of the corpus have `if` and every one of them has it in the title.
+Three have the title `if`, the two TypoScript function pages and
 `Global/If.html`, and `security.ifAuthenticated` is three words. So all four
 escape dilution and all four matched the same field. Neither the dilution
 reference nor a field weight separates them
@@ -43,8 +43,8 @@ already made a domain keyword for the hints.
   its six or its first hit**, because none of them uses Fluid tags.
 - The book as a query word was the other shape, and the measurement covers it.
   "Fluid" added to a query with the prefix lifts `f:if` from 4th to 2nd as well.
-  But it lifts every page whose *title* carries the word by the title weight of
-  4. The book's own pages gain only the manual weight of 2. On the longer query
+  But it lifts every page whose *title* has the word by the title weight of 4.
+  The book's own pages gain only the manual weight of 2. On the longer query
   `TranslateViewHelper.html` rose from 5th to 3rd and `Global/If.html` fell from
   4th to 5th. The word is not the book.
 - What the route does not reach is the tie inside the book. Its
@@ -57,7 +57,7 @@ already made a domain keyword for the hints.
 - The route selects the candidates rather than weighs them, which is how a hint
   routes: the filter drops `fluid.json` before the score reaches a hint. The
   term weights stay over the whole corpus, because what a term is worth is how
-  few of all the pages there are carry it.
+  few of all the pages there are have it.
 - Only `f:`. `be:` and `core:` are the two-letter risk `D-KNW-024` left out for
   the hints, and a template declares an extension's prefix per template rather
   than globally.
@@ -80,10 +80,10 @@ already made a domain keyword for the hints.
 
 ## Wrong if
 
-- A question about how to write a ViewHelper carries `f:` and loses TYPO3
-  Explained. `Developing a custom ViewHelper` is that manual's page and the
-  ViewHelper reference has none. So "my own f:myTag renders nothing" now runs in
-  a book that documents every tag except that one.
+- A question about how to write a ViewHelper has `f:` and loses TYPO3 Explained.
+  `Developing a custom ViewHelper` is that manual's page and the ViewHelper
+  reference has none. So "my own f:myTag renders nothing" now runs in a book
+  that documents every tag except that one.
 - One tag named inside a question about something else takes the whole query
   with it. `f:` is enough on its own, so "the f:image in my FLUIDTEMPLATE setup"
   gets an answer without TypoScript Explained.

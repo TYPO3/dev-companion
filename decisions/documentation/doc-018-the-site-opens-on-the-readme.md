@@ -21,9 +21,9 @@ they saw was the map of how this repository works on itself.
   `documentation/readme.rst`. Its first sentence is "One page per procedure that
   is long enough to get wrong from memory". Nothing on it says what the server
   is, what it answers or how to install it.
-- All of that stands in `readme.md` at the root. What the server does, the three
+- All of that is in `readme.md` at the root. What the server does, the three
   sources it answers from, the trust boundary, the quickstart, the tool surface
-  and the resources. The site carried none of it.
+  and the resources. The site had none of it.
 - Writing a second entry page below `documentation/` would put the promise
   paragraphs in the checkout twice. Those are what goes false first when a
   capability changes, and two copies of them go false separately.
@@ -46,7 +46,7 @@ they saw was the map of how this repository works on itself.
   published path, rather than a swap of the last segment in place. The front
   page sits a directory above the tree the rest of the site is. So the old rule,
   only the last segment moves, was true for no link it writes.
-- The three links the readme named by path now carry the name of what they are.
+- The three links the readme named by path now state the name of what they are.
   That is the better sentence in the checkout too, which is why it is a rewrite
   and not a rule about the copy.
 - The quickstart names the covered lines, and

@@ -47,7 +47,7 @@ one a sentence about a tool. A run counted them eleven to one.
 
 - The sentence becomes "Then call typo3_task_guide for the workflow the task
   belongs to; it hands the parts that have their own workflow to the skill that
-  owns them."
+  covers them."
 
 The mood is the whole change.
 - The sentence does not move. `skills/base.md` keeps the caveat about a check
@@ -69,7 +69,7 @@ The mood is the whole change.
   position as well, one run separates neither, and nothing here can drive a
   second.
 - That a client which acts on the first imperative acts on a second one in the
-  same paragraph. Nobody has watched a paragraph that carries two.
+  same paragraph. Nobody has watched a paragraph that has two.
 
 ## Wrong if
 
@@ -77,8 +77,8 @@ The mood is the whole change.
   moved. Then the mood is not what the placement bought, and the project answer
   is the lever left.
 - A session reports a `typo3_task_guide` call for a task with no workflow to
-  give it, and the answer costs it a turn. Then the descriptive wording carried
-  a condition and the imperative overclaims.
+  give it, and the answer costs it a turn. Then the descriptive wording had a
+  condition and the imperative overclaims.
 
 ## Since then
 

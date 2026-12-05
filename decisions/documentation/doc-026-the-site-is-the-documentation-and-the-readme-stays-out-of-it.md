@@ -15,9 +15,9 @@ coveredBy:
 is `documentation/readme.rst`. The repository's `readme.md` is the front page of
 the checkout alone.**
 
-What the site owed a visitor stood in one file that also had to work as a GitHub
-front page. [`D-DOC-018`](doc-018-the-site-opens-on-the-readme.md) published
-that file rather than wrote the manual page it lacked.
+What the site must give a visitor was in one file that also had to work as a
+GitHub front page. [`D-DOC-018`](doc-018-the-site-opens-on-the-readme.md)
+published that file rather than wrote the manual page it lacked.
 
 ## Evidence
 
@@ -26,7 +26,7 @@ that file rather than wrote the manual page it lacked.
   not for a move, and this is a move. What the readme said about the three
   sources, the trust boundary and the conventions is now on the manual's front
   page and nowhere else.
-- Most of what the readme carried was already written a second time below
+- Most of what the readme contained was already written a second time below
   `documentation/`. The resource list is `server/resources/readme.md`, the tool
   list grouped by source is the generated `server/tools/answer-sources.md`, and
   the feedback workflow is `records/readme.md`. Those copies did drift. The
@@ -45,9 +45,9 @@ that file rather than wrote the manual page it lacked.
 - Site::FRONT and Site::MAP_PAGE are gone. Every page the site serves is a file
   below `documentation/`, and `documentation/readme.rst` goes out as `index.md`
   by the rule every other directory's page already followed.
-- The front page carries what the readme's first paragraphs carried, and the
-  four sections below it. It is the page `AGENTS.md` now names as the promise —
-  the first thing that becomes false when a capability changes.
+- The front page has what the readme's first paragraphs had, and the four
+  sections below it. It is the page `AGENTS.md` now names as the promise — the
+  first thing that becomes false when a capability changes.
 - `readme.md` at the root keeps the title, the experimental note, the covered
   lines, the quickstart and the way into the manual. That is what somebody who
   arrives at the repository needs before they decide to read further, and it is
@@ -70,8 +70,8 @@ that file rather than wrote the manual page it lacked.
   surface has moved before, and `D-DOC-018` assumed the same thing eleven days
   earlier when it moved these two.
 - That the readme stays short. It is the one file where somebody who does not
-  know the front page carries the promise can restate it, and nothing measures
-  the overlap.
+  know the front page has the promise can restate it, and nothing measures the
+  overlap.
 
 ## Wrong if
 

@@ -34,7 +34,7 @@ final class ForgeLookup extends ReadOnlyTool
     private const EMPTY_SEARCH = [
         'What no wording of the report reaches is enumerated instead: backlog "newest" with createdSince from the day '
             . 'the defect could first have been reported, and limit 50. Add category in your own words — "import '
-            . 'export", "rte" — only where the area is certain: thousands of the open bugs carry no Category at all, '
+            . 'export", "rte" — only where the area is certain: thousands of the open bugs have no Category at all, '
             . 'and an area filter reaches none of them.',
         'Those subjects settle whether somebody already reported this where total and the rows agree, and are the '
             . 'recent end of a larger set where they do not — narrow the window until they do.',
@@ -92,7 +92,7 @@ final class ForgeLookup extends ReadOnlyTool
 
     public static function description(): string
     {
-        return 'Reads the TYPO3 issue tracker at forge.typo3.org through the bot protection the core\'s own AGENTS.md warns a hand-written request about. It tells a tracker that did not answer from a search that matched nothing. Read it before you write a patch. Three ways in, one per call. issue reads one issue whole: the report, the comments that decided it, and the issues and review changes it names. It says whether an installed package still ships the code the report cites. query finds the other issues that describe the same thing, which the relations of one issue carry only where somebody linked them. backlog enumerates the core project\'s unresolved issues without a number or a wording: oldest filed, longest untouched or newest. Narrow it by tracker, area, date and person, and widen it with status. breakdown answers how a large set spreads instead of a page of it. A miss is an answer. An issue that does not exist gets that answer. Words that match nothing get a count one word at a time, which does not say that nobody reported it. A query reaches only text somebody wrote. So an issue whose description is empty is reachable by its subject alone, and a wording the code never uses reaches it from nowhere. That is why "has anybody attempted this before" goes to typo3_gerrit_lookup by repository path. The change comes back whatever its name, and the issue with it, off the trailers its commit message carries. The patch for an issue on review.typo3.org is typo3_gerrit_lookup. This tool reads only, with no credential: you comment, assign and close yourself. A new issue is typo3_issue_report_guide, which drafts it and fills in the form.';
+        return 'Reads the TYPO3 issue tracker at forge.typo3.org through the bot protection the core\'s own AGENTS.md warns a hand-written request about. It tells a tracker that did not answer from a search that matched nothing. Read it before you write a patch. Three ways in, one per call. issue reads one issue whole: the report, the comments that decided it, and the issues and review changes it names. It says whether an installed package still ships the code the report cites. query finds the other issues that describe the same thing, which the relations of one issue name only where somebody linked them. backlog enumerates the core project\'s unresolved issues without a number or a wording: oldest filed, longest untouched or newest. Narrow it by tracker, area, date and person, and widen it with status. breakdown answers how a large set spreads instead of a page of it. A miss is an answer. An issue that does not exist gets that answer. Words that match nothing get a count one word at a time, which does not say that nobody reported it. A query reaches only text somebody wrote. So an issue whose description is empty is reachable by its subject alone, and a wording the code never uses reaches it from nowhere. That is why "has anybody attempted this before" goes to typo3_gerrit_lookup by repository path. The change comes back whatever its name, and the issue with it, off the trailers its commit message has. The patch for an issue on review.typo3.org is typo3_gerrit_lookup. This tool reads only, with no credential: you comment, assign and close yourself. A new issue is typo3_issue_report_guide, which drafts it and fills in the form.';
     }
 
     public static function inputSchema(): array
@@ -119,7 +119,7 @@ final class ForgeLookup extends ReadOnlyTool
                     'type' => 'string',
                     'enum' => ['all', 'people'],
                     'default' => 'all',
-                    'description' => 'Which comments come back with an issue. "all" is every one of them, which is what a read of a single issue wants. The comments are where the decision is, and the one that settles it is regularly the last of sixteen. "people" drops the patch-set pings a review bot wrote, which on some issues is half the volume. reviews carries the change numbers in them either way, so nothing is lost. Ask for it when you read candidates one issue at a time. There the cost of ten such reads decides whether you read the comments at all. The answer says how many it dropped whichever you ask for. Narrows issue; query and backlog ignore it.',
+                    'description' => 'Which comments come back with an issue. "all" is every one of them, which is what a read of a single issue wants. The comments are where the decision is, and the one that settles it is regularly the last of sixteen. "people" drops the patch-set pings a review bot wrote, which on some issues is half the volume. reviews keeps the change numbers in them either way, so nothing is lost. Ask for it when you read candidates one issue at a time. There the cost of ten such reads decides whether you read the comments at all. The answer says how many it dropped whichever you ask for. Narrows issue; query and backlog ignore it.',
                 ],
                 'tracker' => [
                     'type' => 'string',
@@ -129,7 +129,7 @@ final class ForgeLookup extends ReadOnlyTool
                 'category' => [
                     'type' => 'string',
                     'minLength' => 1,
-                    'description' => 'Only issues the core files under this area, in your own words: "rte", "backend ui", "workspaces", "fluid". Matched against the project\'s own category names one word at a time, so a half-remembered name reaches the right area. A word that names several — "backend" — selects all of them and says which. It is the way in for "are there known bugs in the RTE" and "the oldest issues in the backend UI". It answers "has somebody already reported this" too: enumerate the area and read the subjects. Where a system extension key names no area itself, it resolves to the area that contains that extension\'s issues. "impexp" reads "Import/Export (T3D)". A word that names none or several gets every area the project has as its answer. categoriesUsed carries the tracker\'s own spelling of the areas reached, which a report filed by hand has to carry. Pass "*" for the list of areas on its own, which reads no issues.',
+                    'description' => 'Only issues the core files under this area, in your own words: "rte", "backend ui", "workspaces", "fluid". Matched against the project\'s own category names one word at a time, so a half-remembered name reaches the right area. A word that names several — "backend" — selects all of them and says which. It is the way in for "are there known bugs in the RTE" and "the oldest issues in the backend UI". It answers "has somebody already reported this" too: enumerate the area and read the subjects. Where a system extension key names no area itself, it resolves to the area that contains that extension\'s issues. "impexp" reads "Import/Export (T3D)". A word that names none or several gets every area the project has as its answer. categoriesUsed gives the tracker\'s own spelling of the areas reached, which a report filed by hand has to use. Pass "*" for the list of areas on its own, which reads no issues.',
                 ],
                 'createdBefore' => [
                     'type' => 'string',
@@ -149,7 +149,7 @@ final class ForgeLookup extends ReadOnlyTool
                 'reportedBy' => [
                     'type' => 'string',
                     'minLength' => 1,
-                    'description' => 'Only issues this person filed, by their name rather than a tracker id: "Frank Nägler", or "nägler". This answers "what has this person reported", which query cannot. query matches text, and a name in the text is as often somebody else who wrote it. The tool resolves the name against the core project\'s members. Where they contain no membership, it resolves it against the reporters and assignees of the issues that carry the name. A name that reaches several people resolves to none of them, and the answer says which they were. Pair it with status "all" for everything somebody has ever filed, and with breakdown for the shape of it rather than the first page. involving is the union of this and assignedTo.',
+                    'description' => 'Only issues this person filed, by their name rather than a tracker id: "Frank Nägler", or "nägler". This answers "what has this person reported", which query cannot. query matches text, and a name in the text is as often somebody else who wrote it. The tool resolves the name against the core project\'s members. Where they contain no membership, it resolves it against the reporters and assignees of the issues that name it. A name that reaches several people resolves to none of them, and the answer says which they were. Pair it with status "all" for everything somebody has ever filed, and with breakdown for the shape of it rather than the first page. involving is the union of this and assignedTo.',
                 ],
                 'assignedTo' => [
                     'type' => 'string',
@@ -164,7 +164,7 @@ final class ForgeLookup extends ReadOnlyTool
                 'words' => [
                     'type' => 'string',
                     'minLength' => 1,
-                    'description' => 'Only issues whose subject or description carries one of these words at the start of a word, for example "translat l10n overlay fallback" — "translat" reaches translation and translated. Any of the words is enough, because the words of a topic are its synonyms. This is the topic inside an area, where category alone selects a hundred issues and query cannot take a category. The tool reads the whole set the other filters select, up to a thousand issues, and total counts the matches. wordsScan says how many it read. Narrows backlog; not with query.',
+                    'description' => 'Only issues whose subject or description contains one of these words at the start of a word, for example "translat l10n overlay fallback" — "translat" reaches translation and translated. Any of the words is enough, because the words of a topic are its synonyms. This is the topic inside an area, where category alone selects a hundred issues and query cannot take a category. The tool reads the whole set the other filters select, up to a thousand issues, and total counts the matches. wordsScan says how many it read. Narrows backlog; not with query.',
                 ],
                 'offset' => [
                     'type' => 'integer',
@@ -207,7 +207,7 @@ final class ForgeLookup extends ReadOnlyTool
             'url' => Schema::string('What the call read, so you can ask the same question again by hand. A union is two reads, and both stand here with a space between them.'),
             'query' => Schema::string('The words the search sent to the tracker, so you can ask a set that looks too narrow again in other words. Empty on a read by number and on an enumeration.'),
             'placedAgainst' => Schema::string('The TYPO3 version of the installation the tool placed the names in cites against, so a verdict about a symbol has a version. Empty where the tool found no installation, and then every cited name is unplaced: a statement about this machine and not about the code.'),
-            'total' => Schema::integer('How many issues matched in total, of which results carries at most limit. Where the two differ the answer is a page and not the set. A narrower filter reaches more of it, and a bigger limit does not. Zero on a read by number.'),
+            'total' => Schema::integer('How many issues matched in total, of which results contains at most limit. Where the two differ the answer is a page and not the set. A narrower filter reaches more of it, and a bigger limit does not. Zero on a read by number.'),
             'terms' => Schema::termCounts('What each word of the query reaches on its own, which says which of them emptied the answer. Two class names look alike from here and the tracker may know only one, so the tool reads this rather than guesses. It asks on a miss alone, one read per word. That is why a query contains more than one word and no more than a few. Empty otherwise, and short of the query where the tracker stopped its answers partway through it.'),
             'categories' => Schema::listOf(Schema::string(), 'Every area the core files its issues under, read from the project itself. You correct a category word that matches none or several from the answer rather than from a second call. Answered where category did not resolve to exactly one area, and where it is "*". Empty otherwise, which says nothing about the project: the project administers the vocabulary and a copy here goes stale.'),
             'categoriesUsed' => Schema::listOf(Schema::string(), 'The categories the category word resolved to, in the tracker\'s own spelling. Empty where the call named none. Empty too where the word matched none, which answers no issues and is a statement about the word rather than about the backlog.'),
@@ -216,18 +216,18 @@ final class ForgeLookup extends ReadOnlyTool
                 'asked' => Schema::string('The name the call passed, as it passed it.'),
                 'name' => Schema::string('The person it resolved to, in the tracker\'s own spelling. Empty where it resolved to nobody, which answers no issues and is a statement about the name rather than about the backlog.'),
                 'id' => Schema::integer('The tracker\'s own user id, which is what it filters by and the only thing it takes. Zero where the name resolved to nobody.'),
-                'candidates' => Schema::listOf(Schema::string(), 'The people the name could have meant, where it reached more than one. A name that reaches two resolves to neither and the tool reads nothing. Two people merged into one backlog is a wrong answer nothing says is wrong. Ask again with one of these. Empty where the name resolved, and where nothing here carries it. That is a name this server cannot place rather than a person who has filed nothing.'),
-            ], ['filter', 'asked', 'name', 'id', 'candidates']), 'What reportedBy, assignedTo and involving resolved to, one entry per name the call carried, in that order. The tool resolves a name against the core project\'s members. Where they contain no membership, it resolves it against the reporters and assignees of the issues that carry the name. Empty where the call passed no name.'),
+                'candidates' => Schema::listOf(Schema::string(), 'The people the name could have meant, where it reached more than one. A name that reaches two resolves to neither and the tool reads nothing. Two people merged into one backlog is a wrong answer nothing says is wrong. Ask again with one of these. Empty where the name resolved, and where nothing here has it. That is a name this server cannot place rather than a person who has filed nothing.'),
+            ], ['filter', 'asked', 'name', 'id', 'candidates']), 'What reportedBy, assignedTo and involving resolved to, one entry per name the call passed, in that order. The tool resolves a name against the core project\'s members. Where they contain no membership, it resolves it against the reporters and assignees of the issues that name it. Empty where the call passed no name.'),
             'breakdown' => Schema::nullable([
                 'type' => 'object',
-                'description' => 'How the matched set spreads, where breakdown is true. Null otherwise. results carries the rows beside it where the set is complete and contains 50 or fewer.',
+                'description' => 'How the matched set spreads, where breakdown is true. Null otherwise. results contains the rows beside it where the set is complete and contains 50 or fewer.',
                 'properties' => [
                     'read' => Schema::integer('How many issues the counts are over. Equal to total where the read covered the whole set.'),
                     'complete' => ['type' => 'boolean', 'description' => 'Whether that is the whole matched set. False where the bound cut the read. Then the counts are over the first issues read in the order asked for, the oldest or the longest untouched. That is a shape of that end and not of the set. Narrow the filters for the whole one.'],
                     'counts' => Schema::listOf(Schema::object([
                         'dimension' => ['type' => 'string', 'enum' => ['status', 'tracker', 'category', 'year', 'touched'], 'description' => 'The dimension the count runs over. year is the filing year, touched the year anything last moved on the issue.'],
                         'buckets' => Schema::listOf(Schema::object([
-                            'name' => Schema::string('The value, or "none" for the issues that carry none. An issue filed under no area is a bucket rather than a row left out, so the buckets add up to read.'),
+                            'name' => Schema::string('The value, or "none" for the issues that have none. An issue filed under no area is a bucket rather than a row left out, so the buckets add up to read.'),
                             'count' => Schema::integer(),
                         ], ['name', 'count']), 'The largest buckets first, and by name where two are the same size.'),
                         'withheldBuckets' => Schema::integer('How many further buckets this dimension has, zero where it has none. The tail of an area count is subsystems with one issue each.'),
@@ -262,18 +262,18 @@ final class ForgeLookup extends ReadOnlyTool
                     'updatedOn' => Schema::string(),
                     'url' => Schema::string('Where a person reads it.'),
                     'description' => Schema::string('The report as the reporter wrote it, which is what the reporter saw and not what the triage decided.'),
-                    'relations' => Schema::listOf(self::relation(), 'Issues the tracker relates this one to, which is where it names a duplicate, a blocker, and the issue of a revert. Each carries its subject, so you decide from here which of them is worth a read, rather than from one call each.'),
+                    'relations' => Schema::listOf(self::relation(), 'Issues the tracker relates this one to, which is where it names a duplicate, a blocker, and the issue of a revert. Each gives its subject, so you decide from here which of them is worth a read, rather than from one call each.'),
                     'mentioned' => Schema::listOf(Schema::object(
                         self::cited(),
                         array_keys(self::cited()),
-                    ), 'The issues the description and the comments cite and no relation carries, written as #NNNN or as a URL. A relation is somebody\'s triage; this is the writer\'s own claim about prior art. On an old report that claim regularly carries the case and is regularly wrong. Read it before you frame a patch against it, and never pass this issue over as a duplicate on its strength. Only a number the tracker answered for is here, which keeps a version out of it. Empty where the texts cite nothing and where every citation is already a relation.'),
+                    ), 'The issues the description and the comments cite and no relation names, written as #NNNN or as a URL. A relation is somebody\'s triage; this is the writer\'s own claim about prior art. On an old report that claim regularly makes the case and is regularly wrong. Read it before you frame a patch against it, and never pass this issue over as a duplicate on its strength. Only a number the tracker answered for is here, which keeps a version out of it. Empty where the texts cite nothing and where every citation is already a relation.'),
                     'reviews' => Schema::listOf(Schema::object(
                         self::knownReview(),
                         array_keys(self::knownReview()),
-                    ), 'Every change on review.typo3.org the tool knows this issue to have, joined from two sources. One is the handles the description and the journal name, lifted out of the prose. The other is the changes whose commit message names the issue number, asked of the review server. Neither half contains the other, so an empty list means neither source has one. A change the prose named carries the patch set and the date of that prose, while the state beside it is the review server\'s. What a reviewer objected to is the argument on the change, which is a typo3_gerrit_lookup call. An ABANDONED is grounds to read that argument rather than to pass the issue over.'),
-                    'attachments' => Schema::listOf(self::attachment(), 'The files on the issue. On a report about a render these are usually screenshots and regularly where the evidence is. A comment made of !image.jpg! references reads as empty otherwise. Empty where the issue carries none.'),
+                    ), 'Every change on review.typo3.org the tool knows this issue to have, joined from two sources. One is the handles the description and the journal name, lifted out of the prose. The other is the changes whose commit message names the issue number, asked of the review server. Neither half contains the other, so an empty list means neither source has one. A change the prose named has the patch set and the date of that prose, while the state beside it is the review server\'s. What a reviewer objected to is the argument on the change, which is a typo3_gerrit_lookup call. An ABANDONED is grounds to read that argument rather than to pass the issue over.'),
+                    'attachments' => Schema::listOf(self::attachment(), 'The files on the issue. On a report about a render these are usually screenshots and regularly where the evidence is. A comment made of !image.jpg! references reads as empty otherwise. Empty where the issue has none.'),
                     'cites' => self::cites('Read from the subject, the description and every comment, which is where a reproduction regularly names the class the description never did.'),
-                    'noteCount' => Schema::integer('How many comments the issue carries in total.'),
+                    'noteCount' => Schema::integer('How many comments the issue has in total.'),
                     'botNoteCount' => Schema::integer('How many of those a review bot wrote, which notes: "people" is what drops. Answered whichever value notes has. A journal full of patch-set pings that answers zero here means the list of bot names has gone stale, not that nobody pushed a patch.'),
                     'notes' => Schema::listOf(Schema::object([
                         'author' => Schema::string(),
@@ -288,7 +288,7 @@ final class ForgeLookup extends ReadOnlyTool
                 'subject' => Schema::string(),
                 'tracker' => Schema::string('Bug, Feature, Task, Epic.'),
                 'status' => Schema::string('Where it stands: New, Accepted, Under Review, Resolved, Closed, Rejected.'),
-                'category' => Schema::string('The area the core files it under, empty where it names none. A search hit is a title and carries none of the five fields below, so one further call reads them for the whole page. Empty here can mean that call did not reach the tracker rather than that the issue has no area.'),
+                'category' => Schema::string('The area the core files it under, empty where it names none. A search hit is a title and has none of the five fields below, so one further call reads them for the whole page. Empty here can mean that call did not reach the tracker rather than that the issue has no area.'),
                 'reportedBy' => Schema::string('Who filed it. This is the dimension reportedBy selects on, and a read of it off a set answers who reports a backlog without a call per row.'),
                 'assignedTo' => Schema::string('Who the tracker says this is assigned to, empty where nobody is. What it decides for a triage is whether the issue is free to take. On an old one it is usually who last touched it rather than who is on it.'),
                 'createdOn' => Schema::string('When it was filed.'),
@@ -296,14 +296,14 @@ final class ForgeLookup extends ReadOnlyTool
                 'url' => Schema::string('Where a person reads it.'),
                 'relations' => Schema::listOf(self::relation(), 'The issues the tracker relates this one to, each with its subject, so a row that duplicates something already decided shows without a read. Answered on an enumeration and empty on a search hit, where nothing asked for them.'),
                 'attachments' => Schema::listOf(self::attachment(), 'The files on the issue, which on a report about a render are usually where the evidence is. A report whose evidence is a screenshot is a different candidate to one whose evidence is prose. Answered on an enumeration and empty on a search hit, where nothing asked for them.'),
-                'cites' => self::cites('Read from the subject and the description, which is what the page carries. An enumerated row contains no comment, so a report that names its code only in one cites nothing here. Empty on a search hit, where nothing asks for it.'),
+                'cites' => self::cites('Read from the subject and the description, which is what the page contains. An enumerated row contains no comment, so a report that names its code only in one cites nothing here. Empty on a search hit, where nothing asks for it.'),
                 'reviews' => Schema::listOf(Schema::object(
                     Schema::changeReference('NEW while the change is open, MERGED once it landed, ABANDONED once somebody gave it up: where it stood at the read of the page. Empty where the review server named no state.'),
                     ['change', 'status', 'url'],
                 ), 'The changes whose commit message names this issue, each with the state it is in. One query to the review server reads them for the whole page. A state and not a verdict: what a reviewer objected to is the argument on the change, which is a typo3_gerrit_lookup call. An ABANDONED says to read that argument rather than pass the issue over. The approach can be the rejected part while the defect is real. Empty where nothing on the review server names the issue and where the review server did not answer, which this does not separate. Empty on a search hit too, where nothing asks for it.'),
                 'reviewAbandoned' => ['type' => 'boolean', 'description' => 'True where the issue stands Under Review and every change in reviews is ABANDONED. The status then claims a review nobody runs. False everywhere else, a search hit included.'],
                 'lastNoteOn' => Schema::string('When a person last wrote a comment on it, bots left out. updatedOn moves on any edit, a field somebody changed on many issues at once included, so this is the measure of attention on the stale end. Read from the journal, one read per row, on backlog "stale" alone. Empty everywhere else, and where nobody ever commented.'),
-            ], ['issue', 'subject', 'tracker', 'status', 'category', 'reportedBy', 'assignedTo', 'createdOn', 'updatedOn', 'url', 'relations', 'attachments', 'cites', 'reviews', 'reviewAbandoned', 'lastNoteOn']), 'The issues the query matched or the enumeration selected, in the tracker\'s own order — nothing here ranks them. An enumerated row also carries its relations, its attachments and its reviews. Those three say whether somebody answered it elsewhere or already attempted it, without a read of the whole row. Empty on a read by number.'),
+            ], ['issue', 'subject', 'tracker', 'status', 'category', 'reportedBy', 'assignedTo', 'createdOn', 'updatedOn', 'url', 'relations', 'attachments', 'cites', 'reviews', 'reviewAbandoned', 'lastNoteOn']), 'The issues the query matched or the enumeration selected, in the tracker\'s own order — nothing here ranks them. An enumerated row also has its relations, its attachments and its reviews. Those three say whether somebody answered it elsewhere or already attempted it, without a read of the whole row. Empty on a read by number.'),
             'readAt' => Schema::readAt('the tracker', Forge::CACHE_DURATION, 'updatedOn says when the issue last moved, and this says how old the read of it is. The list of areas and of people is cached for a day and does not count here.'),
             'unavailable' => Schema::unavailable([
                 'source-not-answering' => 'the tracker did not answer this time.',
@@ -317,7 +317,7 @@ final class ForgeLookup extends ReadOnlyTool
      * An issue the prose cites, which a relation is not.
      *
      * A relation is somebody's triage and this is the writer's own claim about
-     * prior art. So the two carry the same five fields and one more each.
+     * prior art. So the two have the same five fields and one more each.
      *
      * @return array<string, array<string, mixed>>
      */
@@ -326,14 +326,14 @@ final class ForgeLookup extends ReadOnlyTool
         return Schema::issueReference(
             'The issue the text cites.',
             'Where the cited issue stands, which is what says whether the prior art was dealt with.',
-        ) + ['where' => ['type' => 'string', 'enum' => ['description', 'note'], 'description' => 'Which text cites it. A number both of them carry is a description, which is where the reporter framed the report.']];
+        ) + ['where' => ['type' => 'string', 'enum' => ['description', 'note'], 'description' => 'Which text cites it. A number both of them cite is a description, which is where the reporter framed the report.']];
     }
 
     /**
      * A change this issue has on record, with what the prose said about it.
      *
-     * The row of an enumeration carries the reference alone; an issue read
-     * whole carries what the journal named beside it.
+     * The row of an enumeration has the reference alone; an issue read
+     * whole adds what the journal named beside it.
      *
      * @return array<string, array<string, mixed>>
      */
@@ -341,14 +341,14 @@ final class ForgeLookup extends ReadOnlyTool
     {
         return Schema::changeReference('NEW while the change is open, MERGED once it landed, ABANDONED once somebody gave it up. That is where it stood at the call to the review server. Empty where the tool did not ask or the server named no state, which includes every change only the prose names.')
             + [
-                'changeId' => Schema::string('The Change-Id the commit message carries, empty where no note named one. typo3_gerrit_lookup takes this too, and it is what survives a rebase onto another branch.'),
+                'changeId' => Schema::string('The Change-Id the commit message has, empty where no note named one. typo3_gerrit_lookup takes this too, and it is what survives a rebase onto another branch.'),
                 'patchSet' => Schema::integer('The highest patch set a note mentioned, zero where none did. The review server may be further along.'),
                 'on' => Schema::string('The date of the last note that names this change, which is how old the reference is and not when the change last moved.'),
             ];
     }
 
     /**
-     * One related issue, in the one shape both answers carry it in.
+     * One related issue, in the one shape both answers give it in.
      *
      * A row of an enumeration and an issue read whole name the same thing. A
      * caller that reads two shapes for it reads the second one wrong.
@@ -364,8 +364,8 @@ final class ForgeLookup extends ReadOnlyTool
     }
 
     /**
-     * The code a report names, as the section an issue read whole carries it
-     * in: one line per name, with where it stands.
+     * The code a report names, as the section an issue read whole prints it
+     * in: one line per name, with where it is.
      *
      * @param list<array<string, mixed>> $cites
      * @return list<string>
@@ -379,7 +379,7 @@ final class ForgeLookup extends ReadOnlyTool
         $lines = [
             '',
             sprintf('## Code this report names (%d)', count($cites)),
-            'Where each of them stands in the packages this installation ships'
+            'Where each of them is in the packages this installation ships'
                 . ($version !== '' ? ', at TYPO3 ' . $version : '')
                 . '. That is where a symbol is and not whether the defect still reproduces: a report whose names are'
                 . ' all gone is a candidate to drop, and one whose names all stand is a candidate to read. A name'
@@ -454,7 +454,7 @@ final class ForgeLookup extends ReadOnlyTool
     }
 
     /**
-     * The code a report names, in the one shape both answers carry it in.
+     * The code a report names, in the one shape both answers give it in.
      *
      * What a caller does with it is rank candidates, so the field says where a
      * symbol stands and stops there, `D-ANS-122`. The two ways it may not read
@@ -472,21 +472,21 @@ final class ForgeLookup extends ReadOnlyTool
                 'enum' => [CitedCode::QUALIFIED, CitedCode::UNQUALIFIED, CitedCode::FILE],
                 'description' => 'How the report named it. "qualified" is a class with its namespace, which places it without a guess. "unqualified" is a bare class name, placed by the name of its file. It can land on a package the report was never about, and one that matches two packages names both. The tool takes a bare name only where the report marks it as code or an installed package ships one under it. A capitalised word is as often the label of a button. "file" is a path in the core tree, as a pasted stack trace writes it.',
             ],
-            'method' => Schema::string('The method the report names on that class, empty where it names none. A ::class and a ::CONSTANT are not one, and the answer carries the class alone.'),
+            'method' => Schema::string('The method the report names on that class, empty where it names none. A ::class and a ::CONSTANT are not one, and the answer gives the class alone.'),
             'state' => [
                 'type' => 'string',
                 'enum' => [CitedCode::SHIPPED, CitedCode::NOT_SHIPPED, CitedCode::UNPLACED],
-                'description' => '"shipped" is a name an installed package carries, the method included where the report named one. "notShipped" is a name nothing installed carries. A name the core removed and one from an extension you never installed look the same, and the report does not tell the two apart. Where in has entries, the class stands and the method named on it does not. "unplaced" is a name the tool could not place at all: no installed package declares the namespace, or there is no installation to read here. Never read unplaced as gone.',
+                'description' => '"shipped" is a name an installed package contains, the method included where the report named one. "notShipped" is a name nothing installed contains. A name the core removed and one from an extension you never installed look the same, and the report does not tell the two apart. Where in has entries, the class stands and the method named on it does not. "unplaced" is a name the tool could not place at all: no installed package declares the namespace, or there is no installation to read here. Never read unplaced as gone.',
             ],
             'in' => Schema::listOf(Schema::object([
-                'extension' => Schema::string('The extension key of the package that carries it.'),
+                'extension' => Schema::string('The extension key of the package that contains it.'),
                 'path' => Schema::string('Where the file sits, from the installation root, so you open it without a search.'),
-            ], ['extension', 'path']), 'Where the tool found it, one entry per package that carries it. Several where a bare name matches more than one, and the choice between those is the caller\'s. Empty where the tool found nothing and where nothing could place it.'),
-        ], ['name', 'kind', 'method', 'state', 'in']), 'The classes, methods and core files this report names, each with where it stands in the packages this installation ships. A stale issue\'s status has not moved by definition, so this is what says a 2015 report is about code rewritten since. Read it before you open the checkout, as where a symbol is rather than whether the defect reproduces. ' . $read . ' Empty where the text names none, which is the ordinary case for a report about a TCA key, a TypoScript path or a table column.');
+            ], ['extension', 'path']), 'Where the tool found it, one entry per package that contains it. Several where a bare name matches more than one, and the choice between those is the caller\'s. Empty where the tool found nothing and where nothing could place it.'),
+        ], ['name', 'kind', 'method', 'state', 'in']), 'The classes, methods and core files this report names, each with where it is in the packages this installation ships. A stale issue\'s status has not moved by definition, so this is what says a 2015 report is about code rewritten since. Read it before you open the checkout, as where a symbol is rather than whether the defect reproduces. ' . $read . ' Empty where the text names none, which is the ordinary case for a report about a TCA key, a TypoScript path or a table column.');
     }
 
     /**
-     * One file attached to an issue, in the one shape both answers carry it in.
+     * One file attached to an issue, in the one shape both answers give it in.
      *
      * @return array<string, mixed>
      */
@@ -596,9 +596,9 @@ final class ForgeLookup extends ReadOnlyTool
         // citation says the same kind of thing. Where `relations` is empty this
         // is the whole of what the answer had to say about prior art, which is
         // the sentence behind `D-ANS-123`.
-        $owed = [];
+        $due = [];
         if ($found['mentioned'] !== []) {
-            $lines[] = $owed[] = 'Cited in the text below and filed as no relation, so this is the writer\'s own'
+            $lines[] = $due[] = 'Cited in the text below and filed as no relation, so this is the writer\'s own'
                 . ' claim about prior art rather than somebody\'s triage. It is regularly wrong: read it before framing'
                 . ' a patch against it, and never pass this issue over as a duplicate of it.';
             foreach ($found['mentioned'] as $mention) {
@@ -617,13 +617,13 @@ final class ForgeLookup extends ReadOnlyTool
         if ($found['reviews'] !== []) {
             $lines[] = '';
             $lines[] = sprintf('## Changes on review.typo3.org (%d)', count($found['reviews']));
-            $owed[] = 'What a reviewer objected to is the argument on the change — pass the number as change to'
+            $due[] = 'What a reviewer objected to is the argument on the change — pass the number as change to'
                 . ' typo3_gerrit_lookup, or the Change-Id, which is what survives a rebase onto another branch.';
             $lines[] = 'Two sources joined: the handles the report and the comments name, and the changes whose commit'
                 . ' message names this issue, asked of the review server. Neither half contains the other, so this'
                 . ' list being empty is what says no change is in flight. A patch set and a date are what the prose'
                 . ' said the day it was written; the state beside them is where the change stood just now. '
-                . end($owed);
+                . end($due);
             foreach ($found['reviews'] as $review) {
                 $lines[] = '- ' . implode(' · ', array_filter([
                     $review['change'] > 0 ? 'change ' . $review['change'] : '',
@@ -673,14 +673,14 @@ final class ForgeLookup extends ReadOnlyTool
             }
         }
 
-        return ToolResult::create(implode("\n", $lines), $data, $owed);
+        return ToolResult::create(implode("\n", $lines), $data, $due);
     }
 
     /**
      * One relation, with the subject that decides whether to read it and the
      * URL that reaches it. So which of them is worth an issue read settles here
      * rather than after a read of all of them. The number a reader repeats
-     * carries where it points (`D-ANS-103`). Apart from the two answers that
+     * comes with where it points (`D-ANS-103`). Apart from the two answers that
      * print it so a test can run it without a tracker.
      *
      * @param array<string, mixed> $relation
@@ -765,7 +765,7 @@ final class ForgeLookup extends ReadOnlyTool
         foreach ($answer['results'] as $hit) {
             $lines[] = '';
             $lines[] = sprintf('## #%d %s', $hit['issue'], $hit['subject']);
-            // The tracker and the status where the title carried them, which is
+            // The tracker and the status where the title gave them, which is
             // every hit the tracker words as it words its own. The area, the
             // assignee and the two dates where the fields behind them were in
             // reach.
@@ -819,7 +819,7 @@ final class ForgeLookup extends ReadOnlyTool
         )))];
         if ($absent !== []) {
             $lines[] = sprintf(
-                'No issue on the tracker carries %s. A query %s is in is empty whatever else is in it, so drop %s.',
+                'No issue on the tracker contains %s. A query %s is in is empty whatever else is in it, so drop %s.',
                 implode(' or ', $absent),
                 count($absent) === 1 ? 'it' : 'one of them',
                 count($absent) === 1 ? 'it' : 'them',
@@ -844,7 +844,7 @@ final class ForgeLookup extends ReadOnlyTool
      * the ones `feedback/2026-08-24-173116` says it never made. The `issue`
      * form takes none of this, and neither does the recent end. A caller who
      * ordered by `newest` asks whether a defect has a report already. The
-     * choice from the page is the one step that question cannot hand over
+     * choice from the page is the one step that question cannot pass on
      * (`D-ANS-116`). Apart from `answer()` so a test can run it without a
      * tracker.
      */
@@ -856,14 +856,14 @@ final class ForgeLookup extends ReadOnlyTool
 
         return "## What a page of the backlog opens\n"
             . '`typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes '
-            . 'before deciding anything about a row. Hand the page over rather than choosing from it: triaging a '
+            . 'before deciding anything about a row. Pass the page on rather than choosing from it: triaging a '
             . 'backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is '
             . "yours, read these in order and stop at the first that decides:\n"
-            . '- What has already happened to it. The row carries the change and the state it stands in; the '
+            . '- What has already happened to it. The row names the change and the state it is in; the '
             . 'reading is the argument under that state. `typo3_gerrit_lookup` answers it by the number, before '
             . "the checkout is opened, and an ABANDONED is grounds to read it rather than to pass the row over.\n"
-            . '- Whether the code it names is still there. The row carries every class, method and core file its text '
-            . 'cites with where each stands in the packages installed here, so a report whose names are all gone is '
+            . '- Whether the code it names is still there. The row lists every class, method and core file its text '
+            . 'cites with where each is in the packages installed here, so a report whose names are all gone is '
             . "settled without opening the checkout. A name it could not place decides nothing.\n"
             . '- The category, against the branch you are standing on. One naming a subsystem the branch no longer '
             . "ships settles the issue unread.\n"
@@ -953,8 +953,9 @@ final class ForgeLookup extends ReadOnlyTool
      * The issues of the core project, in the order of the caller's question
      * about them.
      *
-     * What this owes a caller beyond the entries is the size of what it looks
-     * at. A backlog answers a filter with thousands. A page of thirty read as
+     * What this must tell a caller beyond the entries is the size of what it
+     * looks at. A backlog
+ answers a filter with thousands. A page of thirty read as
      * the set is a triage that believes it has seen the problem. So the count
      * of everything that matched leads, and where it is larger than the page
      * the answer says which way to make it smaller. A narrower filter and not a
@@ -1084,7 +1085,7 @@ final class ForgeLookup extends ReadOnlyTool
                 . ", so nothing was read. That is about the name and not about the backlog.\n"
                 . ($person['candidates'] === []
                     ? 'A name is resolved against the core project\'s members, and against the people the issues'
-                        . ' carrying that name were filed by or handed to. Somebody who is neither is not reachable'
+                        . ' with that name were filed by or handed to. Somebody who is neither is not reachable'
                         . ' by name here: read one issue of theirs and take the person off it.'
                     : 'Ask again with one of: ' . implode(', ', $person['candidates'])),
                 $data,
@@ -1113,7 +1114,7 @@ final class ForgeLookup extends ReadOnlyTool
             return ToolResult::create(implode("\n", $lines), $data);
         }
 
-        $owed = [];
+        $due = [];
         $shown = count($answer['results']);
         $lines = [
             $offset > 0
@@ -1152,28 +1153,28 @@ final class ForgeLookup extends ReadOnlyTool
                 $offset + $shown,
             );
         }
-        $lines[] = $owed[] = $order === 'newest'
+        $lines[] = $due[] = $order === 'newest'
             ? 'A subject that reads like yours is a candidate and never a duplicate: read it whole by passing its'
                 . ' number as issue, and what it actually reports is decided there. Nothing here decides that for you.'
             : 'Age is a candidate and never a finding: read one whole by passing its number as issue, and what it'
                 . ' still claims is established in the checkout rather than off this list.';
-        $owed[] = 'An ABANDONED change on a row is grounds to read the argument on it with typo3_gerrit_lookup, where'
+        $due[] = 'An ABANDONED change on a row is grounds to read the argument on it with typo3_gerrit_lookup, where'
             . ' the objection was written down and is regularly to the approach rather than to the defect.';
-        $lines[] = 'A row carries what the page came back with: the issues it is filed against, the files hanging off'
+        $lines[] = 'A row shows what the page came back with: the issues it is filed against, the files hanging off'
             . ' it, and the changes on review.typo3.org whose commit message names it, each with the state it is in.'
-            . ' That state is where a change stands and not a verdict on the issue: an ABANDONED one is grounds to read'
+            . ' That state is where a change is and not a verdict on the issue: an ABANDONED one is grounds to read'
             . ' the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to'
             . ' the approach rather than to the defect. A row with no such line is one nothing there names — or one the'
             . ' review server did not answer for, which this list does not separate.';
         // Only where a row names something. A page whose reports are all about
         // a TCA key or a TypoScript path has no such line to read.
         if (array_filter(array_column($answer['results'], 'cites')) !== []) {
-            $lines[] = 'A row that names code carries it: the classes, methods and core files its own text cites,'
-                . ' each with whether the packages installed here still carry it'
+            $lines[] = 'A row that names code lists it: the classes, methods and core files its own text cites,'
+                . ' each with whether the packages installed here still contain it'
                 . ($data['placedAgainst'] !== '' ? ', at TYPO3 ' . $data['placedAgainst'] : '')
                 . '. A report whose names are all gone is a candidate to drop without opening the checkout, and one'
                 . ' whose names all stand is a candidate to read. It is read from the subject and the description,'
-                . ' because the page carries no comment, and a name it could not place is unplaced rather than gone.'
+                . ' because the page contains no comment, and a name it could not place is unplaced rather than gone.'
                 . self::placedNowhere();
         }
         if ($answer['categoriesUsed'] !== []) {
@@ -1181,10 +1182,11 @@ final class ForgeLookup extends ReadOnlyTool
             // subject. Three of the RTE reports a session searched for on
             // 2026-08-05 sat under System/Bootstrap/Configuration and under
             // Link Handling.
-            $lines[] = $owed[] = 'An area is where an issue was filed and not everything it is about. A report about this one'
+            $lines[] = $due[] = 'An area is where an issue was filed and not everything it is about. A report about this one'
                 . ' regularly sits under another area, so what came back is a floor rather than the set — query the'
-                . ' words as well where the question is about a subject. An issue carrying no Category at all is in no'
-                . ' area, and thousands of the open bugs carry none, so no wording of this reaches one: ask again'
+                . ' words as well where the question is about a subject. An issue with no Category at all is in no'
+                . ' area, and thousands of the open bugs have none, so no wording
+ of this reaches one: ask again'
                 . ' without category, narrowed by createdSince instead, where the question is whether it was reported.';
         }
         if ($order === 'stale') {
@@ -1198,10 +1200,10 @@ final class ForgeLookup extends ReadOnlyTool
         if ($workflow !== null) {
             $lines[] = '';
             $lines[] = $workflow;
-            $owed[] = substr($workflow, strpos($workflow, "\n") + 1);
+            $due[] = substr($workflow, strpos($workflow, "\n") + 1);
         }
 
-        return ToolResult::create(implode("\n", $lines), $data, $owed);
+        return ToolResult::create(implode("\n", $lines), $data, $due);
     }
 
     /**

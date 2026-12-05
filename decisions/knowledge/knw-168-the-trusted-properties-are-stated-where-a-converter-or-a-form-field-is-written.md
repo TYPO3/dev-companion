@@ -18,13 +18,13 @@ map. It reaches the paths of a type converter and of a form ViewHelper.
 - [`feedback/2026-10-21-153139-no-hint-says-trusted-properties`](../../feedback/archive/2026-10-21-153139-no-hint-says-trusted-properties-decide-whether.md).
   A fix for Forge #79571 changed `ObjectStorageConverter` to map a scalar to one
   child. Its own test passed, and a real request failed with "It is not allowed
-  to map property". The brief for the converter path did not carry
+  to map property". The brief for the converter path did not have
   `extbase-arguments`.
 - [`feedback/2026-10-21-153139-path-query-for-a-fluid-viewhelper`](../../feedback/archive/2026-10-21-153139-path-query-for-a-fluid-viewhelper-returns.md).
   `SelectViewHelper.php` reached `tca-formengine` and `content-element-shape`.
   `hints:probe` and the hint files showed why. `tca-formengine` declared the
-  fragment `/Form/`, which `Classes/ViewHelpers/Form/` carries. "collection" in
-  the task reached `content-element-shape`.
+  fragment `/Form/`, which `Classes/ViewHelpers/Form/` has. "collection" in the
+  task reached `content-element-shape`.
 - Read in `.checkouts/12.4`, `13.4`, `14.3` and `main` on 2026-10-21.
   `MvcPropertyMappingConfigurationService::generateTrustedPropertiesToken()`
   stores a name without `[]` as a scalar, and one with `[]` as a list.
@@ -64,5 +64,5 @@ It stopped a test that builds its own `PropertyMappingConfiguration` and could
 not fail. The session then found `BlogPostEditingControllerTest` in ext:extbase,
 which maps through real trusted properties. That file is on 13.4, 14.3 and main
 and not on 12.4. So a name in the hint would bind it, for what one search found.
-The hint stays, and the re-run brief for the same paths carries it. The test
-above checks the keep. The first **Wrong if** did not fire.
+The hint stays, and the re-run brief for the same paths has it. The test above
+checks the keep. The first **Wrong if** did not fire.

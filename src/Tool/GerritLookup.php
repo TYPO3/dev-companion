@@ -70,7 +70,7 @@ final class GerritLookup extends ReadOnlyTool
 
     public static function description(): string
     {
-        return 'Whether a TYPO3 core patch already exists and what state its review is in, read from review.typo3.org. A clone carries what landed and says nothing about what is open. So this tool asks the review server rather than a checkout. Six ways in, one per call. issue with a Forge number searches every commit message for it. change with a Change-Id or a change number, or commit with a hash out of a checkout, reads that one change. query and path search by words in the commit message and by repository path, and open narrows both to what is still under review. backlog enumerates the open changes, oldest pushed or longest untouched, narrowed by size, vote state, whether they still merge, branch, date and person. Every change carries its identity, status, current patch set, size, age and label state. One read by name adds its owner, message and paths, votes, comments, relation chain and its Change-Id siblings. Each link of the chain carries its owner and its label state. Where Verified rejects a patch set, the answer names the core-ci jobs that failed it, each with its public log. It adds the Forge issues its trailers name, the other changes its review log names, and whether it carries conflict markers. Four of those decide what a session does and no checkout has them. chain, with chainedAt for the patch set each link sits on. mergeable, which predicts the conflict before the fetch. fetch.ref, which git fetch takes as it stands. And the commit message body. path is the way in for "does somebody already work on this file" and for "has anybody attempted this before". The earlier attempt comes back whatever its name was. You read the diff itself in a checkout: fetch.ref gets you there, and files says how much of the file list to carry. An empty answer says whether it means an absence, since a private change is invisible to an anonymous read. issue, query, path and a backlog without a person or a vote filter read Forger first, the index of review.typo3.org. Where Forger does not answer, they read the review server. A change read by name always comes from the review server. source names the host that answered. Forger finds any of the query words, the review server every one. The issue itself is typo3_forge_lookup. This tool reads only: you review, vote and upload yourself.';
+        return 'Whether a TYPO3 core patch already exists and what state its review is in, read from review.typo3.org. A clone has what landed and says nothing about what is open. So this tool asks the review server rather than a checkout. Six ways in, one per call. issue with a Forge number searches every commit message for it. change with a Change-Id or a change number, or commit with a hash out of a checkout, reads that one change. query and path search by words in the commit message and by repository path, and open narrows both to what is still under review. backlog enumerates the open changes, oldest pushed or longest untouched, narrowed by size, vote state, whether they still merge, branch, date and person. Every change gives its identity, status, current patch set, size, age and label state. One read by name adds its owner, message and paths, votes, comments, relation chain and its Change-Id siblings. Each link of the chain gives its owner and its label state. Where Verified rejects a patch set, the answer names the core-ci jobs that failed it, each with its public log. It adds the Forge issues its trailers name, the other changes its review log names, and whether it contains conflict markers. Four of those decide what a session does and no checkout has them. chain, with chainedAt for the patch set each link sits on. mergeable, which predicts the conflict before the fetch. fetch.ref, which git fetch takes as it stands. And the commit message body. path is the way in for "does somebody already work on this file" and for "has anybody attempted this before". The earlier attempt comes back whatever its name was. You read the diff itself in a checkout: fetch.ref gets you there, and files says how much of the file list to return. An empty answer says whether it means an absence, since a private change is invisible to an anonymous read. issue, query, path and a backlog without a person or a vote filter read Forger first, the index of review.typo3.org. Where Forger does not answer, they read the review server. A change read by name always comes from the review server. source names the host that answered. Forger finds any of the query words, the review server every one. The issue itself is typo3_forge_lookup. This tool reads only: you review, vote and upload yourself.';
     }
 
     public static function inputSchema(): array
@@ -86,7 +86,7 @@ final class GerritLookup extends ReadOnlyTool
                 'change' => [
                     'type' => 'string',
                     'minLength' => 1,
-                    'description' => 'One change to read, by the Change-Id its commit message carries or by the change number a review URL ends with. For example "I0f4c5b9a3e2d1c7b8a6f5e4d3c2b1a0f9e8d7c6b" or "89011". Prefer the Change-Id where the commit is in front of you. It is part of the patch and it survives an amend. A bare change number looks like a Forge issue number, and a Change-Id cannot. Not with issue, commit, query, path or backlog.',
+                    'description' => 'One change to read, by the Change-Id in its commit message or by the change number a review URL ends with. For example "I0f4c5b9a3e2d1c7b8a6f5e4d3c2b1a0f9e8d7c6b" or "89011". Prefer the Change-Id where the commit is in front of you. It is part of the patch and it survives an amend. A bare change number looks like a Forge issue number, and a Change-Id cannot. Not with issue, commit, query, path or backlog.',
                 ],
                 'commit' => [
                     'type' => 'string',
@@ -112,13 +112,13 @@ final class GerritLookup extends ReadOnlyTool
                     'type' => 'string',
                     'enum' => ['auto', 'none', 'stat', 'full'],
                     'default' => 'auto',
-                    'description' => 'How much of the file list a change read by name carries. "auto", the default, prints a line per file up to 40 of them, and beyond that a count with the top-level directories. 40 is the ninetieth percentile of an open core change. So an ordinary patch keeps its list, and a refactor of 137 files does not spend the answer on one. "stat" is that count whatever the size, and "full" the whole list whatever the size. "none" leaves it out, which is what a caller with the fetch ref in hand and git diff next wants. The data half carries the same cut as the text, and fileStat carries the count and the directories. The hunks are in none of them: the ref is what reads content. Narrows change and commit; every other way in ignores it.',
+                    'description' => 'How much of the file list a change read by name returns. "auto", the default, prints a line per file up to 40 of them, and beyond that a count with the top-level directories. 40 is the ninetieth percentile of an open core change. So an ordinary patch keeps its list, and a refactor of 137 files does not spend the answer on one. "stat" is that count whatever the size, and "full" the whole list whatever the size. "none" leaves it out, which is what a caller with the fetch ref in hand and git diff next wants. The data half has the same cut as the text, and fileStat gives the count and the directories. The hunks are in none of them: the ref is what reads content. Narrows change and commit; every other way in ignores it.',
                 ],
                 'messages' => [
                     'type' => 'string',
                     'enum' => ['none', 'people', 'all'],
                     'default' => 'none',
-                    'description' => 'The review log of a change: every message its patch sets and its reviewers left. Ask for it to find out why a vote is gone. Gerrit writes "Outdated Votes: * Code-Review+1 (copy condition: ...)" into the message of the upload that dropped it. The labels afterwards look like a change nobody has voted on. "none" leaves it out and is the default, since it is 57.9 KB against 14.3 KB on a change with 21 patch sets. "people" drops what a service user wrote — 20 of 46 messages on that change, every one a CI pipeline report. "all" keeps them. The answer says how many it dropped, and whether the current patch set carries git conflict markers, whichever you ask for. Narrows change and commit; every other way in ignores it.',
+                    'description' => 'The review log of a change: every message its patch sets and its reviewers left. Ask for it to find out why a vote is gone. Gerrit writes "Outdated Votes: * Code-Review+1 (copy condition: ...)" into the message of the upload that dropped it. The labels afterwards look like a change nobody has voted on. "none" leaves it out and is the default, since it is 57.9 KB against 14.3 KB on a change with 21 patch sets. "people" drops what a service user wrote — 20 of 46 messages on that change, every one a CI pipeline report. "all" keeps them. The answer says how many it dropped, and whether the current patch set contains git conflict markers, whichever you ask for. Narrows change and commit; every other way in ignores it.',
                 ],
                 'backlog' => [
                     'type' => 'string',
@@ -139,7 +139,7 @@ final class GerritLookup extends ReadOnlyTool
                 'negativeVotes' => [
                     'type' => 'boolean',
                     'default' => true,
-                    'description' => 'Whether changes that carry a Code-Review-1 or a Verified-1 are in the answer. True, the default, keeps them. False drops both — a reviewer who objects and a pipeline that fails, the two reasons a change is not one to pick up now.',
+                    'description' => 'Whether changes with a Code-Review-1 or a Verified-1 are in the answer. True, the default, keeps them. False drops both — a reviewer who objects and a pipeline that fails, the two reasons a change is not one to pick up now.',
                 ],
                 'mergeable' => [
                     'type' => 'boolean',
@@ -197,11 +197,11 @@ final class GerritLookup extends ReadOnlyTool
     {
         return Schema::object([
             'status' => Schema::answerStatus(),
-            'source' => Schema::string('The host the answer came from: ' . Forger::HOST . ', the index of the review server, or ' . Gerrit::HOST . ' itself. A change from Forger carries no commit and no address of its owner. Read it by name for both.'),
+            'source' => Schema::string('The host the answer came from: ' . Forger::HOST . ', the index of the review server, or ' . Gerrit::HOST . ' itself. A change from Forger has no commit and no address of its owner. Read it by name for both.'),
             'query' => Schema::string('The Gerrit query that answered this, so you can ask the same question again by hand.'),
             'changes' => Schema::listOf(Schema::object([
                 'number' => Schema::integer('Change number, the digits its review URL ends with.'),
-                'changeId' => Schema::string('The Change-Id its commit message carries, empty where the server named none. It survives an amend and a rebase onto another branch, so it is what to compare the commit in front of you with. Changes that share one are the same patch on more than one branch, and change with this id reads all of them.'),
+                'changeId' => Schema::string('The Change-Id in its commit message, empty where the server named none. It survives an amend and a rebase onto another branch, so it is what to compare the commit in front of you with. Changes that share one are the same patch on more than one branch, and change with this id reads all of them.'),
                 'subject' => Schema::string(),
                 'message' => Schema::nullable([
                     'type' => 'string',
@@ -282,7 +282,7 @@ final class GerritLookup extends ReadOnlyTool
                         . 'merely unreviewed, and nothing else in this answer says so. A change created with the '
                         . 'web Cherry pick action or rebased through it can land this way. Its status, votes, '
                         . 'comment count and subject all read as a fresh patch set. Empty means the current patch '
-                        . 'set carries none; a report on an earlier one is history and is not here. Null means the '
+                        . 'set contains none; a report on an earlier one is history and is not here. Null means the '
                         . 'call did not read the review log, which is a search and an enumeration.',
                     'items' => Schema::string(),
                 ]),
@@ -318,12 +318,12 @@ final class GerritLookup extends ReadOnlyTool
                     'items' => self::label(),
                 ]),
                 'ci' => self::ci(),
-                'commentCount' => Schema::integer('How many comments the change carries, which the review server states whether or not the call read them.'),
-                'unresolvedCommentCount' => Schema::integer('How many of the threads those comments form are open, which the review server states whether or not the call read them. It counts threads and not comments, so it is smaller than the number of comments with the flag wherever somebody replied. It is the flag as each thread\'s last writer left it rather than a count of unanswered questions. On a change to pick up it is the work still owed to the last reviewer.'),
+                'commentCount' => Schema::integer('How many comments the change has, which the review server states whether or not the call read them.'),
+                'unresolvedCommentCount' => Schema::integer('How many of the threads those comments form are open, which the review server states whether or not the call read them. It counts threads and not comments, so it is smaller than the number of comments with the flag wherever somebody replied. It is the flag as each thread\'s last writer left it rather than a count of unanswered questions. On a change to pick up it is the work the last reviewer still waits for.'),
                 'comments' => Schema::nullable([
                     'type' => 'array',
                     'description' => 'The comments on the change, oldest first, each with the thread it is in and '
-                        . 'what that thread stands at. Empty means it carries none. Null means the call did not '
+                        . 'the state of that thread. Empty means it has none. Null means the call did not '
                         . 'read them. A search asks for none, and a change lookup whose comment call did not '
                         . 'answer says so here rather than with an empty list. Compare it '
                         . 'with commentCount.',
@@ -336,8 +336,8 @@ final class GerritLookup extends ReadOnlyTool
                         'line' => Schema::nullable(['type' => 'integer', 'description' => 'Null on a comment about the change rather than about a line.']),
                         'unresolved' => ['type' => 'boolean', 'description' => 'The flag on this one comment, as its own writer left it. It is not what the thread stands at; that is threadUnresolved beside it. The two differ on every comment somebody resolved with a reply.'],
                         'inReplyTo' => Schema::nullable(['type' => 'string', 'description' => 'The id of the comment this answers, null where it starts a thread.']),
-                        'thread' => Schema::string('The id of the comment this thread starts with, which is this comment\'s own id where it starts one. Comments with the same one are one thread, and they stand in the order their writers wrote them.'),
-                        'threadUnresolved' => ['type' => 'boolean', 'description' => 'Whether the thread this comment sits in is open: the unresolved flag on that thread\'s last comment. Gerrit stores a thread\'s state there and counts the open ones as unresolvedCommentCount, so every comment in a thread carries the same value here. It is a flag somebody set rather than a judgement that the question has an answer.'],
+                        'thread' => Schema::string('The id of the comment this thread starts with, which is this comment\'s own id where it starts one. Comments with the same one are one thread, and they appear in the order their writers wrote them.'),
+                        'threadUnresolved' => ['type' => 'boolean', 'description' => 'Whether the thread this comment sits in is open: the unresolved flag on that thread\'s last comment. Gerrit stores a thread\'s state there and counts the open ones as unresolvedCommentCount, so every comment in a thread has the same value here. It is a flag somebody set rather than a judgement that the question has an answer.'],
                         'message' => Schema::string('The comment as its writer wrote it.'),
                     ], ['id', 'author', 'on', 'patchSet', 'file', 'line', 'unresolved', 'inReplyTo', 'thread', 'threadUnresolved', 'message']),
                 ]),
@@ -363,7 +363,7 @@ final class GerritLookup extends ReadOnlyTool
                         'chainedAt' => Schema::integer('The patch set of the entry that the chain stands on. Lower than patchSet means the stack contains the older one and that change has moved on since. Act on the entry by its number rather than on the patch set named here.'),
                         'url' => Schema::string('Where a person reads that change.'),
                         'place' => Schema::string('Where the entry stands against the change the answer is about: above is stacked on it, below is what it stands on, this is the change itself. Empty where the chain does not contain the change.'),
-                        'owner' => Schema::nullable(self::owner() + ['description' => 'Who owns the entry. A chain can mix owners, and the checkout skill\'s rule applies per link. Null where the read of the links did not answer.']),
+                        'owner' => Schema::nullable(self::owner() + ['description' => 'Who is the owner of the entry. A chain can mix owners, and the checkout skill\'s rule applies per link. Null where the read of the links did not answer.']),
                         'labels' => Schema::nullable([
                             'type' => 'array',
                             'description' => 'What the entry\'s labels stand at for its current patch set, votes null. Which links are red is here without a read of each. Null where the read of the links did not answer.',
@@ -406,7 +406,7 @@ final class GerritLookup extends ReadOnlyTool
                         . 'patch belongs on, written before it went to any of them. The pushed half is the changes '
                         . 'above that share a Change-Id, one per branch and each with its own status. A branch '
                         . 'named here with no change that targets it is a backport nobody has pushed. Empty means '
-                        . 'the message carries no such trailer, which every change outside the core project is. '
+                        . 'the message has no such trailer, which every change outside the core project is. '
                         . 'Null means the call did not read the message, which is a search by words or path.',
                     'items' => Schema::string(),
                 ]),
@@ -419,7 +419,7 @@ final class GerritLookup extends ReadOnlyTool
                         'on' => Schema::string(),
                         'patchSet' => Schema::integer('The patch set the message is about.'),
                         'bot' => ['type' => 'boolean', 'description' => 'Whether a service user wrote it, read off the account rather than off its name. On the core project that is the CI with a pipeline report.'],
-                        'message' => Schema::string('The message as it stands. The upload of a patch set carries the votes it dropped and the copy condition that dropped them, and nothing else writes that down.'),
+                        'message' => Schema::string('The message as it stands. The message of a patch set upload names the votes it dropped and the copy condition that dropped them, and nothing else writes that down.'),
                     ], ['author', 'on', 'patchSet', 'bot', 'message']),
                 ]),
                 'botMessageCount' => Schema::nullable([
@@ -438,7 +438,7 @@ final class GerritLookup extends ReadOnlyTool
                     . 'are about.',
                 'properties' => [
                     'order' => ['type' => 'string', 'enum' => ['oldest', 'stale'], 'description' => 'oldest: by push date. stale: by when the change last moved.'],
-                    'read' => Schema::integer('How many changes the filters matched and this answer sorted, of which changes above carries at most limit. Where the two differ this is a page, and what reaches the rest of it is a narrower filter rather than a larger limit.'),
+                    'read' => Schema::integer('How many changes the filters matched and this answer sorted, of which changes above returns at most limit. Where the two differ this is a page, and what reaches the rest of it is a narrower filter rather than a larger limit.'),
                     'complete' => ['type' => 'boolean', 'description' => 'Whether read is the whole matched set. False where the read stopped at the bound, and then the order covers one end of the set rather than all of it. Narrow the filters before you read the page as the oldest changes there are.'],
                 ],
                 'required' => ['order', 'read', 'complete'],
@@ -457,7 +457,7 @@ final class GerritLookup extends ReadOnlyTool
                     'maintainedUntil' => Schema::nullableString('The day regular support ends, as the release calendar states it. Null on the development line, which has no such date.'),
                 ], ['branch', 'state', 'maintainedUntil']), 'Newest first, the development line at the head.'),
                 'source' => Schema::string('Where this server read the calendar, so you can read it again rather than trust it.'),
-                'readAt' => Schema::string('The day of that read. This list cannot carry a branch released since. A change above that targets a branch absent here is either that or a line out of regular support.'),
+                'readAt' => Schema::string('The day of that read. This list cannot contain a branch released since. A change above that targets a branch absent here is either that or a line out of regular support.'),
             ], ['branches', 'source', 'readAt'], 'The branches that take a patch today, from a list this server ships rather than from the review server. So it answers whatever the status above says. It is what a Releases: trailer may name, and a core clone supplies it nowhere. git branch -r reaches back to TYPO3_3-6 and says nothing about which of those is still maintained. Which of these lines a change belongs on is not here; that is the author\'s claim. typo3_commit_message_guide with workflow="core" reads a trailer against them.'),
             'readAt' => Schema::readAt('the review server', Gerrit::CACHE_DURATION, 'updated says when a change last moved, and this says how old the read of it is.'),
             'unavailable' => Schema::unavailable([
@@ -482,7 +482,7 @@ final class GerritLookup extends ReadOnlyTool
     }
 
     /**
-     * One label as the change carries it, and as each link of its chain does.
+     * One label as the change has it, and as each link of its chain does.
      *
      * @return array<string, mixed>
      */
@@ -514,7 +514,7 @@ final class GerritLookup extends ReadOnlyTool
     }
 
     /**
-     * Who owns a change, which is who pushed it first and not who uploaded
+     * The owner of a change, which is who pushed it first and not who uploaded
      * the current patch set.
      *
      * @return array<string, mixed>
@@ -525,7 +525,7 @@ final class GerritLookup extends ReadOnlyTool
             'name' => Schema::string('Empty where the call read the account id alone, which is a search.'),
             'username' => Schema::string(),
             'email' => Schema::string('Compare it with `git config user.email` in the checkout. Where the two agree, the change is the requester\'s own, and the checkout skill\'s rule about an absent author\'s decisions has nothing to protect.'),
-            'accountId' => Schema::integer('The review server\'s own account id, which every row carries.'),
+            'accountId' => Schema::integer('The review server\'s own account id, which every row has.'),
         ], ['name', 'username', 'email', 'accountId']);
     }
 
@@ -595,7 +595,7 @@ final class GerritLookup extends ReadOnlyTool
         return [
             'lines' => ['', sprintf(
                 'The branches that take a patch today, whichever one the change above targets: %s. Read from %s on '
-                    . '%s; a core clone carries no such list, since "git branch -r" reaches back to TYPO3_3-6 and '
+                    . '%s; a core clone has no such list, since "git branch -r" reaches back to TYPO3_3-6 and '
                     . 'says nothing about which of those is still maintained. %s',
                 implode('; ', $said),
                 ReleaseLines::source(),
@@ -613,7 +613,7 @@ final class GerritLookup extends ReadOnlyTool
     /**
      * Which of the two forms `change` came in.
      *
-     * A Change-Id is the `I` and forty hex digits a commit message carries; a
+     * A Change-Id is the `I` and forty hex digits in a commit message; a
      * change number is the digits a review URL ends with. "No change with this
      * number" back to a caller that passed a Change-Id is wrong twice over. One
      * review read it as its own commit never pushed
@@ -630,8 +630,8 @@ final class GerritLookup extends ReadOnlyTool
      * A caller that named one change has named something it read somewhere. An
      * empty answer there is a restricted change at least as often as an absent
      * one, because this server reads Gerrit anonymously (`R-ANS-027`). A search
-     * owes the same caveat and one more of its own (`D-ANS-100`), and an issue
-     * search owes neither. "No change names this issue" is a claim about a
+     * needs the same caveat and one more of its own (`D-ANS-100`), and an issue
+     * search needs neither. "No change names this issue" is a claim about a
      * query, and the text half states it there. Apart from `answer()` so a test
      * can run it without a review server.
      *
@@ -672,7 +672,7 @@ final class GerritLookup extends ReadOnlyTool
                 . '"no such change" or "not one an anonymous reader may see", and nothing here separates them. Where '
                 . 'the id came from a commit you have, the second is the more likely of the two.',
             // A hash reaches the review server only where somebody pushed it,
-            // and a checkout carries commits nobody did — `D-ANS-106`.
+            // and a checkout contains commits nobody pushed — `D-ANS-106`.
             'commit' => $anonymous . 'A commit that was never pushed for review answers exactly the same, so this is '
                 . '"no patch set is this commit" or "not one an anonymous reader may see", and nothing here '
                 . 'separates them. Ask again with `query` in the words of the commit subject, which reaches the '
@@ -693,7 +693,7 @@ final class GerritLookup extends ReadOnlyTool
             'backlog' => $anonymous . 'A name the review server cannot place answers the same way as a person with '
                 . 'nothing open, so where owner, reviewedBy or involving was passed, check the spelling against a '
                 . 'change of theirs before reading this as an empty backlog. Part of a name or an address reaches '
-                . 'them; a name nothing there carries reaches nobody.',
+                . 'them; a name nothing there contains reaches nobody.',
             'path' => $anonymous . 'Such a change answers exactly like a path nothing touches, so this is either '
                 . '"nobody is working on it" or "nobody an anonymous reader may see is", and nothing here separates '
                 . 'them. What is matched is the paths a change touches, so a fix for this file that landed '
@@ -780,7 +780,7 @@ final class GerritLookup extends ReadOnlyTool
      * An issue a change's trailers name, in the shape every issue reference
      * on this server has.
      *
-     * The trailer is what this one carries beyond it: Resolves: and Related:
+     * The trailer is what this one adds to it: Resolves: and Related:
      * are two claims — what the patch closes, and what it touches.
      *
      * @return array<string, array<string, mixed>>
@@ -790,7 +790,7 @@ final class GerritLookup extends ReadOnlyTool
         return Schema::issueReference(
             'The issue number; pass it to typo3_forge_lookup as issue to read it whole.',
             'Where the issue stands, which is the tracker\'s own state and not the state of this change.',
-        ) + ['trailer' => Schema::string('resolves where the message carries Resolves:, related where it carries Related:. The two are different claims: what the patch closes, and what it touches.')];
+        ) + ['trailer' => Schema::string('resolves where the message has Resolves:, related where it has Related:. The two are different claims: what the patch closes, and what it touches.')];
     }
 
     public static function answer(array $args): ToolResult
@@ -818,8 +818,8 @@ final class GerritLookup extends ReadOnlyTool
         }
 
         // Which of the six the caller passed. That decides the query, what a
-        // hit carries, and what an empty answer fails to separate. The words
-        // carry the search where the caller gave both, because their caveat is
+        // hit contains, and what an empty answer fails to separate. The words
+        // decide the search where the caller gave both, because their caveat is
         // the wider one.
         $direction = match (true) {
             $issue > 0 => 'issue',
@@ -853,7 +853,7 @@ final class GerritLookup extends ReadOnlyTool
         $source = $tracker->source();
 
         // The tracker answers only where the review server answered nothing for
-        // an issue. That is the one path where a second host buys an answer
+        // an issue. That is the one path where a second host gives an answer
         // instead of a hedge. It cost 0.12 seconds measured against
         // forge.typo3.org on 2026-08-07.
         $review = $direction === 'issue' && $answer['status'] === 'empty'
@@ -872,7 +872,7 @@ final class GerritLookup extends ReadOnlyTool
             'source' => $source,
             'query' => $answer['query'],
             'changes' => array_map(
-                static fn(array $entry): array => [...$entry, ...self::carried($entry, $files)],
+                static fn(array $entry): array => [...$entry, ...self::cutFiles($entry, $files)],
                 $answer['changes'],
             ),
             'backlog' => $direction === 'backlog' && isset($answer['read'], $answer['complete']) ? [
@@ -892,7 +892,7 @@ final class GerritLookup extends ReadOnlyTool
         if ($source === Forger::HOST && $direction === 'query') {
             $lines[] = 'Forger finds any of the words, with stems, and ranks by relevance. The review server finds every word.';
         }
-        $owed = [];
+        $due = [];
         if ($answer['status'] === 'unavailable') {
             $lines[] = 'Could not answer: ' . $data['unavailable']['reason'];
         } elseif ($answer['status'] === 'empty') {
@@ -922,7 +922,7 @@ final class GerritLookup extends ReadOnlyTool
             $touched = false;
             if ($direction === 'backlog') {
                 $lines = [...$lines, ...self::page($data['backlog'], count($answer['changes']), $reviewableBy)];
-                $owed = [self::AGE_IS_A_CANDIDATE, self::OPEN_THE_WORKFLOW];
+                $due = [self::AGE_IS_A_CANDIDATE, self::OPEN_THE_WORKFLOW];
             }
             foreach ($answer['changes'] as $entry) {
                 $lines[] = '';
@@ -956,7 +956,7 @@ final class GerritLookup extends ReadOnlyTool
                 $lines = [...$lines, ...self::releases($entry)];
                 foreach ($entry['labels'] ?? [] as $label) {
                     // Only where the voters came in. The paragraph this decides
-                    // is about a vote that is gone, and a state carries no
+                    // is about a vote that is gone, and a state has no
                     // voter for one to be gone from.
                     $voted = $voted || $label['votes'] !== null;
                     $lines[] = self::vote($label);
@@ -968,9 +968,9 @@ final class GerritLookup extends ReadOnlyTool
                 $commented = $commented || ($entry['comments'] ?? []) !== [];
                 $stacked = $stacked || ($entry['chain'] ?? []) !== [];
                 $tracked = $tracked || ($entry['issues'] ?? []) !== [];
-                $touched = $touched || (self::carried($entry, $files)['files'] ?? []) !== [];
+                $touched = $touched || (self::cutFiles($entry, $files)['files'] ?? []) !== [];
                 if (self::noIssueNamed($entry) !== [] && ($entry['issues'] ?? null) === []) {
-                    $owed[] = self::NO_ISSUE;
+                    $due[] = self::NO_ISSUE;
                 }
                 foreach ($entry['chain'] ?? [] as $related) {
                     $moved = $moved || self::behind($related);
@@ -991,7 +991,7 @@ final class GerritLookup extends ReadOnlyTool
             }
             if ($touched) {
                 $lines[] = '';
-                $lines[] = $owed[] = 'The paths above are what the current patch set touches, and they are the '
+                $lines[] = $due[] = 'The paths above are what the current patch set touches, and they are the '
                     . 'argument the work after this takes: `typo3_hint_lookup` for the conventions of each subsystem '
                     . 'in the list, `typo3_test_run_guide` for the suites that can fail on them. What is not here is '
                     . 'the diff — the hunks are what a fetch is for, and a shortlist is triaged without fetching '
@@ -999,7 +999,7 @@ final class GerritLookup extends ReadOnlyTool
             }
             if ($tracked) {
                 $lines[] = '';
-                $lines[] = $owed[] = 'The issues above are what the commit message names, and a status there is the '
+                $lines[] = $due[] = 'The issues above are what the commit message names, and a status there is the '
                     . 'issue\'s own rather than this change\'s. Pass one to `typo3_forge_lookup` as `issue` to read '
                     . 'it whole, which is where a maintainer said why something was closed or reassigned.';
             }
@@ -1015,14 +1015,14 @@ final class GerritLookup extends ReadOnlyTool
                 $lines[] = '';
                 $lines[] = 'A heading above is what its thread stands at: the `unresolved` flag on the last '
                     . 'comment in it, which is where Gerrit keeps a thread\'s state and what it counts beside the '
-                    . 'change. The flag on one comment is its own writer\'s, and the data half carries both. '
+                    . 'change. The flag on one comment is its own writer\'s, and the data half has both. '
                     . 'Neither is a judgement that a question was answered: a resolved thread can still contain one, '
-                    . 'and an unresolved thread can carry the reply that settled it. Which of them this review '
+                    . 'and an unresolved thread can contain the reply that settled it. Which of them this review '
                     . 'would otherwise make a second time is yours to read.';
             }
             if ($voted && $messages === 'none') {
                 $lines[] = '';
-                $lines[] = $owed[] = 'A vote a later patch set dropped is absent here rather than zero, and the copy '
+                $lines[] = $due[] = 'A vote a later patch set dropped is absent here rather than zero, and the copy '
                     . 'condition that dropped it is written in the review log alone — ask again with '
                     . '`messages: "people"` where a label stands at nothing and you need to know whether it '
                     . 'ever stood elsewhere.';
@@ -1031,20 +1031,20 @@ final class GerritLookup extends ReadOnlyTool
             // changes with one subject as a duplicate — `D-ANS-080`.
             if (count($ids) !== count(array_unique($ids))) {
                 $lines[] = '';
-                $lines[] = 'More than one change above carries the same Change-Id. That is what a backport keeps, '
+                $lines[] = 'More than one change above has the same Change-Id. That is what a backport keeps, '
                     . 'so they are one patch on the branches each of them names. Gerrit relates them by nothing '
                     . 'else, and the state of one says nothing about the state of the other.';
             }
             // What the trailer above is worth, before the lines it names meet
             // the ones that take a patch today.
             $lines = [...$lines, ...self::releaseClaim($answer['changes'])];
-            $owed = [...$owed, ...array_filter(self::releaseClaim($answer['changes']))];
+            $due = [...$due, ...array_filter(self::releaseClaim($answer['changes']))];
             if ($releaseLines['lines'] !== []) {
-                $owed[] = self::RELEASE_TRAILER;
+                $due[] = self::RELEASE_TRAILER;
             }
             // Printed where a change came back, because that is where a branch
             // has its name, the placement `D-ANS-104` asks for. A search that
-            // matched nothing named none, and the data half carries the list
+            // matched nothing named none, and the data half contains the list
             // either way.
             $lines = [...$lines, ...$releaseLines['lines']];
             // The one thing this answer knows and the checkout does not: which
@@ -1053,16 +1053,16 @@ final class GerritLookup extends ReadOnlyTool
             // there is one to make.
             if ($named) {
                 $lines[] = '';
-                $lines[] = $owed[] = 'Compare the commit with `git rev-parse HEAD` in the checkout. Where the two '
+                $lines[] = $due[] = 'Compare the commit with `git rev-parse HEAD` in the checkout. Where the two '
                     . 'differ, the checkout is not the revision under review, and a review says which of '
                     . 'the two it read.';
             }
-            // The remote stands in full because `origin` is the wrong one, and
+            // The text names the remote in full because `origin` is the wrong one, and
             // wrong in the way that reads as a change that does not exist.
             // `D-SKL-021` measured the fetch come back empty over the mirror.
             if ($fetchable) {
                 $lines[] = '';
-                $lines[] = $owed[] = 'The fetch goes to the review server rather than to `origin`: a core clone fetches '
+                $lines[] = $due[] = 'The fetch goes to the review server rather than to `origin`: a core clone fetches '
                     . 'from the GitHub mirror, where `refs/changes/…` does not exist. `git switch --detach '
                     . 'FETCH_HEAD` is what puts the checkout on the patch set afterwards.';
             }
@@ -1090,24 +1090,24 @@ final class GerritLookup extends ReadOnlyTool
         if ($workflow !== null) {
             $lines[] = '';
             $lines[] = $workflow;
-            $owed[] = substr($workflow, strpos($workflow, "\n") + 1);
+            $due[] = substr($workflow, strpos($workflow, "\n") + 1);
         }
 
-        return ToolResult::create(implode("\n", $lines), $data, array_values(array_unique($owed)));
+        return ToolResult::create(implode("\n", $lines), $data, array_values(array_unique($due)));
     }
 
     /**
      * One label, as a reviewer who picks the change up reads it: where it
      * stands and who put it there.
      *
-     * The state stands in words rather than in the submit rule's own, because
+     * The text gives the state in words rather than in the submit rule's own, because
      * the pair a caller acts on is `NEED` against `REJECT`. That is a change
      * that waits for a reviewer and a change somebody has already turned down.
      * "Not satisfied" was what this said for both of them. The voters follow
      * where they came in, which is a change read by name. A search asks for
      * none, and a list of zeros there would read as no votes at all.
      *
-     * The values carry their sign, because +1 and -1 are the vote and 1 is a
+     * The values keep their sign, because +1 and -1 are the vote and 1 is a
      * number. A label nobody has voted on still lists its reviewers at 0, which
      * is who got the question rather than who answered.
      *
@@ -1143,7 +1143,7 @@ final class GerritLookup extends ReadOnlyTool
      * What a page of the backlog is a page of, said before the rows.
      *
      * The size of the set leads, because a page read as the backlog is a triage
-     * that believes it has seen it. The tracker's enumeration owes the same
+     * that believes it has seen it. The tracker's enumeration needs the same
      * sentence and for the same reason. What follows it is the one thing the
      * order cannot supply. Of the five oldest open core changes measured on
      * 2026-08-25, three were over 250 lines and three no longer merged. So age
@@ -1178,7 +1178,7 @@ final class GerritLookup extends ReadOnlyTool
             $lines[] = 'That is the whole set on these filters.';
         }
         if ($reviewableBy !== '') {
-            // The trap the empty-answer caveat cannot carry: this filter fails
+            // The trap the empty-answer caveat cannot state: this filter fails
             // wide. A name the review server cannot place takes nothing out,
             // and the answer is then the backlog in the shape of a filtered
             // one, `D-ANS-109`.
@@ -1428,7 +1428,7 @@ final class GerritLookup extends ReadOnlyTool
         if ($entry['issues'] === null) {
             return $read
                 ? ['', 'The commit message of this change did not come back, so nothing here says which issues it '
-                    . 'names. The review page carries it.']
+                    . 'names. The review page shows it.']
                 : [];
         }
         if ($entry['issues'] === []) {
@@ -1453,7 +1453,7 @@ final class GerritLookup extends ReadOnlyTool
      *
      * Both halves were in the answer already and neither pointed at the other.
      * A session read the empty array as nothing to do and finished a patch that
-     * still carried `Resolves: #XXXXXX`. It committed past the hook with
+     * still contained `Resolves: #XXXXXX`. It committed past the hook with
      * `--no-verify` (`D-ANS-153`). A change its own subject marks as a draft
      * stays alone. Not ready is what a draft says, and the trailer is what a
      * merge asks for.
@@ -1475,7 +1475,7 @@ final class GerritLookup extends ReadOnlyTool
      * The commit message of the change, whole.
      *
      * One of the four things a review has to establish, and until now reachable
-     * only through a fetch of the patch set. The answer carried the subject and
+     * only through a fetch of the patch set. The answer gave the subject and
      * the reads taken off the message, and a caller with those cannot check a
      * trailer (`D-ANS-112`). Nothing prints where nothing came in. The issues
      * section below says that once, and a second sentence for one silence is
@@ -1495,7 +1495,7 @@ final class GerritLookup extends ReadOnlyTool
     }
 
     /**
-     * The most files a change carries before the list stops.
+     * The most files the list names before it stops.
      *
      * `D-ANS-112` measured the population it put the list on: a median of five
      * files and a ninetieth percentile of forty. So forty is where the ordinary
@@ -1507,7 +1507,7 @@ final class GerritLookup extends ReadOnlyTool
     /**
      * The file list as far as the caller asked for it, and the stat beside it.
      *
-     * Both halves carry the same cut. Claude Code hands the model the data half
+     * Both halves have the same cut. Claude Code gives the model the data half
      * alone (`D-ANS-162`), so a cut in the text alone cut nothing there. Change
      * 96543 came back with 2,621 paths, 558 KB of the 595 KB answer.
      *
@@ -1517,7 +1517,7 @@ final class GerritLookup extends ReadOnlyTool
      *     fileStat: array{count: int, areas: list<array{area: string, files: int}>}|null
      * }
      */
-    public static function carried(array $entry, string $want): array
+    public static function cutFiles(array $entry, string $want): array
     {
         if (!is_array($entry['files'] ?? null) || $want === 'none') {
             return ['files' => null, 'fileStat' => null];
@@ -1598,18 +1598,18 @@ final class GerritLookup extends ReadOnlyTool
         if ($entry['files'] === [] || $want === 'none') {
             return [];
         }
-        $carried = self::carried($entry, $want);
-        if ($carried['files'] === null) {
-            return self::fileStat($carried['fileStat']);
+        $cut = self::cutFiles($entry, $want);
+        if ($cut['files'] === null) {
+            return self::fileStat($cut['fileStat']);
         }
 
-        $lines = ['', sprintf('### Files (%d)', count($carried['files']))];
-        foreach ($carried['files'] as $file) {
+        $lines = ['', sprintf('### Files (%d)', count($cut['files']))];
+        foreach ($cut['files'] as $file) {
             $said = [$file['action'] . ' ' . $file['path']];
             if ($file['movedFrom'] !== null) {
                 $said[] = 'from ' . $file['movedFrom'];
             }
-            // A binary carries no line counts, and its two zeros in print would
+            // A binary has no line counts, and its two zeros in print would
             // say the file stayed untouched.
             $said[] = $file['binary']
                 ? 'binary'
@@ -1621,7 +1621,7 @@ final class GerritLookup extends ReadOnlyTool
     }
 
     /**
-     * That this patch set carries git conflict markers, beside the line a
+     * That this patch set contains git conflict markers, beside the line a
      * reader decides on.
      *
      * The fact the default answer hid. Change 95412 came through the web UI as
@@ -1643,7 +1643,7 @@ final class GerritLookup extends ReadOnlyTool
         $named = $entry['conflicts'] ?? null;
         if (!is_array($named)) {
             return $read
-                ? ['The review log of this change could not be read, and Gerrit reports a patch set carrying git '
+                ? ['The review log of this change could not be read, and Gerrit reports a patch set with git '
                     . 'conflict markers there and nowhere else — so nothing here says whether this one does.']
                 : [];
         }
@@ -1713,7 +1713,7 @@ final class GerritLookup extends ReadOnlyTool
     /**
      * What a `Releases:` trailer claims and what it does not settle.
      *
-     * Two claims stand in this answer, and a reader who takes the first for the
+     * This answer makes two claims, and a reader who takes the first for the
      * second reports a fix as released where nobody pushed it. A trailer says
      * where the author meant the patch to go, and a change on a branch is a
      * patch that is there (`D-ANS-073`, `D-ANS-106`). Printed once, and only
@@ -1738,7 +1738,7 @@ final class GerritLookup extends ReadOnlyTool
             . 'before it went to any of them. What was pushed is the changes above sharing a Change-Id, one per '
             . 'branch and each with a status of its own — so a branch the trailer names with no change targeting it '
             . 'is a backport nobody has pushed, and a merged change is on its branch whatever the trailer says. '
-            . 'Which release carries it is neither: that is the first release cut from the branch after the change '
+            . 'Which release contains it is neither: that is the first release cut from the branch after the change '
             . 'merged, which this server does not read.'];
     }
 
@@ -1747,7 +1747,7 @@ final class GerritLookup extends ReadOnlyTool
      * it has comments.
      *
      * One thread is one heading and the comments under it in the order of their
-     * arrival. The thread is what carries the state and what the review server
+     * arrival. The thread is what has the state and what the review server
      * counts (`D-ANS-111`). The read a session made for itself out of the flags
      * and the reply ids is the listing itself.
      *
@@ -1870,7 +1870,7 @@ final class GerritLookup extends ReadOnlyTool
     {
         return sprintf(
             '%d change%s the review server matched by its own change number rather than by its commit message %s '
-                . 'left out. The number a query carries is indexed both ways there, so a search for an issue '
+                . 'left out. The number in a query is indexed both ways there, so a search for an issue '
                 . 'answers with the change of the same number whatever it is about.',
             $dropped,
             $dropped === 1 ? '' : 's',

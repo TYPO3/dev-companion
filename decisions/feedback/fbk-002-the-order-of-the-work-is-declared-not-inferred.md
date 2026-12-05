@@ -46,7 +46,7 @@ question was whether to declare it or derive it.
   four files itself as before. Nothing in this repository can show that. A
   forward run happens in someone else's checkout, and a session here may not
   grade its own behaviour as evidence. What it rests on instead is that the
-  command is strictly cheaper than what it replaces and returns what the four
+  command is costs strictly less than what it replaces and returns what the four
   files would have.
 - That the line stays current because it is also what makes an item readable. It
   arrives with the item, and it names what the commit that finishes the item
@@ -66,19 +66,19 @@ question was whether to declare it or derive it.
 ## Since then
 
 The one line became a head of several, and the three kinds became two. A todo
-that recurs carries a cadence and a todo that does not is the queue. The file
-then became a directory, where the kind is what the todo sits in and the head
-carries the rest. The head is front matter since 2026-08-27. What **Decided**
-chose was the shape `requirements/` and `decisions/` had, and the head moved
-when they did, `D-DOC-062`. What this entry settled survived both, which is the
-point of the declaration: each was an edit rather than a rewrite. See
+that recurs has a cadence and a todo that does not is the queue. The file then
+became a directory, where the kind is what the todo sits in and the head has the
+rest. The head is front matter since 2026-08-27. What **Decided** chose was the
+shape `requirements/` and `decisions/` had, and the head moved when they did,
+`D-DOC-062`. What this entry settled survived both, which is the point of the
+declaration: each was an edit rather than a rewrite. See
 [`D-FBK-003`](fbk-003-a-session-is-handed-one-todo-not-the-file.md) and
 [`D-FBK-008`](fbk-008-one-todo-is-one-file-and-the-queue-is-in-the-names.md).
 
 ## Confirmed on 2026-08-02
 
 Neither **Wrong if** has happened, measured against a queue that had grown from
-six items to twenty-six. Every queued todo carries the line, so nothing had to
+six items to twenty-six. Every queued todo has the line, so nothing had to
 arrive after the fact. `bin/cli todo:check` reports a bad one rather than
 repairs it. It did that on the day for a `Serves:` that named a file where a
 directory belonged. The second was the one worth a measure. The shortest body in

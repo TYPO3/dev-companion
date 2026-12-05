@@ -40,7 +40,7 @@ final class ServiceLookup extends ReadOnlyTool
 
     public static function description(): string
     {
-        return 'Find what the dependency injection container of the TYPO3 installation you work in assembles. That is which class stands behind a service id or an interface, whether it is public, shared and autowired, and the tags it carries. It is what each of its constructor arguments gets: the service id that lands there, per position and after autowiring. Search by a part of the id or the class, or ask for one exact tag to enumerate what registers into an extension point. That is event.listener, fluid.viewhelper, typo3.singleton, and the tags a package declares itself. It answers what this installation resolved rather than what a Services.yaml says. So a decoration, an override or an alias shows up as the class the container injects. It instantiates nothing to answer.';
+        return 'Find what the dependency injection container of the TYPO3 installation you work in assembles. That is which class stands behind a service id or an interface, whether it is public, shared and autowired, and the tags it has. It is what each of its constructor arguments gets: the service id that lands there, per position and after autowiring. Search by a part of the id or the class, or ask for one exact tag to enumerate what registers into an extension point. That is event.listener, fluid.viewhelper, typo3.singleton, and the tags a package declares itself. It answers what this installation resolved rather than what a Services.yaml says. So a decoration, an override or an alias shows up as the class the container injects. It instantiates nothing to answer.';
     }
 
     public static function inputSchema(): array
@@ -60,7 +60,7 @@ final class ServiceLookup extends ReadOnlyTool
         return Schema::installationAnswer([
             'query' => Schema::nullableString('The part asked for, null where the call passed none.'),
             'tag' => Schema::nullableString('The tag asked for, null where none was.'),
-            'matchCount' => Schema::integer('Services that match before the limit. Zero is an answer: nothing this installation assembles carries that id, class or tag.'),
+            'matchCount' => Schema::integer('Services that match before the limit. Zero is an answer: nothing this installation assembles has that id, class or tag.'),
             'answeredBy' => Schema::answeredBy(self::answersFrom()),
             'definitionCount' => Schema::integer('Every service definition the container contains, which is what the match ran against.'),
             'aliasCount' => Schema::integer('The aliases beside them, which the match reads too.'),
@@ -74,7 +74,7 @@ final class ServiceLookup extends ReadOnlyTool
                 'autowired' => ['type' => 'boolean'],
                 'abstract' => ['type' => 'boolean'],
                 'synthetic' => ['type' => 'boolean', 'description' => 'True where the boot sets the instance into the container rather than the container builds it.'],
-                'tags' => Schema::listOf(Schema::string(), 'The tags it carries, which is what an extension point enumerates by.'),
+                'tags' => Schema::listOf(Schema::string(), 'The tags it has, which is what an extension point enumerates by.'),
                 'arguments' => Schema::listOf(Schema::object([
                     'position' => Schema::integer('The constructor position, counted from zero.'),
                     'resolves' => Schema::string('The service id it gets, or "value" where it gets a configured value instead of a service.'),

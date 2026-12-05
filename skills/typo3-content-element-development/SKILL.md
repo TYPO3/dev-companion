@@ -226,7 +226,7 @@ the preview, the icon or the badges on the record.
 
 **Where the layer this element needs has no harness, invoke
 `typo3-extension-testing` before you write the test.** Load the skill by name
-and work from it. Hand over the extension key, the target version, the layer the
+and work from it. Pass it the extension key, the target version, the layer the
 behaviour needs, and what you verified without it. This instruction stands
 apart, because agents overlooked the skill name at the end of a paragraph —
 `D-SKL-022`.
@@ -235,7 +235,7 @@ apart, because agents overlooked the skill name at the end of a paragraph —
 
 **When you have verified the element and something has to describe it, invoke
 `typo3-extension-documentation` first.** Do that before you edit a manual or a
-README. Hand over the extension key, the target version and the public behaviour
+README. Pass it the extension key, the target version and the public behaviour
 you verified. That skill chooses where the description goes.
 
 Commit with `typo3_commit_message_guide` and `workflow="project"`. It drafts the
@@ -262,8 +262,8 @@ answer too. Read the source after it.
 `typo3-extension-health` and work from its report.** A request about the package
 asks for that audit. A request about this element does not. Examples are "review
 it", "what else is wrong with it" and "is it ready". The request usually comes
-when the work here looks finished. Hand over the extension key, the target
-version and what this workflow verified.
+when the work here looks finished. Pass it the extension key, the target version
+and what this workflow verified.
 
 A question about this element is work for this skill, not an audit. Examples are
 "does the preview render", "is the inline relation right" and "why is the order
@@ -276,5 +276,5 @@ The other skills cover these:
 - manuals and READMEs: `typo3-extension-documentation`;
 - an audit of the whole package: `typo3-extension-health`.
 
-Do not edit the files of another skill's work. Hand over the extension key, the
+Do not edit the files of another skill's work. Pass on the extension key, the
 target version and the behaviour you already verified.

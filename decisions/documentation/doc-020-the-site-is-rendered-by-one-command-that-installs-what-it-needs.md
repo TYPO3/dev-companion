@@ -22,8 +22,8 @@ them. That is a sequence rather than a set of choices.
   `build/guides/vendor/bin/guides` at a path that does not exist, because git
   ignores `/build/guides/vendor`.
 - Not one of the six is optional and not one of the orders is free. The assets
-  carry a hash the layout reads with Twig's `source()` while it renders. The
-  last two write into a directory the renderer creates and sweeps.
+  have a hash the layout reads with Twig's `source()` while it renders. The last
+  two write into a directory the renderer creates and sweeps.
 - The three commands were three classes over 130 lines that between them called
   four `Site` methods, and each printed one line. Two of them existed because
   the renderer sits between them.
@@ -51,7 +51,7 @@ them. That is a sequence rather than a set of choices.
 - The directory it builds into is an argument, with what `guides.xml` names as
   the default. That is what lets the suite drive the whole command and write
   nothing into this checkout. It is the same argument `documentation:build`
-  carried, for the same reason.
+  made, for the same reason.
 
 ## Assumed
 

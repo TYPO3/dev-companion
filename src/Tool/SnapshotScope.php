@@ -74,7 +74,7 @@ final class SnapshotScope extends ReadOnlyTool
             $installed ? 'Installed component contract' : 'Catalog validity',
             $target === null
                 ? 'No target TYPO3 version was stated and none was found to read, so the whole catalog answers and '
-                    . 'every entry carries the versions it was verified on. Pass targetVersion to have the ones that '
+                    . 'every entry names the versions it was verified on. Pass targetVersion to have the ones that '
                     . 'were not verified there withheld.'
                 : ($installed
                     ? sprintf(

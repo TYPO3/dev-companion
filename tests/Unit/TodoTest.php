@@ -39,13 +39,13 @@ final class TodoTest extends TestCase
         self::assertNotSame([], $todos);
         foreach ($todos as $todo) {
             self::assertNotSame('', $todo['title'], $todo['path'] . ' opens with no heading');
-            self::assertSame([], $todo['strays'], $todo['path'] . ' carries keys that are no field of a todo');
+            self::assertSame([], $todo['strays'], $todo['path'] . ' has keys that are no field of a todo');
             self::assertContains($todo['kind'], ['queue', 'recurring', 'progress', 'waiting', 'reference'], $todo['path']);
         }
     }
 
     /**
-     * `bin/cli todo:next` performs the reads a session owes rather than names
+     * `bin/cli todo:next` performs the reads a session must make rather than names
      * them, so exactly one todo has to run each. None and the command drops
      * half its job without a word; two and it does it twice.
      */
@@ -109,7 +109,7 @@ final class TodoTest extends TestCase
     }
 
     /**
-     * Every card carries the step, so a sentence over the measure put each new
+     * Every card has the step, so a sentence over the measure put each new
      * card at the head of `bin/cli prose:check`.
      */
     #[Decision('D-FBK-040')]
@@ -123,7 +123,7 @@ final class TodoTest extends TestCase
 
     /**
      * What tells the two apart is the step, and the step is a constant. Every
-     * card carries the same sentence, because the judgement of one feedback is
+     * card has the same sentence, because the judgement of one feedback is
      * the same work whichever it is. A judgement is what replaces it. So a body
      * still equal to `Card::STEP` is a card nobody has judged. Beside a todo
      * that serves the same feedback it is the one to delete.
@@ -137,7 +137,7 @@ final class TodoTest extends TestCase
     #[Decision('D-FBK-040')]
     #[Requirement('R-FBK-014')]
     #[Test]
-    public function theCardAJudgementReplacedIsFoundByTheStepItStillCarries(): void
+    public function theCardAJudgementReplacedIsFoundByTheStepItStillHas(): void
     {
         $feedback = 'feedback/' . self::MARKER . '.md';
         $card = $this->queueATodo('low', '260802', $feedback, Card::STEP);
@@ -163,11 +163,11 @@ final class TodoTest extends TestCase
     /**
      * A cadence in days is what keeps five sessions in an afternoon from the
      * same question five times. It can only do that if the date it counts from
-     * is one PHP can read. A todo in the queue carries no cadence at all: what
+     * is one PHP can read. A todo in the queue has no cadence at all: what
      * comes round is never deleted, and the queue is what a commit empties.
      */
     #[Test]
-    public function whatRecursOnAClockCarriesADateItCanBeCountedFrom(): void
+    public function whatRecursOnAClockHasADateItCanBeCountedFrom(): void
     {
         foreach (Todo::items() as $item) {
             self::assertSame('', $item['every'], $item['path'] . ' is queued and recurs');
@@ -223,12 +223,12 @@ final class TodoTest extends TestCase
 
     /**
      * The five kinds a `serves:` key may name, each checked against the place
-     * that owns it rather than against a list kept in `Todo`. The pair that
+     * that names it rather than against a list kept in `Todo`. The pair that
      * matters is the id whose shape is right and whose entry is not there. A
      * session goes to read what the todo serves, and an id nothing answers to
      * is a read that does not happen and says nothing.
      *
-     * A decision is one of the five because the work it carries is a return to
+     * A decision is one of the five because the work it has is a return to
      * that entry's **Wrong if**. `decisions/` says only that somebody sorts the
      * pile — `D-DOC-036`.
      *
@@ -237,7 +237,7 @@ final class TodoTest extends TestCase
     #[Decision('D-DOC-036')]
     #[Test]
     #[DataProvider('whatATodoMayServe')]
-    public function whatATodoServesIsCheckedAgainstThePlaceThatOwnsIt(string $what, ?string $unreadable): void
+    public function whatATodoServesIsCheckedAgainstThePlaceThatNamesIt(string $what, ?string $unreadable): void
     {
         self::assertSame($unreadable, Todo::unreadable($what));
     }
@@ -276,7 +276,7 @@ final class TodoTest extends TestCase
      * The next session would queue it a second time.
      */
     #[Test]
-    public function whatWaitsCarriesTheQuestionItWaitsOn(): void
+    public function whatWaitsHasTheQuestionItWaitsOn(): void
     {
         $served = Todo::serves();
 
@@ -361,13 +361,13 @@ final class TodoTest extends TestCase
             "---\nserves: [todo/]\npriority: low\nwaitingOn: >\n  which of the two shapes is wanted.\n---\n\n"
             . '# ' . self::MARKER . "\n\n" . $queued['body'] . "\n",
         );
-        $carrying = $this->ownTodos(Todo::items())[0];
+        $withQuestion = $this->ownTodos(Todo::items())[0];
 
-        $parked = Todo::park($carrying);
+        $parked = Todo::park($withQuestion);
 
         self::assertSame('todo/waiting/' . basename($queued['path']), $parked, 'a parked todo keeps its id');
         $waiting = $this->ownTodos(Todo::waiting())[0];
-        self::assertSame('which of the two shapes is wanted.', $waiting['waitingOn'], 'the question is what the state carries');
+        self::assertSame('which of the two shapes is wanted.', $waiting['waitingOn'], 'the question is what the state names');
         self::assertSame($queued['body'], $waiting['body'], 'the step is what somebody else has to start from');
         self::assertSame($queued['priority'], $waiting['priority']);
         self::assertSame([], $this->ownTodos(Todo::items()), 'a todo blocked on a person is offered as ordinary work');
@@ -392,7 +392,7 @@ final class TodoTest extends TestCase
     public function aWorktreeStandingOnAClaimIsHandedThatClaim(): void
     {
         // The queue comes before the first read, so `claimed()` answers from
-        // this case's own rather than from whatever the checkout carries.
+        // this case's own rather than from whatever the checkout has.
         $this->ownQueue();
 
         Checkouts::useRunner($this->gitSaying("todo/nothing-derives-this\n"));
@@ -579,15 +579,15 @@ final class TodoTest extends TestCase
         self::assertStringContainsString(
             'Todo::PROCEDURE',
             (string) file_get_contents(Paths::root() . '/src/Upkeep/Command/TodoNext.php'),
-            '`bin/cli todo:next` hands over no todo with ' . Todo::PROCEDURE,
+            '`bin/cli todo:next` gives no todo with ' . Todo::PROCEDURE,
         );
     }
 
     /**
      * The same for the page that comes with a claim. `bin/cli todo:claim` moves
-     * files and names branches, which is the half this repository owns. The
+     * files and names branches, which is the half this repository writes. The
      * worktree, what a question that arrives mid-work leaves behind and who
-     * merges are not things a command can carry out. A claim taken without them
+     * merges are not things a command can perform. A claim taken without them
      * is a lock nobody knows how to release — `D-DOC-025`.
      */
     #[Decision('D-DOC-025')]
@@ -606,7 +606,7 @@ final class TodoTest extends TestCase
         self::assertStringContainsString(
             'Todo::PARALLEL',
             (string) file_get_contents(Paths::root() . '/src/Upkeep/Command/TodoClaim.php'),
-            '`bin/cli todo:claim` hands over no claim with ' . Todo::PARALLEL,
+            '`bin/cli todo:claim` gives no claim with ' . Todo::PARALLEL,
         );
     }
 }

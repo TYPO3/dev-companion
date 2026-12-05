@@ -13,7 +13,7 @@ observation that tell it apart from the feedback already in the directory.**
 
 A session files one feedback per subject and files them in one breath. So they
 open on the sentence that says which session this is. That sentence is longer
-than the 48 characters a name has room for. Seventeen feedback then carry the
+than the 48 characters a name has room for. Seventeen feedback then have the
 same name to the character and differ by their timestamp. That is the one thing
 about a feedback nobody looks for, while they are about seventeen different
 things.
@@ -25,6 +25,6 @@ series is the only one that cannot: nothing yet says it is a series.
 
 ## From
 
-25 of 56 open feedback on 2026-08-01 carried one of three names, 17 of them
+25 of 56 open feedback on 2026-08-01 had one of three names, 17 of them
 `debrief-of-the-typo3-14-testimonials-session`. The feedback recorded before
 that day got new names by the same rule.

@@ -16,7 +16,7 @@ use TYPO3\DevCompanion\Paths;
  * which tests would go red for one.
  *
  * A decision and a requirement are one question here, so they come as one list.
- * Where they differ is the corpus each sits in, which the answer carries.
+ * Where they differ is the corpus each sits in, which the answer names.
  */
 final class Entries
 {

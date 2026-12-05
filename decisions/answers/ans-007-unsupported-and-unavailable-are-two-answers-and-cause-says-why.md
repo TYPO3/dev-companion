@@ -9,9 +9,9 @@ coveredBy:
 
 # D-ANS-007 — `unsupported` and `unavailable` are two answers, and `cause` says why
 
-**`typo3_documentation_lookup` keeps `status`, and its `unavailable` object
-carries a `cause` — the same word the installation answer uses, with values of
-its own.**
+**`typo3_documentation_lookup` keeps `status`, and its `unavailable` object has
+a `cause` — the same word the installation answer uses, with values of its
+own.**
 
 Two tools said "this source could not be asked" in two vocabularies. The
 installation-backed eight said `unsupported` with a `cause`; the manual said
@@ -33,7 +33,7 @@ same case.
   covered both a release outside the covered versions and a docs.typo3.org that
   does not respond. The first is permanent, and a second ask changes nothing;
   the second is transient. That is the distinction `D-ANS-005` introduced
-  `cause` for on the other side, where prose carried it and only prose did.
+  `cause` for on the other side, where prose had it and only prose did.
 
 ## Decided
 
@@ -72,6 +72,6 @@ same case.
 The third source arrived and fits, which is the second **Wrong if** read the
 right way round. The two kinds that were not here on the entry's date answer in
 the shape the line predicts. They are reachable from anywhere or from nowhere,
-so they carry the status vocabulary and an unavailable object with a cause. None
+so they have the status vocabulary and an unavailable object with a cause. None
 of them took the value that says the server cannot ask a question from where it
 stands.

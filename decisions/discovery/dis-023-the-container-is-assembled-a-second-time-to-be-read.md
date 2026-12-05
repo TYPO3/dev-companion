@@ -5,7 +5,7 @@ date: 2026-09-01
 status: open
 coveredBy:
   - ServiceLookupTest::aContainerThatDoesNotAssembleIsTheAnswer
-  - ServiceLookupTest::anAliasCarriesTheClassBehindIt
+  - ServiceLookupTest::anAliasNamesTheClassBehindIt
 ---
 
 # D-DIS-023 — The container is assembled a second time to be read
@@ -30,12 +30,12 @@ behind an interface asks about exactly those.
   where the public path differs from the project path. Every active package's
   `Configuration/Services.*`, and the synthetic `_early.*` services with their
   aliases.
-- The early instances come back out of the live container, which carries them
+- The early instances come back out of the live container, which contains them
   under `_early.<id>`.
-- After compilation the definitions carry their arguments resolved, so the
-  answer for a constructor is the ids that really land in it. `PageRenderer`
-  comes back with `IconRegistry_decorated_1` at position 10, which is the
-  decoration no `Services.yaml` states.
+- After compilation the definitions have their arguments resolved, so the answer
+  for a constructor is the ids that really land in it. `PageRenderer` comes back
+  with `IconRegistry_decorated_1` at position 10, which is the decoration no
+  `Services.yaml` states.
 
 ## Decided
 
@@ -47,7 +47,7 @@ behind an interface asks about exactly those.
   container has, and a definition removed as unused is not a service a caller
   can ask for.
 - Asked for rather than read with everything else. It costs a second assembly,
-  and a caller who asked about an icon should not pay for it.
+  and a caller who asked about an icon should not wait for it.
 - Nothing is instantiated. The probe reads the builder and never calls `get()`,
   so no service constructor runs to answer a question about it.
 - `typo3_service_lookup` is exempt from the fixture root of `D-DOC-012`. A

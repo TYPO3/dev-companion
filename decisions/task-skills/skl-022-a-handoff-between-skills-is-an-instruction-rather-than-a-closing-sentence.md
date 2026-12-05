@@ -4,23 +4,23 @@ title: A handoff between skills is an instruction rather than a closing sentence
 date: 2026-08-07
 status: confirmed
 coveredBy:
-  - SkillTest::aSkillThatHandsOverSaysToInvokeTheSuccessor
+  - SkillTest::aSkillThatPassesOnSaysToInvokeTheSuccessor
 ---
 
 # D-SKL-022 — A handoff between skills is an instruction rather than a closing sentence
 
 **Three sessions crossed from one core workflow into the next and none of them
-opened the skill that owns the second. Two had read the sentence that names
+opened the skill that covers the second. Two had read the sentence that names
 it.**
 
 ## Evidence
 
-- `feedback/2026-08-07-065244`. `typo3-core-issue-triage` activated and carried
-  the verification. Its closing paragraph names `typo3-core-patch-development`,
-  says what crosses over, and the session states that it read it. The user then
-  asked for the patch. The session wrote it over roughly forty more turns and
-  never invoked the skill. It decided for itself the changelog obligation, the
-  suites and databases, the trailers, the release branches and the Gerrit hook.
+- `feedback/2026-08-07-065244`. `typo3-core-issue-triage` activated and ran the
+  verification. Its closing paragraph names `typo3-core-patch-development`, says
+  what crosses over, and the session states that it read it. The user then asked
+  for the patch. The session wrote it over roughly forty more turns and never
+  invoked the skill. It decided for itself the changelog obligation, the suites
+  and databases, the trailers, the release branches and the Gerrit hook.
 - `feedback/2026-08-07-132559`. `typo3-core-patch-review` activated and fitted.
   Its closing paragraph names `typo3-core-patch-development` and says a review
   does not change the patch. The user accepted the findings and asked for the
@@ -29,16 +29,15 @@ it.**
   moment at which anything marked the crossing.
 - `feedback/2026-08-07-130022` is the same failure from the other side. No skill
   activated at all for "bitte rebasen". `typo3-core-patch-checkout` covers it,
-  since its description carries "rebase it where the branch has moved under it".
-  But every noun around that phrase is about a change fetched from
-  review.typo3.org. The session read it as somebody else's patch and did not
-  open it, and on that description that read is correct.
+  since its description has "rebase it where the branch has moved under it". But
+  every noun around that phrase is about a change fetched from review.typo3.org.
+  The session read it as somebody else's patch and did not open it, and on that
+  description that read is correct.
 - The three are two different failures with one consequence. Two skills name
   their successor in prose that a model reads and does not act on. One skill's
   description does not describe the task that reached it.
 - `D-SKL-021` already settled that a triage and a fetch of a patch end before
-  somebody else's act. This is the crossing that follows, and nothing carries
-  it.
+  somebody else's act. This is the crossing that follows, and nothing covers it.
 
 ## Decided
 
@@ -53,7 +52,7 @@ it.**
 - `typo3-core-patch-checkout` is a description problem and not a handoff one.
   Whether it widens to cover a commit the session wrote itself, or
   `typo3-core-patch-development` gains the rebase-before-push step, is the
-  question the todo carries. The session offered both and this entry decides
+  question the todo has. The session offered both and this entry decides
   neither.
 - The cost is not hypothetical. What the first session improvised includes the
   changelog obligation, which it answered from its own knowledge. `D-ANS-061` is
@@ -132,7 +131,7 @@ completion and quoted its closing sentence that names three successors, and none
 of the three fired. No test written, three READMEs by hand, and ten defects the
 user listed himself. That is what the 2026-08-09 read got wrong. It counted
 `Activate <skill>` as already an act, so the requirement covered three core
-crossings and none of the extension ones. What the two that fired carry beside
+crossings and none of the extension ones. What the two that fired have beside
 the imperative is the moment. The sentence that failed names three successors,
 no moment, and sits where a session leaves a workflow. `D-SKL-053` is the
 judgement.
@@ -163,7 +162,7 @@ that match and opened none.
 A session met the crossing *into* the checkout skill three times and crossed it
 never. It had one of the other two core skills in hand for two of them. So the
 tool was in reach and what stayed shut was the third. Neither of the two tells a
-session to open it. One names it in a sentence about who owns what, the other
+session to open it. One names it in a sentence about who covers what, the other
 not at all. The session quotes that sentence as read and attributes it to the
 wrong skill.
 

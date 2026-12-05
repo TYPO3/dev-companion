@@ -28,7 +28,7 @@ final class PermalinkTest extends TestCase
      * The TCA reference at `main`, in the four objects the report's own
      * question turns on. The property it looked for, the label Sphinx generates
      * from that property's anchor, the section above it, and the page that
-     * carries all three.
+     * has all three.
      *
      * @var array<int, array{0: string, 1: string, 2: string}>
      */
@@ -117,7 +117,7 @@ final class PermalinkTest extends TestCase
         yield 'the changelog, which no package name reaches' => ['changelog', 'typo3/cms-core'];
         yield 'a system extension as its package' => ['typo3/cms-felogin', 'typo3/cms-felogin'];
         yield 'a system extension in the dashed spelling' => ['typo3-cms-felogin', 'typo3/cms-felogin'];
-        yield 'one whose key carries dashes of its own' => ['typo3-cms-fluid-styled-content', 'typo3/cms-fluid-styled-content'];
+        yield 'one whose key has dashes of its own' => ['typo3-cms-fluid-styled-content', 'typo3/cms-fluid-styled-content'];
         yield 'the theme the core ships' => ['typo3-theme-camino', 'typo3/theme-camino'];
         yield 'the same manual as the route reads it' => ['T3TCA', 'typo3/reference-tca'];
         yield 'somebody else\'s extension' => ['georgringer-news', null];
@@ -200,7 +200,7 @@ final class PermalinkTest extends TestCase
      */
     #[Decision('D-ANS-118')]
     #[Test]
-    public function aUrlThatIsGoneIsAnsweredWithTheNamesCarryingItsWords(): void
+    public function aUrlThatIsGoneIsAnsweredWithTheNamesContainingItsWords(): void
     {
         $answer = $this->lookup([], [
             'https://docs.typo3.org/m/typo3/reference-tca/11.5/en-us/Columns/Properties/OnChange.html',

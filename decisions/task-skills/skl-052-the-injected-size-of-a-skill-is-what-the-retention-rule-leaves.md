@@ -4,7 +4,7 @@ title: The injected size of a skill is what the retention rule leaves
 date: 2026-08-18
 status: open
 coveredBy:
-  - SkillTest::noSkillKeepsASecondCopyOfWhatAToolOwns
+  - SkillTest::noSkillKeepsASecondCopyOfWhatAToolCovers
 ---
 
 # D-SKL-052 — The injected size of a skill is what the retention rule leaves
@@ -12,9 +12,9 @@ coveredBy:
 **What keeps a workflow small is the rule that it retains no fact a tool
 answers. So a session measures the injected size rather than budgets it.**
 
-A session measured the two skills that carried its build and asked for a watch
-on the number. Somebody would watch a number and trade against it. What produced
-it is a rule, and a guard enforces that rule on two of the four kinds it names.
+A session measured the two skills that made its build and asked for a watch on
+the number. Somebody would watch a number and trade against it. What produced it
+is a rule, and a guard enforces that rule on two of the four kinds it names.
 
 ## Evidence
 
@@ -46,7 +46,7 @@ it is a rule, and a guard enforces that rule on two of the four kinds it names.
   assertion.
 - Two of the four have a shape a test can check a file against, and both already
   pass. No `SKILL.md` names an environment variable, and none names a package.
-  `typo3/testing-framework` and `typo3/coding-standards` stand in
+  `typo3/testing-framework` and `typo3/coding-standards` are in
   `typo3-extension-testing`'s references, which is where `writing-a-skill.rst`
   says a package name belongs. Nothing asserted either.
 
@@ -54,11 +54,11 @@ it is a rule, and a guard enforces that rule on two of the four kinds it names.
 
 - The keep-request gets its answer in the only form this repository has for one,
   and it sits on the property rather than on the sentence.
-  `SkillTest::noSkillKeepsASecondCopyOfWhatAToolOwns` now asserts that no
+  `SkillTest::noSkillKeepsASecondCopyOfWhatAToolCovers` now asserts that no
   `SKILL.md` names an environment variable or a package. It reads the body
   alone, because a reference is where either may stand once.
 - The other two kinds stay the author's. A layout key and a command option are
-  words with no shape. Two skills carry `--no-commit` and `--diff-filter`
+  words with no shape. Two skills have `--no-commit` and `--diff-filter`
   legitimately, since git releases on a cycle no tool here answers for.
 - This entry refuses the ask for a size number. Every one of the six edits above
   would have had to argue against a budget. Each of them answered a cost a
@@ -91,7 +91,7 @@ it is a rule, and a guard enforces that rule on two of the four kinds it names.
   of them would refuse a skill that names the one variable a reader exports
   before anything else works.
 - The drift arrives after all. A domain wide enough for its own skill folds into
-  one that exists, because a section is cheaper than a published file.
+  one that exists, because a section costs less than a published file.
   `D-SKL-050` is the counter-example today and one case is not the rule.
 
 ## Since then
@@ -106,4 +106,4 @@ A rule rather than the text blocks a move of a branch into a reference.
 with it takes a routed call out of `SKILL.md` and
 `SkillTest::everySkillRoutesThroughTheOwnersOfItsOwnFactsInOrder` fails. A move
 of that branch out and a run showed that. What somebody settles first is whether
-a routed call may stand in a reference.
+a routed call may be in a reference.

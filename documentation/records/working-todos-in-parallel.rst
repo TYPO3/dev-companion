@@ -5,13 +5,14 @@ Working several todos at once
 
 This page covers how several sessions work several todos at once. It says how
 each session gets different work, where each writes, and how its work comes
-back. One session still works one todo as :doc:`working-a-todo` describes, and that page applies here unchanged. Nothing on this page replaces the read, the
+back. One session still works one todo as :doc:`working-a-todo` describes, and
+that page applies here unchanged. Nothing on this page replaces the read, the
 research or the question that a todo needs.
 
-Parallel work is worth it where the queue contains work that does not overlap. That is
-most of what accumulates here: entries that each name a decision and touch
-different parts of the checkout. It does not pay for two todos about one file,
-and it does not pay for one todo.
+Parallel work is worth it where the queue contains work that does not overlap.
+That is most of what accumulates here: entries that each name a decision and
+touch different parts of the checkout. It is not worth it for two todos about
+one file, and it is not worth it for one todo.
 
 The steps at a glance:
 
@@ -82,7 +83,8 @@ answers the question from the worktrees that exist, and it cannot disagree with
 itself.
 
 **A todo's name is its id**, ``T-<yymmdd>-<hash>``. Every listing prints it, and
-every command takes it. The worktree is how this repository records a todo as in hand, and a caller does not need to know about it. So ``todo:home`` and
+every command takes it. The worktree is how this repository records a todo as in
+hand, and a caller does not need to know about it. So ``todo:home`` and
 ``todo:drop`` take the id. They also accept the directory name of the worktree,
 because it is there.
 
@@ -110,15 +112,15 @@ branch.
 A session may have worked a todo before, and the branch that todo derives may
 still exist. The command then does not claim that todo. It names the branch that
 a session left the todo on, and neither reuses nor deletes it, because that
-branch still contains the finished half. A worktree that quietly attaches to an old
-branch is the one failure here that looks like success.
+branch still contains the finished half. A worktree that quietly attaches to an
+old branch is the one failure here that looks like success.
 
 The command also prints an overlap, in the three ways two claims can overlap.
 Nothing here knows which lines a step will touch. So the command warns about all
 three before the worktrees exist, and refuses none:
 
 * Two claims that **answer for** one entry are two sessions that edit one file.
-  One of them is cheaper to take than both are to merge.
+  To take one of them costs less than to merge both.
 
 * Two claims that **name** one class are the same case, one step less certain. A
   todo says where it is about to work: as a path, as ``Class::method()``, or as
@@ -267,9 +269,9 @@ The claim comes with them attached. Each rule gives its reason:
 
   ``todo:home`` runs both commands in the worktree once the rebase has made them
   right. It amends what they wrote onto the branch's own commit. Nothing in
-  ``composer ci`` checks the listing, on purpose. A suite that checked the listing
-  would fail every branch that adds an entry, on the one line the branch may not
-  touch (``D-FBK-011``).
+  ``composer ci`` checks the listing, on purpose. A suite that checked the
+  listing would fail every branch that adds an entry, on the one line the branch
+  may not touch (``D-FBK-011``).
 
 * **Rewrap what this branch changed, and leave the corpus to the checkout.** A
   card that another claim deletes is a conflict, whichever side rewrapped it.
@@ -445,7 +447,7 @@ Once the first branch is on ``main``, ``composer ci`` in the second branch fails
 on *two decision files claim the same id*. That is the rebase at its job. The
 failure names both files and the renumber command, so read it where it lands
 rather than here. Renumber the later one, fix what names it, and amend; the
-check goes quiet. Whichever branch merged first keeps the number. So the order
+check then passes. Whichever branch merged first keeps the number. So the order
 in which the work came home decides it, not an arbiter.
 
 **The renumber is what is dangerous, not the collision.** Four runs of ten
@@ -479,7 +481,7 @@ not one that nothing mentioned —
 with a ``>>>>>>>`` left in it parses, lints, and passes every test that does not
 happen to read it. The run of 2026-08-02 put one into a decision.
 ``composer ci`` went green over it, in a commit whose diff looked deliberate.
-``StructureTest::noFileCarriesAConflictMarker`` reads every file this repository
+``StructureTest::noFileHasAConflictMarker`` reads every file this repository
 keeps. So the suite the branch already runs after its rebase now finds the
 marker.
 
@@ -489,8 +491,9 @@ comes from the judgement, not from a file before it. Two of the ten judged
 different feedback into the same ``D-SKL-001``, and the rebase showed that as a
 conflict in the file.
 
-Usually both paragraphs belong. Each is an account of one read, which is what a **Since then** contains. So resolve the conflict with a heading for each, not with
-a choice between them.
+Usually both paragraphs belong. Each is an account of one read, which is what a
+**Since then** contains. So resolve the conflict with a heading for each, not
+with a choice between them.
 
 **A todo with a question parks here**, and it is the one thing the session could
 not do itself. The session ended on the question and left the todo in the queue,

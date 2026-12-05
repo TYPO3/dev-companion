@@ -48,7 +48,7 @@ final class ReferenceList extends ReadOnlyTool
     public static function outputSchema(): array
     {
         return Schema::object([
-            'targetVersion' => Schema::nullable(['type' => 'integer', 'description' => 'The TYPO3 major the list is for, stated by the caller or read from the installation. Null means every covered version is in it and each entry carries its own range.']),
+            'targetVersion' => Schema::nullable(['type' => 'integer', 'description' => 'The TYPO3 major the list is for, stated by the caller or read from the installation. Null means every covered version is in it and each entry states its own range.']),
             'matchCount' => Schema::integer('How many worked examples exist on the version asked about.'),
             'references' => Schema::listOf(Schema::object([
                 'id' => Schema::string('Stable identifier of the example.'),
@@ -97,7 +97,7 @@ final class ReferenceList extends ReadOnlyTool
             }
         }
 
-        $owed = array_filter(array_column($entries, 'hint'), static fn(?string $hint): bool => $hint !== null) === []
+        $due = array_filter(array_column($entries, 'hint'), static fn(?string $hint): bool => $hint !== null) === []
             ? []
             : ['Where an entry names a hint, typo3_hint_lookup with that id answers the conventions it demonstrates.'];
 
@@ -116,6 +116,6 @@ final class ReferenceList extends ReadOnlyTool
                 'existsOn' => Versions::label($entry['since'], $entry['until']),
             ], $entries),
             'coveredVersions' => Versions::majors(),
-        ], $owed);
+        ], $due);
     }
 }

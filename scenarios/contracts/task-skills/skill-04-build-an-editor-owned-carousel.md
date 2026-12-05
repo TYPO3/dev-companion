@@ -3,7 +3,7 @@
 **Environment:** `E-SITE`, in the project's site package · **Contract:** `met`
 **Tested by:**
 `SkillTest::everySkillRoutesThroughTheOwnersOfItsOwnFactsInOrder`,
-`HintsTest::aRepeatableContentElementIsRoutedThroughWhatItOwns`,
+`HintsTest::aRepeatableContentElementIsRoutedThroughWhatItHas`,
 `SkillTest::judgmentHeavySkillsKeepTheirChecklistBesideThem`
 
 > Add a hero carousel content element whose slides editors can create, order,

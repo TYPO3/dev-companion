@@ -43,10 +43,10 @@ measure at all, so it grew into the sentence below it.
   The 23 that join two claims and stay short stay as they are. "Every stage is a
   directory, and closing is none" is one thought with its consequence. A cut
   would lose the point rather than a repetition.
-- The 153 that run long and join nothing are the report's to carry. A cut to one
-  is a judgement about which words earn their place. A sweep would take the half
-  that tells them apart off the family of entries titled "… is a gap this server
-  owns".
+- The 153 that run long and join nothing are the report's to name. A cut to one
+  is a judgement about which words justify their place. A sweep would take the
+  half that tells them apart off the family of entries titled "… is a gap this
+  server owns".
 - File names stay as they are. A slug is a name rather than a claim about today.
   A rename of 69 files would rewrite every link that names one for nothing a
   reader gains.
@@ -66,7 +66,7 @@ measure at all, so it grew into the sentence below it.
   Then a report is not enough for a title either. The measure needs a place in
   the work rather than a line in a check. That is the same failure `D-DOC-002`
   names for the sentence count.
-- A cut title turns out to have carried the half a listing exists for, and
+- A cut title turns out to have contained the half a listing exists for, and
   somebody has to open the entry to tell two apart. `D-ANS-045` shrank into
   `R-ANS-020`'s title on the first pass and got another, so the failure has
   already happened once.
@@ -85,5 +85,5 @@ assumed.
 
 The family left to the report got new titles on the other half of the rule
 (`D-DOC-056`): 38 titles got longer. The trade this entry did not price is that
-the half that tells them apart stayed verbatim. So what the extra words buy is a
-listing that reads as one kind of entry.
+the half that tells them apart stayed verbatim. So what the extra words give is
+a listing that reads as one kind of entry.

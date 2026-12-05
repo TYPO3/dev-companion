@@ -4,19 +4,19 @@ title: A change answer establishes the patch without a fetch
 date: 2026-08-26
 status: open
 coveredBy:
-  - GerritTest::aChangeReadByNameCarriesThePathsItsPatchSetTouches
+  - GerritTest::aChangeReadByNameHasThePathsItsPatchSetTouches
   - GerritTest::aFileWithNoLinesToCountSaysWhyItHasNone
   - GerritTest::aMovedFileNamesThePathItCameFrom
   - GerritTest::pathsNobodyAskedForAreNotPathsThatCouldNotBeRead
   - GerritTest::theCommitMessageIsReadByBothFormsAndHandedBackByAChangeReadByName
-  - GerritTest::theTextHalfCarriesTheCommitMessageWhole
+  - GerritTest::theTextHalfHasTheCommitMessageWhole
   - GerritTest::theTextHalfNamesEveryPathAndWhatThePatchDoesToIt
 ---
 
 # D-ANS-112 — A change answer establishes the patch without a fetch
 
 **`typo3_gerrit_lookup` answers the paths a patch set touches and the commit
-message it carries. So a session establishes a change with nothing on disk.**
+message it has. So a session establishes a change with nothing on disk.**
 
 The answer says how to fetch a patch set and nothing about what is in one. So
 the ref is the only route this server offers to either fact. A session on a
@@ -38,7 +38,7 @@ checkout.
   number, changeId, subject, status, branch, patchSet, commit, project, updated,
   created, insertions, deletions and mergeable. It answers url, fetch, labels,
   commentCount, unresolvedCommentCount, comments, chain, issues, releases and
-  messages. It names no file and carries no commit message, and `+47 -48` is the
+  messages. It names no file and has no commit message, and `+47 -48` is the
   whole of what it says about the diff.
 - The tool fetches the message already and drops it on purpose. Both queries
   that read it ask for `o=CURRENT_COMMIT`. `Gerrit::changesForIssue()` and
@@ -55,8 +55,8 @@ checkout.
 
 ## Decided
 
-- Taken on, step 1b, an absent shape. Not 2, because no answer carries the paths
-  and there is nothing to move. Not 4, because no wording could tell a review to
+- Taken on, step 1b, an absent shape. Not 2, because no answer has the paths and
+  there is nothing to move. Not 4, because no wording could tell a review to
   work from the API while the API answer withholds what the review has to
   establish.
 - `files` is the paths the current patch set touches, which is Gerrit's
@@ -69,10 +69,10 @@ checkout.
   That is the line the session that reported it drew itself.
 - Both fields go on a change read by name, where the votes and the comments
   already are —
-  [`D-ANS-079`](ans-079-a-change-answer-carries-its-votes-and-its-comments.md).
+  [`D-ANS-079`](ans-079-a-change-answer-has-its-votes-and-its-comments.md).
   A search answers up to 25 changes and asks whether a patch exists at all,
   which no file list changes.
-- [`D-ANS-068`](ans-068-a-change-answer-carries-the-ref-that-fetches-the-patch-set.md)
+- [`D-ANS-068`](ans-068-a-change-answer-has-the-ref-that-fetches-the-patch-set.md)
   stands. The ref is still the answer where a session needs a checkout. It was
   the whole answer only because nothing beside it said what the patch was.
 - Queued rather than built in this run. It changes `src/` and a declared output
@@ -81,7 +81,7 @@ checkout.
   leaves on the far side of the line whatever evidence the judging run has.
 - No test checks it yet, so `coveredBy` is empty until the change lands with the
   tests that read the two fields.
-- The card carries `normal`. Two sessions from different task shapes reached the
+- The card has `normal`. Two sessions from different task shapes reached the
   same endpoints by hand, and one of them cost its user the session.
 
 ## Assumed
@@ -107,8 +107,7 @@ checkout.
 
 Built on 2026-08-26 for a change read by name, and null everywhere else. The key
 is present and null rather than absent. A caller that branches on whether a key
-is there cannot tell an answer that read nothing from a server that carries
-nothing.
+is there cannot tell an answer that read nothing from a server that has nothing.
 
 Both **Assumed** were measured. The option serves the list over the same
 anonymous path, and the weight comes off the population rather than off one

@@ -7,7 +7,7 @@ namespace TYPO3\DevCompanion\Tests\Support;
 /**
  * The requirement a test names, written where the test is.
  *
- * The same tie `Decision` carries, for the corpus that says what must be true.
+ * The same tie `Decision` has, for the corpus that says what must be true.
  * `bin/cli requirements:cover` writes the entry's `testedBy` from these, so a
  * renamed test rewrites the entry rather than orphans a name in it.
  *

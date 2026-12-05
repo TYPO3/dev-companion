@@ -46,8 +46,8 @@ from three task shapes took the exemption and reported nothing.
   the patch rather than steps of the order.
 - **What checks it today is blind to where it stands.**
   `SkillTest::theDeprecationSweepIsSkippedWhereNoTypo3ApiIsTouched` asserts the
-  sentence is somewhere in `skills/base.md`, and `R-SKL-005` carries it inside
-  its paragraph about the sweep. A move leaves both green.
+  sentence is somewhere in `skills/base.md`, and `R-SKL-005` has it inside its
+  paragraph about the sweep. A move leaves both green.
 - **The exemption itself worked.** The session read the property, applied it to
   a shape the examples do not name and got the right answer. That meets
   `D-SKL-037`'s first **Assumed** on a third shape. What failed is the reporting
@@ -65,16 +65,16 @@ from three task shapes took the exemption and reported nothing.
   "buried below the part that answers the common case" as step 4's own evidence.
 - **Queued rather than closed on the spot.** `skills/base.md` goes into somebody
   else's project as `references/base.md`, where the next release of this server
-  does not correct a wrong sentence. `R-SKL-005` and `SkillTest` carry the same
+  does not correct a wrong sentence. `R-SKL-005` and `SkillTest` have the same
   wording.
 - **It stays written once, in the base.** `R-SKL-005` already says a skill
   states what it adds to the order and never a second copy of it. The place the
   caller is when it takes the exemption is the end of the order rather than the
   middle of one step.
 - **Rejected: the feedback's own suggestion**, a clause in each task skill's
-  *Report* section. Every published skill carries the base, and nobody can
-  correct any of those copies. That is why `D-SKL-037` rejected a review-shaped
-  sweep in the review skill.
+  *Report* section. Every published skill has the base, and nobody can correct
+  any of those copies. That is why `D-SKL-037` rejected a review-shaped sweep in
+  the review skill.
 - **Rejected: the gate `D-SKL-049` weighs as its place.** That entry recommends
   a wait because nobody could attribute a fourth intervention against three
   unmet corrections afterwards. This is one obligation that exists, moved to
@@ -85,7 +85,7 @@ from three task shapes took the exemption and reported nothing.
 - **The priority is `normal`**, set by three sessions from three task shapes,
   and by a change that is one paragraph in one file.
 - **The wording is not written here**, and neither is what becomes of the two
-  statements now standing in steps 2 and 5. Both are the todo's first question.
+  statements that are now in steps 2 and 5. Both are the todo's first question.
 
 ## Assumed
 
@@ -134,7 +134,7 @@ passed
 ([`feedback/2026-10-21-154706-breakdown`](../../feedback/archive/2026-10-21-154706-breakdown-with-fuzzy-category-found-the-hidden.md)).
 Both read the sentence at the end of the order. The maintainer chose a one-line
 form in the skills on 2026-10-21. `typo3-core-issue-triage` and
-`typo3-core-patch-checkout` now carry
+`typo3-core-patch-checkout` now have
 `Not reached: <step> — <what stood in for it>` where they write the report. The
 base keeps the obligation once.
 
@@ -142,9 +142,9 @@ base keeps the obligation once.
 
 A core review that crossed into a patch on 2026-10-26 named no skipped step in
 its report and pushed first. That is the third sighting, from the two skills the
-form did not reach yet. `typo3-core-patch-review` now carries the form in its
-*Report* section, and `typo3-core-patch-development` carries it before it asks
-for the push. `D-SKL-072` gives the account.
+form did not reach yet. `typo3-core-patch-review` now has the form in its
+*Report* section, and `typo3-core-patch-development` has it before it asks for
+the push. `D-SKL-072` gives the account.
 
 On 2026-11-27 the form became `Not reached: <step> — <why>` in every skill that
-carries it. The base now asks for the reason in the same words (`D-SKL-112`).
+has it. The base now asks for the reason in the same words (`D-SKL-112`).

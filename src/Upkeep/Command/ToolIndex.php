@@ -18,8 +18,8 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  * the server was a list of names in the readme. The fields a tool answers with
  * stood nowhere at all.
  *
- * What a tool answered is not rewritten. It carries over from the page as it
- * stands, because `tools:record` is the only thing that can produce it.
+ * What a tool answered is not rewritten. It stays as the page
+ * has it, because `tools:record` is the only thing that can produce it.
  */
 #[AsCommand(
     name: 'tools:index',

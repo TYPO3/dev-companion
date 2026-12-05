@@ -16,7 +16,7 @@
 - The canonical document URL, document identifier, version and section for every
   result, so the agent can read the source before it changes code.
 - Curated conventions alongside the documentation where they add a rule the
-  reference does not carry.
+  reference does not contain.
 
 **What has to come out of it**
 

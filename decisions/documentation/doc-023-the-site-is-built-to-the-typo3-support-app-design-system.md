@@ -23,10 +23,10 @@ product's own.
   a mint accent, then matte with a burnt orange. Each time with a contrast
   measure, and the choice itself rested on nobody.
 - The design system is a design-system project on claude.ai/design, read with
-  `DesignSync`. It carries six token files, 33 icons from `TYPO3/TYPO3.Icons`
-  under the core's own identifiers, and two vendored families. Also a component
-  layer, and build rules whose first line describes this server.
-- The site broke four of its rules. The search dialog carried a shadow, and the
+  `DesignSync`. It has six token files, 33 icons from `TYPO3/TYPO3.Icons` under
+  the core's own identifiers, and two vendored families. Also a component layer,
+  and build rules whose first line describes this server.
+- The site broke four of its rules. The search dialog had a shadow, and the
   magnifier came from here rather than from the set. The accent was a colour
   this repository picked, and the two families were absent.
 - The system's own answer to light and dark is what this site already had, one
@@ -44,7 +44,7 @@ product's own.
   that differs from the system's is the one thing that directory exists to
   prevent, and `theThemeWritesNoColourOfItsOwn` checks `site.css` against their
   names. That check went with the file it read; the **Revoked on** section below
-  says what stands in its place.
+  says what is in its place.
 - The icons are copies, not drawings. The system contributes an absent icon
   upstream rather than invents one locally, and the identifiers are the core's
   own, the same strings `typo3_icon_lookup` returns.
@@ -62,12 +62,12 @@ product's own.
   page. A reader who arrives with a cold cache reads it in the fallback, and
   every page after it sets in the face.
 - A drawing is not prose. The renderer wraps a lone image in a paragraph, and
-  the paragraph carries the 66ch measure. So a 1200px drawing arrived at 556px,
-  0.46 of its drawn size, and its 13px floor at 6px on the screen. It takes the
+  the paragraph has the 66ch measure. So a 1200px drawing arrived at 556px, 0.46
+  of its drawn size, and its 13px floor at 6px on the screen. It takes the
   column now, 0.67, and the lightbox is where a reader sees it at size.
 - The accent marks the current page in the rail and the pipe in the wordmark,
   and nothing else. The system's third place — the shell prompt — has no markup
-  here, because a fenced block is one string the renderer hands over.
+  here, because a fenced block is one string the renderer passes on.
 - The chosen hit in the search is the quiet accent surface rather than the
   accent. That is the system's treatment for a selected row and keeps the filled
   accent to one meaning on the page.
@@ -76,12 +76,12 @@ product's own.
 - The mode switch is the system's two segments, so the three-state button
   `D-DOC-022` decided is gone.
 - The drawings are the system's three where it has one, and the other eight move
-  onto its palette. The category colours they carried, a blue stroke, a green
-  one, become hairlines. The system's diagram vocabulary is neutral nodes, one
+  onto its palette. The category colours they had, a blue stroke, a green one,
+  become hairlines. The system's diagram vocabulary is neutral nodes, one
   orange, and status colour only where the drawing is about status.
 - Every drawing ships twice and the dark file is a straight token swap of the
   light one. Which one shows is the script's decision rather than a `<picture>`
-  query. A `media` query reads the machine, and this page can stand in the other
+  query. A `media` query reads the machine, and this page can be in the other
   mode against it. Site::publishDrawings() puts the twin nobody named beside the
   one a page did.
 - A drawing goes inline into the page rather than as a link. An `<img>` is a
@@ -126,7 +126,7 @@ than forbids:
   host, so the local preview shows exactly that and says nothing about the
   deploy.
 - The accent appears somewhere that is not the current page or the pipe.
-- A drawing loses what its colours carried. Eight of them grouped by hue and now
+- A drawing loses what its colours meant. Eight of them grouped by hue and now
   group by position and label alone. That is the system's own vocabulary and is
   also the change most likely to have taken meaning out.
 - A reader takes the mark or the signet as TYPO3's endorsement of this package.

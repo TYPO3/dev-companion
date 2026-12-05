@@ -13,7 +13,7 @@ coveredBy:
 where the caller stands, rather than only in the prose above the list.**
 
 The prose has said it since 2026-08-04 and a session read past it, because the
-half it read was the payload. What the payload carries is the command as the
+half it read was the payload. What the payload has is the command as the
 manifest declares it, and the environment as a separate object.
 
 ## Evidence
@@ -51,9 +51,9 @@ manifest declares it, and the environment as a separate object.
   are the two forms the prose already names.
 - **Queued.** It is a tool's declared schema, which the ladder keeps off the
   spot whatever the judgement run has.
-- **The prose stays.** It carries why, and the field carries what to run. A
-  field that replaced the sentence would leave the caller who runs it on the
-  host with no reason for the failure.
+- **The prose stays.** It has why, and the field has what to run. A field that
+  replaced the sentence would leave the caller who runs it on the host with no
+  reason for the failure.
 - **The report's second half is a separate step**, and it is a read rather than
   a shape. That is whether `ddev composer <script>` passes the stdout of a tool
   the script wraps. Nothing here can establish it, because it needs a DDEV
@@ -70,10 +70,10 @@ manifest declares it, and the environment as a separate object.
 
 - A repository declares a command that has to run on the host, one that calls
   `ddev` itself, or a git hook. The field's prefix turns it into something that
-  cannot work. Then the composition needs a condition, and the sentence carried
-  that ambiguity because it was a sentence.
-- A report shows a client that acts on the prose, which would say the field pays
-  for what already arrived.
+  cannot work. Then the composition needs a condition, and the sentence had that
+  ambiguity because it was a sentence.
+- A report shows a client that acts on the prose, which would say the field
+  costs more than it gives.
 
 ## Since then
 

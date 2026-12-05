@@ -13,18 +13,18 @@ testedBy:
 
 **Where `typo3_commit_message_guide` checks a core message with no `[!!!]` and
 no `isBreaking`, the checks say the classification is an assumption, not a
-check.** `isDeprecation` is the same field and owes the same sentence.
+check.** `isDeprecation` is the same field and needs the same sentence.
 
 The guide cannot derive either one. Both are inputs and the tool never sees the
 diff. That limit is not the defect. The defect is that the answer does not state
 it. So a caller who has not yet classified the change reads a scoped result as a
 clearance. That caller is the one most likely to ask.
 
-A subject that already carries `[!!!]` needs nothing said. The caller has
-answered, and the changelog and release-target checks fire on it today. So has a
-caller who passed `isBreaking` themselves, whichever value. That is why the
-field goes through as `null` where nobody supplied it rather than as `false`. It
-is why the input schema no longer declares `false` as its default.
+A subject that already has `[!!!]` needs nothing said. The caller has answered,
+and the changelog and release-target checks fire on it today. So has a caller
+who passed `isBreaking` themselves, whichever value. That is why the field goes
+through as `null` where nobody supplied it rather than as `false`. It is why the
+input schema no longer declares `false` as its default.
 
 ## From
 

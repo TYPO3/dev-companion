@@ -19,7 +19,7 @@ that phrase.**
 The gate asks the query where the work belongs, which is what a task description
 says and the opposite of what a symptom says. A phrase somebody curated is the
 query they wrote it for, so it crosses. The claim check keeps it to the measured
-case, because a phrase the selected layers carry themselves is one they can
+case, because a phrase the selected layers have themselves is one they can
 answer.
 
 ## Evidence
@@ -42,13 +42,13 @@ answer.
   anywhere, and the sweep's two negative controls still return nothing.
 - The comparison takes a phrase by its terms rather than as written, or two
   hints that claim one phrase in different word forms claim two.
-  `javascript-unit-tests` carries "unit test" and `unit-test-doubles` carries
-  "unit tests", and the `.ts` path failure came back through that gap.
+  `javascript-unit-tests` has "unit test" and `unit-test-doubles` has "unit
+  tests", and the `.ts` path failure came back through that gap.
 
 ## Decided
 
-- Only the task text opens the gate. A path carries its domain in its extension,
-  so a pattern that matches one says nothing the gate did not already have.
+- Only the task text opens the gate. A path has its domain in its extension, so
+  a pattern that matches one says nothing the gate did not already have.
   `R-ANS-026` is the requirement that a path decides the subsystem.
 - Only a phrase of several words. A one-word pattern is what a hint files under
   rather than a wording somebody anticipated, and the domain gate exists to
@@ -60,8 +60,8 @@ answer.
   that a symptom is a query it takes. That is what makes a caller in a debug
   session try it at all.
 - Rejected: a gate open only where the paths say nothing. It keeps `D-KNW-067`
-  as well. It costs the caller who stands in the file the symptom showed in,
-  which is the caller this is for.
+  as well. It costs the caller who is in the file the symptom showed in, which
+  is the caller this is for.
 
 ## Assumed
 

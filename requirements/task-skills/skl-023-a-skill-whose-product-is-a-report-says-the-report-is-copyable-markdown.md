@@ -14,13 +14,13 @@ can copy, and that the answer is where it goes.**
 
 The report exists to move, into a change, an issue, a ticket or a chat, and
 rendered output is what does not survive that. The skill is also what makes the
-report long. A section that specifies severity bands, what each finding owes and
-the surfaces it closes on cannot produce four lines. Length is why the form
-matters at all.
+report long. A section that specifies severity bands, what each finding must
+state and the surfaces it closes on cannot produce four lines. Length is why the
+form matters at all.
 
-The report stands in one fenced block with a fence of four backticks. A client
-that renders the answer copies the rendered text, and the fence keeps the
-source. Four backticks leave a code block inside the report inside the fence.
+The report is in one fenced block with a fence of four backticks. A client that
+renders the answer copies the rendered text, and the fence keeps the source.
+Four backticks leave a code block inside the report inside the fence.
 
 A path is what the caller asks for rather than what the skill prescribes, so
 nothing has to decide a file name or a directory. Where the caller asks for one,

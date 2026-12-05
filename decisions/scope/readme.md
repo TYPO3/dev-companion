@@ -7,14 +7,14 @@ above it.
 See [the decisions readme](../readme.md) for how a session writes an entry and when it adds one.
 
 - [`D-SCO-018`][D-SCO-018] — A patch from review is core work · 2026-11-27
-- [`D-SCO-017`][D-SCO-017] — The root manifest belongs to the repository the session stands in · 2026-10-28
+- [`D-SCO-017`][D-SCO-017] — The root manifest belongs to the repository the session is in · 2026-10-28
 - [`D-SCO-015`][D-SCO-015] — An intent's routing line names the core artifact it needs · 2026-08-28
 - [`D-SCO-016`][D-SCO-016] — A path placed outside the core decides a call nothing places in it · 2026-08-28
-- [`D-SCO-013`][D-SCO-013] — A declared command carries the interpreter it runs on · 2026-08-19
+- [`D-SCO-013`][D-SCO-013] — A declared command names the interpreter it runs on · 2026-08-19
 - [`D-SCO-014`][D-SCO-014] — The npm manifest is read where the repository keeps it, `Build/` included · 2026-08-19
 - [`D-SCO-012`][D-SCO-012] — The root manifest places the work before the dependencies are installed · 2026-08-18
 - [`D-SCO-010`][D-SCO-010] — All three `typo3` namespaces are kept · 2026-08-04
-- [`D-SCO-011`][D-SCO-011] — A tool that describes one thing carries `describe` · 2026-08-04
+- [`D-SCO-011`][D-SCO-011] — A tool that describes one thing takes the verb `describe` · 2026-08-04
 - [`D-SCO-009`][D-SCO-009] — The brief is one brief · 2026-08-02
 - [`D-SCO-002`][D-SCO-002] — A core-only intent asks for evidence, not for silence · 2026-07-29
 - [`D-SCO-003`][D-SCO-003] — What is core-only is decided per line, by what it names · 2026-07-29
@@ -22,14 +22,14 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-SCO-006`][D-SCO-006] — Every surface says who this server answers for · 2026-07-29
 
 [D-SCO-018]: sco-018-a-patch-from-review-is-core-work.md
-[D-SCO-017]: sco-017-the-root-manifest-belongs-to-the-repository-the-session-stands-in.md
+[D-SCO-017]: sco-017-the-root-manifest-belongs-to-the-repository-the-session-is-in.md
 [D-SCO-015]: sco-015-an-intents-routing-line-names-the-core-artifact-it-needs.md
 [D-SCO-016]: sco-016-a-path-placed-outside-the-core-decides-a-call-nothing-places-in-it.md
-[D-SCO-013]: sco-013-a-declared-command-carries-the-interpreter-it-runs-on.md
+[D-SCO-013]: sco-013-a-declared-command-names-the-interpreter-it-runs-on.md
 [D-SCO-014]: sco-014-the-npm-manifest-is-read-where-the-repository-keeps-it-build-included.md
 [D-SCO-012]: sco-012-the-root-manifest-places-the-work-before-the-dependencies-are-installed.md
 [D-SCO-010]: sco-010-all-three-typo3-namespaces-are-kept.md
-[D-SCO-011]: sco-011-a-tool-that-describes-one-thing-carries-describe.md
+[D-SCO-011]: sco-011-a-tool-that-describes-one-thing-takes-the-verb-describe.md
 [D-SCO-009]: sco-009-the-brief-is-one-brief.md
 [D-SCO-002]: sco-002-a-core-only-intent-asks-for-evidence-not-for-silence.md
 [D-SCO-003]: sco-003-what-is-core-only-is-decided-per-line-by-what-it-names.md

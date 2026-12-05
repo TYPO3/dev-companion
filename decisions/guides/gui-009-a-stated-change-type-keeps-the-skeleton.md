@@ -25,7 +25,7 @@ stated the type of the patch under review.
 - The reported call, run again on 2026-08-04 in this repository: task "review
   the core patch replacing GD-based error thumbnails with a static SVG
   placeholder", `changeType` cleanup. It comes back "Recognized as: Review or
-  audit", owned by `typo3-core-patch-review`. It carries the enumeration, the
+  audit", owned by `typo3-core-patch-review`. It has the enumeration, the
   matcher entry, the changelog file, the `[!!!]` prefix and the two `.rst`
   checks. Those stand beside "Keep the patch focused on the stated task", "Keep
   the cleanup mechanical" and the commit-message step. Before this change it was
@@ -38,8 +38,8 @@ stated the type of the patch under review.
   `D-GUI-006` saw that needle and routed around it with the type named `audit`
   rather than `review`.
 - The two skills already draw the line the needle crossed.
-  `typo3-core-patch-development` carries the way from an issue to a pushed
-  patch, and its own description hands "reviewing a patch without writing it" to
+  `typo3-core-patch-development` has the way from an issue to a pushed patch,
+  and its own description hands "reviewing a patch without writing it" to
   `typo3-core-patch-review`.
 - The push survives the needle. `knowledge/documents/typo3-gerrit-workflow.md`
   contains it, and `typo3_rule_lookup` reaches it through the intent's
@@ -72,9 +72,9 @@ stated the type of the patch under review.
 - That a brief with both halves reads as one answer. A reviewer meets "Keep the
   patch focused on the stated task" and reads it as a criterion. That is what
   the item says from the other side rather than a second instruction.
-- That `push` and `submit` carry the ambiguity `D-SCO-002` is about on their
-  own. Both are as ordinary in extension maintenance as in the core's process.
-  That is why the intent comes under its condition rather than as a statement.
+- That `push` and `submit` have the ambiguity `D-SCO-002` is about on their own.
+  Both are as ordinary in extension maintenance as in the core's process. That
+  is why the intent comes under its condition rather than as a statement.
 
 ## Wrong if
 
@@ -84,7 +84,7 @@ stated the type of the patch under review.
   belongs to has to come off something other than the type.
 - A caller who wants to push a patch reaches no submission steps because the
   task said "put it up for review" and nothing else. `push` and `submit` are
-  what carry it, and the needle would have to come back as a `matchWeak` one.
+  what have it, and the needle would have to come back as a `matchWeak` one.
 - A review of something that is not a change gets the removal surface anyway and
   reads it as noise. The item reads "Where the review is of a change", so that
   would be the wording rather than the shape.

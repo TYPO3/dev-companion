@@ -12,7 +12,7 @@ declare(strict_types=1);
  * extensions. A fatal error here is an exit code rather than a dead MCP
  * session.
  *
- * Two properties carry weight and both look like omissions:
+ * Two properties matter and both look like omissions:
  *
  * - No `declare(strict_types=1)`. The body travels through `php -r`, which
  *   wraps it, and a declare is only legal as the very first statement of a
@@ -104,7 +104,7 @@ try {
         $options = is_array($configuration['options'] ?? null) ? $configuration['options'] : [];
         // The source is what says which extension an identifier belongs to.
         // EXT:news/Resources/Public/Icons/… is the only attribution the
-        // registry carries, and a bitmap or sprite icon names it differently.
+        // registry has, and a bitmap or sprite icon names it differently.
         $source = $options['source'] ?? ($options['name'] ?? '');
         $icons[$identifier] = is_string($source) ? $source : '';
     }
@@ -112,7 +112,7 @@ try {
 
     // TCA as it is after every extension has had its say. That is where the
     // tables an extension adds through a PHP call and the content elements
-    // registered from a variable exist at all. What TCA does not carry is which
+    // registered from a variable exist at all. What TCA does not contain is which
     // extension an entry belongs to. An answer about one extension cannot use a
     // list that belongs to all of them. So each entry travels with what names
     // an extension in it. A label or a ctrl title is `LLL:EXT:<key>/…`, and an
@@ -244,7 +244,7 @@ try {
                 $default = $config['default'] ?? null;
                 $fields[] = [
                     'field' => (string) $name,
-                    // A field carries a label and a section carries a title,
+                    // A field has a label and a section has a title,
                     // which is the same line to a reader of the answer.
                     'label' => (string) ($element['label'] ?? ($element['title'] ?? '')),
                     'description' => (string) ($element['description'] ?? ''),
@@ -364,7 +364,7 @@ try {
         ];
     }
     // On request rather than with everything else. It opens a connection and
-    // lists a schema, which a caller who asked about an icon should not pay
+    // lists a schema, which a caller who asked about an icon should not wait
     // for. The derived columns above say what TYPO3 would create; this says
     // what is there, and the difference is the finding, `D-DIS-022`.
     if ($liveSchema !== null) {
@@ -442,7 +442,7 @@ try {
                             if (!is_string($entry) || $entry === '') {
                                 continue;
                             }
-                            // Only where a name stands in a table position. A
+                            // Only where a name is in a table position. A
                             // column called `backend_layout` sits in the column
                             // list of a rebuilt `pages`. A match on the bare
                             // word reported the table of that name as drifted.
@@ -491,7 +491,7 @@ try {
     // The queries this probe runs over rows, and the only ones it may run. How
     // many there are, grouped by the page they sit on and by the state the
     // enable fields put them in. And the rows themselves where the caller asked
-    // for them, `D-AUD-017`. What a row carries stands here rather than with
+    // for them, `D-AUD-017`. What a row contains is decided here rather than by
     // the caller. The identifiers, the label the table names in its own ctrl,
     // the timestamps and the two flags. A column list the caller composes would
     // make every column of a countable table readable, which is the boundary
@@ -572,7 +572,7 @@ try {
 
             // The rows that depart from the column's TCA default, which is what
             // turns a distribution into a decision. A value one row in a
-            // hundred carries is invisible in the counts. It is the row that
+            // hundred has is invisible in the counts. It is the row that
             // breaks when the branch it needs goes, `D-AUD-018`.
             $departing = [];
             if ($groupBy !== '' && $default !== null) {
@@ -876,7 +876,7 @@ try {
                         'name' => $name,
                         'identifier' => $name === '_default' ? $identifier : $identifier . '.' . $name,
                         'path' => $name === '_default' ? $module->getPath() : $module->getPath() . $below,
-                        // The options carry the module object itself, so the
+                        // The options contain the module object itself, so the
                         // fields stand by name rather than go over whole.
                         'target' => is_string($options['target'] ?? null) ? $options['target'] : '',
                     ];

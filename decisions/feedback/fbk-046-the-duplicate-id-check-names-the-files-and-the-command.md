@@ -42,7 +42,7 @@ session is a size mismatch between two counts.
   it. A session sent to bring three branches home read the page whole and then
   `TodoClaim.php` whole, 46 KB. That was to find out what four git commands
   were.
-- `tests/Unit/RequirementsTest.php` line 41 carries the same assertion for
+- `tests/Unit/RequirementsTest.php` line 41 has the same assertion for
   requirement ids, and there is no `requirements:renumber` to name.
 
 ## Decided
@@ -78,7 +78,7 @@ session is a size mismatch between two counts.
   in PHPUnit's failure list, which is inside 30 lines for a run with one
   failure, and the reproduction above is that run.
 - That a session handed both paths runs the command rather than a search and
-  replace over the id. `D-DOC-015` already carries what that costs.
+  replace over the id. `D-DOC-015` already has what that costs.
 
 ## Wrong if
 
@@ -97,7 +97,7 @@ session is a size mismatch between two counts.
 
 A day of five sessions at once confirmed it. Four collisions over about fifteen
 cards, each repaired from the assertion's own message with no page open. That is
-what the entry set out to buy. Raising the count did not raise the share.
+what the entry set out to get. Raising the count did not raise the share.
 
 What the message does not cover is the second half of the repair. The renumber
 rewrites every path that names the entry's file and moves none of the prose that

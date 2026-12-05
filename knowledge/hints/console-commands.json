@@ -23,7 +23,7 @@
         "since": 13
       },
       {
-        "text": "Without the attribute, a command is registered with a console.command tag in Configuration/Services.yaml, carrying the command name, its description, whether it may be scheduled, and an alias entry per former name.",
+        "text": "Without the attribute, a command is registered with a console.command tag in Configuration/Services.yaml. The tag gives the command name, its description, whether it may be scheduled, and an alias entry per former name.",
         "until": 12
       },
       "A command name, its arguments and its options are what integrators script against, so a new command belongs in a changelog entry.",

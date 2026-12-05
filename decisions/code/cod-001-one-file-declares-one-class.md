@@ -10,7 +10,7 @@ coveredBy:
 # D-COD-001 — One file declares one class
 
 **A PHP file below `src/` declares exactly one class, interface, trait or enum,
-and carries its name.**
+and has its name.**
 
 PSR-4 finds a file through the name of the class under load. A second class in
 the same file has no path of its own. So it resolves only where something has

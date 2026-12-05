@@ -12,7 +12,7 @@ use Mcp\Schema\JsonRpc\ResultInterface;
  * The envelope both methods of the Skills extension answer in.
  *
  * `resultType`, `ttlMs` and `cacheScope` are required on both, and the SDK's
- * 2026 codec stamps them on its own methods alone. So the result carries them
+ * 2026 codec stamps them on its own methods alone. So the result sets them
  * itself, on every revision. Everything listed is a file this package ships,
  * the same for every client, so the scope is public. The ttl is the spec's own
  * example, since nothing here changes between two releases of the package and

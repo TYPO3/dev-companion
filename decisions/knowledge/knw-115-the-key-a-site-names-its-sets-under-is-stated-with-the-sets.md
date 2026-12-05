@@ -10,7 +10,7 @@ coveredBy:
 
 # D-KNW-115 — The key a site names its sets under is stated with the sets
 
-**That a site's own `config.yaml` names its sets under `dependencies` stands in
+**That a site's own `config.yaml` names its sets under `dependencies` is in
 `fresh-instance-seeding`, a hint about packages that seed. It belongs in
 `site-sets`, where a site-configuration query lands.**
 
@@ -42,8 +42,8 @@ other file of that name. So a reader who gets that far is one file off.
   `site-set-settings`, on
   `"site sets config.yaml settings.yaml site configuration"`. Its first
   statement names `dependencies` as what a set's own `config.yaml` lists other
-  sets under. One word, two files, and the corpus carries it for the one the
-  caller did not ask about.
+  sets under. One word, two files, and the corpus has it for the one the caller
+  did not ask about.
 - The direction the session needed is in neither hint. A search of `knowledge/`
   for `dependencies` returns those two statements and nothing that names the
   site entity's `getSets()`. So no answer here crosses from the YAML key to the
@@ -63,10 +63,10 @@ other file of that name. So a reader who gets that far is one file off.
   `TYPO3_CONF_VARS` three times in its description and takes a path into it. So
   the session read the name right and skipped the tool right.
 - There is no destination for the question. The `routing` block of
-  `knowledge/server-scope.json` carries no entry for a site-configuration
-  question. The `doesNotCover` entry that names one, "Deciding one site's
-  configuration", hands the format to https://docs.typo3.org/. A session reads
-  it through `typo3_server_scope`, a call this session did not make.
+  `knowledge/server-scope.json` has no entry for a site-configuration question.
+  The `doesNotCover` entry that names one, "Deciding one site's configuration",
+  hands the format to https://docs.typo3.org/. A session reads it through
+  `typo3_server_scope`, a call this session did not make.
 
 ## Decided
 
@@ -77,7 +77,8 @@ other file of that name. So a reader who gets that far is one file off.
 - The site's key goes into `site-sets`, curated on the site's own file rather
   than on the set's. `fresh-instance-seeding` keeps its sentence. A package that
   ships sets alone seeds nothing, and the site's key is what makes that point.
-  Whether it owes a pointer at the new statement is the todo's to decide against
+  Whether it needs a pointer at the new statement is the todo's to decide
+  against
   `D-KNW-087`.
 - The key-to-accessor direction goes with it. `dependencies` reaches the site
   entity's `getSets()` and `settings` reaches its `getSettings()`. The entity's
@@ -111,7 +112,7 @@ other file of that name. So a reader who gets that far is one file off.
   probes return now.
 - That `dependencies` is not what it would have searched for. The feedback says
   it would have searched "sets" and got nothing useful. That is why the
-  statement has to carry both words rather than the key alone.
+  statement has to have both words rather than the key alone.
 - That the site's `dependencies` and the set's are worth two statements. They
   are one word in two files, and a single sentence that covers both is what the
   corpus has today.
@@ -140,9 +141,9 @@ The statement is in, with the direction the corpus stated in neither half. A
 site names its sets in its own configuration. Its TypoScript comes from the
 files beside that one, not from a key in it. The entity reads the same on both
 covered lines and the oldest has neither the key nor the accessor, so the
-statements carry a bound. The fourth **Wrong if** did not happen.
+statements have a bound. The fourth **Wrong if** did not happen.
 
-What the internal marker buys is the consequence rather than the method. A site
+What the internal marker gives is the consequence rather than the method. A site
 that names a set renders without a template record. One with neither errors out.
 
 The placement alone did not bring the question in reach. The domain did. A hint

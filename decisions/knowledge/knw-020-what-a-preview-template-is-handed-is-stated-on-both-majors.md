@@ -12,7 +12,7 @@ coveredBy:
 **The corpus states what a preview template gets on each major, and what a field
 read off the record resolves to.**
 
-[`D-KNW-014`](knw-014-the-record-a-v14-preview-template-is-handed-is-a-subject-this-server-owns.md)
+[`D-KNW-014`](knw-014-the-record-a-v14-preview-template-is-handed-is-a-subject-this-server-covers.md)
 is the result: a session arrived at a template with one variable in it and
 nothing here said what that variable was. This entry is what took its place. The
 statements are on `content-elements`, and what they can now be wrong about is
@@ -20,12 +20,12 @@ their content rather than their absence.
 
 ## Evidence
 
-- The `content-elements` hint carries the assignment split by major.
-  `since: 14`: the template "is handed one variable, record", and a template
-  that reads `{header}` renders an empty spot and logs nothing. `until: 13`:
-  beside `record` it gets every column of the row and a plugin's FlexForm as
+- The `content-elements` hint has the assignment split by major. `since: 14`:
+  the template "is handed one variable, record", and a template that reads
+  `{header}` renders an empty spot and logs nothing. `until: 13`: beside
+  `record` it gets every column of the row and a plugin's FlexForm as
   `{pi_flexform_transformed}`.
-- The resolution half carries `since: 13` rather than `since: 14`, because both
+- The resolution half has `since: 13` rather than `since: 14`, because both
   majors assign the record. `.checkouts/13.4`'s
   `FluidBasedContentPreviewRenderer` calls `assignMultiple($row)` at line 95 and
   `assign('record', …)` at line 99; `.checkouts/14.3` assigns `record` alone at

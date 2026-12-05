@@ -42,7 +42,7 @@ What it does not do is answer twice.
 - `scope` stays and means the call as a whole. It is the one group's scope where
   there is one group. Where the paths disagree it is what the task text says on
   its own. `scopes` is the per-path answer, in the shape the two path tools
-  already carry.
+  already have.
 - The `area` counts as one of the paths, so a call that names only an area gets
   exactly the verdict it got before. (Superseded on 2026-08-03: the parameter is
   gone — see **Since then**.)

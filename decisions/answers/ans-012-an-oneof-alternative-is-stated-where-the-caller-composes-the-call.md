@@ -4,7 +4,7 @@ title: An `oneOf` alternative is stated where the caller composes the call
 date: 2026-08-02
 status: open
 coveredBy:
-  - StdioServerTest::aCallCarryingNeitherOfTwoAlternativeArgumentsNamesBoth
+  - StdioServerTest::aCallWithNeitherOfTwoAlternativeArgumentsNamesBoth
   - ToolContractTest::anArgumentInAnAlternativeNamesTheOnesItExcludes
 ---
 
@@ -43,11 +43,11 @@ and neither states the rule.
   `['targetVersion']` with the `oneOf` beside it. So the schema the session read
   and the server it called are the ones above, and the session read the schema
   right.
-- The keyword is on the wire and nowhere else. `tools/list` carries the `oneOf`
+- The keyword is on the wire and nowhere else. `tools/list` has the `oneOf`
   whole, while `documentation/clients/tools.md` lists `queries` and `page` as
   plain optional arguments. `ToolSurface::alternatives()` runs on the output
   schema only (`src/Upkeep/ToolSurface.php:75`), where it renders "the answer
-  carries exactly one of these sets of fields" for nine tools.
+  has exactly one of these sets of fields" for nine tools.
 - Nothing else here has this shape. `typo3_documentation_lookup` is the only
   tool that declares an input-side `oneOf`. That is why one tool's callers hit
   it and the rest of the surface never did.
@@ -71,13 +71,13 @@ and neither states the rule.
 - This entry names the two candidates and chooses neither. One renders the input
   `oneOf` in the reference and puts the rule in the two descriptions. The other
   drops the root `oneOf` so the tool's own message answers instead of the
-  validator's. The second buys a legible rejection and gives up the
+  validator's. The second gives a legible rejection and gives up the
   machine-readable exclusivity a client that does read `oneOf` gets today.
 
 ## Assumed
 
-- That the call which reached the server carried no `queries`. The message has
-  no other producer in this checkout, and nothing recorded the call itself. The
+- That the call which reached the server had no `queries`. The message has no
+  other producer in this checkout, and nothing recorded the call itself. The
   session reports that it left out `page`, which cannot be what the validator
   rejected.
 - That a caller who composes a call reads `required` and the argument
@@ -108,9 +108,9 @@ called correctly on the second attempt.
 ## Since then
 
 The first of the two candidates landed: the keyword stays, the reference renders
-it, and the rule stands in the descriptions. Three readings decided it rather
-than a preference. The listing carries the alternative whole and the SDK leaves
-it as it is. So the exclusivity is already on the wire in a form a client can
-validate against. A drop would take that away in exchange for a message this
-repository does not own. The SDK's own request handler builds the two sentences.
-An entry next to this one made the same bet deliberately on the other side.
+it, and the rule is in the descriptions. Three readings decided it rather than a
+preference. The listing has the alternative whole and the SDK leaves it as it
+is. So the exclusivity is already on the wire in a form a client can validate
+against. A drop would take that away in exchange for a message this repository
+does not own. The SDK's own request handler builds the two sentences. An entry
+next to this one made the same bet deliberately on the other side.

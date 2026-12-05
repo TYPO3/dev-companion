@@ -61,4 +61,4 @@ where its secrets go. `installation-setup` stays as it is until the run
 ## Since then
 
 On 2026-11-06 two `SITE-11` runs read this statement and still ignored
-`settings.php`, so `D-KNW-190` carries it into the setup checklist.
+`settings.php`, so `D-KNW-190` puts it into the setup checklist.

@@ -7,7 +7,7 @@ status: open
 
 # D-FBK-008 — One todo is one file, and the queue is in the names
 
-**Every todo is a file below `todo/`, and a queued one carries the number of its
+**Every todo is a file below `todo/`, and a queued one has the number of its
 place in the order.**
 
 `todo.md` was the last shared log in a repository that had solved the same
@@ -20,7 +20,7 @@ close of a todo meant a load of 30 kB to delete a paragraph.
 
 - The file on the day of the split: 32 kB, 34 queued sections, three recurrent,
   two that were neither. Every session that added, moved or finished work wrote
-  it, so two sessions could not do so at once. A state a directory carries as a
+  it, so two sessions could not do so at once. A state a directory has as a
   place could only be prose. `D-FBK-002` had already declared what each section
   is, which is why the split was a move rather than a rewrite: the head survived
   intact.
@@ -47,13 +47,13 @@ close of a todo meant a load of 30 kB to delete a paragraph.
 
 ## Assumed
 
-- That a rename is what a move of a todo costs, and that it is cheaper than an
+- That a rename is what a move of a todo costs, and that it costs less than an
   edit of a shared file. A move is one `git mv`; the tens are what keep an
   insertion from a renumber. Nothing has yet reordered this queue under the new
   shape.
 - That a session still reaches for `bin/cli todo:next` rather than the
   directory, which is now sorted, titled and readable without a command. That
-  bet is `D-FBK-003`'s, and this makes the cheap wrong path cheaper.
+  bet is `D-FBK-003`'s, and this makes the easy wrong path easier.
 
 ## Wrong if
 

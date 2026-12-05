@@ -39,14 +39,14 @@ reach it.
   nothing. `Changelog::entries()` matches `key` and `source`, both derived from
   the file name. `Changelog::read()` opens the file for the title, the removal
   and the tags and hands none of it to the matcher.
-- 708 of the 3794 entries carry a word of four letters or more in their in-file
+- 708 of the 3794 entries have a word of four letters or more in their in-file
   title that the file name does not. `15.0/Breaking-110196` has the title *PHP
   class Rfc822AddressesParser removed* against `Rfc822AddressesParserRemoved`.
   `14.3/Deprecation-109517` spells the full
   `TYPO3\CMS\Setup\Event\AddJavaScriptModulesEvent` where its name says
   `AddJavaScriptModulesEvent`.
-- The body carries more again. `getTemporaryImageWithText` is in the body of
-  three entries: `13.0/Breaking-101955`, `8.0/Breaking-72426` and
+- The body has more again. `getTemporaryImageWithText` is in the body of three
+  entries: `13.0/Breaking-101955`, `8.0/Breaking-72426` and
   `7.1/Deprecation-46770`. It is in the title of one of them, and in no file
   name at all. Across the corpus there are 10842 distinct `:php:` roles in 1951
   of the 3794 entries.
@@ -60,9 +60,9 @@ reach it.
 ## Decided
 
 - **Step 1b of the ladder, and not step 4.** No rewrite of the schema makes
-  `getTemporaryImageWithText` reach the entry whose printed title carries it.
-  The field the matcher runs over has to change, so the gap is the shape rather
-  than the wording.
+  `getTemporaryImageWithText` reach the entry whose printed title has it. The
+  field the matcher runs over has to change, so the gap is the shape rather than
+  the wording.
 - **Queued rather than closed on the spot.** Both halves are `src/`, and the
   `query` description is a declared schema, which
   [judging.md](../../documentation/records/judging.rst) puts on the far side of
@@ -74,9 +74,9 @@ reach it.
   The answer already opens and reads the title for every entry it returns.
 - **The title half does not answer this feedback on its own.** It reaches
   `Deprecation-46770`, which names the method and points at
-  `GraphicalFunctions`. The entry the session was after, `Breaking-101955`,
-  carries the method in a Removed-list and nowhere else. Two todos, because the
-  reads and the failure modes differ.
+  `GraphicalFunctions`. The entry the session was after, `Breaking-101955`, has
+  the method in a Removed-list and nowhere else. Two todos, because the reads
+  and the failure modes differ.
 - Recorded here rather than against `D-ANS-006`. That entry decided how a term
   spells and left the matcher right. This is about which field the matcher gets,
   a question no entry states.
@@ -89,7 +89,7 @@ reach it.
   so outright in its own suggestion, and it is still one session.
 - That the read stays affordable as the changelog grows. It is 3794 entries here
   against the 3766 `D-ANS-016` measured in `.checkouts/14.3`. The cost is per
-  file rather than per matched entry, so a miss with no filter pays it whole.
+  file rather than per matched entry, so a miss with no filter costs it whole.
 - That the `:php:` roles are worth an index rather than only the Removed-lists
   the report names. 10842 distinct roles is a wide index, and nothing measured
   here says how much of it is a class an entry merely mentions.
@@ -101,14 +101,14 @@ reach it.
   writes `GraphicalFunctions` 44 times under a title about image generation, so
   that query would gain an entry whose subject is a different class.
 - The read shows up as latency where the names answer today. The unfiltered miss
-  above costs 88 ms off the names alone and would carry the whole-file read on
+  above costs 88 ms off the names alone and would have the whole-file read on
   top of it.
 - The title lands and a later feedback reports the identifier still unreached,
   because the file spells it `->getTemporaryImageWithText()` and the caller
   types it bare.
 - A caller narrows by version, gets nothing, and reads the silence as the
   answer, exactly as this session did. Then the field the matcher reads was not
-  what cost this feedback its call, and `D-ANS-016` carries the whole of it.
+  what cost this feedback its call, and `D-ANS-016` has the whole of it.
 
 ## Since then
 
@@ -117,7 +117,7 @@ matcher runs over it beside the file name and the words that name spells. The
 reported query now returns its entry.
 
 Where the read goes was the open half, and `D-ANS-041` settles it. The tool
-scans the names on every call and opens the titles only where those names carry
+scans the names on every call and opens the titles only where those names have
 nothing. So a call that already answers costs what it did. The **Wrong if**
 about a spelling the caller does not type is not true for the title, because the
 match is containment. The other two are open, restated against the read as it

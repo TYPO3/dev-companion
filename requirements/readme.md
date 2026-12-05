@@ -84,7 +84,7 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 
 - [`R-ANS-001`][R-ANS-001] — "Could not ask" never looks like "does not exist"
 - [`R-ANS-002`][R-ANS-002] — The reason is in the data, not only in the text
-- [`R-ANS-003`][R-ANS-003] — A component answer carries its source and its version
+- [`R-ANS-003`][R-ANS-003] — A component answer names its source and its version
 - [`R-ANS-004`][R-ANS-004] — A tool implements the query language it documents
 - [`R-ANS-005`][R-ANS-005] — A console that answered "none" has answered
 - [`R-ANS-006`][R-ANS-006] — A miss says what there would have been to find
@@ -93,7 +93,7 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 - [`R-ANS-008b`][R-ANS-008b] — A short term is not the prefix of a longer word
 - [`R-ANS-009`][R-ANS-009] — The instructions say when to call the lookups that come first
 - [`R-ANS-010`][R-ANS-010] — A component answers the query that names it
-- [`R-ANS-011`][R-ANS-011] — A content element is answered by what it owns
+- [`R-ANS-011`][R-ANS-011] — A content element is answered by what belongs to it
 - [`R-ANS-012`][R-ANS-012] — An answer that cannot read something says so
 - [`R-ANS-013`][R-ANS-013] — The instructions fit what a client keeps
 - [`R-ANS-014`][R-ANS-014] — A registration is answered wherever it is declared
@@ -125,7 +125,7 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 
 [R-ANS-001]: answers/ans-001-could-not-ask-never-looks-like-does-not-exist.md
 [R-ANS-002]: answers/ans-002-the-reason-is-in-the-data-not-only-in-the-text.md
-[R-ANS-003]: answers/ans-003-a-component-answer-carries-its-source-and-its-version.md
+[R-ANS-003]: answers/ans-003-a-component-answer-names-its-source-and-its-version.md
 [R-ANS-004]: answers/ans-004-a-tool-implements-the-query-language-it-documents.md
 [R-ANS-005]: answers/ans-005-a-console-that-answered-none-has-answered.md
 [R-ANS-006]: answers/ans-006-a-miss-says-what-there-would-have-been-to-find.md
@@ -134,7 +134,7 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 [R-ANS-008b]: answers/ans-008b-a-short-term-is-not-the-prefix-of-a-longer-word.md
 [R-ANS-009]: answers/ans-009-the-instructions-say-when-to-call-the-lookups-that-come-first.md
 [R-ANS-010]: answers/ans-010-a-component-answers-the-query-that-names-it.md
-[R-ANS-011]: answers/ans-011-a-content-element-is-answered-by-what-it-owns.md
+[R-ANS-011]: answers/ans-011-a-content-element-is-answered-by-what-belongs-to-it.md
 [R-ANS-012]: answers/ans-012-an-answer-that-cannot-read-something-says-so.md
 [R-ANS-013]: answers/ans-013-the-instructions-fit-what-a-client-keeps.md
 [R-ANS-014]: answers/ans-014-a-registration-is-answered-wherever-it-is-declared.md
@@ -185,7 +185,7 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 - [`R-SKL-007`][R-SKL-007] — An upgrade establishes what breaks before it chooses a range
 - [`R-SKL-008`][R-SKL-008] — A task skill does not run without the server it came from
 - [`R-SKL-009`][R-SKL-009] — A release answer is about the archive a registry receives
-- [`R-SKL-010`][R-SKL-010] — A skill's description names every side of what it owns
+- [`R-SKL-010`][R-SKL-010] — A skill's description names every side of what it covers
 - [`R-SKL-011`][R-SKL-011] — A review reports what it dropped and what dropped it
 - [`R-SKL-012`][R-SKL-012] — A finding is attributed to the change under review
 - [`R-SKL-013`][R-SKL-013] — A surface reported as assessed names what was read
@@ -193,17 +193,17 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 - [`R-SKL-015`][R-SKL-015] — A rule quoted at a patch is verified in the checkout
 - [`R-SKL-016`][R-SKL-016] — The assessment before a core patch reads the issue and the review server
 - [`R-SKL-017`][R-SKL-017] — The commit step is named where a skill's workflow ends in a change
-- [`R-SKL-018`][R-SKL-018] — A skill that hands over tells the session to invoke the next one
+- [`R-SKL-018`][R-SKL-018] — A skill that passes work on tells the session to invoke the next one
 - [`R-SKL-019`][R-SKL-019] — Every published skill is named by an intent the brief can reach
 - [`R-SKL-020`][R-SKL-020] — A workflow that ends in public stops when the finding is a vulnerability
 - [`R-SKL-021`][R-SKL-021] — Every description is written to the budget they share
 - [`R-SKL-022`][R-SKL-022] — A review surface names the lookup that can answer it
 - [`R-SKL-023`][R-SKL-023] — A skill whose product is a report says the report is copyable markdown
 - [`R-SKL-024`][R-SKL-024] — A build step a guide answers names the call that fetches it
-- [`R-SKL-025`][R-SKL-025] — An audit's list says what the repository already carries unmerged
+- [`R-SKL-025`][R-SKL-025] — An audit's list says what the repository already has unmerged
 - [`R-SKL-026`][R-SKL-026] — A runtime lookup a step names says what it adds after the extension answer
 - [`R-SKL-027`][R-SKL-027] — A core patch covers every point its issue lists
-- [`R-SKL-028`][R-SKL-028] — A widened request re-establishes what the patch is and what it owes
+- [`R-SKL-028`][R-SKL-028] — A widened request re-establishes what the patch is and what it requires
 - [`R-SKL-029`][R-SKL-029] — A skill reading a project checks its pinned versions against the day's release
 
 [R-SKL-001]: task-skills/skl-001-a-backend-module-task-activates-its-own-guidance.md
@@ -215,7 +215,7 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 [R-SKL-007]: task-skills/skl-007-an-upgrade-establishes-what-breaks-before-it-chooses-a-range.md
 [R-SKL-008]: task-skills/skl-008-a-task-skill-does-not-run-without-the-server-it-came-from.md
 [R-SKL-009]: task-skills/skl-009-a-release-answer-is-about-the-archive-a-registry-receives.md
-[R-SKL-010]: task-skills/skl-010-a-skills-description-names-every-side-of-what-it-owns.md
+[R-SKL-010]: task-skills/skl-010-a-skills-description-names-every-side-of-what-it-covers.md
 [R-SKL-011]: task-skills/skl-011-a-review-reports-what-it-dropped-and-what-dropped-it.md
 [R-SKL-012]: task-skills/skl-012-a-finding-is-attributed-to-the-change-under-review.md
 [R-SKL-013]: task-skills/skl-013-a-surface-reported-as-assessed-names-what-was-read.md
@@ -223,17 +223,17 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 [R-SKL-015]: task-skills/skl-015-a-rule-quoted-at-a-patch-is-verified-in-the-checkout.md
 [R-SKL-016]: task-skills/skl-016-the-assessment-before-a-core-patch-reads-the-issue-and-the-review-server.md
 [R-SKL-017]: task-skills/skl-017-the-commit-step-is-named-where-a-skills-workflow-ends-in-a-change.md
-[R-SKL-018]: task-skills/skl-018-a-skill-that-hands-over-tells-the-session-to-invoke-the-next-one.md
+[R-SKL-018]: task-skills/skl-018-a-skill-that-passes-work-on-tells-the-session-to-invoke-the-next-one.md
 [R-SKL-019]: task-skills/skl-019-every-published-skill-is-named-by-an-intent-the-brief-can-reach.md
 [R-SKL-020]: task-skills/skl-020-a-workflow-that-ends-in-public-stops-when-the-finding-is-a-vulnerability.md
 [R-SKL-021]: task-skills/skl-021-every-description-is-written-to-the-budget-they-share.md
 [R-SKL-022]: task-skills/skl-022-a-review-surface-names-the-lookup-that-can-answer-it.md
 [R-SKL-023]: task-skills/skl-023-a-skill-whose-product-is-a-report-says-the-report-is-copyable-markdown.md
 [R-SKL-024]: task-skills/skl-024-a-build-step-a-guide-answers-names-the-call-that-fetches-it.md
-[R-SKL-025]: task-skills/skl-025-an-audits-list-says-what-the-repository-already-carries-unmerged.md
+[R-SKL-025]: task-skills/skl-025-an-audits-list-says-what-the-repository-already-has-unmerged.md
 [R-SKL-026]: task-skills/skl-026-a-runtime-lookup-a-step-names-says-what-it-adds-after-the-extension-answer.md
 [R-SKL-027]: task-skills/skl-027-a-core-patch-covers-every-point-its-issue-lists.md
-[R-SKL-028]: task-skills/skl-028-a-widened-request-re-establishes-what-the-patch-is-and-what-it-owes.md
+[R-SKL-028]: task-skills/skl-028-a-widened-request-re-establishes-what-the-patch-is-and-what-it-requires.md
 [R-SKL-029]: task-skills/skl-029-a-skill-reading-a-project-checks-its-pinned-versions-against-the-days-release.md
 
 ### project
@@ -298,7 +298,7 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 - [`R-GUI-006`][R-GUI-006] — A review is not answered with a checklist for changing something
 - [`R-GUI-007`][R-GUI-007] — A body the guide reflowed or left too long says so
 - [`R-GUI-008`][R-GUI-008] — A brief states what the change is for before its steps
-- [`R-GUI-009`][R-GUI-009] — A hint a brief carries names the lookup that owns it
+- [`R-GUI-009`][R-GUI-009] — A hint a brief contains names the lookup it comes from
 - [`R-GUI-010`][R-GUI-010] — A review brief names what the change removes
 - [`R-GUI-011`][R-GUI-011] — A readiness answer names the classification it was not given
 - [`R-GUI-012`][R-GUI-012] — A brief names the hints it left behind
@@ -313,7 +313,7 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 [R-GUI-006]: guides/gui-006-a-review-is-not-answered-with-a-checklist-for-changing-something.md
 [R-GUI-007]: guides/gui-007-a-body-the-guide-reflowed-or-left-too-long-says-so.md
 [R-GUI-008]: guides/gui-008-a-brief-states-what-the-change-is-for-before-its-steps.md
-[R-GUI-009]: guides/gui-009-a-hint-a-brief-carries-names-the-lookup-that-owns-it.md
+[R-GUI-009]: guides/gui-009-a-hint-a-brief-contains-names-the-lookup-it-comes-from.md
 [R-GUI-010]: guides/gui-010-a-review-brief-names-what-the-change-removes.md
 [R-GUI-011]: guides/gui-011-a-readiness-answer-names-the-classification-it-was-not-given.md
 [R-GUI-012]: guides/gui-012-a-brief-names-the-hints-it-left-behind.md
@@ -332,12 +332,12 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 - [`R-FBK-008`][R-FBK-008] — A feedback's name says what only that feedback says
 - [`R-FBK-009`][R-FBK-009] — A todo is worked from what was read
 - [`R-FBK-010`][R-FBK-010] — Work somebody has in hand is offered to nobody else
-- [`R-FBK-011`][R-FBK-011] — A recorded feedback carries no secret out of the installation
+- [`R-FBK-011`][R-FBK-011] — A recorded feedback takes no secret out of the installation
 - [`R-FBK-012`][R-FBK-012] — A debrief reports the window the session could see
 - [`R-FBK-013`][R-FBK-013] — A recorded name keeps the spelling it was given in
 - [`R-FBK-014`][R-FBK-014] — A judgement takes the card it replaced with it
 - [`R-FBK-015`][R-FBK-015] — A feedback field that was cut says so
-- [`R-FBK-016`][R-FBK-016] — A field that arrived carrying its call is refused
+- [`R-FBK-016`][R-FBK-016] — A field that contains its own call is refused
 
 [R-FBK-001]: feedback/fbk-001-a-feedback-is-about-as-many-tools-as-it-is-about.md
 [R-FBK-002]: feedback/fbk-002-a-feedback-that-was-worked-off-stays-answerable-for.md
@@ -349,22 +349,22 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 [R-FBK-008]: feedback/fbk-008-a-feedbacks-name-says-what-only-that-feedback-says.md
 [R-FBK-009]: feedback/fbk-009-a-todo-is-worked-from-what-was-read.md
 [R-FBK-010]: feedback/fbk-010-work-somebody-has-in-hand-is-offered-to-nobody-else.md
-[R-FBK-011]: feedback/fbk-011-a-recorded-feedback-carries-no-secret-out-of-the-installation.md
+[R-FBK-011]: feedback/fbk-011-a-recorded-feedback-takes-no-secret-out-of-the-installation.md
 [R-FBK-012]: feedback/fbk-012-a-debrief-reports-the-window-the-session-could-see.md
 [R-FBK-013]: feedback/fbk-013-a-recorded-name-keeps-the-spelling-it-was-given-in.md
 [R-FBK-014]: feedback/fbk-014-a-judgement-takes-the-card-it-replaced-with-it.md
 [R-FBK-015]: feedback/fbk-015-a-feedback-field-that-was-cut-says-so.md
-[R-FBK-016]: feedback/fbk-016-a-field-that-arrived-carrying-its-call-is-refused.md
+[R-FBK-016]: feedback/fbk-016-a-field-that-contains-its-own-call-is-refused.md
 
 ### knowledge
 
 - [`R-KNW-001`][R-KNW-001] — Upgrade wizards and DataProcessors have hints of their own
-- [`R-KNW-002`][R-KNW-002] — A hint carries the words its subject is asked about in
+- [`R-KNW-002`][R-KNW-002] — A hint contains the words its subject is asked about in
 - [`R-KNW-003`][R-KNW-003] — A hint says how a subsystem is used
 - [`R-KNW-004`][R-KNW-004] — An authoring answer points at the reading side
 - [`R-KNW-005`][R-KNW-005] — Where a mechanism fails silently, the hint names the failure
 - [`R-KNW-006`][R-KNW-006] — Where the core ships the example, the answer names it
-- [`R-KNW-007`][R-KNW-007] — A hint that ends in an instruction carries its steps
+- [`R-KNW-007`][R-KNW-007] — A hint that ends in an instruction states its steps
 - [`R-KNW-008`][R-KNW-008] — Putting own records on a page is covered as one subject
 - [`R-KNW-009`][R-KNW-009] — Registering something so the core finds it is covered
 - [`R-KNW-010`][R-KNW-010] — An answer says which half of TYPO3 it is for
@@ -374,7 +374,7 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 - [`R-KNW-014`][R-KNW-014] — A file list covers the one on its way out
 - [`R-KNW-015`][R-KNW-015] — Building the test harness is covered as its own subject
 - [`R-KNW-016`][R-KNW-016] — The test kind that needs a browser is covered
-- [`R-KNW-017`][R-KNW-017] — A convention read off the core carries its condition
+- [`R-KNW-017`][R-KNW-017] — A convention read off the core states its condition
 - [`R-KNW-018`][R-KNW-018] — Where an artifact can be verified is part of the answer
 - [`R-KNW-019`][R-KNW-019] — The core's own worked examples are indexed
 - [`R-KNW-020`][R-KNW-020] — The repository around the extension is a subject of its own
@@ -382,14 +382,14 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 - [`R-KNW-022`][R-KNW-022] — A hint is a candidate for the question it is asked from
 - [`R-KNW-023`][R-KNW-023] — No prose document dates a statement in its sentence
 - [`R-KNW-024`][R-KNW-024] — A check is offered only where the command exists
-- [`R-KNW-025`][R-KNW-025] — The two site-local settings sources carry their precedence
-- [`R-KNW-026`][R-KNW-026] — A routed argument carries its cache-hash boundary
+- [`R-KNW-025`][R-KNW-025] — The two site-local settings sources state their precedence
+- [`R-KNW-026`][R-KNW-026] — A routed argument states its cache-hash boundary
 - [`R-KNW-027`][R-KNW-027] — EXT:form is covered as a subsystem
 - [`R-KNW-028`][R-KNW-028] — A surviving hook is named by the subsystem that calls it
 - [`R-KNW-029`][R-KNW-029] — A core-only convention points at its project counterpart
 - [`R-KNW-030`][R-KNW-030] — A non-English site reaches its label-language setup
 - [`R-KNW-031`][R-KNW-031] — A persisted alias is answered in both directions
-- [`R-KNW-032`][R-KNW-032] — Project configuration states who owns which file
+- [`R-KNW-032`][R-KNW-032] — Project configuration states who controls which file
 - [`R-KNW-033`][R-KNW-033] — A new label names its source language
 - [`R-KNW-034`][R-KNW-034] — Configuration is placed by the reach of its value
 - [`R-KNW-035`][R-KNW-035] — Backend-module guidance continues past registration
@@ -408,8 +408,8 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 - [`R-KNW-048`][R-KNW-048] — Which processor claims a file is answered
 - [`R-KNW-049`][R-KNW-049] — A check that can pass without reading anything says so
 - [`R-KNW-050`][R-KNW-050] — A preview answer names what the preview draws from
-- [`R-KNW-051`][R-KNW-051] — A changelog question is told which type the change owes
-- [`R-KNW-052`][R-KNW-052] — The suite answer names the install a fresh checkout owes
+- [`R-KNW-051`][R-KNW-051] — A changelog question is told which type the change needs
+- [`R-KNW-052`][R-KNW-052] — The suite answer names the install a fresh checkout needs
 - [`R-KNW-053`][R-KNW-053] — The per-class database answer says what survives the run
 - [`R-KNW-054`][R-KNW-054] — Where FAL stops in the image pipeline is answered
 - [`R-KNW-055`][R-KNW-055] — A rendered-output change is told where the expectations hide
@@ -431,17 +431,17 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 - [`R-KNW-071`][R-KNW-071] — A clone is told when DDEV writes additional.php
 - [`R-KNW-072`][R-KNW-072] — Which interpreter a covered version needs is answerable before anything is installed
 - [`R-KNW-073`][R-KNW-073] — A step that reads from a cache says what invalidates it
-- [`R-KNW-074`][R-KNW-074] — A prescribed command whose success is unconditional carries its discriminator
+- [`R-KNW-074`][R-KNW-074] — A prescribed command whose success is unconditional states its discriminator
 - [`R-KNW-075`][R-KNW-075] — A change to the core commit trailer rule is the maintainer's
 - [`R-KNW-076`][R-KNW-076] — The two routes out of a generated additional.php are given in order
 
 [R-KNW-001]: knowledge/knw-001-upgrade-wizards-and-dataprocessors-have-hints-of-their-own.md
-[R-KNW-002]: knowledge/knw-002-a-hint-carries-the-words-its-subject-is-asked-about-in.md
+[R-KNW-002]: knowledge/knw-002-a-hint-contains-the-words-its-subject-is-asked-about-in.md
 [R-KNW-003]: knowledge/knw-003-a-hint-says-how-a-subsystem-is-used.md
 [R-KNW-004]: knowledge/knw-004-an-authoring-answer-points-at-the-reading-side.md
 [R-KNW-005]: knowledge/knw-005-where-a-mechanism-fails-silently-the-hint-names-the-failure.md
 [R-KNW-006]: knowledge/knw-006-where-the-core-ships-the-example-the-answer-names-it.md
-[R-KNW-007]: knowledge/knw-007-a-hint-that-ends-in-an-instruction-carries-its-steps.md
+[R-KNW-007]: knowledge/knw-007-a-hint-that-ends-in-an-instruction-states-its-steps.md
 [R-KNW-008]: knowledge/knw-008-putting-own-records-on-a-page-is-covered-as-one-subject.md
 [R-KNW-009]: knowledge/knw-009-registering-something-so-the-core-finds-it-is-covered.md
 [R-KNW-010]: knowledge/knw-010-an-answer-says-which-half-of-typo3-it-is-for.md
@@ -451,7 +451,7 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 [R-KNW-014]: knowledge/knw-014-a-file-list-covers-the-one-on-its-way-out.md
 [R-KNW-015]: knowledge/knw-015-building-the-test-harness-is-covered-as-its-own-subject.md
 [R-KNW-016]: knowledge/knw-016-the-test-kind-that-needs-a-browser-is-covered.md
-[R-KNW-017]: knowledge/knw-017-a-convention-read-off-the-core-carries-its-condition.md
+[R-KNW-017]: knowledge/knw-017-a-convention-read-off-the-core-states-its-condition.md
 [R-KNW-018]: knowledge/knw-018-where-an-artifact-can-be-verified-is-part-of-the-answer.md
 [R-KNW-019]: knowledge/knw-019-the-cores-own-worked-examples-are-indexed.md
 [R-KNW-020]: knowledge/knw-020-the-repository-around-the-extension-is-a-subject-of-its-own.md
@@ -459,14 +459,14 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 [R-KNW-022]: knowledge/knw-022-a-hint-is-a-candidate-for-the-question-it-is-asked-from.md
 [R-KNW-023]: knowledge/knw-023-no-prose-document-dates-a-statement-in-its-sentence.md
 [R-KNW-024]: knowledge/knw-024-a-check-is-offered-only-where-the-command-exists.md
-[R-KNW-025]: knowledge/knw-025-the-two-site-local-settings-sources-carry-their-precedence.md
-[R-KNW-026]: knowledge/knw-026-a-routed-argument-carries-its-cache-hash-boundary.md
+[R-KNW-025]: knowledge/knw-025-the-two-site-local-settings-sources-state-their-precedence.md
+[R-KNW-026]: knowledge/knw-026-a-routed-argument-states-its-cache-hash-boundary.md
 [R-KNW-027]: knowledge/knw-027-ext-form-is-covered-as-a-subsystem.md
 [R-KNW-028]: knowledge/knw-028-a-surviving-hook-is-named-by-the-subsystem-that-calls-it.md
 [R-KNW-029]: knowledge/knw-029-a-core-only-convention-points-at-its-project-counterpart.md
 [R-KNW-030]: knowledge/knw-030-a-non-english-site-reaches-its-label-language-setup.md
 [R-KNW-031]: knowledge/knw-031-a-persisted-alias-is-answered-in-both-directions.md
-[R-KNW-032]: knowledge/knw-032-project-configuration-states-who-owns-which-file.md
+[R-KNW-032]: knowledge/knw-032-project-configuration-states-who-controls-which-file.md
 [R-KNW-033]: knowledge/knw-033-a-new-label-names-its-source-language.md
 [R-KNW-034]: knowledge/knw-034-configuration-is-placed-by-the-reach-of-its-value.md
 [R-KNW-035]: knowledge/knw-035-backend-module-guidance-continues-past-registration.md
@@ -485,8 +485,8 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 [R-KNW-048]: knowledge/knw-048-which-processor-claims-a-file-is-answered.md
 [R-KNW-049]: knowledge/knw-049-a-check-that-can-pass-without-reading-anything-says-so.md
 [R-KNW-050]: knowledge/knw-050-a-preview-answer-names-what-the-preview-draws-from.md
-[R-KNW-051]: knowledge/knw-051-a-changelog-question-is-told-which-type-the-change-owes.md
-[R-KNW-052]: knowledge/knw-052-the-suite-answer-names-the-install-a-fresh-checkout-owes.md
+[R-KNW-051]: knowledge/knw-051-a-changelog-question-is-told-which-type-the-change-needs.md
+[R-KNW-052]: knowledge/knw-052-the-suite-answer-names-the-install-a-fresh-checkout-needs.md
 [R-KNW-053]: knowledge/knw-053-the-per-class-database-answer-says-what-survives-the-run.md
 [R-KNW-054]: knowledge/knw-054-where-fal-stops-in-the-image-pipeline-is-answered.md
 [R-KNW-055]: knowledge/knw-055-a-rendered-output-change-is-told-where-the-expectations-hide.md
@@ -508,7 +508,7 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 [R-KNW-071]: knowledge/knw-071-a-clone-is-told-when-ddev-writes-additional-php.md
 [R-KNW-072]: knowledge/knw-072-which-interpreter-a-covered-version-needs-is-answerable-before-anything-is-installed.md
 [R-KNW-073]: knowledge/knw-073-a-step-that-reads-from-a-cache-says-what-invalidates-it.md
-[R-KNW-074]: knowledge/knw-074-a-prescribed-command-whose-success-is-unconditional-carries-its-discriminator.md
+[R-KNW-074]: knowledge/knw-074-a-prescribed-command-whose-success-is-unconditional-states-its-discriminator.md
 [R-KNW-075]: knowledge/knw-075-a-change-to-the-core-commit-trailer-rule-is-the-maintainers.md
 [R-KNW-076]: knowledge/knw-076-the-two-routes-out-of-a-generated-additional-php-are-given-in-order.md
 

@@ -12,7 +12,7 @@ coveredBy:
 # D-DIS-022 — The schema the database has is answered and the rows are not
 
 **`typo3_schema_lookup` gains what the database has beside what TYPO3 derives,
-because the difference is the result and neither side alone carries it.**
+because the difference is the result and neither side alone shows it.**
 
 `D-DIS-008` decided the boundary it had, and that entry stands revoked. So what
 kept the live schema out is a sentence no live entry makes.
@@ -54,7 +54,7 @@ kept the live schema out is a sentence no live entry makes.
   what the container assembles.
 - A caller asks for the live side rather than gets it with everything else. It
   opens a connection and lists a schema, which a caller with a question about an
-  icon should not pay for. That is the shape `configuration` and `flexForm`
+  icon should not wait for. That is the shape `configuration` and `flexForm`
   already have.
 - A schema that is not there is an answer rather than an error. An installation
   whose tables do not exist yet is the case the bound on the derived side

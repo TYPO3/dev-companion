@@ -28,7 +28,7 @@ instance of the same property.
   `knowledge/task-intents.json` matches on "breaking", "remove public", "removed
   public", "drop support", "@internal", "is this breaking" and "public api". A
   review's task text names the subject of the patch, and what the diff removes
-  is what the review is about to find out. So the one intent that carries the
+  is what the review is about to find out. So the one intent that has the
   matcher, the marker and the two `.rst` checks is out of a review's reach at
   all.
 - `D-ANS-035` records the same property from the writer's side, as its second
@@ -38,11 +38,11 @@ instance of the same property.
 - What the feedback asks for is here, on the routes a core review now takes.
   `## Breaking Changes` of `knowledge/documents/typo3-commit-messages.md` states
   the matcher entry per removal, which matcher file takes which kind, and what
-  the scanned tag claims. The `breaking` intent carries the entry and the tag as
-  two checklist items, with `checkRst` and `checkExtensionScannerRst` as its
-  checks. `skills/typo3-core-patch-review/SKILL.md` forces "Enumerate what the
-  diff removes or renames before asking", and Public API is the first surface of
-  its `references/checklist.md`.
+  the scanned tag claims. The `breaking` intent has the entry and the tag as two
+  checklist items, with `checkRst` and `checkExtensionScannerRst` as its checks.
+  `skills/typo3-core-patch-review/SKILL.md` forces "Enumerate what the diff
+  removes or renames before asking", and Public API is the first surface of its
+  `references/checklist.md`.
 - The route a core review takes no longer passes `typo3_task_guide`. The
   `routing` block of `knowledge/server-scope.json` sends "Reviewing a TYPO3 core
   patch … rather than a project or an extension" to four tools.
@@ -80,9 +80,9 @@ instance of the same property.
   checklist the card already names.
 - Not closed on the spot and not taken on as something new. The change is an
   audit shape on `typo3_task_guide`, which touches the declared `changeType`
-  enum, and `R-GUI-006` already carries it with a card of its own.
+  enum, and `R-GUI-006` already has it with a card of its own.
 - `R-GUI-006` is no longer a single report. Two sessions from two task shapes is
-  what takes a card off `low`, and the card that carries the work is another
+  what takes a card off `low`, and the card that has the work is another
   session's claim. So the raise stands here and on the card that serves this
   feedback rather than on that one (`D-FBK-010`).
 - The feedback's own rule is not written into `knowledge/`. It is a statement

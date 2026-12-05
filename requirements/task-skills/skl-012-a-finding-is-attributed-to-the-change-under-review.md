@@ -25,13 +25,13 @@ lower one, because reachability is what a diff establishes worst.
 
 ## From
 
-The second recorded `REVIEW-03` run attributed twice unasked, and both carried
-weight. It established that the parse the patch adds already exists one line up
-and is byte-identical on `origin/14.3`. That turns the finding from "the patch
-parses TSConfig" into "the patch makes an already-parsed flag take effect", a
-different report to the author. And it marked the empty-tab finding "cosmetic
-and new" rather than inflated it. Nothing in the skill asked for either, so
-nothing makes the next run do it.
+The second recorded `REVIEW-03` run attributed twice unasked, and both mattered.
+It established that the parse the patch adds already exists one line up and is
+byte-identical on `origin/14.3`. That turns the finding from "the patch parses
+TSConfig" into "the patch makes an already-parsed flag take effect", a different
+report to the author. And it marked the empty-tab finding "cosmetic and new"
+rather than inflated it. Nothing in the skill asked for either, so nothing makes
+the next run do it.
 
 `D-SKL-007` records where a session read the general form and what it rejected
 with it.

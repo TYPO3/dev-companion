@@ -13,12 +13,12 @@ use TYPO3\DevCompanion\Http\Fetch;
  *
  * The provider `IssueTracker` asks first — `D-ANS-197`. It answered in a tenth
  * of a second on 2026-11-27, minutes behind the review server, while the
- * tracker itself answered nothing in 20 seconds. An issue carries its comments,
+ * tracker itself answered nothing in 20 seconds. An issue has its comments,
  * its relations and its changes in one read, so no answer here asks the review
  * server. Read only, no login. forger.typo3.org redirects to the host below.
  *
  * It answers for the changes too, over `/api/v1/changes` — `D-ANS-198`. A
- * change it lists carries no commit and no address of its owner, so a change
+ * change it lists has no commit and no address of its owner, so a change
  * read by name stays with the review server.
  *
  * @phpstan-import-type Row from IssueProvider
@@ -131,7 +131,7 @@ final class Forger implements IssueProvider, ChangeProvider
         return $fields;
     }
 
-    /** One read per issue, because only a read of one issue carries its relations. */
+    /** One read per issue, because only a read of one issue returns its relations. */
     public function rows(array $numbers): array
     {
         $rows = [];
@@ -263,7 +263,7 @@ final class Forger implements IssueProvider, ChangeProvider
 
     /**
      * The people on either side of the issues Forger finds for a name, whose
-     * name carries every word of it.
+     * name contains every word of it.
      */
     public function people(string $name): array
     {
@@ -278,7 +278,7 @@ final class Forger implements IssueProvider, ChangeProvider
             }
         }
 
-        return IssueTracker::carrying($people, $name);
+        return IssueTracker::containingEvery($people, $name);
     }
 
     /**
@@ -410,7 +410,7 @@ final class Forger implements IssueProvider, ChangeProvider
     /**
      * One change as Forger sends it, in the shape `Gerrit` answers in.
      *
-     * A list item carries the fields alone, and the read of one change carries
+     * A list item has the fields alone, and the read of one change has
      * its `Releases:` branches and where it was cherry-picked from. Forger
      * names no commit and no address, so both stay empty. A vote is on the
      * row already, which the review server sends only for a change read by
@@ -624,7 +624,7 @@ final class Forger implements IssueProvider, ChangeProvider
 
     /**
      * One issue as Forger sends it, in the shape every provider answers in. A
-     * list item carries the fields alone, and the read of one issue carries
+     * list item has the fields alone, and the read of one issue has
      * the rest.
      *
      * @param array<string, mixed> $item

@@ -4,7 +4,7 @@ title: 'The entry point claims patch work'
 date: 2026-08-08
 status: open
 coveredBy:
-  - KnowledgeTest::theInvocationNotesNameTheInstallAFreshCheckoutOwes
+  - KnowledgeTest::theInvocationNotesNameTheInstallAFreshCheckoutNeeds
   - ScopeTest::theEntryPointClaimsTheWorkThatEndsBeforeAPatch
 ---
 
@@ -39,8 +39,8 @@ task ended one step before a patch.
   — `feedback/2026-08-07-231203`.
 - Nothing routed, because no skill sat where the client reads them. That is a
   setup fault of this repository's and is why the run settles nothing about
-  `SKILL-12`. What it does settle is what the tools carry alone, and the tracker
-  half carried well.
+  `SKILL-12`. What it does settle is what the tools do alone, and the tracker
+  half did well.
 
 ## Decided
 

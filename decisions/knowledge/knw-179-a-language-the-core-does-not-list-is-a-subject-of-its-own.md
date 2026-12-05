@@ -31,7 +31,7 @@ operating system locale.
   <iso> not available or active" unless the iso code is in that list and
   active, on the same four.
 - `ConfigurationManager::isValidLocalConfigurationPath()` accepts a path on
-  `allowedSettingsPaths` or in `DefaultConfiguration.php`. Neither carries
+  `allowedSettingsPaths` or in `DefaultConfiguration.php`. Neither has
   `SYS/localization` on any of the four, so `setLocalConfigurationValueByPath()`
   returns `false`. `ConfigurationSetCommand` exists from `.checkouts/14.3` on
   and reports that `false` as "Could not set" with exit code 1. That is the
@@ -50,7 +50,7 @@ operating system locale.
 
 - Closed on the spot under `D-FBK-052`. The run read the checkouts and has the
   evidence, and no contract moves.
-- A new hint `user-defined-locale` in `knowledge/hints/labels.json` carries the
+- A new hint `user-defined-locale` in `knowledge/hints/labels.json` has the
   registration, the silent configuration API and the operating system locale.
   `site-label-language` gains one sentence that points at it.
 - One session reported it, so nothing here goes beyond the hint.

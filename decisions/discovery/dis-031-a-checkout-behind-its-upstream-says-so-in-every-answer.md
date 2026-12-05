@@ -20,8 +20,8 @@ count and the pull that ends it.**
   rolling release, and nothing told a session that its checkout had fallen
   behind.
 - The maintainer chose on 2026-10-05: GitHub's compare API rather than a
-  `git fetch`, and one read at the start, kept an hour. The notice stands in
-  front of every answer, beside a section in `typo3_server_scope`.
+  `git fetch`, and one read at the start, kept an hour. The notice is in front
+  of every answer, beside a section in `typo3_server_scope`.
 - Read on 2026-10-05: `compare/<commit>...main` answers `ahead_by` 3 for a
   commit three behind, in 0.22 s, and 404 for a commit the upstream does not
   have.
@@ -33,8 +33,8 @@ count and the pull that ends it.**
 - The read waits two seconds at most and happens at the start alone. The server
   keeps the answer an hour in a file every session of the checkout shares. Each
   tool call reads that file rather than the network.
-- `unavailable` is never reported as current. The section carries the time of
-  the last read that worked, and the answers say nothing.
+- `unavailable` is never reported as current. The section has the time of the
+  last read that worked, and the answers say nothing.
 - A commit the upstream lacks, a local one, is `unknown`. Nothing is counted
   against it.
 - The server reports and never pulls. A pull changes the guides a session
@@ -50,7 +50,7 @@ count and the pull that ends it.**
 
 ## Since then
 
-`unavailable` alone did not say why. The report now carries `reason`: GitHub did
-not answer, or answered without a count. The start writes it to stderr, and the
+`unavailable` alone did not say why. The report now has `reason`: GitHub did not
+answer, or answered without a count. The start writes it to stderr, and the
 section states it. A PHP that lacks a required extension never reads,
 `D-ANS-176`.

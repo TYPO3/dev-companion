@@ -60,7 +60,7 @@ final class CliTest extends TestCase
      * An appointment comes up on its clock and on its own command, and the
      * second half is the one that was absent.
      *
-     * A recurring todo whose `Run:` names a command this console owns runs it
+     * A recurring todo whose `Run:` names a command this console defines runs it
      * rather than assumes. The command exits nonzero when it found work, so the
      * todo stops the moment there is none. What that costs is a todo pointed at
      * a command that always exits 0. It never comes up, whatever its cadence
@@ -148,7 +148,7 @@ final class CliTest extends TestCase
      */
     #[Decision('D-FBK-020')]
     #[Test]
-    public function theTodoItHandsOverNamesTheFileItIs(): void
+    public function theTodoItGivesNamesTheFileItIs(): void
     {
         $this->queueATodo();
 
@@ -173,7 +173,7 @@ final class CliTest extends TestCase
             return;
         }
 
-        // A worktree on no claim gets a refusal, and a refusal hands over no
+        // A worktree on no claim gets a refusal, and a refusal gives no
         // todo to name a path for.
         self::assertTrue(Todo::linked(), 'nothing was handed over at all, and this checkout is not a worktree');
     }
@@ -215,7 +215,7 @@ final class CliTest extends TestCase
         self::assertDoesNotMatchRegularExpression(
             '/<[a-z][^>]*>/',
             Todo::BRIEFING,
-            'the message carries a placeholder, and a caller who leaves it standing sends it',
+            'the message has a placeholder, and a caller who leaves it standing sends it',
         );
         self::assertStringContainsString(
             'bin/cli todo:next --worktree',
@@ -302,7 +302,7 @@ final class CliTest extends TestCase
     }
 
     /**
-     * A branch that carried nothing goes with its worktree, because one nobody
+     * A branch that had nothing goes with its worktree, because one nobody
      * takes down is a todo `todo:claim` passes over for good.
      *
      * That is the failure this command exists to prevent. Nothing moves on a
@@ -312,7 +312,7 @@ final class CliTest extends TestCase
      */
     #[Decision('D-DOC-060')]
     #[Test]
-    public function droppingAWorktreeDeletesABranchThatCarriedNothing(): void
+    public function droppingAWorktreeDeletesABranchThatHadNothing(): void
     {
         $asked = [];
         Checkouts::useRunner($this->gitAnswering([
@@ -328,7 +328,7 @@ final class CliTest extends TestCase
         $printed = $buffer->fetch();
 
         self::assertSame(0, $exit, $printed);
-        self::assertStringContainsString('carried nothing and is deleted', $printed);
+        self::assertStringContainsString('had nothing and is deleted', $printed);
         self::assertContains('git -C ' . Paths::root() . ' branch -d todo/alpha', $asked);
     }
 
@@ -382,7 +382,7 @@ final class CliTest extends TestCase
      */
     #[Decision('D-DOC-060')]
     #[Test]
-    public function droppingAWorktreeKeepsABranchThatCarriesWork(): void
+    public function droppingAWorktreeKeepsABranchThatHasWork(): void
     {
         $asked = [];
         Checkouts::useRunner($this->gitAnswering([
@@ -397,7 +397,7 @@ final class CliTest extends TestCase
         $printed = $buffer->fetch();
 
         self::assertSame(0, $exit, $printed);
-        self::assertStringContainsString('carries 3 commits nothing else does, so it stays', $printed);
+        self::assertStringContainsString('has 3 commits nothing else does, so it stays', $printed);
         self::assertNotContains('git -C ' . Paths::root() . ' branch -d todo/alpha', $asked);
     }
 

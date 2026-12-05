@@ -10,7 +10,7 @@ testedBy:
 
 # R-PRJ-001 — The project is describable from its files alone
 
-**The files of the repository the session stands in describe it on their own.**
+**The files of the repository the session is in describe it on their own.**
 
 That is its TYPO3 and PHP constraints, and the extensions that are its own
 rather than TYPO3's. It is the sites it configures with the sets they depend on,

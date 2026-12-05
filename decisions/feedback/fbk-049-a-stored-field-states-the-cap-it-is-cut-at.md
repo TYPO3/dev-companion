@@ -22,16 +22,16 @@ brief and finds out afterwards which sentences it cost.
 ## Evidence
 
 - `feedback/2026-08-18-080803`, from `/home/benji/projects/blog`. It reports the
-  loss of the last 650 characters of `feedback/2026-08-18-080710`. That file
-  carries `[cut: 650 characters past the 4000-character limit]` where its
-  observation stops. The loss is exactly what the report says it is.
+  loss of the last 650 characters of `feedback/2026-08-18-080710`. That file has
+  `[cut: 650 characters past the 4000-character limit]` where its observation
+  stops. The loss is exactly what the report says it is.
 - `Channel::MAX_FIELD_LENGTH` is 4000 and `text()` applies it to `observation`,
   `query` and `suggestion`. `model` has its own 80. `subject` goes through
   neither. `title()` cuts the heading it becomes to 97 characters plus `...`,
   and the subject stands nowhere else, so what stood past 97 is gone. None of
   the four descriptions in `FeedbackRecord::inputSchema()` states a number.
 - The cap the feedback reports is the rare one. Across 440 recorded feedback,
-  open and archived, two carry a `[cut:` marker.
+  open and archived, two have a `[cut:` marker.
 - The cap it did not know about is the common one. 321 of those 440 have a title
   that ends in `...`. For 115 of them the title's 97-character stem is not how
   the observation opens, so a subject arrived and lost its tail. Neither the
@@ -40,7 +40,7 @@ brief and finds out afterwards which sentences it cost.
   `so it is only discovere...` and its observation opens `Task: fix ext:blog's`.
   It lost characters from two fields, reported one, and never saw the other.
 - `bin/cli hints:probe` on the feedback's own query reaches nothing, and would
-  not. The gap is a sentence in a schema this repository owns rather than a
+  not. The gap is a sentence in a schema this repository covers rather than a
   statement about TYPO3. Rung 1a does not apply.
 - `R-FBK-015` applies, and applies to what `text()` handles.
   `FeedbackTest::aFieldCutForLengthSaysSoInTheFileAndInTheAnswer` and
@@ -95,7 +95,7 @@ brief and finds out afterwards which sentences it cost.
 ## Wrong if
 
 - A feedback loses its assessment after the caps stand stated. The tail cut
-  would then be the half worth a change. The number would have been the cheaper
+  would then be the half worth a change. The number would have been the easier
   part of an answer that needed both.
 - The subject entry in `cut` reads as noise. It would fire on a quarter of every
   record, next to a title whose `...` already says a cut happened exactly where

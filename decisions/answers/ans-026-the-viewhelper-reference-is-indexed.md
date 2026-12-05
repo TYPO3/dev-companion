@@ -15,8 +15,8 @@ part of what the index knows about it.**
 
 [`D-ANS-023`](ans-023-a-viewhelper-question-is-answered-by-widening-the-manual-index.md)
 is the finding: three books, and none of them documents a ViewHelper. This entry
-took its place. The index carries the book, and that cost the one thing every
-base used to have in common.
+took its place. The index has the book, and that cost the one thing every base
+used to have in common.
 
 ## Evidence
 
@@ -38,7 +38,7 @@ base used to have in common.
 - One question that merely says Fluid is not taken over by it. Measured live at
   14.3, `Fluid template layout partial section` still puts Multi-language Fluid
   templates first, with the `section` and `layout` pages second and fifth. All
-  189 pages carry "Fluid" in the `manual` field, and a term everything carries
+  189 pages have "Fluid" in the `manual` field, and a term everything has
   separates nothing.
 - The other manuals keep their questions: TCA `inline`, the TypoScript content
   objects and the functional-testing pages come back as before.
@@ -56,7 +56,7 @@ base used to have in common.
 - Not decided here: the tokenizer. `f:if` reaches `Global/Else.html` and not
   `Global/If.html`, because `TermSearch::terms()` drops every word under three
   characters and `then` is a stopword. The lever is `TermSearch`, which the hint
-  and prose corpora go through as well, so it carries a todo of its own.
+  and prose corpora go through as well, so it has a todo of its own.
 
 ## Assumed
 
@@ -74,10 +74,11 @@ base used to have in common.
   `D-ANS-023` recorded, and nothing fails anywhere.
 - Its short titles start to win questions that are not about a ViewHelper. What
   says they do not is a handful of queries at one version, not a suite.
-- The single-file page becomes what a search pays for. Every manual root links
-  `singlehtml/Index.html`, the whole book as one page, and `isDocumentPage()`
-  lets it into the index as an ordinary candidate. For this book it is 2.9 MB,
-  where in the three under `/m/` it has been cheap enough to go unnoticed.
+- The single-file page becomes what a search spends its time on. Every manual
+  root links `singlehtml/Index.html`, the whole book as one page, and
+  `isDocumentPage()` lets it into the index as an ordinary candidate. For this
+  book it is 2.9 MB, where in the three under `/m/` it has been small enough to
+  go unnoticed.
 
 ## Since then
 
@@ -85,7 +86,7 @@ The tokenizer this entry left undecided is
 [`D-ANS-028`](ans-028-a-two-letter-query-word-is-searched-for.md).
 `TermSearch::terms()` admits a two-letter word, so `f:if` reaches
 `Global/If.html` rather than nothing — and it reaches it eighth. Ten of the 1419
-pages carry `if` as a whole word and all ten score the same. So the build order
+pages have `if` as a whole word and all ten score the same. So the build order
 of the index decides between the page titled "if" and Should Use Cached Page
 Data If Available Event. That is this entry's own ground rather than the
 tokenizer's. `UNDILUTED_WORDS` is 12 and no title in any of the four books is

@@ -68,7 +68,7 @@ enum Scope: string
 
     /**
      * The files that stand at the root of whatever repository contains them. So
-     * the repository the session stands in places them, and no word in the
+     * the repository the session works in places them, and no word in the
      * task does (`D-SCO-017`).
      *
      * @var array<int, string>
@@ -89,7 +89,7 @@ enum Scope: string
         'typo3 core', 'core patch', 'core contribution',
         // The work that ends before a patch names the core as a tracker and a
         // checkout rather than as a patch. "Triage an old open core bug report"
-        // carried none of the three above. So a triage in a checkout
+        // contained none of the three above. So a triage in a checkout
         // `typo3_project_describe` had just called `core-checkout` got the
         // extension side of every intent it matched (`D-SKL-023`).
         'core issue', 'core bug', 'core checkout', 'core backlog', 'core tracker',
@@ -97,7 +97,7 @@ enum Scope: string
         'forge',
         // The review server as people name it. A patch from review is a change
         // on review.typo3.org, because elsewhere it is a pull request. The
-        // words of SKILL-13 carried nothing else, and a session that fetches
+        // words of SKILL-13 contained nothing else, and a session that fetches
         // has no path yet (`D-SCO-018`).
         'patch from review',
     ];
@@ -154,7 +154,7 @@ enum Scope: string
      * What every tool says when nothing in the call places the work at all.
      *
      * Not a hedge: the answer below is still the core's own, because there is
-     * no second body of it to hand over. What is new is that the caller is told
+     * no second body of it to give. What is new is that the caller is told
      * which question was never answered, and how to answer it.
      */
     public const UNCERTAIN_NOTICE = 'Nothing here says which repository this work is in — no path with a '
@@ -264,7 +264,7 @@ enum Scope: string
             // the next. A path it has no package for says nothing, which is
             // most of them. The markers above placed a file inside a package.
             $systemExtension = Instance::isSystemExtension($lowered);
-            // The key the repository the session stands in declares for itself
+            // The key the repository the session works in declares for itself
             // answers the same question from its own manifest. That is the one
             // source there is before `composer install` has run (`D-SCO-012`).
             if ($systemExtension === false || $lowered === Instance::startedInPackage()) {
@@ -298,7 +298,7 @@ enum Scope: string
         return self::ofTheRepositoryStartedIn();
     }
 
-    /** What the repository the session stands in is, as a scope. */
+    /** What the repository the session works in is, as a scope. */
     private static function ofTheRepositoryStartedIn(): self
     {
         return match (Instance::startedIn()) {
@@ -362,7 +362,7 @@ enum Scope: string
     }
 
     /**
-     * Whether the session stands in the core monorepo.
+     * Whether the session works in the core monorepo.
      *
      * The mirror of the gate above, for the other layout. `Classes/`,
      * `Configuration/` and `Resources/` are what lays out a package, and from
@@ -491,8 +491,8 @@ enum Scope: string
     /**
      * Whether a single step, check or checklist item is core-only.
      *
-     * The distinction the notice draws in prose has to stand in the payload
-     * too, and it stands per line rather than per section. A checklist mixes
+     * The distinction the notice draws in prose has to be in the payload
+     * too, and it applies per line rather than per section. A checklist mixes
      * "reproduce the bug with a failing test", true anywhere, with "add a
      * changelog file under typo3/sysext/". That is a path that does not exist
      * in the repository the caller is in.

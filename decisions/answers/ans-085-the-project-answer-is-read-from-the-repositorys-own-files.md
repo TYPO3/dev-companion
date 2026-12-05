@@ -23,9 +23,9 @@ installed packages gates the whole answer.
 - `feedback/2026-08-18-070333` reports it from a fresh clone of
   `github.com/TYPO3GmbH/blog`. One call, `cause: no-installation`, and four Bash
   calls over `.ddev/config.yaml`, `composer.json`, `package.json` and the rest
-  to read by hand what the answer would have carried. The identical call after
-  the install returned all of it, the environment block included. It came out of
-  a file that had not changed between the two calls.
+  to read by hand what the answer would have had. The identical call after the
+  install returned all of it, the environment block included. It came out of a
+  file that had not changed between the two calls.
 - Re-run on 2026-08-18 against this branch. `bin/typo3-dev-companion` over stdio
   from a directory with that repository's `composer.json` and
   `.ddev/config.yaml` and nothing else answers the `unsupported` object. It
@@ -47,13 +47,13 @@ installed packages gates the whole answer.
   configuration, a document root, a site configuration, a lock file. Those are
   what the answer withholds exactly there.
 - That skill already sends the caller to the file by hand. It says "where the
-  answer does not carry them, the file is the only place they are readable",
+  answer does not have them, the file is the only place they are readable",
   about the DDEV lifecycle. The four Bash calls are that sentence in action.
 - Two places prescribe the call. `skills/base.md` opens its order with it, and
   so do the `instructions` returned at initialize.
 - `R-PRJ-001` states the same promise, "No console, no database, so it answers
-  on a fresh clone", and carries the mark `held`. Both tests it names stand on
-  an installed tree. `theProjectIsDescribedFromItsFilesAlone` builds one through
+  on a fresh clone", and has the mark `held`. Both tests it names stand on an
+  installed tree. `theProjectIsDescribedFromItsFilesAlone` builds one through
   `composerProject('vendor', '13.4.33')`, and
   `withoutAnInstallationThereIsNoProjectToDescribe` hands in no start directory
   at all. Nothing guards the sentence for a clone that was never installed.
@@ -68,7 +68,7 @@ installed packages gates the whole answer.
 - Step 1b of the ladder, the shape. The answer is available here and no call
   returns it. Every field named above comes from files this server already
   opens, and the session read them out of the checkout instead. Not step 2,
-  since no other tool carries them either.
+  since no other tool has them either.
 - Queued rather than closed on the spot. It changes `Project::describe()`, the
   discovery that finds a root, and the tool's declared `outputSchema`.
   `documentation/records/judging.rst` puts a schema beyond a run that has read
@@ -101,10 +101,10 @@ installed packages gates the whole answer.
 ## Assumed
 
 - That `D-ANS-083` survives it. That entry discharges the skill's
-  `typo3_server_scope` step with any describe answer, because `cause` carries
-  the distinction between nothing found and nothing that runs. So whatever
-  states the absent installation in the new shape has to carry it as well. The
-  todo reads that entry rather than the work after it.
+  `typo3_server_scope` step with any describe answer, because `cause` has the
+  distinction between nothing found and nothing that runs. So whatever states
+  the absent installation in the new shape has to have it as well. The todo
+  reads that entry rather than the work after it.
 - That a clone nobody has installed is an ordinary state rather than an exotic
   one. One session reports it, and the workflow that declares it as its entry
   condition is what makes it ordinary.
@@ -114,18 +114,18 @@ installed packages gates the whole answer.
 
 ## Wrong if
 
-- A session on a fresh clone reads the same files by hand after the answer
-  carries them. Then the fields arrived and were not taken, which is step 4 and
-  a rewrite rather than a seam.
+- A session on a fresh clone reads the same files by hand after the answer has
+  them. Then the fields arrived and were not taken, which is step 4 and a
+  rewrite rather than a seam.
 - The answer starts to report a project in a repository that has nothing to do
   with TYPO3. Then the root rule admits too much, and the gate did that work as
   well as the one it took the blame for.
 - A caller reads the installation-less answer as an installed one — recommends a
   version, or reports the extension list as empty. Then the state is not said
-  loudly enough, and the `unsupported` shape was what carried it.
+  loudly enough, and the `unsupported` shape was what had it.
 - The three withheld fields turn out to be what the workflow needed, and a
   session on a fresh clone stops on the absent `typo3Version` anyway. Then the
-  seam is in the wrong place and the answer owed there is a different one.
+  seam is in the wrong place and the answer due there is a different one.
 
 ## Since then
 

@@ -14,8 +14,8 @@ Every correction it could not reach was about how the result reads.**
 
 ## Evidence
 
-- `feedback/archive/2026-09-02-135112` lists what carried the session, and each
-  entry is a registration or a stored shape. `typo3_record_lookup` returned
+- `feedback/archive/2026-09-02-135112` lists what the session relied on, and
+  each entry is a registration or a stored shape. `typo3_record_lookup` returned
   3,101 rows on one folder split by status. That decided the edit surface and
   turned two statuses no content element can select into a result.
   `typo3_schema_lookup` returned a date column as a nullable bigint. That is why
@@ -53,7 +53,7 @@ Every correction it could not reach was about how the result reads.**
   sits in no queue on this entry: one session that connects an answer late is
   not yet evidence that the answer arrives wrong.
 - The strengths stand recorded and nothing gets built from them. `D-FBK-018` is
-  why: an account of a run confirms no decision, and what these two carry is
+  why: an account of a run confirms no decision, and what these two have is
   where the line runs.
 
 ## Assumed

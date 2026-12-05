@@ -20,7 +20,7 @@ session read every place that states a boundary and found where it came from.
 ## Evidence
 
 - The four places that state one.
-  - `knowledge/server-scope.json` carried it as a `doesNotCover` entry — "The
+  - `knowledge/server-scope.json` had it as a `doesNotCover` entry — "The
     knowledge base is scoped to contributing to the core". That entry is the
     canonical text anyone who writes about scope copies from.
   - `knowledge/typo3-core-architecture.md` opened its TypoScript section with

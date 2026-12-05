@@ -11,8 +11,8 @@ namespace TYPO3\DevCompanion\Search;
  * label at a time. So a query of more than one word only ever matches where
  * that exact string occurs in one label. That is almost never, while the tool
  * asks for words. So this hands the words over as an alternation, which brings
- * back every label that carries at least one of them. The intersection happens
- * here. A label answers the query when it carries all of them, in its text or
+ * back every label that contains at least one of them. The intersection happens
+ * here. A label answers the query when it contains all of them, in its text or
  * in its trans-unit id, in any order.
  *
  * The alternation is one console call rather than one per word. A console call
@@ -52,7 +52,7 @@ final class LabelSearch
     }
 
     /**
-     * The console option that returns every label that carries at least one
+     * The console option that returns every label that contains at least one
      * term.
      *
      * Without terms this is the empty search the console reads as "everything".
@@ -76,22 +76,22 @@ final class LabelSearch
     }
 
     /**
-     * The items that carry every term, in any of the fields searched.
+     * The items that contain every term, in any of the fields searched.
      *
      * No word boundary. A trans-unit id is `labels.save_document`, and an
      * underscore is a word character, so an anchor would drop exactly the ids a
      * caller searches by.
      *
-     * An item may carry an `identifiers` field as well. Those are the names its
+     * An item may have an `identifiers` field as well. Those are the names its
      * own text writes, which a term reaches whole rather than as a substring.
-     * That is the second way to carry a term, and an item without the field has
+     * That is the second way to contain a term, and an item without the field has
      * one.
      *
      * @param array<int, array<string, mixed>> $items
      * @param array<int, string> $terms
      * @return array<int, array<string, mixed>>
      */
-    public static function carryingEvery(array $items, array $terms): array
+    public static function matchingEvery(array $items, array $terms): array
     {
         if ($terms === []) {
             return array_values($items);
@@ -101,7 +101,7 @@ final class LabelSearch
             $haystack = self::haystack($item);
             $identifiers = mb_strtolower((string) ($item['identifiers'] ?? ''));
             foreach ($terms as $term) {
-                if (!self::carries($haystack, $term) && !self::names($identifiers, $term)) {
+                if (!self::contains($haystack, $term) && !self::names($identifiers, $term)) {
                     return false;
                 }
             }
@@ -113,8 +113,8 @@ final class LabelSearch
     /**
      * The fields a search runs over, as one string.
      *
-     * A label carries its trans-unit id and its source text. A changelog entry
-     * carries its file name and gains the title inside the file where the names
+     * A label has its trans-unit id and its source text. A changelog entry
+     * has its file name and gains the title inside the file where the names
      * alone reached nothing — `D-ANS-041`. What an entry's body names is not
      * here: `names()` reaches an identifier whole.
      *
@@ -152,7 +152,7 @@ final class LabelSearch
     }
 
     /**
-     * Whether one haystack carries one term.
+     * Whether one haystack contains one term.
      *
      * Plain containment, and one addition for the term that spells an
      * identifier: `ext_tables.php`, `SC_OPTIONS`, `mod.web_layout`. Code writes
@@ -161,10 +161,10 @@ final class LabelSearch
      * in extensions", so the caller's own form of the thing reached neither.
      * Compared without the separators, the two are the same string.
      *
-     * Only a term that carries one compares that way. So nothing a query
+     * Only a term that contains one compares that way. So nothing a query
      * without separators reaches changes, and nothing this ever matched stops.
      */
-    private static function carries(string $haystack, string $term): bool
+    private static function contains(string $haystack, string $term): bool
     {
         if (str_contains($haystack, $term)) {
             return true;
@@ -201,18 +201,18 @@ final class LabelSearch
     {
         $counts = [];
         foreach ($terms as $term) {
-            $counts[] = ['term' => $term, 'matchCount' => count(self::carryingEvery($items, [$term]))];
+            $counts[] = ['term' => $term, 'matchCount' => count(self::matchingEvery($items, [$term]))];
         }
 
         return $counts;
     }
 
     /**
-     * The most of a query a label or a changelog entry still carries, as a
+     * The most of a query a label or a changelog entry still contains, as a
      * query a caller can ask.
      *
      * The computation is `Subsets`. What is this corpus's own is the field pair
-     * and the match, the same `carries()` that `carryingEvery()` and
+     * and the match, the same `contains()` that `matchingEvery()` and
      * `perTermCounts()` answer with, identifier forms included (`D-ANS-016`).
      *
      * @param array<int, array<string, mixed>> $items
@@ -224,7 +224,7 @@ final class LabelSearch
         return Subsets::largestReaching(
             array_map(self::haystack(...), array_values($items)),
             $terms,
-            self::carries(...),
+            self::contains(...),
         );
     }
 }

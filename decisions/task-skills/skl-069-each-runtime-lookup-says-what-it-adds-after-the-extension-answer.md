@@ -28,8 +28,8 @@ right to skip five tools.
   `typo3_rule_lookup` once and `typo3_commit_message_guide` five times. That is
   against six named tools it read and passed over.
 - **The wording is in `skills/base.md`, not in the skill the feedback names.**
-  The section *Two kinds of lookup, and neither stands in for the other* names
-  the five and pairs them against `typo3_hint_lookup` and
+  The section *Two kinds of lookup, and neither replaces the other* names the
+  five and pairs them against `typo3_hint_lookup` and
   `typo3_documentation_lookup`. Step 2 of the same file is
   `typo3_extension_describe`. The installer copies that file into every
   published skill as `references/base.md`, so the collision is in each of them.
@@ -39,7 +39,7 @@ right to skip five tools.
   `documentation/contributing/writing-a-skill.rst` forbids.
 - **None of the five is redundant after step 2**, read off the tool
   declarations. `backendModules` is the identifiers in
-  `Configuration/Backend/Modules.php`. `typo3_backend_module_lookup` carries the
+  `Configuration/Backend/Modules.php`. `typo3_backend_module_lookup` has the
   tree position, the labels, the access level, the routes and the navigation
   component the parent supplies. Its description says a read of the registration
   files "says a module is not page-tree navigated when it is". `icons` is what
@@ -61,8 +61,8 @@ right to skip five tools.
   `ext_localconf.php`: "a hook, an RTE preset or a global Fluid namespace it
   sets is in none of the lists above". That landed on 2026-08-04 in `2da06932`,
   a fortnight before the run, and the session read the empty list correctly. The
-  tool owes nothing. What remains is a skill that says which lookup answers the
-  surface.
+  tool is missing nothing. What remains is a skill that says which lookup
+  answers the surface.
 - `typo3_documentation_lookup` is the sixth uncalled tool, and the feedback
   withdraws it. The session's version questions were "since when does this
   exist", which the manual cannot answer by page title, and it says so itself.
@@ -85,7 +85,7 @@ right to skip five tools.
   call something already in the session answers, and step 2 answers none of
   these five questions whole. The text is per lookup and says what it adds.
 - Priority `normal`. What sets it is that the wording sits in the file every
-  published skill carries and that the failure is silent. Five surfaces reported
+  published skill has and that the failure is silent. Five surfaces reported
   assessed off a static registration list is what `R-SKL-013` exists to prevent.
   What keeps it off `high` is one session, whose own account is that the audit
   did not visibly suffer for it.
@@ -105,12 +105,12 @@ right to skip five tools.
 ## Wrong if
 
 - A corrected base sends a session to the five and each returns what step 2
-  already had. Then the surfaces really do overlap and the base owed a discharge
-  rather than a distinction.
+  already had. Then the surfaces really do overlap and the base needed a
+  discharge rather than a distinction.
 - The extra calls change no finding in a recorded run. Then the rule costs five
   round trips per audit for nothing. It belongs at the surfaces where a finding
   turned on it rather than on every surface in scope.
-- The next report of the same skip comes out of a skill whose base carries the
+- The next report of the same skip comes out of a skill whose base has the
   correction. Then the wording was not what lost. The cause is the schema a
   client that defers has to load before it may call anything. `D-SKL-060` and
   `D-AUD-011` judged that, and its card waits in `todo/waiting/`.
@@ -119,6 +119,6 @@ right to skip five tools.
 
 The correction says the distinction rather than the pair, what one package
 registers against what the installation resolved. Each of the five names what
-step 2 could not have had. Nothing measures it yet. No recorded run carries an
-audit made with the corrected base, so neither of the first two **Wrong if** has
+step 2 could not have had. Nothing measures it yet. No recorded run has an audit
+made with the corrected base, so neither of the first two **Wrong if** has
 evidence either way.

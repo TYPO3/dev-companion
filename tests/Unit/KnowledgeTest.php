@@ -386,13 +386,13 @@ final class KnowledgeTest extends TestCase
      * is not mine" is worth more than a half-answer, because the half-answer is
      * the one a reader believes.
      *
-     * So the page names the invocation and carries no core symbol of its own. A
+     * So the page names the invocation and contains no core symbol of its own. A
      * signature written here is right on its day, and nothing in the answer
      * would tell a caller which day that was.
      */
     #[Decision('D-VER-007')]
     #[Test]
-    public function theCrossMajorPageHandsOverTheReadingAndNoSignature(): void
+    public function theCrossMajorPageGivesTheReadingAndNoSignature(): void
     {
         $page = Documents::read('extension/compatibility/a-declared-major-that-is-not-installed');
 
@@ -402,7 +402,7 @@ final class KnowledgeTest extends TestCase
     }
 
     /**
-     * What the patch may not carry, where the review judges it.
+     * What the patch may not contain, where the review judges it.
      *
      * `D-KNW-141`. The section said to avoid unrelated refactoring in a bug fix
      * and stopped there. So the array collapsed on the way past and the file
@@ -442,7 +442,7 @@ final class KnowledgeTest extends TestCase
 
     /**
      * A brief names the page that writes up the recognized work (`D-GUI-012`),
-     * and an id that answers nothing is worse than no pointer. The caller pays
+     * and an id that answers nothing is worse than no pointer. The caller spends
      * a `typo3_rule_lookup` call to hear that the document does not exist. One
      * direction only. A document no intent names still stands at orientation
      * and serves as its resource. The skills the same file routes to have no
@@ -505,7 +505,7 @@ final class KnowledgeTest extends TestCase
     }
 
     #[Test]
-    public function aMatchedSectionCarriesItsSourceAndCoverage(): void
+    public function aMatchedSectionHasItsSourceAndCoverage(): void
     {
         $results = Documents::search('deprecation');
 
@@ -527,7 +527,7 @@ final class KnowledgeTest extends TestCase
         // to the filter, so it reaches a caller on any branch. That is how
         // "Since TYPO3 v14.1 a label marked that way raises an
         // E_USER_DEPRECATED" answered a 13.4 question, a sentence the bound
-        // would have carried. A version inside an example command is a
+        // would have contained. A version inside an example command is a
         // different thing and stays: "git push origin HEAD:refs/for/13.4" is
         // the command — `D-VER-002`.
         foreach (Documents::documents() as $document) {
@@ -552,7 +552,7 @@ final class KnowledgeTest extends TestCase
         // still must not. The range of a suite already lives on the suite in
         // test-suite-hints.json. A declaration here as well is one fact in two
         // places that can disagree. So a prose document may only name a suite
-        // every covered major carries. Anything narrower stays where
+        // every covered major has. Anything narrower stays where
         // typo3_test_run_guide filters it by targetVersion — `D-VER-002`,
         // `D-VER-005`.
         $everywhere = array_intersect(...array_map(TestSuiteHints::availableOn(...), Versions::majors()));
@@ -563,7 +563,7 @@ final class KnowledgeTest extends TestCase
                 self::assertContains(
                     $suite,
                     $everywhere,
-                    $document['id'] . ' hands over -s ' . $suite . '; prose may only name a suite that '
+                    $document['id'] . ' gives -s ' . $suite . '; prose may only name a suite that '
                         . 'test-suite-hints.json declares on every covered major',
                 );
             }
@@ -620,7 +620,7 @@ final class KnowledgeTest extends TestCase
     #[Decision('D-KNW-039')]
     #[Decision('D-KNW-111')]
     #[Test]
-    public function aChangelogQuestionIsToldWhichTypeTheChangeOwes(): void
+    public function aChangelogQuestionIsToldWhichTypeTheChangeNeeds(): void
     {
         // R-KNW-051. The list of four says nothing about which one the session
         // writes, and the type is the one part checkRst does not report. A
@@ -644,7 +644,7 @@ final class KnowledgeTest extends TestCase
         self::assertStringNotContainsString(
             'Task-',
             implode("\n", $intent['checklist'] ?? []),
-            'the changelog intent hands over a prefix checkRst rejects',
+            'the changelog intent gives a prefix checkRst rejects',
         );
     }
 
@@ -654,9 +654,9 @@ final class KnowledgeTest extends TestCase
     {
         // D-KNW-111. Two sessions read the guides list, saw no name for the
         // changelog and assembled the conventions from the core checkout. The
-        // rules sat in the page named for commit messages. The split pays only
+        // rules sat in the page named for commit messages. The split is worth it only
         // if the changelog query still lands, so this test checks both ends. The page
-        // carries its own id, and a backport question reaches it.
+        // has its own id, and a backport question reaches it.
         self::assertContains(
             'core/contribution/changelog',
             array_column(Documents::documents(), 'id'),
@@ -667,7 +667,7 @@ final class KnowledgeTest extends TestCase
         self::assertStringContainsString('<lts>.x', implode("\n", array_column($matches, 'body')));
 
         // A message-shaped query lands on the commit-message page, which names
-        // the page carrying the entry the message announces.
+        // the page with the entry the message announces.
         self::assertStringContainsString(
             'documentId="core/contribution/changelog"',
             Documents::read('core/contribution/commit-messages'),
@@ -705,17 +705,17 @@ final class KnowledgeTest extends TestCase
     }
 
     /**
-     * The page a task that writes files owes, and the one a task that writes
+     * The page a task that writes files needs, and the one a task that writes
      * none does not.
      *
      * A session writes its comments in the register it spent the task in. Three
      * reports traced a patch's twice-rejected comments back to this server's
-     * own surfaces — `D-DOC-068`. No intent owns the page, so it hangs off the
+     * own surfaces — `D-DOC-068`. No intent covers the page, so it hangs off the
      * property every writing intent shares.
      */
     #[Decision('D-DOC-068')]
     #[Test]
-    public function aTaskThatWritesFilesIsOwedThePageAboutItsProse(): void
+    public function aTaskThatWritesFilesNeedsThePageAboutItsProse(): void
     {
         $writing = Registry::call('typo3_task_guide', [
             'task' => 'Fix FormEngine client-side validation for TCA type=email fields',
@@ -846,7 +846,7 @@ final class KnowledgeTest extends TestCase
     }
 
     /**
-     * A procedure a kind of work owes, named without a second intent firing.
+     * A procedure a kind of work needs, named without a second intent firing.
      *
      * A session had `any/testing/browser-check` in the guides list its first
      * call returned. It never matched it against a task it did not have yet,
@@ -868,11 +868,11 @@ final class KnowledgeTest extends TestCase
         self::assertContains(
             'any/testing/browser-check',
             TaskIntents::guides($confirmed, false, false),
-            'the procedure a backend module owes',
+            'the procedure a backend module needs',
         );
 
-        // And a change that ends in nothing to look at owes it nowhere. It
-        // still owes the page every writing task does — `D-DOC-068` — so the
+        // And a change that ends in nothing to look at needs it nowhere. It
+        // still needs the page every writing task does — `D-DOC-068` — so the
         // assertion is about this procedure rather than about the list.
         self::assertNotContains(
             'any/testing/browser-check',
@@ -992,16 +992,16 @@ final class KnowledgeTest extends TestCase
     #[Test]
     public function aPromotedMemberIsAnsweredAsTheMoveTheCoreFilesNothingFor(): void
     {
-        // The section said what a wider parameter owes and nothing about a
+        // The section said what a wider parameter needs and nothing about a
         // wider visibility. So a reviewer with a protected-to-public promotion
         // read a submittable patch as unsubmittable. The sweep that settled it
-        // is in the entry: promotions carry no changelog file and reach
+        // is in the entry: promotions have no changelog file and reach
         // maintained release lines, which a breaking change cannot.
         $bodies = implode("\n", array_column(Documents::search('breaking change'), 'body'));
 
         self::assertStringContainsString('promoted from protected to public', $bodies);
         self::assertStringContainsString('which a breaking change cannot', $bodies);
-        // The direction the changelog does carry, so the reader is not left to
+        // The direction the changelog does contain, so the reader is not left to
         // read the silence as an omission.
         self::assertStringContainsString('Deprecation-86047', $bodies);
     }
@@ -1010,7 +1010,7 @@ final class KnowledgeTest extends TestCase
      * R-KNW-057. The query is the skill's own step on arrival.
      * `typo3-core-patch- development` makes the visible-or-unlisted question
      * mandatory and tells the caller the Gerrit lookup "has both forms". The
-     * corpus carried the one that publishes alone. Six sections on this query
+     * corpus had the one that publishes alone. Six sections on this query
      * and `%private` in none of them (`D-SKL-005`, 2026-08-03).
      */
     #[Requirement('R-KNW-057')]
@@ -1077,7 +1077,7 @@ final class KnowledgeTest extends TestCase
         );
 
         self::assertStringContainsString('refs/changes/', $fetch);
-        self::assertStringContainsString('not on GitHub', $fetch, 'nothing says which remote carries the ref');
+        self::assertStringContainsString('not on GitHub', $fetch, 'nothing says which remote has the ref');
         self::assertStringContainsString('remote.origin.pushurl', $fetch, 'nothing says what to fetch from instead');
         // The date is the half `feedback/2026-08-24-183447` names as what made
         // it trust the page over its own habit with no test of the claim. A
@@ -1087,7 +1087,7 @@ final class KnowledgeTest extends TestCase
     }
 
     /**
-     * Where the carry lands, and how a session takes it back.
+     * Where the cherry-pick lands, and how a session takes it back.
      *
      * `D-SKL-041` gave the local result a name because the alternative is the
      * contribution guide's own cherry-pick page. That runs after `git reset
@@ -1097,36 +1097,36 @@ final class KnowledgeTest extends TestCase
      */
     #[Decision('D-SKL-041')]
     #[Test]
-    public function theCarryOntoCurrentCodeNamesTheBranchItLandsOnAndTheUndo(): void
+    public function theMoveOntoCurrentCodeNamesTheBranchItLandsOnAndTheUndo(): void
     {
-        $carry = implode(
+        $moved = implode(
             "\n",
             array_column(Documents::search('carry a gerrit change onto current code'), 'body'),
         );
 
-        self::assertStringContainsString('git switch -c review/', $carry, 'nothing says the carry goes on a branch');
-        self::assertStringContainsString('origin/main', $carry, 'nothing says where that branch starts');
-        self::assertStringContainsString('git branch -D', $carry, 'nothing says how the carry is taken back');
-        self::assertStringContainsString('refuses to drop it as merged', $carry, 'nothing says why -d will not do');
+        self::assertStringContainsString('git switch -c review/', $moved, 'nothing says the move goes on a branch');
+        self::assertStringContainsString('origin/main', $moved, 'nothing says where that branch starts');
+        self::assertStringContainsString('git branch -D', $moved, 'nothing says how the move is taken back');
+        self::assertStringContainsString('refuses to drop it as merged', $moved, 'nothing says why -d will not do');
         // The URL a reader without an account can actually fetch over, which
         // the ssh one above it is not.
-        self::assertStringContainsString('https://review.typo3.org/Packages/TYPO3.CMS', $carry);
-        self::assertStringContainsString('no account configured', $carry, 'nothing says the https URL needs none');
+        self::assertStringContainsString('https://review.typo3.org/Packages/TYPO3.CMS', $moved);
+        self::assertStringContainsString('no account configured', $moved, 'nothing says the https URL needs none');
     }
 
     /**
-     * The page carried the amend of a change of your own and stopped there. So
+     * The page described the amend of a change of your own and stopped there. So
      * a session asked twice to put local work on somebody else's open change
      * worked out the mechanics and the etiquette alone — `D-KNW-129`.
      *
      * The four claims below are what it had to establish. That the practice
      * exists, what the amend does to the two names, what survives it. And what
-     * the upload owes the author on the change itself.
+     * the upload gives the author on the change itself.
      */
     #[Decision('D-KNW-129')]
     #[Decision('D-KNW-131')]
     #[Test]
-    public function aPatchSetOnSomebodyElsesChangeSaysWhatItOwesThatAuthor(): void
+    public function aPatchSetOnSomebodyElsesChangeSaysWhatItMustGiveThatAuthor(): void
     {
         $foreign = implode(
             "\n",
@@ -1144,7 +1144,7 @@ final class KnowledgeTest extends TestCase
         self::assertStringContainsString('--reset-author', $foreign, 'nothing names the overwrite this is not');
         self::assertStringContainsString('stays its author', $foreign, 'the overwrite is named without being refused');
         self::assertStringContainsString('Change-Id', $foreign, 'nothing says the id survives the amend');
-        // What the diff between two patch sets cannot carry, and therefore what
+        // What the diff between two patch sets cannot show, and therefore what
         // the change itself has to be told.
         self::assertStringContainsString('comment on the change', $foreign);
         // The same rule as the fetch direction above. A claim measured on a day
@@ -1197,7 +1197,7 @@ final class KnowledgeTest extends TestCase
         // The floor is what stops whatever is nearest from an answer to a query
         // the corpus cannot answer. It stayed where it is when the title joined
         // the weights — D-ANS-037. This is the query that measured it for the
-        // hint corpus in D-ANS-025: long enough that something always carries
+        // hint corpus in D-ANS-025: long enough that something always contains
         // part of it.
         self::assertSame([], Documents::search('how do I write a good sonnet'));
     }
@@ -1273,10 +1273,10 @@ final class KnowledgeTest extends TestCase
      * `R-ANS-028`. A section answers the query and the rest of the page answers
      * the next question, and reaching it may not depend on the client.
      *
-     * `feedback/2026-08-07-132446` queried twice for what each change type owes
+     * `feedback/2026-08-07-132446` queried twice for what each change type needs
      * as a changelog entry and got `Release Targets` both times. The section it
      * wanted, `## Changelog Files`, is in the same document, whose uri the
-     * answer carried and which the session never fetched. It says nothing in
+     * answer contained and which the session never fetched. It says nothing in
      * the answer presented the uri as something to do (`D-ANS-061`).
      */
     #[Requirement('R-ANS-028')]
@@ -1332,7 +1332,7 @@ final class KnowledgeTest extends TestCase
         $whole = Registry::call('typo3_rule_lookup', ['documentId' => 'any/testing/browser-check']);
 
         self::assertContains('browser-tests', array_column($whole->data['alsoInHints'], 'id'));
-        // The same line the search answer carries, so the ids arrive as a call
+        // The same line the search answer contains, so the ids arrive as a call
         // rather than as metadata.
         self::assertStringContainsString('call typo3_hint_lookup with the id', $whole->text);
         self::assertStringContainsString('- browser-tests — ', $whole->text);
@@ -1344,7 +1344,7 @@ final class KnowledgeTest extends TestCase
      * `R-ANS-028` over every tool that renders this corpus, not one of them.
      *
      * The offer is `Prose::sections()`'s own line, so the rule lookup, the
-     * script lookup and the task guide carry it with no wire of their own. That
+     * script lookup and the task guide contain it with no wire of their own. That
      * is also why the brief needs no map of its own. A search of the caller's
      * task text for a document, measured on 2026-08-07, is not usable. "add a
      * content element to a sitepackage" reaches the Playwright guide at 0.60.
@@ -1373,7 +1373,7 @@ final class KnowledgeTest extends TestCase
         foreach ($answers as $answer) {
             self::assertStringContainsString('typo3_rule_lookup with documentId', $answer->text);
             // Said once. It was two blocks saying the same thing in one answer
-            // while the rule lookup carried its own copy.
+            // while the rule lookup had its own copy.
             self::assertSame(1, substr_count($answer->text, 'typo3_rule_lookup with documentId'));
         }
     }
@@ -1396,7 +1396,7 @@ final class KnowledgeTest extends TestCase
      *
      * `feedback/2026-08-07-130058` got every `runTests.sh` question answered by
      * this tool, never reached `typo3_script_lookup`, and so never saw the
-     * guide. That carries the two things below and this answer does not.
+     * guide. That contains the two things below and this answer does not.
      */
     #[Requirement('R-ANS-028')]
     #[Test]
@@ -1411,7 +1411,7 @@ final class KnowledgeTest extends TestCase
         self::assertStringContainsString('core/testing/scripts', $result->text);
         self::assertStringContainsString('typo3_rule_lookup with documentId', $result->text);
 
-        // What it claims the guide carries, compared with the guide.
+        // What it claims the guide contains, compared with the guide.
         $guide = Documents::read('core/testing/scripts');
         self::assertStringContainsString('bin/phpunit: not found', $guide);
         self::assertStringContainsString('SUCCESS', $guide);
@@ -1451,7 +1451,7 @@ final class KnowledgeTest extends TestCase
     }
 
     /**
-     * The e2e suites hand over the page saying what to do with the browser.
+     * The e2e suites give the page saying what to do with the browser.
      *
      * `feedback/2026-08-10-182417` reviewed a backend CSS patch and took `-s
      * e2e-prepare` out of this answer each time. It told its reader five times
@@ -1474,7 +1474,7 @@ final class KnowledgeTest extends TestCase
         self::assertStringContainsString('any/testing/browser-check', $result->text);
         self::assertStringContainsString('typo3_rule_lookup with documentId', $result->text);
 
-        // What it claims the page carries, compared with the page.
+        // What it claims the page contains, compared with the page.
         $guide = Documents::read('any/testing/browser-check');
         self::assertStringContainsString('styleguide', $guide);
         self::assertStringContainsString('ddev_default', $guide);
@@ -1482,7 +1482,7 @@ final class KnowledgeTest extends TestCase
     }
 
     /**
-     * A functional suite hands over the page that says what it rendered.
+     * A functional suite gives the page that says what it rendered.
      *
      * `feedback/2026-08-24-183345` reviewed a PHP diff, an error handler and a
      * page renderer. It read the review skill's gate, which names the page for
@@ -1505,7 +1505,7 @@ final class KnowledgeTest extends TestCase
         self::assertStringContainsString('core/testing/proving-a-rendering', $result->text);
         self::assertStringContainsString('typo3_rule_lookup with documentId', $result->text);
 
-        // What it claims the page carries, compared with the page.
+        // What it claims the page contains, compared with the page.
         $guide = Documents::read('core/testing/proving-a-rendering');
         self::assertStringContainsString('fwrite(STDERR', $guide);
         self::assertStringContainsString('PROBE-HEADERDATA', $guide);
@@ -1514,7 +1514,7 @@ final class KnowledgeTest extends TestCase
 
     /**
      * A review asked about performance, and the session wrote the probe, the
-     * warm-up and the caveats itself because no page carried them —
+     * warm-up and the caveats itself because no page contained them —
      * `D-KNW-158`. The page is reached by the question in the reviewer's words
      * and by the shape of the probe.
      */
@@ -1597,7 +1597,7 @@ final class KnowledgeTest extends TestCase
         ]);
 
         self::assertContains(
-            'Which Change Owes a Changelog File',
+            'Which Change Needs a Changelog File',
             array_column($result->data['matches'], 'heading'),
         );
         // The two it used to answer with instead.
@@ -1607,21 +1607,21 @@ final class KnowledgeTest extends TestCase
         // A demand for an entry where none is due is a defect of its own. The
         // last two are what `feedback/2026-08-08-224455` and `-224426` report
         // as the sentences that stopped an entry "to be safe". An answer cut to
-        // `A BUGFIX owes none` settles the common case and leaves a review with
+        // the `A BUGFIX` sentence settles the common case and leaves a review with
         // nothing to say about the exception. Matched against the corpus
         // unwrapped, since both cross a line break.
         $body = (string) preg_replace('/\s+/', ' ', Documents::read('core/contribution/changelog'));
-        self::assertStringContainsString('A `BUGFIX` owes none', $body);
+        self::assertStringContainsString('A `BUGFIX` needs none', $body);
         self::assertStringContainsString(
-            '`Important` is the last resort, and the only one of the four an LTS release may carry',
+            '`Important` is the last resort, and the only one of the four an LTS release may contain',
             $body,
         );
         self::assertStringContainsString(
             'A review that asks for an entry on a `BUGFIX` that changes none of the three is wrong',
             $body,
         );
-        // The condition the refusal used to carry was `removes nothing public`.
-        // A fix that removes a configured option passes that and owes an entry
+        // The condition the refusal used to have was `removes nothing public`.
+        // A fix that removes a configured option passes that and needs an entry
         // all the same — `feedback/2026-08-24-100635`, `D-KNW-073`.
         self::assertStringContainsString(
             'changes nothing an installation renders, is configured by, or has documented',
@@ -1679,7 +1679,7 @@ final class KnowledgeTest extends TestCase
         // Unwrapped, since the refusal crosses a line break.
         $body = (string) preg_replace('/\s+/', ' ', Documents::read('core/contribution/commit-messages'));
         // The changelog half moved to its own page with `D-KNW-111`; both
-        // sentences are still owed, one per page.
+        // sentences are still due, one per page.
         $changelog = (string) preg_replace('/\s+/', ' ', Documents::read('core/contribution/changelog'));
 
         self::assertStringContainsString(
@@ -1697,7 +1697,7 @@ final class KnowledgeTest extends TestCase
 
     /**
      * The section left behind by the split states the obligation rather than
-     * only pointing at the page that carries it.
+     * only pointing at the page that contains it.
      *
      * `feedback/2026-08-24-225153` asked for `changelog entry` and acted on the
      * sentence this section leads with, twice hours apart. That query answers
@@ -1718,13 +1718,13 @@ final class KnowledgeTest extends TestCase
         );
         // Unwrapped, since the sentence crosses a line break.
         self::assertStringContainsString(
-            'A casual bug fix carries none, because the commit message informs the reader',
+            'A casual bug fix adds none, because the commit message informs the reader',
             (string) preg_replace('/\s+/', ' ', $result->data['matches'][0]['body']),
         );
     }
 
     /**
-     * The trailers a core commit message carries, and the two it does not.
+     * The trailers a core commit message contains, and the two it does not.
      *
      * `feedback/2026-08-24-110851` asked for the sign-off and got one unrelated
      * page back. The certificate is optional since `D-KNW-167`, so the page has
@@ -1742,7 +1742,7 @@ final class KnowledgeTest extends TestCase
         ]);
 
         self::assertSame('core/contribution/commit-messages', $result->data['matches'][0]['documentId'] ?? null);
-        self::assertContains('The Trailers A Core Commit Carries', $result->data['matchedHeadings']);
+        self::assertContains('The Trailers A Core Commit Has', $result->data['matchedHeadings']);
 
         // Unwrapped, since each of them crosses a line break.
         $body = (string) preg_replace('/\s+/', ' ', Documents::read('core/contribution/commit-messages'));
@@ -1754,7 +1754,7 @@ final class KnowledgeTest extends TestCase
         self::assertStringContainsString(
             'git commit -s',
             $body,
-            'the rule stands without the command that carries it out',
+            'the rule stands without the command that runs it',
         );
         self::assertStringContainsString(
             'publish the contribution under GPL v2',
@@ -1772,7 +1772,7 @@ final class KnowledgeTest extends TestCase
             'the rule names no source, which is what sends a session to the checkout instead',
         );
         self::assertStringContainsString(
-            'A core patch carries no `Co-Authored-By:`, `Assisted-by:` or `Generated-by:`',
+            'A core patch has no `Co-Authored-By:`, `Assisted-by:` or `Generated-by:`',
             $body,
             'the trailer an agent writes about itself is left out of the rule',
         );
@@ -1797,7 +1797,7 @@ final class KnowledgeTest extends TestCase
             'the one file in the checkout that asks for the trailer is not named as agreeing',
         );
         // A rate with no date went stale under a reviewer who rated a finding by
-        // it. The boundary and the command stay, and the number carries its day.
+        // it. The boundary and the command stay, and the number has its day.
         self::assertStringContainsString(
             'reached `main` on 2026-08-23',
             $body,
@@ -1825,7 +1825,7 @@ final class KnowledgeTest extends TestCase
         // first came back cut and reaches `The Pre-Commit Hook` whole, and the
         // second reaches the section the install symptoms moved into
         // (`D-ANS-102`). This test checks the rule rather than any of those calls. A
-        // section this tool had to cut carries the way to the rest of the page.
+        // section this tool had to cut gives the way to the rest of the page.
         // `Common Commands` is the one that is still longer than the budget.
         $result = Registry::call('typo3_script_lookup', [
             'task' => 'run the unit and functional suites in the container',
@@ -1845,7 +1845,7 @@ final class KnowledgeTest extends TestCase
      * searched no further — `D-ANS-070`.
      *
      * What it gets now is the share and the headings it did not see, because
-     * the next query comes out of those. The share stands in headings rather
+     * the next query comes out of those. The share is in headings rather
      * than in `##` lines. That is the only count of a page two sections under
      * one heading do not make ambiguous.
      *
@@ -1887,7 +1887,7 @@ final class KnowledgeTest extends TestCase
      * page it never opened — `D-ANS-076`.
      *
      * Each matched one heading of `core/contribution/commit-messages`, and the
-     * first answer already carries what the second went looking for. So one of
+     * first answer already contains what the second went looking for. So one of
      * the two gets the page, and the second search is what the cut costs.
      *
      * Which of the two moves with every change to the corpus, because a term's
@@ -1912,8 +1912,8 @@ final class KnowledgeTest extends TestCase
         self::assertContains('core/contribution/changelog', $pages);
         self::assertGreaterThan(1, count($pages), 'the cut spans one page, so the second call has nothing to remove');
         // What the second call goes for is on a page this one excerpts and
-        // hands over whole.
-        self::assertStringContainsString('## Which Change Owes a Changelog File', $first->text);
+        // gives whole.
+        self::assertStringContainsString('## Which Change Needs a Changelog File', $first->text);
         self::assertStringContainsString('typo3_rule_lookup with documentId', $first->text);
 
         $second = Registry::call('typo3_rule_lookup', [
@@ -1921,32 +1921,32 @@ final class KnowledgeTest extends TestCase
             'targetVersion' => '15.0',
         ]);
         self::assertSame(
-            ['What a Changelog File Carries', 'What a Changelog File Is Called'],
+            ['What a Changelog File Contains', 'What a Changelog File Is Called'],
             $second->data['matchedHeadings'],
         );
         self::assertSame(1, $second->data['matchCount']);
         self::assertSame('core/contribution/changelog', $second->data['matches'][0]['documentId']);
         self::assertStringContainsString(Documents::read('core/contribution/changelog'), $second->text);
 
-        // The offer to read the page is what a cut answer owes, and there is
+        // The offer to read the page is what a cut answer must give, and there is
         // no cut in the answer that is a page.
         self::assertStringNotContainsString('typo3_rule_lookup with documentId', $second->text);
     }
 
     /**
-     * How much of the question the closest hint carries. And the sentence that
+     * How much of the question the closest hint contains. And the sentence that
      * says so where it is under the floor a hint answers on its own from.
      *
      * A path admits a hint whatever its words say. So an answer assembled from
      * path matches alone is well-formed, adjacent and about something else.
      * That is what six hints looked like to the session that reported this
      * (`D-ANS-130`). The two calls below are the two sides. One whose subject
-     * the corpus carries, and one that names a path and asks about something
+     * the corpus contains, and one that names a path and asks about something
      * nobody wrote down.
      */
     #[Decision('D-ANS-130')]
     #[Test]
-    public function aHintAnswerSaysHowMuchOfTheQuestionItCarries(): void
+    public function aHintAnswerSaysHowMuchOfTheQuestionItContains(): void
     {
         $covered = Registry::call('typo3_hint_lookup', [
             'task' => 'restrict which content element types editors can select through page TSconfig',
@@ -2006,7 +2006,7 @@ final class KnowledgeTest extends TestCase
         // The two rank close, and which comes first moves with a sentence in
         // either. What the case checks is that both match.
         self::assertEqualsCanonicalizing(
-            ['The Trailers A Core Commit Carries', 'What The Commit Hook Writes'],
+            ['The Trailers A Core Commit Has', 'What The Commit Hook Writes'],
             $reported->data['matchedHeadings'],
             'two sections of one page match, so the page is handed over',
         );
@@ -2025,7 +2025,7 @@ final class KnowledgeTest extends TestCase
             $thin->text,
             'a page is pushed on the evidence of one word',
         );
-        // The cut owes the offer, which is how the page is still reachable.
+        // The cut must give the offer, which is how the page is still reachable.
         self::assertStringContainsString('typo3_rule_lookup with documentId', $thin->text);
 
         $query = 'changelog rst file template sections checkRst';
@@ -2047,7 +2047,7 @@ final class KnowledgeTest extends TestCase
      */
     #[Decision('D-ANS-101')]
     #[Test]
-    public function aPageRecordCarriesWhatTheSearchMeasured(): void
+    public function aPageRecordHasWhatTheSearchMeasured(): void
     {
         $query = 'Releases trailer maintained versions changelog entry breaking change deprecation';
         $page = Registry::call('typo3_rule_lookup', ['query' => $query, 'targetVersion' => '15.0']);
@@ -2069,7 +2069,7 @@ final class KnowledgeTest extends TestCase
     /**
      * The two calls reported on 2026-08-14, which read "of which the query
      * matched The Probe, ." — the text above a page's first heading is a
-     * section this corpus returns, and it carries no heading.
+     * section this corpus returns, and it has no heading.
      *
      * It gets its name for what it is rather than a drop, which the second call
      * checks. The first matched the first section alone, and a page has one such
@@ -2118,7 +2118,7 @@ final class KnowledgeTest extends TestCase
  */
     #[Decision('D-ANS-070')]
     #[Test]
-    public function anAnswerCarryingEveryHeadingOfAPageSaysThatToo(): void
+    public function anAnswerContainingEveryHeadingOfAPageSaysThatToo(): void
     {
         $headings = Documents::headings('core/contribution/sources');
         $rendered = Prose::sections(array_map(static fn(string $heading): array => [
@@ -2152,7 +2152,7 @@ final class KnowledgeTest extends TestCase
      * autoloader. Verified against `.checkouts/main` before the write.
      */
     #[Test]
-    public function theScriptsGuideCarriesTheTwoUnreadableSymptoms(): void
+    public function theScriptsGuideHasTheTwoUnreadableSymptoms(): void
     {
         $hook = Registry::call('typo3_script_lookup', [
             'task' => 'git hooks, commit and coding guidelines check before committing',
@@ -2273,7 +2273,7 @@ final class KnowledgeTest extends TestCase
     }
 
     /**
-     * A suite that takes its file list from git carries the condition it applies
+     * A suite that takes its file list from git has the condition it applies
      * under, wherever an answer recommends it.
      *
      * `cglGit` reports SUCCESS with no file read when it runs from a git
@@ -2282,7 +2282,7 @@ final class KnowledgeTest extends TestCase
      * outside that mount, and an empty list is "all is well" to the script. A
      * false green is the one failure a session that reads cannot see. So the
      * entry that offers the command says where it is not true. In the same
-     * entry, because nothing carries a caller from one to the next —
+     * entry, because nothing takes a caller from one to the next —
      * `D-KNW-036`.
      */
     #[Requirement('R-KNW-049')]
@@ -2322,7 +2322,7 @@ final class KnowledgeTest extends TestCase
      * `runTests.sh` mounts the started-from directory alone, so a suite finds
      * the `vendor/` of that directory or none at all. A git worktree has none,
      * and the run stops at `bin/phpunit: not found`, which names phpunit rather
-     * than the directory. The note carries the symptom for that reason. It sits
+     * than the directory. The note contains the symptom for that reason. It sits
      * under `preconditions` rather than in one suite entry, because it applies
      * for every suite the script offers. A caller reads it before the choice of
      * one, which is where `typo3_test_run_guide` prints it (`D-AUD-009`).
@@ -2330,7 +2330,7 @@ final class KnowledgeTest extends TestCase
     #[Requirement('R-KNW-052')]
     #[Decision('D-AUD-009')]
     #[Test]
-    public function theInvocationNotesNameTheInstallAFreshCheckoutOwes(): void
+    public function theInvocationNotesNameTheInstallAFreshCheckoutNeeds(): void
     {
         $notes = implode("\n", TestSuiteHints::invocation()['preconditions']);
 
@@ -2339,7 +2339,7 @@ final class KnowledgeTest extends TestCase
         self::assertStringContainsString(
             'bin/phpunit: not found',
             $notes,
-            'the notes carry the precondition without the symptom it is recognised by',
+            'the notes contain the precondition without the symptom it is recognised by',
         );
         // The other half of the precondition, and the one the session that
         // reached for `command -v` lacked. The suite runs inside a container,
@@ -2360,7 +2360,7 @@ final class KnowledgeTest extends TestCase
             self::assertContains(
                 'composerInstall',
                 TestSuiteHints::availableOn($major),
-                'the notes hand over a suite ' . $major . ' does not have',
+                'the notes give a suite ' . $major . ' does not have',
             );
         }
 
@@ -2376,7 +2376,7 @@ final class KnowledgeTest extends TestCase
         }
 
         self::assertStringContainsString('composerInstall', $section, 'the install section names no containerised form');
-        self::assertStringContainsString('worktree', $section, 'the install section does not name the checkout that owes one');
+        self::assertStringContainsString('worktree', $section, 'the install section does not name the checkout that needs one');
     }
 
     /**
@@ -2389,7 +2389,7 @@ final class KnowledgeTest extends TestCase
      * so beside the command. A session read the old words as an offer to narrow
      * and got no reportable evidence out of it (`D-KNW-068`).
      *
-     * The local commands the prepare suite prints keep their place and carry
+     * The local commands the prepare suite prints keep their place and keep
      * what they need. They run on the host, where the browsers are an install
      * of their own, while the container path never asks.
      */
@@ -2403,7 +2403,7 @@ final class KnowledgeTest extends TestCase
         $e2e = $suites['e2e']['whenToUse'];
         self::assertStringContainsString('passes through', $e2e, 'the e2e entry does not say what it takes');
         self::assertStringContainsString('whole suite', $e2e, 'the e2e entry does not say what a narrow change costs');
-        // The script forwards a spec path on the majors that carry
+        // The script forwards a spec path on the majors that have
         // 4d2b838490, so the entry names what to read rather than a claim
         // that is true on one branch — D-KNW-162.
         self::assertStringContainsString('PLAYWRIGHT_TEST_ARGS', $e2e, 'the e2e entry names nothing to read in the script');
@@ -2439,7 +2439,7 @@ final class KnowledgeTest extends TestCase
      * is true for the run that reaches it and for no other. A run killed earlier
      * leaves both containers up and in service. A session read the unqualified
      * sentence as "the instance is gone" while it still answered
-     * (`feedback/2026-08-24-225044`). So the notes carry how to read what runs
+     * (`feedback/2026-08-24-225044`). So the notes say how to read what runs
      * and how to stop it.
      */
     #[Requirement('R-KNW-068')]

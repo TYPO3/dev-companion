@@ -231,7 +231,7 @@ final class DocumentationTest extends TestCase
      * `DateTimeFieldType` in the checkout instead.
      */
     #[Test]
-    public function itCarriesTheValuesOfAPropertyDefinitionList(): void
+    public function itHasTheValuesOfAPropertyDefinitionList(): void
     {
         $url = 'https://docs.typo3.org/m/typo3/reference-tca/14.3/en-us/ColumnsConfig/Type/Datetime/Index.html';
         $documentation = new Documentation(static fn(string $requested): ?string => $requested === $url
@@ -299,7 +299,7 @@ final class DocumentationTest extends TestCase
     public function aTcaQuestionIsAnsweredFromTheTcaReference(): void
     {
         // TYPO3 Explained documents everything around TCA and not TCA itself.
-        // So this used to come back as the events that carry "inline" and
+        // So this used to come back as the events that have "inline" and
         // "localization" in their class names.
         $answer = (new Documentation($this->manuals()))->lookup(
             ['TCA inline foreign_field foreign_sortby localization children'],
@@ -313,7 +313,7 @@ final class DocumentationTest extends TestCase
 
     /**
      * A page named after its subject and a page whose title is a long event
-     * class name carry the word equally well. The class name carries five other
+     * class name have the word equally well. The class name has five other
      * words besides. While no title in the corpus was long enough to weigh
      * less, the two were worth the same. The tie went to whichever manual came
      * first in the index (`D-ANS-029`) — `D-ANS-032`.
@@ -331,7 +331,7 @@ final class DocumentationTest extends TestCase
     /**
      * The host publishes the manuals of the core under `/m/` and this one
      * elsewhere. So a search that built every base the same way reached three
-     * books, none of which documents a ViewHelper. Whichever of them carried
+     * books, none of which documents a ViewHelper. Whichever of them had
      * the word answered the question (`D-ANS-023`). A base that is wrong is
      * silent: the index does not answer and the book is absent. So this test checks
      * that the search reaches its pages, and reaches them at their own base —
@@ -386,7 +386,7 @@ final class DocumentationTest extends TestCase
      * dilution reference reaches. Three pages of the corpus have the title
      * `if`. So all three weigh full, all three matched the title, and no field
      * weight separates identical titles (`D-ANS-032`). The query says which
-     * book in the `f:` it carries (`D-ANS-036`).
+     * book in the `f:` it has (`D-ANS-036`).
      */
     #[Requirement('R-DOC-003')]
     #[Decision('D-ANS-036')]
@@ -467,7 +467,7 @@ final class DocumentationTest extends TestCase
     }
 
     /**
-     * The property name a caller has, which no table of contents carries.
+     * The property name a caller has, which no table of contents has.
      *
      * A session needed one sentence about `columnsOverrides` and spent three
      * calls on it. The manual that documents that property is a handful of
@@ -495,7 +495,7 @@ final class DocumentationTest extends TestCase
         );
 
         // A property named like an English word is a word of the sentence
-        // wherever it stands in one, and answers for nothing but itself.
+        // wherever it is in one, and answers for nothing but itself.
         $prose = $documentation->lookup(['the label of a record type in the backend'], '14.3', 3);
         self::assertNotContains('label', array_column($prose['results'], 'title'));
 
@@ -552,7 +552,7 @@ final class DocumentationTest extends TestCase
     /**
      * A tag reaches its own page ahead of the neighbours that share its first
      * letters. The stem cut `form.textfield` to `form.t`, which every
-     * `f:form.t…` title carries, and the index order put the textarea first —
+     * `f:form.t…` title has, and the index order put the textarea first —
      * `D-ANS-179`.
      */
     #[Decision('D-ANS-179')]
@@ -714,14 +714,14 @@ final class DocumentationTest extends TestCase
     /**
      * The inventory lists every heading of a page with its anchor. A page is
      * worth its title and its best heading, so the question a title does not
-     * carry reaches the page whose section does. The answer names that
+     * have reaches the page whose section does. The answer names that
      * section, sends the caller to its anchor, and says the words matched
      * there — `D-ANS-159`, `R-DOC-002`.
      */
     #[Decision('D-ANS-159')]
     #[Requirement('R-DOC-002')]
     #[Test]
-    public function aQuestionTheTitleDoesNotCarryReachesThePageWhoseHeadingDoes(): void
+    public function aQuestionTheTitleDoesNotHaveReachesThePageWhoseHeadingDoes(): void
     {
         $base = 'https://docs.typo3.org/m/typo3/reference-coreapi/14.3/en-us/';
         $index = $this->inventory(
@@ -756,7 +756,7 @@ final class DocumentationTest extends TestCase
         self::assertStringNotContainsString('opens on requirements', $first['excerpt']);
 
         // A page whose title answers the question is sent to as a page: its
-        // section is its title, and the URL carries no anchor.
+        // section is its title, and the URL has no anchor.
         $second = $answer['results'][1];
         self::assertSame('Configuration per environment', $second['title']);
         self::assertSame('Configuration per environment', $second['section']);
@@ -801,7 +801,7 @@ final class DocumentationTest extends TestCase
     public function anApiIdentifierReachesThePageThatIsNotNamedAfterIt(): void
     {
         // Nothing in a table of contents has the name AssetCollector or
-        // FunctionalTestCase. The pages that answer them carry the name of
+        // FunctionalTestCase. The pages that answer them have the name of
         // their subject, which is assets and functional tests — `D-ANS-065`.
         $documentation = new Documentation($this->manuals());
 
@@ -845,8 +845,8 @@ final class DocumentationTest extends TestCase
         foreach ($answer['results'] as $result) {
             $matched[$result['title']] = array_column($result['matched'], 'field', 'term');
         }
-        // The page the session was after carries the subject and nothing else;
-        // the one that outranks it carries everything except the subject.
+        // The page the session was after has the subject and nothing else;
+        // the one that outranks it has everything except the subject.
         self::assertSame(['record' => 'title', 'api' => 'path'], $matched['Record objects']);
         self::assertSame(['fluid' => 'title', 'templa' => 'title'], $matched['Multi-language Fluid templates']);
     }
@@ -854,7 +854,7 @@ final class DocumentationTest extends TestCase
     /** Nothing searched for a page, so nothing matched it. */
     #[Requirement('R-DOC-002')]
     #[Test]
-    public function aPageReadBackCarriesNoMatch(): void
+    public function aPageReadBackHasNoMatch(): void
     {
         $url = 'https://docs.typo3.org/m/typo3/reference-coreapi/14.3/en-us/ApiOverview/Assets/Index.html';
         $documentation = new Documentation(
@@ -881,8 +881,8 @@ final class DocumentationTest extends TestCase
     }
 
     /**
-     * How much of the question a result carries, on the result. The page whose
-     * title is the query covers all of it. The ones that carry one word of a
+     * How much of the question a result has, on the result. The page whose
+     * title is the query covers all of it. The ones that have one word of a
      * five-word question say so in a number rather than in a rank
      * (`D-ANS-051`).
      */
@@ -919,7 +919,7 @@ final class DocumentationTest extends TestCase
      * search drops a section below has no value here that does both. One that
      * empties the six collisions `feedback/2026-08-03-164734` reported and
      * returns the page that answers a three-word question. So this page still
-     * answers while the number says how little of the question it carries
+     * answers while the number says how little of the question it has
      * (`D-ANS-051`).
      */
     #[Decision('D-ANS-051')]
@@ -966,7 +966,7 @@ final class DocumentationTest extends TestCase
  */
     #[Decision('D-ANS-051')]
     #[Test]
-    public function anAnswerThatCoversTheQuestionCarriesNoSuchSentence(): void
+    public function anAnswerThatCoversTheQuestionHasNoSuchSentence(): void
     {
         Manuals::useReader($this->manuals());
 
@@ -998,11 +998,11 @@ final class DocumentationTest extends TestCase
     /**
      * The tables of contents as the host publishes them, cut down to the pages
      * this is about. The ones that answer, and the ones that used to answer
-     * instead because they carry one of the words.
+     * instead because they have one of the words.
      */
     /**
      * What the TCA reference declares as configuration values, which is where
-     * its property names live: its table of contents carries none of them.
+     * its property names live: its table of contents has none of them.
      *
      * @var array<string, array<string, string>>
      */
@@ -1011,7 +1011,7 @@ final class DocumentationTest extends TestCase
             'Types/Index.html#confval-types-columnsoverrides' => 'columnsOverrides',
             'Types/Index.html#confval-types-showitem' => 'showitem',
             // Named like an English word, which is what every prose question
-            // carries by accident.
+            // has by accident.
             'Types/Index.html#confval-types-label' => 'label',
         ],
     ];
@@ -1106,7 +1106,7 @@ final class DocumentationTest extends TestCase
     }
 
     /**
-     * The index is the inventory, and the title it carries is the one the
+     * The index is the inventory, and the title it has is the one the
      * manual states rather than the one its navigation abbreviated to. Read
      * from the rendered root, this page was "Assets" and no question that named
      * CSS or JavaScript reached it (`D-ANS-065`).

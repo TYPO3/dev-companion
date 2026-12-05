@@ -13,8 +13,8 @@ coveredBy: []
 ships and from docs.typo3.org for every version above its own major. Each entry
 says which side it came from.**
 
-A package carries every changelog down to 7.0 and nothing above its own major.
-So the entries a caller upgrades *to* were the ones the tool could not show.
+A package has every changelog down to 7.0 and nothing above its own major. So
+the entries a caller upgrades *to* were the ones the tool could not show.
 `skills/typo3-extension-upgrade/SKILL.md` names that gap in its own words.
 
 ## Evidence
@@ -27,9 +27,9 @@ So the entries a caller upgrades *to* were the ones the tool could not show.
   this got wrong.
 - **It is not versioned.** Every version in the URL redirects to `main`. `12.4`,
   `13.4`, `14.3` and `99.9` all resolve to the same `objects.inv`, and what
-  answers carries the whole history. So a version applies to the entry names and
+  answers has the whole history. So a version applies to the entry names and
   never to the URL, and no read runs per version.
-- The inventory line carries the stated title, in the form
+- The inventory line has the stated title, in the form
   `Deprecation: #110148 - Experimental backend ViewHelpers`. That is the same
   title `Changelog::read()` parses out of a file. So a title costs no read.
 - `_sources/<page>.rst.txt` returns the entry's RST byte for byte, `.. index::`
@@ -44,25 +44,25 @@ So the entries a caller upgrades *to* were the ones the tool could not show.
 
 - The two sides never overlap. A version the installation has a directory for is
   that installation's, whatever the host says about it. An entry on disk is the
-  code that runs, and the host publishes what the branch carries today.
-- Each entry carries `publishedIn`, and a manual entry links by URL where an
-  installed one carries its `EXT:` path. A caller who acts on an entry above its
-  own major reads a target that moves, for a major with no release. An answer
-  that presented both as "the changelog" would hide exactly that.
+  code that runs, and the host publishes what the branch has today.
+- Each entry has `publishedIn`, and a manual entry links by URL where an
+  installed one has its `EXT:` path. A caller who acts on an entry above its own
+  major reads a target that moves, for a major with no release. An answer that
+  presented both as "the changelog" would hide exactly that.
 - Naming a version the installation ships reaches no host at all. That is the
-  ordinary question, and it must not pay a round trip for entries the narrower
+  ordinary question, and it must not spend a round trip for entries the narrower
   query has already excluded. With no network that is a connect timeout.
 - A host that fails once is not asked again in this process. This is the tool a
   session calls most and it used to touch nothing outside the machine. An
-  offline session pays the timeout once rather than once a question.
+  offline session waits for the timeout once rather than once a question.
 - The search reaches a manual entry by name and by its stated title, never by
   the identifiers in its body. Those are 469 reads on a fallback that runs on a
   miss, which is six seconds. The answer says the identifier search does not
   reach them.
-- The entry carries the stated title as `stated` rather than `title`. A search
-  reads `title`, and an installed entry gains one only from a file read. Under
-  the searched name it would let a manual entry answer in the wrong pass. That
-  is the pass where the search still reaches the installed entry it should have
+- The entry has the stated title as `stated` rather than `title`. A search reads
+  `title`, and an installed entry gains one only from a file read. Under the
+  searched name it would let a manual entry answer in the wrong pass. That is
+  the pass where the search still reaches the installed entry it should have
   found by its file name alone.
 - One parser reads both sides. The host serves the same RST the package ships,
   so what differs is the delivery. `Changelog::parse()` and `Changelog::named()`
@@ -83,17 +83,17 @@ So the entries a caller upgrades *to* were the ones the tool could not show.
 
 ## Wrong if
 
-- An answer carries an entry twice, once from each side. That is what a change
-  to how the installation names its directories would do to the overlap rule.
+- An answer has an entry twice, once from each side. That is what a change to
+  how the installation names its directories would do to the overlap rule.
 - A session acts on a 15.0 entry as settled and the entry changes before the
   release. The `publishedIn` field and the sentence beside it are the whole of
   what stands between a caller and that.
-- The host is slow rather than absent, and every changelog call pays up to eight
-  seconds. The store keeps only the failure, not a slow success.
-- A caller on a current major pays for a read that adds nothing, because the
-  installation's highest version and the host's are the same. Nothing withholds
-  the read in that case today: the skip is by named version, not by a comparison
-  of the two highest.
+- The host is slow rather than absent, and every changelog call waits up to
+  eight seconds. The store keeps only the failure, not a slow success.
+- A caller on a current major spends time on a read that adds nothing, because
+  the installation's highest version and the host's are the same. Nothing
+  withholds the read in that case today: the skip is by named version, not by a
+  comparison of the two highest.
 
 ## Since then
 

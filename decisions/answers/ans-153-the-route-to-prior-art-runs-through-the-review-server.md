@@ -26,10 +26,10 @@ because a query reaches only text somebody wrote.
   the objection the caller was about to file into. `typo3_forge_lookup` never
   found it; seven hand-written wordings against the tracker before that found it
   either.
-- **Why the tracker cannot answer it.** #101694 carries `description: ''` and
-  ten notes of which eight are a bot. Its only human text is one journal note.
-  Its subject says "top frame detection" where every word available from the
-  code is "top window" or "top level window".
+- **Why the tracker cannot answer it.** #101694 has `description: ''` and ten
+  notes of which eight are a bot. Its only human text is one journal note. Its
+  subject says "top frame detection" where every word available from the code is
+  "top window" or "top level window".
 - **What found it.** `typo3_gerrit_lookup` with `query='top window'` matched
   change 80556's commit message. A read of that change returned
   `{101694, resolves, "Streamline top frame detection", Task, Rejected}`, the
@@ -37,20 +37,20 @@ because a query reaches only text somebody wrote.
 - **A second session names the same way in, from a different task.**
   [`feedback/2026-09-09-184254`](../../feedback/archive/2026-09-09-184254-six-answer-details-that-carried-this-session.md)
   calls `typo3_gerrit_lookup path='Build/Sources/TypeScript/core/utility'` the
-  cheapest and highest-value call of its session. It says it would not have
+  least costly and highest-value call of its session. It says it would not have
   guessed from the tool's name that a repository path was a way in.
 - **The proposed fallback would not have found it.** The report suggests a
   fallback to a subject-only match on an empty AND. Its two queries were
   `top window access JavaScript backend` and
   `unify JavaScript API backend frame`. The subject is "Streamline top frame
-  detection", which carries `top` out of the first and `frame` out of the second
-  and none of the rest. Both stay empty under a subject-only AND.
+  detection", which has `top` out of the first and `frame` out of the second and
+  none of the rest. Both stay empty under a subject-only AND.
 - **A third session reports the absent join on the other end.**
   [`feedback/2026-09-09-182704`](../../feedback/archive/2026-09-09-182704-loaded-typo3-forge-lookup-s-schema-never-called.md):
   change 93620 came back with `issues: []` and a commit message with no
   `Resolves:` trailer. The session read the empty array as nothing to do. The
-  patch it finished still carries `Resolves: #XXXXXX`, committed with
-  `--no-verify` past the hook that enforces the trailer.
+  patch it finished still has `Resolves: #XXXXXX`, committed with `--no-verify`
+  past the hook that enforces the trailer.
 
 ## Decided
 
@@ -74,8 +74,8 @@ because a query reaches only text somebody wrote.
   tracker search that reaches more than that is one this server would invent.
 - Queued rather than made here, because both are tool descriptions and an
   answer's shape — `D-FBK-052`.
-- The card carries `normal`. Three sessions, and one of them shipped a
-  placeholder trailer past a hook because of it.
+- The card has `normal`. Three sessions, and one of them shipped a placeholder
+  trailer past a hook because of it.
 
 ## Assumed
 

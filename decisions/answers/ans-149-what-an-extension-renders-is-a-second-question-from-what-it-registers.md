@@ -13,9 +13,10 @@ coveredBy:
 does not register, and the `Generic` template it ships, beside the elements it
 registers.**
 
-A package that takes the render frame over from `fluid_styled_content` owns the
-render of CTypes it never registered, and the answer named none of it. The two
-questions no longer had one answer, and a caller could ask only one of them.
+A package that takes the render frame over from `fluid_styled_content` is
+responsible for the render of CTypes it never registered. The answer named none
+of it. The two questions no longer had one answer, and a caller could ask only
+one of them.
 
 ## Evidence
 
@@ -34,9 +35,9 @@ questions no longer had one answer, and a caller could ask only one of them.
 - The `Generic` case is the one nothing points at.
   `ExtensionUtility:: configurePlugin()` writes `templateName = Generic` for
   every plugin registered as a content type, verified in `.checkouts/12.4`,
-  `13.4`, `14.3` and `main`. So the file carries every Extbase plugin that
-  resolves through this extension's template root, `EXT:form`'s content element
-  included, and reads as unused.
+  `13.4`, `14.3` and `main`. So the file has every Extbase plugin that resolves
+  through this extension's template root, `EXT:form`'s content element included,
+  and reads as unused.
 - The feedback's third observation is not a defect. `typoScript` came back empty
   beside a populated `siteSets`, and the schema says what that field is: files
   below `Configuration/TypoScript/`. A package whose TypoScript is in a set has
@@ -47,7 +48,7 @@ questions no longer had one answer, and a caller could ask only one of them.
 - **Two fields rather than one.** `renderedContentTypes` is a list of content
   types, and the `Generic` template is not one — it is the frame every plugin
   shares. A row for it in that list would put a template name in an identifier
-  column, so `pluginFrame` carries it as the path it is.
+  column, so `pluginFrame` has it as the path it is.
 - **The entry shape follows `contentElements`**, which the session that reported
   it says is exactly right for a "did I forget one" check. That is the
   identifier, the template name where the TypoScript sets one, and the file it
@@ -66,8 +67,8 @@ questions no longer had one answer, and a caller could ask only one of them.
 
 - That a `tt_content.<identifier>` assignment in an extension's own TypoScript
   means that extension renders it. A file that only overrides one property of a
-  definition somebody else owns reads the same way. The source file beside the
-  entry is what a reader checks that with.
+  definition that belongs to somebody else reads the same way. The source file
+  beside the entry is what a reader checks that with.
 - That the `Generic` template is worth a search by name under
   `Resources/Private/Templates/`. The search misses a package that puts it in a
   set's own template root instead, and reports null where it ships one.
@@ -78,6 +79,6 @@ questions no longer had one answer, and a caller could ask only one of them.
   property of many core elements. That would make the list a diff rather than an
   inventory.
 - A session deletes a file this now names. It believes the answer is a list of
-  what may go rather than of what the package owns.
+  what may go rather than of what the package defines.
 - `pluginFrame` reports null on a package that does ship the frame somewhere
   else, which would make the file name too little to look for.

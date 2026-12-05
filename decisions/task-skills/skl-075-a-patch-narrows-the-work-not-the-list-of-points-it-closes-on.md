@@ -34,7 +34,7 @@ Measured on 2026-08-25 in this branch, against `feedback/2026-08-24-162543`.
   call, and did.
 - `bin/cli hints:probe "cover every point a Forge issue lists or split it into separate issues"`
   reaches nothing; 105 hints come back as the index. Nothing in `knowledge/` or
-  `skills/` says what a patch owes the points its issue lists.
+  `skills/` says what a patch must do for the points its issue lists.
 - The two places a split part needs its own number are both here.
   `knowledge/documents/core/contribution/commit-messages.md` requires
   `Resolves:` and one line per resolved issue;
@@ -56,14 +56,14 @@ Measured on 2026-08-25 in this branch, against `feedback/2026-08-24-162543`.
 - [`D-SKL-010`](skl-010-the-assessment-before-a-core-patch-reads-the-issue.md)
   put the Forge call into the skill's step 3 and says what a session reads out
   of it. That is the status and target version, the relations, and the notes
-  "where a maintainer said why". The notes carry a fourth thing, and no entry
+  "where a maintainer said why". The notes have a fourth thing, and no entry
   names it.
 
 ## Decided
 
 - Step 4 of the ladder, wording. The skill fired, the session followed its step
-  3 and the answer carried the third point. What did not take is what the
-  session then did with it.
+  3 and the answer had the third point. What did not take is what the session
+  then did with it.
 - The work goes to the queue rather than into this run. It rewrites a published
   `SKILL.md`, which `judging.rst` puts on the far side of what a judgement may
   change on the spot.
@@ -76,7 +76,7 @@ Measured on 2026-08-25 in this branch, against `feedback/2026-08-24-162543`.
   description fall short, and the place where a session reads the enumeration is
   already a step of the skill.
 - The card of `feedback/2026-08-24-225243` stays as it is rather than folds in.
-  It asks for a different sentence and carries a second ask about a backend Lit
+  It asks for a different sentence and has a second ask about a backend Lit
   step's error branch, and no judgement has read it.
 - `coveredBy: []` because nothing exists yet. What could check this is a
   `SkillTest` sentence over the skill body, and it belongs to the commit that
@@ -90,16 +90,16 @@ Measured on 2026-08-25 in this branch, against `feedback/2026-08-24-162543`.
   describe.
 - That the split decision has to come before the code because each part needs a
   number of its own. The `Resolves:` trailer and the changelog file name both
-  take it. That is the feedback's reason, and `knowledge/` carries both halves
-  of it.
+  take it. That is the feedback's reason, and `knowledge/` has both halves of
+  it.
 
 ## Wrong if
 
 - A reviewer asks for a squash of two such patches. Then every point in one
   change is what the project wanted and the rule points the wrong way.
 - Two sessions enumerate one issue's points differently off the same comments.
-  Then the split rests on the read rather than on the issue. What the skill owes
-  is how to make the list rather than what to do with it.
+  Then the split rests on the read rather than on the issue. What the skill must
+  give is how to make the list rather than what to do with it.
 - A session narrows a patch to a convenient subset with the wording in place.
   Then it is not the wording, and the gap is a gate. That is what
   `feedback/2026-08-17-212218` reports for another skill, and the answer is a

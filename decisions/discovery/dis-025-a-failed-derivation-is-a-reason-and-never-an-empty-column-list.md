@@ -66,7 +66,7 @@ that the read had failed.
   signatures rather than a branch per major. A fifth signature the core writes
   reaches the container the same way. A dependency the container lacks fails in
   the probe's `try` and reports as `unavailable`, which the first bullet then
-  carries to the caller.
+  passes to the caller.
 - **12.4 gets a list**, decided by `Typo3Version::getMajorVersion()`, and the
   name comes off each definition on every branch.
 - `SchemaLookup` already answered `unsupported` on the same topic, so the rule
@@ -88,6 +88,6 @@ that the read had failed.
 - A covered major's container stops to `has()` one of the constructor's
   parameters. Then the topic reports `unavailable` on that installation, and the
   record and schema lookups say so and answer nothing.
-- A topic other than `derivedColumns` is read as data where it carries
-  `unavailable`. Then the same defect stands in another tool, and the pattern
-  here is what to search for.
+- A topic other than `derivedColumns` is read as data where it has
+  `unavailable`. Then the same defect is in another tool, and the pattern here
+  is what to search for.

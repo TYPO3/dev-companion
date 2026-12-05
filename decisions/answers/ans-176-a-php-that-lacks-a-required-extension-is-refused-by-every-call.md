@@ -49,7 +49,7 @@ left a refusal per extension to write, and three to find.
   extension answers some calls and dies on others. Which ones depends on code
   paths no caller can see.
 - The start does not read GitHub while one is missing. `Fetch` and `Upstream`
-  carry no refusal of their own.
+  have no refusal of their own.
 
 ## Assumed
 

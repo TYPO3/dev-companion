@@ -26,10 +26,10 @@ directory. That is a question a session asks after it has picked one.
   Measured against this branch before the change.
 - `Documents::search('add a changelog file')` returned twelve sections and none
   of them from `core/contribution/changelog`.
-- The section carried "changelog", "entries" and "backport" and none of "write",
+- The section had "changelog", "entries" and "backport" and none of "write",
   "entry" or "add". The search matches a term as a prefix of a word, so the
   query word "entry" does not reach the corpus word "entries",
-  [`TermSearch::carries()`](../../src/Search/TermSearch.php).
+  [`TermSearch::contains()`](../../src/Search/TermSearch.php).
 - `typo3_task_guide` on a bugfix stated the obligation, named
   `typo3/sysext/core/Documentation/Changelog/` and named no directory below it.
 - `typo3-core-patch-development` said the directory "follows the branches the

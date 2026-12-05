@@ -476,7 +476,7 @@ final class ProjectTest extends TestCase
         // round trips on the name and the hostname. One wrong attempt sat in
         // between (feedback/2026-08-10-101723). All of it is in the files. The
         // rules are DDEV's own, from `ddev config --help` and the comments its
-        // config.yaml carries. --project-name defaults to the last part of the
+        // config.yaml contains. --project-name defaults to the last part of the
         // directory name, --project-tld to ddev.site. An additional_hostnames
         // entry gets that same tld, and an additional_fqdns entry serves as
         // written.
@@ -514,7 +514,7 @@ final class ProjectTest extends TestCase
         // a core that requires ^8.2, two minors narrower, with every check
         // still green. So the session read it out of the vendor tree by hand
         // instead (feedback/2026-08-04-055638, D-KNW-055). The major does not
-        // carry it. 12.4 requires ^8.1, 13.4 and 14.3 both ^8.2, main ^8.5,
+        // have it. 12.4 requires ^8.1, 13.4 and 14.3 both ^8.2, main ^8.5,
         // read in .checkouts/ and in the installed package below .environments/
         // alike on 2026-08-04.
         $root = $this->composerProject('vendor', '14.3.5');
@@ -740,7 +740,7 @@ final class ProjectTest extends TestCase
     public function aBoundTheInterpreterClearsIsSaidToBeCleared(): void
     {
         // Stated for the reason every other number here stands where nothing is
-        // wrong. An answer that goes quiet when the commands start looks like
+        // wrong. An answer that says nothing when the commands start looks like
         // one that never read the check.
         $root = $this->composerProject('vendor', '14.3.6');
         $this->manifest($root, ['require' => ['php' => '^8.2'], 'scripts' => ['cgl:ci' => 'php-cs-fixer check']]);
@@ -809,7 +809,7 @@ final class ProjectTest extends TestCase
         // feedback/2026-08-18-113501: five sixths of a sitepackage maintenance
         // session were Node, npm and GitHub Actions work. The defect was the
         // machine and CI on different releases of one Node major. The composer
-        // half of the command list has carried its interpreter since R-PRJ-008;
+        // half of the command list has contained its interpreter since R-PRJ-008;
         // the npm half beside it said nothing (D-SCO-013).
         $root = $this->composerProject('vendor', '14.3.6');
         $this->declare($root . '/package.json', json_encode([
@@ -880,7 +880,7 @@ final class ProjectTest extends TestCase
     #[Test]
     public function aNodeAWorkflowDecidesElsewhereIsStatedBack(): void
     {
-        // The third Wrong if of D-SCO-013: a resolved wrong number carries this
+        // The third Wrong if of D-SCO-013: a resolved wrong number has this
         // server's authority, which is worse than the silence it replaced. A
         // matrix entry, a file and a step that states nothing each come back as
         // the workflow writes them. Two workflows that name different versions
@@ -980,7 +980,7 @@ final class ProjectTest extends TestCase
         // The one silence that says something: no package.json, no workflow, no
         // environment stating one. There are no npm commands to run, so a
         // paragraph about their interpreter is a sentence every PHP-only
-        // project pays for and nobody reads.
+        // project spends on and nobody reads.
         $root = $this->composerProject('vendor', '14.3.6');
         $this->manifest($root, ['require' => ['php' => '^8.2'], 'scripts' => ['cgl' => 'php-cs-fixer fix']]);
         Instance::discoverFrom($root);
@@ -1009,7 +1009,7 @@ final class ProjectTest extends TestCase
         $project = Project::describe();
 
         // npm run reads the manifest of the directory it runs in, so the
-        // command carries the prefix that points it at this one.
+        // command has the prefix that points it at this one.
         self::assertSame(
             [['command' => 'npm --prefix Build run build', 'source' => 'Build/package.json',
                 'invocation' => 'npm --prefix Build run build',
@@ -1031,7 +1031,7 @@ final class ProjectTest extends TestCase
 
     #[Decision('D-ANS-152')]
     #[Test]
-    public function anNpmCommandOnACoreCheckoutNamesTheDispatcherThatOwnsIt(): void
+    public function anNpmCommandOnACoreCheckoutNamesTheDispatcherThatRunsIt(): void
     {
         // The pointer stood in the paragraph above the list since 2026-08-04. A
         // session read past it to the list, then reported the dispatcher as
@@ -1112,7 +1112,7 @@ final class ProjectTest extends TestCase
     public function aVersionTheEnvironmentDoesNotStateIsNotAVersionItDoesNotHave(): void
     {
         // DDEV takes php_version as major.minor and falls back to the default
-        // of the installed DDEV. That is a number these files do not carry and
+        // of the installed DDEV. That is a number these files do not contain and
         // one release changes from the next. Guessing it here would be the one
         // failure this whole field exists against: a stated version that is not
         // the one running.
@@ -1189,7 +1189,7 @@ final class ProjectTest extends TestCase
         self::assertStringContainsString('runs without being asked', $text);
         self::assertStringContainsString('- post-start, in the web container: composer install', $text);
         // The two that are not the web container, and the pair that would read
-        // as the same machine if the answer carried the command alone.
+        // as the same machine if the answer contained the command alone.
         self::assertStringContainsString('- post-import-db, in the db container: mysql -e "SELECT 1"', $text);
         self::assertStringContainsString('- post-pull, on the host: ddev restart', $text);
 
@@ -1213,7 +1213,7 @@ final class ProjectTest extends TestCase
     {
         // DDEV merges hooks per stage across config.yaml and every
         // config.*.yaml beside it. override_config: true replaces instead, per
-        // stage, and only for the stages the file that carries it names.
+        // stage, and only for the stages the file that contains it names.
         // Measured against DDEV v1.25.1 through `ddev debug configyaml` on
         // 2026-08-03. Reading the base file alone would state a lifecycle the
         // container does not run.
@@ -1334,17 +1334,17 @@ final class ProjectTest extends TestCase
     }
 
     /**
-     * Each site comes with the base and the root page it carries.
+     * Each site comes with the base and the root page it has.
      *
      * Two feedback from one session name that pair as what gave a frontend 404
      * its shape before the first file open. `2026-08-18-074305` and
      * `2026-08-18-074200`, on an installation whose second site had base `/`
-     * and a root page that was gone. `base` and `rootPageId` stand in the
+     * and a root page that was gone. `base` and `rootPageId` are in the
      * required list of `ProjectDescribe::outputSchema()`. The sentence that
-     * carries them was in no assertion.
+     * contains them was in no assertion.
      */
     #[Test]
-    public function everySiteIsNamedWithTheBaseAndTheRootPageItCarries(): void
+    public function everySiteIsNamedWithTheBaseAndTheRootPageItHas(): void
     {
         $root = $this->composerProject();
         $this->site($root, 'main', ['base' => 'https://blog.ddev.site/', 'rootPageId' => 1]);
@@ -1478,7 +1478,7 @@ final class ProjectTest extends TestCase
             array_column($project['commands'], 'command'),
         );
 
-        // What the installed tree owns stays back. The answer says which state
+        // What the installed tree defines stays back. The answer says which state
         // it is in rather than leaves a null and an empty list to read as an
         // installation that has neither.
         self::assertNull($project['typo3Version']);
@@ -1670,7 +1670,7 @@ final class ProjectTest extends TestCase
     {
         // Three recorded REVIEW-02 runs had the order to change no files and
         // ran none of the fifteen commands on offer. Among them a php-cs-fixer
-        // line and a phplint line that change nothing. A name cannot carry
+        // line and a phplint line that change nothing. A name cannot contain
         // that: cgl and cgl:ci are the same tool one flag apart, so the body is
         // what the reader reads.
         $root = $this->composerProject();
@@ -2094,9 +2094,9 @@ final class ProjectTest extends TestCase
     #[Test]
     public function aContentElementRegisteredWithAddRecordTypeIsFoundAsWell(): void
     {
-        // The call that carries no table in front of it. Since 13.4 the
+        // The call that has no table in front of it. Since 13.4 the
         // registration is one addRecordType() whose table argument is the fifth
-        // and defaults to tt_content. It stands in a file per element, so the
+        // and defaults to tt_content. It is in a file per element, so the
         // file name is the one thing the reader must not believe.
         $root = $this->composerProject();
         $extension = $root . '/packages/my_sitepackage';
@@ -2339,7 +2339,7 @@ final class ProjectTest extends TestCase
         // disagree the binding goes into the report rather than out. A FlexForm
         // read and then not mentioned is the same silence as one never opened.
         // The example used to be registerPlugin(), whose signature this reads
-        // out of a variable while the element list did not carry it. It carries
+        // out of a variable while the element list did not contain it. It contains
         // it now, since that half arrived on its own branch the same day. So
         // the case uses a content type nothing in the file registers, which is
         // what remains of the disagreement this guards — `D-ANS-019`.
@@ -2381,7 +2381,7 @@ final class ProjectTest extends TestCase
         // and says nothing about what is in it. So a route enhancer shipped in
         // a set was in no answer this server gives. Core reads the directory
         // for a fixed list of names, and which of them are there is what the
-        // set carries — `D-ANS-019`.
+        // set has — `D-ANS-019`.
         $root = $this->composerProject();
         $extension = $root . '/packages/my_sitepackage';
         $this->declare($extension . '/Configuration/Sets/Acme/config.yaml', "name: acme/site\n");
@@ -2579,7 +2579,7 @@ final class ProjectTest extends TestCase
         // The same extension the parser answered for, with the installation
         // booted. The icons its loop builds, the table it adds from PHP and the
         // content element whose value came out of a variable. All are in TCA
-        // and in the registry. Each carries the EXT: reference that says whose
+        // and in the registry. Each has the EXT: reference that says whose
         // they are. The file half of the answer stays the same.
         $root = $this->composerProject();
         $extension = $root . '/packages/my_sitepackage';
@@ -2616,7 +2616,7 @@ final class ProjectTest extends TestCase
         self::assertSame(
             ['acme_teaser'],
             array_column($result->data['contentElements'], 'identifier'),
-            'attributed by the reference the item carries, so another extension\'s is not this one\'s',
+            'attributed by the reference the item has, so another extension\'s is not this one\'s',
         );
         self::assertStringContainsString('what the booted installation has', $result->text);
     }
@@ -2670,7 +2670,7 @@ final class ProjectTest extends TestCase
         // manual, because there is no file to trip over. `find` cannot list a
         // document nobody wrote. The same three read its XLF headers and none
         // reported the German source language. Both are facts about the files,
-        // both are cheap, and no further read discovers either. So the answer
+        // both are cost little, and no further read discovers either. So the answer
         // says them rather than leaves them to a search — `D-KNW-055`.
         $root = $this->composerProject();
         $extension = $root . '/packages/my_sitepackage';
@@ -2726,7 +2726,7 @@ final class ProjectTest extends TestCase
     }
 
     #[Test]
-    public function anAbsentArtifactNamesTheWorkflowThatOwnsIt(): void
+    public function anAbsentArtifactNamesTheWorkflowThatCoversIt(): void
     {
         // A session read manual: null, readme: null and tests: [] twice, wrote
         // three READMEs by hand and shipped no test at all. It had the last
@@ -2757,7 +2757,7 @@ final class ProjectTest extends TestCase
         );
 
         // Nothing where the extension ships all three, because the name hangs
-        // on the absence. An answer about registrations does not carry a route
+        // on the absence. An answer about registrations does not state a route
         // to a workflow that has nothing left to do here.
         $this->declare($extension . '/Documentation/Index.rst', "=====\nTitle\n=====\n");
         $this->declare($extension . '/Tests/Unit/SomeTest.php', "<?php\n");
@@ -2772,7 +2772,7 @@ final class ProjectTest extends TestCase
     }
 
     /**
-     * The orientation answer carries the same verdict, unasked.
+     * The orientation answer has the same verdict, unasked.
      *
      * `feedback/2026-08-24-140421` had `ExtensionDescribe::description()`
      * complete and in context under a client that defers schemas, and made no
@@ -2783,7 +2783,7 @@ final class ProjectTest extends TestCase
      */
     #[Decision('D-ANS-009')]
     #[Test]
-    public function theOrientationAnswerCarriesTheVerdictForTheRepositorysOwnExtensions(): void
+    public function theOrientationAnswerHasTheVerdictForTheRepositorysOwnExtensions(): void
     {
         $root = $this->composerProject();
         $this->declare($root . '/packages/my_sitepackage/ext_tables.php', "<?php\n");
@@ -2850,7 +2850,7 @@ final class ProjectTest extends TestCase
         );
         self::assertStringContainsString('looked at rather than skipped', $result->text);
         // The changelog of a file that did not fire is in no rendered entry, so
-        // the pointer carries every number rather than a count.
+        // the pointer has every number rather than a count.
         self::assertStringContainsString('#109438, #108345, #98093 and #96518 whole', $result->text);
     }
 

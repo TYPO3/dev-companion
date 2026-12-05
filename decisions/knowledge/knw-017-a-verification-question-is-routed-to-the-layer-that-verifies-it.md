@@ -34,9 +34,9 @@ a part. That caller lands on `content-elements` instead.
   of them is a word for the wish to know whether a page came out right.
 - `bin/cli hints:coverage` lists `browser-tests` among the 44 of 66 hints that
   no scenario prompt reaches. So the miss is not measured either.
-- The hint the query reaches says nothing about a check. `content-elements`
-  carries fourteen statements about an element's registration and its preview's
-  render, and none about which layer establishes that either works. It names
+- The hint the query reaches says nothing about a check. `content-elements` has
+  fourteen statements about an element's registration and its preview's render,
+  and none about which layer establishes that either works. It names
   `sitepackage-layout` for the template names and no cell of the test row.
 - The answer was already written, in the cell nobody arrives at. `browser-tests`
   states it: "A functional test with executeFrontendSubRequest() runs no
@@ -64,9 +64,9 @@ a part. That caller lands on `content-elements` instead.
 
 ## Decided
 
-- Step 3 of the ladder, routing. The knowledge is here, the skill carries the
-  rule, and a caller who has not already named the layer cannot reach either.
-- Queued rather than closed on the spot. Which of the three surfaces carries the
+- Step 3 of the ladder, routing. The knowledge is here, the skill has the rule,
+  and a caller who has not already named the layer cannot reach either.
+- Queued rather than closed on the spot. Which of the three surfaces has the
   cross is open: `appliesTo` on `browser-tests`, a statement in
   `content-elements`, or the `content-element` intent's checklist. Each one
   costs something different.
@@ -77,7 +77,7 @@ a part. That caller lands on `content-elements` instead.
   the caller who never enters the row.
 - No fix is named. The todo that follows measures the candidates before it
   chooses one, because a term in `appliesTo` is a term every neighbour answer
-  then pays for.
+  then bears.
 
 ## Assumed
 
@@ -99,7 +99,7 @@ a part. That caller lands on `content-elements` instead.
   [`D-ANS-022`](../answers/ans-022-the-matcher-takes-a-hyphenated-compound-apart-measured-over-the-corpus-first.md)
   are where it belongs.
 - A wider `browser-tests.appliesTo` pulls it into answers that did not want it,
-  so every backend-preview question pays for a test hint.
+  so every backend-preview question bears a test hint.
 - The `content-element` checklist sentence turns out to be deliberate. Two
   surfaces of this server that say opposite things about the same layer is worse
   than the gap. Then this is step 5 and a question rather than a route fix.
@@ -108,14 +108,14 @@ a part. That caller lands on `content-elements` instead.
 
 The three candidates had their measure against the four probe queries. The first
 cannot win. For two of the four the domain gate drops the hint before any score.
-The one term that carried the others put it into two answers it does not belong
-in. That is the second **Wrong if** as it happens.
+The one term that brought the others with it put it into two answers it does not
+belong in. That is the second **Wrong if** as it happens.
 
 The third's premise stands withdrawn rather than confirmed. The checklist
 sentence is a criterion's own words, and its second half is an honesty
 obligation rather than the licence this entry read it as.
 
-So the cross is the second candidate, twice, because one statement cannot carry
+So the cross is the second candidate, twice, because one statement cannot have
 all four queries. The frontend half on one hint and the backend half on the
 other. The prompts that reached no hint have their fix where they already are,
 through two terms taken from them. A third had its measure with them and fell

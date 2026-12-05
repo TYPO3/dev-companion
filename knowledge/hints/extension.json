@@ -35,7 +35,7 @@
         "since": 15
       },
       {
-        "text": "ext_emconf.php is what makes a directory an extension outside Composer — the scan looks for that file — and its $EM_CONF array carries the title, the version, the state and the constraints on other extensions. In a Composer installation composer.json is the authority and the file is TER metadata.",
+        "text": "ext_emconf.php is what makes a directory an extension outside Composer — the scan looks for that file — and its $EM_CONF array contains the title, the version, the state and the constraints on other extensions. In a Composer installation composer.json is the authority and the file is TER metadata.",
         "until": 13
       },
       {
@@ -67,7 +67,7 @@
     ],
     "hints": [
       {
-        "text": "ext_tables.sql carries only the delta the schema analyzer needs — the tables and columns TCA does not already describe. It is not a schema dump, and a column TCA defines does not belong in it.",
+        "text": "ext_tables.sql contains only the delta the schema analyzer needs — the tables and columns TCA does not already describe. It is not a schema dump, and a column TCA defines does not belong in it.",
         "since": 13
       },
       {
@@ -75,7 +75,7 @@
         "since": 13
       },
       {
-        "text": "A column that ext_tables.sql declares replaces the column TYPO3 derives, because DefaultTcaSchema skips every column the file already has. So a declaration added to be safe overrides the derived type with a guess. A plain int for a type=file column drops the UNSIGNED the derived column carries. Where it is unclear what TYPO3 derives, typo3_schema_lookup answers it before the file is written.",
+        "text": "A column that ext_tables.sql declares replaces the column TYPO3 derives, because DefaultTcaSchema skips every column the file already has. So a declaration added to be safe overrides the derived type with a guess. A plain int for a type=file column drops the UNSIGNED the derived column has. Where it is unclear what TYPO3 derives, typo3_schema_lookup answers it before the file is written.",
         "since": 13
       },
       {
@@ -127,7 +127,7 @@
     ],
     "hints": [
       {
-        "text": "Shipping ext_tables.php is deprecated: every active package that has one and is not a framework package raises an E_USER_DEPRECATED when the file is loaded, which is on an uncached request and while the compiled ext_tables cache entry is being written. A request served from that cache raises nothing, so a functional suite running with failOnDeprecation is usually the first thing to surface it. What the file carried has declarative homes: backend modules in Configuration/Backend/Modules.php, backend routes in Configuration/Backend/Routes.php, user settings through ExtensionManagementUtility::addUserSetting() in Configuration/TCA/Overrides/be_users.php, and the record types a page type allows through the TCA allowedRecordTypes option in Configuration/TCA/Overrides/pages.php. System extensions are exempt, being framework packages.",
+        "text": "Shipping ext_tables.php is deprecated: every active package that has one and is not a framework package raises an E_USER_DEPRECATED when the file is loaded, which is on an uncached request and while the compiled ext_tables cache entry is being written. A request served from that cache raises nothing, so a functional suite running with failOnDeprecation is usually the first thing to surface it. What the file contained has declarative homes: backend modules in Configuration/Backend/Modules.php, backend routes in Configuration/Backend/Routes.php, user settings through ExtensionManagementUtility::addUserSetting() in Configuration/TCA/Overrides/be_users.php, and the record types a page type allows through the TCA allowedRecordTypes option in Configuration/TCA/Overrides/pages.php. System extensions are exempt, being framework packages.",
         "since": 14,
         "until": 14
       },
@@ -208,7 +208,7 @@
       "install outside composer"
     ],
     "hints": [
-      "The lock file is not committed. A package states the boundaries it supports and the installing project resolves inside them; a resolution committed here pins nothing where it matters and hides the range the extension has to support. What stands in for it is a matrix that resolves per supported version — the lowest and the highest of each supported major — so that green means the declared range is green rather than one resolution of it.",
+      "The lock file is not committed. A package states the boundaries it supports and the installing project resolves inside them; a resolution committed here pins nothing where it matters and hides the range the extension has to support. What replaces it is a matrix that resolves per supported version — the lowest and the highest of each supported major — so that green means the declared range is green rather than one resolution of it.",
       "An extension that is also installed outside Composer ships what it needs. Nothing installs its dependencies there, so a library it requires is vendored into the repository and loaded where the class is absent. That copy is a second source of the same dependency: it moves with the declared constraint, or it is a fork nobody bumps."
     ]
   },
@@ -227,7 +227,7 @@
     ],
     "hints": [
       "There is no installation around the extension, so the test setup builds one. The testing framework creates an instance per functional test class from the extensions that test names, and a package below Tests/ is a fixture such an instance loads rather than something the repository ships.",
-      "Browser tests belong to the extension here. There is no project around it to own the site they run against, and the development setup that serves that site is part of this repository too — so the configuration, the specs and the command that runs them sit with everything else the package owns."
+      "Browser tests belong to the extension here. There is no project around it to own the site they run against, and the development setup that serves that site is part of this repository too — so the configuration, the specs and the command that runs them sit with everything else the package is responsible for."
     ]
   },
   {
@@ -309,8 +309,8 @@
       "Before the first file of a feature, name the published extension that already covers it. typo3_ter_lookup with query searches the TER and the typo3-cms-extension packages on Packagist by subject. So the name comes from the registries and not from recall. The key of a match then goes back to typo3_ter_lookup with extension, which answers every version and the TYPO3 majors each one declares.",
       "Two common features have an answer in the core: typo3/cms-form for a form, and typo3/cms-indexed-search for a site search. Both are system extensions a project requires on its own, so neither needs a registry search first.",
       "That answer settles that a current release declares the target major. It does not settle that anybody tested the release there, because majors and constraint are the author's declaration. A stable release uploaded after the target major came out is the stronger sign, and the extension's own issue tracker is the evidence.",
-      "A published extension brings a documented data model, an upgrade path that other sites share, and a maintainer outside the project. A table of your own is one more model that every maintainer of the site has to learn. The cost of a switch rises with every record and every shared URL, so the question is cheap only before the first file.",
-      "The counterweight is the dependency. It couples the site's upgrade to the extension's release schedule, and an extension with no release for the next major delays that upgrade. What the site does not use is still surface that a maintainer reads and an upgrade carries. A feature that uses a small part of a large extension, or that the extension covers only with a workaround, is the case for a build of your own."
+      "A published extension brings a documented data model, an upgrade path that other sites share, and a maintainer outside the project. A table of your own is one more model that every maintainer of the site has to learn. The cost of a switch rises with every record and every shared URL, so the question costs little only before the first file.",
+      "The counterweight is the dependency. It couples the site's upgrade to the extension's release schedule, and an extension with no release for the next major delays that upgrade. What the site does not use is still surface that a maintainer reads and an upgrade has to migrate. A feature that uses a small part of a large extension, or that the extension covers only with a workaround, is the case for a build of your own."
     ]
   },
   {

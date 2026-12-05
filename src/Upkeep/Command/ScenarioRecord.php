@@ -16,7 +16,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  * The empty run, ready for the session to fill in.
  *
  * What this replaces is a judgment that was only ever in somebody's head. A
- * scenario carries a `Status today`, and that line was the whole record of the
+ * scenario has a `Status today`, and that line was the whole record of the
  * last forward run. So it went stale the moment the server changed, and nothing
  * about the file looked any different.
  */

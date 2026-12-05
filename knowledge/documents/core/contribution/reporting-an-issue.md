@@ -1,6 +1,6 @@
 ---
 description: >-
-  What a new issue on the TYPO3 Core project carries: how you establish that nobody has filed it yet, the trackers it goes under, the fields of a Bug and the one it does not go without, where the area comes from, who sets the target version, and the Textile the description renders as.
+  What a new issue on the TYPO3 Core project contains: how you establish that nobody has filed it yet, the trackers it goes under, the fields of a Bug and the one it does not go without, where the area comes from, who sets the target version, and the Textile the description renders as.
 whenToUse: >-
   When you write the title and the description of a core bug report, or fill in the new-issue form on forge.typo3.org — the report a patch's Resolves: trailer points at included.
 hints: []
@@ -18,7 +18,7 @@ because the form needs an account. This page says why each field is what it is.
 
 You file a core issue on the Redmine at forge.typo3.org, in the TYPO3 Core
 project. You need an account, and the form is behind the login. So this page
-reads what a report carries off the issues people filed rather than off the
+reads what a report contains off the issues people filed rather than off the
 form. `https://forge.typo3.org/issues/<number>.json` answers one whole.
 `https://forge.typo3.org/projects/typo3cms-core.json?include=trackers,issue_categories`
 answers the project's own lists.
@@ -37,17 +37,17 @@ matches text, unranked, and every word has to be in the same issue. So a report
 worded differently is invisible to it. You read an empty answer against the
 second call: everything filed since that day, newest first, read as subjects.
 The day is the earliest anybody could have reported the defect. That is when the
-code that carries it shipped, or when you first saw it.
+code that contains it shipped, or when you first saw it.
 
 `total` says whether that was the whole set or a page of it. Where it is larger
 than the rows, move `createdSince` later until the two agree. The rows a page
 leaves out are older than its last row.
 
 `category` narrows it further where the area is certain. An issue filed under no
-Category is in no area at all, and thousands of the open bugs carry none. So a
+Category is in no area at all, and thousands of the open bugs have none. So a
 search by day still finds those issues, and a search by area misses them.
 
-## What a Report Carries
+## What a Report Contains
 
 - **Tracker** — `Bug` for something broken. The project offers `Bug`, `Feature`,
   `Task`, `Story` and `Epic` and nothing else. So a tracker Redmine has
@@ -63,7 +63,7 @@ search by day still finds those issues, and a search by area misses them.
 - **PHP Version** — the major and minor you produced the report on. Optional,
   and most reports leave it empty.
 - **Priority** — `Should have` unless you have a reason, which is what nearly
-  every report carries. `Must have`, `Could have`, `Won't have this time` and
+  every report has. `Must have`, `Could have`, `Won't have this time` and
   `-- undefined --` are the others.
 - **Target version** — the reporter leaves it empty. The section below says why.
 - **Complexity** — `trivial`, `easy`, `medium` or `hard`, and a guess about
@@ -93,15 +93,16 @@ area. The project can still have an area for your subject.
 
 ## The Target Version
 
-A report leaves it empty, and most core bugs carry none at any point. It names
+A report leaves it empty, and most core bugs have none at any point. It names
 the release the schedule puts a fix in. Whoever takes the fix on decides that,
 not whoever describes the defect.
 
 The values it gets later are the project's own open versions. `next-patchlevel`
-and `Candidate for patchlevel` carry mostly bugs. `Candidate for Major Version`
-carries mostly features. The open majors carry what the schedule puts in a
-release by name. Which of the two patchlevel versions a given bugfix takes is
-the scheduler's call. The tracker does not tell you.
+and `Candidate for patchlevel` contain mostly bugs.
+`Candidate for Major Version` contains mostly features. The open majors contain
+what the schedule puts in a release by name. Which of the two patchlevel
+versions a given bugfix takes is the scheduler's call. The tracker does not tell
+you.
 
 ## The Markup
 
@@ -129,7 +130,7 @@ into the filed report:
   disappear into it. Wrap a diff in `<pre><code class="diff">`.
 - **The auto-linker eats a placeholder inside a URL.** `https://<domain>/route`
   becomes a link whose text is doubly escaped. Put the URL in `@…@` where it
-  carries a placeholder.
+  contains a placeholder.
 
 Consecutive lines that start `1.`, `2.`, `3.` are not a list either. They render
 as one paragraph with a line break between them. That reads as intended and is

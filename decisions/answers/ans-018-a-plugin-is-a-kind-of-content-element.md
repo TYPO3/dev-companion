@@ -47,8 +47,8 @@ nobody was ever going to write.
   and that second string is the same signature `registerPlugin()` writes into
   the CType column. One identifier addresses both places, so the answer derives
   nothing to name the second.
-- `registerPlugin()` can only stand in `Configuration/TCA/Overrides/`, which is
-  the directory this answer already parses.
+- `registerPlugin()` can only be in `Configuration/TCA/Overrides/`, which is the
+  directory this answer already parses.
   `ExtensionManagementUtility::addPlugin()` below it needs the extension key an
   override file passes and throws with 1404068038 anywhere else.
   `.checkouts/13.4` says so in the message.
@@ -59,7 +59,7 @@ nobody was ever going to write.
 
 ## Decided
 
-- The `contentElements` entry carries `kind` — `element` or `plugin` — and, on a
+- The `contentElements` entry has `kind` — `element` or `plugin` — and, on a
   plugin, `pluginSettings`: the file of this extension's TypoScript that
   configures `plugin.tx_<identifier>`. That replaces the absence, because it is
   the file the caller wanted when they went to look for a template.

@@ -19,7 +19,7 @@ use Symfony\Component\Finder\Finder;
  * `Typo3Runtime` boots it in a subprocess and reads the registries. A table
  * added by a PHP call, a content element whose identifier came out of a
  * variable, an icon list built in a `foreach`. None of them exists in a file a
- * reader could follow. The `EXT:<key>/` reference the entry itself carries
+ * reader could follow. The `EXT:<key>/` reference the entry itself contains
  * attributes those three back to this extension. Where the boot did not happen,
  * the files answer and the answer says so.
  *
@@ -162,7 +162,7 @@ final class Extension
      * repository. So a session that never calls `typo3_extension_describe`
      * still hears which of the files it ships core has stopped to read,
      * `D-ANS-009`. A second read of the manifest and the file listing is what a
-     * path alone buys; everything else `describe()` computes stays out.
+     * path alone gives; everything else `describe()` computes stays out.
      *
      * @return array<int, array{file: string, changelog: string, predicate: string, cost: string}>
      */
@@ -414,7 +414,7 @@ final class Extension
                 // and returned. The binding. Both take the data structure as an
                 // argument since v14.2, and it is where core binds its own from
                 // then on. Which argument it is differs, and so does where the
-                // identifier comes from. addPlugin() carries the select item,
+                // identifier comes from. addPlugin() contains the select item,
                 // registerPlugin() composes the signature out of its first two.
                 // The kind: an Extbase plugin is a content element registered
                 // by a call of its own, and this is the only place it can
@@ -472,7 +472,7 @@ final class Extension
             // A content element is an item of tt_content's CType. Every other
             // select item this call adds is a value in some other field. Those
             // as content elements would be worse than the pointer at tt_content
-            // the answer already carried.
+            // the answer already contained.
             if (
                 $token[1] === 'addTcaSelectItem'
                 && $table === 'tt_content'
@@ -594,7 +594,7 @@ final class Extension
      * The second shape is the one core writes itself. `$contentTypeName =
      * ExtensionUtility::registerPlugin('Felogin', 'Login', …)`, in use further
      * down as the content type a FlexForm binds to. The signature consists of
-     * arguments that stand in the file, so it is as readable as a literal. A
+     * arguments that are in the file, so it is as readable as a literal. A
      * refusal drops the binding of every plugin registered the way core
      * registers its own.
      *
@@ -638,7 +638,7 @@ final class Extension
     }
 
     /**
-     * The identifier the item array of an addTcaSelectItem() call carries.
+     * The identifier the item array of an addTcaSelectItem() call contains.
      *
      * Its shape changed inside the covered range. Keyed by `value`, and
      * positional before that, where the value is the second entry after the
@@ -843,7 +843,7 @@ final class Extension
      * `ExtensionUtility::configurePlugin()` writes `tt_content.<signature> =<
      * lib.contentElement` with `templateName = Generic` for every plugin
      * registered as a content type. So a package that defines
-     * `lib.contentElement` itself owes a `Generic` template beside it. Nothing
+     * `lib.contentElement` itself needs a `Generic` template beside it. Nothing
      * in the package points at that file, which makes it the one most likely to
      * go as unused. Its deletion empties every plugin on the site, `EXT:form`'s
      * content element included.
@@ -1036,7 +1036,7 @@ final class Extension
      * The site sets it ships, each with the files core reads it for.
      *
      * A set is a directory of files with fixed names, and which of them are
-     * there is what the set carries. Settings and their definitions, route
+     * there is what the set contains. Settings and their definitions, route
      * enhancers, labels, page TSconfig and TypoScript. The directory's name
      * says where to look, which is the answer a caller already had.
      *
@@ -1174,7 +1174,7 @@ final class Extension
     }
 
     /**
-     * The tags this extension's services carry, deduplicated.
+     * The tags this extension's services have, deduplicated.
      *
      * A tag is where an extension hangs itself into a core mechanism,
      * data.processor, event.listener, console.command. So the list says what
@@ -1335,8 +1335,8 @@ final class Extension
 
         // getExtensionIcon() takes the first of six locations that is there and
         // reads Resources/Public/Icons/Extension.* before the root file. So an
-        // extension that ships both never reaches the deprecated one and pays
-        // nothing for it.
+        // extension that ships both never reaches the deprecated one and loses
+        // nothing to it.
         $icon = self::firstFile($path, ['ext_icon.svg', 'ext_icon.png', 'ext_icon.gif']);
         $outranks = self::firstFile($path, [
             'Resources/Public/Icons/Extension.svg',
@@ -1368,7 +1368,7 @@ final class Extension
                 'predicate' => 'The file is there and no ext_typoscript_' . $kind . '.typoscript stands beside it.',
                 'cost' => 'Dropped in v12.0, so no version this server covers reads it. Core builds an extension\'s '
                     . 'static TypoScript from ext_typoscript_setup.typoscript and '
-                    . 'ext_typoscript_constants.typoscript alone, so what stands in this file reaches no template '
+                    . 'ext_typoscript_constants.typoscript alone, so what this file contains reaches no template '
                     . 'and nothing reports it missing. Renaming it to .typoscript is the whole migration, and core '
                     . 'has read that name since v8.',
             ];
@@ -1394,7 +1394,7 @@ final class Extension
     }
 
     /**
-     * The registration files whose entries do not stand in their own text.
+     * The registration files whose entries are not in their own text.
      *
      * Not a statement about the file, whose content comes in full, but about
      * what a read yields. A list assembled in a `foreach` exists only once the
@@ -1527,7 +1527,7 @@ final class Extension
      *
      * `installation` once the container answered for the registries that have
      * no file behind them. `packages` for the read that has to leave those out.
-     * `Typo3Runtime::reason()` says why, and the answer carries it.
+     * `Typo3Runtime::reason()` says why, and the answer states it.
      */
     public static function answeredBy(): string
     {

@@ -80,5 +80,5 @@ on the checkout that committed and nowhere else.
   trimmed or closed the feedback, and the card's deletion becomes routine enough
   that a real one goes with it.
 - `bin/cli todo:check` starts to report feedback with no card again, often
-  enough that a card by hand is a step people know by heart. Then the repair
-  carried something, and what it carried is what to find.
+  enough that a card by hand is a step people know by heart. Then the repair had
+  something, and what it had is what to find.

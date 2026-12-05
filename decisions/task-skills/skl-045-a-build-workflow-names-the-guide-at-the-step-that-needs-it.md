@@ -38,7 +38,7 @@ unverified. It called `typo3_rule_lookup` at no point in the session.
   `typo3-content-element-development` reaches the moment at *add browser
   coverage when JavaScript interaction, editor workflow or accessibility is part
   of the feature*, which names no lookup. Its closing handoff names
-  `typo3-extension-testing` for test infrastructure. That skill carries its own
+  `typo3-extension-testing` for test infrastructure. That skill has its own
   `references/playwright.md` and names neither guide. So the surface hands on to
   a skill that has no route to the corpus either.
 - `ProjectDescribe`'s `guides` field already records the cost from the other
@@ -60,7 +60,7 @@ unverified. It called `typo3_rule_lookup` at no point in the session.
   from the one to the other.
 - **Queued, not closed on the spot.** The change is a line in a published skill,
   which [judging.rst](../../documentation/records/judging.rst) puts on the
-  reviewed side. The card carries it at `normal`, because this is the same lever
+  reviewed side. The card has it at `normal`, because this is the same lever
   that failed after `D-ANS-061` and `D-SKL-030`, and not because one session
   asked.
 - **The lever is the surface, not the base and not the answer.** This entry
@@ -74,8 +74,8 @@ unverified. It called `typo3_rule_lookup` at no point in the session.
   between two files.** The browser bullet in
   `typo3-content-element-development`, or the browser step in
   `typo3-extension-testing`, which is where the infrastructure lives and where
-  the first skill hands over. `D-SKL-004` decided its own such placement on who
-  asks, which is the question here too.
+  the first skill gives. `D-SKL-004` decided its own such placement on who asks,
+  which is the question here too.
 - **No requirement exists yet.** What would check this is `R-SKL-022` one
   workflow over: a surface a tool can answer names that tool. Whether it
   generalises past a review is a question the change settles rather than one
@@ -98,10 +98,10 @@ unverified. It called `typo3_rule_lookup` at no point in the session.
   in the `guides` array. That is `D-ANS-061`'s open **Assumed**, restated by
   `D-SKL-030`. Nothing has yet measured a session that read a document because
   an answer named it.
-- That the guide would have unblocked this session. It carries how to reach a
-  DDEV site from a container and where the harness and its output go. The page
-  module body with its asynchronous load, where the session stopped, is in
-  neither half.
+- That the guide would have unblocked this session. It has how to reach a DDEV
+  site from a container and where the harness and its output go. The page module
+  body with its asynchronous load, where the session stopped, is in neither
+  half.
 - That the browser step is worth a call on ordinary content-element work. The
   measure is one build where six previews shipped unverified.
 

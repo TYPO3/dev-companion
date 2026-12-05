@@ -20,9 +20,9 @@ states it.**
 `outsideCore` was to be the gate for the patch submission intent. It is not
 enough. The reported task reads "Maintain and extend the third-party TYPO3
 extension bk2k/bootstrap-package … review TCA …". It trips no outside-core
-marker, because "third-party TYPO3 extension" is not the phrase the list
-carries. Gating on the flag alone would have left the feedback's own case
-answered exactly as before.
+marker, because "third-party TYPO3 extension" is not the phrase the list has.
+Gating on the flag alone would have left the feedback's own case answered
+exactly as before.
 
 ## Decided
 
@@ -43,7 +43,7 @@ answered exactly as before.
 
 - A core contributor's task text names neither a sysext path nor Gerrit and they
   now get the submission rules as conditional rather than as fact. That is the
-  cost of a brief that does not guess, and the condition line keeps it cheap.
+  cost of a brief that does not guess, and the condition line keeps it low-cost.
 
 ## Confirmed on 2026-08-02
 
@@ -54,7 +54,7 @@ names neither a `typo3/sysext/` path nor Gerrit. The brief answers "Possibly
 also: Patch submission, if the patch goes to the TYPO3 core itself". That is one
 line, one condition, and the submission steps under it rather than dropped. That
 is the demotion this entry decided, met in the one text the entry predicted. It
-stays cheap because the condition is a sentence the contributor settles from
+stays low-cost because the condition is a sentence the contributor settles from
 their own intent. A sysext path named in the same session turns it into a stated
 match. `ScopeTest::aCoreTaskNamingNoPathKeepsTheSubmissionRules` and
 `ScopeTest::aCorePathStillMakesTheSameWordAPatchSubmission` check both halves.

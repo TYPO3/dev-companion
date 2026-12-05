@@ -20,7 +20,7 @@ is **untested**, and this case measures it.
 
 - Which registration mechanism this TYPO3 line has, and that a package serving
   two majors needs both.
-- What an event class owes its listeners, and what declares the order.
+- What an event class must give its listeners, and what declares the order.
 - That a hook is a fact about a subsystem rather than the fallback when no event
   turns up.
 

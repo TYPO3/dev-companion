@@ -9,7 +9,7 @@ coveredBy:
   - KnowledgeTest::noProseDocumentDatesAStatementInItsSentence
   - KnowledgeTest::noProseDocumentNamesACheckOnlySomeBranchesHave
   - KnowledgeTest::theBindingDoesNotReachTheCallerAsPartOfWhatItBinds
-  - VersionsTest::proseSaysWhereARangeItDoesNotCarryLives
+  - VersionsTest::proseSaysWhereARangeItDoesNotStateLives
 ---
 
 # D-VER-005 — A document section declares the majors it applies to

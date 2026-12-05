@@ -41,9 +41,8 @@ who passed nothing.
 ## Assumed
 
 - That the console's own `list` and `help` say enough for the subjects to need
-  no one-line description of their own. The `about()` line each subject carried
-  is gone, and what a subject is is now the sum of what its commands say they
-  do.
+  no one-line description of their own. The `about()` line each subject had is
+  gone, and what a subject is is now the sum of what its commands say they do.
 
 ## Wrong if
 

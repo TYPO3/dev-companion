@@ -22,7 +22,7 @@ final class Card
      * What a card is worth before anybody has said so.
      *
      * The lowest of the three rather than no priority at all. Every todo in a
-     * stage carries one, so that a check can report a forgotten priority. The
+     * stage has one, so that a check can report a forgotten priority. The
      * word has to say the same thing absence used to: below everything somebody
      * has decided about. A raise of it is a judgement, which is the work the
      * card asks for.
@@ -30,7 +30,7 @@ final class Card
     public const UNJUDGED = 'low';
 
     /**
-     * The step every card carries, because the judgement of one feedback is the
+     * The step every card has, because the judgement of one feedback is the
      * same work whichever it is. What differs is the heading and what it
      * serves.
      *
@@ -57,7 +57,7 @@ final class Card
      *
      * The id derives from the feedback and from nothing else. So a second write
      * of the card writes one file, and either end leads to the pair without a
-     * lookup of either name, `D-DOC-061`. The day it carries is the day the
+     * lookup of either name, `D-DOC-061`. The day it states is the day the
      * report arrived rather than the day somebody got round to it. That is what
      * a listing sorts the queue by.
      */

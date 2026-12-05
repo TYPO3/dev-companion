@@ -31,7 +31,7 @@ final class ReleaseLines
     /** Past its ELTS window: nothing goes out for it at all. */
     public const ENDED = 'ended';
 
-    /** Not a line this file carries, which is a question rather than a verdict. */
+    /** Not a line this file lists, which is a question rather than a verdict. */
     public const UNKNOWN = 'unknown';
 
     /**
@@ -92,7 +92,7 @@ final class ReleaseLines
      *
      * Not the same question as `releasable()`, and a read of the two as one is
      * what `D-ANS-073` corrects. An older maintained line takes a patch the
-     * severity earns rather than one that is merely present there. A trailer
+     * severity justifies rather than one that is merely present there. A trailer
      * that names it anyway asks a merger to cherry-pick onto a line the change
      * was never meant for.
      *
@@ -104,7 +104,7 @@ final class ReleaseLines
     }
 
     /**
-     * What is the case with one branch, as a sentence a check can carry.
+     * What is the case with one branch, as a sentence a check can state.
      *
      * The dates are in it because the trailer is the author's claim and this is
      * only the part of it a list can settle. A line that left regular support
@@ -131,7 +131,7 @@ final class ReleaseLines
     }
 
     /**
-     * The day a branch leaves regular support, or null where this file carries
+     * The day a branch leaves regular support, or null where this file has
      * no such line. That is the development branch, and anything it never heard
      * of.
      *

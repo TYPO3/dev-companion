@@ -14,7 +14,7 @@ All three are one sentence each rather than one per installer major.**
 
 The report's pair was TYPO3 14.3.5 with `typo3/cms-composer-installers` v5. What
 decided the bound is that every covered major requires that installer major. So
-the hint carries no `since` and no `until`.
+the hint has no `since` and no `until`.
 
 ## Evidence
 
@@ -30,7 +30,7 @@ the hint carries no `since` and no `until`.
 - One installer major across the range. `typo3/sysext/core/composer.json`
   requires `typo3/cms-composer-installers` at `^5.0` on `.checkouts/12.4` and
   `^5.0.2` on `13.4`, `14.3` and `main`, and all four environments below
-  `.environments/` carry v5.0.2.
+  `.environments/` have v5.0.2.
 - The installer drops `app-dir` rather than applies it. The generated
   `vendor/typo3/autoload-include.php` sets `TYPO3_PATH_APP` to the Composer root
   and `TYPO3_PATH_ROOT` to the `web-dir`. `typo3 setup` then wrote
@@ -59,7 +59,7 @@ the hint carries no `since` and no `until`.
 - The `typo3conf/ext/` half reads "empty where it exists at all". The directory
   is absent on `13.4`, `14.3` and `main` and present and empty on `12.4`, and
   both read to a session as the same suspicion.
-- The hint carries the clause that `web-dir` has to sit below the Composer root,
+- The hint has the clause that `web-dir` has to sit below the Composer root,
   though nothing asked for it. It is the failure the same session meets one line
   after it moves the installation.
 
@@ -79,4 +79,4 @@ the hint carries no `since` and no `until`.
   the TYPO3 major" would no longer be the shape of the mistake.
 - A session that composes the layout reads the statement and still requires
   `typo3/cms-cli`. The gap would be in the routing rather than in the corpus —
-  carried over from `D-KNW-047`.
+  taken over from `D-KNW-047`.

@@ -44,7 +44,7 @@ that would state the rules and the first one a session imitates.
   definition rather than a punchline. A place has a name rather than a pointer,
   and a longer correct sentence beats a short broken one.
 - **"Use the words the codebase uses" folds into "One thing, one word".** That
-  paragraph already owns the vocabulary, and a tenth bullet would state it a
+  paragraph already covers the vocabulary, and a tenth bullet would state it a
   second time.
 - **Against the trailing-preposition rule.** It would report every relative
   clause in the corpus, and none of the 11 in AGENTS.md is worth a rewrite.

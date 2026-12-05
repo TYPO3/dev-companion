@@ -24,7 +24,7 @@ out is the declared schema, so nothing downstream parses anything.
 - The review server prefixes every response with `)]}'` so a browser cannot
   execute it as a script. Both sources stripped and decoded for themselves, in
   two places, before this was one function.
-- What the caller pays is calls, not tokens (`D-FBK-020`). A tool that answers
+- What the caller spends is calls, not tokens (`D-FBK-020`). A tool that answers
   in prose for one case and in fields for another costs a second read every
   time. The reader is the caller's model rather than a parser somebody wrote.
 
@@ -39,9 +39,9 @@ out is the declared schema, so nothing downstream parses anything.
   The recipe belongs in `knowledge/` and the read stays with the caller.
 - The answer's shape is the same in all three states. `status` is `answered`,
   `empty` or `unavailable`. The payload field is present and null where there is
-  nothing. `unavailable` carries a `cause` from a closed list and a reason in
-  words. A caller reads one field to know which of the three it has, and never
-  the text.
+  nothing. `unavailable` has a `cause` from a closed list and a reason in words.
+  A caller reads one field to know which of the three it has, and never the
+  text.
 - The failure vocabulary is two causes, not one. `source-not-answering` is a
   host that said nothing. `source-not-parseable` is a host that said something
   which was not the API. It is the one to watch, because it arrives with a 200.
@@ -62,7 +62,7 @@ out is the declared schema, so nothing downstream parses anything.
   `knowledge/`. That is the trade this entry says to make, and the first real
   case is where it meets its test.
 - A caller reads the text of one of these answers to decide something the data
-  half already says. Then the shape does not carry what it promises, and the fix
+  half already says. Then the shape does not have what it promises, and the fix
   is in the schema rather than in the prose.
 
 ## Revoked on 2026-08-23

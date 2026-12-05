@@ -1,6 +1,6 @@
 ---
 description: >-
-  The Playwright configuration, the backend login and a spec per project a repository owns, whole, and the environment they read the site from.
+  The Playwright configuration, the backend login and a spec per project a repository contains, whole, and the environment they read the site from.
 whenToUse: >-
   When a repository that serves a TYPO3 site has no browser suite yet, for what a visitor gets and for what an editor does. A rendering test through a functional test is neither. It runs no script and speaks no HTTP.
 hints:
@@ -186,7 +186,7 @@ inside a module, and such a spec starts with
 `page.frameLocator('#typo3-contentIframe')`. Nothing says so when it is absent.
 The locators simply match no element.
 
-Inside the page module, one content element is `.t3-page-ce`. It carries
+Inside the page module, one content element is `.t3-page-ce`. It has
 `id="element-tt_content-<uid>"` with `data-table` and `data-uid` beside it, and
 its preview is `.t3-page-ce-body`. The header the page module draws for a record
 is inside that body. That is what lets a spec check a preview template against
@@ -210,16 +210,16 @@ browser without any error, and all three look like a test that passes:
 - **A locator that matches nothing.** An assertion on an empty locator set, a
   filter that took everything out, a loop over an empty list. Assert the count
   before the loop.
-- **A substring the chrome around the module carries.** Module headers, the site
+- **A substring in the chrome around the module.** Module headers, the site
   name, navigation labels: they are on the page whatever the module under test
-  rendered. Assert on data the page under test owns.
+  rendered. Assert on data only the page under test renders.
 - **An assertion on text the module never emits.** A wrong route produces this.
   The backend answers with another module, whose chrome then matches the
-  substring above. Assert on a marker the intended route owns.
+  substring above. Assert on a marker only the intended route renders.
 
 The third case is the reason you look up a module path rather than recall it. A
 backend module has its own path, and an alias keeps its identifier. So a spec
-carried over from an older project can name a path that has moved.
+copied from an older project can name a path that has moved.
 `typo3_backend_module_lookup` answers what the path is in the installation the
 suite runs against.
 
@@ -275,11 +275,11 @@ assertion changed. The specs themselves need no such split. Whether the backend
 answered the module or the login form is a question the URL answers.
 
 `getByLabel('Password')` is the locator to avoid on this form. The visibility
-toggle beside the field carries `Toggle password visibility` as its accessible
-name. So the label matches two elements, and Playwright refuses the ambiguity.
-It does so intermittently, because a script adds the toggle. A fast run can fill
-the field before it exists. `getByRole('textbox', { name: 'Password' })` names
-the one element you mean.
+toggle beside the field has `Toggle password visibility` as its accessible name.
+So the label matches two elements, and Playwright refuses the ambiguity. It does
+so intermittently, because a script adds the toggle. A fast run can fill the
+field before it exists. `getByRole('textbox', { name: 'Password' })` names the
+one element you mean.
 
 ## When the extension itself is the Composer root
 

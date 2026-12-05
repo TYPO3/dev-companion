@@ -12,8 +12,8 @@ coveredBy:
 
 # D-GUI-018 — Keeping a package on the majors it declares is an intent
 
-**`typo3_task_guide` recognizes what a package owes the TYPO3 majors it declares
-as work of its own. It routes `typo3-extension-upgrade` and names
+**`typo3_task_guide` recognizes what a package must do for the TYPO3 majors it
+declares as work of its own. It routes `typo3-extension-upgrade` and names
 `extension/compatibility/running-on-a-declared-major-that-is-not-installed`.**
 The workflow and both pages were already here and no task text reached either.
 
@@ -28,10 +28,10 @@ The workflow and both pages were already here and no task text reached either.
   it without dropping 13". It matched no intent either. Of the cases written for
   the three audiences it was the only one the catalog reached on nothing, weak
   matches included.
-- `typo3-extension-upgrade` owns the work and names the run page in its own step
-  3, and only `deprecation` and `breaking` reached it. Those are the two intents
-  whose subject is what the core did, not what the package now owes the range it
-  declares.
+- `typo3-extension-upgrade` covers the work and names the run page in its own
+  step 3, and only `deprecation` and `breaking` reached it. Those are the two
+  intents whose subject is what the core did, not what the package now must do
+  for the range it declares.
 - `installation-upgrade` is the nearest intent and is other work. Its needles
   are `upgrade`, `maintain`, `composer update` and `new major`. Its condition
   says it is true for the installation rather than the code in it, and it routes
@@ -47,7 +47,7 @@ The workflow and both pages were already here and no task text reached either.
 
 - **An intent rather than `installation-upgrade` widened.** That intent's
   checklist is the order an installation goes up in: dump the database, run the
-  wizards, flush the caches. None of it is what a package owes a range it
+  wizards, flush the caches. None of it is what a package must do for a range it
   declares.
 - **The subject is in the needle.** `package runs on` and `extension runs on`,
   with their tenses, rather than `runs on`. Measured before the write. A strong
@@ -57,13 +57,13 @@ The workflow and both pages were already here and no task text reached either.
   rather than a second one beside it.
 - **The ordinary words are `matchWeak` under the condition, not left out.**
   `compatible`, `runs on`, `run on` and `support for` are what two other texts
-  carry. "keep the change backwards compatible" and "add support for a second
+  contain. "keep the change backwards compatible" and "add support for a second
   image in the teaser". A conditional match is the right answer to both. The
   checklist arrives with a mark for what it applies under, and the skill and the
   guide do not.
 - **`skillCore` and `guideCore` are empty.** A major the core declares is the
   core's own release process and not this work. The core's side of a package
-  that breaks is `deprecation` and `breaking`, which already carry it.
+  that breaks is `deprecation` and `breaking`, which already state it.
 - **The guide is the run page and not its sibling.** It is the page the session
   in `D-GUI-012` improvised. Its second paragraph hands the reader on to
   `a-declared-major-that-is-not-installed` for the question it does not answer.
@@ -94,5 +94,5 @@ The workflow and both pages were already here and no task text reached either.
   strong needles are too narrow, and what discriminates has to move out of the
   needle. The scope of the paths is where `installation-upgrade` would look.
 - A session gets the run page and needed the sibling. Then the two pages are two
-  pointers rather than one hand-off, and the intent owns a `guide` it cannot
-  fill with one id.
+  pointers rather than one hand-off, and the intent has a `guide` it cannot fill
+  with one id.

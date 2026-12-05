@@ -52,8 +52,8 @@ read either off `ExportCommand`.
   `.checkouts/12.4` at `31f881a212`, `.checkouts/13.4` at `fccbd407d8`,
   `.checkouts/14.3` at `627949e9dd` and `.checkouts/main` at `3a9f0b5e3c`. The
   TCA lookup moved to `TcaSchemaFactory` after 12.4 and the relation condition
-  did not. The `basename()` call stands in `ExportCommand` on all four. So the
-  correction carries no `since` or `until`.
+  did not. The `basename()` call is in `ExportCommand` on all four. So the
+  correction has no `since` or `until`.
 - The session that reported paid for both. It shipped an export with no image
   bytes and a package with no `data.xml`, in a domain where the command answered
   `[OK]` each time.
@@ -80,10 +80,10 @@ read either off `ExportCommand`.
 - The `EXT:` sentence gets a correction rather than a drop. It is true for
   `impexp:import`, which is the direction a session reads a distribution back
   in. To say which direction it applies to is what the second feedback asks for.
-- The todo words the discriminator the corrected hint carries, and does not
-  invent it. `feedback/2026-08-17-212800` asks for one on every procedural hint
-  and names this one as its first example. This correction is that proposal's
-  worked case, and its judgement stays its own card.
+- The todo words the discriminator the corrected hint has, and does not invent
+  it. `feedback/2026-08-17-212800` asks for one on every procedural hint and
+  names this one as its first example. This correction is that proposal's worked
+  case, and its judgement stays its own card.
 
 ## Assumed
 
@@ -106,7 +106,7 @@ read either off `ExportCommand`.
   about which of them a distribution wants rather than about an absent argument.
 - A later release resolves the export filename through
   `GeneralUtility::getFileAbsFileName()` like the import does. The correction
-  would become version-bound at that release, and the sentence the hint carries
+  would become version-bound at that release, and the sentence the hint has
   today would have been right about the intent all along.
 - A third feedback lands on `impexp-artifact` from a route neither of these two
   took. The hint would be a subject that has outgrown one entry rather than a
@@ -114,7 +114,7 @@ read either off `ExportCommand`.
   correction.
 - The server delivers the corrected hint and a session still ships an export
   without its files. The gap would be in the wording or in the delivery, and
-  this entry would have answered the expensive rung for a cheap problem.
+  this entry would have answered the expensive rung for a low-cost problem.
 
 ## Confirmed on 2026-08-18
 

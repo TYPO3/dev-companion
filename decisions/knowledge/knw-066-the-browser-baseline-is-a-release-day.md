@@ -11,7 +11,7 @@ coveredBy:
 # D-KNW-066 — The browser baseline is a release day
 
 **`css-browser-target` states the policy as a release day and names what is not
-evidence of it; it does not carry a feature-by-feature support table.**
+evidence of it; it does not have a feature-by-feature support table.**
 
 A session that reviewed a core patch asked the hint before it chose a technique
 and got the policy alone. It then took the checkout as the answer, built on CSS
@@ -24,8 +24,8 @@ developer found it broken in Firefox.
   the unitJavascript suite and in a Chromium-driven backend, and both passed. It
   measured Firefox afterwards through Playwright: `CSS.supports` false for
   `anchor-name`, `position-anchor`, `anchor()` and `anchor-size()`. Cost was one
-  wrong architecture decision carried through several rounds of rework, found by
-  the developer rather than by the session.
+  wrong architecture decision repeated through several rounds of rework, found
+  by the developer rather than by the session.
 - The precedent it read is real. `Build/Sources/Sass/component/_dropdown.scss`,
   `element/typo3-backend-workspace-selector.scss` and
   `element/typo3-formengine-element-datetime.scss` on `main` all use
@@ -45,8 +45,8 @@ developer found it broken in Firefox.
 
 ## Decided
 
-- The hint carries the sharpened policy and the three engines, with Gecko named
-  as the one that usually decides. It says that core usage is not evidence, and
+- The hint has the sharpened policy and the three engines, with Gecko named as
+  the one that usually decides. It says that core usage is not evidence, and
   that a Chrome-only verification is not evidence either. That is what would
   have stopped this session, and it is true for every feature rather than for
   the six the feedback listed.
@@ -56,14 +56,14 @@ developer found it broken in Firefox.
   would be a copy of support tables nobody here reads again, and it turns while
   nothing fails. The prose rule against a snapshot that reads as a fact long
   after it stopped to be one is
-  `HintsTest::noHintStatesSomethingThatOnlyAppliesOnOneBranch`. A table of six is
-  that rule's worst case.
+  `HintsTest::noHintStatesSomethingThatOnlyAppliesOnOneBranch`. A table of six
+  is that rule's worst case.
 - No tool either. A `lookup` that answers "is feature X inside the v14 baseline"
   needs a support corpus this server does not have. It needs a release-date axis
-  it does not carry. So it would report `unavailable` for most of what callers
+  it does not have. So it would report `unavailable` for most of what callers
   ask it, the case
   [`D-FBK-027`](../feedback/fbk-027-the-server-builds-what-costs-its-caller-round-trips.md)
-  says buys the caller nothing.
+  says gives the caller nothing.
 - The hint names `Build/.browserslistrc` as what it is. A session that looks for
   the target finds that file. It reads as a declaration of support while it is a
   prefix configuration from before any covered branch.

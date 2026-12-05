@@ -4,7 +4,7 @@ title: A mangled call is refused rather than taken apart
 date: 2026-08-04
 status: open
 coveredBy:
-  - FeedbackTest::aFieldCarryingTheCallItArrivedInIsRefused
+  - FeedbackTest::aFieldNamingTheCallItArrivedInIsRefused
   - FeedbackTest::aReportQuotingTheMarkersIsStillRecorded
 ---
 
@@ -19,7 +19,7 @@ swallowed everything behind it.
 
 ## Evidence
 
-- 34 of the 270 feedback in the corpus carry the frame: 20 from 2026-07-29,
+- 34 of the 270 feedback in the corpus have the frame: 20 from 2026-07-29,
   before the `model` field existed, and 14 from 2026-08-04 by `claude-opus-5`.
   Two clients, five days apart, so it is not one session's slip.
 - The shape is the same in all 34. The observation ends in `</observation>`,

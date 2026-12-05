@@ -23,15 +23,14 @@ Antigravity's Go client cannot read that answer and closes the connection.
   `feedback/archive/2026-10-06-131817-stdio-answers-server-discover-with-an-id-less.md`.
   The server answered the line from that feedback with
   `{"jsonrpc":"2.0","error":{"code":-32600,…}}`. v0.8.1 is the newest release,
-  and `StdioTransport` on the SDK's `main` still carries the handshake era
-  alone.
+  and `StdioTransport` on the SDK's `main` still has the handshake era alone.
 - `StreamableHttpTransport::handleModernRequest()` sends this same error where
   no `StatelessProtocol` is connected. So the answer is the SDK's own, on the
   transport it has for the case.
 - A prototype served both eras over stdio. It connected the SDK's
   `StatelessProtocol` with the header validator off. `server/discover`,
   `tools/list` and `tools/call` answered correctly. `subscriptions/listen`
-  answers with a stream the stdio loop cannot serve. A notification carries no
+  answers with a stream the stdio loop cannot serve. A notification has no
   claim, so it still reaches the handshake dispatcher.
 
 ## Decided
@@ -40,7 +39,7 @@ Antigravity's Go client cannot read that answer and closes the connection.
   served both eras in this server, ahead of the SDK. The second waited for an
   SDK release and left Antigravity unable to connect.
 - The transport answers a modern notification with nothing. It forwards a
-  refused batch's error, which carries no id because a batch has none.
+  refused batch's error, which has no id because a batch has none.
 - A request in the handshake era before `initialize` still gets the SDK's
   `-32600` without an id. The recurring SDK todo watches for that fix.
 

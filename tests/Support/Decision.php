@@ -9,7 +9,7 @@ namespace TYPO3\DevCompanion\Tests\Support;
  *
  * The names have to run both ways. The entry says which test would catch its
  * **Wrong if**, and the test says which entry rests on it. A session that
- * changes a behaviour stands in the test and nowhere else. Written as prose in
+ * changes a behaviour is in the test and nowhere else. Written as prose in
  * a docblock, the second half was a sentence anything could drop. Written as an
  * attribute it is data, and `bin/cli decisions:cover` generates the entry's
  * `coveredBy` from it, so the two halves cannot say different things.

@@ -31,14 +31,14 @@ spends comes off the skill that the listing names alone.
 - What an entry costs and what overflow does. An entry is
   `- <name>: <description>` with the description capped at 1536 characters, plus
   one newline between entries. Over budget, the client's own bundled skills keep
-  their full entry. Every other skill appears as `- <name>` and buys its
+  their full entry. Every other skill appears as `- <name>` and gets its
   description back for its length plus two. The order is
   `usageCount × 0.5^(days since last use / 7)` with a floor of 0.1. That score
   is zero for every skill nobody has used, so on a fresh install the twelve tie
   and the sort is stable. What decides which of them keeps a description is the
   order the client discovered them in.
 - What the twelve cost before this change, measured on 2026-08-08: 7153
-  characters of description, 7520 of entries, 7177 to buy every description
+  characters of description, 7520 of entries, 7177 to get every description
   back.
 - What the client spends before them. The bundled listing measured in one
   session that day, Claude Code 2.1.226, artifacts on, is 5997 characters over
@@ -46,7 +46,7 @@ spends comes off the skill that the listing names alone.
   Those entries have protection, so they come off the top.
 - The four combinations, with the twelve as they were. At 6000 against the full
   bundled listing the floor is 6366 with the twelve listed by name alone. So
-  none of them can carry a description at any length. At 8000 against it, 1634
+  none of them can have a description at any length. At 8000 against it, 1634
   characters remain and three of the twelve had a description. At 6000 against
   the same client without the artifact skills, 1470. Only a 1M session listed
   all twelve.
@@ -69,7 +69,7 @@ spends comes off the skill that the listing names alone.
   does not fit at any length. The floor is over the budget with the twelve at no
   description at all.
 - How many skills this server publishes is **not** decided here. Twelve fit a 1M
-  session whole and cannot all carry a description in a 200k one on the current
+  session whole and cannot all have a description in a 200k one on the current
   model generation, whatever they say. So the question is which of them a
   session on 200k should be able to see. It needs a read of which skills get
   activated, which nothing here has.
@@ -78,7 +78,7 @@ spends comes off the skill that the listing names alone.
 
 - That the bundled listing is roughly this size. The measure is from one client,
   on one machine, on one day. Feature flags this repository cannot see gate
-  which bundled skills the listing carries at all.
+  which bundled skills the listing has at all.
 - That other clients divide their listing the same way. This is Claude Code's
   arithmetic. The installer writes these skills into other agent clients too,
   and this entry read none of theirs.
@@ -94,7 +94,7 @@ spends comes off the skill that the listing names alone.
 - A client whose bundled listing is well under the budget still drops one of the
   twelve. Then the arithmetic above is a misread, and the entry cost is the
   first thing to measure again.
-- A description trimmed here no longer matches a task it used to carry, a
+- A description trimmed here no longer matches a task it used to have, a
   feedback or a run that names a request that reached nothing. Then a side or a
   trigger went out with the summary, and it goes back at the cost of another
   skill's.

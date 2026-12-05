@@ -71,7 +71,7 @@ final class PhpArray
 
     /**
      * Whether the file is there and returns something other than a literal. Its
-     * entries then do not stand in its text and exist only once it has run.
+     * entries then are not in its text and exist only once it has run.
      *
      * The empty list `keys()` answers with says two different things. The file
      * is not there, or it is there and assembles its list while it runs. A

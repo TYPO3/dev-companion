@@ -14,9 +14,9 @@ namespace TYPO3\DevCompanion\Contribution;
  *
  * A list a provider could not read is empty, and the tracker reads an empty
  * list as "leave what came back alone". Only the three reads a caller asked
- * for carry a status, because only they decide which provider answers.
+ * for have a status, because only they decide which provider answers.
  *
- * A row field that is null is one this read did not carry, which is a different
+ * A row field that is null is one this read did not return, which is a different
  * thing from an issue that has none.
  *
  * @phpstan-type Comment array{author: string, on: string, note: string, bot: bool}
@@ -80,7 +80,7 @@ interface IssueProvider
     /**
      * One page of the backlog, or the whole set up to the provider's bound.
      *
-     * A page carries what `rows()` carries. The whole set carries the fields
+     * A page has what `rows()` has. The whole set has the fields
      * alone, because a caller reads it for its shape. `total` and `scanned`
      * count after the words, where the filter names any.
      *
@@ -97,7 +97,7 @@ interface IssueProvider
     public function areas(): array;
 
     /**
-     * The people this host knows whose name carries every word of the name,
+     * The people this host knows whose name contains every word of the name,
      * name to the tracker's user id.
      *
      * @return array<string, int>

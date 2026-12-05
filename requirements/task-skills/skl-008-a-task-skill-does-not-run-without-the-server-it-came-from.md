@@ -22,7 +22,7 @@ from one with evidence under it.
 To establish it costs nothing; the first call of the order is the proof. The
 answer when it fails is the finding itself, not a fallback. The session may go
 on only after it has said the server is absent and the user has asked it to go
-on anyway. Then the answer carries that sentence.
+on anyway. Then the answer contains that sentence.
 
 ## From
 

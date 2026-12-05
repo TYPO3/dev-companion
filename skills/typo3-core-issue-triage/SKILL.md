@@ -29,7 +29,7 @@ report it.
 4. Verify the claim against the checkout you work in.
 5. Check whether the finding is a vulnerability.
 6. Write the verdict.
-7. Hand over to the patch when the user asks for the fix.
+7. Pass the work on to the patch when the user asks for the fix.
 
 Before step 1, work through [references/base.md](references/base.md). It fixes
 the order every task starts in. It also establishes the checkout that step 4
@@ -321,10 +321,10 @@ procedure. It is also served as
 address there, never from this file. A contact address can change, and no
 release of this server corrects a copy of this skill.
 
-Hand over what the report needs: the branch, the code path, the reproduction and
-the version it ran on. Say that you withhold the normal verdict, and why. The
-user files the report. This skill supplies the material and takes no step of its
-own.
+Give the user what the report needs: the branch, the code path, the reproduction
+and the version it ran on. Say that you withhold the normal verdict, and why.
+The user files the report. This skill supplies the material and takes no step of
+its own.
 
 ## 6. Write the verdict
 
@@ -359,8 +359,8 @@ This skill has no login and comments on nothing.
 
 **When the issue still happens and the user asks for the fix, invoke
 `typo3-core-patch-development` before you make the change.** Load that skill by
-name and work from it. Hand over the issue number, the verdict, the code path
-you established and any failing test.
+name and work from it. Pass it the issue number, the verdict, the code path you
+established and any failing test.
 
 This is a step, not a note. A session that read it as a note wrote a whole patch
 without that skill. It then worked out the changelog, the suites, the commit
@@ -368,7 +368,8 @@ message and the release branches again by itself.
 
 ## Where this skill stops
 
-- **The fix** is `typo3-core-patch-development`. Step 7 says when to hand over.
+- **The fix** is `typo3-core-patch-development`. Step 7 says when to pass the
+  work on.
 
 - **Every act on the tracker** stays with a person. Nothing here comments on an
   issue, assigns, closes or reopens it. You write the verdict and the closing

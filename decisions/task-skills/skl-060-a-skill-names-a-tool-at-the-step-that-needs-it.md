@@ -50,15 +50,15 @@ the names arrived, in order, before the calls that needed them.
   A fetch line listing that workflow's tools therefore either fails the suite or
   is a fetch line that deliberately leaves one out.
 - The channel that survives deferral is the `instructions`, which is what
-  [`D-AUD-003`](../audience/aud-003-the-instructions-carry-the-entry-point-because-the-tool-descriptions-never-arrive.md)
+  [`D-AUD-003`](../audience/aud-003-the-instructions-state-the-entry-point-because-the-tool-descriptions-never-arrive.md)
   established. `feedback/2026-08-18-113308` reports it again from its own side.
   The tool descriptions never arrived and the `instructions` did, in full, from
   the first turn. They name six of the tools this server declares:
   `typo3_project_describe`, `typo3_task_guide`, `typo3_component_lookup`,
   `typo3_icon_lookup`, `typo3_label_lookup` and `typo3_server_scope`. They name
   none of the three this session fetched late.
-- The corpus carries schema deferral twice, from two directories. Beside this
-  one, `feedback/2026-08-18-113308` reports a whole session in
+- The corpus has schema deferral twice, from two directories. Beside this one,
+  `feedback/2026-08-18-113308` reports a whole session in
   `/home/benji/projects/bootstrap_package` that called nothing at all under the
   same client property. It asks for what to call for what in the `instructions`.
   That is a report about the same property and a different lever, and its
@@ -76,9 +76,9 @@ the names arrived, in order, before the calls that needed them.
   routes elsewhere, the list still says the old thing. It is a mention the
   discharge rule already gives another meaning. It states a property of one
   client in a file the other clients read too.
-- **Proposed, and the question goes up.** Whether to pay that anyway is not
-  something this process may decide on its own. The card carries the question
-  with what the build would cost.
+- **Proposed, and the question goes up.** Whether to spend that anyway is not
+  something this process may decide on its own. The card has the question with
+  what the build would cost.
 - **This entry names the `instructions` as the candidate and does not change
   them.** They are the one surface a session that defers gets whole, and they
   are what `feedback/2026-08-18-113308` is about. A judgement of this feedback
@@ -92,9 +92,9 @@ the names arrived, in order, before the calls that needed them.
   order, which is the same list in the sequence of need, and batched four of it.
   So what the list adds is that the later names stand before the work rather
   than inside it. Nobody has watched a session use one.
-- That the cost is the three fetches. The same session says the server was cheap
-  and that its expensive loops were not server calls at all. So the round trips
-  this entry weighs are the ones it counted and not the ones it paid.
+- That the cost is the three fetches. The same session says the server cost
+  little and that its expensive loops were not server calls at all. So the round
+  trips this entry weighs are the ones it counted and not the ones it paid.
 - That a sentence in the `instructions` can spare them. It reaches a session
   that read the block, and whether a session batches off it is behaviour nothing
   here has measured.
@@ -108,7 +108,7 @@ the names arrived, in order, before the calls that needed them.
   skill. Then the list is delivery after all, and the cost this entry weighs it
   against is what has to be paid for it.
 - The count comes back much larger than three. A client that defers charges per
-  first use, so a workflow whose steps name ten tools pays ten. A session that
+  first use, so a workflow whose steps name ten tools costs ten. A session that
   reports that reports a different order of cost than the one judged here.
 
 ## Since then
@@ -119,4 +119,4 @@ says would have caught it. What it cost is in `D-AUD-011`: one entry bought with
 tighter sentences around it, the rest of the list not bought at all. It moves
 the first **Wrong if** from something nobody could measure to something the next
 debrief under such a client answers. The maintainer got the question this entry
-recommended against and the answer was not to, so no skill carries such a line.
+recommended against and the answer was not to, so no skill has such a line.

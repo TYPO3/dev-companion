@@ -24,7 +24,7 @@ final class ScenarioShow extends ScenarioReport
 {
     public function __invoke(
         OutputInterface $output,
-        #[Argument('the forward review to hand over')]
+        #[Argument('the forward review to print')]
         string $id,
     ): int {
         $id = strtoupper($id);

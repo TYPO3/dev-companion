@@ -4,7 +4,7 @@ title: A session is charged per call, so the calls are what is budgeted
 date: 2026-08-02
 status: confirmed
 coveredBy:
-  - CliTest::theTodoItHandsOverNamesTheFileItIs
+  - CliTest::theTodoItGivesNamesTheFileItIs
 ---
 
 # D-FBK-020 — A session is charged per call, so the calls are what is budgeted
@@ -21,10 +21,10 @@ else.
 - 82 sessions, 5414 tool calls, 718 million cached input tokens read back and
   5.9 million written out. The context a call reads again was 124k at its peak
   and 82k on average. So a call costs about as much as the session so far.
-- ~~Not one of the 5414 went out beside another: every turn carried exactly
-  one.~~ Wrong, and the visits below say why. The shape of the count cannot
-  contain two calls, so it reads as one per turn whatever the sessions did.
-  Grouped on the message, 2020 of them went out beside another.
+- ~~Not one of the 5414 went out beside another: every turn had exactly one.~~
+  Wrong, and the visits below say why. The shape of the count cannot contain two
+  calls, so it reads as one per turn whatever the sessions did. Grouped on the
+  message, 2020 of them went out beside another.
 - 4046 were `bash`, and 2092 of those were `cat`, `sed`, `grep` and `ls`. The
   sessions reached for the file tool 624 times, the search tool 15 times across
   all 82, and the glob tool never.
@@ -50,7 +50,7 @@ else.
   that also contains everybody else's claims.
 - Rejected: the pages every session opens inline in the handover. The six of
   them are 103 KB against roughly five calls saved, and unlike a call every call
-  that follows pays for them again.
+  that follows costs them again.
 - Rejected: a session told to read less. What the sessions read is what made the
   answers right. 40 orientation calls is the shape of a step read against the
   checkout rather than waste.
@@ -97,12 +97,12 @@ Measured a second time because a feedback reported that eight sessions batched
 nothing at all. They batched: the dataset reproduces exactly, and grouped on the
 message 218 of the 369 calls went out beside another. The miscount is the one
 corrected above, reached again by somebody who had not read that far down. In
-this client every line carries exactly one call, so "one call per turn" is an
+this client every line has exactly one call, so "one call per turn" is an
 identity rather than a result. A third session filed the same account an hour
 later.
 
 None of the three **Wrong if** fired. What the feedback reports and this
-confirms is the second bullet: the rule moved the cheap-`bash` share once and
+confirms is the second bullet: the rule moved the low-cost `bash` share once and
 has not moved it since. Nothing checks any of it and nothing here can, since a
 call pattern lives in transcripts outside this checkout.
 
@@ -115,12 +115,12 @@ server costs its caller tracks how often the caller calls it rather than how
 much any one answer said. The profile also separates calls from requests, which
 is the distinction three sessions above collapsed into one.
 
-Two things bound it and neither moves it. A payload in a caller's session pays
-back over more and larger requests than one here. Half of everything this server
-cost that session was one array printed again on answers it had asked by id. The
-largest single item is not a payload at all. Nine debug cycles cost more than
-all the server calls together, every one a question this server did not answer.
-That is `D-FBK-027`'s premise measured from the outside.
+Two things bound it and neither moves it. A payload in a caller's session
+recovers its cost over more and larger requests than one here. Half of
+everything this server cost that session was one array printed again on answers
+it had asked by id. The largest single item is not a payload at all. Nine debug
+cycles cost more than all the server calls together, every one a question this
+server did not answer. That is `D-FBK-027`'s premise measured from the outside.
 
 ## Since then
 

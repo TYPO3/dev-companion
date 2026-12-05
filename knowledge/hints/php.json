@@ -1,7 +1,7 @@
 [
   {
     "id": "core-exception-codes",
-    "title": "The Exception Code Every Core Throw Carries",
+    "title": "The Exception Code Every Core Throw Has",
     "domains": [
       "php"
     ],
@@ -20,7 +20,7 @@
       "phpIntegrityChecker"
     ],
     "hints": [
-      "Every throw in the core carries a unique ten-digit integer exception code, by convention the unix timestamp the throw was written at. It is the second constructor argument of a PHP exception, and the code: named argument where a core exception class takes the parameter somewhere else.",
+      "Every throw in the core has a unique ten-digit integer exception code, by convention the unix timestamp the throw was written at. It is the second constructor argument of a PHP exception, and the code: named argument where a core exception class takes the parameter somewhere else.",
       "A fixture is read exactly as production code is, so a throw written for one needs its code too.",
       {
         "text": "CI=true ./Build/Scripts/runTests.sh -s checkIntegrityPhp is what reports it, as Undefined, Duplicated or Malformed Exception Codes detected, each with the file and the line. Malformed is the code that is not an integer of that length. Which directories it reads is in the suite's own entry, which typo3_test_run_guide returns.",
@@ -102,7 +102,7 @@
       "The interpreter a patch has to parse under is the floor of the oldest branch its Releases: trailer names, not the floor of the branch it is written on. Nothing on the branch you push from reads that trailer, so newer syntax passes every suite there and becomes a parse error when the backport lands.",
       "A parse error takes the whole file with it, so the class stops existing rather than reporting, and it surfaces in front of whoever does the cherry-pick instead of in the pipeline the author watched.",
       "Read the floor off each branch the trailer names rather than remembering it: the php key of that branch's own composer.json is the requirement, and the php-versions hint is the same question asked per line.",
-      "Running the file under that floor is what catches it, and reading the diff is not. The -p option of Build/Scripts/runTests.sh names the interpreter a suite runs on, and php -l on the changed files under the same interpreter is the cheap half of it.",
+      "Running the file under that floor is what catches it, and reading the diff is not. The -p option of Build/Scripts/runTests.sh names the interpreter a suite runs on, and php -l on the changed files under the same interpreter is the fast half of it.",
       {
         "text": "Instantiation without parentheses — new X()->method() — is the one such form the core writes today: the development line uses it throughout and no released line parses it. Asymmetric visibility and property hooks are the other candidates and occur nowhere in the core yet, so the rule above is what to apply rather than a list of features to remember.",
         "since": 15

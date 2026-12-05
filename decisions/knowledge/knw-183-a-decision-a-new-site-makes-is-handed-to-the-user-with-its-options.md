@@ -36,8 +36,8 @@ user rather than settle it alone.**
 
 - Five hints state the options: `site-language-fallback`,
   `page-group-container`, `form-mail-layout`, `form-data-retention` and
-  `site-search`. `content-model-vs-markup` carries the statement on an
-  accessible variant.
+  `site-search`. `content-model-vs-markup` has the statement on an accessible
+  variant.
 - Each hint states what TYPO3 does and leaves the choice to the site owner. What
   Easy Read requires and how long a site keeps personal data are named as
   outside TYPO3.

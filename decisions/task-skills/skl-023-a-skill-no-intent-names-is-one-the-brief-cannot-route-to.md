@@ -27,13 +27,13 @@ instead.**
   prefixes, `checkRst` over a core diff. A triage writes no diff. The session
   used none of it.
 - The cause is not a bad choice by the `audit` intent. No intent at all names
-  `typo3-core-issue-triage`, and no intent's `match` or `matchWeak` carries the
-  word "triage". The same is true for `typo3-core-patch-checkout` and
+  `typo3-core-issue-triage`, and no intent's `match` or `matchWeak` has the word
+  "triage". The same is true for `typo3-core-patch-checkout` and
   `typo3-extension-documentation`: nine of the twelve published skills are
   reachable from the guide and three are not.
 - So the guide answered with the nearest intent that did match, which for
   read-only work is `audit`. Its `skill` is the extension conformance workflow
-  and its `skillCore` is the patch review one. Neither owns a triage.
+  and its `skillCore` is the patch review one. Neither covers a triage.
 - The session says the call still paid for itself on its suite and option
   blocks. A session that trusts the routing field over the skill list "would
   have run an extension conformance review inside a core checkout".

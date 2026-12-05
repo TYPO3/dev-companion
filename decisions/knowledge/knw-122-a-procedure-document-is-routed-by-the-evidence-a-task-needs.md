@@ -15,7 +15,7 @@ rather than the class of change that made the document necessary.**
 
 Four of the five places that name `core/testing/proving-a-rendering` gate it on
 TypoScript. A session that reviewed a PHP diff read one of those gates, skipped
-the page, and built the harness by hand over six container rounds.
+the page, and built the harness by hand across six container rounds.
 
 ## Evidence
 
@@ -68,22 +68,22 @@ the page, and built the harness by hand over six container rounds.
 - The ladder's step 3, routing. The knowledge exists, the server delivered it,
   and the trigger describes a smaller set than the one that needs it.
 - Queued rather than closed on the spot. The route from `typo3_test_run_guide`
-  is a change to `src/`. A session has to read the half the page does not carry
+  is a change to `src/`. A session has to read the half the page does not have
   out of `.checkouts/` first.
 - The four diff-shaped gates are rewritten together. A `whenToUse` and a skill
   paragraph that disagree route the same page twice, and the triage skill's
   sentence is the form the other four take.
-- `typo3_test_run_guide` names the page where its answer carries a functional
-  suite, in the shape the two constants in that file already have. Which
-  condition exactly is the todo's to settle.
+- `typo3_test_run_guide` names the page where its answer has a functional suite,
+  in the shape the two constants in that file already have. Which condition
+  exactly is the todo's to settle.
 - The page's boundary does not move. It stays the proof rather than the render,
   and it names no patch. What the document gains is how to make a rendering say
   which part of it changed.
 - The priority is `normal`. One session reported this page and three have now
   reported the shape, and `D-KNW-071` set `normal` for the page itself.
-- What the `guides` array carries is not this entry's. Two feedback report that
-  list as id-only and `D-GUI-012` covers it. A card that took them over would
-  merge a gate's wording with the mechanism that renders it.
+- What the `guides` array has is not this entry's. Two feedback report that list
+  as id-only and `D-GUI-012` covers it. A card that took them over would merge a
+  gate's wording with the mechanism that renders it.
 
 ## Assumed
 
@@ -91,7 +91,7 @@ the page, and built the harness by hand over six container rounds.
   what a rendering contains" admits more reviews than the TypoScript one. A
   probe built where a read of the diff would have done costs a container round
   for nothing.
-- That one page carries both subjects. A TypoScript snippet and a PHP request
+- That one page has both subjects. A TypoScript snippet and a PHP request
   pipeline may want two fixtures under one procedure, or two documents.
 
 ## Wrong if
@@ -108,11 +108,10 @@ the page, and built the harness by hand over six container rounds.
 ## Since then
 
 The four gates were rewritten together and `typo3_test_run_guide` names the page
-wherever its answer carries a functional suite. The page kept one procedure.
-What the PHP subject needed was a marker per region of the response. And a
-`USER` fixture that prints what a service has from inside the request. Both sit
-under the harness the TypoScript subject already had. What that fixture reads
-was the session's own finding, and `.checkouts/` says why. The rendered body
-reaches the page renderer after every content object has run, on every covered
-version. So a probe that reads it from inside one measures the moment rather
-than the page.
+wherever its answer has a functional suite. The page kept one procedure. What
+the PHP subject needed was a marker per region of the response. And a `USER`
+fixture that prints what a service has from inside the request. Both sit under
+the harness the TypoScript subject already had. What that fixture reads was the
+session's own finding, and `.checkouts/` says why. The rendered body reaches the
+page renderer after every content object has run, on every covered version. So a
+probe that reads it from inside one measures the moment rather than the page.

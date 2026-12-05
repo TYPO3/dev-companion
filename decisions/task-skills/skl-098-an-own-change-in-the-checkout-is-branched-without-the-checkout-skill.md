@@ -4,7 +4,7 @@ title: An own change in the checkout is branched without the checkout skill
 date: 2026-10-22
 status: open
 coveredBy:
-  - SkillTest::aFinalReviewAfterAnEarlierOneIsOwedWholeWithoutAReload
+  - SkillTest::aFinalReviewAfterAnEarlierOneNeedsWholeWithoutAReload
   - SkillTest::anOwnChangeTheCheckoutContainsIsBranchedWithoutTheCheckoutSkill
 ---
 

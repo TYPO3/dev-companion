@@ -24,9 +24,9 @@ session opens with.
   line in `AGENTS.md` called the backlog. And the feedback nobody has judged,
   which is what the `status` description of `typo3_feedback_list` called it — a
   schema a client reads.
-- The word was already right in the code. `Upkeep\Unresolved` carries the
-  definition of the union in its own docblock, and the command that prints it
-  was the only thing still called `backlog`.
+- The word was already right in the code. `Upkeep\Unresolved` has the definition
+  of the union in its own docblock, and the command that prints it was the only
+  thing still called `backlog`.
 - The rename reaches nobody outside this checkout. `backlog:list` appears in no
   file under `knowledge/`, `skills/` or `readme.md`, so no installed client and
   no published skill names it.
@@ -40,7 +40,7 @@ session opens with.
   reads describes it that way.
 - Records in `decisions/` keep the word where their own prose used it. Only the
   command pointer changed, because a name a reader would type has to work. An
-  account of what somebody thought carries a date and stays as it stands.
+  account of what somebody thought has a date and stays as it stands.
 
 ## Assumed
 

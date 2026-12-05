@@ -7,7 +7,7 @@ status: open
 
 # D-SKL-035 — A new skill is measured against a run without it
 
-**A new skill buys a baseline run, the same task in an environment without the
+**A new skill needs a baseline run, the same task in an environment without the
 skill. An edit to a published skill does not.**
 
 That a domain earned a skill is the first of the three author steps nothing
@@ -41,7 +41,7 @@ gives a decision rather than a reassurance.
   cost is per change and nobody has measured the benefit. So the rule applies
   where a session claims a domain and nowhere else.
 - Rejected: the Iron Law whole. A charge of a handful of paid runs on every edit
-  is a tax on the cheapest kind of improvement, a sentence that was wrong. That
+  is a tax on the smallest kind of improvement, a sentence that was wrong. That
   tax is what stops the fix of the sentence.
 
 ## Assumed
@@ -49,8 +49,8 @@ gives a decision rather than a reassurance.
 - That the step which goes wrong is the domain rather than the wording. Nothing
   here has measured a published skill made worse by an edit, which is what would
   price the other half.
-- That an environment without the skills installed stays cheap. It is a checkout
-  the installer was not run in, and nothing else.
+- That an environment without the skills installed stays low-cost. It is a
+  checkout the installer was not run in, and nothing else.
 
 ## Wrong if
 

@@ -22,7 +22,7 @@ use TYPO3\DevCompanion\Tool\Registry;
  * The tracker is somebody else's host, so this test checks what this side does with
  * what comes back. The fields of the answer, the journal the decision sits in,
  * the relation that names two issues and means one. The title a search hit
- * carries its triage state in, and the page a bot protection answers 200 with.
+ * has its triage state in, and the page a bot protection answers 200 with.
  */
 final class ForgeTest extends TestCase
 {
@@ -55,7 +55,7 @@ final class ForgeTest extends TestCase
                 'title' => 'Bug #105403 (Under Review): f:image and cache busting issue',
                 'type' => 'issue',
                 'url' => 'https://forge.typo3.org/issues/105403',
-                'description' => 'Since 13.4 the generated image URI carries a timestamp.',
+                'description' => 'Since 13.4 the generated image URI has a timestamp.',
             ],
             [
                 'id' => 107869,
@@ -148,7 +148,7 @@ final class ForgeTest extends TestCase
         self::assertSame('Task', $issue['tracker']);
         self::assertSame('15.0', $issue['targetVersion']);
         // The version of the report is a custom field, found by the name it
-        // carries rather than by a position in a list.
+        // has rather than by a position in a list.
         self::assertSame('15', $issue['typo3Version']);
         self::assertSame('8.4', $issue['phpVersion']);
     }
@@ -201,7 +201,7 @@ final class ForgeTest extends TestCase
             'https://forge.typo3.org/attachments/download/34363/ckeditor-3-p-tags.png',
             $attachments[0]['url'],
         );
-        // A field the tracker did not carry is absent rather than guessed at,
+        // A field the tracker did not state is absent rather than guessed at,
         // and the file is still named.
         self::assertSame('', $attachments[1]['contentType']);
         self::assertSame(0, $attachments[1]['size']);
@@ -231,7 +231,7 @@ final class ForgeTest extends TestCase
      */
     #[Requirement('R-ANS-029')]
     #[Test]
-    public function aRelationCarriesEnoughOfTheOtherIssueToJudgeWhetherToReadIt(): void
+    public function aRelationHasEnoughOfTheOtherIssueToJudgeWhetherToReadIt(): void
     {
         $asked = [];
         $forge = self::over(function (string $url) use (&$asked): string {
@@ -265,7 +265,7 @@ final class ForgeTest extends TestCase
      */
     #[Decision('D-ANS-103')]
     #[Test]
-    public function theRelationLineCarriesTheUrlOfTheIssueItNames(): void
+    public function theRelationLineHasTheUrlOfTheIssueItNames(): void
     {
         $forge = self::over(fn(string $url): string => (string) json_encode(
             str_contains($url, 'issue_id=') ? self::RELATED : ['issue' => self::ISSUE],
@@ -300,7 +300,7 @@ final class ForgeTest extends TestCase
     /**
      * An issue whose prose cites others, in the shape #76202 has. A forge URL
      * in the first line of the description, Redmine's own `#NNNN` in a comment,
-     * a number a relation already carries. A three-digit number that is no
+     * a number a relation already has. A three-digit number that is no
      * issue, an exception code that is ten digits. And a review URL in the
      * report rather than in the journal.
      */
@@ -387,7 +387,7 @@ final class ForgeTest extends TestCase
     /**
      * A review URL in the report is the handle a URL in a comment is. The
      * journal was the only text read, so 5 of the 100 newest open bugs named a
-     * change no answer carried — `D-ANS-123`.
+     * change no answer had — `D-ANS-123`.
      */
     #[Decision('D-ANS-123')]
     #[Test]
@@ -456,7 +456,7 @@ final class ForgeTest extends TestCase
      */
     #[Requirement('R-ANS-029')]
     #[Test]
-    public function aReviewChangeIsLiftedOutOfTheProseThatCarriesIt(): void
+    public function aReviewChangeIsLiftedOutOfTheProseThatContainsIt(): void
     {
         $forge = self::over(fn(): string => (string) json_encode(['issue' => self::REVIEWED]));
 
@@ -505,7 +505,7 @@ final class ForgeTest extends TestCase
         self::assertSame([1186, 2545, 90210], array_column($reviews, 'change'));
         self::assertSame(['ABANDONED', '', 'NEW'], array_column($reviews, 'status'));
         // The prose fields survive the join, and the one the prose never named
-        // carries none of them.
+        // has none of them.
         self::assertSame(3, $reviews[0]['patchSet']);
         self::assertSame('I98ea123ccdf1e370f28103546191b0a7234076f4', $reviews[0]['changeId']);
         self::assertSame(0, $reviews[2]['patchSet']);
@@ -532,7 +532,7 @@ final class ForgeTest extends TestCase
     }
 
     /**
-     * The patch-set pings are half the volume of 14858 and carry nothing a
+     * The patch-set pings are half the volume of 14858 and have nothing a
      * reader would use. The change numbers in them are a field of their own by
      * the time the drop happens.
      */
@@ -545,7 +545,7 @@ final class ForgeTest extends TestCase
         $issue = $forge->issue(15984, 'people')['issue'];
 
         self::assertSame(['Steffen Kamper', 'Markus Klein'], array_column($issue['notes'], 'author'));
-        // The total is what the issue carries and not what came back, so the
+        // The total is what the issue has and not what came back, so the
         // two counts together say what the drop took.
         self::assertSame(4, $issue['noteCount']);
         self::assertSame(2, $issue['botNoteCount']);
@@ -647,7 +647,7 @@ final class ForgeTest extends TestCase
     }
 
     /**
-     * The title carries the tracker and the triage state: `Bug #105403 (Under
+     * The title has the tracker and the triage state: `Bug #105403 (Under
      * Review): …`. So a set of hits says what kind each one is and where it
      * stands without a call per hit.
      */
@@ -694,7 +694,7 @@ final class ForgeTest extends TestCase
      * 50 of 50 rows read as issues nobody has categorised and nothing has moved
      * on. Every one of them had an area and a date
      * (`feedback/2026-08-05-033902`). The search path is also where a triage
-     * asks about age, which no title carries — `D-ANS-056`.
+     * asks about age, which no title states — `D-ANS-056`.
      */
     #[Requirement('R-ANS-024')]
     #[Decision('D-ANS-056')]
@@ -722,15 +722,15 @@ final class ForgeTest extends TestCase
         self::assertSame('Andreas Kienast', $results[0]['assignedTo']);
         self::assertSame('2024-10-23T08:42:11Z', $results[0]['createdOn']);
         self::assertSame('2026-08-02T17:24:18Z', $results[0]['updatedOn']);
-        // What the title already carried stands: the tracker words its own
-        // titles, and the fields are what the title did not carry.
+        // What the title already stated stands: the tracker words its own
+        // titles, and the fields are what the title did not state.
         self::assertSame('Under Review', $results[0]['status']);
         self::assertSame('Bug', $results[0]['tracker']);
     }
 
     /**
      * A second call that did not answer does not turn a search that did into an
-     * outage. The hits stand with the fields the title carried — `D-ANS-056`.
+     * outage. The hits stand with the fields the title had — `D-ANS-056`.
      */
     #[Requirement('R-ANS-024')]
     #[Decision('D-ANS-056')]
@@ -843,7 +843,7 @@ final class ForgeTest extends TestCase
             ],
             $result->data['terms'],
         );
-        self::assertStringContainsString('No issue on the tracker carries "FileRendererInterface"', $result->text);
+        self::assertStringContainsString('No issue on the tracker contains "FileRendererInterface"', $result->text);
         // The narrowest word that still reaches something, which is the call to
         // make next and is not the one the identifier rule would have kept.
         self::assertStringContainsString('"RendererRegistry" is the narrowest', $result->text);
@@ -923,8 +923,8 @@ final class ForgeTest extends TestCase
     }
 
     /**
-     * The four calls an enumeration makes, answered by URL. The project carries
-     * the areas and the issues carry the page. The id list fills the relations
+     * The four calls an enumeration makes, answered by URL. The project has
+     * the areas and the issues have the page. The id list fills the relations
      * of the whole page, and the review server says which rows have a change.
      *
      * @param list<string> $asked
@@ -990,7 +990,7 @@ final class ForgeTest extends TestCase
                 // Named after no extension key, which is what the catalog's
                 // forgeCategory is for.
                 ['id' => 1015, 'name' => 'Import/Export (T3D)'],
-                // Carries "rte" as a substring and not as a word, which is what
+                // Contains "rte" as a substring and not as a word, which is what
                 // separates the two matchers.
                 ['id' => 1005, 'name' => 'Performance Reporter'],
             ],
@@ -1045,7 +1045,7 @@ final class ForgeTest extends TestCase
      * The filters go to the tracker and the entries come back as fields.
      *
      * What this compares with the search above is where a triage state comes
-     * from. A search hit carries it in a title and an enumeration carries it in
+     * from. A search hit has it in a title and an enumeration has it in
      * fields. That is why the two dates are answerable here at all —
      * `D-ANS-054`.
      */
@@ -1081,12 +1081,12 @@ final class ForgeTest extends TestCase
      * beyond the call already made.
      *
      * A triage narrows a page of thirty to the few worth a whole read, and
-     * `D-ANS-069` measured what it narrowed on. Over 36 stale Bugs, 19 carried
-     * a relation and 6 carried a file, and the answer dropped all of them.
+     * `D-ANS-069` measured what it narrowed on. Over 36 stale Bugs, 19 had
+     * a relation and 6 had a file, and the answer dropped all of them.
      */
     #[Decision('D-ANS-069')]
     #[Test]
-    public function aRowCarriesWhatTheOneCallAlreadyAnsweredAboutIt(): void
+    public function aRowHasWhatTheOneCallAlreadyAnsweredAboutIt(): void
     {
         $asked = [];
         $forge = self::over(self::tracker($asked));
@@ -1099,7 +1099,7 @@ final class ForgeTest extends TestCase
         self::assertSame([90676], array_column($results[0]['relations'], 'issue'));
         self::assertSame(['clipboard.png'], array_column($results[0]['attachments'], 'filename'));
         self::assertSame('image/png', $results[0]['attachments'][0]['contentType']);
-        // A row the tracker answered nothing for carries neither, which is the
+        // A row the tracker answered nothing for has neither, which is the
         // issue having none rather than the call not asking.
         self::assertSame([], $results[1]['relations']);
         self::assertSame([], $results[1]['attachments']);
@@ -1108,7 +1108,7 @@ final class ForgeTest extends TestCase
     /**
      * A relation on a row gets the same judgement as a relation on an issue,
      * and by the same bulk read — `R-ANS-029`. One call for the whole page,
-     * whatever the rows carry between them.
+     * whatever the rows have between them.
      */
     #[Requirement('R-ANS-029')]
     #[Test]
@@ -1130,7 +1130,7 @@ final class ForgeTest extends TestCase
 
     /**
      * Whether somebody has already pushed a patch is the signal a triage stops
-     * on, and no row carried it. The change reference lives in the journal, and
+     * on, and no row had it. The change reference lives in the journal, and
      * the index answers no journal whatever the question (`D-ANS-069`).
      *
      * One query for the page and not one per row. The false positive the
@@ -1292,7 +1292,7 @@ final class ForgeTest extends TestCase
     /**
      * Which way the rest of the set lies, said at the end the caller asked
      * about. What this page leaves out is older than its last row, so what
-     * closes the gap is a later day. The sentence every other order carries
+     * closes the gap is a later day. The sentence every other order has
      * points at an earlier one — `D-ANS-116`.
      */
     #[Decision('D-ANS-116')]
@@ -1318,7 +1318,7 @@ final class ForgeTest extends TestCase
      * An issue under no Category is in no area. So a duplicate check narrowed
      * by one answers about the part of the backlog under an area. It looks like
      * an answer about the whole of it. #110533 — the issue the session that
-     * asked for this could not find — carries none, read from the tracker on
+     * asked for this could not find — has none, read from the tracker on
      * 2026-08-27 — `D-ANS-116`.
      */
     #[Decision('D-ANS-116')]
@@ -1335,16 +1335,16 @@ final class ForgeTest extends TestCase
     }
 
     /**
-     * The workflow that owns a page of the backlog opens with the word that the
+     * The workflow that covers a page of the backlog opens with the word that the
      * choice from it is not the caller's. That is the one thing a duplicate
-     * check cannot hand over. So the recent end carries none of it
-     * (`D-ANS-116`), and the two orders a triage reads carry it as they did
+     * check cannot give. So the recent end has none of it
+     * (`D-ANS-116`), and the two orders a triage reads have it as they did
      * (`D-SKL-038`).
      */
     #[Decision('D-ANS-116')]
     #[Decision('D-SKL-038')]
     #[Test]
-    public function theRecentEndCarriesNoTriageWorkflow(): void
+    public function theRecentEndHasNoTriageWorkflow(): void
     {
         self::assertNull(ForgeLookup::workflow('answered', 'newest'));
         self::assertNotNull(ForgeLookup::workflow('answered', 'oldest'));
@@ -1354,7 +1354,7 @@ final class ForgeTest extends TestCase
     /**
      * The page reads of an enumeration, which is what the filter assertion
      * stood against. The fill of a page's relations is `/issues.json` too, and
-     * it carries none of them.
+     * it has none of them.
      *
      * @param list<string> $asked
      * @return list<string>
@@ -1380,20 +1380,20 @@ final class ForgeTest extends TestCase
      */
     #[Decision('D-SKL-038')]
     #[Test]
-    public function aPageOfTheBacklogIsHandedTheWorkflowThatOwnsIt(): void
+    public function aPageOfTheBacklogIsHandedTheWorkflowThatCoversIt(): void
     {
         $said = ForgeLookup::workflow('answered', 'oldest');
 
         self::assertNotNull($said);
         self::assertStringContainsString('typo3-core-issue-triage', $said);
-        // The five reads, cheapest first, which is what decides a row and what
+        // The five reads, least costly first, which is what decides a row and what
         // age does not.
         self::assertStringContainsString('already happened to it', $said);
         self::assertStringContainsString('The category, against the branch', $said);
         self::assertStringContainsString('Where the symptom appears', $said);
         self::assertStringContainsString('How far the mechanism reaches', $said);
         self::assertStringContainsString('What the suite already models', $said);
-        // The two calls that make the first and the last of them cheap, which
+        // The two calls that make the first and the last of them cost little, which
         // the reporting session made neither of.
         self::assertStringContainsString('typo3_gerrit_lookup', $said);
         self::assertStringContainsString('typo3_changelog_lookup', $said);
@@ -1405,7 +1405,7 @@ final class ForgeTest extends TestCase
         // "Has somebody already fixed this" precedes triage, patch development
         // and review alike, so there is no one workflow to name.
         self::assertNull(ForgeLookup::workflow('answered', ''));
-        // Nothing to hand over where no row came back.
+        // Nothing to give where no row came back.
         self::assertNull(ForgeLookup::workflow('empty', 'oldest'));
         self::assertNull(ForgeLookup::workflow('unavailable', 'oldest'));
     }
@@ -1488,7 +1488,7 @@ final class ForgeTest extends TestCase
     /**
      * Nobody types "RTE (rtehtmlarea + ckeditor)", so the caller's own word
      * matches against the project's names. At a word boundary, because a
-     * substring match answers "rte" with every category that carries "Reporter"
+     * substring match answers "rte" with every category that contains "Reporter"
      * — `D-ANS-054`.
      */
     #[Decision('D-ANS-054')]
@@ -1506,7 +1506,7 @@ final class ForgeTest extends TestCase
         // Every word beats one word: an exact name is not widened by the
         // fallback that makes a half-remembered one work at all.
         self::assertSame(['Backend API'], IssueTracker::named($categories, 'backend api'));
-        // And a word carried by several selects them all rather than guessing
+        // And a word that several selects contain selects them all rather than guessing
         // which was meant.
         self::assertSame(
             ['Backend API', 'Backend User Interface'],
@@ -1531,7 +1531,7 @@ final class ForgeTest extends TestCase
     }
 
     /**
-     * The word a caller standing in a checkout has.
+     * The word a caller in a checkout has.
      *
      * Half the system extension keys name no area, and `impexp` is one. The
      * catalog says where that extension's issues go, so the call reads them
@@ -1554,7 +1554,7 @@ final class ForgeTest extends TestCase
         $package = $forge->backlog('oldest', category: 'typo3/cms-impexp', limit: 2);
         self::assertSame(['Import/Export (T3D)'], $package['categoriesUsed']);
 
-        // An extension whose issues land in the general areas carries none, and
+        // An extension whose issues land in the general areas has none, and
         // that word gets the vocabulary as before.
         $unmapped = $forge->backlog('oldest', category: 'lowlevel', limit: 2);
         self::assertSame([], $unmapped['categoriesUsed']);
@@ -1695,7 +1695,7 @@ final class ForgeTest extends TestCase
      */
     #[Decision('D-ANS-089')]
     #[Test]
-    public function aNameCarriedByTwoPeopleResolvesToNeitherAndAnswersWithBoth(): void
+    public function aNameTwoPeopleHaveResolvesToNeitherAndAnswersWithBoth(): void
     {
         $asked = [];
         $forge = self::over(self::tracker($asked));
@@ -1714,7 +1714,7 @@ final class ForgeTest extends TestCase
      */
     #[Decision('D-ANS-089')]
     #[Test]
-    public function aNameNoMemberCarriesIsResolvedFromTheIssuesThatNameIt(): void
+    public function aNameNoMemberHasIsResolvedFromTheIssuesThatNameIt(): void
     {
         $asked = [];
         $forge = self::over(function (string $url) use (&$asked): string {
@@ -1755,13 +1755,13 @@ final class ForgeTest extends TestCase
     ];
 
     /**
-     * A name nothing here carries is an answer about the name. Sent on without
+     * A name nothing here has is an answer about the name. Sent on without
      * a filter it would be the backlog of everybody. That is the mistake the
      * guard on a word that names no area exists for — `D-ANS-089`.
      */
     #[Decision('D-ANS-089')]
     #[Test]
-    public function aNameNothingHereCarriesReadsNothing(): void
+    public function aNameNothingHereHasReadsNothing(): void
     {
         $asked = [];
         $forge = self::over(function (string $url) use (&$asked): string {
@@ -1817,7 +1817,7 @@ final class ForgeTest extends TestCase
         $results = $forge->backlog('oldest', limit: 2)['results'];
 
         self::assertSame('Frank Nägler', $results[0]['reportedBy']);
-        // A row the tracker named nobody on carries none, which is the answer
+        // A row the tracker named nobody on has none, which is the answer
         // it gave rather than a call that was not made.
         self::assertSame('', $results[1]['reportedBy']);
     }
@@ -1837,7 +1837,7 @@ final class ForgeTest extends TestCase
         });
 
         $forge->people('Benni Mack');
-        // A name no member carries goes on to the issues that name it, which
+        // A name no member has goes on to the issues that name it, which
         // is not what this counts.
         $asked = array_values(array_filter($asked, static fn(string $url): bool => str_contains($url, '/memberships.json')));
 
@@ -1874,7 +1874,7 @@ final class ForgeTest extends TestCase
      */
     #[Decision('D-ANS-090')]
     #[Test]
-    public function aUnionIsTwoReadsMergedAndCountedWithoutTheIssuesBothCarry(): void
+    public function aUnionIsTwoReadsMergedAndCountedWithoutTheIssuesBothHave(): void
     {
         $asked = [];
         $forge = self::over(function (string $url) use (&$asked): string {
@@ -1896,9 +1896,9 @@ final class ForgeTest extends TestCase
 
         $reads = array_values(array_filter($asked, static fn(string $url): bool => str_contains($url, '/projects/typo3cms-core/issues.json')));
         self::assertCount(3, $reads, 'the union was not two reads and the count of what they share');
-        // The issue both reads carry is one row and counted once.
+        // The issue both reads have is one row and counted once.
         self::assertSame([14858, 23633, 89326], array_column($answer['results'], 'issue'));
-        self::assertSame(9, $answer['total'], '6 and 6 less the 3 both carry');
+        self::assertSame(9, $answer['total'], '6 and 6 less the 3 both have');
         self::assertSame('involving', $answer['people'][0]['filter']);
     }
 
@@ -2249,12 +2249,12 @@ final class ForgeTest extends TestCase
      * A row says where the code its own report names stands, which is the one
      * thing an untouched status cannot say — `D-ANS-122`.
      *
-     * The index answer carries the description and no journal, so this comes
+     * The index answer has the description and no journal, so this comes
      * from the subject and the report and says nothing about the comments.
      */
     #[Decision('D-ANS-122')]
     #[Test]
-    public function aRowSaysWhereTheCodeItsReportNamesStandsInTheInstalledPackages(): void
+    public function aRowSaysWhereTheCodeItsReportNamesIsInTheInstalledPackages(): void
     {
         Instance::discoverFrom($this->coreCheckoutShipping());
         $page = [

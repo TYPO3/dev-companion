@@ -1,6 +1,6 @@
 ---
 description: >-
-  How a core patch reaches review: the one-time git setup, how you fetch a patch set into the checkout, carry one onto current code, push, amend a patch set, answer a review comment, open one on somebody else's change, and backport.
+  How a core patch reaches review: the one-time git setup, how you fetch a patch set into the checkout, apply one to current code, push, amend a patch set, answer a review comment, open one on somebody else's change, and backport.
 whenToUse: >-
   When a change is ready to leave the checkout, when you have to read or try out a patch under review locally, when you have to change a patch already under review — your own or another author's — or when you have to answer a reviewer's comment and keep its thread open or resolve it.
 hints: []
@@ -66,7 +66,7 @@ cat .gitreview
 - `remote.origin.push` is the refspec a bare `git push` uses. Set to
   `+refs/heads/main:refs/for/main`, `git push` on its own goes to Gerrit. Unset,
   it addresses the branch, which Gerrit rejects.
-- `.gitreview` in the checkout root carries `host`, `port`, `project` and
+- `.gitreview` in the checkout root contains `host`, `port`, `project` and
   `defaultbranch` under a `[gerrit]` heading. It is the `git-review` tool's
   configuration, and git itself never looks at it. So it says where the project
   lives on Gerrit even in a clone whose remote points nowhere near it. With an
@@ -89,8 +89,8 @@ you can read a review comment about an earlier revision against the revision its
 author wrote it on.
 
 There is no ref for "the current one". You read the patch set number off the
-change; nothing defaults it. The only other ref a change carries is `meta`. That
-is its review history and not a commit anybody builds on.
+change; nothing defaults it. The only other ref a change has is `meta`. That is
+its review history and not a commit anybody builds on.
 
 **The ref is on Gerrit and not on GitHub.** A core clone fetches from the mirror
 and pushes to the review server. So `git fetch origin refs/changes/…` reports
@@ -106,9 +106,9 @@ the review off every local branch. That protection lasts only while the checkout
 stays on the fetched commit. A replay onto other code creates a new local
 commit, and the next section covers that.
 
-## Carry a Change Onto Current Code
+## Apply a Change to Current Code
 
-You read a patch against the code its author wrote it on. When you carry it onto
+You read a patch against the code its author wrote it on. When you apply it to
 current code, you answer a different question: whether it still applies there
 and still passes. Gerrit's Download menu copies the command for it:
 
@@ -123,12 +123,12 @@ of change 93319 with no account configured. A push needs the ssh URL above.
 The command does not say where the commit lands. The
 [contribution guide's cherry-pick page](https://docs.typo3.org/m/typo3/guide-contributionworkflow/main/en-us/HandlingAPatch/CherryPick.html)
 runs it after `git reset --hard origin/main`. So the cherry-pick writes onto
-`main` itself. A local branch that tracks the core then carries a commit
+`main` itself. A local branch that tracks the core then contains a commit
 upstream does not have. Nothing in the checkout says which one it is. The next
 thing that reads that branch reads the patch as if somebody had merged it.
 
-So the carry goes on a branch of its own. Name it for the change and start it at
-the tip of the branch the change targets:
+So the applied change goes on a branch of its own. Name it for the change and
+start it at the tip of the branch the change targets:
 
 ```bash
 git switch -c review/93319 origin/main
@@ -141,7 +141,7 @@ current code and a cherry-pick are one move with two names. Both replay one
 commit onto code its author did not write it on. The cherry-pick is the form the
 guide documents and the review server hands out.
 
-The carried commit is on no review server and in no other branch. So the branch
+The applied commit is on no review server and in no other branch. So the branch
 is the only thing that contains it, and git refuses to drop it as merged:
 
 ```bash
@@ -168,8 +168,8 @@ git push origin HEAD:refs/for/main%private
 git push origin HEAD:refs/for/main%wip
 ```
 
-Both are Gerrit push options appended to the magic ref. Git carries the string
-and does not read it. So the form is the same from any client and any checkout.
+Both are Gerrit push options appended to the magic ref. Git sends the string and
+does not read it. So the form is the same from any client and any checkout.
 
 - `%private` decides **who can see the change**. That is its owner, the
   reviewers somebody added to it, and accounts with the View Private Changes
@@ -286,7 +286,7 @@ ssh -p 29418 <username>@review.typo3.org gerrit review --json 96975,1 < reply.js
   `line`, Gerrit files the reply as a comment on the whole file.
 - A comment on the change rather than on a file sits under the path
   `/PATCHSET_LEVEL`. It has no line.
-- Post on the patch set the answered comment carries, which is `patchSet` in the
+- Post on the patch set of the answered comment, which is `patchSet` in the
   lookup. A line number belongs to one patch set. The same number on a later one
   can be other code.
 - `unresolved` decides the thread. `true` keeps it open, and `false` resolves
@@ -351,9 +351,9 @@ installed. An amend of a commit made under another name left the author line
 unchanged. It moved the committer to the local identity. It kept the one
 `Change-Id` line and left one commit above the base.
 
-`git cherry-pick` answers the same way: it keeps the author and carries the
-`Change-Id` with it. So a patch carried onto current code is a rebase of that
-change. A push of it opens a patch set on it rather than a review of your own.
+`git cherry-pick` answers the same way: it keeps the author and the `Change-Id`.
+So a patch applied to current code is a rebase of that change. A push of it
+opens a patch set on it rather than a review of your own.
 
 After the upload, leave the author a comment on the change. The diff between two
 patch sets says what moved and never why. So say there anything you decided on

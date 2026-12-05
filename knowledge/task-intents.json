@@ -13,8 +13,8 @@
       "Keep the member working and open its body with trigger_error('<Class>-><member>() is deprecated since TYPO3 v<the version this lands in> and will be removed in TYPO3 v<the next major>. <migration>', E_USER_DEPRECATED). The docblock and the message say the same three things, and the removal is a patch of its own in that major.",
       "Migrate every caller of the deprecated API in the same patch, and confirm none is left behind.",
       "Add a changelog file below typo3/sysext/core/Documentation/Changelog/<the minor this is released in>/ named Deprecation-<issue>-<UpperCamelCaseDescription>.rst. That directory's Index.rst pulls in every Deprecation-* file by glob, so naming the file correctly is the whole of including it and no index needs editing. Which directory a backport's file goes into is settled by typo3_rule_lookup with documentId=core/contribution/changelog rather than by this item.",
-      "Open the changelog file with .. include:: /Includes.rst.txt and a unique .. _deprecation-<issue>-<unix timestamp>: anchor directly above the 'Deprecation: #<issue> - <title>' headline, with See :issue:`<issue>` under it. Then Description, Impact, Affected installations and Migration — the last two are what this type owes over a feature entry.",
-      "End the changelog file with .. index:: carrying at least one subject tag and exactly one of FullyScanned, PartiallyScanned or NotScanned. Build/Scripts/validateRstFiles.php rejects a Deprecation file without the scanner tag, so add the tag rather than weighing whether to.",
+      "Open the changelog file with .. include:: /Includes.rst.txt and a unique .. _deprecation-<issue>-<unix timestamp>: anchor directly above the 'Deprecation: #<issue> - <title>' headline, with See :issue:`<issue>` under it. Then Description, Impact, Affected installations and Migration — the last two are what this type needs beyond a feature entry.",
+      "End the changelog file with an .. index:: directive that names at least one subject tag and exactly one of FullyScanned, PartiallyScanned or NotScanned. Build/Scripts/validateRstFiles.php rejects a Deprecation file without the scanner tag, so add the tag rather than weighing whether to.",
       "Back a FullyScanned or PartiallyScanned tag with an extension scanner matcher: an entry below typo3/sysext/install/Configuration/ExtensionScanner/Php/, keyed by the deprecated symbol and naming the changelog file in its restFiles. NotScanned is for what no matcher can find, not for what nobody wrote.",
       "Use [TASK] or [FEATURE] as the commit keyword. A deprecation must never use the [!!!] breaking prefix."
     ],
@@ -81,7 +81,7 @@
       "run on",
       "support for"
     ],
-    "condition": "only if the work is what a package owes the TYPO3 majors it declares — adding one, dropping one, or proving it runs on each — rather than carrying one installation from the major it is on to the next",
+    "condition": "only if the work is what a package must do for the TYPO3 majors it declares — adding one, dropping one, or proving it runs on each — rather than moving one installation from the major it is on to the next",
     "rulesQuery": "",
     "checklist": [
       "Read the range the package declares before naming a target. The Composer manifest and ext_emconf.php both declare it and a difference between the two is itself a finding, because for a non-Composer installation ext_emconf.php is the only constraint that governs.",
@@ -95,7 +95,7 @@
     "checks": [],
     "tools": [
       "typo3_project_describe, for the range the package declares against the version the installation supplies — the pair every judgement here is made about",
-      "typo3_changelog_lookup with type=\"breaking\" or \"deprecation\" and the target version, for what the package's own call sites owe it",
+      "typo3_changelog_lookup with type=\"breaking\" or \"deprecation\" and the target version, for what the package's own call sites must change for it",
       "typo3_system_extension_lookup, for whether a system extension the package requires is still part of the target major",
       "typo3_documentation_lookup with the target version, where the official API decides the shape and the installed core cannot answer for it"
     ]
@@ -113,7 +113,7 @@
     "rulesQuery": "changelog rst documentation",
     "checklist": [
       "Changelog files live below typo3/sysext/core/Documentation/Changelog/, in the directory of the minor version the change is released in; a backport goes into the <lts>.x directory of the oldest branch it reaches, and how many directories one change writes into is settled by typo3_rule_lookup with documentId=core/contribution/changelog rather than by this item. The file is named <Type>-<forgeIssueNumber>-<UpperCamelCaseDescription>.rst.",
-      "The type is the first of four that describes the change: Breaking where it moves or removes core functionality third-party code may use, Deprecation where it marks core functionality for a planned removal, Feature where it adds functionality, and Important for anything else that may require manual action. Important is also the only one of the four an LTS release may carry. A casual bug fix owes no entry, and which fix is casual is settled by typo3_rule_lookup with documentId=core/contribution/changelog rather than by this item. There is no Task type; checkRst fails a title opening with anything else.",
+      "The type is the first of four that describes the change: Breaking where it moves or removes core functionality third-party code may use, Deprecation where it marks core functionality for a planned removal, Feature where it adds functionality, and Important for anything else that may require manual action. Important is also the only one of the four an LTS release may contain. A casual bug fix needs no entry, and which fix is casual is settled by typo3_rule_lookup with documentId=core/contribution/changelog rather than by this item. There is no Task type; checkRst fails a title opening with anything else.",
       "Do not assemble the skeleton by hand: the core ships Build/rstTemplates/rstTemplate<Type>.rst per type, and ./Build/Scripts/runTests.sh -s watchRst core interactive writes the file from it and renders it while you edit. It writes into the directory of the release that branch develops, so a backport's file is moved afterwards."
     ],
     "checks": [
@@ -210,7 +210,7 @@
     "checklist": [
       "Settle where the module sits before it is named: which module it hangs under, where it stands among that parent's children, and who may open it. The identifier is what the route, the module's persisted per-user state and a user's bookmarks are keyed by, so a later rename is an alias kept beside the module rather than an edit to it.",
       "Read the modules this installation already registers before choosing that place. A parent that is not there and an identifier that is taken are written the same way as a working one, and both fail when a user opens the module rather than when the file is saved.",
-      "Answer who may open the module and what a request inside it may read as two questions. The access declared on the registration decides the first — the entry in the tree, and the route behind it — and says nothing about the second, so a module showing records somebody else owns checks that itself.",
+      "Answer who may open the module and what a request inside it may read as two questions. The access declared on the registration decides the first — the entry in the tree, and the route behind it — and says nothing about the second, so a module showing records that belong to somebody else checks that itself.",
       "Prove the module by opening it: the entry appears where it was placed, the route answers, the icon renders instead of an empty box, the labels resolve instead of showing their keys, and the access you declared admits the users it names. None of the five fails at build time, and a green test suite reports none of them."
     ],
     "checks": [],
@@ -313,7 +313,7 @@
     ],
     "rulesQuery": "browser tests playwright",
     "checklist": [
-      "Read skills/typo3-extension-testing/references/playwright.md before writing the first spec. It is the implementation guide for this layer and this brief does not repeat what it carries.",
+      "Read skills/typo3-extension-testing/references/playwright.md before writing the first spec. It is the implementation guide for this layer and this brief does not repeat what it contains.",
       "Keep the suite with what is deployed rather than with the package: a spec needs a served site and a real URL, which an extension package alone does not have."
     ],
     "checks": [],
@@ -446,7 +446,7 @@
     ],
     "rulesQuery": "",
     "checklist": [
-      "File it on the TYPO3 Core project at forge.typo3.org under tracker Bug, and fill TYPO3 Version with the major it was seen on. That is the one field a Bug report must carry; PHP Version, Complexity, Is Regression, Sprint Focus and Tags are optional and most reports leave them empty.",
+      "File it on the TYPO3 Core project at forge.typo3.org under tracker Bug, and fill TYPO3 Version with the major it was seen on. That is the one field a Bug report must have; PHP Version, Complexity, Is Regression, Sprint Focus and Tags are optional and most reports leave them empty.",
       "The description renders Textile and not Markdown: h2. for a heading, # and * for the two kinds of list, @Foo::bar()@ for an identifier, and <pre><code class=\"php\"> for a block. Three backticks render as three backticks, and a diff pasted as plain text is read as markup and rewritten.",
       "Take the Category value from the project's own list rather than from memory. It is administered on the tracker and a name recalled from another project is a field nobody can file under.",
       "Leave Target version empty. It says which release a fix is scheduled for, which is settled when somebody takes the fix on and not when the defect is described."
@@ -549,8 +549,8 @@
     "checklist": [
       "Fetch the patch set the change is on rather than the one a link happens to name. A change is a series of patch sets, and reading an older one is a review of code nobody is proposing.",
       "A patch that no longer applies is a finding: the branch moved under a change nobody rebased. Resolving your way to something that compiles destroys that finding and produces a patch its author never wrote, so a conflict you cannot take from the change itself ends the work with what it found.",
-      "Leave the checkout on a clean current branch when you are done or when the patch will not apply. A fetched change sitting on a detached head is the state the next session cannot tell from its own work, and a branch you carried the patch onto is that state under a name: delete it as deliberately as you made it. Where the work continues on that branch the checkout stays there and the answer says so, because the branch is the result.",
-      "Local work carried onto somebody else's patch set goes up as a further patch set on their change, which is ordinary practice asked for before it is done. The amend leaves them the author and makes you the committer, so nothing about the name has to be corrected; what the diff between two patch sets cannot say is why, so every decision taken on their behalf is said in a comment on the change."
+      "Leave the checkout on a clean current branch when you are done or when the patch will not apply. A fetched change sitting on a detached head is the state the next session cannot tell from its own work, and a branch you applied the patch to is that state under a name: delete it as deliberately as you made it. Where the work continues on that branch the checkout stays there and the answer says so, because the branch is the result.",
+      "Local work on top of somebody else's patch set goes up as a further patch set on their change, which is ordinary practice asked for before it is done. The amend leaves them the author and makes you the committer, so nothing about the name has to be corrected; what the diff between two patch sets cannot say is why, so every decision taken on their behalf is said in a comment on the change."
     ],
     "checks": [],
     "tools": [
@@ -594,7 +594,7 @@
     ],
     "rulesQuery": "",
     "checklist": [
-      "A report is about the version it was filed against and never about the one in front of you. Establish what it still claims in the checkout you are standing in, and say which branch that was.",
+      "A report is about the version it was filed against and never about the one in front of you. Establish what it still claims in the checkout you work in, and say which branch that was.",
       "Read the comments before the description. The description is what the reporter saw; whether the report was accepted, reverted or reclassified is in the journal, and on a long-lived issue the note that settles it is regularly the last of them.",
       "A relation marked precedes or duplicates is usually where a previous attempt was filed. What that attempt cost is what answers \"what would this cost\", and it is one read rather than a guess.",
       "A verdict names what would change it: the branch it was established on, the file it was established in, and what a maintainer would need before the issue can move. \"Cannot be settled without X\" is a result and ends the work honestly."
@@ -653,7 +653,7 @@
     "rulesQuery": "",
     "checklist": [
       "Where the review is of a change, enumerate what it removes or renames before judging it: the public classes, methods and properties it takes away, and the signature of anything that stays. A task text names what a change is about and never what it takes away, so this is the one surface no other item here can state for you.",
-      "Check each removal in a core patch against what it owes, in the diff rather than in the summary: a matcher entry below typo3/sysext/install/Configuration/ExtensionScanner/Php/ keyed by the removed symbol, a Breaking or Deprecation changelog file its restFiles names, and the [!!!] prefix where the change is breaking. @internal on the member settles nothing. What settles it is whether anything outside the core calls the member, and the core has removed @internal members both ways.",
+      "Check each removal in a core patch against what it must include, in the diff rather than in the summary: a matcher entry below typo3/sysext/install/Configuration/ExtensionScanner/Php/ keyed by the removed symbol, a Breaking or Deprecation changelog file its restFiles names, and the [!!!] prefix where the change is breaking. @internal on the member settles nothing. What settles it is whether anything outside the core calls the member, and the core has removed @internal members both ways.",
       "Run CI=true ./Build/Scripts/runTests.sh -s checkRst and CI=true ./Build/Scripts/runTests.sh -s checkExtensionScannerRst over a core diff that removes something. The second checks a matcher against the changelog file it names, and nothing checks a changelog against the matcher it lacks, so a missing matcher is found by reading the removals against the matcher files.",
       "A finding names the location, what the code there does, and the rule or documentation it contradicts. Short of those three it is a question rather than a violation, and reporting it as one costs the maintainer exactly the reading the review skipped.",
       "Run the checks this repository declares rather than recommending them, and read a green result as what its commands cover: an entry no command covers is a gap in the check layer, which is a finding of its own.",
@@ -753,14 +753,14 @@
     ],
     "rulesQuery": "",
     "checklist": [
-      "Read what the installation wrote down before what it rendered. The page a symptom is reported from is the weakest of the readings there are: typo3_hint_lookup with id=installation-exception-output says where the log is, which exceptions are never written to it at all, and what decides whether the page carries the message.",
+      "Read what the installation wrote down before what it rendered. The page a symptom is reported from is the weakest of the readings there are: typo3_hint_lookup with id=installation-exception-output says where the log is, which exceptions are never written to it at all, and what decides whether the page shows the message.",
       "An empty log is a finding rather than a missing file. It separates something that was thrown from a response TYPO3 returned on purpose, and the two are read in different places — so name what decided it instead of reporting the installation as having nothing to say.",
       "Place the symptom in a subsystem before opening a file, with typo3_hint_lookup on the words it was reported in. What that subsystem's conventions say about where such behaviour can come from is what turns one guess into a list of candidates.",
-      "Name the workflow that owns the cause once it is placed. Where the installation itself answers wrong, typo3-development-installation owns it: its site configuration, its boot, the base it answers on. A cause in this package's own code has no workflow before the fix is agreed, and agreeing it is the next task rather than a step of this one."
+      "Name the workflow that is responsible for the cause once it is placed. Where the installation itself answers wrong, typo3-development-installation is responsible for it: its site configuration, its boot, the base it answers on. A cause in this package's own code has no workflow before the fix is agreed, and agreeing it is the next task rather than a step of this one."
     ],
     "checks": [],
     "tools": [
-      "typo3_hint_lookup, twice: with id=installation-exception-output for where an uncaught exception is written, which codes are only ever displayed and what decides whether the page carries the message, then with the symptom in the words it was reported in for the subsystem that owns it — the placement the rest of the diagnosis stands on",
+      "typo3_hint_lookup, twice: with id=installation-exception-output for where an uncaught exception is written, which codes are only ever displayed and what decides whether the page shows the message, then with the symptom in the words it was reported in for the subsystem responsible for it — the placement the rest of the diagnosis stands on",
       "typo3_configuration_lookup, for what this installation has configured where the shipped default says otherwise",
       "typo3_changelog_lookup with type=\"breaking\", where the symptom arrived with an upgrade rather than with a change of your own"
     ]
@@ -794,15 +794,15 @@
       "Run the audit before writing the list, and let it own the findings: what a surface is, what evidence a finding rests on, what it is worth and who fixes it are the audit's answers. A list built from a reading of the checkout instead is an impression, and the items in it are not the ones the report would have given.",
       "Show the list whole and let the maintainer cut items, reorder them or stop, before a single file is changed. That agreement is the one step nothing downstream recovers, and a list that arrives with its changes already made gave nobody the chance to disagree.",
       "Keep the list in the reply rather than committing it into the repository. A worklist committed into somebody's history is a file nobody asked for that has to be taken out again; what the history keeps is the commits the items produced, each saying which item it closed.",
-      "Work an item in the workflow that owns it, and stop before editing files another owner has. An item no workflow owns is worked here only where the project's own suite, linter or static analysis proves the change — anything else goes back unassigned, because a finding nobody owns and no check covers is a hole in the workflow map and quietly filling it hides the hole.",
-      "Re-run the audit on the worked list rather than grading it off the diff. Work that declares its own findings gone has no evidence for it, and a file that reads correctly can still be rewritten by the environment that owns it.",
+      "Work an item in the workflow responsible for it, and stop before editing files another owner has. An item no workflow covers is worked here only where the project's own suite, linter or static analysis proves the change — anything else goes back unassigned, because a finding nobody is responsible for and no check covers is a hole in the workflow map and quietly filling it hides the hole.",
+      "Re-run the audit on the worked list rather than grading it off the diff. Work that declares its own findings gone has no evidence for it, and a file that reads correctly can still be rewritten by the environment that writes it.",
       "Report the items still open, the ones dropped with what dropped them, and the ones sent back unassigned. A finished list and an abandoned one read alike in a summary."
     ],
     "checks": [],
     "tools": [
       "typo3_project_describe, for what the repository is before anything in it is changed",
       "typo3_extension_describe, for what each extension in scope registers",
-      "typo3_commit_message_guide with workflow=\"project\", for the message each item's commit carries"
+      "typo3_commit_message_guide with workflow=\"project\", for the message of each item's commit"
     ]
   },
   {
@@ -831,7 +831,7 @@
       "Establish the change before any lookup: the changed paths, the diff, the branch it targets, the commit messages, and whether it merges and what the repository's own pipeline said. Every lookup below takes one of them as its argument, and this server reads neither your git state nor the forge the change arrived on.",
       "Enumerate what the diff removes or renames before judging what it adds. A package's public surface is not only PHP — a TCA field, a TypoScript path, a Fluid partial or section, a ViewHelper argument, a label key, a signature somebody else's override calls — and that finding class is the one a reading of the new code does not surface, because the evidence is in what is gone.",
       "Judge it on every major the package's Composer constraint declares and not only on the installed one. The installation supplies one point in that range, and a finding established there is established for that point.",
-      "Say which convention the commit message was judged against. The repository's own log decides it, and reporting a subject as an error because it carries no TYPO3 keyword is a finding about a repository nobody is reviewing.",
+      "Say which convention the commit message was judged against. The repository's own log decides it, and reporting a subject as an error because it has no TYPO3 keyword is a finding about a repository nobody is reviewing.",
       "Order the report by what stops the change being merged, and close on the review surfaces with each marked assessed, unassessed or not applicable to this diff. A review that reports only findings cannot be told apart from one that looked at less.",
       "Every finding names the changed path it is about. A statement about the package that does not tie to a line in this diff belongs in an issue rather than in a review of one change."
     ],
@@ -864,7 +864,7 @@
     "condition": "only if the content of a site is to travel inside a package rather than to be produced in the installation it is edited in",
     "rulesQuery": "",
     "checklist": [
-      "Read the seed back out of the installation before exporting it. A record takes the defaults its configuration gives it rather than the ones its columns carry, and one of those decides whether a page is delivered to a visitor at all; where it is wrong, correct the script rather than the records, because the script is what the next version of the artifact comes out of.",
+      "Read the seed back out of the installation before exporting it. A record takes the defaults its configuration gives it rather than the ones its columns declare, and one of those decides whether a page is delivered to a visitor at all; where it is wrong, correct the script rather than the records, because the script is what the next version of the artifact comes out of.",
       "The export command reporting success is not evidence the export worked. It reports the same success for an artifact that left every image out and for one that left a whole table out, and both are invisible until somebody installs the package, so what is checked is the artifact.",
       "Put the artifact and the directory of files beside it into the extension under the names the import looks for. The export keeps only the last segment of the name you give it, so neither file lands there on its own.",
       "Ship the site configuration as the whole directory the site keeps it in, not the one file that is obviously configuration. What the installation put beside it is part of the site. Leave those files out and the receiving installation resolves the site, finds every page and renders nothing.",
@@ -880,7 +880,7 @@
   },
   {
     "id": "content-relaunch",
-    "title": "Carrying an existing body of content onto TYPO3",
+    "title": "Moving an existing body of content onto TYPO3",
     "skill": "typo3-content-element-development",
     "match": [
       "relaunch",
@@ -900,7 +900,7 @@
       "crawl the site",
       "scrape"
     ],
-    "condition": "only if a body of content already exists somewhere else and is being carried into TYPO3, rather than code being upgraded inside one",
+    "condition": "only if a body of content already exists somewhere else and is being moved into TYPO3, rather than code being upgraded inside one",
     "rulesQuery": "",
     "checklist": [
       "Decide what the content elements are before writing anything that reads the old site. An import writes whatever model it is handed and one blob per page is a model, so the elements are settled from how an editor will maintain the result rather than from how the source is marked up.",
@@ -911,7 +911,7 @@
     ],
     "checks": [],
     "tools": [
-      "typo3_hint_lookup with id=content-elements, for what an element owns and how the record type is registered",
+      "typo3_hint_lookup with id=content-elements, for what belongs to an element and how the record type is registered",
       "typo3_extension_describe, for what the target installation already registers to import into",
       "typo3_hint_lookup with id=extbase, for whether what the count describes is a plugin rather than a data processor",
       "typo3_record_lookup, after the import: how many rows landed and on which page, which is the same count the model was decided on and the check that it produced what was counted"
@@ -943,10 +943,10 @@
     "condition": "only if the task is setting an installation up rather than working on the code in one",
     "rulesQuery": "",
     "checklist": [
-      "Where a person is at the keyboard, hand over backend:user:create with --admin, which asks for what no option supplies, and learn no value: ddev ssh gives that prompt. Where the setup has to run unattended, state the admin username and the password in your reply with the URL of the backend, because the setup command prints neither. A value that must arrive unattended rides in web_environment in .ddev/config.local.yaml, which the generated .ddev/.gitignore excludes, and it does not exclude .ddev/.env.web.",
+      "Where a person is at the keyboard, let them run backend:user:create with --admin, which asks for what no option supplies, and learn no value: ddev ssh gives that prompt. Where the setup has to run unattended, state the admin username and the password in your reply with the URL of the backend, because the setup command prints neither. A value that must arrive unattended rides in web_environment in .ddev/config.local.yaml, which the generated .ddev/.gitignore excludes, and it does not exclude .ddev/.env.web.",
       "Choose an account name other than admin, the name a scanner tries first, and generate the password rather than invent a quiet default. Both change before the site is public. A default password in a script the project commits ships it to everybody who reads the repository. Keep the value out of the shell history too: --admin-user-password and TYPO3_SETUP_ADMIN_PASSWORD both end up in it, which is what the command's own help warns about. The interactive mode avoids it, and so does a leading space in bash and zsh.",
       "The same value becomes the install tool password. The command creates the backend user and then sets BE/installToolPassword in config/system/settings.php to what it was handed, and there is no option of its own for it — so the two start out identical and diverge silently the first time somebody changes the backend password. A generated value has to change before the project is deployed or public, and typo3_hint_lookup with id=install-tool-password says how.",
-      "Commit config/system/settings.php, and move what must not stand in a repository out of it rather than ignore the whole file: typo3_hint_lookup with id=project-configuration-files says where. Two runs of a new site read that and ignored the file, and the EXTENSIONS array then lives on one machine.",
+      "Commit config/system/settings.php, and move what must not be in a repository out of it rather than ignore the whole file: typo3_hint_lookup with id=project-configuration-files says where. Two runs of a new site read that and ignored the file, and the EXTENSIONS array then lives on one machine.",
       "Neither is stored reversibly, so recovery is a reset and not a lookup: backend:resetpassword for the backend user, and for the install tool the BE/installToolPassword hash in config/system/settings.php — which install:password:set rewrites where the installation has that command.",
       "Leave --create-site out where a sitepackage ships a root page and a site configuration. It creates both itself, and the sitepackage's own import then lands beside them: a second root page, and its site configuration skipped because the identifier already exists.",
       "Settle what the command takes before writing the command line: typo3_hint_lookup with id=installation-setup says which connection types --driver accepts against the driver name that lands in config/system/settings.php, that sqlite needs no credentials at all, that a database with tables in it is refused, and that --create-site and --distribution do nothing in Composer mode wherever a required package ships an Initialisation/ data file — which is where an installation ends up with no site configuration and no way to be told its own URL."
@@ -1019,18 +1019,18 @@
       "In a DDEV project the lifecycle hooks in .ddev/config.yaml — post-start, post-import-db, pre-pull, post-pull — and the pull providers under .ddev/providers/ are the install and the import: they are what installs the dependencies, updates the schema and creates the backend user, so typing equivalent commands beside them boots something this repository does not describe. typo3_project_describe reports the environment and the composer scripts, and those hooks are read from the file itself.",
       "Where no installation exists yet, the order is typo3 setup for config/system/settings.php, the admin user and the schema, then typo3 extension:setup for the extension setup and the content a required distribution package imports, then typo3 cache:flush. The setup command refuses a database that already contains tables, so a script that runs a second time needs its own guard on settings.php — --force rewrites the settings files and not the schema.",
       "Seed a distribution by requiring its package and running typo3 extension:setup. Since v14 the setup command's --distribution and --create-site are inert in Composer mode as soon as a required package ships Initialisation/data.xml: every Composer-required package counts as an active distribution, so the command reports that the options have no effect and writes no site configuration at all.",
-      "Since v14 a site configuration that arrives with an import lands on base /<identifier>/, because Import::processSiteConfigurations() overwrites what the export carried — the importer cannot know the URL of the installation it is importing into. A seeded installation therefore answers 404 at its own root until that base is corrected in config/sites/<identifier>/config.yaml, and the cause is not in the distribution package.",
-      "A second site under the same host is the other way a frontend answers 404 while the backend works. TYPO3 matches every site's routes at once and a base carrying a host beats a bare path, so the site on base: / loses every request to the one that names the host, whatever the two paths are. Give the second site that host in its base as well, and read every site's base with typo3_project_describe before treating the message as a slug problem.",
+      "Since v14 a site configuration that arrives with an import lands on base /<identifier>/, because Import::processSiteConfigurations() overwrites what the export contained — the importer cannot know the URL of the installation it is importing into. A seeded installation therefore answers 404 at its own root until that base is corrected in config/sites/<identifier>/config.yaml, and the cause is not in the distribution package.",
+      "A second site under the same host is the other way a frontend answers 404 while the backend works. TYPO3 matches every site's routes at once and a base with a host beats a bare path, so the site on base: / loses every request to the one that names the host, whatever the two paths are. Give the second site that host in its base as well, and read every site's base with typo3_project_describe before treating the message as a slug problem.",
       "A site nobody wrote is a fourth cause, and its identifier names it: the core writes one called autogenerated-<uid>-<md5 of that uid> whenever a page is created at pid 0 or with is_siteroot set, on a base that is the URL of the request which created it plus /autogenerated-<uid>. So an installation set up through the backend answers at that sub-path rather than at its root, and the base is corrected in config/sites/<identifier>/config.yaml like any other. Read the identifier before reaching for the import: that hook does not fire while an import is running, so the two never produced the same site.",
       "Leave config/system/additional.php to DDEV where DDEV writes it. While the #ddev-generated marker line is in that file it is rewritten by every start that finds an installed TYPO3, and it supplies the database connection, the container's ImageMagick paths, Mailpit and SYS/trustedHostsPattern — so hand-writing those is redundant, and switching settings management off costs the trusted hosts exception the router's host name raises. Where the installation does not use DDEV's database container, on SQLite or with omit_containers: [db], that generated mysqli connection overrides what typo3 setup wrote into settings.php: take the file over by removing the marker line and leaving its database section out.",
-      "A clone is where that detection finds nothing: DDEV reads vendor/typo3/cms-core/Classes/Information/Typo3Version.php to decide the file belongs there at all, so the ddev start that necessarily precedes composer install writes no additional.php, and every request answers exception 1396795884 for the trusted hosts pattern while typo3 setup reports success. Start the environment again once the dependencies are installed, which ends the ordering for good — a post-start hook that installs them does not close it, because the detection runs before the hooks. Committing a project-owned additional.php is the other way out rather than the first: it is there from the first request, and it puts installation state under version control. A repository that deploys from the checkout already carries that state, and an extension repository does not — the Composer root is the package there and config/ is ignored whole, which typo3_hint_lookup with id=extension-repository-installation states.",
+      "A clone is where that detection finds nothing: DDEV reads vendor/typo3/cms-core/Classes/Information/Typo3Version.php to decide the file belongs there at all, so the ddev start that necessarily precedes composer install writes no additional.php, and every request answers exception 1396795884 for the trusted hosts pattern while typo3 setup reports success. Start the environment again once the dependencies are installed, which ends the ordering for good — a post-start hook that installs them does not close it, because the detection runs before the hooks. Committing a project-owned additional.php is the other way out rather than the first: it is there from the first request, and it puts installation state under version control. A repository that deploys from the checkout already contains that state, and an extension repository does not — the Composer root is the package there and config/ is ignored whole, which typo3_hint_lookup with id=extension-repository-installation states.",
       "Verify by requesting the site and the backend rather than by reading a green start. DDEV's fail_on_hook_fail defaults to false, so a post-start hook that installs the instance can fail while ddev start reports success — an install hook belongs behind fail_on_hook_fail: true.",
       "Before the boot is reported done, establish how this package expects a fresh instance to be filled and name it to the user: the shipped Initialisation/ data file, a console command it ships, a site set an existing site has to depend on, or none of them — in which case the procedure is written down only in the package's own manual, and typo3_extension_describe reports where that manual is. An installation that answers and contains nothing to look at is not yet what was asked for, and for many extensions the step is a backend module rather than anything the console can do."
     ],
     "checks": [],
     "tools": [
       "typo3_project_describe, for what this repository declares: the TYPO3 and PHP it runs, the environment it ships, and the commands in its composer.json",
-      "typo3_hint_lookup with id=installation-boot, for what a clone owes the installation before it answers: the schema an imported database is behind on, the caches it brought with it, the backend user nobody has the password for, the host the site configuration names, and where the files were expected",
+      "typo3_hint_lookup with id=installation-boot, for what a clone needs before the installation answers: the schema an imported database is behind on, the caches it brought with it, the backend user nobody has the password for, the host the site configuration names, and where the files were expected",
       "typo3_hint_lookup with id=project-configuration-files, for which file configures what in an installation, and with id=extension-asset-build for the build a repository declares",
       "typo3_hint_lookup with id=fresh-instance-seeding, for the ways a package declares that it fills a fresh instance and for what is true when it declares none",
       "typo3_hint_lookup with id=site-base-collision, for which of two sites answers a request when both bases fit it, and for what the 404 that shows it does and does not say",
@@ -1070,7 +1070,7 @@
     ],
     "checks": [],
     "tools": [
-      "typo3_hint_lookup with id=content-elements, for what the element owns and how the record type is registered, then with id=extbase and id=frontend-records for the two sides of the Extbase fork",
+      "typo3_hint_lookup with id=content-elements, for what belongs to the element and how the record type is registered, then with id=extbase and id=frontend-records for the two sides of the Extbase fork",
       "typo3_extension_describe, for the architecture this extension already has: each content element it registers with a kind of element or plugin, and the templates they render through",
       "typo3_record_lookup, where the installation already contains the records: the rows of any table this installation has TCA for, with the columns the call names, the count per page, and the distribution of one column beside the rows departing from its TCA default. That last one is what decides whether a CType, a default or a markup class can be dropped, and the row that departs is what a cleanup breaks."
     ],
@@ -1099,7 +1099,7 @@
       "Configuration/TCA/",
       "ext_tables.sql"
     ],
-    "condition": "only if the task adds or changes a field on a table that already exists; a new table, and the content element or backend module that owns one, are the neighbouring categories",
+    "condition": "only if the task adds or changes a field on a table that already exists; a new table, and the content element or backend module that has one, are the neighbouring categories",
     "rulesQuery": "",
     "checklist": [
       "Name the table and the type before the field. A column in the columns section exists in the schema and appears in no form until a type's showitem puts it there, and a table with several types shows a different form per type — so \"add the field\" is two edits, and the second is the one people forget.",
@@ -1162,16 +1162,16 @@
       "Convert a design the task hands in rather than paste it. typo3_hint_lookup with id=sitepackage-from-a-design says where each part of a static page goes, and id=content-model-vs-markup says why a block that repeats is a content element with fields.",
       "Lay the package out in the tree typo3_hint_lookup with id=sitepackage-layout gives, also where the builder wrote the first files. The hint says what each directory is for, and names the core's theme as a model to read where the installed major ships one.",
       "Put every template under one template root, with the page layouts and the content element layouts in subdirectories of their own. typo3_hint_lookup with id=sitepackage-templates says why a shared Layouts/ without them renders the page frame inside every element.",
-      "Declare each page layout in a file of its own, under the name its page template carries. typo3_hint_lookup with id=sitepackage-backend-layouts says whether those files belong to the set or to the extension.",
-      "Ship the data migration with the package where the installation already contains content and the change touches what its rows name, such as a page layout identifier or a content type. A script that runs once moves one installation, and a second installation of the package keeps the old value. typo3_hint_lookup with id=upgrade-wizards gives the interface. A site with nothing in it owes nothing here.",
+      "Declare each page layout in a file of its own, under the name its page template has. typo3_hint_lookup with id=sitepackage-backend-layouts says whether those files belong to the set or to the extension.",
+      "Ship the data migration with the package where the installation already contains content and the change touches what its rows name, such as a page layout identifier or a content type. A script that runs once moves one installation, and a second installation of the package keeps the old value. typo3_hint_lookup with id=upgrade-wizards gives the interface. A site with nothing in it needs nothing here.",
       "Reach lib.contentElement with the reference operator =< rather than copy it, and reach lib.fluidPage only where the set that defines it is a dependency. typo3_hint_lookup with id=sitepackage-typoscript-reference says which package defines each.",
       "Decide whether the site keeps fluid_styled_content before you write its first content element. typo3_hint_lookup with id=sitepackage-fluid-styled-content says what goes with the dependency, the rendering of every Extbase plugin included.",
-      "Compute the contrast of the focus colour against every surface a link sits on before you call the design done. typo3_hint_lookup with id=sitepackage-focus-contrast says what the ring owes and how one token serves a dark component.",
+      "Compute the contrast of the focus colour against every surface a link sits on before you call the design done. typo3_hint_lookup with id=sitepackage-focus-contrast says what the ring needs and how one token serves a dark component.",
       "Require the package through Composer before the site configuration depends on its set. A package below packages/ is installed by composer require and by no file you write, and typo3_hint_lookup with id=sitepackage-start says what a dependency on a set nothing installed renders.",
       "Before the first file, search the published extensions for this feature with typo3_ter_lookup and query, and weigh the best match against your own build with typo3_hint_lookup and id=\"extension-reuse\".",
       "Put the decisions a site makes before it goes live to the user rather than settle them alone. typo3_hint_lookup with id=site-language-fallback, id=page-group-container, id=form-mail-layout, id=form-data-retention and id=site-search states the options and what each one costs.",
-      "Prove the package by rendering one page for each page layout, after the caches are flushed. A green suite and a declared command say nothing about a page template, and a project with neither still owes the rendered page.",
-      "Name in your answer what the site still owes before it is public, and say what you settled for the owner: its legal pages, its base, and its 404, which typo3_hint_lookup with id=site-error-handling answers. Write no legal text in the owner's name."
+      "Prove the package by rendering one page for each page layout, after the caches are flushed. A green suite and a declared command say nothing about a page template, and a project with neither still needs the rendered page.",
+      "Name in your answer what the site still needs before it is public, and say what you settled for the owner: its legal pages, its base, and its 404, which typo3_hint_lookup with id=site-error-handling answers. Write no legal text in the owner's name."
     ],
     "checks": [],
     "tools": [
@@ -1201,9 +1201,9 @@
     "condition": "only if the task adds or changes a setting a site set defines; the site configuration itself — its base, its error handling — is not this and is not covered, and its languages are site-language",
     "rulesQuery": "",
     "checklist": [
-      "Decide who the value is for before deciding where it goes. A value an integrator changes per site is a set setting; a value that never differs between sites is the package's own and needs no setting at all. It is not a TypoScript constant either. Sets arrived in TYPO3 v13 and settings.definitions.yaml replaced constants there, so a package on that line or above writes a setting and a package still serving v12 has no set to put one in — typo3_hint_lookup with id=site-set-settings carries the range each statement is true on.",
-      "Define it and give it a value in two different places. The definition — its type, its default, its label — belongs to the set that owns it, and what a site actually runs with is the value that site's configuration supplies; a default that is only ever written once is a definition nobody had to make.",
-      "Say which set owns it. A package that ships several sets has to answer why this setting sits in this one, and a setting a dependent set needs is a setting the depended-on set defines.",
+      "Decide who the value is for before deciding where it goes. A value an integrator changes per site is a set setting; a value that never differs between sites is the package's own and needs no setting at all. It is not a TypoScript constant either. Sets arrived in TYPO3 v13 and settings.definitions.yaml replaced constants there, so a package on that line or above writes a setting and a package still serving v12 has no set to put one in — typo3_hint_lookup with id=site-set-settings gives the range each statement is true on.",
+      "Define it and give it a value in two different places. The definition — its type, its default, its label — belongs to the set that defines it, and what a site actually runs with is the value that site's configuration supplies; a default that is only ever written once is a definition nobody had to make.",
+      "Say which set defines it. A package that ships several sets has to answer why this setting sits in this one, and a setting a dependent set needs is a setting the depended-on set defines.",
       "The conventions are typo3_hint_lookup with id=site-sets for what a set is and id=site-set-settings for the settings themselves; a package moving constants over asks id=site-set-migration, which is about what the move leaves behind rather than about the new setting."
     ],
     "checks": [],
@@ -1268,13 +1268,13 @@
     "rulesQuery": "",
     "checklist": [
       "Find the event that is really dispatched before writing a listener for it. An event class that reads plausibly and is dispatched nowhere is a listener that never runs and throws nothing, which is the failure this task shape has instead of an error.",
-      "How a listener is registered is bound to the TYPO3 line and is not stated here: typo3_hint_lookup with id=events-extension-points carries both mechanisms with the versions each applies to, and a package serving two majors gets both from it.",
+      "How a listener is registered is bound to the TYPO3 line and is not stated here: typo3_hint_lookup with id=events-extension-points gives both mechanisms with the versions each applies to, and a package serving two majors gets both from it.",
       "Say what happens when another listener has already run. Ordering is declared or it is not there, and a listener that quietly assumes it goes first is correct until somebody installs a second extension.",
       "A hook is not the fallback. Where a subsystem still has hook-based extension points that is a fact about that subsystem — ask its own hint with the intent, and take the narrower event where there is one."
     ],
     "checks": [],
     "tools": [
-      "typo3_hint_lookup with id=events-extension-points, for the registration each covered line has and what an event class owes its listeners",
+      "typo3_hint_lookup with id=events-extension-points, for the registration each covered line has and what an event class must give its listeners",
       "typo3_extension_describe, for what the extension dispatching the event already registers"
     ]
   },
@@ -1306,7 +1306,7 @@
     "checks": [],
     "tools": [
       "typo3_component_lookup with the targetVersion of each declared major, for where a borrowed class sits",
-      "typo3_rule_lookup with documentId=\"any/assets/how-an-asset-reaches-a-page\", for the route an output reaches a page by and what proves it still carries",
+      "typo3_rule_lookup with documentId=\"any/assets/how-an-asset-reaches-a-page\", for the route an output reaches a page by and what proves it still arrives",
       "typo3_hint_lookup id=public-assets, for how Resources/Public is published and what makes a file resolvable at all"
     ]
   }

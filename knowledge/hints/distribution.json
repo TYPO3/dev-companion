@@ -22,9 +22,9 @@
         "text": "A package can fill the instance itself instead, by listening on the package initialization event — the same event every import above is a listener on, so a listener of its own runs at extension:setup with no file convention behind it.",
         "since": 13
       },
-      "A console command the package ships is a declaration a caller can see and core never runs: it is tagged console.command and it stands in typo3 list, and what fills the instance is somebody typing it.",
+      "A console command the package ships is a declaration a caller can see and core never runs: it is tagged console.command and it appears in typo3 list, and what fills the instance is somebody typing it.",
       {
-        "text": "A site set fills nothing by itself. Configuration/Sets/<name>/config.yaml carries TypoScript, page TSconfig, settings and labels, and it reaches an installation only where a site's own config.yaml names it under dependencies — so a package shipping sets alone needs a site to exist before any of it applies.",
+        "text": "A site set fills nothing by itself. Configuration/Sets/<name>/config.yaml contains TypoScript, page TSconfig, settings and labels, and it reaches an installation only where a site's own config.yaml names it under dependencies — so a package shipping sets alone needs a site to exist before any of it applies.",
         "since": 13
       },
       "A package declaring none of them still fills the instance, by a procedure only its own manual writes down — a backend module to click through, or steps to follow by hand. Nothing the package registers says which module that is, so the manual is the source rather than the file listing, and the absence of everything above is what says to read it.",
@@ -58,7 +58,7 @@
         "since": 13
       },
       {
-        "text": "The setup command writes that dependencies key itself, carrying typo3/fluid-styled-content and typo3/fluid-styled-content-css where fluid_styled_content is active. The development set is appended to what is already there.",
+        "text": "The setup command writes that dependencies key itself, with typo3/fluid-styled-content and typo3/fluid-styled-content-css where fluid_styled_content is active. The development set is appended to what is already there.",
         "since": 14
       },
       {
@@ -66,7 +66,7 @@
         "until": 13
       },
       {
-        "text": "Shipping the site configuration from the development extension does not save that edit. Initialisation/Site/ is read only where the same package's own data file was imported in the same run, so a package carrying that directory alone has it copied nowhere and says nothing about it.",
+        "text": "Shipping the site configuration from the development extension does not save that edit. Initialisation/Site/ is read only where the same package's own data file was imported in the same run, so a package with only that directory has it copied nowhere and says nothing about it.",
         "since": 13
       },
       "A development-only extension is where the demo page object lives without being released: a second package in the same repository, required through a Composer path repository in the root manifest, with that page object and the template it renders and nothing the released extension needs.",
@@ -76,7 +76,7 @@
         "until": 13
       },
       {
-        "text": "A classic installation refuses a typo3-cms- package that carries no such key, with exception 1348146451.",
+        "text": "A classic installation refuses a typo3-cms- package that has no such key, with exception 1348146451.",
         "since": 14
       },
       "Keeping that directory out of the release is two lists rather than one. An export-ignore attribute in .gitattributes takes it out of git archive, and so out of the source archive a git host builds and Composer installs from; what the TER artefact contains is decided by Tailor's conf/ExcludeFromPackaging.php and never by that attribute, which is extension-ter-release.",
@@ -142,7 +142,7 @@
         "text": "The key is the extension's path below the public directory with Initialisation/dataImported appended — typo3conf/ext/<extension_key>/Initialisation/dataImported for an extension installed there — and the sibling ending in Initialisation/data.t3d blocks the import just as well, because both are checked.",
         "until": 13
       },
-      "So the file is write-only on the installation it was exported from: whoever maintains it cannot see the effect of their own change there, and reading the XML back is reasoning rather than verification. Import it where it can be imported — a functional test is the cheap form: get(Import::class), loadFile('EXT:<key>/Initialisation/data.xml'), importData(), then assert the records arrived. typo3/sysext/impexp/Tests/Functional/ImportTest.php is the worked example."
+      "So the file is write-only on the installation it was exported from: whoever maintains it cannot see the effect of their own change there, and reading the XML back is reasoning rather than verification. Import it where it can be imported — a functional test is the simple form: get(Import::class), loadFile('EXT:<key>/Initialisation/data.xml'), importData(), then assert the records arrived. typo3/sysext/impexp/Tests/Functional/ImportTest.php is the worked example."
     ]
   },
   {
@@ -173,7 +173,7 @@
       "The route copies the whole site directory, so settings.yaml and csp.yaml arrive as they were exported. A site setting of type page in settings.yaml keeps its exported uid, like a reference in config.yaml. The importer rewrites config.yaml alone. A default of type page in a site set's settings.definitions.yaml is a literal value that no import touches either.",
       "A site identifier that already exists in Initialisation/Site/ is skipped with a warning, so a fresh installation and an existing one behave differently. Creating a site during setup and shipping one in Initialisation/Site/ are alternatives, not steps: the first one leaves a site behind that makes the second one be skipped.",
       {
-        "text": "A site configuration carried inside the export file itself takes the other route and loses its base: Import::processSiteConfigurations() overwrites base with /<identifier>/ and discards the exported value, because the importer cannot know the target installation's domain. So an installation seeded from a distribution by typo3 extension:setup answers HTTP 404 at the project root and is reachable only under /<identifier>/, until base in config/sites/<identifier>/config.yaml is corrected by hand or in the backend. There is no event and no option on that rewrite, and where the identifier is already taken it is suffixed with -1 and the base follows the suffix.",
+        "text": "A site configuration inside the export file itself takes the other route and loses its base: Import::processSiteConfigurations() overwrites base with /<identifier>/ and discards the exported value, because the importer cannot know the target installation's domain. So an installation seeded from a distribution by typo3 extension:setup answers HTTP 404 at the project root and is reachable only under /<identifier>/, until base in config/sites/<identifier>/config.yaml is corrected by hand or in the backend. There is no event and no option on that rewrite, and where the identifier is already taken it is suffixed with -1 and the base follows the suffix.",
         "since": 14
       },
       {
@@ -237,9 +237,9 @@
     ],
     "hints": [
       "Import::writePages() decides the page: it takes each page's pid out of header.records.pages, maps it through importNewIdPids, and falls back to the import target where that lookup misses. addSingle() fills the map as each page is added, so the write order is what decides whether a parent resolves at all. A page reached before its parent lands on the import target rather than in the tree, and nothing reports it.",
-      "header.pagetree is read as a tree by the import and appended to as a flat marker set by the export. Export writes every page translation into it under its own uid, so the record counts as inside the page tree; ImportExport::flatInversePageTree() reads the same section as a real tree, reverses each level and hands every top level node the pid -1. The appended nodes come out of it first, carrying that -1 into the lookup above.",
+      "header.pagetree is read as a tree by the import and appended to as a flat marker set by the export. Export writes every page translation into it under its own uid, so the record counts as inside the page tree; ImportExport::flatInversePageTree() reads the same section as a real tree, reverses each level and hands every top level node the pid -1. The appended nodes come out of it first and take that -1 into the lookup above.",
       "addSingle() sets a pid only for a record it creates. Where the record maps onto an existing uid it unsets pid instead, so an update cannot move a page through the datamap — which is what writePagesOrder() is for, a correction pass that moves the written pages with a cmdmap afterwards.",
-      "writePagesOrder() returns unless the import is an update, and its move is guarded by $pagePid >= 0, so every node carrying -1 is outside that pass as well. A record the fallback placed on the import target stays there.",
+      "writePagesOrder() returns unless the import is an update, and its move is guarded by $pagePid >= 0, so every node with -1 is outside that pass as well. A record the fallback placed on the import target stays there.",
       "impexp:import --update-records is what turns update mode on: records with a matching uid are updated in place instead of inserted, and the correction pass runs. --ignore-pid turns that pass off again through doRespectPid() and works only together with --update-records. The same switch per record is --import-mode \"<table>:<uid>=ignore_pid\", against which =respect_pid is the exception.",
       "initial-content-references is the other reason an imported record points somewhere unexpected: which relations survive the import at all."
     ]

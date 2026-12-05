@@ -11,14 +11,14 @@ testedBy:
 
 **An answer offers a check only where the command exists.**
 
-Every check this server carries is a `runTests.sh` invocation, and which suites
+Every check this server offers is a `runTests.sh` invocation, and which suites
 that script offers changes between majors. So a check names a suite, and the
-suite carries the range. `knowledge/test-suite-hints.json` declares the bound
-once, and every task intent that names the suite in `-s <suite>` inherits it.
-The same filter runs over the suite listing itself, and it carries its range
-where it has one. A command the caller's checkout does not have is not a weaker
-answer than none. It sends them to debug their own checkout for something this
-server invented for another branch.
+suite has the range. `knowledge/test-suite-hints.json` declares the bound once,
+and every task intent that names the suite in `-s <suite>` inherits it. The same
+filter runs over the suite listing itself, and it has its range where it has
+one. A command the caller's checkout does not have is not a weaker answer than
+none. It sends them to debug their own checkout for something this server
+invented for another branch.
 
 The prose documents cannot inherit anything, so the rule reaches them as a
 restriction instead. A markdown document may name a suite only where every

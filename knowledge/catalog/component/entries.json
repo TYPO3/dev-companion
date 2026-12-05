@@ -913,7 +913,7 @@
   {
     "name": "panel",
     "title": "Panels",
-    "summary": "Collapsible titled container with header, body, footer. Type variants (feature, important, breaking, deprecation) carry semantic emphasis.",
+    "summary": "Collapsible titled container with header, body, footer. Type variants (feature, important, breaking, deprecation) give semantic emphasis.",
     "rootClass": "panel",
     "variants": [
       "panel-default",

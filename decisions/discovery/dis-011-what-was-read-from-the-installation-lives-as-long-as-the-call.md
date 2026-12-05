@@ -25,8 +25,8 @@ looks exactly like the answer it is there to give.
   callers of either `forget()` were the tests and the answer recorder; no
   request handler ever called them.
 - A boot costs wall-clock and no tokens: the client runs this server as a
-  subprocess and pays for the answer, not for the wait. A stale answer costs
-  tokens twice — once for the wrong answer, once for the work done on it.
+  subprocess and is charged for the answer, not for the wait. A stale answer
+  costs tokens twice — once for the wrong answer, once for the work done on it.
 
 ## Decided
 
@@ -35,11 +35,11 @@ looks exactly like the answer it is there to give.
   through, and no tool calls another.
 - The console resolution is not dropped with them. `Typo3Cli::resolve()`
   memoizes only successes, and a project stopped mid-session fails at the boot
-  rather than answers from a stale read. A second resolve per call pays
+  rather than answers from a stale read. A second resolve per call runs
   `ddev describe` for nothing.
-- Rejected: a mtime signature over the files that carry registrations. It exists
-  to save boots, and boots are the cheap half. It would have bought a smaller
-  staleness window where a dropped memo removes the window.
+- Rejected: a mtime signature over the files that contain registrations. It
+  exists to save boots, and boots are the half that costs least. It would have
+  given a smaller staleness window where a dropped memo removes the window.
 - `Typo3Runtime::$through` went with it. It existed to re-read when the way into
   the installation changed, which cannot happen inside one call.
 
@@ -64,5 +64,5 @@ narrowed: only a success with no limit on it. A caveated one, the console of a
 stopped DDEV project reached through an interpreter of this machine, resolves
 again on every call. There the second `ddev describe` is not paid for nothing.
 It is what catches the `ddev start` the caveat asked the caller for, measured in
-one process against `.environments/e-site-13.4` on 2026-08-04. `R-DIS-009`
-carries the rule and what it costs.
+one process against `.environments/e-site-13.4` on 2026-08-04. `R-DIS-009` has
+the rule and what it costs.

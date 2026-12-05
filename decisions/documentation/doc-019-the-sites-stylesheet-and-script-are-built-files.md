@@ -34,7 +34,7 @@ KB, and the hand-written things had grown from a stylesheet to a highlighter.
 - Twig's `source()` reads a file below the theme at render time. So the layout
   can learn what this build called its assets, which is the cache buster
   `D-DOC-017` counted as a part that moves.
-- `build/guides/` already carries a toolchain of its own with its own
+- `build/guides/` already has a toolchain of its own with its own
   `composer.json`. So a second manifest beside it is not a new kind of thing in
   this repository.
 
@@ -48,10 +48,10 @@ KB, and the hand-written things had grown from a stylesheet to a highlighter.
 - Git ignores `dist/`, and `bin/cli documentation:assets` fails with the command
   that writes it. A build product in a commit is one somebody edits.
 - highlight.js does the colours, with `json`, `yaml` and `bash` registered and
-  no other: 137, 50 and 20 of this corpus's blocks. The full build carries forty
-  more languages nobody here writes.
+  no other: 137, 50 and 20 of this corpus's blocks. The full build contains
+  forty more languages nobody here writes.
 - The palette stays this theme's: `site.css` maps highlight.js's classes onto
-  the variables the page already uses. Its own themes carry a background and a
+  the variables the page already uses. Its own themes have a background and a
   foreground, which would be a second set of colours to keep against the first.
 - The search stays this repository's. It is the one hand-written piece that
   knows something a package cannot. The 582 fenced blocks are evidence on
@@ -65,7 +65,7 @@ KB, and the hand-written things had grown from a stylesheet to a highlighter.
 - That a reader visits more than one page. The gain is a cache hit; one page
   read once costs 20 KB more than it did.
 - That GitHub Pages serves `assets/` as it serves the pages. Nothing here has
-  seen it do otherwise, and the same deployment carries both.
+  seen it do otherwise, and the same deployment has both.
 - That highlight.js stays maintained and small. A lock file pins it, and what
   replaces it is another package rather than the regular expression again.
 
@@ -84,7 +84,7 @@ KB, and the hand-written things had grown from a stylesheet to a highlighter.
 
 The build publishes a third kind of file: the two font families the design
 system allows, vendored rather than fetched from a host. That is twelve woff2
-files, of which a reader fetches about a third. They carry no hash because a
+files, of which a reader fetches about a third. They have no hash because a
 weight of a subset already says what it is. `documentation:assets` and
 `documentation:search` are steps of one command now, and the failure this entry
 gave the first is the render's. An absent build stops it rather than publishes a

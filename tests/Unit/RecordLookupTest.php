@@ -194,7 +194,7 @@ final class RecordLookupTest extends TestCase
     }
 
     /**
-     * The columns a row carries beyond its fixed shape are the caller's.
+     * The columns a row has beyond its fixed shape are the caller's.
      *
      * A session read ten `tt_content` columns out of the database by hand
      * because nothing here would hand them over — `D-AUD-018`. Each name gets
@@ -203,7 +203,7 @@ final class RecordLookupTest extends TestCase
      */
     #[Decision('D-AUD-018')]
     #[Test]
-    public function theColumnsARowCarriesBeyondItsFixedShapeAreTheCallers(): void
+    public function theColumnsARowHasBeyondItsFixedShapeAreTheCallers(): void
     {
         $this->reading(
             [['pid' => 3, 'deleted' => false, 'hidden' => false, 'rows' => 2]],
@@ -417,14 +417,14 @@ final class RecordLookupTest extends TestCase
     /**
      * A project installation with one extension of its own, and one read of it.
      *
-     * Three tables stand in the TCA and `cache_pages` stands in none, which is
+     * Three tables are in the TCA and `cache_pages` is in none, which is
      * what makes the refusal a read of the boundary. The tool reads what TCA
      * describes, and what it does not is the caches and the queues.
      *
      * @param array<int, array{pid: int, deleted: bool, hidden: bool, rows: int}> $groups
      * @param array<int, array<string, mixed>> $rows
      * @param array<int, array{uid: int, pid: int, value: mixed}> $departing
-     * @param array<string, mixed>|null $derived what stands in for the derived columns, where the installation's own do not
+     * @param array<string, mixed>|null $derived what replaces the derived columns, where the installation's own do not
      */
     private function reading(array $groups, array $rows = [], mixed $default = null, array $departing = [], ?array $derived = null): void
     {

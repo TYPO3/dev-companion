@@ -42,7 +42,7 @@ with a correct entry beside it. Neither found a tool it could call.
   success. Nothing in the output tells a file on disk from a file the client has
   read.
 - This repository already knows the failure shape, for one client and one
-  artefact. `documentation/usage/installing.rst` carries "VS Code reads the
+  artefact. `documentation/usage/installing.rst` contains "VS Code reads the
   skills only once it is told to". `chat.useAgentSkills` is off by default, so
   "nothing reports that six skills are sitting in the repository unread; a
   session there answers from the checkout as if none had been installed"
@@ -56,13 +56,13 @@ with a correct entry beside it. Neither found a tool it could call.
 ## Decided
 
 - The gap is step 2 of the ladder, delivery. The answer is here and it never
-  reached the session. The piece of this server that owns the delivery is the
-  install rather than a skill or a hint.
+  reached the session. The piece of this server that is responsible for the
+  delivery is the install rather than a skill or a hint.
 - Queued rather than closed on the spot. The change is a line of installer
   output, which is `src/`, and what remains to do differs per client. A judging
   run has established the gap and not the fix.
   [`R-DIS-023`](../../requirements/discovery/dis-023-an-install-says-what-is-left-before-a-tool-can-be-called.md)
-  says what must be true and a todo carries the next step.
+  says what must be true and a todo names the next step.
 - Against a server that reaches further at runtime. Whether a client registers a
   project-scoped server is the client's to decide. The feedback's own
   suggestion, to expose the tools in the agent environment, names something out

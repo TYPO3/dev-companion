@@ -4,7 +4,7 @@ title: 'A PHP version is the payload a hint may state'
 date: 2026-08-18
 status: open
 coveredBy:
-  - HintsTest::eachCoveredLineCarriesItsOwnFloorAndTestedRange
+  - HintsTest::eachCoveredLineHasItsOwnFloorAndTestedRange
   - HintsTest::noHintStatesSomethingThatOnlyAppliesOnOneBranch
 ---
 
@@ -19,7 +19,7 @@ one branch. The interpreter a covered version requires is the opposite case. It
 is what the caller asked for. `since` and `until` say which branch it is true
 on, and `bin/cli checkouts:update` re-reads the file it came from. The exemption
 is the shape the guard already uses for `HTTP 404`, `doktype 254` and `PSR-14`.
-The number carries its word, so its exemption exempts nothing else.
+The number has its word, so its exemption exempts nothing else.
 
 ## Evidence
 

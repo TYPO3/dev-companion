@@ -10,7 +10,7 @@ coveredBy: []
 
 # D-ANS-131 — An icon answer says whose picture the identifier already is
 
-**A validated identifier carries the content elements it is already the icon of.
+**A validated identifier has the content elements it is already the icon of.
 "Registered" and "free to describe something else" are different questions, and
 only the first had an answer.**
 

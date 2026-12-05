@@ -18,7 +18,7 @@ use TYPO3\DevCompanion\Upkeep\ToolSurface;
  *
  * A generated page nothing reads back is a hand-written one with one generation
  * behind it. This is also where a tool on offer and described nowhere outward
- * fails, since the index below is the list. `readme.md` carried a hand-written
+ * fails, since the index below is the list. `readme.md` had a hand-written
  * one until five tools had arrived since anybody checked, and a generator
  * replaced it.
  */
@@ -86,7 +86,7 @@ final class ToolSurfaceTest extends TestCase
     }
 
     /**
-     * Every page either carries what the tool answered or says why it has none.
+     * Every page either has what the tool answered or says why it has none.
      *
      * Neither happened for the two feedback tools. The head of the surface
      * promised a record for every tool, and the renderer emitted nothing where
@@ -96,7 +96,7 @@ final class ToolSurfaceTest extends TestCase
      */
     #[Decision('D-DOC-007')]
     #[Test]
-    public function everyToolCarriesItsAnswerOrSaysWhyItHasNone(): void
+    public function everyToolHasItsAnswerOrSaysWhyItHasNone(): void
     {
         foreach (array_column(Registry::definitions(), 'name') as $name) {
             $page = (string) preg_replace('/\s+/', ' ', (string) file_get_contents(ToolSurface::file($name)));
@@ -136,7 +136,7 @@ final class ToolSurfaceTest extends TestCase
             static fn(array $tool): bool => $tool['calls'] > 0,
         ));
 
-        self::assertNotSame([], $answering, 'no tool page carries a recorded answer');
+        self::assertNotSame([], $answering, 'no tool page has a recorded answer');
         foreach ($answering as $tool) {
             self::assertGreaterThan(0, $tool['text'], $tool['tool'] . ' answers with no text');
             self::assertGreaterThan(0, $tool['data'], $tool['tool'] . ' answers with no data');
@@ -156,7 +156,7 @@ final class ToolSurfaceTest extends TestCase
             preg_match_all('/^( *)\.\. code-block:: json\n\n((?:\1    .*\n|\n)+)/m', (string) file_get_contents($file->getPathname()), $blocks);
             $recorded += array_sum(array_map('strlen', $blocks[2]));
         }
-        self::assertGreaterThan(0, $recorded, 'no page carries a JSON block to count against');
+        self::assertGreaterThan(0, $recorded, 'no page has a JSON block to count against');
         self::assertLessThan($recorded, array_sum(array_column($measured, 'data')), 'the data half counts the indentation of the record, which reaches no model');
     }
 

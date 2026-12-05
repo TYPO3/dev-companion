@@ -21,8 +21,8 @@ of them decides whether there is a patch at all. The review names what supports
 the claim: the class, its docblock, the tests that cover the form under dispute.
 
 Enforced in code, warned about as fragile and advised in prose are three
-different rules, and two neighbour APIs regularly carry different ones. So the
-review carries the strength rather than rounds it up. A rule hardened on the way
+different rules, and two neighbour APIs regularly have different ones. So the
+review keeps the strength rather than rounds it up. A rule hardened on the way
 into an assessment closes the report on a prohibition nothing in the checkout
 supports. It reads exactly like one with a check behind it.
 

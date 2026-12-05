@@ -59,7 +59,7 @@ final class Rst
     /**
      * A code block, as the directive rather than as an indented literal.
      *
-     * The directive is what carries the language, and the language is what the
+     * The directive is what names the language, and the language is what the
      * theme colours the block with — a bare `::` block renders grey.
      *
      * @return list<string>
@@ -174,7 +174,7 @@ final class Rst
      * A drawing the theme's engine draws from the diagram text in the
      * directive's body, with the consequence under it.
      *
-     * The text carries its own title and description, which are the drawing's
+     * The text has its own title and description, which are the drawing's
      * accessible name, so the directive takes no `:alt:`. `:zoomable:` gives
      * back the width a diagram loses in the column it lands in.
      *
@@ -201,7 +201,7 @@ final class Rst
      * A page's name once the extension is off it.
      *
      * The renderer addresses a document by its path without one. A `:doc:` that
-     * carries `.rst` resolves against a file called `page.rst.rst` in every
+     * has `.rst` resolves against a file called `page.rst.rst` in every
      * parser this corpus has been through.
      */
     private static function target(string $path): string

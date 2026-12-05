@@ -17,7 +17,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  * sources. Not against whatever checkout happens to be on the machine.
  *
  * The versions come from knowledge/versions.json and from nowhere else. One
- * blobless clone carries the history; each covered branch is a worktree of it,
+ * blobless clone contains the history; each covered branch is a worktree of it,
  * so four lines cost one object store.
  *
  * The packages the core pins rather than contains stand here too. A statement

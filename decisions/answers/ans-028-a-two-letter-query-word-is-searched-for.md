@@ -5,7 +5,7 @@ date: 2026-08-02
 status: open
 coveredBy:
   - DocumentationTest::aViewHelperNamedAfterAKeywordIsReachedByItsOwnName
-  - TermSearchTest::aShortTermIsCarriedAsAWholeWord
+  - TermSearchTest::aShortTermIsMatchedAsAWholeWord
   - TermSearchTest::aTwoLetterWordIsATerm
   - TermSearchTest::aTwoLetterWordThatSaysNothingAboutTheSubjectIsStillDropped
   - TermSearchTest::oneLetterIsNot
@@ -50,9 +50,9 @@ short. Moving it means the list has to do its own.
   the 41. Five of them gained Setting up backend user groups, on the word "up"
   of "set it up from scratch". One of those five reordered its hints as well.
   That is the measurement that says the two halves are one change.
-- What the change buys on its own query: `f:if` gets an answer rather than
+- What the change gains on its own query: `f:if` gets an answer rather than
   empty, and `Global/If.html` is in the ranked index at 14.3. It is not first.
-  Ten of the 1419 pages carry `if` as a whole word: two TypoScript function
+  Ten of the 1419 pages have `if` as a whole word: two TypoScript function
   pages, `security.ifAuthenticated`, `mfa.ifHasState`,
   `ShouldUseCachedPageDataIfAvailableEvent` and the rest. All ten score exactly
   198, so the order among them is the build order of the index, and
@@ -92,10 +92,10 @@ short. Moving it means the list has to do its own.
 - The eight words added are the ones that had to be. They are what the 41
   prompts turned up. A two-letter function word nobody has written in a prompt
   yet is not in the list, and nothing will notice until it wins something.
-- The two-letter words left out carry signal here — `id`, `fe`, `db`, `ui`, and
+- The two-letter words left out have signal here — `id`, `fe`, `db`, `ui`, and
   the version numbers `12` and `13` a prompt names. None of them moved an answer
   in the sweep, which is weaker evidence than it looks. It says they cost
-  nothing, not that they earn anything.
+  nothing, not that they gain anything.
 - What one afternoon measured is true for questions nobody asked that day. The
   manual half of it ran against 14.3 as published that day.
 
@@ -105,7 +105,7 @@ short. Moving it means the list has to do its own.
   two-letter word nobody wrote down. Five of the 41 prompts turned on "up"
   alone. So the next one is a word rather than a class, and no floor remains to
   catch it.
-- A two-letter word that does carry signal starts to win questions that are not
+- A two-letter word that does have signal starts to win questions that are not
   about it. `if` is where that would show first: it is a keyword in one book and
   a conjunction in every English sentence. `how do I check if a page is hidden`
   already answers with ShouldUseCachedPageDataIfAvailableEvent where it used to

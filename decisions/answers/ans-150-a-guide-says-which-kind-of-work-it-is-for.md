@@ -9,9 +9,9 @@ coveredBy:
 
 # D-ANS-150 — A guide says which kind of work it is for
 
-**Every guide an answer names carries its scope as a field.** A caller who
-decides whether to open the page then reads it rather than parses the first
-segment of the id.
+**Every guide an answer names has its scope as a field.** A caller who decides
+whether to open the page then reads it rather than parses the first segment of
+the id.
 
 A session filtered twenty-one guides on the prefix and called
 `typo3_rule_lookup` zero times. The filter was right and the read was a regex it
@@ -26,7 +26,7 @@ had to write itself.
   asserted rather than implied".
 - The scope is already data. `Documents::scopeOf()` returns a `Scope`, declared
   once in the id so a move cannot leave it behind (`D-KNW-058`).
-  `guideReference` carried `id`, `title`, `when` and `tool` and not that.
+  `guideReference` had `id`, `title`, `when` and `tool` and not that.
 - Which is `AGENTS.md`'s own rule read back: what a reader takes as data lives
   where data lives, and the writer says it once. A caller who takes
   `strtok($id, '/')` writes the regex that rule exists to prevent.
@@ -35,7 +35,7 @@ had to write itself.
 
 - `Schema::guideReference()` gains `scope`, enumerated from
   `Scope::ofKnowledge()`: `core`, `project`, `extension`, `any`. The two answers
-  that carry guides render it in the list beside the id.
+  that have guides render it in the list beside the id.
 - **The new file location the feedback asks for fails**, and the reason is the
   page. `core/testing/proving-a-rendering` writes a functional test into
   `typo3/sysext/frontend/Tests/Functional/Rendering/`. It reads the core's own
@@ -45,7 +45,7 @@ had to write itself.
   correctly.
 - **Nor is it surfaced for non-core work.** The feedback's fallback rests on the
   same premise, and it would route a project session to a core functional test.
-- What the session did is a procedure this repository does not carry for an
+- What the session did is a procedure this repository does not have for an
   installation you can request over HTTP. That is capture representative URLs
   before the change, capture again after, diff each pair and account for every
   line that moved. That gap is real and stays open: it is a document about

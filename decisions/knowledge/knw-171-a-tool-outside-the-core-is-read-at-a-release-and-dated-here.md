@@ -8,7 +8,7 @@ coveredBy: []
 
 # D-KNW-171 — A tool outside the core is read at a release and dated here
 
-**A statement about a tool outside the core carries its evidence here, with the
+**A statement about a tool outside the core has its evidence here, with the
 release somebody read and the day.**
 
 `.checkouts/` contains the core alone, so a reader cannot reproduce a statement
@@ -27,7 +27,7 @@ invisible to the version filter and nothing here reads it again.
   form of the Site Package Builder rather than a generator of its own.
 - 0.3.5 requires `typo3/cms-core ^13.4.3` and `typo3/cms-install ^13.4.3`, and
   its `execute()` runs that body.
-- 1.0.0 carries `make:site-set` and `make:site-settings-definition`.
+- 1.0.0 has `make:site-set` and `make:site-settings-definition`.
   `SiteSetCommand` writes the set and prints the `dependencies:` line a site
   configuration needs.
 - `make:extension` warns where the export directory already contains that
@@ -46,7 +46,7 @@ invisible to the version filter and nothing here reads it again.
 
 - The hint names no release of a community package. Each release of the
   kickstarter pins one TYPO3 major, so the major a project runs decides which
-  release it installs. `since` and `until` carry that, and the version filter
+  release it installs. `since` and `until` have that, and the version filter
   reads them.
 - The refusal is bound rather than described as temporary. A caller on the major
   where the command works never reads it.

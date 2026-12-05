@@ -20,7 +20,7 @@ use TYPO3\DevCompanion\Upkeep\ToolCalls;
 
 /**
  * The core checkout this repository writes, and the set of answers it may
- * stand in for.
+ * replace.
  *
  * Eight tools have their answered half derived from this root rather than
  * recorded from somebody's checkout, which is what puts those pages inside

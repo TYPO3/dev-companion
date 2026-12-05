@@ -23,7 +23,7 @@ curated knowledge base for contributing to the TYPO3 core".
 
 ## Assumed
 
-- The boolean `outsideCore` cannot carry this. An audience has at least three
+- The boolean `outsideCore` cannot express this. An audience has at least three
   values and an honest fourth, unknown. The flag dates from when "not core" was
   the only distinction that existed.
 - The audience is not readable from the checkout alone, because extension
@@ -42,8 +42,8 @@ curated knowledge base for contributing to the TYPO3 core".
 The combining stays. On the recorded runs the marker alone answers what the
 combination answers, 38 of 38. It agreed by its default rather than by a read of
 the same evidence. Every path in those runs is outside-core work, and the marker
-read none of the nine decisions the installation and the task text carried. The
-checkout is where it separates. Of what a core checkout contains outside
+read none of the nine decisions the installation and the task text contained.
+The checkout is where it separates. Of what a core checkout contains outside
 `typo3/sysext/`, the marker calls eleven directories outside the core and all
 eleven are core work, `Build/Scripts/runTests.sh` most sharply. What would
 reopen this is a recorded run in `E-CORE`, the one environment the measurement

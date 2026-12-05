@@ -27,7 +27,7 @@ use TYPO3\DevCompanion\Upkeep\Renumber;
  * The corpus is a written one rather than the repository's own, for
  * `R-COD-003`. This case renames files and rewrites them, and that on
  * `decisions/` would leave the checkout wrong wherever a run stops in the
- * middle. It carries one of each reference this repository writes.
+ * middle. It has one of each reference this repository writes.
  */
 final class RenumberTest extends TestCase
 {
@@ -119,7 +119,7 @@ final class RenumberTest extends TestCase
 
     /**
      * A link path says which entry it means, in either of the two forms. The
-     * reference definition a generated listing ends with carries the path, so
+     * reference definition a generated listing ends with has the path, so
      * the same file settles the usage above it.
      */
     #[Test]
@@ -182,7 +182,7 @@ final class RenumberTest extends TestCase
      *
      * A todo card from the session that wrote the entry names the id in prose
      * and no link path. So nothing in the file says which of the two entries it
-     * means. What says it is that `main` does not carry the line. The entry it
+     * means. What says it is that `main` does not have the line. The entry it
      * would otherwise mean already had the number when the line arrived —
      * `D-FBK-046`.
      */
@@ -195,7 +195,7 @@ final class RenumberTest extends TestCase
         mkdir(dirname($card), 0o777, true);
         file_put_contents($card, "# A fixture card\n\nJudged as `D-GUI-901`: the step below.\n");
 
-        // `main` carries the sibling entry that names the same id and not the
+        // `main` has the sibling entry that names the same id and not the
         // card, which is the state a collision leaves behind.
         $git = self::createStub(CommandRunner::class);
         $git->method('run')->willReturnCallback(
@@ -337,21 +337,21 @@ final class RenumberTest extends TestCase
 
     /**
      * The state the command exists for, and the one it got wrong twice on
-     * 2026-08-18. Two files carry one id after a rebase, and the caller names
+     * 2026-08-18. Two files have one id after a rebase, and the caller names
      * the branch's, because the entry already on `main` keeps its number. What
      * moved instead was whichever file sorted first, which was `main`'s both
      * times. Nothing failed afterwards, since both ids existed and both files
      * were real.
      */
     #[Test]
-    public function theFileNamedIsTheOneThatMovesWhenTwoCarryTheId(): void
+    public function theFileNamedIsTheOneThatMovesWhenTwoHaveTheId(): void
     {
         $root = $this->corpus();
         // Sorted before the entry the case moves, which is how the command
         // picked the wrong one. `a-second` against `a-fixture` puts this one
         // second, so the file that sorted first was the one nobody named.
         $collision = $root . '/decisions/guides/gui-901-a-collision-cut-from-another-branch.md';
-        file_put_contents($collision, "---\nid: D-GUI-901\ndate: 2026-08-18\nstatus: open\n---\n\n# D-GUI-901 — A collision cut from another branch\n\n**This entry carries the number the other one does too.**\n");
+        file_put_contents($collision, "---\nid: D-GUI-901\ndate: 2026-08-18\nstatus: open\n---\n\n# D-GUI-901 — A collision cut from another branch\n\n**This entry has the number the other one does too.**\n");
 
         $report = Renumber::decision($root, $this->entry($root), self::TO);
 
@@ -365,7 +365,7 @@ final class RenumberTest extends TestCase
      * writes that path however they reached the file. Named in any other form
      * than the one the corpus reads in, it got its rewrite everywhere except in
      * its own front matter and heading. That is the one place `decisions:check`
-     * reads, so the run looked finished and the entry carried a number no
+     * reads, so the run looked finished and the entry had a number no
      * longer its own.
      */
     #[Test]
@@ -387,7 +387,7 @@ final class RenumberTest extends TestCase
      * branches.
      */
     #[Test]
-    public function anIdTwoFilesCarryNamesBothOfThem(): void
+    public function anIdTwoFilesHaveNamesBothOfThem(): void
     {
         $root = $this->corpus();
         $collision = $root . '/decisions/guides/gui-901-a-collision-cut-from-another-branch.md';
@@ -427,7 +427,7 @@ final class RenumberTest extends TestCase
 
     /**
      * One of every reference this repository writes to a decision, in a
-     * directory this case owns.
+     * directory this case has.
      */
     private function corpus(): string
     {

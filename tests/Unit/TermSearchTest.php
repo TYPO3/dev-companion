@@ -92,11 +92,11 @@ final class TermSearchTest extends TestCase
      */
     #[Decision('D-ANS-028')]
     #[Test]
-    public function aShortTermIsCarriedAsAWholeWord(): void
+    public function aShortTermIsMatchedAsAWholeWord(): void
     {
-        self::assertTrue(TermSearch::carries('if', 'if'));
-        self::assertTrue(TermSearch::carries('be.security.if Authenticated', 'if'));
-        self::assertFalse(TermSearch::carries('a different ifPresent check', 'if'));
+        self::assertTrue(TermSearch::contains('if', 'if'));
+        self::assertTrue(TermSearch::contains('be.security.if Authenticated', 'if'));
+        self::assertFalse(TermSearch::contains('a different ifPresent check', 'if'));
     }
 
     /**
@@ -114,17 +114,17 @@ final class TermSearchTest extends TestCase
         $text = 'build a testimonials content element';
 
         self::assertSame(['build', 'testim', 'conten', 'elemen'], TermSearch::terms($text));
-        self::assertTrue(TermSearch::carries($text, 'testim'));
-        self::assertFalse(TermSearch::carriesWord($text, 'test'));
+        self::assertTrue(TermSearch::contains($text, 'testim'));
+        self::assertFalse(TermSearch::containsWord($text, 'test'));
 
         // What the open side is there for, and it is the same call.
-        self::assertTrue(TermSearch::carriesWord('add tests for it', 'test'));
-        self::assertTrue(TermSearch::carriesWord('deprecate the method', 'deprecat'));
-        self::assertTrue(TermSearch::carriesWord('a deprecation in v14', 'deprecat'));
+        self::assertTrue(TermSearch::containsWord('add tests for it', 'test'));
+        self::assertTrue(TermSearch::containsWord('deprecate the method', 'deprecat'));
+        self::assertTrue(TermSearch::containsWord('a deprecation in v14', 'deprecat'));
         // And a word it only starts, one layer down from the route: `boot` is
         // the name the extension boot files stand under.
-        self::assertFalse(TermSearch::carriesWord('bootstrap 5 in the theme', 'boot'));
-        self::assertTrue(TermSearch::carriesWord('booting the installation', 'boot'));
+        self::assertFalse(TermSearch::containsWord('bootstrap 5 in the theme', 'boot'));
+        self::assertTrue(TermSearch::containsWord('booting the installation', 'boot'));
     }
 
     /**
@@ -136,7 +136,7 @@ final class TermSearchTest extends TestCase
     #[Test]
     public function aNeedleThatRunsIntoASeparatorIsLeftAsItWas(): void
     {
-        self::assertTrue(TermSearch::carriesWord('resolve a sys_file_reference', 'sys_file'));
+        self::assertTrue(TermSearch::containsWord('resolve a sys_file_reference', 'sys_file'));
         self::assertTrue(Text::containsWord('what does f:if do', 'f:'));
         self::assertTrue(Text::containsWord('typo3/sysext/core/Classes', 'typo3/sysext/'));
     }

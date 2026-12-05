@@ -22,7 +22,7 @@ testedBy:
 **The server recognises work outside the core from structural evidence rather
 than from wording.**
 
-That evidence is the kind of repository the session stands in, the shape of the
+That evidence is the kind of repository the session is in, the shape of the
 paths, and a path known as somebody's extension. The installation knows it, or
 the root manifest, which declares it before anything sits installed under it.
 
@@ -34,12 +34,12 @@ what the repository the session sits in is. A `typo3/sysext/` path is the only
 marker that ends the question outright. Prose that names the core in order to
 rule it out reads to a substring search exactly like a claim of it.
 
-That last signal is the repository the session **stands in**, not the
-installation `TYPO3_DEV_COMPANION_ROOT` names. The variable says which registry
-the icons and labels come from and moves nothing else. Only where the walk-up
-reaches no installation is it the sole evidence there is, and then it answers.
+That last signal is the repository the session **is in**, not the installation
+`TYPO3_DEV_COMPANION_ROOT` names. The variable says which registry the icons and
+labels come from and moves nothing else. Only where the walk-up reaches no
+installation is it the sole evidence there is, and then it answers.
 
-The server reads what a path carries before anything said about the call, which
+The server reads what a path contains before anything said about the call, which
 keeps two paths of one call apart
 ([`R-AUD-002`](../audience/aud-002-the-audience-is-a-property-of-the-task.md)).
 A path shape is evidence only where it can be, and that is true in both

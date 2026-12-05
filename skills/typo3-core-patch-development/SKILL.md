@@ -351,10 +351,10 @@ choice is the user's, never a default taken from what the session did last.
 ## Where the patch is finished and the review begins
 
 **When the checks pass and you have written the commit, invoke
-`typo3-core-patch-review` on the diff.** Do that before you push or hand the
-patch over. Load the skill by name and work from it. Hand over the diff, the
-target branch, the change type and what the checks reported. Take its findings
-back as a work list.
+`typo3-core-patch-review` on the diff.** Do that before you push or pass the
+patch on. Load the skill by name and work from it. Pass it the diff, the target
+branch, the change type and what the checks reported. Take its findings back as
+a work list.
 
 A review of the same change earlier in this session does not take its place. The
 final diff is new, and the earlier findings are about the old one. Where the

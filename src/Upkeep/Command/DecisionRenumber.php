@@ -14,15 +14,15 @@ use TYPO3\DevCompanion\Upkeep\Renumber;
 use TYPO3\DevCompanion\Upkeep\Voice;
 
 /**
- * Gives a decision another number, and hands over the references it cannot.
+ * Gives a decision another number, and lists the references it cannot change.
  *
  * What moves is the file the caller named, never the first one with the id.
- * Both files carry it, and an id two files claim meets a refusal that names
+ * Both files have it, and an id two files claim meets a refusal that names
  * both. The one that keeps its number is the one that merged first, and nothing
  * here can read that. This settles the half a file can settle: the entry, its
  * name, and every reference whose link path says which entry it means. It
  * prints the rest, which a person reads against `git diff main -- <file>`
- * (`D-DOC-015`). A listing that already carried the entry goes back in order,
+ * (`D-DOC-015`). A listing that already contained the entry goes back in order,
  * and one a branch left alone stays alone.
  */
 #[AsCommand(

@@ -89,7 +89,7 @@ report.
    the caller works on.
 
    An installed skill does not replace the brief. Without the call, you miss the
-   hints and the core checks that match your paths. The call is cheap, even
+   hints and the core checks that match your paths. The call costs little, even
    where the brief only confirms this skill.
 
 4. **`typo3_hint_lookup`** for each subsystem in scope, with its concrete paths.
@@ -348,7 +348,7 @@ Where one of the project's own commands would settle it, run it.
 
 - **check** — A check reports and leaves the code as it was. So run it even in a
   task told not to change files. The linter the repository already declares is
-  the cheapest evidence in it.
+  the evidence that costs least.
 - **change** — In a task told not to change files, do not run it.
 - **unknown** — A test suite, a shell pipeline, a console command. Name an
   unknown in the answer as evidence that is available, and do not run it

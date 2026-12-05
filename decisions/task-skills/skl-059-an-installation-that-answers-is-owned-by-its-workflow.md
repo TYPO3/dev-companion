@@ -9,8 +9,8 @@ coveredBy:
 
 # D-SKL-059 — An installation that answers is owned by its workflow
 
-**`typo3-development-installation` owns an installation that is up, its run and
-the repair of what it answers, rather than a skill of its own.**
+**`typo3-development-installation` covers an installation that is up, its run
+and the repair of what it answers, rather than a skill of its own.**
 
 The guide names the domain in an intent, routes it to that skill, and the skill
 gives half of it away in its closing sentence.
@@ -58,7 +58,7 @@ gives half of it away in its closing sentence.
 - **Half of what the feedback lists has no order to write down.** Resetting a
   password, adding an editor user and flushing a cache after a code change are
   single commands that `installation-boot` and `page-cache-flushing` already
-  carry. What has a work order is the diagnosis and the takeover of one somebody
+  have. What has a work order is the diagnosis and the takeover of one somebody
   else built. The diagnosis is what the installation answers, which site matched
   the request, what it wrote down.
 
@@ -73,25 +73,25 @@ gives half of it away in its closing sentence.
   site that answers. A skill chosen on that line is chosen wrong at the moment
   it decides anything. The budget above is the second reason and the weaker one.
 - **What the section also avoids stands here as a consequence rather than as a
-  reason.** A new skill buys a baseline run and a review before publication, and
-  an edit stays on the author's word (`D-SKL-035`). So the cheap answer and the
-  right one coincide here. That is the coincidence `D-SKL-052`'s fourth **Wrong
-  if** watches for, and this entry records it rather than uses it.
+  reason.** A new skill needs a baseline run and a review before publication,
+  and an edit stays on the author's word (`D-SKL-035`). So the low-cost answer
+  and the right one coincide here. That is the coincidence `D-SKL-052`'s fourth
+  **Wrong if** watches for, and this entry records it rather than uses it.
 - **Where the boundary runs.** Inside: what the installation answers and which
   site matched. Also the log that is empty because nothing threw, and the site
   configuration of an installation that runs. Also inside: the takeover of one
   somebody else built, the dump, the schema behind it, the password nobody has.
   Outside, unchanged: the hosting, the deployment and the backups. Also outside:
-  the major upgrade, which `installation-upgrade` already carries a checklist
-  for. That is a project undertaking rather than a verb of the installation
-  somebody develops in.
+  the major upgrade, which `installation-upgrade` already has a checklist for.
+  That is a project undertaking rather than a verb of the installation somebody
+  develops in.
 - **`074606` folds into this card and its own goes.** It asks whether the domain
   has an owner, which is the question decided above, and two cards would each
-  carry half of one gap (`R-FBK-014`). `D-SKL-056` kept it so that a rewrite
+  have half of one gap (`R-FBK-014`). `D-SKL-056` kept it so that a rewrite
   would not hide the question; this card answers it. Its **Prove it** half rides
   along rather than stays behind. An empty log that separates a deliberate
   status code from an uncaught exception is the first step of the diagnosis the
-  section owns.
+  section covers.
 - **The hand-off the feedback asks for mostly stops to be one.** It wants an
   explicit hand-over at the end of `typo3-development-installation` into the
   operational verbs and into `typo3-extension-conformance` for a first-boot
@@ -127,9 +127,8 @@ gives half of it away in its closing sentence.
 - The section lands and a session whose installation answers still finds nothing
   past "the site answered". Then the domain wanted a file of its own, and a
   budget decided a boundary the work should have decided.
-- Sessions stop to read `typo3-development-installation` whole once it carries
-  both halves. That is `D-SKL-052`'s first **Wrong if** in the file this entry
-  grows.
+- Sessions stop to read `typo3-development-installation` whole once it has both
+  halves. That is `D-SKL-052`'s first **Wrong if** in the file this entry grows.
 - The listing turns out not to bind, with a client with more room, or a trim
   that frees a description. The domain then splits cleanly in two. This entry
   would have read a wall as a boundary.
@@ -139,7 +138,7 @@ gives half of it away in its closing sentence.
 The section landed as **The installation that already answers**, and the fork
 above it names the shape that enters there. The description was not touched: it
 already offered to boot and repair, and the characters the listing has left
-would not have paid for more. Two things it does not carry, because nothing here
+would not have paid for more. Two things it does not have, because nothing here
 answers them yet. What a request that matched a site and then answered not-found
 means, and what form one crossing takes beyond its name. The second **Wrong if**
 is what a session that arrives with an installation that runs will answer, and

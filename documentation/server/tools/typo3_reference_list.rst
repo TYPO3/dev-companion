@@ -39,7 +39,7 @@ Answers with
 .. code-block:: yaml
 
     # The TYPO3 major the list is for, stated by the caller or read from the
-    # installation. Null means every covered version is in it and each entry carries
+    # installation. Null means every covered version is in it and each entry states
     # its own range.
     targetVersion: integer or null
     # How many worked examples exist on the version asked about.
@@ -74,7 +74,7 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
 Answered
@@ -83,7 +83,7 @@ Answered
 Derived by ``bin/cli tools:index``, and ``bin/cli tools:check`` checks it, the
 same as everything above this heading. This tool reads nothing an installation
 contains. What reaches its answer is the bundled knowledge and which TYPO3
-major the caller is on. So what comes back stands in a file rather than in a
+major the caller is on. So what comes back is in a file rather than in a
 recording from one machine's checkout. Answered against the core checkout this
 repository writes below .fixtures/, which declares TYPO3 14.3.0.
 
@@ -106,7 +106,7 @@ Called with:
             Paths are relative to a core checkout. Where none is at hand, they are also the paths in github.com/TYPO3/typo3 on the matching branch.
 
             - typo3/sysext/theme_camino — TYPO3 v14 and newer
-              A sitepackage worked out in full: one template root with Pages/, Content/ and ContentPreviews/, a site set carrying its TypoScript, page TSconfig, settings and labels, backend layouts, and its content elements registered as record types of tt_content.
+              A sitepackage worked out in full: one template root with Pages/, Content/ and ContentPreviews/, a site set with its TypoScript, page TSconfig, settings and labels, backend layouts, and its content elements registered as record types of tt_content.
               Read it, do not depend on it: it is the theme of one release line and is announced to move out of the core into a repository of its own.
               In an installation: vendor/typo3/theme-camino/, below the same path with the typo3/sysext/<key>/ prefix removed.
               Conventions: typo3_hint_lookup id="sitepackage-layout"
@@ -146,7 +146,7 @@ Called with:
                         "id": "sitepackage",
                         "path": "typo3/sysext/theme_camino",
                         "package": "typo3/theme-camino",
-                        "reference": "A sitepackage worked out in full: one template root with Pages/, Content/ and ContentPreviews/, a site set carrying its TypoScript, page TSconfig, settings and labels, backend layouts, and its content elements registered as record types of tt_content.",
+                        "reference": "A sitepackage worked out in full: one template root with Pages/, Content/ and ContentPreviews/, a site set with its TypoScript, page TSconfig, settings and labels, backend layouts, and its content elements registered as record types of tt_content.",
                         "caveat": "Read it, do not depend on it: it is the theme of one release line and is announced to move out of the core into a repository of its own.",
                         "hint": "sitepackage-layout",
                         "since": 14,

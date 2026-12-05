@@ -43,7 +43,7 @@ final class BackendCssTest extends TestCase
     }
 
     /**
-     * The honest answer for a modifier that carries no position to get wrong.
+     * The honest answer for a modifier that has no position to get wrong.
      * Saying `on` here would be a guess: nothing in the stylesheet writes the
      * two names together, and the derivation states what it read.
      */
@@ -131,11 +131,11 @@ final class BackendCssTest extends TestCase
     }
 
     #[Test]
-    public function aClassTheStylesheetNeverWritesIsNotCarried(): void
+    public function aClassTheStylesheetNeverWritesIsNotContained(): void
     {
         $css = new BackendCss('.table{width:100%}');
 
-        self::assertFalse($css->carries('table-fit'));
-        self::assertTrue($css->carries('table'));
+        self::assertFalse($css->contains('table-fit'));
+        self::assertTrue($css->contains('table'));
     }
 }

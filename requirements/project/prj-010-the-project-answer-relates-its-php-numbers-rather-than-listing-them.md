@@ -37,7 +37,7 @@ nothing is wrong looks the same as one nothing computed.
 A floor is a floor and not a range. The comparison takes only the lowest version
 each constraint admits. So an environment above what a constraint's own upper
 bound allows reads like one inside it. A form the reader will not claim to read
-costs the whole statement rather than buys a wrong one.
+costs the whole statement rather than yields a wrong one.
 
 ## From
 

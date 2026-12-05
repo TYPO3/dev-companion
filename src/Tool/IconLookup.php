@@ -70,7 +70,7 @@ final class IconLookup extends ReadOnlyTool
             'type' => 'object',
             'properties' => [
                 'query' => ['type' => 'string', 'description' => 'Identifier, identifier fragment, or concept, for example "actions-open", "delete", or "warning". Omit to list the categories and concept words.'],
-                'identifiers' => ['type' => 'array', 'items' => ['type' => 'string'], 'default' => [], 'description' => 'Complete identifiers to check in one call, for example ["actions-open", "actions-cog"]. Each gets registered or not as its own answer, with no rank behind the ones that are. That is what to pass when you already read the identifiers out of a template and only need them confirmed. A miss still carries suggestions.'],
+                'identifiers' => ['type' => 'array', 'items' => ['type' => 'string'], 'default' => [], 'description' => 'Complete identifiers to check in one call, for example ["actions-open", "actions-cog"]. Each gets registered or not as its own answer, with no rank behind the ones that are. That is what to pass when you already read the identifiers out of a template and only need them confirmed. A miss still returns suggestions.'],
                 'limit' => ['type' => 'integer', 'minimum' => 1, 'maximum' => 100, 'default' => 40, 'description' => 'Maximum number of identifiers to return.'],
             ],
         ];
@@ -100,12 +100,12 @@ final class IconLookup extends ReadOnlyTool
                 'aliasOf' => Schema::nullableString('The identifier this one is an alias of.'),
                 'source' => Schema::string('Where it is registered. Empty where it is not.'),
                 'usedBy' => Schema::listOf(Schema::string(), 'What this identifier is already the icon of in this installation, as "tt_content.CType=<value>". Registered says the identifier resolves; this says whose picture it is, which is the question a caller who borrows one asks. Empty means nothing binds it here — or that the installation did not answer, which answeredBy is what says.'),
-                'suggestions' => Schema::listOf(Schema::string(), 'Related identifiers, for a miss only. A registered identifier carries none, because its neighbours are not an answer to it.'),
+                'suggestions' => Schema::listOf(Schema::string(), 'Related identifiers, for a miss only. A registered identifier gets none, because its neighbours are not an answer to it.'),
             ], ['identifier', 'registered', 'category', 'aliasOf', 'source', 'usedBy', 'suggestions']), 'One entry per identifier passed in, in that order. Returned when the call passed identifiers.'),
-            'terms' => Schema::termCounts('What each word of the query reached on its own. So a list that matched on one of them does not read as an answer to all of them. Zero is a word no registered identifier carries. A concept word that maps to no shape reaches nothing here even where the icon exists under another name. Answered for a concept query, and empty for an identifier validation and where the call passed no query.'),
+            'terms' => Schema::termCounts('What each word of the query reached on its own. So a list that matched on one of them does not read as an answer to all of them. Zero is a word no registered identifier contains. A concept word that maps to no shape reaches nothing here even where the icon exists under another name. Answered for a concept query, and empty for an identifier validation and where the call passed no query.'),
             'categories' => Schema::listOf(Schema::string(), 'Returned when the call passed no query.'),
             'concepts' => Schema::listOf(Schema::string(), 'Concept words that map to a shape. Returned when the call passed no query.'),
-            'scope' => Schema::string('Where these identifiers work: the backend registry, not the frontend render. Carried by every answered lookup.'),
+            'scope' => Schema::string('Where these identifiers work: the backend registry, not the frontend render. Every answered lookup returns it.'),
         ], ['query', 'matchCount', 'suggestionCount', 'exactMatch', 'answeredBy', 'icons'], ['query']);
     }
 
@@ -115,7 +115,7 @@ final class IconLookup extends ReadOnlyTool
         $limit = (int) ($args['limit'] ?? 40);
         $scope = self::SCOPE;
         // Where the registry did not come from the booted installation, the
-        // scope sentence says so. Every answered path below carries that
+        // scope sentence says so. Every answered path below returns that
         // sentence, and a line of its own is one a caller who reads the matches
         // would skip.
         $limitation = Icons::limitation();
@@ -282,7 +282,7 @@ final class IconLookup extends ReadOnlyTool
         if ($absent !== []) {
             $lines[] = '';
             $lines[] = sprintf(
-                'No registered identifier carries %s, so the list above answers the rest of the query alone.',
+                'No registered identifier contains %s, so the list above answers the rest of the query alone.',
                 implode(' or ', array_map(static fn(string $term): string => '"' . $term . '"', $absent)),
             );
         }
@@ -345,7 +345,7 @@ final class IconLookup extends ReadOnlyTool
      * Ranks the registered identifiers against a query.
      *
      * A concept only contributes a term the identifier's own name did not
-     * already carry. So a vague identifier cannot outrank a precise one on the
+     * already contain. So a vague identifier cannot outrank a precise one on the
      * same word twice.
      *
      * @param array<string, array<int, string>> $concepts

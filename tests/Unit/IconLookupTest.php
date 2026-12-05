@@ -99,7 +99,7 @@ final class IconLookupTest extends TestCase
             ],
             $partly->data['terms'],
         );
-        self::assertStringContainsString('No registered identifier carries "paw" or "pet"', $partly->text);
+        self::assertStringContainsString('No registered identifier contains "paw" or "pet"', $partly->text);
 
         // A miss says it too: the words are the whole of what there was to say.
         $nothing = Registry::call('typo3_icon_lookup', ['query' => 'paw pet']);
@@ -109,7 +109,7 @@ final class IconLookupTest extends TestCase
             $nothing->data['terms'],
         );
 
-        // An identifier validation is a different question and carries none.
+        // An identifier validation is a different question and has none.
         self::assertSame([], Registry::call('typo3_icon_lookup', ['query' => 'actions-open'])->data['terms']);
     }
 
@@ -171,7 +171,7 @@ final class IconLookupTest extends TestCase
     public function onlyTheIdentifierThatMissedIsOfferedNeighbours(): void
     {
         // Neighbours of a correct identifier are noise; neighbours of a wrong
-        // one are the next step. One reported answer carried 22 of them behind
+        // one are the next step. One reported answer had 22 of them behind
         // a name that was already right.
         Instance::discoverFrom($this->installationWithItsOwnIcon());
 

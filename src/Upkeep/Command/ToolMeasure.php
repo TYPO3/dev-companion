@@ -14,9 +14,9 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  * What one answer of each tool costs the caller who asked for it, and what
  * each tool's definition costs before any call.
  *
- * A session pays one context per call and what comes back is nearly free per
+ * A session spends one context per call and what comes back is nearly free per
  * token. Until it is not, and nothing here said which tool was the one that
- * paid. Three sessions reported the same thing from three sides and none of
+ * cost it. Three sessions reported the same thing from three sides and none of
  * them was a number for the whole surface. So a trim started at whichever tool
  * somebody had noticed rather than at the top of a list.
  *
@@ -47,7 +47,7 @@ final class ToolMeasure
         $declared = array_sum(array_column($measured, 'declared'));
         $schema = array_sum(array_column($measured, 'outputSchema'));
 
-        Voice::heading($output, 'Definitions, as tools/list carries them');
+        Voice::heading($output, 'Definitions, as tools/list returns them');
         foreach ($measured as $tool) {
             $output->writeln(sprintf(
                 '%7s  %s %s declared, %s output schema',

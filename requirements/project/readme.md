@@ -1,4 +1,4 @@
-# Project — the repository the caller is standing in
+# Project — the repository the caller works in
 
 What the files of a project and its extensions answer, without a console and without a database, so it still answers on a fresh clone.
 

@@ -20,7 +20,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  *
  * `tools:measure` counts bytes and says nothing about which half reaches the
  * model. This runs `claude -p` three times through `tools:proxy` and reads
- * the trace: what the `tool_result` block carried, and what the request
+ * the trace: what the `tool_result` block contained, and what the request
  * after it cost above the request before it. So the number is the model's
  * own count, for the one client whose trace says both — `D-EVI-011`.
  *
@@ -118,8 +118,8 @@ final class ToolTokens
         }
         Voice::note(
             $output,
-            'A cost is one request above the one before it, with thinking off. The result carries the '
-            . 'tool_result block and the tool_use that asked for it. The definition carries what the client '
+            'A cost is one request above the one before it, with thinking off. The result contains the '
+            . 'tool_result block and the tool_use that asked for it. The definition contains what the client '
             . 'loaded on demand and the search that found it. The traces are below ' . $directory . '.'
         );
 
@@ -136,7 +136,7 @@ final class ToolTokens
      * the input of the request after that block, less the input of the
      * request that asked for the call. A request's input is its three counts
      * together, because what the cache serves is still in front of the model.
-     * The difference carries the block and the `tool_use` that asked for it,
+     * The difference contains the block and the `tool_use` that asked for it,
      * which is a few dozen tokens, since the run thinks nothing. `definition`
      * is the same difference one request earlier: what the tool's definition
      * cost once the client loaded it, where the client loads a tool on demand.

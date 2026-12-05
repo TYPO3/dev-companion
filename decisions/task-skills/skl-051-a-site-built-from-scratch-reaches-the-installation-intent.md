@@ -15,7 +15,7 @@ coveredBy:
 **The words a brief names the installation with reach `installation-setup`, and
 not only the verb that sets one up.** A site asked for from scratch matches it,
 and the installation named as a unit of the work matches it weakly. Nothing in
-`src/` changed: a brief carries as many intents as it recognizes and always did.
+`src/` changed: a brief has as many intents as it recognizes and always did.
 
 The six strong needles were five verb phrases and `fresh installation`. So a
 compound brief whose first unit is a development installation matched none of
@@ -28,7 +28,7 @@ them.
   one intent — `content-element`, strong — and one skill,
   `typo3-content-element-development`. `installation-setup` was not named at
   all.
-- **One intent was never all the answer can carry.** `TaskGuide::answer()`
+- **One intent was never all the answer can have.** `TaskGuide::answer()`
   returns every detected intent and `TaskIntents::skills()` collects the skill
   of each confirmed one. Measured on the same day, the guide recognized the
   brief for `labels` as `labels` and `backend-ui` together, both strong.
@@ -73,7 +73,7 @@ them.
 - **That a site asked for from scratch always begins with an installation to
   make.** Nothing measured says how often a caller writes the phrase about a
   site that is already up.
-- **That the nineteen briefs stand in for what a caller writes.** They are this
+- **That the nineteen briefs replace what a caller writes.** They are this
   repository's own sentences, one per intent. The forty-two that somebody wrote
   to describe a task rather than to guard one are the scenario prompts.
 
@@ -82,8 +82,8 @@ them.
 - A brief about work inside a site that already exists says "site from scratch".
   It lands in the installation workflow, with its checklist stated as fact.
 - A compound brief matches only the weak `development installation`, and the
-  session reads "Possibly also" as an aside. A weak match carries no skill, and
-  the route is what the feedback said was the gap.
+  session reads "Possibly also" as an aside. A weak match has no skill, and the
+  route is what the feedback said was the gap.
 - A session given the corrected brief still activates
   `typo3-development-installation` by hand, or does not activate it at all. Then
   the route was not the gap.

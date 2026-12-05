@@ -72,7 +72,7 @@ whether you can copy your version of that file whole.
 - **The file is identical on both bases.** Your copy overwrites nothing of the
   author's, so you can take it whole. Establish that by a comparison of the two
   bases on that path. A read of the file alone does not show it.
-- **The two bases differ on it.** Your version carries whatever moved on your
+- **The two bases differ on it.** Your version contains whatever moved on your
   base as well as your own work. If you take it whole, you silently undo the
   author's side. Move your own hunks instead, and the rule above decides each of
   them.

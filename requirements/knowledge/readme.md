@@ -6,12 +6,12 @@ takes. A subject nobody can phrase their way to is a subject the server does not
 See [the requirements readme](../readme.md) for how a session writes an entry and when it adds one.
 
 - [`R-KNW-001`][R-KNW-001] — Upgrade wizards and DataProcessors have hints of their own
-- [`R-KNW-002`][R-KNW-002] — A hint carries the words its subject is asked about in
+- [`R-KNW-002`][R-KNW-002] — A hint contains the words its subject is asked about in
 - [`R-KNW-003`][R-KNW-003] — A hint says how a subsystem is used
 - [`R-KNW-004`][R-KNW-004] — An authoring answer points at the reading side
 - [`R-KNW-005`][R-KNW-005] — Where a mechanism fails silently, the hint names the failure
 - [`R-KNW-006`][R-KNW-006] — Where the core ships the example, the answer names it
-- [`R-KNW-007`][R-KNW-007] — A hint that ends in an instruction carries its steps
+- [`R-KNW-007`][R-KNW-007] — A hint that ends in an instruction states its steps
 - [`R-KNW-008`][R-KNW-008] — Putting own records on a page is covered as one subject
 - [`R-KNW-009`][R-KNW-009] — Registering something so the core finds it is covered
 - [`R-KNW-010`][R-KNW-010] — An answer says which half of TYPO3 it is for
@@ -21,7 +21,7 @@ See [the requirements readme](../readme.md) for how a session writes an entry an
 - [`R-KNW-014`][R-KNW-014] — A file list covers the one on its way out
 - [`R-KNW-015`][R-KNW-015] — Building the test harness is covered as its own subject
 - [`R-KNW-016`][R-KNW-016] — The test kind that needs a browser is covered
-- [`R-KNW-017`][R-KNW-017] — A convention read off the core carries its condition
+- [`R-KNW-017`][R-KNW-017] — A convention read off the core states its condition
 - [`R-KNW-018`][R-KNW-018] — Where an artifact can be verified is part of the answer
 - [`R-KNW-019`][R-KNW-019] — The core's own worked examples are indexed
 - [`R-KNW-020`][R-KNW-020] — The repository around the extension is a subject of its own
@@ -29,14 +29,14 @@ See [the requirements readme](../readme.md) for how a session writes an entry an
 - [`R-KNW-022`][R-KNW-022] — A hint is a candidate for the question it is asked from
 - [`R-KNW-023`][R-KNW-023] — No prose document dates a statement in its sentence
 - [`R-KNW-024`][R-KNW-024] — A check is offered only where the command exists
-- [`R-KNW-025`][R-KNW-025] — The two site-local settings sources carry their precedence
-- [`R-KNW-026`][R-KNW-026] — A routed argument carries its cache-hash boundary
+- [`R-KNW-025`][R-KNW-025] — The two site-local settings sources state their precedence
+- [`R-KNW-026`][R-KNW-026] — A routed argument states its cache-hash boundary
 - [`R-KNW-027`][R-KNW-027] — EXT:form is covered as a subsystem
 - [`R-KNW-028`][R-KNW-028] — A surviving hook is named by the subsystem that calls it
 - [`R-KNW-029`][R-KNW-029] — A core-only convention points at its project counterpart
 - [`R-KNW-030`][R-KNW-030] — A non-English site reaches its label-language setup
 - [`R-KNW-031`][R-KNW-031] — A persisted alias is answered in both directions
-- [`R-KNW-032`][R-KNW-032] — Project configuration states who owns which file
+- [`R-KNW-032`][R-KNW-032] — Project configuration states who controls which file
 - [`R-KNW-033`][R-KNW-033] — A new label names its source language
 - [`R-KNW-034`][R-KNW-034] — Configuration is placed by the reach of its value
 - [`R-KNW-035`][R-KNW-035] — Backend-module guidance continues past registration
@@ -55,8 +55,8 @@ See [the requirements readme](../readme.md) for how a session writes an entry an
 - [`R-KNW-048`][R-KNW-048] — Which processor claims a file is answered
 - [`R-KNW-049`][R-KNW-049] — A check that can pass without reading anything says so
 - [`R-KNW-050`][R-KNW-050] — A preview answer names what the preview draws from
-- [`R-KNW-051`][R-KNW-051] — A changelog question is told which type the change owes
-- [`R-KNW-052`][R-KNW-052] — The suite answer names the install a fresh checkout owes
+- [`R-KNW-051`][R-KNW-051] — A changelog question is told which type the change needs
+- [`R-KNW-052`][R-KNW-052] — The suite answer names the install a fresh checkout needs
 - [`R-KNW-053`][R-KNW-053] — The per-class database answer says what survives the run
 - [`R-KNW-054`][R-KNW-054] — Where FAL stops in the image pipeline is answered
 - [`R-KNW-055`][R-KNW-055] — A rendered-output change is told where the expectations hide
@@ -78,17 +78,17 @@ See [the requirements readme](../readme.md) for how a session writes an entry an
 - [`R-KNW-071`][R-KNW-071] — A clone is told when DDEV writes additional.php
 - [`R-KNW-072`][R-KNW-072] — Which interpreter a covered version needs is answerable before anything is installed
 - [`R-KNW-073`][R-KNW-073] — A step that reads from a cache says what invalidates it
-- [`R-KNW-074`][R-KNW-074] — A prescribed command whose success is unconditional carries its discriminator
+- [`R-KNW-074`][R-KNW-074] — A prescribed command whose success is unconditional states its discriminator
 - [`R-KNW-075`][R-KNW-075] — A change to the core commit trailer rule is the maintainer's
 - [`R-KNW-076`][R-KNW-076] — The two routes out of a generated additional.php are given in order
 
 [R-KNW-001]: knw-001-upgrade-wizards-and-dataprocessors-have-hints-of-their-own.md
-[R-KNW-002]: knw-002-a-hint-carries-the-words-its-subject-is-asked-about-in.md
+[R-KNW-002]: knw-002-a-hint-contains-the-words-its-subject-is-asked-about-in.md
 [R-KNW-003]: knw-003-a-hint-says-how-a-subsystem-is-used.md
 [R-KNW-004]: knw-004-an-authoring-answer-points-at-the-reading-side.md
 [R-KNW-005]: knw-005-where-a-mechanism-fails-silently-the-hint-names-the-failure.md
 [R-KNW-006]: knw-006-where-the-core-ships-the-example-the-answer-names-it.md
-[R-KNW-007]: knw-007-a-hint-that-ends-in-an-instruction-carries-its-steps.md
+[R-KNW-007]: knw-007-a-hint-that-ends-in-an-instruction-states-its-steps.md
 [R-KNW-008]: knw-008-putting-own-records-on-a-page-is-covered-as-one-subject.md
 [R-KNW-009]: knw-009-registering-something-so-the-core-finds-it-is-covered.md
 [R-KNW-010]: knw-010-an-answer-says-which-half-of-typo3-it-is-for.md
@@ -98,7 +98,7 @@ See [the requirements readme](../readme.md) for how a session writes an entry an
 [R-KNW-014]: knw-014-a-file-list-covers-the-one-on-its-way-out.md
 [R-KNW-015]: knw-015-building-the-test-harness-is-covered-as-its-own-subject.md
 [R-KNW-016]: knw-016-the-test-kind-that-needs-a-browser-is-covered.md
-[R-KNW-017]: knw-017-a-convention-read-off-the-core-carries-its-condition.md
+[R-KNW-017]: knw-017-a-convention-read-off-the-core-states-its-condition.md
 [R-KNW-018]: knw-018-where-an-artifact-can-be-verified-is-part-of-the-answer.md
 [R-KNW-019]: knw-019-the-cores-own-worked-examples-are-indexed.md
 [R-KNW-020]: knw-020-the-repository-around-the-extension-is-a-subject-of-its-own.md
@@ -106,14 +106,14 @@ See [the requirements readme](../readme.md) for how a session writes an entry an
 [R-KNW-022]: knw-022-a-hint-is-a-candidate-for-the-question-it-is-asked-from.md
 [R-KNW-023]: knw-023-no-prose-document-dates-a-statement-in-its-sentence.md
 [R-KNW-024]: knw-024-a-check-is-offered-only-where-the-command-exists.md
-[R-KNW-025]: knw-025-the-two-site-local-settings-sources-carry-their-precedence.md
-[R-KNW-026]: knw-026-a-routed-argument-carries-its-cache-hash-boundary.md
+[R-KNW-025]: knw-025-the-two-site-local-settings-sources-state-their-precedence.md
+[R-KNW-026]: knw-026-a-routed-argument-states-its-cache-hash-boundary.md
 [R-KNW-027]: knw-027-ext-form-is-covered-as-a-subsystem.md
 [R-KNW-028]: knw-028-a-surviving-hook-is-named-by-the-subsystem-that-calls-it.md
 [R-KNW-029]: knw-029-a-core-only-convention-points-at-its-project-counterpart.md
 [R-KNW-030]: knw-030-a-non-english-site-reaches-its-label-language-setup.md
 [R-KNW-031]: knw-031-a-persisted-alias-is-answered-in-both-directions.md
-[R-KNW-032]: knw-032-project-configuration-states-who-owns-which-file.md
+[R-KNW-032]: knw-032-project-configuration-states-who-controls-which-file.md
 [R-KNW-033]: knw-033-a-new-label-names-its-source-language.md
 [R-KNW-034]: knw-034-configuration-is-placed-by-the-reach-of-its-value.md
 [R-KNW-035]: knw-035-backend-module-guidance-continues-past-registration.md
@@ -132,8 +132,8 @@ See [the requirements readme](../readme.md) for how a session writes an entry an
 [R-KNW-048]: knw-048-which-processor-claims-a-file-is-answered.md
 [R-KNW-049]: knw-049-a-check-that-can-pass-without-reading-anything-says-so.md
 [R-KNW-050]: knw-050-a-preview-answer-names-what-the-preview-draws-from.md
-[R-KNW-051]: knw-051-a-changelog-question-is-told-which-type-the-change-owes.md
-[R-KNW-052]: knw-052-the-suite-answer-names-the-install-a-fresh-checkout-owes.md
+[R-KNW-051]: knw-051-a-changelog-question-is-told-which-type-the-change-needs.md
+[R-KNW-052]: knw-052-the-suite-answer-names-the-install-a-fresh-checkout-needs.md
 [R-KNW-053]: knw-053-the-per-class-database-answer-says-what-survives-the-run.md
 [R-KNW-054]: knw-054-where-fal-stops-in-the-image-pipeline-is-answered.md
 [R-KNW-055]: knw-055-a-rendered-output-change-is-told-where-the-expectations-hide.md
@@ -155,6 +155,6 @@ See [the requirements readme](../readme.md) for how a session writes an entry an
 [R-KNW-071]: knw-071-a-clone-is-told-when-ddev-writes-additional-php.md
 [R-KNW-072]: knw-072-which-interpreter-a-covered-version-needs-is-answerable-before-anything-is-installed.md
 [R-KNW-073]: knw-073-a-step-that-reads-from-a-cache-says-what-invalidates-it.md
-[R-KNW-074]: knw-074-a-prescribed-command-whose-success-is-unconditional-carries-its-discriminator.md
+[R-KNW-074]: knw-074-a-prescribed-command-whose-success-is-unconditional-states-its-discriminator.md
 [R-KNW-075]: knw-075-a-change-to-the-core-commit-trailer-rule-is-the-maintainers.md
 [R-KNW-076]: knw-076-the-two-routes-out-of-a-generated-additional-php-are-given-in-order.md

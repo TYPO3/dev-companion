@@ -34,9 +34,9 @@ final class VersionCheck
     /**
      * What the hints about typo3/testing-framework rest on, per file of the
      * package. So a release that changes one of them fails here rather than
-     * ages quietly into a wrong answer (`D-KNW-106`). Existence carries the
+     * ages quietly into a wrong answer (`D-KNW-106`). Existence checks the
      * statement that the four boilerplate files are there to copy. Each needle
-     * carries one sentence of `project-extension-tests`, named beside it, and
+     * checks one sentence of `project-extension-tests`, named beside it, and
      * what no needle covers is untested.
      *
      * @var array<string, array<int, string>>
@@ -122,7 +122,7 @@ final class VersionCheck
             }
         }
 
-        return Voice::verdict($output, $problems, 'Every branch pins one Fluid engine major, so the TYPO3 major still carries it.', Voice::count($problems, 'branch', 'branches') . ' no longer pin one Fluid engine major — D-VER-003 says the engine needs a field of its own.');
+        return Voice::verdict($output, $problems, 'Every branch pins one Fluid engine major, so the TYPO3 major still names it.', Voice::count($problems, 'branch', 'branches') . ' no longer pin one Fluid engine major — D-VER-003 says the engine needs a field of its own.');
     }
 
     /**

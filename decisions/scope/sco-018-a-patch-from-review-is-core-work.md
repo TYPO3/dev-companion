@@ -13,8 +13,8 @@ coveredBy:
 is a change on review.typo3.org, because elsewhere it is a pull request.**
 
 The reading of the contract cases on 2026-11-27 found that `SKILL-13` reached
-the wrong skill. Its words carried no other core marker, and a session that is
-about to fetch a patch names no path yet.
+the wrong skill. Its words had no other core marker, and a session that is about
+to fetch a patch names no path yet.
 
 ## Evidence
 

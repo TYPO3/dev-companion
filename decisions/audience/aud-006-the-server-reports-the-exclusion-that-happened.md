@@ -25,11 +25,11 @@ described a capability the same server had just offered.
   `TYPO3_DEV_COMPANION_EXCLUDE_TOOLS=typo3_project_describe, typo3_icon_lookup`:
   25 tools offered, `typo3_project_describe` among them. The initialize
   instructions open "typo3_project_describe, typo3_icon_lookup are left out of
-  your tool list" at 1940 characters, and `excludedTools.names` carries both.
+  your tool list" at 1940 characters, and `excludedTools.names` has both.
   `TYPO3_DEV_COMPANION_EXCLUDE_TOOLS=typo3_feedback_record`: 26 tools offered,
   it among them. The instructions open "typo3_feedback_record is left out of
-  your tool list" at 1920 characters, and `excludedTools.names` carries it.
-  stderr says nothing, because that name is in the registry.
+  your tool list" at 1920 characters, and `excludedTools.names` has it. stderr
+  says nothing, because that name is in the registry.
 - [`R-ANS-013`](../../requirements/answers/ans-013-the-instructions-fit-what-a-client-keeps.md)
   caps the instructions at 2048 characters, and the exclusion prefix counts
   against it. So the false sentence displaced a true one that a client would

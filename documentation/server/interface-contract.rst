@@ -86,11 +86,11 @@ prevents it, and the draft already has the template for it. The draft can apply
 its rule for tool names to schemes too. Or it can fix an authority segment such
 as ``typo3://tca/…`` for the mandatory part.
 
-The tool prefix is the cheaper half. ``typo3.`` reads as a reservation of names
-that begin with ``typo3.``, with the dot. So it does not reach a tool named
-``typo3_rule_lookup``, and every tool here stays as it is. This interpretation
-rests on one sentence. The draft states the prefix once and gives no rule for
-the separator.
+The tool prefix is the half that costs less. ``typo3.`` reads as a reservation
+of names that begin with ``typo3.``, with the dot. So it does not reach a tool
+named ``typo3_rule_lookup``, and every tool here stays as it is. This
+interpretation rests on one sentence. The draft states the prefix once and gives
+no rule for the separator.
 
 The draft is also the first document to define what may present itself as the
 MCP surface of TYPO3. The package name meets the draft there. This package
@@ -103,7 +103,8 @@ What adoption would cost
 ------------------------
 
 * ``typo3://`` **reserved as a whole.** Both trees move to a scheme of this
-  server's own. That is a rename in ``ResourceHandler`` and ``Documents``, which contain the two prefixes. It is also a rename in every sentence that names the
+  server's own. That is a rename in ``ResourceHandler`` and ``Documents``, which
+  contain the two prefixes. It is also a rename in every sentence that names the
   URI, in ``Factory``, ``Installer``, ``Result\Schema`` and several tool
   schemas.
 
@@ -122,10 +123,10 @@ What adoption would cost
   ``composer.json`` has a name this package may not use. The published package
   then needs a rename, not a different declaration.
 
-The first three are cheap while nothing depends on the names of this server.
-Afterwards they are not cheap. That is why ``D-SCO-010`` changes nothing yet.
-There is nothing to rename against until somebody allocates a scheme, and a
-rename on a guess needs a second rename.
+The first three cost little while nothing depends on the names of this server.
+Afterwards they cost a lot. That is why ``D-SCO-010`` changes nothing yet. There
+is nothing to rename against until somebody allocates a scheme, and a rename on
+a guess needs a second rename.
 
 The fourth cost something from the day the package went to Packagist. Other lock
 files record a Packagist name.

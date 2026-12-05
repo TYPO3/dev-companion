@@ -24,12 +24,12 @@ a markdown resource to every host, whatever its shape.
   modelcontextprotocol.io/extensions/skills/overview and the stable
   specification in the ext-skills repository. A server that declares the
   extension implements `skills/list` and `skills/get` and serves the files
-  through `resources/read`. A list entry carries the URI of `SKILL.md`, every
-  front matter field unchanged, and a manifest with URI, SHA-256 and byte size
-  of each file. Both results carry `resultType`, `ttlMs` and `cacheScope`. A URI
-  that names no skill is `-32602`. The segment above `SKILL.md` equals `name`,
-  and relative links resolve against it. `skill://` is a SHOULD and another
-  scheme a MAY. A host must not identify a skill by the scheme alone.
+  through `resources/read`. A list entry has the URI of `SKILL.md`, every front
+  matter field unchanged, and a manifest with URI, SHA-256 and byte size of each
+  file. Both results have `resultType`, `ttlMs` and `cacheScope`. A URI that
+  names no skill is `-32602`. The segment above `SKILL.md` equals `name`, and
+  relative links resolve against it. `skill://` is a SHOULD and another scheme a
+  MAY. A host must not identify a skill by the scheme alone.
 - **What was already true.** A skill is a directory with `SKILL.md` and
   `references/`. Every `name` equals its directory. The body is served at a URI
   that ends in `/SKILL.md`, so its links resolve onto the reference template,
@@ -42,21 +42,20 @@ a markdown resource to every host, whatever its shape.
   `Builder::enableExtension()` takes an `ExtensionInterface` with its messages
   and handlers, and ships one extension, `McpApps`. Its 2026 codec stamps
   `ttlMs` and `cacheScope` on its own methods alone, so a method an extension
-  adds carries them itself. The stdio transport negotiates up to `2025-11-25`,
-  and the declaration goes out in the `initialize` capabilities on every
-  revision.
+  adds has them itself. The stdio transport negotiates up to `2025-11-25`, and
+  the declaration goes out in the `initialize` capabilities on every revision.
 
 ## Decided
 
 - **The scheme stays `typo3://`.** Every prose answer, two tool descriptions and
   every published skill body name it, and `D-SCO-010` compares it with the draft
   contract. The declaration is what makes the resources skills, so the scheme
-  buys nothing.
+  gains nothing.
 - **The manifest is computed from the bytes a read returns**, in
   `Skills::manifest()`. `references/base.md` is a file in no skill directory
   here, `D-SKL-001`, so a hash of the directory would list a file the read
   serves from elsewhere.
-- **`SkillsResult` carries `resultType`, `ttlMs` and `cacheScope` on every
+- **`SkillsResult` has `resultType`, `ttlMs` and `cacheScope` on every
   revision.** The scope is public, since what is listed is the same file for
   every client. The ttl is the specification's own example.
 - **`directoryRead` stays at its default.** The manifest is complete, so a host

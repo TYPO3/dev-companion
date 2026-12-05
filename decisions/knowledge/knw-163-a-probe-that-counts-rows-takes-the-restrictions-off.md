@@ -16,7 +16,7 @@ the gap.**
 
 - `feedback/archive/2026-10-05-094211-a-probe-that-counts-rows-misses-disabled-rows.md`.
   A functional probe counted password hashes and missed the two demo `be_users`,
-  which carry `disable=1`.
+  which have `disable=1`.
 - Read in `.checkouts/` on 2026-10-05. `QueryBuilder` takes the
   `DefaultRestrictionContainer` when nobody passes one, on `main`, `13.4` and
   `12.4`. That container contains the deleted, hidden, start time and end time

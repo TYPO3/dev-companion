@@ -10,7 +10,7 @@ with the same line of another audit. The form has these rules:
 
 - A head field contains its value alone. An explanation beside it goes into a
   finding or under **Open**.
-- A finding carries every field, in the order the skeleton gives.
+- A finding has every field, in the order the skeleton gives.
 - An entry under **Checked and correct**, **Open** and **Dropped** is one line:
   the claim, an em dash and its source. A bold label, a colon or a second
   sentence breaks the line.
@@ -20,11 +20,10 @@ with the same line of another audit. The form has these rules:
   as the trace records it. A surface whose lookup the trace lacks is
   `unassessed`, whatever you read.
 - A **Rule** line ends on the call that returned the rule, as the trace records
-  it. That is the tool and the id or query it took. A rule the brief carried
-  names `typo3_task_guide`, and a rule you read in the code names its
-  `<path>:<line>`. An id the brief or the skill names without its text is no
-  source yet. Fetch it with `typo3_hint_lookup` or `typo3_rule_lookup` and cite
-  that call.
+  it. That is the tool and the id or query it took. A rule from the brief names
+  `typo3_task_guide`, and a rule you read in the code names its `<path>:<line>`.
+  An id the brief or the skill names without its text is no source yet. Fetch it
+  with `typo3_hint_lookup` or `typo3_rule_lookup` and cite that call.
 - A `<path>:<line>` comes from a read of that one file. Output that prints
   several files numbers its own lines, and those are no file's lines.
 

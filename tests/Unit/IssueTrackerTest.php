@@ -43,7 +43,7 @@ final class IssueTrackerTest extends TestCase
         'createdOn' => '2024-10-23T08:42:11Z',
         'updatedOn' => '2026-11-14T18:22:49Z',
         'url' => 'https://forge.typo3.org/issues/105403',
-        'description' => 'Since 13.4 the URI carries a timestamp, as in #99203.',
+        'description' => 'Since 13.4 the URI has a timestamp, as in #99203.',
         'relations' => [['type' => 'relates', 'issue' => 105953]],
         'duplicates' => [],
         'duplicatedBy' => [101234],
@@ -71,7 +71,7 @@ final class IssueTrackerTest extends TestCase
     }
 
     #[Test]
-    public function anIssueReadFromForgerCarriesWhatTheTrackerAnswerCarries(): void
+    public function anIssueReadFromForgerHasWhatTheTrackerAnswerHas(): void
     {
         $tracker = new IssueTracker([new Forger(self::forger())]);
 

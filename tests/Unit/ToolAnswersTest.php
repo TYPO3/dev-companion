@@ -53,11 +53,11 @@ final class ToolAnswersTest extends TestCase
             }
         }
 
-        self::assertGreaterThan(0, $found, 'the recording carries no data at all');
+        self::assertGreaterThan(0, $found, 'the recording has no data at all');
     }
 
     /**
-     * Every call on a page carries its arguments and each answer it got.
+     * Every call on a page has its arguments and each answer it got.
      *
      * What this used to guard is gone with the markdown — `D-DOC-029`. Half of
      * these answers are documents themselves. In a fenced corpus an answer's
@@ -69,7 +69,7 @@ final class ToolAnswersTest extends TestCase
     #[Decision('D-DOC-007')]
     #[Decision('D-DOC-029')]
     #[Test]
-    public function everyCallOnAPageCarriesItsArgumentsAndItsAnswers(): void
+    public function everyCallOnAPageHasItsArgumentsAndItsAnswers(): void
     {
         foreach (self::recorded() as $name => $section) {
             $outside = self::outsideBlocks($section);
@@ -122,7 +122,7 @@ final class ToolAnswersTest extends TestCase
      */
     #[Decision('D-DOC-006')]
     #[Test]
-    public function theRecordingCarriesNobodysDirectoryLayout(): void
+    public function theRecordingHasNobodysDirectoryLayout(): void
     {
         $home = (string) getenv('HOME');
 
@@ -206,7 +206,7 @@ final class ToolAnswersTest extends TestCase
     public function everyRecordedPageSaysWhichDayItWasAnsweredOn(): void
     {
         // Every tool with a recorded answer and not a derived one. The derived
-        // half carries the same heading and says `tools:check` checks it. A day
+        // half has the same heading and says `tools:check` checks it. A day
         // on one of those pages would ask for a record nothing records.
         $recorded = array_diff(
             array_column(Registry::definitions(), 'name'),
@@ -217,7 +217,7 @@ final class ToolAnswersTest extends TestCase
 
         self::assertSame($recorded, array_keys(ToolAnswers::recordedOn()));
         foreach (ToolAnswers::recordedOn() as $name => $day) {
-            self::assertSame($day, date('Y-m-d', (int) strtotime($day)), $name . ' carries no day');
+            self::assertSame($day, date('Y-m-d', (int) strtotime($day)), $name . ' has no day');
         }
     }
 
@@ -287,7 +287,7 @@ final class ToolAnswersTest extends TestCase
     /**
      * The data half of every answer in a section, by the state it is under.
      *
-     * A state answered from two working directories carries two, and both are
+     * A state answered from two working directories has two, and both are
      * the same tool's. The key keeps them apart by the heading each sits under.
      *
      * @return array<string, string>
@@ -329,7 +329,7 @@ final class ToolAnswersTest extends TestCase
      *
      * This used to name the two in the assertion itself, which kept the list
      * and nothing else. A third tool that dropped out failed here, and the
-     * cheapest way to make it pass again was to add its name. The list is
+     * least costly way to make it pass again was to add its name. The list is
      * `ToolCalls::undriven()` now, so a green run here means a written reason.
      * The reason is what the tool's own page then states where a reader meets
      * the absence — `D-DOC-007`.
@@ -371,7 +371,7 @@ final class ToolAnswersTest extends TestCase
 
     /**
      * The code blocks of a section, by the rule a renderer reads them with. A
-     * directive owns every line indented past it, and a line at its own column
+     * directive covers every line indented past it, and a line at its own column
      * or left of it is where it ends.
      *
      * @return list<array{0: string, 1: string}>

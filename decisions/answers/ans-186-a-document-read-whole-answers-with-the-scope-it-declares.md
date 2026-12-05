@@ -19,9 +19,9 @@ declares, `any` included, and its output schema allows that value.**
   `any/testing/browser-check` at the step the skill names. The client rejected
   the answer: `scope` was `any`, and the schema allowed only the four scopes a
   path can fall in.
-- The answer for an unknown id carried `any` as well. So every `any/` page and
-  every miss broke the schema for a client that validates it. The contract test
-  drove the tool with a query alone and never read a page whole.
+- The answer for an unknown id had `any` as well. So every `any/` page and every
+  miss broke the schema for a client that validates it. The contract test drove
+  the tool with a query alone and never read a page whole.
 
 ## Decided
 

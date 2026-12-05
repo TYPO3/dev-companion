@@ -93,7 +93,7 @@ final class HintCoverage
   ', $never));
 
         // What D-KNW-001's second half asks for. `any` is the one domain no
-        // query has to earn, so a hint tagged with it is reachable from every
+        // query has to match, so a hint tagged with it is reachable from every
         // task there is. `D-KNW-033` took the share to nothing with a name for
         // the domains each of those hints is really asked from; what this
         // reports is whether it comes back, and the number to watch is the

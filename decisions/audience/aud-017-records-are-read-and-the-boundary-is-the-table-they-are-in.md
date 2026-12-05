@@ -13,7 +13,7 @@ coveredBy: []
 extension registers, and every other table stays with the installation.**
 
 `D-AUD-016` drew the line at the count on the same day, and the maintainer who
-drew it revoked it. A tool that only counts does not earn a tool of its own.
+drew it revoked it. A tool that only counts does not justify a tool of its own.
 
 ## Evidence
 
@@ -31,7 +31,7 @@ drew it revoked it. A tool that only counts does not earn a tool of its own.
   is new is the read over rows, run against the `E-SITE` 14.3 installation on
   2026-09-01. That is the grouped count, the filter on a string column, and the
   rows with the label resolved from the table's own `ctrl`.
-- Neither describe answer carries a row count and nobody asks either to. The
+- Neither describe answer has a row count and nobody asks either to. The
   maintainer settled that on 2026-09-01, and it is what put this work in a tool
   of its own.
 
@@ -72,24 +72,24 @@ drew it revoked it. A tool that only counts does not earn a tool of its own.
 
 ## Wrong if
 
-- A caller asks for a column the row does not carry and stops there, which is
-  the boundary drawn one notch too tight.
+- A caller asks for a column the row does not have and stops there, which is the
+  boundary drawn one notch too tight.
 - An answer of every row of a large table turns out to be unusable at that size.
   That would make zero a value to cap rather than to honour.
 - A caller wants a filter that equality cannot state, a range of dates, a null,
   a substring. The answer becomes "read it in the backend" often enough that
   callers go around the tool.
-- The label column carries something an installation would not want in an
+- The label column contains something an installation would not want in an
   answer. That is the case `D-AUD-016` drew its line to avoid and this entry
   accepts.
 
 ## Revoked on 2026-09-04
 
 The statement's second half stopped to describe this server. The tool reads
-`pages`, `tt_content` and every other table TCA describes now. What a row
-carries beside its fixed shape is the caller's to name.
+`pages`, `tt_content` and every other table TCA describes now. What a row has
+beside its fixed shape is the caller's to name.
 [`D-AUD-018`](aud-018-records-are-read-and-the-boundary-is-the-tca-the-installation-has.md)
-carries everything decided here that is still true.
+has everything decided here that is still true.
 
 What revoked it is `feedback/2026-09-04-053618`. A session decided a whole
 replacement layout from six `ddev mysql` queries over the two tables this entry

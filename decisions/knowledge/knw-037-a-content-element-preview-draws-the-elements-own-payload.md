@@ -12,7 +12,7 @@ coveredBy:
 **What a backend preview shows is the element's own payload. The corpus states
 it as the field kinds a preview draws from rather than as a summary.**
 
-[`D-KNW-025`](knw-025-what-a-backend-preview-owes-the-editor-is-a-subject-this-server-owns.md)
+[`D-KNW-025`](knw-025-what-a-backend-preview-must-give-the-editor-is-a-subject-this-server-covers.md)
 is the result, and this entry is what took its place. The exposure is now a
 statement that could go false rather than one that is absent.
 
@@ -55,9 +55,9 @@ statement that could go false rather than one that is absent.
   editor is what those parts do not already say", and this is the answer to it.
 - No `since`. The evidence is one major: `theme_camino` ships on 14 and main,
   and 13.4 has no `ContentPreviews/` anywhere in the core. But the rule is about
-  what the output owes the editor rather than about how to reach a field. The
-  access mechanics on the same hint carry their bounds already. Binding it would
-  withhold a design rule from the LTS because the core shipped its worked
+  what the output must give the editor rather than about how to reach a field.
+  The access mechanics on the same hint have their bounds already. Binding it
+  would withhold a design rule from the LTS because the core shipped its worked
   example late.
 - Not the feedback's own suggestion. "Group titles, counts, references" is the
   answer for the element that session was building; what landed is the five

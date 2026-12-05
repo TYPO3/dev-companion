@@ -33,7 +33,7 @@ final class ChangelogTest extends TestCase
         'Deprecation: #46770 - Deprecate LocalImageProcessor::getTemporaryImageWithText',
     ];
 
-    /** One whose stated title carries words its file name spells nowhere. */
+    /** One whose stated title has words its file name spells nowhere. */
     private const FEATURE_2 = ['13.0', 'Feature-2-ImagingRework', 'Feature: #2 - Rework of the graphical functions'];
 
     /**
@@ -56,8 +56,8 @@ final class ChangelogTest extends TestCase
     }
 
     /**
-     * The file name carries the class and the title stated inside the file
-     * carries the method. A scan over file names alone reaches neither —
+     * The file name has the class and the title stated inside the file
+     * has the method. A scan over file names alone reaches neither —
      * `D-ANS-041`.
      */
     #[Decision('D-ANS-030')]
@@ -81,20 +81,20 @@ final class ChangelogTest extends TestCase
     }
 
     /**
-     * The read costs 818 ms cold against the 48 ms the names cost. So it buys
+     * The read costs 818 ms cold against the 48 ms the names cost. So it gives
      * an answer where there was none, and the lookup spends it on no answer
      * there already is. What that gives up is the entry a hit leaves out —
      * `D-ANS-041`.
      */
     #[Decision('D-ANS-041')]
     #[Test]
-    public function theTitlesAreReadOnlyWhereTheFileNamesCarryNothing(): void
+    public function theTitlesAreReadOnlyWhereTheFileNamesHaveNothing(): void
     {
         $this->changelog([self::DEPRECATION_46770, self::FEATURE_2]);
 
         $result = Registry::call('typo3_changelog_lookup', ['query' => 'graphical functions']);
 
-        self::assertSame(1, $result->data['matchCount'], 'the entry whose name carries both words, and it alone');
+        self::assertSame(1, $result->data['matchCount'], 'the entry whose name has both words, and it alone');
         self::assertSame('46770', $result->data['entries'][0]['issue']);
     }
 

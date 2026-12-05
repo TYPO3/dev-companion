@@ -15,7 +15,7 @@ Prefix matches exist so a stem finds every form of its word. At three characters
 there is no form left to find, and it matches whatever starts with those
 letters. It compounds with
 [`R-ANS-007`](ans-007-the-discriminating-terms-of-a-query-decide-the-answer.md),
-which weighs a term by how few documents carry it. An accident that lands in
+which weighs a term by how few documents contain it. An accident that lands in
 exactly one document becomes the most discriminating term in the query and
 decides the answer. A pattern with punctuation, a path fragment, `.xlf`, `lll:`,
 keeps plain containment, because it is specific enough not to land by accident.

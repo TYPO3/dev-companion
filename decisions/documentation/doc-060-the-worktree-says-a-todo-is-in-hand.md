@@ -5,8 +5,8 @@ date: 2026-08-27
 status: open
 coveredBy:
   - CliTest::aWorktreeWithUncommittedWorkIsNotDropped
-  - CliTest::droppingAWorktreeDeletesABranchThatCarriedNothing
-  - CliTest::droppingAWorktreeKeepsABranchThatCarriesWork
+  - CliTest::droppingAWorktreeDeletesABranchThatHadNothing
+  - CliTest::droppingAWorktreeKeepsABranchThatHasWork
   - TodoTest::aTodoThatNamesAQuestionIsParkedWhereNobodyIsOfferedIt
   - TodoTest::aWorktreeOnNoTodosBranchHasNothing
   - TodoTest::whatIsInHandIsTheTodoAWorktreeStandsOn
@@ -17,7 +17,7 @@ coveredBy:
 **A todo is in progress when it has a worktree, and `todo/progress/` goes.**
 
 The card there is a third copy of a fact `git worktree list` and the branch name
-already carry.
+already have.
 
 ## Evidence
 
@@ -31,7 +31,7 @@ already carry.
 ## Decided
 
 - **The worktree is the marker.** `todo/progress/` goes, and with it the claim
-  commit that carried the cards onto `main`.
+  commit that moved the cards onto `main`.
 - **`todo/waiting/` stays.** It keeps the question that blocks the work, which
   no worktree has.
 - Rejected: a card for the state a worktree cannot show, at work, abandoned, or
@@ -42,12 +42,12 @@ already carry.
 
 - That in-progress state does not need to be visible away from the machine the
   worktrees are on. The claim commit on `main` is what made it visible today,
-  and its removal is what buys the single copy.
+  and its removal is what gives the single copy.
 - That a session on another machine never claims from this queue.
 
 ## Wrong if
 
 - A session that died leaves a worktree behind, and nothing tells it from one
-  under work. That is the state `todo/progress/` carried a date for.
+  under work. That is the state `todo/progress/` had a date for.
 - Somebody wants to see what is in hand from a clone or from GitHub, where no
   worktree of theirs exists.

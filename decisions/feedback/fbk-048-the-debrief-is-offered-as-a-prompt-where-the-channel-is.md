@@ -51,19 +51,18 @@ cannot tell that session from one that had nothing to report.
 - One text, read by the page and by the prompt. A second copy ages, and the copy
   that ages is the one somebody pastes.
 - Rejected: typo3_debrief_guide, which is the shape the feedback asked for. A
-  tool stands in the model's list from the first call, so the session under
-  report learns a debrief will come while it still works. That is the
-  contamination the page opens with. The id the feedback wants is the prompt's
-  name.
+  tool is in the model's list from the first call, so the session under report
+  learns a debrief will come while it still works. That is the contamination the
+  page opens with. The id the feedback wants is the prompt's name.
 - Rejected: the workflow skills that end with its name, the way they name
   `typo3_commit_message_guide`. A session reads a skill body at the start of a
-  task, so a last step arrives at step 0 and carries the same contamination. A
-  skill is also installed into somebody else's project, where the channel it
-  would point at is not offered.
+  task, so a last step arrives at step 0 and has the same contamination. A skill
+  is also installed into somebody else's project, where the channel it would
+  point at is not offered.
 - The sample bias the feedback names is an account of the corpus rather than a
   rule. So it goes to `documentation/records/judging.rst`, where a session reads
   the corpus before it walks the ladder.
-- What the prompt *says* is not decided here. `D-FBK-047` owns the list of
+- What the prompt *says* is not decided here. `D-FBK-047` covers the list of
   questions, and two clauses the feedback earned joined it in the same commit as
   this entry.
 
@@ -72,8 +71,8 @@ cannot tell that session from one that had nothing to report.
 - That a prompt is user-controlled: listed for the person, not offered to the
   model. That is what the protocol says a prompt is for, and what this
   repository already writes about `commit_message`. A client that renders
-  prompts into a model's context carries exactly the contamination that rejected
-  the tool.
+  prompts into a model's context has exactly the contamination that rejected the
+  tool.
 - That the client under debrief lists prompts at all. Where it does not, the
   page and the paste stay the only way, which is why the page stays.
 - That a prompt run by the person after the work reproduces what the paste

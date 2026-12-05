@@ -24,8 +24,8 @@ than part of its use.
   read that as a violation of
   [`R-SCO-009`](../../requirements/scope/sco-009-individual-tools-can-be-excluded.md).
   Nothing in that account was about an installation, and the tool it named goes
-  nowhere near one. One word carried both meanings and the security conclusion
-  came out of the wrong one.
+  nowhere near one. One word had both meanings and the security conclusion came
+  out of the wrong one.
 - [`D-AUD-005`](../audience/aud-005-an-exclusion-naming-no-tool-is-reported-and-the-server-starts.md)
   rests on the same word. Its **Wrong if** says an exclusion must never guard "a
   tool that writes". Under the installation meaning that is true today, under
@@ -46,7 +46,7 @@ than part of its use.
 
 ## Decided
 
-- The two kinds of write carry separate names wherever the coarse word did both
+- The two kinds of write have separate names wherever the coarse word did both
   jobs. The verb list in [AGENTS.md](../../AGENTS.md) and in `ToolNamingTest`,
   the `Channel` docblock, and `Registry`.
 - The feedback channel is a development tool for building this server. That is
@@ -89,4 +89,4 @@ than part of its use.
   sentence in this repository false at once.
 - Another reader draws the same conclusion `453e439` did after this entry
   exists. Then the distinction stood in the wrong places, and the tool
-  description a client reads is the next one to carry it.
+  description a client reads is the next one to have it.

@@ -48,6 +48,6 @@ is what brings `extbase` back.
 ## Tested by
 
 It checks this the way the fork arrives. The two hints stay unreachable from the
-query that reported it, and the `content-element` checklist is what carries the
+query that reported it, and the `content-element` checklist is what brings the
 fork to it instead. What no test checks is whether a session acts on a checklist
 item it received.

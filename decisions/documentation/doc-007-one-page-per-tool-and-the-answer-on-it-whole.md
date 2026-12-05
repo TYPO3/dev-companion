@@ -4,11 +4,11 @@ title: One page per tool, and the answer on it whole
 date: 2026-08-02
 status: open
 coveredBy:
-  - ToolAnswersTest::everyCallOnAPageCarriesItsArgumentsAndItsAnswers
+  - ToolAnswersTest::everyCallOnAPageHasItsArgumentsAndItsAnswers
   - ToolAnswersTest::everyRecordedAnswerIsJson
   - ToolAnswersTest::everyToolTheTableDrivesHasARecordedAnswer
   - ToolAnswersTest::everyToolTheTableLeavesOutSaysWhy
-  - ToolSurfaceTest::everyToolCarriesItsAnswerOrSaysWhyItHasNone
+  - ToolSurfaceTest::everyToolHasItsAnswerOrSaysWhyItHasNone
   - ToolSurfaceTest::theIndexReachesEveryToolAndTheDirectoryContainsNoOther
 ---
 
@@ -43,7 +43,7 @@ others nor `… 14 more` where the entries were is what they came for.
 - One file per tool, named for the tool, and `readme.md` beside them as the map.
   The name is the one a caller already knows, which is the rule for anything
   visible outside this checkout.
-- Each page carries the head, the day, the installation, whether the console
+- Each page has the head, the day, the installation, whether the console
   answered, because it is the page somebody arrives on. `D-DOC-006` is why a
   recording without it is an assertion about nothing.
 - The answers stand whole. The cut was a property of one page with all of them
@@ -65,7 +65,7 @@ others nor `… 14 more` where the entries were is what they came for.
 - A reader opens a page and still cannot see the answer. 1,300 lines of JSON is
   the same problem the one page had at 2,800. Then the cut comes back per page,
   on the two or three that need it, rather than everywhere.
-- Somebody re-runs one tool's recording alone and the pages start to carry
+- Somebody re-runs one tool's recording alone and the pages start to show
   different days. Nothing in the command can do that today; a hand-edited page
   can.
 

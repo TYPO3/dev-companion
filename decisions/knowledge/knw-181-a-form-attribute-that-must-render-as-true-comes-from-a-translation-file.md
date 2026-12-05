@@ -15,8 +15,7 @@ the string true comes from, and when a changed definition renders.**
 ## Evidence
 
 - [`feedback/2026-10-28-085931`](../../feedback/archive/2026-10-28-085931-what-ext-form-accepts-and-then-ignores.md)
-  carried two notes that `D-KNW-177` left open, because both needed an
-  installation.
+  had two notes that `D-KNW-177` left open, because both needed an installation.
 - `YamlSource::load()` returns
   `ArrayUtility::convertBooleanStringsToBooleanRecursive()` of the file in
   `.checkouts/12.4`, `13.4`, `14.3` and `main`. So `aria-hidden: 'true'` reaches
@@ -42,7 +41,7 @@ the string true comes from, and when a changed definition renders.**
 - Closed on the spot under `D-FBK-052`. The environments and the checkouts
   contain the evidence, and no contract moves.
 - The conversion is true on every line and has no bound. The rendering of a
-  boolean carries `until: 12` and `since: 13`, the Fluid 2 boundary.
+  boolean has `until: 12` and `since: 13`, the Fluid 2 boundary.
 - The feedback's first request that still showed the old definition did not
   reproduce. The hint says where an old definition after a flush comes from
   rather than state the observation.

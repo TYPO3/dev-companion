@@ -34,8 +34,8 @@ The two measures could not both be right. This repository's own
 ## Decided
 
 - Three keywords, not five. `[DOCS]` and `[SECURITY]` belong to the core's
-  process: the security team owns one and the changelog the other. This checkout
-  runs neither, so a documentation change here is a `[TASK]`.
+  process: the security team is responsible for one and the changelog the other.
+  This checkout runs neither, so a documentation change here is a `[TASK]`.
 - The tool's widths, not the history's. The measure this repository states for
   other repositories is the one it can stand to itself. The alternative was a
   second number that exists only in this checkout.

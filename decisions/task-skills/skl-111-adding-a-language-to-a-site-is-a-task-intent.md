@@ -24,12 +24,12 @@ ladder, routing.
 - No intent matched the task. `site-setting` stated that the languages of a site
   configuration are not covered.
 - Re-run through `TaskGuide` with the new intent, both the stage's first
-  sentence and its task match `site-language`, and the brief carries
+  sentence and its task match `site-language`, and the brief has
   `user-defined-locale`.
 
 ## Decided
 
-- The checklist names each step and the hint that owns it. It states nothing
+- The checklist names each step and the hint that covers it. It states nothing
   about TYPO3 that the hints do not already state.
 - The feedback's right-to-left point stays out. Nothing in the corpus states
   where the `dir` attribute comes from, and no read here established it.

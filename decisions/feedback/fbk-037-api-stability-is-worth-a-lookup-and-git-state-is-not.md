@@ -42,7 +42,7 @@ Judged against `D-FBK-027` they come apart.
 
 - The API-stability lookup sits in the queue as a card of its own. What it lacks
   is a design. Where the per-version answer comes from is the open question, and
-  the card carries it rather than assumes the installation.
+  the card has it rather than assumes the installation.
 - No git-reading tool. It would replace one command the caller already runs with
   one call to this server. That is the definition `D-FBK-027` gives for what
   does not qualify, a fact the caller reads once from its own checkout.
@@ -67,12 +67,12 @@ Judged against `D-FBK-027` they come apart.
 ## Wrong if
 
 - A session asks for the changed paths in a way this server could have answered
-  and pays more than the one command for them. A shallow clone, a detached
+  and spends more than the one command costs. A shallow clone, a detached
   worktree, a review of somebody else's patch with no checkout at all. The last
   one is the plausible case and would reopen it.
 - The API-stability lookup, once built, answers `unavailable` more often than it
-  answers. That would mean the source question the card carries settled the
-  wrong way.
+  answers. That would mean the source question the card has settled the wrong
+  way.
 
 ## Revoked on 2026-08-03
 
@@ -82,5 +82,5 @@ non-Composer scripts called them, and one rename of `@internal` classes stands
 as **Important**. The marker is an input and not the decision, so a lookup that
 reports it would have answered beside the question. It would have told the
 reviewer of that first change the opposite of what the core concluded. The gap
-was the rule rather than the fact, which `D-FBK-038` carries, and the card this
+was the rule rather than the fact, which `D-FBK-038` has, and the card this
 queued is gone rather than reshaped.

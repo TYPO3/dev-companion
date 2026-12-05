@@ -52,7 +52,7 @@ final class FlexFormLookup extends ReadOnlyTool
                 'record' => [
                     'type' => 'object',
                     'additionalProperties' => ['type' => 'string'],
-                    'description' => 'Column values the emulated record carries, as column => value. Pass only what decides which data structure applies. That is "CType" for a content element, and "list_type" beside it for a plugin on TYPO3 12 and 13. Omit it for a column that declares one structure and no record type.',
+                    'description' => 'Column values the emulated record has, as column => value. Pass only what decides which data structure applies. That is "CType" for a content element, and "list_type" beside it for a plugin on TYPO3 12 and 13. Omit it for a column that declares one structure and no record type.',
                 ],
             ],
             'required' => ['table', 'field'],
@@ -80,7 +80,7 @@ final class FlexFormLookup extends ReadOnlyTool
             'field' => Schema::string('The column asked about.'),
             'resolved' => ['type' => 'boolean', 'description' => 'Whether the installation resolved the column to a data structure. False means the answer is the failure or the declaration beside it, never that the column has none.'],
             'identifier' => Schema::string('The data structure identifier as TYPO3 produced it: the JSON string that resolves to this structure without the record again. Empty where nothing resolved.'),
-            'decoded' => Schema::nullable(['type' => 'object', 'description' => 'The same identifier as an object. The default carries type, tableName, fieldName and dataStructureKey; a listener may return another shape entirely.']),
+            'decoded' => Schema::nullable(['type' => 'object', 'description' => 'The same identifier as an object. The default contains type, tableName, fieldName and dataStructureKey; a listener may return another shape entirely.']),
             'sheets' => Schema::listOf(Schema::object([
                 'sheet' => Schema::string('The sheet key the values sit under. A structure that declares no sheets gets sDEF here, which the parse adds.'),
                 'title' => Schema::string(),
@@ -214,7 +214,7 @@ final class FlexFormLookup extends ReadOnlyTool
             . 'rather than what the referenced file says: a listener may have replaced it, a sheet in a file of its '
             . 'own is resolved, and every field is migrated and prepared. The record was emulated from the values '
             . 'above and no row was read. What is listed per field is what writing or reading the FlexForm needs; '
-            . 'the rest of each field\'s prepared TCA is not carried.';
+            . 'the answer leaves out the rest of each field\'s prepared TCA.';
 
         return implode("\n", $lines);
     }

@@ -11,8 +11,8 @@ coveredBy:
 
 # D-DOC-049 — A requirement's tests are declared where the test is
 
-**A test carries `#[Requirement('R-XXX-000')]`, `bin/cli requirements:cover`
-writes each entry's `heldBy`, and `## Held by` keeps what is not a test.**
+**A test has `#[Requirement('R-XXX-000')]`, `bin/cli requirements:cover` writes
+each entry's `heldBy`, and `## Held by` keeps what is not a test.**
 
 One mechanism for both corpora: what `D-DOC-048` settled for a decision, in the
 place a requirement said the same thing in another shape.
@@ -22,7 +22,7 @@ place a requirement said the same thing in another shape.
 - 222 entries named 492 tests in a `## Held by` section on 2026-08-23. The same
   regex that read `coveredBy` before it became front matter read them out of the
   prose.
-- 174 of those sections were a bare list of names and nothing else. 48 carry
+- 174 of those sections were a bare list of names and nothing else. 48 have
   something a list cannot. A `bin/cli` command that derives the claim again, or
   a clause that says which half a test checks. Or a sentence that says the other
   half is not guarded.
@@ -31,7 +31,7 @@ place a requirement said the same thing in another shape.
   meant in the section: every method in it.
 - The section stayed in `D-DOC-045` because a move of the names alone would
   leave the clause with nothing to point at. The attribute is what makes that
-  cheap. The name goes to the front matter and the clause keeps the name it
+  easy. The name goes to the front matter and the clause keeps the name it
   qualifies as a reference.
 
 ## Decided
@@ -56,7 +56,7 @@ place a requirement said the same thing in another shape.
 ## Wrong if
 
 - A requirement needs a name and a clause on one bullet often enough that the
-  split reads as an obstacle. 48 of 222 carry one today; a number past the bare
+  split reads as an obstacle. 48 of 222 have one today; a number past the bare
   majority would mean the section was the right home after all.
 - A test checks a requirement and a decision and the two attributes over it read
   as noise. Then the want is one attribute that names both corpora, and this is

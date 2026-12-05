@@ -28,7 +28,7 @@ final class TranslationDomainLookup extends ReadOnlyTool
      * Verified against the core: 13.4 has no TranslationDomain* class at all,
      * 14 ships the mapper. A domain in a label below this renders nothing,
      * silently and at runtime. That is why this is the one version fact the
-     * code carries rather than the knowledge base. Public because it is one
+     * code contains rather than the knowledge base. Public because it is one
      * number in one place (`D-DIS-004`), limited to what it claims by
      * `VersionsTest` and by `bin/cli versions:check`.
      */
@@ -52,7 +52,7 @@ final class TranslationDomainLookup extends ReadOnlyTool
 
     public static function description(): string
     {
-        return 'Compute the translation domain an XLF file resolves to, from its path. The domain is the canonical way to reference a label (backend.alt_doc:key) in TCA, LanguageService::sL() and f:translate, and nothing registers it. It follows from the path by the rules the core itself applies, in TranslationDomainMapper on one branch and TranslationDomainResolver on the next. Because the tool computes it, it also answers for a file outside the core and for one a patch is about to add. On a version older than translation domains it answers with the full LLL:EXT: reference instead. The domain form renders nothing there and fails at runtime rather than at build time. That version is targetVersion, or the installation this server started in where the call states none. State one when the work is on another branch than the installed one. It computes a reference from a path and reads no label: whether the installation already registers one to reuse, and under which id, is typo3_label_lookup. The answer also carries the specifier a backend JavaScript module imports that domain under, which is the same value in the form that module needs.';
+        return 'Compute the translation domain an XLF file resolves to, from its path. The domain is the canonical way to reference a label (backend.alt_doc:key) in TCA, LanguageService::sL() and f:translate, and nothing registers it. It follows from the path by the rules the core itself applies, in TranslationDomainMapper on one branch and TranslationDomainResolver on the next. Because the tool computes it, it also answers for a file outside the core and for one a patch is about to add. On a version older than translation domains it answers with the full LLL:EXT: reference instead. The domain form renders nothing there and fails at runtime rather than at build time. That version is targetVersion, or the installation this server started in where the call states none. State one when the work is on another branch than the installed one. It computes a reference from a path and reads no label: whether the installation already registers one to reuse, and under which id, is typo3_label_lookup. The answer also gives the specifier a backend JavaScript module imports that domain under, which is the same value in the form that module needs.';
     }
 
     public static function inputSchema(): array
@@ -74,7 +74,7 @@ final class TranslationDomainLookup extends ReadOnlyTool
             'targetVersion' => Schema::nullable(['type' => 'integer', 'description' => 'The TYPO3 major the answer is for, stated by the caller or read from the installation. Null means neither said, and the domain comes back unqualified: it is the form from ' . self::SINCE . ' onwards, and nothing placed this call on a version.']),
             'domain' => Schema::nullableString('The translation domain it resolves to. Null when the path names no extension, and also when the version the answer is for is too old to resolve domains at all. There the full LLL:EXT: reference is the answer.'),
             'domainOnNewerVersions' => Schema::nullableString('Set only in that second case: what the domain would be on a version that has them. It is not usable on this installation.'),
-            'moduleImport' => Schema::nullableString('The specifier a backend JavaScript module imports the same domain under: import labels from \'~labels/<domain>\', read with labels.get(). Returned where the answer carries a domain, and absent where it carries none. The import map prefix arrived with the domains themselves, so there is nothing to write on a version below them.'),
+            'moduleImport' => Schema::nullableString('The specifier a backend JavaScript module imports the same domain under: import labels from \'~labels/<domain>\', read with labels.get(). Returned where the answer has a domain, and absent where it has none. The import map prefix arrived with the domains themselves, so there is nothing to write on a version below them.'),
         ], ['path', 'domain']);
     }
 
@@ -105,7 +105,7 @@ final class TranslationDomainLookup extends ReadOnlyTool
         // version that has no resolver for it, the domain string is
         // syntactically fine and resolves to nothing at runtime. Every label
         // with it in silently renders empty. That is the one answer here that
-        // has to stay back rather than carry a qualification.
+        // has to stay back rather than come with a qualification.
         if ($target !== null && $target < self::SINCE) {
             $reference = str_starts_with($path, 'EXT:') ? $path : 'EXT:<key>/' . ltrim($path, '/');
 

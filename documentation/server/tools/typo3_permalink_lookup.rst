@@ -37,12 +37,12 @@ Takes
     # Permalink identifiers written <shortcode>:<name>, as they appear in code —
     # t3coreapi:extension-scanner, t3tca:columns-onchange, typo3/cms-felogin:start.
     # An @<branch> at the end pins that identifier to a branch of its own and
-    # overrides targetVersion for it. A call carries identifiers, urls, or both.
+    # overrides targetVersion for it. A call passes identifiers, urls, or both.
     identifiers: [string]  # optional
     # docs.typo3.org page URLs to read the other way, anchor included where there is
     # one. They resolve at targetVersion rather than at the branch they name,
     # because a link up for replacement asks what the identifier is now. A call
-    # carries identifiers, urls, or both.
+    # passes identifiers, urls, or both.
     urls: [string]  # optional
     # Covered TYPO3 version whose manuals answer, for example "13.4" or "14". There
     # is no fallback to another release.
@@ -64,7 +64,7 @@ Answers with
         identifier: string
         # The manual it names, in the form that manual declares.
         shortcode: string
-        # The name inside that manual, in the form its inventory carries.
+        # The name inside that manual, in the form its inventory writes it.
         name: string
         # The branch the lookup ran on: its own @<branch>, else targetVersion.
         branch: string
@@ -88,8 +88,8 @@ Answers with
         # API, std:console:command a command. std:doc is not among them — a page
         # is not addressable as a permalink.
         roles: [string]
-        # Every other name that reaches the same target. A configuration value
-        # carries two: the std:confval the manual declares, and the std:label Sphinx
+        # Every other name that reaches the same target. A configuration value has
+        # two: the std:confval the manual declares, and the std:label Sphinx
         # generates from its anchor with a confval- prefix. An old anchor survives
         # here beside the current one.
         alsoKnownAs:
@@ -150,7 +150,7 @@ Answers with
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what
     # to reuse. A notice that this server is stale or behind its repository opens
-    # the list. Empty where nothing is owed.
+    # the list. Empty where nothing is due.
     owed: [string]
 
 Answered
@@ -200,7 +200,7 @@ Called with:
             Low Level registers no "start" on 14.3.
 
             ## https://docs.typo3.org/m/typo3/reference-tca/11.5/en-us/Columns/Properties/OnChange.html
-            TCA Reference at 14.3 has no page Columns/Properties/OnChange.html. The near names below are what its inventory carries.
+            TCA Reference at 14.3 has no page Columns/Properties/OnChange.html. The near names below are what its inventory contains.
             - t3tca:columns-properties-onchange (std:label) — https://docs.typo3.org/m/typo3/reference-tca/14.3/en-us/Columns/Index.html#columns-properties-onchange
             - t3tca:columns-onchange (std:confval) — https://docs.typo3.org/m/typo3/reference-tca/14.3/en-us/Columns/Index.html#confval-columns-onchange
             - t3tca:columns-properties (std:label) — https://docs.typo3.org/m/typo3/reference-tca/14.3/en-us/Columns/Index.html#columns-properties
@@ -308,7 +308,7 @@ Called with:
                             }
                         ],
                         "answeredBranch": "14.3",
-                        "reason": "TCA Reference at 14.3 has no page Columns/Properties/OnChange.html. The near names below are what its inventory carries."
+                        "reason": "TCA Reference at 14.3 has no page Columns/Properties/OnChange.html. The near names below are what its inventory contains."
                     }
                 ],
                 "unavailable": null,

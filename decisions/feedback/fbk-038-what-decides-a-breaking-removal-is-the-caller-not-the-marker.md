@@ -43,19 +43,18 @@ say a lookup would answer beside the question.
 
 ## Decided
 
-- No API-stability lookup. `deprecated-apis` carries what `@internal` says and
-  that it sits on the class and on the member. It carries that it does not
-  settle whether a removal is breaking. It carries what does: whether anything
-  outside the core calls it, which is what a Breaking entry's Affected
-  installations section states.
+- No API-stability lookup. `deprecated-apis` has what `@internal` says and that
+  it sits on the class and on the member. It says it does not settle whether a
+  removal is breaking. It names what does: whether anything outside the core
+  calls it, which is what a Breaking entry's Affected installations section
+  states.
 - The `breaking` intent settles that question before it says how to write the
   entry, because a wrong answer to it produces the entry.
 - An absent annotation stands as no statement either way, because that is the
   conclusion a marker-shaped answer invites.
 - No tool that reads git, as in `D-FBK-037` and for its reasons.
   `git show --name-only --format=%B HEAD` is one command the caller already
-  runs, and git carries none of the access-path trap that decided the Forge
-  case.
+  runs, and git has none of the access-path trap that decided the Forge case.
 - Both feedback have their answer and sit in the archive. The card `D-FBK-037`
   queued is gone rather than rewritten; what it was to design does not exist.
 

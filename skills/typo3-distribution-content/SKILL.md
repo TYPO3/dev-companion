@@ -122,7 +122,7 @@ The installation the export came from cannot prove anything. The import runs
 only once there, and the installation remembers that. So a second import there
 proves nothing. A read of the export file does not prove the import either. Call
 `typo3_hint_lookup` with `id=initial-content-import-once`. It says why, and it
-gives a cheaper form of the same proof.
+gives a simpler form of the same proof.
 
 Use an installation that has never had this package. Activate the package before
 the install runs. Then check all three of these. Sessions often stop after the

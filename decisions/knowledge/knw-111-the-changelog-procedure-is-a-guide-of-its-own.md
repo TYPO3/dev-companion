@@ -4,7 +4,7 @@ title: The changelog procedure is a guide of its own
 date: 2026-08-24
 status: open
 coveredBy:
-  - KnowledgeTest::aChangelogQuestionIsToldWhichTypeTheChangeOwes
+  - KnowledgeTest::aChangelogQuestionIsToldWhichTypeTheChangeNeeds
   - KnowledgeTest::aCommitMessageQueryIsAnsweredWithTheObligationAndNotOnlyThePage
   - KnowledgeTest::aQueryForTheChangelogObligationReachesTheSectionThatStatesIt
   - KnowledgeTest::aSearchWhoseMatchesAreAllInOnePageAnswersWithThePage
@@ -44,7 +44,7 @@ sat in a page named for a different subject.
   is the second session, on another task shape, an old Forge issue worked off.
   It spent six calls on the same conventions with the guides list in front of
   it. It asks for the same page.
-- What neither corpus carries is the byte level. The blanks around the `include`
+- What neither corpus has is the byte level. The blanks around the `include`
   directive, how long the title's fence has to be, which `.. index::` tags
   exist, and that `Index.rst` needs no entry because it globs.
 - Nobody may copy either report into `knowledge/` for it. The 15.0 entries of
@@ -62,13 +62,13 @@ sat in a page named for a different subject.
   `knowledge/documents/core/contribution/changelog.md`, which declares what it
   is and when to reach for it as
   [`D-KNW-057`](knw-057-a-document-declares-what-it-is-and-when-to-reach-for-it.md)
-  requires. The commit-message document keeps what a message owes and names the
-  new page for the entry the message announces.
+  requires. The commit-message document keeps what a message must contain and
+  names the new page for the entry the message announces.
 - The split of
-  [`D-KNW-039`](knw-039-the-type-a-changelog-entry-owes-is-stated-in-prose.md)
-  stands: the prose says which type a change owes and where the file goes, the
-  hint carries the skeleton. This moves the prose half into its own page rather
-  than copies either.
+  [`D-KNW-039`](knw-039-the-type-a-changelog-entry-must-have-is-stated-in-prose.md)
+  stands: the prose says which type a change needs and where the file goes, the
+  hint has the skeleton. This moves the prose half into its own page rather than
+  copies either.
   [`D-KNW-061`](knw-061-the-manual-scaffold-is-a-document-and-the-hint-keeps-the-policy.md)
   is the same shape for an extension's manual.
 - The byte-level conventions go to the hint, which is what a session already at
@@ -97,7 +97,7 @@ sat in a page named for a different subject.
   hint statements with a bound rather than a section of the document.
 - A changelog question answers worse after the split than before, because the
   section no longer sits in the page a commit-message query returns.
-  `KnowledgeTest::aChangelogQuestionIsToldWhichTypeTheChangeOwes` is what would
+  `KnowledgeTest::aChangelogQuestionIsToldWhichTypeTheChangeNeeds` is what would
   show it.
 
 ## Since then

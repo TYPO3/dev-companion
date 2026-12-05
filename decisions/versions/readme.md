@@ -1,6 +1,6 @@
 # Versions — which versions a statement applies to
 
-The knowledge base covers four TYPO3 lines at once, and every one of these entries is about the same question. Which of them a given sentence is true on, and who says so: the statement, the package, or the checkout the caller stands in.
+The knowledge base covers four TYPO3 lines at once, and every one of these entries is about the same question. Which of them a given sentence is true on, and who says so: the statement, the package, or the checkout the caller is in.
 
 See [the decisions readme](../readme.md) for how a session writes an entry and when it adds one.
 

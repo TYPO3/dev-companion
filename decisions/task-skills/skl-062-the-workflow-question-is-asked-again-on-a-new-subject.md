@@ -43,7 +43,7 @@ is the only one this server points at.
   typo3_project_describe" and continue "typo3_task_guide then gives the workflow
   the task belongs to". Its `routing` entries fire on starting a core task, on
   taking a patch on, and on upgrading an installation.
-  [`skills/base.md`](../../skills/base.md) carries the heading "Where every task
+  [`skills/base.md`](../../skills/base.md) has the heading "Where every task
   starts", and its step 3 asks for the guide once per session.
 - **Not step 1b.** The skill is out, the intent that routes to it matches, and
   the tool answers. The three measurements above are that answer. A
@@ -89,7 +89,7 @@ is the only one this server points at.
 - **Against a running count.** The two reports of 2026-08-31 ask for the Nth
   call and the time of the last brief in a late answer. That is session state
   and a clock in a server whose every answer is a function of its arguments and
-  the installation. Nobody has measured what it buys over the sentence, and the
+  the installation. Nobody has measured what it gives over the sentence, and the
   maintainer declined it on 2026-09-02.
 - **Against the feedback's own suggestion.** Mid-task entry points in the
   descriptions cost characters that are not there. They would say in twelve
@@ -129,7 +129,7 @@ The placement is the brief rather than the instructions, which are full. The
 sentence is a `nextTools` entry, unconditional and in the list the commit
 message pointer already sits in. Then a session took the acts that the placement
 cannot reach. The brief serves one that calls once and not one that never calls
-again. So the imperative in `instructions.start` carries them, in the eight
+again. So the imperative in `instructions.start` has them, in the eight
 characters that were free rather than the twenty the read assumed. The fifth act
 joined merged with the fourth. That is one sentence in two places against the
 **Decided** bullet above, and it is deliberate: the two reach different

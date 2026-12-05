@@ -20,7 +20,7 @@ the rejection named neither the guess nor the near miss.
 
 ## Evidence
 
-- `feedback/2026-08-04-175819`: the call carried `query` and `targetVersion`. It
+- `feedback/2026-08-04-175819`: the call had `query` and `targetVersion`. It
   came back "Missing required properties: `queries`.; Missing required
   properties: `page`." The validator ignored the unknown property, so both
   `oneOf` branches failed. The message described a call the session had not
@@ -32,9 +32,9 @@ the rejection named neither the guess nor the near miss.
 - `DocumentationLookup::inputSchema()` declares no `additionalProperties`, so an
   argument nothing here knows is silently dropped before the tool runs. That is
   the whole surface, not one tool.
-- A client where these tools arrive with the schema deferred pays the cost
-  twice. The session guesses a name or fetches a schema before any call, so a
-  wrong guess buys a failed call and a fetch. The session that reported it
+- A client where these tools arrive with the schema deferred costs twice the
+  effort. The session guesses a name or fetches a schema before any call, so a
+  wrong guess gives a failed call and a fetch. The session that reported it
   counted both.
 
 ## Decided

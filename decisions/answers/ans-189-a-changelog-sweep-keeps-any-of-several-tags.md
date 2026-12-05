@@ -4,14 +4,14 @@ title: A changelog sweep keeps any of several tags
 date: 2026-10-26
 status: open
 coveredBy:
-  - PackageSourcesTest::aSweepKeepsTheEntriesThatCarryAnyOfTheTagsGiven
+  - PackageSourcesTest::aSweepKeepsTheEntriesThatHaveAnyOfTheTagsGiven
 ---
 
 # D-ANS-189 — A changelog sweep keeps any of several tags
 
-**`typo3_changelog_lookup` takes `tags`, a list, and keeps the entries that
-carry any of them. The sitepackage skill sweeps its major with the kinds of file
-a sitepackage ships.**
+**`typo3_changelog_lookup` takes `tags`, a list, and keeps the entries that have
+any of them. The sitepackage skill sweeps its major with the kinds of file a
+sitepackage ships.**
 
 ## Evidence
 

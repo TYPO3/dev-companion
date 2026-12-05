@@ -15,16 +15,16 @@ from. It says the preview is what tells two instances of one element apart.**
 Where the template registers, what it receives and what the header already draws
 are three answers about everything except the output. A preview that reads
 "Testimonials element" satisfies all three. The demand they leave open is the
-one an editor pays for.
+one that costs the editor.
 
 The answer names the field kinds one at a time, because that is what decides a
 line of the template. Those are the text columns, file relations, link fields, a
 select's chosen item and the children of an inline relation. "Show a summary" is
 advice and changes nothing about what somebody writes.
 
-It carries no version of its own. The evidence is `theme_camino`, which ships on
-14 alone. What a preview owes the editor is not a property of a major. How a
-field is reachable is the half that binds, and `R-KNW-041` carries it.
+It has no version of its own. The evidence is `theme_camino`, which ships on 14
+alone. What a preview must give the editor is not a property of a major. How a
+field is reachable is the half that binds, and `R-KNW-041` states it.
 
 ## From
 

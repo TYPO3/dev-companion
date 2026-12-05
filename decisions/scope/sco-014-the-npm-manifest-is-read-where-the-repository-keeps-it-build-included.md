@@ -17,7 +17,7 @@ The root manifest was the whole npm surface this server read, and the repository
 the TYPO3 layout describes has none. The core keeps its `package.json`, its
 `.nvmrc` and its Gruntfile one directory down. So the answer was silent about
 both halves of what
-[`D-SCO-013`](sco-013-a-declared-command-carries-the-interpreter-it-runs-on.md)
+[`D-SCO-013`](sco-013-a-declared-command-names-the-interpreter-it-runs-on.md)
 had just built. Nothing in it said whether there was no npm surface or none the
 server had looked for.
 
@@ -25,7 +25,7 @@ server had looked for.
 
 - No core checkout has a root `package.json`. Read on 2026-08-19 in
   `.checkouts/12.4`, `.checkouts/13.4`, `.checkouts/14.3` and `.checkouts/main`:
-  each carries `Build/package.json` and `Build/.nvmrc` and nothing at the root.
+  each has `Build/package.json` and `Build/.nvmrc` and nothing at the root.
 - Against the 14.3 checkout the answer was `node: null` and no npm command.
   Reading the second manifest, the same checkout answers 24.14 pinned in
   `Build/.nvmrc` against the `>=24.14.0 <25.0.0` its `Build/package.json`
@@ -53,9 +53,9 @@ server had looked for.
   it. `npm run build` and `npm --prefix Build run build` are two commands a
   caller can tell apart, so the list stays unambiguous with nothing dropped.
 - The tool reads `engines.node` and the `.nvmrc` from the root first and
-  `Build/` after it. The answer carries `enginesIn`, `nvmrcIn` and a
-  `declaredBy` that names a path. A caller would read a number stated without
-  its file as the root's, in a repository where it is not.
+  `Build/` after it. The answer has `enginesIn`, `nvmrcIn` and a `declaredBy`
+  that names a path. A caller would read a number stated without its file as the
+  root's, in a repository where it is not.
 - The tool reads the `.nvmrc` at the root whether or not a manifest sits beside
   it. It is what a version manager on that machine selects either way.
 
@@ -72,8 +72,8 @@ server had looked for.
 - A repository keeps its build under another name: `Resources/Private/Build/`,
   `.build/`, a workspace root. Then the answer reports no npm surface where
   there is one, which is the silence this entry removed, one directory over.
-- Both manifests declare a Node and they disagree. The answer carries the
-  root's. A caller who reads the number without `enginesIn` beside it compares
-  the scripts of the other one with the wrong version.
+- Both manifests declare a Node and they disagree. The answer has the root's. A
+  caller who reads the number without `enginesIn` beside it compares the scripts
+  of the other one with the wrong version.
 - `npm --prefix` stops the switch of the working directory to the prefix. Then
   every command stated for a second manifest runs in the wrong place.

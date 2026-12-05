@@ -25,8 +25,8 @@
         "text": "A table of your own is a TCA file and nothing else: Configuration/TCA/<table>.php declares it and the schema is derived from those columns. Reading its records on a page needs no model, no repository and no controller — that is what a data processor is for, and Extbase enters the picture when pagination, search, validated arguments or forms do.",
         "since": 13
       },
-      "The chain is configured as dataProcessing on the PAGEVIEW or on lib.contentElement: database-query with table, pidInList or uidInList and orderBy, and a nested dataProcessing of its own. record-transformation there turns the rows into record objects, files resolves the references of an image field, and comma-separated-value parses a text field that carries a table.",
-      "List and detail can be the same page. Fill the list variable unconditionally, fill the single record only when the request carries the argument — if.isTrue.data = GP:<argument> on that processor — and let the template branch on whether it is there. uidInList.data = GP:<argument> is safe on its own: the select is built by ContentObjectRenderer, which runs uidInList through GeneralUtility::intExplode() before it reaches the query.",
+      "The chain is configured as dataProcessing on the PAGEVIEW or on lib.contentElement: database-query with table, pidInList or uidInList and orderBy, and a nested dataProcessing of its own. record-transformation there turns the rows into record objects, files resolves the references of an image field, and comma-separated-value parses a text field that contains a table.",
+      "List and detail can be the same page. Fill the list variable unconditionally, fill the single record only when the request contains the argument — if.isTrue.data = GP:<argument> on that processor — and let the template branch on whether it is there. uidInList.data = GP:<argument> is safe on its own: the select is built by ContentObjectRenderer, which runs uidInList through GeneralUtility::intExplode() before it reaches the query.",
       "How such a page is addressed is record-routing, and what its title comes from is record-page-title."
     ]
   },
@@ -55,7 +55,7 @@
     ],
     "hints": [
       {
-        "text": "The site set ships the routing for it, in route-enhancers.yaml next to config.yaml. A detail view of that shape is a Simple enhancer whose routePath carries the argument, with a PersistedAliasMapper aspect naming the table and the slug field. The mapper's direction matters: link generation receives the record uid as the query argument and replaces it with routeFieldName in the path; route matching looks that field value up and hands the uid to the application. Thus ?record=<uid> becomes /detail/<route-field-value> — do not pass the route-field value as the query argument or validate it there.",
+        "text": "The site set ships the routing for it, in route-enhancers.yaml next to config.yaml. A detail view of that shape is a Simple enhancer whose routePath contains the argument, with a PersistedAliasMapper aspect naming the table and the slug field. The mapper's direction matters: link generation receives the record uid as the query argument and replaces it with routeFieldName in the path; route matching looks that field value up and hands the uid to the application. Thus ?record=<uid> becomes /detail/<route-field-value> — do not pass the route-field value as the query argument or validate it there.",
         "since": 14
       },
       {
@@ -93,9 +93,9 @@
       "AbstractXmlSitemapDataProvider"
     ],
     "hints": [
-      "A record table is put into the XML sitemap under plugin.tx_seo.config.xmlSitemap.sitemaps.<key>, with provider RecordsXmlSitemapDataProvider and a config block naming the table. The rows come from pid, recursive and additionalWhere; the address of each comes from url.pageId and the url.additionalGetParameters or url.fieldToParameterMap that carry the record into it.",
-      "Every address is built from that one pageId. RecordsXmlSitemapDataProvider::defineUrl() reads url.pageId once per row and falls back to the page the sitemap was requested on, so a records sitemap can only carry rows that this single page renders. Where the detail view sits on several filtered pages, the sitemap advertises all of them from one of them.",
-      "Nothing verifies the pair. The provider builds the address out of a page id it never asks about, and a page handed an argument it has no plugin for renders its own content and answers HTTP 200 — so the whole sitemap can be green and carry no record at all. What proves it is one request per sample address, read for whether the record is in the body rather than for the status.",
+      "A record table is put into the XML sitemap under plugin.tx_seo.config.xmlSitemap.sitemaps.<key>, with provider RecordsXmlSitemapDataProvider and a config block naming the table. The rows come from pid, recursive and additionalWhere; the address of each comes from url.pageId and the url.additionalGetParameters or url.fieldToParameterMap that put the record into it.",
+      "Every address is built from that one pageId. RecordsXmlSitemapDataProvider::defineUrl() reads url.pageId once per row and falls back to the page the sitemap was requested on, so a records sitemap can only list rows that this single page renders. Where the detail view sits on several filtered pages, the sitemap advertises all of them from one of them.",
+      "Nothing verifies the pair. The provider builds the address out of a page id it never asks about, and a page handed an argument it has no plugin for renders its own content and answers HTTP 200 — so the whole sitemap can be green and contain no record at all. What proves it is one request per sample address, read for whether the record is in the body rather than for the status.",
       "additionalWhere is the only lever that narrows the rows, and it defaults to nothing. That means the selection is written twice — once here and once in the plugin that renders the page — and the two drift apart silently: a provider given hidden=0 alone lists every row the plugin's own filter leaves out.",
       "What the query does apply is the deleted, hidden and start/stop restrictions, because getRestrictions()->add() adds the workspace one to the default container rather than replacing it — two sessions read that line as the whole restriction set and restated the visibility rules in additionalWhere for nothing. What is absent is the frontend group restriction, and there is no translation overlay: the language field is constrained to -1 and the current language, so a record only an fe_group may see is advertised to everybody.",
       "This is the sitemap side of a detail view. How the record reaches the page at all is record-routing, and what the page is called once it is there is record-page-title.",
@@ -112,7 +112,7 @@
   },
   {
     "id": "record-system-properties",
-    "title": "What a Record Object Carries, and What Moved Into _system",
+    "title": "What a Record Object Contains, and What Moved Into _system",
     "domains": [
       "php"
     ],
@@ -158,7 +158,7 @@
         "since": 13
       },
       {
-        "text": "Record carries getSystemProperties(), getLanguageInfo(), getLanguageId() and getVersionInfo(), and each of them may return null, so the null-safe call is the correct one and not a defensive habit. The full row is still reachable: getRawRecord() hands back the RawRecord the factory was given, whose get() and toArray() carry every column the query selected.",
+        "text": "Record has getSystemProperties(), getLanguageInfo(), getLanguageId() and getVersionInfo(), and each of them may return null, so the null-safe call is the correct one and not a defensive habit. The full row is still reachable: getRawRecord() hands back the RawRecord the factory was given, whose get() and toArray() return every column the query selected.",
         "since": 13
       },
       {
@@ -170,7 +170,7 @@
         "since": 13
       },
       {
-        "text": "pages is the exception. RecordFactory returns a Page for that table, and Page::toArray(true) rebuilds the whole row from the raw record — every selected column, overlaid with the resolved properties, plus _system and the _-prefixed special properties. A page asked that way does carry hidden; Page::toArray() without the argument is the ordinary shape and does not.",
+        "text": "pages is the exception. RecordFactory returns a Page for that table, and Page::toArray(true) rebuilds the whole row from the raw record — every selected column, overlaid with the resolved properties, plus _system and the _-prefixed special properties. A page asked that way does contain hidden; Page::toArray() without the argument is the ordinary shape and does not.",
         "since": 14
       },
       {

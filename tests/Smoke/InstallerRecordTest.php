@@ -212,7 +212,7 @@ final class InstallerRecordTest extends TestCase
 
             // The skills this package ships have moved on since the install.
             // Nothing in the project changes when they do — the names are the
-            // names — which is the whole reason the record carries the digest.
+            // names — which is the whole reason the record has the digest.
             $this->rewriteState($directory, ['digest' => str_repeat('0', 64)]);
             $moved = (string) Installer::outdated($directory);
             self::assertStringContainsString('publishes something other than what was published here', $moved);

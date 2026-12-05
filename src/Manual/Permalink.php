@@ -49,7 +49,7 @@ final class Permalink
     /** How many near names the answer gives a URL that resolves to nothing. */
     private const NEAREST = 5;
 
-    /** What a page path contributes nothing as: the extension, and the name every chapter index carries. */
+    /** What a page path contributes nothing as: the extension, and the name every chapter index has. */
     private const NOT_A_WORD = ['index', 'html'];
 
     private readonly Inventory $inventory;
@@ -317,7 +317,7 @@ final class Permalink
 
         $miss['nearest'] = self::nearest($objects, (string) $page, $anchor, $base);
         $miss['reason'] = sprintf(
-            '%s at %s has no %s. The near names below are what its inventory carries.',
+            '%s at %s has no %s. The near names below are what its inventory contains.',
             $inventory['title'] !== '' ? $inventory['title'] : $parts['document'],
             $inventory['branch'],
             $anchor === null ? 'page ' . $page : 'target ' . $wanted,
@@ -360,15 +360,15 @@ final class Permalink
         }
 
         $spellings = [];
-        foreach ($roles as $name => $carried) {
-            $spellings[] = ['name' => (string) $name, 'roles' => array_keys($carried)];
+        foreach ($roles as $name => $named) {
+            $spellings[] = ['name' => (string) $name, 'roles' => array_keys($named)];
         }
 
         return $spellings;
     }
 
     /**
-     * What an inventory carries that a dead URL is about.
+     * What an inventory contains that a dead URL is about.
      *
      * Nothing derives the page a manual moved a subject to from the URL it left
      * behind. The words of that URL are all a caller has.
@@ -408,8 +408,8 @@ final class Permalink
         }
 
         // The best score first, and the shortest name inside one score. A name
-        // that carries the words and nothing else is the subject, and a longer
-        // one that carries them is a section of it.
+        // that contains the words and nothing else is the subject, and a longer
+        // one that contains them is a section of it.
         uksort($scored, static fn(string $left, string $right): int => [$scored[$right]['score'], mb_strlen($left)]
             <=> [$scored[$left]['score'], mb_strlen($right)]);
 

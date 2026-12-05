@@ -37,14 +37,14 @@
         "scope": "core"
       },
       {
-        "text": "The exception is a member the core has taken out of its public API with @internal, which takes an Important entry instead of a Breaking one. An entry is still owed; only its type changes, and that is what lets such a change reach a release line.",
+        "text": "The exception is a member the core has taken out of its public API with @internal, which takes an Important entry instead of a Breaking one. The change still needs an entry; only its type changes, and that is what lets such a change reach a release line.",
         "scope": "core"
       },
       {
-        "text": "So the target branch is decided here rather than at commit-message time. A maintained release line carries no breaking change, no deprecation and no feature, which leaves Important the only one of the four it takes — a fix owed to one cannot carry the signature change at all.",
+        "text": "So the target branch is decided here rather than at commit-message time. A maintained release line accepts no breaking change, no deprecation and no feature, which leaves Important the only one of the four it takes — a fix for one cannot include the signature change at all.",
         "scope": "core"
       },
-      "Add rather than widen where the change has to reach a release line: a method of its own, or the state handed over on something the callee already receives — the core puts the calling ContentObjectRenderer on the request as the currentContentObject attribute instead of into a signature. Declaring the class or the method final first is no cheaper, because that is itself a breaking change with an entry of its own.",
+      "Add rather than widen where the change has to reach a release line: a method of its own, or the state passed on something the callee already receives — the core puts the calling ContentObjectRenderer on the request as the currentContentObject attribute instead of into a signature. Declaring the class or the method final first saves nothing, because that is itself a breaking change with an entry of its own.",
       {
         "text": "Which entries decide each of those, and what the extension scanner can and cannot find, is typo3_rule_lookup(query \"breaking change\").",
         "scope": "core"
@@ -54,7 +54,7 @@
         "scope": "core"
       },
       "A shipped TypeScript module has no compile-time consumer: no .d.ts stands below typo3/sysext and Build/tsconfig.json emits none, so a changed member type breaks no build outside the core. What a consumer reaches is the built JavaScript below Resources/Public/JavaScript, where protected is a word the build dropped, so the surface is every export and every member a module outside the core can call.",
-      "A moved or renamed export of a shipped module gets a Deprecation changelog entry with the :js: role and a deprecation notice in the browser console, as the core wrote when it moved markFieldAsChanged() out of @typo3/backend/form-engine-validation. A module marked @internal in its TypeScript owes none."
+      "A moved or renamed export of a shipped module gets a Deprecation changelog entry with the :js: role and a deprecation notice in the browser console, as the core wrote when it moved markFieldAsChanged() out of @typo3/backend/form-engine-validation. A module marked @internal in its TypeScript needs none."
     ]
   },
   {
@@ -79,8 +79,8 @@
       "backport"
     ],
     "hints": [
-      "A change that moves no PHP member can still be breaking. The core defines the type as functionality that may break or affect third-party code, and affect is what carries a change in what an installation renders.",
-      "So the second test is what an installation renders, or is configured by, for content nobody edited. A changed frontend markup, a changed or removed default TypoScript setting, a changed shipped Fluid template and a removed configuration option each carry it.",
+      "A change that moves no PHP member can still be breaking. The core defines the type as functionality that may break or affect third-party code, and affect is what covers a change in what an installation renders.",
+      "So the second test is what an installation renders, or is configured by, for content nobody edited. A changed frontend markup, a changed or removed default TypoScript setting, a changed shipped Fluid template and a removed configuration option each make a change breaking.",
       "The core files these as breaking routinely rather than as exceptions, and its changelog guide offers \"Frontend output may change\" as an example of what an Impact section says.",
       "Important is not the smaller version of breaking. It is the last resort for a change none of the other three types describes, so what takes it is an addition that leaves existing output alone.",
       "Where the effect is the same, the target branch decides between the two. Such a change is breaking on main, and on a maintained release line it takes an Important instead — that line takes a breaking entry only as a rare exemption for a very important fix.",

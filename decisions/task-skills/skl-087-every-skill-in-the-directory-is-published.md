@@ -31,9 +31,8 @@ whole time.
   list, which is empty. So both of its loops over the published copies ran zero
   times and what remained was two reads of an absent key.
 - The review the mechanism served is a step of
-  `documentation/contributing/writing-a-skill.rst`. A reviewer carries it out
-  with a read of the file, which no flag delivers and nothing here checks either
-  way.
+  `documentation/contributing/writing-a-skill.rst`. A reviewer performs it with
+  a read of the file, which no flag delivers and nothing here checks either way.
 
 ## Decided
 

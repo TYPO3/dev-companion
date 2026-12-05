@@ -8963,7 +8963,7 @@ final class HintsTest extends TestCase
      * R-GUI-012. The same run read the four hints the brief carried and made no
      * separate call. It established `#[Autowire(lazy: true)]` for the patch's
      * new service dependency with a grep for three call sites in the checkout.
-     * `dependency-injection` is the seventh hint the lookup is true for those
+     * `dependency-injection` is the seventh hint the lookup returns for those
      * paths, and the brief had stated a count rather than the subjects
      * (`feedback/2026-08-03-144410`) — `D-ANS-050`.
      */
@@ -9149,9 +9149,9 @@ final class HintsTest extends TestCase
         $left = array_column($brief->data['omittedHints'], 'id');
         self::assertContains('core-tests', $left);
 
-        // The tier moves a hint and leaves the answer whole. What the brief
-        // carries and what it names between them are what the lookup is true for
-        // these paths, in another order.
+        // The tier moves a hint and leaves the answer whole. The hints the brief
+        // contains and the ones it names together equal what the lookup returns
+        // for these paths, in another order.
         $ids = array_column($lookup->data['hints'], 'id');
         sort($ids);
         $reachable = array_merge($carried, $left);

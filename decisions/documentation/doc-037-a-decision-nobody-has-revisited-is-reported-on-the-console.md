@@ -9,8 +9,8 @@ coveredBy:
 
 # D-DOC-037 — A decision nobody has revisited is reported on the console
 
-**The head of a decision that carries no dated section may name no `bin/cli`
-command the console does not have.**
+**The head of a decision that has no dated section may name no `bin/cli` command
+the console does not have.**
 
 Three entries presented a deleted command as the way to do the thing. The only
 thing that had ever checked a command name was a todo's `**Run:**` line.
@@ -45,7 +45,7 @@ thing that had ever checked a command name was a todo's `**Run:**` line.
   wrote what changed, which is the mechanism this repository already has. It is
   also the looser half of this entry, and the reason is below.
 - No statement is rewritten. A decision is what stood settled on its date.
-  `D-FBK-012` and `D-DOC-017` got a **Since then** that carries the account to
+  `D-FBK-012` and `D-DOC-017` got a **Since then** that extends the account to
   today instead, the shape `D-FBK-017` already used.
 - A test rather than a command. The answer is binary and belongs where a rename
   that misses a reference fails the suite. That is what `bin/cli links:check`
@@ -55,7 +55,7 @@ thing that had ever checked a command name was a todo's `**Run:**` line.
 ## Assumed
 
 - That a dated section means somebody read the head. It does not: two of the
-  three found here carry one. What it means is that somebody was in the file,
+  three found here have one. What it means is that somebody was in the file,
   which is the closest thing to a signal there is. A check on the head under a
   dated section too would demand a rewrite of statements.
 - That the corpus outside `decisions/` can go unchecked. `documentation/` and

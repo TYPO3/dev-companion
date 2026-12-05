@@ -78,8 +78,8 @@ one. This is the asking.
   changed one sentence. That is the commit `D-DOC-034` refuses for a different
   reason, and the todo behind this entry said it belongs to whoever merges.
 - A recorded answer goes stale from something neither `knowledge/` nor `src/`
-  contains, the manuals, the tracker, a package a checkout carries. The report
-  calls those pages current.
+  contains, the manuals, the tracker, a package a checkout has. The report calls
+  those pages current.
 
 ## Since then
 

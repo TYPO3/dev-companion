@@ -26,8 +26,8 @@ it points at is a directory the site does not carry.
   Served as they stand, every one of them is a 404.
 - Eleven of its directories carry their own page as `readme.md`, and a generator
   publishes a directory as `index.md`.
-- Nothing else in the corpus needs a hand. No page carries front matter, none of
-  the 582 fenced blocks contains a relative link, and the whole tree is 1.1 MB.
+- Nothing else in the corpus needs a hand. No page has front matter, none of the
+  582 fenced blocks contains a relative link, and the whole tree is 1.1 MB.
 - GitHub Pages serves the repository root or `/docs` when it deploys from a
   branch, and this directory is neither.
 - A Python renderer would be the only one in a repository whose whole upkeep is
@@ -65,7 +65,7 @@ it points at is a directory the site does not carry.
 - The search comes from here as well, from `documentation:search`, and the
   browser filters it. The index covers the prose and not the fenced blocks. That
   limits it to 213 KB and keeps a page that answers a question above the one
-  whose recorded answer happens to carry the word.
+  whose recorded answer happens to contain the word.
 - The theme is this repository's own, and one file. It is a layout that shadows
   the default one, with the stylesheet inline. The navigation comes from
   `env.allDocuments` rather than from a `toctree` nothing here can write.

@@ -80,7 +80,7 @@ current API. One line above the signature the docblock reads
   next major. The other says that `getSystemResourceUri()` is a third thing
   beside the two. It is `@internal`, reserved for the core's own call sites, a
   finding rather than a shorthand.
-- Both carry no version number, no changelog id and no count, which is what
+- Both contain no version number, no changelog id and no count, which is what
   `HintsTest::noHintStatesSomethingThatOnlyAppliesOnOneBranch` limits a hint to.
   The band carries the branch and the sentence has to read the same on all of
   them. "The next major has removed it" and "before this major reaches LTS" are

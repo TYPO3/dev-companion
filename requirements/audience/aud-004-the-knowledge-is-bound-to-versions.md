@@ -19,7 +19,7 @@ testedBy:
 **The knowledge binds to versions.**
 
 `knowledge/versions.json` declares which TYPO3 lines the knowledge covers. A
-statement that is not true on all of them carries `since`/`until` as data rather
+statement that is not true on all of them has `since`/`until` as data rather
 than says so in its prose. An answer is for the version the caller stated, else
 for the one the installation under read runs, else for none. Then every
 statement comes back with the range it is true for. A catalog entry carries the

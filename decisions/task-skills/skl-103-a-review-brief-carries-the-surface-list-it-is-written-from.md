@@ -143,6 +143,6 @@ and findings judged all three. It made no task list either: in Claude Code
 
 So `SURFACES_OWED` and step 3 ask for the list in the reply in every case. The
 report now contains the lookup: an **assessed** row in **Surfaces** cites the
-call its entry carries, and a surface without it is **unassessed**. A judge
+call its entry contains, and a surface without it is **unassessed**. A judge
 reads that off the trace and the table. This entry is wrong on that change too
 if the next run marks a surface assessed without its call.

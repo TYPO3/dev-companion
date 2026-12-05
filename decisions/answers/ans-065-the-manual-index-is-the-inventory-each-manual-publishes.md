@@ -108,7 +108,7 @@ named CSS or JavaScript reached it.
   read. The book disappears from the search while its pages render fine, and the
   caller is told the source did not answer.
 - A session that makes one lookup is the ordinary one. Then this costs the host
-  ten times what the navigation tree cost and the kept index never pays it back.
+  ten times what the navigation tree cost and the kept index never repays it.
 - The longer stated titles cost more ranks than they buy. The functional testing
   chapter already answers with a sibling page rather than its index. A second
   query that does the same is the pattern rather than the exception.

@@ -7,8 +7,8 @@ status: confirmed
 
 # D-EVI-002 — A skill crossing is read rather than run
 
-**The skill text and the contract case read by hand check that a session hands
-over from one task skill to another.**
+**The skill text and the contract case read by hand check that a session passes
+work from one task skill to another.**
 
 No forward run will exist to produce it.
 

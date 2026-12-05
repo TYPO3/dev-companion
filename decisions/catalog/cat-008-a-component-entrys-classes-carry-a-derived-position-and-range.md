@@ -19,8 +19,8 @@ coveredBy:
 
 # D-CAT-008 — A component entry's classes carry a derived position and range
 
-**Each class in a component entry carries where it sits and the majors it
-applies on. Both come from the compiled `backend.css` rather than from a hand.**
+**Each class in a component entry states where it sits and the majors it applies
+on. Both come from the compiled `backend.css` rather than from a hand.**
 
 A review on 2026-08-24 found what the curated lists cost. A caller told that
 `table-fit` exists still attaches it to the wrong element. The entry keeps its
@@ -73,8 +73,8 @@ Measured on 2026-08-24 against `.checkouts/` 12.4, 13.4, 14.3 and main.
   major, and writes them to files of their own. So nothing hand-edited sits in
   what a command overwrites. `catalog:check` verifies the committed result
   against the checkouts, as it does for everything else.
-- Each class carries where it sits relative to its component's root: around it,
-  on it, or below it. It also carries the range that position is true on. A
+- Each class states where it sits relative to its component's root: around it,
+  on it, or below it. It also states the range that position is true on. A
   position says nothing about whether the component requires the class, because
   a selector cannot.
 - What the core styles inside a class is a separate field and says so in its

@@ -13,7 +13,7 @@ submission intent, "push", "review", describe maintenance anywhere. So the
 intent needs positive evidence of core work and this text carries none. The
 contributor is in a core checkout all the same, and the submission rules reach
 them as a conditional match rather than as fact. What the test checks here is
-that the condition stays cheap to answer.
+that the condition stays fast to answer.
 
 **What the agent needs from this server**
 

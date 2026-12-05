@@ -13,7 +13,7 @@ coveredBy:
 touched. Its length is two or three paragraphs rather than one.**
 
 A reviewer corrected a session on both, and the session reported one convention
-it had met and one it had inferred. The corpus carries the first and refutes the
+it had met and one it had inferred. The corpus states the first and refutes the
 second.
 
 ## Evidence
@@ -61,7 +61,7 @@ second.
 
 - That commits since 2025-01-01 on `main` represent the convention on the
   maintained branches too. Read on `main` alone, where the backports of the same
-  patches carry the same bodies.
+  patches have the same bodies.
 - That a count written as a numeral is how such a body would write one. A body
   that spells "sixty-eight files" is not in the twelve and the search did not
   look for one.

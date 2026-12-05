@@ -34,6 +34,6 @@ both readings.
   from. Every hint the brief carries for the two core paths declares `core` or
   declares nothing, and `omittedHints` names the two it moved down.
 - `HintsTest::anExtensionBriefSpendsItsSlotsOnTheExtensionHints`, the mirror,
-  and the half a scope assertion cannot state. What the brief carries and what
-  it names between them are what `typo3_hint_lookup` is true for those paths. So
-  the tier moved a hint rather than lost one.
+  and the half a scope assertion cannot state. The hints the brief contains and
+  the ones it names together equal what `typo3_hint_lookup` returns for those
+  paths. So the tier moved a hint rather than lost one.

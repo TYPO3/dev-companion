@@ -67,7 +67,7 @@ documents the tags; there was nothing left for the book to rank.
   review*.
 - The prefix itself stays out. One and two letters fall under `MIN_LENGTH`, and
   `be:` under the stopword list that already has it — which is every namespace
-  the corpora carry.
+  the corpora contain.
 - `Documentation::book()` stays as it is and still reads `f:` alone. Which book
   the search runs in and which words it runs on are two questions.
 

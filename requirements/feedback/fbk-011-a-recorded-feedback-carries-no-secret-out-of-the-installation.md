@@ -61,8 +61,8 @@ where the value came from. They say that a value the installation keeps secret
 is not part of it. That is what asks the session not to paste one in the first
 place, and it is what the residue below rests on.
 
-Untested, and left to the words of the fields to carry. A base64 value with a
-`/` in it, which the corpus showed looks the same as a class path. base64url and
-the JWTs made of it, whose `-` and `_` run into every changelog identifier. A
-short secret on its own, with no name beside it and no shape to know it by. A
-session that does not paste them is what protects those.
+Untested, and left to the words of the fields. A base64 value with a `/` in it,
+which the corpus showed looks the same as a class path. base64url and the JWTs
+made of it, whose `-` and `_` run into every changelog identifier. A short
+secret on its own, with no name beside it and no shape to know it by. A session
+that does not paste them is what protects those.

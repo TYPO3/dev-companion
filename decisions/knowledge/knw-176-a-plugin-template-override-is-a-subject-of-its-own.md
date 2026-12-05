@@ -35,7 +35,7 @@ cover.**
   `Partials/Form` wraps the advanced search link in
   `settings.displayAdvancedSearchLink`, set to 1 in its setup on all four. So
   the feedback's "only the template decides whether that link is written" does
-  not come true, and the hint names the setting as the cheaper lever.
+  not come true, and the hint names the setting as the easier lever.
 - `LocalizationUtility::translate()` merges `plugin.tx_<ext>._LOCAL_LANG` over
   the language file in `.checkouts/12.4`, `13.4` and `14.3`. On 14.3 it derives
   the extension from a `<ext>.messages` domain, which is what indexed_search's

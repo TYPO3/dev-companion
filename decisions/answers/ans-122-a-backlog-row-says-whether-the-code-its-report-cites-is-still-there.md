@@ -165,9 +165,9 @@ the checkout.
 - That a name a report gives bare means the class an installed package ships
   under it. The page read on 2026-08-27 has the counter-case already: `Example`
   belongs to an example extension and matches two core test fixtures.
-- That a caller on a triage of the core backlog stands in a tree that contains
-  the core. That is a checkout for a contributor, and `vendor/` for everybody
-  else. Both are `Source::Packages`.
+- That a caller on a triage of the core backlog is in a tree that contains the
+  core. That is a checkout for a contributor, and `vendor/` for everybody else.
+  Both are `Source::Packages`.
 
 ## Wrong if
 

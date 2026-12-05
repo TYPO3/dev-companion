@@ -496,7 +496,7 @@ Called with:
                             14
                         ],
                         "constraint": ">=13.4.29 <=14.99.99",
-                        "terDownloads": 4649800,
+                        "terDownloads": 4649802,
                         "packagistDownloads": 5972696,
                         "foundIn": [
                             "https://packagist.org",

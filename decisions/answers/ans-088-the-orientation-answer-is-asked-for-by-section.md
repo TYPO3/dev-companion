@@ -63,9 +63,9 @@ part of the orientation it lacks.
   whole mitigation for a lexical matcher over an English corpus.
 - **A withheld section is absent rather than empty, and `withheld` names it.**
   An empty `covers` reads as a server that covers nothing, which is the failure
-  the installation diagnostic moved into the payload for. `withheld` carries
-  what each absent part would have contained, so nobody can read a narrowed
-  answer as the whole one.
+  the installation diagnostic moved into the payload for. `withheld` states what
+  each absent part would have contained, so nobody can read a narrowed answer as
+  the whole one.
 - **The console is not resolved where `installation` was not asked for.** It is
   the one part of this answer that costs seconds rather than bytes: two
   `ddev describe` calls, 0.869s against a stopped project on 2026-08-04.

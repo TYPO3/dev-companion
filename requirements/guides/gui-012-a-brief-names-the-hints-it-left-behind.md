@@ -9,7 +9,7 @@ testedBy:
 
 # R-GUI-012 — A brief names the hints it left behind
 
-**Where `typo3_task_guide` carries fewer hints than `typo3_hint_lookup` has for
+**Where `typo3_task_guide` names fewer hints than `typo3_hint_lookup` has for
 the same paths, the brief names the ones it left.**
 
 A sentence that states the count and not the subjects leaves a caller with four
@@ -26,5 +26,5 @@ did not reach is visible before the caller opens a file.
 `9f6c6eb9093` (2026-08-03). It read the brief's four hints and made no separate
 `typo3_hint_lookup` call. It established `#[Autowire(lazy: true)]` for the
 patch's new service dependency with a grep of three call sites out of the
-checkout. `dependency-injection` is the seventh hint the lookup is true for the
+checkout. `dependency-injection` is the seventh hint the lookup returns for the
 five paths of that brief.

@@ -25,9 +25,9 @@ is the only place that can state the range.
 ## Evidence
 
 - `D-VER-002` rests on two properties. A caller reads the corpus whole rather
-  than filters it, and the same statements carry a bound where a caller acts on
+  than filters it, and the same statements have a bound where a caller acts on
   them. A shipped file has neither. The document is where the caller acts, and
-  no hint carries the file for the range to sit on.
+  no hint has the file for the range to sit on.
 - Its confirmation on 2026-08-02 is what the cost of no bound looks like.
   `typo3_script_lookup` handed a 12.4 contributor `-s checkIntegrityXliff`,
   `-s normalizeXliff` and `-s build`, none of which that branch has. The remedy
@@ -37,9 +37,10 @@ is the only place that can state the range.
   `typo3/testing-framework` lines 8 and 9 both PHPUnit XML files differ in the
   schema URL, `10.1` against `11.2`, and in
   `beStrictAboutTestsThatDoNotTestAnything`. Line 9 and `main` are identical.
-- Nothing new has to exist one layer down. `Versions::appliesTo()` answers whether a
-  range covers a major, `Versions::target()` and `Versions::targets()` resolve
-  what the caller is on, and `Hints::forVersion()` is the filter this mirrors.
+- Nothing new has to exist one layer down. `Versions::appliesTo()` answers
+  whether a range covers a major, `Versions::target()` and `Versions::targets()`
+  resolve what the caller is on, and `Hints::forVersion()` is the filter this
+  mirrors.
 
 ## Decided
 
@@ -56,7 +57,7 @@ is the only place that can state the range.
   answer two ways.
 - The declaration is data, so the two guards in `KnowledgeTest` change around
   the new premise rather than go. A version written into a sentence stays wrong,
-  and a suite only some branches carry stays wrong, because a filter can read
+  and a suite only some branches have stays wrong, because a filter can read
   neither.
 - Per-paragraph bounds stay refused. The section is the unit, which is what
   `D-VER-002` called per-bullet metadata and what this does not introduce.
@@ -75,8 +76,8 @@ is the only place that can state the range.
 - A caller with no target gets two variants of one file with nothing in the
   answer that says which to write out.
 - A bound appears on a section whose body is prose rather than a file. So the
-  corpus starts to filter the long form of a subject that the hints already
-  carry with a bound.
+  corpus starts to filter the long form of a subject that the hints already have
+  with a bound.
 - The declaration reaches a caller as part of the file it binds.
 - A section has a bound and nothing reads the range it declares, because the
   tool the caller used passes no target. Nothing runs over that one. Which tools

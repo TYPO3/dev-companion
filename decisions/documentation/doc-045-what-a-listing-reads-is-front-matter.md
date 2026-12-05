@@ -50,7 +50,7 @@ file already keeps data.
   **Decided**. An empty list somebody wrote and a list nobody wrote look
   identical otherwise. The five entries that explained the absence are the ones
   worth a legible form.
-- A requirement's `## Held by` stays a section. 48 of its 222 entries carry a
+- A requirement's `## Held by` stays a section. 48 of its 222 entries have a
   clause per test that says what that test checks, which is what `D-DOC-004`
   chose the shape for. A move of the names alone would leave the clause with
   nothing to point at. What that costs is the two corpora that say it in two

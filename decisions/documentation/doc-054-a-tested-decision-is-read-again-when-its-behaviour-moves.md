@@ -27,7 +27,7 @@ attribute is the pointer, and the failure is the appointment.
   behaviour is the one who reads it, `D-DOC-044`.
 - A scheduled visit arrives at no moment in particular. It was 155 entries deep
   this morning and the oldest was three weeks old, which is what a queue nobody
-  owes looks like.
+  works off looks like.
 
 ## Decided
 

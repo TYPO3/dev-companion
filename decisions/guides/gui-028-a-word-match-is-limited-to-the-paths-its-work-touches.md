@@ -12,7 +12,7 @@ coveredBy:
 # D-GUI-028 — A word match is limited to the paths its work touches
 
 **An intent may declare `paths`, the fragments of the files its work touches.
-Where the caller names paths and none of them carries one, a word match of that
+Where the caller names paths and none of them has one, a word match of that
 intent is `weak`. `tca-field` declares `Configuration/TCA/` and
 `ext_tables.sql`.**
 
@@ -27,7 +27,7 @@ intent is `weak`. `tca-field` declares `Configuration/TCA/` and
 
 ## Decided
 
-- `weak` rather than gone. A `weak` intent's items carry their condition. A
+- `weak` rather than gone. A `weak` intent's items state their condition. A
   caller that adds a field may name the model class before the TCA file exists,
   and the intent must still reach that caller.
 - A caller that states the intent through `changeType` keeps the match. So does

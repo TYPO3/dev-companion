@@ -111,7 +111,7 @@ short. Moving it means the list has to do its own.
   already answers with ShouldUseCachedPageDataIfAvailableEvent where it used to
   answer with the TCA checkbox pages.
 - The hint and prose corpora turn out to have stayed the same only because their
-  fields are long. A term nothing carries counts as if the square root of the
+  fields are long. A term nothing contains counts as if the square root of the
   corpus applied to it. So an admitted word the corpus has no answer for lowers
   the coverage of everything beside it. `record id uid field` returns three
   hints where it returned five.

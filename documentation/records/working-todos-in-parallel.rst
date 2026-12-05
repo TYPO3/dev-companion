@@ -8,7 +8,7 @@ each session gets different work, where each writes, and how its work comes
 back. One session still works one todo as :doc:`working-a-todo` describes, and that page applies here unchanged. Nothing on this page replaces the read, the
 research or the question that a todo needs.
 
-Parallel work pays where the queue contains work that does not overlap. That is
+Parallel work is worth it where the queue contains work that does not overlap. That is
 most of what accumulates here: entries that each name a decision and touch
 different parts of the checkout. It does not pay for two todos about one file,
 and it does not pay for one todo.

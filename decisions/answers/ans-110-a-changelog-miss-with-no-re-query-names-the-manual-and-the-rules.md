@@ -10,7 +10,8 @@ coveredBy:
 # D-ANS-110 — A changelog miss with no re-query names the manual and the rules
 
 **A changelog miss that offers no re-query names both corpora that answer
-instead. The manual for what is still true, the rules for what a patch owes.**
+instead. The manual for what is still true, the rules for what a patch still has
+to meet.**
 
 `R-ANS-018` was met on the branch with an offer alone, which is the branch a
 caller least needs it on. The miss with nothing left to ask is the one that ends

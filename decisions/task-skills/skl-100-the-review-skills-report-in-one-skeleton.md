@@ -48,9 +48,9 @@ and the fields of a finding.**
   rank by a decision none of them makes. The core band *Correct and checked*
   became *Checked and correct*, so the shared heading has one name.
 - **The line form is a gate of named rules**, one per place a report drifted. A
-  head field contains its value alone, and a finding carries every field. The
-  three lists have one line each, the claim, an em dash and its source. A status
-  cell has one word, and a surface read in part takes two rows.
+  head field contains its value alone, and a finding has every field. The three
+  lists have one line each, the claim, an em dash and its source. A status cell
+  has one word, and a surface read in part takes two rows.
 - **The answer is the fence and at most a handover after it.** The handover is
   the order of the work and the skill that takes each finding. `REVIEW-01` asks
   "what should happen next", and a ban on the handover would leave that half to

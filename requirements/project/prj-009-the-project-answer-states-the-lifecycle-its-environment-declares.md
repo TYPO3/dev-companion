@@ -34,5 +34,5 @@ environment, so the answer reads as complete while it lacks the executable half.
 project from a fresh clone in `/home/benji/projects/site-demo-typo3-org`. Every
 step of it came from a read of `.ddev/config.yaml` and
 `.ddev/providers/dump.yaml` by hand. Re-run the same day: `environment` is still
-`via`, `php`, `source` and `entered`, and `commands` is still true the one
+`via`, `php`, `source` and `entered`, and `commands` still contains the one
 composer script.

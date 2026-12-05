@@ -63,7 +63,7 @@ returns and what the object built from one of them looks like.
 ## Assumed
 
 - That a caller meets the shape through an array rather than through the object.
-  The hint states both accessors, but the sentences stand in order for somebody
+  The hint states both accessors, but the sentences are in order for somebody
   who has `$row`, because that is the form the report came in.
 - That `_system` stays one level deep. `language` and `version` are objects
   inside an array that is otherwise scalars. A caller who serialises the row

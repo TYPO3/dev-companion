@@ -90,7 +90,7 @@ declined proposal, so the reason to leave it unguarded was never true of
 anything in it. A declined proposal does not stay declined, and the name is what
 a later session searches for when the demand comes back. So the five as prose
 threw away the handle, and that change went back. And the guard may not keep a
-list of former names, which carries the corpus's history in the code.
+list of former names, which keeps the corpus's history in the code.
 
 What replaces it is the distinction a reader wants anyway. **A tool name in
 backticks is one to call, and a name under discussion stands plain.** The match

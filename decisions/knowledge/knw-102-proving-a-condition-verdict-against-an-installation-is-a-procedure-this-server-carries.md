@@ -13,7 +13,7 @@ document below `knowledge/documents/any/testing/`, beside the browser check.**
 A session that repaired an extension's own conditions on v14 had to prove the
 break before the fix. A verdict emits nothing and logs nothing, so the proof is
 indirect. The first marker the session grepped for was markup both templates
-carry, a false positive the session trusted for two round trips.
+contain, a false positive the session trusted for two round trips.
 
 ## Evidence
 

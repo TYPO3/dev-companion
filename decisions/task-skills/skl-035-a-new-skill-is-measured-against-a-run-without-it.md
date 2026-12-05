@@ -12,7 +12,7 @@ skill. An edit to a published skill does not.**
 
 That a domain earned a skill is the first of the three author steps nothing
 reads off a file. It is the one a run can check, and the only one where the cost
-buys a decision rather than a reassurance.
+gives a decision rather than a reassurance.
 
 ## Evidence
 
@@ -28,9 +28,9 @@ buys a decision rather than a reassurance.
   variant. So one measured change is a few dollars and a session's attention.
 - Three quarters of the mechanism is already here. `scenarios/contracts/`
   contains the prompts, `scenarios/runs/` records a graded run, and
-  `documentation/records/` carries the debrief. `.environments/` makes a
-  checkout without the skills cheap to produce. The absent half is the run
-  without the skill.
+  `documentation/records/` has the debrief. `.environments/` makes a checkout
+  without the skills easy to produce. The absent half is the run without the
+  skill.
 
 ## Decided
 

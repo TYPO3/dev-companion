@@ -52,7 +52,7 @@ the one workflow in which the failure cannot arise.
   that arises only where a change has authorisation on work somebody else
   decided.
 - No test checks this entry, because what it decided is that nothing changes.
-  Tests check the three surfaces that do carry the boundary where they stand.
+  Tests check the three surfaces that do state the boundary where they stand.
   `KnowledgeTest::theRulesSayWhatShapeAPatchIsLeftIn` for the contribution
   rules, and the review skill's own tests for the boundary line.
 

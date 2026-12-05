@@ -48,14 +48,14 @@ dead ends.
 - A **Since then** carries no date, so `Decisions::datedLines()` does not read
   it and the status still names the `Confirmed on` above it. No check changes.
 - **Where a revoked entry has a part that is still true, a decision that covers
-  that part is what carries it, and `revokedBy` names it.** `D-DIS-002` left the
+  that part is what records it, and `revokedBy` names it.** `D-DIS-002` left the
   DDEV half to the queue and `D-DIS-007` took it; `D-KNW-006` answered
   `D-KNW-001`'s domain half. Both were that pattern with the link absent, and
   both now name their successor. This is the second half of what
   [`D-DOC-003`](doc-003-a-decision-says-what-came-back.md) settled. It weighed
   an `amended` state for the partly-wrong entries and dropped it. A state that
   says "some of this is safe" does not say which. What it left the reader is the
-  revocation's own dated line. What this adds is the entry that carries the half
+  revocation's own dated line. What this adds is the entry that records the half
   that is still true.
 - Not a check. Whether a **Wrong if** fired is a judgement, and nothing here can
   check a dated section's prose to one. What keeps this is the session that
@@ -79,7 +79,7 @@ dead ends.
   a claim the title should carry, and the title sweep would not have been
   enough.
 - A revoked entry turns up whose `Revoked on` names a part that is still true
-  and no decision carries it. Four do today, `D-CAT-002`, `D-KNW-002`,
+  and no decision records it. Four do today, `D-CAT-002`, `D-KNW-002`,
   `D-SCO-001` and `D-SCO-004`, and `todo/open/2026-08-23-120000` is what reads
   them. If that visit finds nobody owes a decision after all, this bullet is
   where the rule is too strict.

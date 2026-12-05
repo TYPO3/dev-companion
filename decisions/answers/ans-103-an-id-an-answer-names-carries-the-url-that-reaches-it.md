@@ -16,8 +16,8 @@ coveredBy:
 with no URL to print gains one.**
 
 An agent that repeats an id to a person renders it as a link. A bare number
-gives it nothing to render but a guess. Three lines in two tools hand over a
-number whose URL the data half already has, or has nowhere at all.
+gives it nothing to render but a guess. Three lines in two tools give a number
+whose URL the data half already has, or has nowhere at all.
 
 ## Evidence
 

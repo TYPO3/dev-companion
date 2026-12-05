@@ -1,7 +1,7 @@
 # EXT-01 — Making the extension run on the next major
 
 **Environment:** `E-EXT` · **Contract:** `met` — the multi-major upgrade
-workflow exists since 2026-07-31 and owns the order this case asks for
+workflow exists since 2026-07-31 and sets the order this case asks for
 **Tested by:** `ScopeTest::noCoreScriptIsHandedToARepositoryThatDoesNotHaveIt`,
 `PackageSourcesTest::theChangelogOfTheInstalledCoreIsSearchable`,
 `SkillTest::anUpgradeIsOrderedWorkAndStopsWhereAnotherSkillStarts`,

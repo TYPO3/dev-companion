@@ -121,6 +121,6 @@ work that answers it are one skill, published as `typo3-extension-health`. It
 writes its own surface list and then works the agreed list off. That is what the
 bullet said would settle it, and the word "conformance" appears nowhere in the
 published workflow. `D-SKL-064` stands instead, and what this entry established
-stands inside it — each item still crosses into the skill that owns it. The
-strikethrough in **Decided** points at a **Since then** this entry never gained.
-What it names is a worklist that stays in the session.
+stands inside it — each item still crosses into the skill that is responsible
+for it. The strikethrough in **Decided** points at a **Since then** this entry
+never gained. What it names is a worklist that stays in the session.

@@ -9,8 +9,8 @@ coveredBy:
 
 # D-SKL-052 — The injected size of a skill is what the retention rule leaves
 
-**What keeps a workflow small is the rule that it retains no fact a tool owns.
-So a session measures the injected size rather than budgets it.**
+**What keeps a workflow small is the rule that it retains no fact a tool
+answers. So a session measures the injected size rather than budgets it.**
 
 A session measured the two skills that carried its build and asked for a watch
 on the number. Somebody would watch a number and trade against it. What produced

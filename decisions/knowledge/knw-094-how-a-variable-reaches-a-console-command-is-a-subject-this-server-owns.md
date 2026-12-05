@@ -118,9 +118,9 @@ What the session paid for is the raw flag, and it is stranger than one attempt
 could tell. Its presence is what switches, not the value given to it. Its own
 help says it defaults to the opposite of what the default does. The reading also
 confirms that there is a shell on that transport and every argument is spent
-through it. The third **Wrong if** is not true, since a second project carries
-the same variables. So the statement says what those lines mean rather than what
-a configuration always has.
+through it. The third **Wrong if** is not true, since a second project has the
+same variables. So the statement says what those lines mean rather than what a
+configuration always has.
 
 ## Since then
 

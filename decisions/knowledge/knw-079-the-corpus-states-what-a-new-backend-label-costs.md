@@ -67,7 +67,7 @@ fourth thing a session does to a label rather than a second subject.
 ## Assumed
 
 - That a caller arrives with the failure rather than with the feature. The
-  statements stand in order for somebody who has a throw. The import stands as
+  statements are in order for somebody who has a throw. The import stands as
   where the module comes from rather than as how to write one.
 - That the hard reload is the whole of the browser half. Nothing here drove a
   browser. This run read the `max-age` and the identifier the URL carries. It

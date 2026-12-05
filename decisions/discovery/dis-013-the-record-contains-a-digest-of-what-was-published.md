@@ -56,11 +56,11 @@ under the current name, and every listing on both sides agreed.
   than an addition, and this is it.
 - Against a comparison of the published files themselves. It cannot lie, catches
   a hand-edited copy, and reads every published tree of every recorded client at
-  every server start. Every session pays that cost for a case that is one edit
+  every server start. Every session incurs that cost for a case that is one edit
   in this package.
-- Against recording `Factory::SERVER_VERSION`. It is the cheapest and it lies.
-  The constant sits at `0.3.0` and moves rarely, so after every change between
-  two bumps the digest still says the project is current.
+- Against recording `Factory::SERVER_VERSION`. It costs least and it lies. The
+  constant sits at `0.3.0` and moves rarely, so after every change between two
+  bumps the digest still says the project is current.
 
 ## Assumed
 
@@ -86,7 +86,7 @@ under the current name, and every listing on both sides agreed.
   of that at every start is the question to answer.
 - The instructions gain a sentence again and there is nowhere to put it. The
   budget goes either way. What this change establishes is that the notice fires
-  rarely and the routing is what pays for it. The next session may read that
+  rarely and the routing is what justifies it. The next session may read that
   trade differently.
 
 ## Since then

@@ -38,4 +38,4 @@ path repository resolves to one realpath, so it stays the project's own. A read
 of the vendor path would have made the extension under work a dependency of the
 repository it is. The first displaces nothing. What a fixture cannot settle is
 what the extra entry costs a monorepo somebody works in. This entry has no guess
-at which roots are containers, because nothing in the metadata carries it.
+at which roots are containers, because nothing in the metadata states it.

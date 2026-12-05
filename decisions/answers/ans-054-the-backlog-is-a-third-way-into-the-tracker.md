@@ -58,8 +58,8 @@ That is the shape `D-FBK-027` names as what earns a tool.
 - `total` comes back with every page. A caller shown thirty of 2487 that reads
   them as the set has measured the limit rather than the backlog.
 - The tool fetches the categories and keeps them for a day, and the source does
-  not carry them. The core can add to a list in the code and nothing reports it,
-  and the addition is exactly the subsystem somebody would filter for.
+  not contain them. The core can add to a list in the code and nothing reports
+  it, and the addition is exactly the subsystem somebody would filter for.
 - A word that matches no category reads nothing and says which areas exist. Sent
   on with no filter it would answer with the whole backlog. That is a set about
   everything in the shape of a set about one thing.

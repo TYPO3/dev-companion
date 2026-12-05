@@ -11,8 +11,8 @@ coveredBy:
 # D-DOC-053 — What no test checks says why in the entry
 
 **One sweep covered the corpus, and what stayed uncovered stayed for a reason
-the entry itself carries. So the number the check prints is a state rather than
-a backlog.**
+the entry itself states. So the number the check prints is a state rather than a
+backlog.**
 
 An attribute arrives because a test would catch the entry's **Wrong if**, never
 because a report would be shorter.
@@ -32,12 +32,12 @@ because a report would be shorter.
 - The 23 left fall in three kinds and none of them is neglect. Seven `confirmed`
   are process, how a session judges a feedback, how evidence comes about, and
   nothing runs over them. Nine record a gap or a defect nobody has closed, so
-  there is no behaviour to check. The rest decide that a domain earns a skill or
-  that a fact belongs in a document, whose **Wrong if** only a session can
-  settle.
+  there is no behaviour to check. The rest decide that a domain justifies a
+  skill or that a fact belongs in a document, whose **Wrong if** only a session
+  can settle.
 - The four declined ones are the measure of the criterion. A test that asserts a
   skill exists is not true "this domain earns a skill". A test that asserts no
-  skill carries a fetch line watches for something nobody has written.
+  skill has a fetch line watches for something nobody has written.
 
 ## Decided
 

@@ -70,7 +70,7 @@ work the threads out of the reply ids for itself.
   and this answer is not the place that repeats the mistake.
 - **The refusal stands**: this server hands over the state and does not judge
   whether a question got an answer. A resolved thread can contain an open
-  question, and an unresolved one can carry the reply that settled it —
+  question, and an unresolved one can contain the reply that settled it —
   `D-ANS-079`.
 
 ## Assumed

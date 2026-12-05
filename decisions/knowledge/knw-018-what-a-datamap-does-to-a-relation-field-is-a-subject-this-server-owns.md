@@ -36,7 +36,7 @@ which is where this one reached for SQL.
   `bin/cli hints:probe "IRRE inline child records written through DataHandler datamap parent field"`
   returns `datahandler-persistence` at `appliesTo(18) + text(324)`. Its seven
   statements are the datamap, the position pid and the backend user.
-- The feedback's claim about TYPO3 is true, and one method carries the answer.
+- The feedback's claim about TYPO3 is true, and one method contains the answer.
   On `.checkouts/14.3`, `DataHandler::checkValue_inline_processDBdata()` starts
   a `RelationHandler` on the value array of child uids. Where the field declares
   `foreign_field` it calls `writeForeignField()` and stores `countItems(false)`

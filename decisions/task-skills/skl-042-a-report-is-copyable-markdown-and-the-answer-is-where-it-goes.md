@@ -67,7 +67,7 @@ issue, a chat. Rich rendering is what it does not survive.
 
 ## Since then
 
-All four skills whose product is a report carry the sentence, and
+All four skills whose product is a report contain the sentence, and
 `SkillTest::aReportIsCopyableMarkdownAndTheAnswerIsWhereItGoes` checks the set.
 `typo3-extension-conformance` is inside `typo3-extension-health` since
 `8a67338a`.

@@ -149,7 +149,7 @@ analyser and nothing else in that layer.
   container's `^8.4` against a core that requires `^8.2` narrows its own range
   by two minors with every check still green.
 - **This change archives `055658`.** It reports no gap, so the ladder has no
-  rung for it. What it carries stands above as the boundary, and both fields it
+  rung for it. What it states stands above as the boundary, and both fields it
   asks to keep are already requirements that tests check. It is not a
   **Confirmed on** anywhere: an account of a run confirms nothing, which is what
   `D-FBK-018` settled.

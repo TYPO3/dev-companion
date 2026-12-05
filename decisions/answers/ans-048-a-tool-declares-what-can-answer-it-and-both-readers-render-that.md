@@ -64,6 +64,6 @@ the schema promised a fallback that would never arrive.
 - A new tool arrives whose answer comes from something none of the five names.
   The writer picks the nearest case to leave the enum alone. The clause then
   says something true of no source.
-- The clause meets a client's tool-list budget and loses. 26 tools carry it in
+- The clause meets a client's tool-list budget and loses. 26 tools include it in
   every session, and nothing here has weighed that against what a client will
   accept.

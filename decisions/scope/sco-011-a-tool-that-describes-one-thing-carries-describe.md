@@ -72,7 +72,7 @@ of that enum were also the two with the wrong verb, so one rename settles both.
   go out at `tools/list` on every connection and
   `bin/typo3-dev-companion update` publishes the skills again. So a stale name
   survives only in a skill file somebody copied by hand.
-- That a caller reads the verb at all. Nothing measures it. What the verb buys
+- That a caller reads the verb at all. Nothing measures it. What the verb gives
   is that two tools with one answer shape cannot have different verbs, which
   `ToolNamingTest::toolsSharingAnOutputSchemaShareTheirVerb` does pass.
 

@@ -74,8 +74,8 @@ to know whether the class was still there. Run both ways on 2026-08-21, the
 lookup answers unbound and withholds the entry at `12.4`. The class itself is in
 the core's Sass on every covered branch. What binds the entry to v14 is one
 custom property, which is the design at work. The answer contains an eleven-name
-contract back whole so that a paste cannot carry a property that does not exist.
-The price is what this read makes visible, and `D-CAT-006` answered it on
+contract back whole so that a paste cannot contain a property that does not
+exist. The price is what this read makes visible, and `D-CAT-006` answered it on
 2026-08-21 with a second range over the class list.
 
 ## Confirmed on 2026-08-22

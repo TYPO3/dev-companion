@@ -18,13 +18,13 @@ of one afternoon's corpus is a number the corpus can grow out of.
 
 ## Decided
 
-- A term nothing in the corpus carries weighs `log(total) / 2`, as if the square
-  root of the corpus applied to it. At zero, the previous behaviour, «how do I
-  write a good sonnet» decayed into a query about *writing* and about *good*.
-  Something always answers that. At full weight, one unfamiliar word sank
-  queries the corpus does answer. Nobody wrote «upload», and the storage hint no
-  longer answered «file upload storage configuration». The sweep was flat
-  between a quarter and three quarters, so the entry takes the middle.
+- A term nothing in the corpus contains weighs `log(total) / 2`, as if the
+  square root of the corpus applied to it. At zero, the previous behaviour, «how
+  do I write a good sonnet» decayed into a query about *writing* and about
+  *good*. Something always answers that. At full weight, one unfamiliar word
+  sank queries the corpus does answer. Nobody wrote «upload», and the storage
+  hint no longer answered «file upload storage configuration». The sweep was
+  flat between a quarter and three quarters, so the entry takes the middle.
 - A term found in a field longer than the corpus's ordinary field counts less,
   on a log scale. Without it the longest hint — over a thousand words — answered
   at full confidence whenever a query's words all appeared in it somewhere. This

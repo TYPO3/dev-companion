@@ -91,7 +91,7 @@ question with the same shape.
 
 - That a resolved name is worth two lists this server did not read before. The
   store keeps the members for a day, and the search costs two calls only where
-  the members did not carry the name.
+  the members did not contain the name.
 - That the members are enough of a candidate list. Where the name resolves to
   nobody, what comes back is the boundary and the way past it rather than 185
   names nobody asked for.

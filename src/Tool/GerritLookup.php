@@ -362,7 +362,7 @@ final class GerritLookup extends ReadOnlyTool
                         'patchSet' => Schema::integer('The patch set the entry stands at now.'),
                         'chainedAt' => Schema::integer('The patch set of the entry that the chain stands on. Lower than patchSet means the stack contains the older one and that change has moved on since. Act on the entry by its number rather than on the patch set named here.'),
                         'url' => Schema::string('Where a person reads that change.'),
-                        'place' => Schema::string('Where the entry stands against the change the answer is about: above is stacked on it, below is what it stands on, this is the change itself. Empty where the chain is not true the change.'),
+                        'place' => Schema::string('Where the entry stands against the change the answer is about: above is stacked on it, below is what it stands on, this is the change itself. Empty where the chain does not contain the change.'),
                         'owner' => Schema::nullable(self::owner() + ['description' => 'Who owns the entry. A chain can mix owners, and the checkout skill\'s rule applies per link. Null where the read of the links did not answer.']),
                         'labels' => Schema::nullable([
                             'type' => 'array',
@@ -1016,7 +1016,7 @@ final class GerritLookup extends ReadOnlyTool
                 $lines[] = 'A heading above is what its thread stands at: the `unresolved` flag on the last '
                     . 'comment in it, which is where Gerrit keeps a thread\'s state and what it counts beside the '
                     . 'change. The flag on one comment is its own writer\'s, and the data half carries both. '
-                    . 'Neither is a judgement that a question was answered: a resolved thread can are still true one, '
+                    . 'Neither is a judgement that a question was answered: a resolved thread can still contain one, '
                     . 'and an unresolved thread can carry the reply that settled it. Which of them this review '
                     . 'would otherwise make a second time is yours to read.';
             }

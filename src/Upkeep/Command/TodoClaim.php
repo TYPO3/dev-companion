@@ -128,7 +128,7 @@ final class TodoClaim
      * Two ways a todo is not free, and they stand apart because they are
      * different things to do about it. One with a worktree is in hand, and that
      * is the arrangement at work. One whose branch stands with no worktree on
-     * it is work somebody left. The branch is still true the finished half, so it
+     * it is work somebody left. The branch still contains the finished half, so it
      * neither serves again nor goes here.
      *
      * The branches come in one call rather than one per todo, which is the same

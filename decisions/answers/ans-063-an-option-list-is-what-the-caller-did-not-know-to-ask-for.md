@@ -78,7 +78,7 @@ Read as a boundary rather than as a confirmation
   rather than three sessions of one task: a triage, a patch, a review. But the
   reader is the same, and its habits are the variable nothing here controls.
 - A strength names what a session would lose if it went. None of these is a
-  recorded run, so what they carry is where the boundary is, not that any
+  recorded run, so what they show is where the boundary is, not that any
   decision applies.
 
 ## Wrong if

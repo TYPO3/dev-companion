@@ -98,4 +98,4 @@ question this entry queued was the wrong one. What the research settled is where
 the files are.
 
 The statement no longer described this server from the same commit, and
-`D-KNW-044` carries what applies instead.
+`D-KNW-044` states what applies instead.

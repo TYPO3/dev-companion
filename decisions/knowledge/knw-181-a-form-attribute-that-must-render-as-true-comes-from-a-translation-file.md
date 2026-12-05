@@ -41,7 +41,7 @@ the string true comes from, and when a changed definition renders.**
 
 - Closed on the spot under `D-FBK-052`. The environments and the checkouts
   contain the evidence, and no contract moves.
-- The conversion is true on every line and carries no bound. The rendering of a
+- The conversion is true on every line and has no bound. The rendering of a
   boolean carries `until: 12` and `since: 13`, the Fluid 2 boundary.
 - The feedback's first request that still showed the old definition did not
   reproduce. The hint says where an old definition after a flush comes from

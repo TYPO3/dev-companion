@@ -40,8 +40,8 @@ other tool had already answered. It grepped a 1400-line script instead.
   this session had. Two tools side by side whose names both read as "about the
   scripts" is what the routing has to survive. Only the descriptions can do it.
 - No section on the browser suites in the document. A prose document may only
-  name a suite every covered major carries, which `KnowledgeTest` checks, and
-  the browser suites are not on every one. That is exactly why the suite list is
+  name a suite every covered major has, which `KnowledgeTest` checks, and the
+  browser suites are not on every one. That is exactly why the suite list is
   where they live, with a version range each.
 - **The pair is a step of the work that adds a tool, and no check proposes
   one.** Two tools with one `covers` entry is the candidate rule the data
@@ -49,7 +49,7 @@ other tool had already answered. It grepped a 1400-line script instead.
   2026-09-01, 36 of them out of the one entry that names the nine installation
   tools. There the icon lookup against the label lookup is a choice nobody
   makes. The pair this entry's own test checks is not in the set at all:
-  `typo3_record_lookup` carries a `covers` entry of its own.
+  `typo3_record_lookup` has a `covers` entry of its own.
 - **Nobody can demand a name back either.** A description names one to hand a
   caller on as much as to tell itself apart, and the string does not say which
   it does. `typo3_gerrit_lookup` names the three tools its answer composes with,
@@ -100,7 +100,7 @@ tool as a bare name, which is a cause on the client's side.
 The pattern recurred one pair over. A session could not tell whether "what is
 this codebase's idiom for X" goes to the hint lookup or the rule lookup. It read
 both descriptions after the fact. Neither names the other and both plausibly
-take the question, so **Decided** is true on the pair that carries most of the
+take the question, so **Decided** is true on the pair that covers most of the
 corpus.
 
 The Forge and Gerrit bullet is history since 2026-09-02. Both descriptions

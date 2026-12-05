@@ -30,7 +30,7 @@ whether the check has to fail until an entry sits in the queue.
 - `bin/cli unresolved:list` reads both out, `bin/cli repository:check` closes
   with the same block, and the exit code stays. Three stricter shapes fell with
   it. A check that fails while an `open` requirement has no item, a `untested`
-  that must carry a reason, and a `standing` with an expiry. All three turn a
+  that must have a reason, and a `standing` with an expiry. All three turn a
   legitimate state into an error. A principle no test can check and a decision
   nothing has come back about are not defects. The third would have made CI red
   on 29 entries the day it landed, which is how a check gets switched off rather

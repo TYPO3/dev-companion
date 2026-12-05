@@ -74,8 +74,8 @@ final class TaskGuide extends ReadOnlyTool
      * empty and said the opposite in the same payload, which is the pointer
      * `R-GUI-012` exists to fill.
      */
-    public const HINTS_TRUNCATED = 'A brief carries the %d strongest per group of paths, which is not '
-        . 'everything the lookup is true on them — call it for the rest, by path, with a larger limit, or by id.';
+    public const HINTS_TRUNCATED = 'A brief names the %d strongest per group of paths, which is not '
+        . 'everything the lookup returns for them — call it for the rest, by path, with a larger limit, or by id.';
 
     /**
      * The same half where the brief did carry everything the lookup matched.
@@ -456,7 +456,7 @@ final class TaskGuide extends ReadOnlyTool
             'omittedHints' => Schema::listOf(Schema::object([
                 ...Schema::hintReference()['properties'],
                 'lookup' => Schema::string('The call this hint still owes, one per id.'),
-            ], ['id', 'title', 'category', 'lookup']), 'What typo3_hint_lookup also is true for these paths and this brief did not carry, named rather than counted. A hint declared for another kind of repository is here for that reason rather than for a weak match. Empty means what it carries is everything that matched. A subject listed here and not in hints is one the brief did not reach. It is the gap the pointer to that lookup stands for.'),
+            ], ['id', 'title', 'category', 'lookup']), 'What typo3_hint_lookup also returns for these paths and this brief did not name, named rather than counted. A hint declared for another kind of repository is here for that reason rather than for a weak match. Empty means what it carries is everything that matched. A subject listed here and not in hints is one the brief did not reach. It is the gap the pointer to that lookup stands for.'),
             'omittedHintsOwed' => Schema::string('What the caller does with omittedHints, stated beside them: the lookup of each entry. Empty where omittedHints is.'),
             'rules' => Schema::listOf(Schema::knowledgeMatch(), 'Rule sections that apply to this task.'),
             'checks' => Schema::listOf(Schema::string(), 'Commands to run, ready to execute from the core root. They '
@@ -600,10 +600,10 @@ final class TaskGuide extends ReadOnlyTool
         // Matched per group, because a hint matched for a core path and one
         // matched for an extension path are answers to different questions.
         // Matched at the lookup's own ceiling and cut here rather than there.
-        // The tier below decides which hints a brief carries. Applied to a
+        // The tier below decides which hints a brief names. Applied to a
         // slice already taken it would only reorder what it was meant to
         // choose. The same list is what the brief names as left rather than
-        // counts (R-GUI-012), so the pointer names what that tool is true for
+        // counts (R-GUI-012), so the pointer names what that tool returns for
         // these paths.
         $found = [];
         $listed = [];

@@ -91,7 +91,7 @@ files gets the asset pipeline.
   about that wizard, and this entry is why anybody looked for it.
 - The core moves the other way — a patch lands that has the client resolve a
   resource the controller then trusts. Then this is a preference this repository
-  has and the core does not, which is not a subject this server owns.
+  has and the core does not, which is not a subject this server answers.
 - A session reports that the hint arrived and it put the resolution in
   TypeScript anyway. Then the gap was wording rather than knowledge.
 

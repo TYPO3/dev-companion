@@ -27,11 +27,11 @@ skill tests check the behavior directly.
 
 A forward review settles its mark with a run. A contract case has no run, so its
 state would be a claim nobody ever answers. That is the drift the forward side
-just got rid of. So every case carries a **Tested by** line naming the tests
-that check it, or saying in as many words that something is untested. A test
-named there has to exist. `ScenariosTest::everyContractCaseNamesItsTests` checks
-both halves, so a renamed or deleted test takes the case's claim down with it
-rather than leaves it in place.
+just got rid of. So every case has a **Tested by** line naming the tests that
+check it, or saying in as many words that something is untested. A test named
+there has to exist. `ScenariosTest::everyContractCaseNamesItsTests` checks both
+halves, so a renamed or deleted test takes the case's claim down with it rather
+than leaves it in place.
 
 `met` and `untested` can appear together. The case names the tests that check
 most of it and the part nothing covers, the way a requirement does. A case with

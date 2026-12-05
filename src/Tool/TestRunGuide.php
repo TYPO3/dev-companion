@@ -67,7 +67,7 @@ final class TestRunGuide extends ReadOnlyTool
                 'layers' => Schema::listOf(Schema::string(), 'The directories its Tests/ does have, for example Tests/Unit. Empty where it has no Tests/ at all.'),
             ], ['path', 'extension', 'layers']), 'Given paths below a system extension\'s Tests/ that the checkout does not have. runTests.sh hands such a path to PHPUnit, which prints Test file "…" not found, and the summary reads FAILURE. That is a missing path and no test that failed. Empty where every such path exists, and where no core checkout was found to look in.'),
             'withheld' => Schema::object([
-                'domains' => Schema::listOf(Schema::string(), 'Domains no given path reached. A path that lands in one of them means a second call, because this answer is true for the path set the call gave it.'),
+                'domains' => Schema::listOf(Schema::string(), 'Domains no given path reached. A path that lands in one of them means a second call, because this answer covers only the path set the call gave it.'),
                 'suites' => Schema::integer('How many suites those domains are true on the target version. A count rather than a list: the list is what the narrowed answer exists to avoid.'),
             ], ['domains', 'suites'], 'What the narrowed answer left out. Both empty where nothing narrowed it.'),
             'suites' => Schema::listOf(Schema::testSuiteRecord(), 'Every suite of the domains above, the base ones '

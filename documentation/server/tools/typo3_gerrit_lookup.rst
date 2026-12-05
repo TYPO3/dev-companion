@@ -489,7 +489,7 @@ Answers with
             url: string
             # Where the entry stands against the change the answer is about: above
             # is stacked on it, below is what it stands on, this is the change
-            # itself. Empty where the chain is not true the change.
+            # itself. Empty where the chain does not contain the change.
             place: string
             # Who owns the entry. A chain can mix owners, and the checkout skill's
             # rule applies per link. Null where the read of the links did not
@@ -774,7 +774,7 @@ Called with:
                     "readAt": "2026-08-05"
                 },
                 "indistinguishable": "This server reads https://review.typo3.org without credentials, so a change that is private or work in progress is invisible to it. Such a change answers exactly like a path nothing touches, so this is either \"nobody is working on it\" or \"nobody an anonymous reader may see is\", and nothing here separates them. What is matched is the paths a change touches, so a fix for this file that landed elsewhere is not in the answer either.",
-                "readAt": "2026-12-05T13:26:30Z",
+                "readAt": "2026-12-05T14:45:26Z",
                 "unavailable": null,
                 "owed": []
             }
@@ -915,7 +915,7 @@ Called with:
 
             The issues above are what the commit message names, and a status there is the issue's own rather than this change's. Pass one to `typo3_forge_lookup` as `issue` to read it whole, which is where a maintainer said why something was closed or reassigned.
 
-            A heading above is what its thread stands at: the `unresolved` flag on the last comment in it, which is where Gerrit keeps a thread's state and what it counts beside the change. The flag on one comment is its own writer's, and the data half carries both. Neither is a judgement that a question was answered: a resolved thread can are still true one, and an unresolved thread can carry the reply that settled it. Which of them this review would otherwise make a second time is yours to read.
+            A heading above is what its thread stands at: the `unresolved` flag on the last comment in it, which is where Gerrit keeps a thread's state and what it counts beside the change. The flag on one comment is its own writer's, and the data half carries both. Neither is a judgement that a question was answered: a resolved thread can still contain one, and an unresolved thread can carry the reply that settled it. Which of them this review would otherwise make a second time is yours to read.
 
             A vote a later patch set dropped is absent here rather than zero, and the copy condition that dropped it is written in the review log alone — ask again with `messages: "people"` where a label stands at nothing and you need to know whether it ever stood elsewhere.
 
@@ -1447,7 +1447,7 @@ Called with:
                     "readAt": "2026-08-05"
                 },
                 "indistinguishable": null,
-                "readAt": "2026-12-05T13:26:30Z",
+                "readAt": "2026-12-05T14:45:26Z",
                 "unavailable": null,
                 "owed": [
                     "The paths above are what the current patch set touches, and they are the argument the work after this takes: `typo3_hint_lookup` for the conventions of each subsystem in the list, `typo3_test_run_guide` for the suites that can fail on them. What is not here is the diff — the hunks are what a fetch is for, and a shortlist is triaged without fetching anything.",
@@ -1578,7 +1578,7 @@ Called with:
 
             An entry chained at an earlier patch set than it stands at now has moved on since the stack was built on it. Read it by its number rather than acting on the patch set the chain names.
 
-            A heading above is what its thread stands at: the `unresolved` flag on the last comment in it, which is where Gerrit keeps a thread's state and what it counts beside the change. The flag on one comment is its own writer's, and the data half carries both. Neither is a judgement that a question was answered: a resolved thread can are still true one, and an unresolved thread can carry the reply that settled it. Which of them this review would otherwise make a second time is yours to read.
+            A heading above is what its thread stands at: the `unresolved` flag on the last comment in it, which is where Gerrit keeps a thread's state and what it counts beside the change. The flag on one comment is its own writer's, and the data half carries both. Neither is a judgement that a question was answered: a resolved thread can still contain one, and an unresolved thread can carry the reply that settled it. Which of them this review would otherwise make a second time is yours to read.
 
             A vote a later patch set dropped is absent here rather than zero, and the copy condition that dropped it is written in the review log alone — ask again with `messages: "people"` where a label stands at nothing and you need to know whether it ever stood elsewhere.
 
@@ -2323,7 +2323,7 @@ Called with:
                     "readAt": "2026-08-05"
                 },
                 "indistinguishable": null,
-                "readAt": "2026-12-05T13:26:31Z",
+                "readAt": "2026-12-05T14:45:26Z",
                 "unavailable": null,
                 "owed": [
                     "The issues above are what the commit message names, and a status there is the issue's own rather than this change's. Pass one to `typo3_forge_lookup` as `issue` to read it whole, which is where a maintainer said why something was closed or reassigned.",
@@ -2602,7 +2602,7 @@ Called with:
                     "readAt": "2026-08-05"
                 },
                 "indistinguishable": null,
-                "readAt": "2026-12-05T13:26:31Z",
+                "readAt": "2026-12-05T14:45:27Z",
                 "unavailable": null,
                 "owed": [
                     "Age is a candidate and never a finding. The oldest changes are regularly the largest and the ones that no longer merge, so maxSize and mergeable are what turn this order into a shortlist — and what a change is actually waiting on is read by passing its number back as change, which answers the votes with their voters and the comments with their threads.",

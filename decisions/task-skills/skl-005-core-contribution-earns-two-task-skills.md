@@ -122,7 +122,7 @@ the strength credits a tool for the finding its sibling records as that tool's
 miss. That is the third corpus where the credit goes to the wrong place.
 
 That changes the order's first step rather than the decision. A reviewer has
-what the diff removes, which is the one thing the matcher does not carry. So the
+what the diff removes, which is the one thing the matcher does not have. So the
 step reaches a precedent by the entry's own subject words or from the checkout,
 and says which. The other three links reproduce, one credit looser than the
 answer.

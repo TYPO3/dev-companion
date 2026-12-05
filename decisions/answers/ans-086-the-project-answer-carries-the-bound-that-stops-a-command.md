@@ -42,7 +42,7 @@ nothing a caller could read for it.
 - The reader exists and is one method. `Instance::installedPhpBound()` parses
   that file for the console. `R-DIS-010` is the same distinction, that reachable
   and ready are two questions. It is already true for the boot and not for the
-  commands the same server hands over.
+  commands the same server gives.
 - The tree is the one this tool already reads. `typo3_project_describe` reports
   `installed` off the Composer metadata under the vendor directory the
   repository declares, which is where the reported abort came from.

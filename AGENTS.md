@@ -540,7 +540,7 @@ bin/cli knowledge:format <path>   # only that part of it
   link has a repair this repository knows: a feedback somebody archived after
   somebody else linked to it. `bin/cli links:repair` writes that repair, on the
   branch and in `todo:home` after the rebase (`D-DOC-064`).
-- **A test that checks a decision or a requirement declares it**. It carries
+- **A test that checks a decision or a requirement declares it**. It has
   `#[Decision('D-DOC-048')]` or `#[Requirement('R-COD-003')]` over the method
   that checks it, or over the class where the whole class is the answer.
   `bin/cli decisions:cover` and `bin/cli requirements:cover` write that entry's

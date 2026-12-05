@@ -10,8 +10,8 @@ coveredBy:
 # D-EVI-015 — Which hosts a DDEV certificate covers differs per machine
 
 **No statement here says a host below the project has no certificate. The
-session reads the URL it hands over with the certificate validated, and that
-check is true on either kind of machine.**
+session reads the URL it is given with the certificate validated, and that check
+is true on either kind of machine.**
 
 ## Evidence
 

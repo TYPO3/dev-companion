@@ -18,7 +18,7 @@ reported accepted a maintainer's "you *must not* use `f:image` for anything but
 FAL resources". Then it found the checkout in contradiction of it. The corpus
 was not the innocent party. The one sentence it had on the subject flattened
 `f:image` and `f:uri.image` into a single documented rule, and only
-`f:uri.image` carries it.
+`f:uri.image` has it.
 
 ## Evidence
 

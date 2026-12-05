@@ -61,7 +61,7 @@ exactly like an unreleased one.
 - Not a field on `typo3_extension_describe`. That tool answers from the
   installation and from the files a package ships, and it misses where the
   installation does not have the extension. That is where a release audit
-  stands, in the extension's own repository. Its miss would also carry two
+  stands, in the extension's own repository. Its miss would also contain two
   unrelated facts under one shape. `installed` says this installation has no
   such extension, and that is not the same answer as a TER that has nothing.
 - The half of the feedback that asks for the consequence in words is step 1a and
@@ -83,7 +83,7 @@ exactly like an unreleased one.
 ## Assumed
 
 - That the release audit is a task that repeats. One session names this shape,
-  and what carries it is the round trips `D-FBK-027` measures plus a checkout
+  and what justifies it is the round trips `D-FBK-027` measures plus a checkout
   that cannot answer at all. Not a count of sessions.
 - That the TER API stays public and stays at `api/v1`. Nothing here reports it
   when it moves, which `D-FBK-027` accepts as the trade for a caller that would
@@ -105,15 +105,15 @@ exactly like an unreleased one.
   because what decided it was the tag rather than the registry. Then the source
   chosen answers beside the question.
 - Callers reach for it while `typo3_extension_describe` is already open on the
-  same extension, and pay a second call for what one answer could have carried.
-  Then the separation is the cost and the field was the right shape.
+  same extension, and spend a second call on what one answer could have
+  contained. Then the separation is the cost and the field was the right shape.
 - Nothing but a release audit ever calls it. Then it is a one-task convenience,
   and `D-FBK-027`'s second **Wrong if** was true.
 
 ## Since then
 
 The tool ships, and the wording settled against the sources turned one of the
-two statements it was to carry. This entry had it that the TER refuses a version
+two statements it was to state. This entry had it that the TER refuses a version
 it already has. It does not. The schema declares a second success answer for an
 updated version, and the upload takes that branch whenever the row exists and
 replaces it. The release tool checks nothing before it posts. That gives the
@@ -122,5 +122,5 @@ process falls back on.
 
 Two **Wrong if** had their measure while the tool took shape. The versions
 endpoint answers without a credential and its rate limit does not move for an
-anonymous read. The list arrives inside an array of one and stands in
-version-number order rather than upload-date order.
+anonymous read. The list arrives inside an array of one and is in version-number
+order rather than upload-date order.

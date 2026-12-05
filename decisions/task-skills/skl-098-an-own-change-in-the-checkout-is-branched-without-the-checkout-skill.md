@@ -40,8 +40,7 @@ place. Its final review stays whole and reuses a review skill already loaded.**
   the final review a step, because a session skipped it once. The reporting
   session skipped it too, on what a second load of the skill costs. The
   maintainer chose on 2026-10-22 to keep the step whole and drop the reload. The
-  final diff is new, so an earlier review of the change does not stand in for
-  it.
+  final diff is new, so an earlier review of the change does not replace it.
 
 ## Wrong if
 

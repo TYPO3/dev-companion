@@ -139,7 +139,7 @@ separate a cause from the spread of that model.
   rather than the length of `ABSENT` against `NOTICE`.
 - The routing note says "activate the typo3-* skill that covers the task"
   without "in your listing". That is true for both ways a skill arrives, and the
-  sixteen characters it frees pay for the URI.
+  sixteen characters it frees are worth the URI.
 - `install` stays. Codex in the runs above reached this server only through the
   skill files.
 - Nothing is written into the project at the start. The server serves the skill,

@@ -65,10 +65,11 @@ is the todo behind this read, not a correction to this entry.
 ## Since then
 
 A cadence reads the residue rather than a count:
-`todo/recurring/read-the-contract-cases-no-test-can-check.md`, every 14 days. Two
-of the seven wait on knowledge and on a decision, which the session-recurring
-backlog already brings round. The other five wait on what a session does, which
-no test here reaches. On the first read four stood and `SITE-01` did not. The
-boundary it asks for stands in neither `covers` nor `doesNotCover`, which a
-session queued. Rejected: each proxy tied to a digest of the file it stands in.
-That fires on the better trigger and is a build rather than a cadence.
+`todo/recurring/read-the-contract-cases-no-test-can-check.md`, every 14 days.
+Two of the seven wait on knowledge and on a decision, which the
+session-recurring backlog already brings round. The other five wait on what a
+session does, which no test here reaches. On the first read four stood and
+`SITE-01` did not. The boundary it asks for stands in neither `covers` nor
+`doesNotCover`, which a session queued. Rejected: each proxy tied to a digest of
+the file it replaces. That fires on the better trigger and is a build rather
+than a cadence.

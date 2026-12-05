@@ -42,7 +42,7 @@ configuration" reached nothing in twenty results.
   words the page carries nowhere else, the heading adds nothing there and the
   question stays first.
 - **The weights, not the fields.** A term is worth how few pages carry it. With
-  the headings searched and not weighed, a word only headings carry counted as
+  the headings searched and not weighed, a word only headings contain counted as
   if the square root of the corpus applied to it. Weighed over the headings too,
   the sum falls from 67 to 53 at the same weight.
 - **The excerpt.** A heading's anchor is an empty `<a>` at the top of its

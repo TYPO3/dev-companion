@@ -11,8 +11,8 @@ coveredBy:
 
 **`reviews` means the same thing on every path. That is the union of what the
 review server answers for the issue number and what the issue's own text
-names.** Today the two calls fill one field name from two sources, and the
-cheaper call is the authoritative one.
+names.** Today the two calls fill one field name from two sources, and the call
+that costs less is the authoritative one.
 
 ## Evidence
 
@@ -44,9 +44,9 @@ cheaper call is the authoritative one.
 - Deduplicated by change number, since a change that is both named in a comment
   and found by commit message is one change.
 - The cost is one Gerrit query per issue read, against the one per twelve rows
-  `D-ANS-069` already accepted for the cheaper answer. A single-issue read is
-  the call a caller makes a handful of times, and it is the one a patch decision
-  rests on.
+  `D-ANS-069` already accepted for the answer that costs less. A single-issue
+  read is the call a caller makes a handful of times, and it is the one a patch
+  decision rests on.
 - The field's description says its provenance either way, because a union of two
   sources is not self-evident from an array of change numbers.
 
@@ -60,7 +60,7 @@ cheaper call is the authoritative one.
 
 ## Wrong if
 
-- The union turns out to carry a change the issue has nothing to do with. That
+- The union turns out to contain a change the issue has nothing to do with. That
   would say the commit-message filter needs the same narrower form on this path
   that `D-ANS-069`'s batched form assumes.
 - A session reports the extra call as the thing that made a single read too

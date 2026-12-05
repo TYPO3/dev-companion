@@ -14,8 +14,8 @@ skill by name at the point the crossing happens.**
 
 A closing paragraph about ownership is documentation of a boundary. It competes
 with everything else in the window. A session that has exactly the handoff it
-describes reads it and carries on. What fires is an instruction at the moment
-the trigger occurs.
+describes reads it and continues. What fires is an instruction at the moment the
+trigger occurs.
 
 Where that moment is something the reader says, the crossing names the sentence
 that fires it and the sentence that does not. An instruction to change the work

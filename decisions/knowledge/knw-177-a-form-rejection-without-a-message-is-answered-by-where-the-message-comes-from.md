@@ -41,7 +41,7 @@ partials ignore an error or a property, and where a message comes from.**
 
 - Closed on the spot under `D-FBK-052` for the four statements. The run read the
   checkouts and has the evidence, and no contract moves. All four are true on
-  every covered line, so none carries a bound.
+  every covered line, so none has a bound.
 - The two further notes of the feedback stay open, trimmed in the feedback. One
   is the `aria-hidden` value rendered as its own name. Fluid 4 and 5 render a
   boolean `true` as the attribute name, and Fluid 2 does not. Whether a YAML

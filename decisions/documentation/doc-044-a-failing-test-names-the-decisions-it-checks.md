@@ -23,7 +23,7 @@ file somebody has to open. A failure prints neither.
 ## Evidence
 
 - Read on 2026-08-23 over the readings of the two days before it. 44 entries
-  carry a **Since then** or a **Confirmed on** dated 2026-08-22 or 2026-08-23,
+  have a **Since then** or a **Confirmed on** dated 2026-08-22 or 2026-08-23,
   and 22 of them name no test at all. A count states the count; it says nothing
   about the entry.
 - The word that promises most checks least. 22 of the 79 `confirmed` entries
@@ -61,9 +61,9 @@ file somebody has to open. A failure prints neither.
 
 - That the session which reads a failure reads to the end of the run. The report
   prints once, after the failures and before the summary, rather than beside
-  each one. A failure list of thirty would otherwise carry the same entry thirty
-  times.
-- That the entry's name is enough to send somebody to it. What the line carries
+  each one. A failure list of thirty would otherwise contain the same entry
+  thirty times.
+- That the entry's name is enough to send somebody to it. What the line contains
   is the id, the title and the path. Whether a reader takes that as an
   instruction is not something this can control.
 

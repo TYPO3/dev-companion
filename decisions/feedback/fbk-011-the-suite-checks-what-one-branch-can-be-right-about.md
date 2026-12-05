@@ -20,7 +20,7 @@ checked it anyway, so the branch could be right or green, never both.
 ## Evidence
 
 - Measured on 2026-08-02: `status: confirmed` on `D-SCO-002` failed the listing
-  assertion `DecisionsTest` carried, on `decisions/readme.md` and on
+  assertion `DecisionsTest` had, on `decisions/readme.md` and on
   `decisions/scope/readme.md`, and failed nothing else. A new entry has the same
   shape, with the listing short by one until the merge.
 - The rule and the check served different runs and neither named the other.
@@ -32,7 +32,7 @@ checked it anyway, so the branch could be right or green, never both.
 
 - The assertion leaves both suites — it was `everyGroupListsWhatIsInIt` in each
   of them. It stays in the two check commands, which is where the merge
-  procedure already runs it, and `repository:check` carries them.
+  procedure already runs it, and `repository:check` includes them.
 - The line is which run can be right about what. The suite checks what one entry
   is on its own: its id, its group, its date, its status, its fields, the tests
   it names. The commands check what only a checkout with every file in it can

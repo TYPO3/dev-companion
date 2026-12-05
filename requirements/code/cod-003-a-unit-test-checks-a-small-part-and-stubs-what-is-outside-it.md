@@ -33,11 +33,11 @@ rather than the test:
   `self::createMock()` where the call itself is the assertion. A hand-written
   class that implements the interface re-invents `willReturn()` and `expects()`,
   and somebody wrote one here before this said so.
-- **A data provider carries the cases.** Where one behaviour has several inputs,
-  they are a provider with a named case each. So a failure names the input
-  rather than a position in a loop. Two loops are not that and stay loops. One
-  walks a corpus: every requirement, every hint, every file in a directory. One
-  checks several aspects of a single result, where a provider rebuilds that
+- **A data provider supplies the cases.** Where one behaviour has several
+  inputs, they are a provider with a named case each. So a failure names the
+  input rather than a position in a loop. Two loops are not that and stay loops.
+  One walks a corpus: every requirement, every hint, every file in a directory.
+  One checks several aspects of a single result, where a provider rebuilds that
   result per aspect and says nothing more. A session read the suite for both on
   2026-08-03, and most of what looked like a case table was the second kind.
 - **The seam is the code's, not the test's.** A class that reaches outside takes
@@ -60,7 +60,7 @@ does.
 
 The suite runs the same with nothing but `php` and `sh` on the `PATH` now. No
 git, no ddev, no docker, not even `env`. That is the whole of what this is for,
-and the check worth a repeat. A `PATH` that still carries `/usr/bin` says much
+and the check worth a repeat. A `PATH` that still contains `/usr/bin` says much
 less than it looks like it does.
 
 ## Tested by
@@ -69,8 +69,8 @@ less than it looks like it does.
   tests for this and took it out again. The rule is what the practice is rather
   than what a check polices. A suite that greps itself reports on its own shape
   instead of on this server's.
-- What stands in for a guard is that the seams exist:
+- What replaces a guard is that the seams exist:
   `TYPO3\DevCompanion\Process\CommandRunner` for what leaves the process,
-  `Todo::useDirectory()` for a queue to write into. So the cheaper way to write
+  `Todo::useDirectory()` for a queue to write into. So the easier way to write
   the test is the one this asks for, and PHPUnit's own double fills the seam.
   `D-COD-004` gives the reasons.

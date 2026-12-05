@@ -223,8 +223,8 @@ Answers with
     # these paths or nothing more. Where no hint matched, the call to make once the
     # paths are known.
     hintsOwed: string
-    # What typo3_hint_lookup also is true for these paths and this brief did not
-    # carry, named rather than counted. A hint declared for another kind of
+    # What typo3_hint_lookup also returns for these paths and this brief did not
+    # name, named rather than counted. A hint declared for another kind of
     # repository is here for that reason rather than for a weak match. Empty means
     # what it carries is everything that matched. A subject listed here and not in
     # hints is one the brief did not reach. It is the gap the pointer to that lookup
@@ -1405,7 +1405,7 @@ Called with:
 
             Hints:
             The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide.
-            A brief carries the 4 strongest per group of paths, which is not everything the lookup is true on them — call it for the rest, by path, with a larger limit, or by id.
+            A brief names the 4 strongest per group of paths, which is not everything the lookup returns for them — call it for the rest, by path, with a larger limit, or by id.
 
             # For typo3/sysext/core/Classes/Database/Query/QueryBuilder.php
 
@@ -1667,7 +1667,7 @@ Called with:
                         ]
                     }
                 ],
-                "hintsOwed": "The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide. A brief carries the 4 strongest per group of paths, which is not everything the lookup is true on them — call it for the rest, by path, with a larger limit, or by id.",
+                "hintsOwed": "The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide. A brief names the 4 strongest per group of paths, which is not everything the lookup returns for them — call it for the rest, by path, with a larger limit, or by id.",
                 "omittedHints": [
                     {
                         "id": "events-extension-points",

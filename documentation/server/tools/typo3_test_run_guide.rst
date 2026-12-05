@@ -92,7 +92,7 @@ Answers with
     # What the narrowed answer left out. Both empty where nothing narrowed it.
     withheld:
       # Domains no given path reached. A path that lands in one of them means a
-      # second call, because this answer is true for the path set the call gave it.
+      # second call, because this answer covers only the path set the call gave it.
       domains: [string]
       # How many suites those domains are true on the target version. A count rather
       # than a list: the list is what the narrowed answer exists to avoid.

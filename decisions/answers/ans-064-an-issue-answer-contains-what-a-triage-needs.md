@@ -54,8 +54,8 @@ read across candidates.
   issue keeps what it has; a caller who sweeps candidates asks for less. The bot
   notes dropped is the bound worth a first place. It takes half the volume off
   14858 and removes nothing a reader would use.
-- A relation carries the fields a search hit already carries. The cost is one
-  bulk read per issue answer, and the caller pays it once rather than per
+- A relation has the fields a search hit already has. The cost is one bulk read
+  per issue answer, and that read costs the caller once rather than per
   relation. That is what makes this a fix and not a trade.
 - A change reference becomes a field of its own that names
   `typo3_gerrit_lookup`. The information already sits parsed in the notes; the
@@ -69,12 +69,12 @@ read across candidates.
 - The bots are recognisable by author name. "Gerrit Code Review" and "Mr.
   Hudson" are the two seen; an older or renamed one would pass the filter.
 - A bulk read of relations stays one call. Redmine answers `issue_id` as a list
-  today, and a relation set larger than a URL can carry would split.
+  today, and a relation set larger than a URL can fit would split.
 
 ## Wrong if
 
 - A session reports that it lost something because the filter took the bot
-  notes, which would say the patch-set pings carry more than a URL.
+  notes, which would say the patch-set pings contain more than a URL.
 - Relations come back filled and are still skipped, which would say the cost was
   never the reason.
 - A report calls a structured change reference noise on issues where the patch
@@ -84,7 +84,7 @@ read across candidates.
 
 The second **Wrong if** watched for relations that come back full and a session
 that skips them anyway, and a session is the other outcome. In a review of a
-change, it read the issue and followed the one relation the answer carried. That
+change, it read the issue and followed the one relation the answer named. That
 led to the change that repaired it and to that commit in its own checkout. The
 review changed shape. The patch under review reverts that earlier repair in
 part, which decided the severity of two findings and produced a recommendation.

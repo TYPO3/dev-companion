@@ -38,9 +38,9 @@ and versioned documentation. Only then does it add coverage.
 
 ## Since then
 
-A requirement carries the half that is still true, and nobody owes a successor
-decision. `R-SCO-002` says that a scope outside the core changes the payload
-entry by entry.
+A requirement states the half that is still true, and nobody must write a
+successor decision. `R-SCO-002` says that a scope outside the core changes the
+payload entry by entry.
 `ScopeTest::noRunTestsCommandIsHandedToARepositoryThatHasNoRunTests` calls this
 guide from a site package and asserts that no suite and no `CI=true` come back.
 Its own comment gives the reason above: every suite here is a

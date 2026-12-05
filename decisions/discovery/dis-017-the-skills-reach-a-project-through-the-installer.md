@@ -51,7 +51,7 @@ and the answer is nothing further.
   path nothing else exercises is new code. `R-SCO-009` says those two tools are
   never part of the use of this server.
 - Rejected with it is the collision the other two carry. A project that has both
-  the installer's `.claude/skills/typo3-*` and a plugin's copy carries twelve
+  the installer's `.claude/skills/typo3-*` and a plugin's copy has twelve
   descriptions twice. Only the installed half is in the record `R-DIS-025`
   digests, so the plugin's copy goes stale and nothing watches it.
 

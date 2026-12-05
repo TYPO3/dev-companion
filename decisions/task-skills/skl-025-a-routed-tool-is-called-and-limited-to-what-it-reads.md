@@ -31,7 +31,7 @@ while the behaviour goes.
   assertion still passes, and the session goes to a key that is not there.
 - Mutated on 2026-08-08 against green assertions, one at a time. `guides`
   dropped from the project answer, the `change` mark renamed to `rewrite`, and
-  the sentence a brief that carried every matched hint prints reworded. Each
+  the sentence a brief that contained every matched hint prints reworded. Each
   turns the new assertion red and leaves every other skill assertion green.
 - `WordPress/agent-skills` is where the mechanism comes from: its
   `eval/harness/run.mjs` runs what a skill routes to and checks the shape it
@@ -54,7 +54,7 @@ while the behaviour goes.
   to the fixture a change to `SkillTest` as well.
 - The two calls that need an installation go to the one `Upkeep\Fixture` writes.
   A core checkout has no console to answer them and a real site is one
-  machine's, so neither could carry an assertion that runs everywhere. That is
+  machine's, so neither could support an assertion that runs everywhere. That is
   the exception `R-COD-003` already stood on for `FixtureTest`. It names it
   there now rather than leaves it to a second reader to rediscover.
 - It is not a second `ToolContractTest`. That checks every answer to the schema

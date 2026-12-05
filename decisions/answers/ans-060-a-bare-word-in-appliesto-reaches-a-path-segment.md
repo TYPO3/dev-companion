@@ -130,5 +130,5 @@ above them. In a brief for two core paths, `extension-asset-build` and
 `packages/`, `core-tests` ranks first, above the hint that binds there.
 
 So "filling slots nothing better competes for" is true where the answer lists
-everything it matched, and not where it carries the strongest few. `D-ANS-097`
+everything it matched, and not where it contains the strongest few. `D-ANS-097`
 is what carries the question from here.

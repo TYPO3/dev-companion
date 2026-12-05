@@ -20,13 +20,13 @@ Nothing else couples the two.
 
 ## Evidence
 
-- Read on 2026-08-22. Of 443 entries, 236 carry **Covered by**; 348 name a
+- Read on 2026-08-22. Of 443 entries, 236 have **Covered by**; 348 name a
   `Class::member` this repository declares, and 89 of those name no test.
-- The three entries found stale that day carry none. `D-SCO-007` stood `open`
+- The three entries found stale that day have none. `D-SCO-007` stood `open`
   while the call its statement describes changed twice. `D-ANS-045` recorded a
   closed list of thirteen directory names against a method that reads the
   directory, and `D-EVI-003` named a tool renamed weeks earlier.
-- The two whose named code had moved under them and which were right both carry
+- The two whose named code had moved under them and which were right both have
   one. `TermSearchTest::aStemRunsPastItsOwnEndAndACuratedWordDoesNot` checks
   `D-ANS-050`'s claim, and three tests checked `D-SKL-027`'s — of them
   `SkillTest::everyFrontMatterFieldIsOneTheStandardDefines` outlived the entry
@@ -88,33 +88,33 @@ of what its method does.
 The report shows it as the second degree of the same bond rather than as a count
 of its own, and nothing fails on it. **Covered by** has never asked for the name
 back, so the corpus stood under the older rule. The six entries of 2026-08-22
-were the newest instance and carry the correction.
+were the newest instance and state the correction.
 
 ## Since then
 
 The proxy read the docblock alone, and this corpus writes half its reasons in
-the body. Of 346 names called silent, 38 carry the entry's id in a comment
-beside the assertion it explains. That is the name a session in the test already
-gets. A second read found the same method twice more. It started at the last
-`/**` before the declaration. So a method with a `@param` line read from the
-second docblock and one with no comment from the previous method's. It reads
-from where the run of comments begins now, and the count went up rather than
-down. What none of that licenses is a lower count.
+the body. Of 346 names called silent, 38 name the entry's id in a comment beside
+the assertion it explains. That is the name a session in the test already gets.
+A second read found the same method twice more. It started at the last `/**`
+before the declaration. So a method with a `@param` line read from the second
+docblock and one with no comment from the previous method's. It reads from where
+the run of comments begins now, and the count went up rather than down. What
+none of that licenses is a lower count.
 
 ## Since then
 
 The names reached zero on 2026-08-22 and are a problem from that day rather than
 a report. What kept it out of the checks was that the corpus stood under the
 older rule, and 405 names now exist. 313 of them are a clause on the comment
-each method already carried, and 40 are a sentence where there was none.
+each method already had, and 40 are a sentence where there was none.
 `decisions:check` fails on a new one now, and a test in `DecisionsTest` is the
 guard.
 
-What that costs is a name per entry in a comment somebody has to keep true, and
-it is the cheapest half of the bond. The id says which entry to open, and the
-entry says what would falsify it. What it does not do is make the names correct.
-An entry may still name a test that checks a different claim, which is the first
-**Assumed** above and is not measurable.
+What that costs is a name per entry in a comment somebody has to keep true. It
+is the half of the bond that costs least. The id says which entry to open, and
+the entry says what would falsify it. What it does not do is make the names
+correct. An entry may still name a test that checks a different claim, which is
+the first **Assumed** above and is not measurable.
 
 ## Since then
 

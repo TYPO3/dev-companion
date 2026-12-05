@@ -29,7 +29,7 @@ comment there.
 
 ## Tested by
 
-- The sentence the text carries beside them, compare the commit with
+- The sentence the text adds beside them, compare the commit with
   `git rev-parse HEAD`, is untested. The tool renders it, builds its own reader
   and reaches the network as it runs, and no test in this repository drives one
   that does.

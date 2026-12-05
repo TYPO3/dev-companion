@@ -25,7 +25,7 @@ edit that does not appear looks at the one cache that was already correct. The
 thing that still answers with the old page is the page cache, in another group,
 in the database.
 
-So the statement carries both, and either half alone leaves it wrong.
+So the statement names both, and either half alone leaves it wrong.
 `typo3 cache:flush` without the mechanism sends the caller to delete a directory
 that contains nothing they need deleted. The `pages` group is
 `Typo3DatabaseBackend` for `pages`, `hash` and `rootline`, which no file

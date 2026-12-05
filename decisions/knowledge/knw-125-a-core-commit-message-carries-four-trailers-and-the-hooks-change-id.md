@@ -93,8 +93,8 @@ correction has two places to be wrong.
   sign-off. This repository's own commits carry `Co-Authored-By:` and a session
   link, and nothing about them belongs to the core's rules.
 - A change to the rule is the maintainer's to make. A session that believes it
-  owes a trailer asks rather than derives an answer from whichever file it has.
-  That is `R-KNW-075`, and this entry is its first exercise.
+  must give a trailer asks rather than derives an answer from whichever file it
+  has. That is `R-KNW-075`, and this entry is its first exercise.
 
 ## Assumed
 

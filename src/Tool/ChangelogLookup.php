@@ -495,7 +495,7 @@ final class ChangelogLookup extends ReadOnlyTool
                 // re-query that answers is what `D-ANS-043` declined.
                 $owed[] = 'A changelog records change events, so a miss can mean the question belongs to another '
                     . 'corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with '
-                    . 'targetVersion; whether a core patch of your own owes an entry is typo3_rule_lookup with '
+                    . 'targetVersion; whether a core patch of your own needs an entry is typo3_rule_lookup with '
                     . 'documentId "core/contribution/changelog".';
                 $lines[] = end($owed);
             }

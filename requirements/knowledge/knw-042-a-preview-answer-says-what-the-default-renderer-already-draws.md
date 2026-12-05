@@ -24,7 +24,7 @@ exists writes `{record.subheader}` and duplicates the second part instead of the
 first.
 
 The split binds to no major. It is true wherever `wrapPageModulePreview()` gets
-a header rendered apart, so the statement carries no version of its own.
+a header rendered apart, so the statement has no version of its own.
 
 It also has to be reachable from the symptom, which is the form the question
 arrives in. That is a header rendered twice, seen in the page module, by

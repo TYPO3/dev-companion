@@ -32,8 +32,8 @@ failed.
   `ScopeTest::decidingOneSitesConfigurationIsDeclinedInTheOrientation`, which is
   the boundary the todo described as unheld. Six cases had lost their guard and
   stood nowhere in it: `CORE-04`, `CORE-06`, `SKILL-11`, `SKILL-12`, `SKILL-13`,
-  `SKILL-14`. Three of those carry cards of their own in `todo/waiting/` and
-  three carry nothing.
+  `SKILL-14`. Three of those have cards of their own in `todo/waiting/` and
+  three have none.
 
 ## Decided
 
@@ -48,7 +48,7 @@ failed.
   is what the todo runs. Rejected: one case in the `**Run:**` line as a stand-in
   for the rest. `SKILL-09` says in as many words that it measures the others.
   That made it the obvious sentinel, and it would have put the same failure one
-  case further out. The todo goes quiet the day that one has a guard and the
+  case further out. The todo stops warning the day that one has a guard and the
   others do not.
 - The todo names the criterion and the command that prints the cases instead of
   the cases. Rejected: a rewrite of the list against today's cases. That is what

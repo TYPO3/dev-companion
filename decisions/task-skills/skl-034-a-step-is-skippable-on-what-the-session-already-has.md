@@ -50,13 +50,13 @@ stand measured against it and neither made the distinction, in either direction.
 ## Decided
 
 - **The condition comes off step 3**, in `skills/base.md` and in `R-SKL-005`,
-  which carries the order in prose. The step runs in every session, this skill's
+  which states the order in prose. The step runs in every session, this skill's
   own tasks included.
 - **What the step rests on instead is the path-specific brief**, which is what
   both sessions needed and neither had. The tool composes the brief from `paths`
   as well as `task`, and no skill knows which paths the caller has.
 - **This entry names the cost and takes it.** A session the guide routed here
-  spends one call on an answer already in its context. That is cheaper than a
+  spends one call on an answer already in its context. That costs less than a
   step every session has to decide about, and the decision is what neither of
   the two made.
 - **Rejected: writing what would make the call happen where the condition did
@@ -66,19 +66,18 @@ stand measured against it and neither made the distinction, in either direction.
   client's, and nothing this server publishes forces a call.
 - **The sweep's condition stays**, with the evidence
   [`D-SKL-015`](skl-015-a-step-is-skipped-only-where-it-has-already-run.md)
-  carries for it rather than a second copy of it. Its second **Wrong if** has
-  not fired, and what it asks is answerable from the files in front of the
-  session.
-- **The order carries one condition from here**, which is what makes the
-  preamble's "narrow on purpose" a statement about a single sentence.
+  states for it rather than a second copy of it. Its second **Wrong if** has not
+  fired, and what it asks is answerable from the files in front of the session.
+- **The order has one condition from here**, which is what makes the preamble's
+  "narrow on purpose" a statement about a single sentence.
 
 ## Assumed
 
 - That the removal of the wording is what makes the call happen. Neither session
   cited it, so nothing establishes that its absence changes their behaviour.
-  What the removal buys for certain is that this file no longer defends a
+  What the removal gives for certain is that this file no longer defends a
   passed-over step.
-- That the duplicate call is cheap. It is one call per guide-routed session,
+- That the duplicate call costs little. It is one call per guide-routed session,
   measured as a count and not against what a session gives up for it.
 - That the two conditions differ in the way this entry says. Step 5's has stood
   published since 2026-08-04. Nobody has seen a session skip the sweep on a
@@ -107,5 +106,5 @@ touches TYPO3 API was on the board 52 minutes before the commit of this entry.
 So the absence of sightings was an absence of readings. What it shows is not the
 third **Wrong if** as written. It read the step's other paragraph, the one that
 exempts a task that produces no change. So the line between the two conditions
-stays. What is not true is the last **Decided**: step 5 carries two tests for
-one skip. `D-SKL-037` is that reading.
+stays. What is not true is the last **Decided**: step 5 has two tests for one
+skip. `D-SKL-037` is that reading.

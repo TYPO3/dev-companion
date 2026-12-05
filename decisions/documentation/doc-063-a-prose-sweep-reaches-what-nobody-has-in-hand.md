@@ -18,14 +18,14 @@ first. The sweep is what put the whole corpus on both sides of that.
 
 ## Evidence
 
-- Two claimed branches carried a corpus rewrap on 2026-08-27,
+- Two claimed branches included a corpus rewrap on 2026-08-27,
   `todo/T-260824-bd21` and `todo/T-260824-ea52`. Both stopped `todo:home` on a
   conflict with cards `main` had rewritten or deleted, and both resolved to what
   `main` said. After that one of the two rewrap commits reduced to empty and
   dropped out.
 - What made it likely is that cards rewrap in bulk. The sweep of `d386831b`
-  landed on 22 open cards at once. Every one without a judgement carried the
-  same boilerplate paragraph a character past the column.
+  landed on 22 open cards at once. Every one without a judgement had the same
+  boilerplate paragraph a character past the column.
 - The other direction conflicts too, measured in a scratch repository the same
   day. A branch that deletes a card the checkout rewrapped is
   `CONFLICT (modify/delete)` on the rebase. A rule about worktrees alone would
@@ -59,7 +59,8 @@ first. The sweep is what put the whole corpus on both sides of that.
   compares a checkout against and what `todo:home` already assumes.
 - That two claims on one file is the overlap `todo:claim` reports before the
   worktrees exist, and not something a formatter has to arbitrate.
-- That two git calls per live worktree are cheap enough to spend on every sweep.
+- That two git calls per live worktree cost little enough to spend on every
+  sweep.
 
 ## Wrong if
 

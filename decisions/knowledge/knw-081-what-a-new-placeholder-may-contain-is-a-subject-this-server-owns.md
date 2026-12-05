@@ -25,7 +25,7 @@ relation, and the run reports success.
 - The constraint is in nothing else here either. Below `knowledge/` and
   `skills/`, "underscore" occurs about a plugin signature, an extension key and
   a Sass partial, and `getUniqueId` occurs nowhere.
-- The feedback's claim about TYPO3 is true, and one method carries it, one step
+- The feedback's claim about TYPO3 is true, and one method contains it, one step
   earlier than the feedback places it. On `.checkouts/14.3`,
   `DataHandler::processRemapStack()` explodes a relation value that contains
   `NEW` on `_`. It pops the last part as the uid and reads the rest as the

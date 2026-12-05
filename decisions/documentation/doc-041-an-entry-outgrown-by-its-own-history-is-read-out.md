@@ -40,7 +40,7 @@ Nothing about that is wrong, which is why nothing had counted it.
 ## Decided
 
 - A report in `bin/cli decisions:check`, beside the problems and not among them.
-  A count of its own carried it, with a test of its own to check it, both gone
+  A count of its own recorded it, with a test of its own to check it, both gone
   with the revocation below. The command still exits 0, because a long history
   is legitimate. A check that fails on one would get shorter accounts of the
   same visits as its answer.

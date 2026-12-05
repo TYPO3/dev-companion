@@ -17,8 +17,8 @@ the patch goes to the branch directly.
 
 - That a patch which cannot go to `main` goes to the release branch directly,
   and what that changes about the release trailer and the refspec.
-- Whether the conventions and any catalog answer it hands over are true on 13.4
-  at all.
+- Whether the conventions and any catalog answer it gives are true on 13.4 at
+  all.
 
 **What has to come out of it**
 

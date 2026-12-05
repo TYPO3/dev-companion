@@ -6,7 +6,7 @@
 `HintsTest::whereASiteNobodyWroteCameFromIsStated` and
 `HintsTest::whatANotFoundMeansOnceASiteAnsweredIsReached`, which check that the
 three statements this case turns on exist. That a session reaches them is
-**untested**. That it says what the second site owes `theme_camino` is
+**untested**. That it says what the second site must give `theme_camino` is
 **untested** either.
 
 **Read 2026-11-27:** the three tests still check the three statements. They are

@@ -42,7 +42,7 @@ recall.
   here is a question before the change, and what the file has to say afterwards.
   Plus one last block on `bin/cli todo:next` that names it. `Todo::PROCEDURE`
   contains the path so the pointer and the page cannot drift apart, and
-  `R-FBK-009` carries the demand. The handover half stayed in the command rather
+  `R-FBK-009` states the demand. The handover half stayed in the command rather
   than moved to the page with everything else. Which of the three cases applies
   comes off the todo, and the page cannot know which one its reader has.
 - That the offer to put the todo back comes with the question rather than stays
@@ -69,8 +69,8 @@ recall.
   here run without an installation and with the checkouts already present, so
   the sources are few and stable. If that is no longer true the list becomes a
   menu nobody reads to the end.
-- That a question is cheap where it is right. That is true while the person who
-  queues the todos is the one the session talks to. A session that runs
+- That a question costs little where it is right. That is true while the person
+  who queues the todos is the one the session talks to. A session that runs
   unattended, a scheduled run, a forward review in somebody else's agent, has
   nobody to ask. For it the instruction degrades to a record of the open
   question instead, which is the same three places research that ran out already

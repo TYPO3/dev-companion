@@ -83,7 +83,7 @@ where they part.
   same thing. This entry claims only that a debug session separates them.
 - That the four cases the session reports are one shape. This entry checked
   three and the gate caught two of them; the fourth is a subject the corpus does
-  not carry.
+  not contain.
 
 ## Wrong if
 

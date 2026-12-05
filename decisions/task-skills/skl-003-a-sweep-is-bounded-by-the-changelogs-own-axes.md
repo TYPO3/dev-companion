@@ -63,7 +63,7 @@ returns nothing and the silence reads as a clean bill for the next major.
   Architecture hints are not sufficient evidence for an empty sweep. What makes
   the substitution attractive is that the hints come filtered to the target
   version and carry predecessor statements. So they read like a version answer.
-  What they carry is where a convention applies, and a deprecation nothing in
+  What they state is where a convention applies, and a deprecation nothing in
   the corpus describes is not in them.
 - The overlap the feedback names is real and is not a licence. Both lookups
   speak about version boundaries, and only one of them is a record of what

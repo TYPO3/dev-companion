@@ -13,7 +13,7 @@ testedBy:
 repository writes about itself.**
 
 The tool descriptions, the schema field texts and the `instructions` sent at
-initialize are prose this repository answers for. A caller pays for all of it
+initialize are prose this repository answers for. A caller reads all of it
 before it has asked anything. One point per sentence, the rule before the
 reason, no sentence that restates the one above it. That is the measure
 [AGENTS.md](../../AGENTS.md) states, applied where the reader is a machine that

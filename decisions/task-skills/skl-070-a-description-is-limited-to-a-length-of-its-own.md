@@ -42,7 +42,7 @@ fourteenth arrived and hit the wall exactly as that entry predicted.
 - The cap is per description, at 360. What it limits is a description that grows
   without bound, which is what crowds a listing and is the thing the ratchet
   exists for.
-- No test limits the total. Which domains earn a skill decides how many this
+- No test limits the total. Which domains justify a skill decides how many this
   server publishes, and arithmetic over the descriptions that exist never did.
 - `SkillTest::everyDescriptionIsWrittenToALengthOfItsOwn` replaces the test that
   summed them, and the entries that named the old one name the new one.

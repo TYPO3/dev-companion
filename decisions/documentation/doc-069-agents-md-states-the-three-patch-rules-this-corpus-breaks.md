@@ -18,7 +18,7 @@ that would state the rules and the first one a session imitates.
 ## Evidence
 
 - **AGENTS.md read whole on 2026-09-10.** 201 sentences, of which 11 end on a
-  preposition, 20 carry "above", "below" or "here", and 12 contain a
+  preposition, 20 contain "above", "below" or "here", and 12 contain a
   mid-sentence colon.
 - **Every one of the 11 sentence-end prepositions is an ordinary relative
   clause.** "The names their callers know them by", "the column it is already

@@ -76,8 +76,8 @@ because a split inherits the tag of its origin.
 
 On 2026-10-28 a feedback reported that the withhold takes the WCAG statements of
 `css-accessibility-states` from a site. Contrast and a visible focus apply on
-both sides. The rule stood: that hint carries `css` alone and is the backend's.
-The gap was a hint for the site. `sitepackage-focus-contrast` is that hint, with
+both sides. The rule stood: that hint has `css` alone and is the backend's. The
+gap was a hint for the site. `sitepackage-focus-contrast` is that hint, with
 `fluid` as its third domain. It states the condition the ring owes: 3:1 against
 the adjacent colours, from the WCAG non-text contrast criterion at level AA. The
 W3C understanding page for that criterion names the focus indicator. The probe

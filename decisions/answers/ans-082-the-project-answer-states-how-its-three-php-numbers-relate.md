@@ -96,8 +96,8 @@ executed, which is a claim nothing tests and every check passes.
 ## Since then
 
 Built on 2026-08-18, and the first **Assumed** is true, measured rather than
-carried over. 556 constraints in 36 distinct spellings, each asked of this side
-and of composer/semver, and all 36 agree. The spelling that broke the entry one
-level up is among them, which is why one function collapses the spaces rather
-than two. Two shapes answer "no floor" instead of a number, and both avoid the
-second **Wrong if** rather than meet it.
+kept. 556 constraints in 36 distinct spellings, each asked of this side and of
+composer/semver, and all 36 agree. The spelling that broke the entry one level
+up is among them, which is why one function collapses the spaces rather than
+two. Two shapes answer "no floor" instead of a number, and both avoid the second
+**Wrong if** rather than meet it.

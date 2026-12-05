@@ -18,7 +18,7 @@ down.
 ## Evidence
 
 - `feedback/2026-09-03-235234`. `site-sets` listed the six files a set directory
-  may contain and said nothing about a key `config.yaml` may not carry. The
+  may contain and said nothing about a key `config.yaml` may not contain. The
   session put `routes:` into a project set to find out, and every page of every
   site that depends on that set answered HTTP 500.
 - Read in `.checkouts/13.4`, `.checkouts/14.3` and `.checkouts/main`.

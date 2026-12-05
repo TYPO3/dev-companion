@@ -13,7 +13,7 @@ coveredBy:
 file contains a value, and a statement is true on a version.**
 
 The maintainer said on 2026-12-05 that "something holds something" was already
-ruled out and still stands in the corpus. A sentence must first be clear to a
+ruled out and still appears in the corpus. A sentence must first be clear to a
 person.
 
 ## Evidence

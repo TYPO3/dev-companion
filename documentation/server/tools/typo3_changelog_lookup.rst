@@ -1742,7 +1742,7 @@ From the 14.3 core checkout
         .. code-block:: text
 
             No changelog entry in this installation carries all of "quantumflux".
-            A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with targetVersion; whether a core patch of your own owes an entry is typo3_rule_lookup with documentId "core/contribution/changelog".
+            A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with targetVersion; whether a core patch of your own needs an entry is typo3_rule_lookup with documentId "core/contribution/changelog".
             15.0, 14.3, 14.3.x, 14.2, 14.1, 14.0, 13.4, 13.4.x, 13.3, 13.2, 13.1, 13.0, 12.4, 12.4.x, 12.3, 12.2, 12.1, 12.0 are read from docs.typo3.org — what it renders today, after every merge, which for a major that is not released yet is still being written. This installation ships 14.3, 14.3.x, 14.2, 14.1, 14.0, 13.4, 13.4.x, 13.3 and older.
 
     .. tab:: Data
@@ -1838,7 +1838,7 @@ From the 14.3 core checkout
                     }
                 ],
                 "owed": [
-                    "A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with targetVersion; whether a core patch of your own owes an entry is typo3_rule_lookup with documentId \"core/contribution/changelog\"."
+                    "A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with targetVersion; whether a core patch of your own needs an entry is typo3_rule_lookup with documentId \"core/contribution/changelog\"."
                 ]
             }
 
@@ -1852,7 +1852,7 @@ From the fixture installation
         .. code-block:: text
 
             No changelog entry in this installation carries all of "quantumflux".
-            A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with targetVersion; whether a core patch of your own owes an entry is typo3_rule_lookup with documentId "core/contribution/changelog".
+            A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with targetVersion; whether a core patch of your own needs an entry is typo3_rule_lookup with documentId "core/contribution/changelog".
             15.0, 14.3, 14.3.x, 14.2, 14.1, 14.0, 13.4, 13.4.x, 13.3, 13.2, 13.1, 13.0, 12.4, 12.4.x, 12.3, 12.2, 12.1, 12.0 are read from docs.typo3.org — what it renders today, after every merge, which for a major that is not released yet is still being written. This installation ships 14.3 and older.
 
     .. tab:: Data
@@ -1895,6 +1895,6 @@ From the fixture installation
                     }
                 ],
                 "owed": [
-                    "A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with targetVersion; whether a core patch of your own owes an entry is typo3_rule_lookup with documentId \"core/contribution/changelog\"."
+                    "A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with targetVersion; whether a core patch of your own needs an entry is typo3_rule_lookup with documentId \"core/contribution/changelog\"."
                 ]
             }

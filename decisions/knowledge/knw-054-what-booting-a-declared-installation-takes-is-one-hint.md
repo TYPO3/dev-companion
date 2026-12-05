@@ -32,10 +32,10 @@ of `feedback/2026-08-03-154508` was open behind that.
   install — `typo3 setup`, `--driver`, `app-dir`, `#ddev-generated`,
   `Initialisation/` — and the query's is the boot.
 - This run read the statements in `.checkouts/` on 12.4, 13.4, 14.3 and main.
-  Every one of them is true on all four, so none carries a range.
-  `extension:setup` migrates the schema of all active packages before the
-  per-package setup and applies `add`, `change`, `create_table` and
-  `change_table` only. That is `InstallUtility::updateDatabase()` on 12.4,
+  Every one of them is true on all four, so none has a range. `extension:setup`
+  migrates the schema of all active packages before the per-package setup and
+  applies `add`, `change`, `create_table` and `change_table` only. That is
+  `InstallUtility::updateDatabase()` on 12.4,
   `PackageActivationService::updateDatabase()` on 13.4, `PackageSetup` on 14.3
   and main, the same four actions in each. `hash`, `pages` and `rootline`
   default to `Typo3DatabaseBackend`, so a dump carries them, and `cache:flush`

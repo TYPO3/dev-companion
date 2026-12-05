@@ -41,9 +41,9 @@ belongs to.
 - `knowledge/test-suite-hints.json` gains a `base` flag, and `baseFor()` returns
   the base suites of the domains a task is in. `unit` and `functional` for PHP,
   `build`, `buildCss` and `lintScss` for CSS. `build`, `buildJavascript`,
-  `lintTypescript` and `unitJavascript` for TypeScript. The suite already
-  carried its domains and its version range, so the declaration goes where the
-  filter already is and `R-KNW-024` is still true.
+  `lintTypescript` and `unitJavascript` for TypeScript. The suite already had
+  its domains and its version range, so the declaration goes where the filter
+  already is and `R-KNW-024` is still true.
 - The brief states the base suites first and the intents' checks after them. The
   base ones are true whatever the task turns out to be; an intent's are what its
   words earned.

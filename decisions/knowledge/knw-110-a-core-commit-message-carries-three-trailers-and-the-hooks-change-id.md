@@ -51,7 +51,8 @@ rule rather than the conflict behind it.
   own commits carry `Co-Authored-By:` and a session link, and nothing about them
   belongs to the core's rules.
 - A change to the rule is the maintainer's to make. A session that believes it
-  owes a trailer asks rather than derives an answer from whichever file it has,
+  must give a trailer asks rather than derives an answer from whichever file it
+  has,
   `R-KNW-075`.
 
 ## Assumed

@@ -9,8 +9,8 @@ coveredBy:
 
 # D-KNW-148 — What the schema of one record type contains is a subject this server owns
 
-**A sub-schema carries the columns its type's `showitem` names and no others,
-and the corpus says so. Core TCA hides the difference from every suite the core
+**A sub-schema has the columns its type's `showitem` names and no others, and
+the corpus says so. Core TCA hides the difference from every suite the core
 runs.**
 
 A patch that swapped one for the other would have stopped the index of every
@@ -50,8 +50,8 @@ relation field an installation keeps out of a form.
   schema hold" are two questions, and the first hint closes on the second's name
   and what it prevents.
 - The Forge number stays out of the hint. `HintsTest` reads a bare number as a
-  snapshot, and what the corpus owes a caller is the mechanism; the report is
-  evidence and lives here.
+  snapshot, and what the corpus must give a caller is the mechanism. The report
+  is evidence and lives here.
 - The hint states the per-row cost as the core states it, rather than as the
   query count the session inferred. The divisor is in the foreign record, so to
   resolve it means to read that record.

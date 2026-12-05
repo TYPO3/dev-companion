@@ -21,14 +21,14 @@ one this one guessed at.
 - The position half has an answer, in the words the feedback's own query uses.
   Called over stdio with that query as `task` and `targetVersion: "14.3"`,
   `typo3_hint_lookup` returns `datahandler-persistence` and `frontend-records`.
-  The first carries "A new record is placed at the TOP of its page: the pid
-  field is the positioning pid". It carries the negative form `-<uid>` for
-  records in order.
+  The first states "A new record is placed at the TOP of its page: the pid field
+  is the positioning pid". It has the negative form `-<uid>` for records in
+  order.
 - That answers the sort half too. A seed run positions with the pid rather than
   writes `sorting`, so the values this session guessed at are ones it should not
   have set.
 - Those statements are older than the session that missed them. They landed on
-  2026-07-29 in `2d0c533`, and the feedback carries the date 2026-08-01. This is
+  2026-07-29 in `2d0c533`, and the feedback gives the date 2026-08-01. This is
   not a version of the server that no longer exists.
 - The other half is in nothing here. "sysfolder", "doktype", "storage folder"
   and `storagePid` occur below `knowledge/` in one sentence, on the Fluid hint
@@ -58,7 +58,7 @@ one this one guessed at.
   doktype check runs on the run a seed script makes.
 - Where that list lives moved between majors. On 12.4 and 13.4 it sits hardcoded
   in `PageDoktypeRegistry` as `allowedTables => '*'`. On 14.3 it is TCA, and
-  both `add()` and `addAllowedRecordTypes()` carry a deprecation for removal in
+  both `add()` and `addAllowedRecordTypes()` have a deprecation for removal in
   v15. So the statement needs a range read across three checkouts, and this run
   may not write it.
 
@@ -106,6 +106,6 @@ resolved. A refusal is a log entry and then a continue. So the call returns with
 no error and the record is absent, which is the shape the feedback reported.
 
 The majors differ in nothing but where the allowed list lives, so one statement
-carries `since: 14` and one `until: 13`. The boundary predicted what `main` has
+has `since: 14` and one `until: 13`. The boundary predicted what `main` has
 since done. Where the statement lands no longer describes the corpus. The hint
 split, and it went to the half about which page may contain the record at all.

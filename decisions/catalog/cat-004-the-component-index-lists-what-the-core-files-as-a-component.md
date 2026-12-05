@@ -32,7 +32,7 @@ instead, and said so in
 - `.checkouts/main` at `c71b2bdb2f`: `Build/Sources/Sass/component/_module.scss`
   defines `.module`, `.module-docheader`, `.module-docheader-navigation`,
   `.module-docheader-buttons`, `.module-body` and some twenty `--module-*`
-  custom properties. Every one of the 25 catalogued entries carries a `sassPath`
+  custom properties. Every one of the 25 catalogued entries has a `sassPath`
   into that same directory, `_card.scss` and `_panel.scss` among them.
 - `--module-docheader-scroll-offset` has stood in that file since `859318a83d`
   (2025-03-18). The feedback lists it among the properties its patch authored,
@@ -41,7 +41,7 @@ instead, and said so in
   description names badge, card, search box and input-group. The rule itself is
   in the miss text and in `typo3_snapshot_scope`, both of them one call further
   in than the decision to skip.
-- The `css-components` hint already carries the core's directory vocabulary:
+- The `css-components` hint already names the core's directory vocabulary:
   `component/` one partial per component, `component/scaffold/` the topbar and
   module menu, `module/` the area styles. That reached the session. The class
   contract of the partial it edited did not.
@@ -59,7 +59,7 @@ instead, and said so in
   every backend CSS task outside it to grep.
 - Rejected: a tool of its own for backend CSS classes. The caller here is a core
   contributor with the checkout open. So the answer costs one read rather than
-  the four round trips and a trap that earn a tool (`D-FBK-027`).
+  the four round trips and a trap that justify a tool (`D-FBK-027`).
 
 ## Assumed
 
@@ -74,7 +74,7 @@ instead, and said so in
 
 - The chrome entry hands out markup nobody should author by hand, because
   `ModuleTemplate` renders it for every backend module. That surfaces as an
-  extension whose template carries copied docheader markup, or as a feedback
+  extension whose template contains copied docheader markup, or as a feedback
   that reports the entry as advice it had to ignore.
 - Curation from the core's filing turns out to mean nothing, because that same
   directory also contains `_utility.scss`, `_type.scss` and `_root.scss`. Those

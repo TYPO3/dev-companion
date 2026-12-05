@@ -5,7 +5,7 @@ the rest of it renders · **Contract:** `met`
 **Tested by:** `HintsTest::aFailingInstallationIsSaidWhatItWritesDownAndWhatItOnlyShows`
 checks that both halves of a failing installation are stated and reached from
 the symptom's own words. `SkillTest::anInstallationIsBuiltInDependencyOrder`
-checks that the workflow which owns a running installation names that lookup
+checks that the workflow that sets up a running installation names that lookup
 before it proves anything.
 `HintsTest::aRequestForACauseIsAnsweredWithWhatFindingOneNeeds` checks the
 answer to a request for a cause and no change. It names what finding one needs

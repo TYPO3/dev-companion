@@ -54,10 +54,10 @@ enumeration answer has no journal in it.
 
 ## Decided
 
-- The enumeration answer carries `relations`, `attachments` and whether the
-  review server has a change. The first two cost nothing beyond the call already
-  made. The third is one further call per page. That is the same trade
-  `D-ANS-064` made for a relation's subject and paid once rather than per row.
+- The enumeration answer has `relations`, `attachments` and whether the review
+  server has a change. The first two cost nothing beyond the call already made.
+  The third is one further call per page. That is the same trade `D-ANS-064`
+  made for a relation's subject and paid once rather than per row.
 - The comment count is not carried. It is one read per row on a host behind bot
   protection, which is the cost the enumeration exists to take off a caller.
 - The description stays out. A caller reads a page of thirty rows to choose

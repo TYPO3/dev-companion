@@ -38,10 +38,10 @@ is the same bond read before one.
   answer carries rather than what the caller asks.
 - A backticked class name is the reach. It is what `RecordsTest` already checks,
   so a name in the answer resolves or the suite goes red.
-- A test class stands in the list with the entries it checks where a reader can
-  take them in. It stands with their count where a hundred of them would be the
-  whole answer. What a long line says is how much rides on the class; the
-  entries themselves are what the failure prints.
+- A test class is in the list with the entries it checks where a reader can take
+  them in. It stands with their count where a hundred of them would be the whole
+  answer. What a long line says is how much rides on the class; the entries
+  themselves are what the failure prints.
 - Named in `AGENTS.md` and in the reads a todo starts with, since a command
   nobody runs before the change answers nothing.
 
@@ -51,7 +51,7 @@ is the same bond read before one.
   `D-DOC-043`'s second **Assumed**, and this command is where it now costs
   something: a quiet answer reads as "no decision exists".
 - That a test which names a class runs over it. A test that names it in a
-  docblock and asserts nothing about it stands in the list and checks nothing.
+  docblock and asserts nothing about it is in the list and checks nothing.
 
 ## Wrong if
 

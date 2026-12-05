@@ -28,7 +28,7 @@ the order and looks like the least important thing in the repository.
 ## Decided
 
 - A fourth place beside the queue, what recurs and what stays for reference. A
-  todo there has no number, because it has no place in an order. It carries
+  todo there has no number, because it has no place in an order. It has
   `**Waiting on:**`, the question in the words it went out in, and
   `bin/cli todo:check` checks it. The answer is what numbers it back into the
   queue.

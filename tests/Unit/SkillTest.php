@@ -2011,6 +2011,23 @@ final class SkillTest extends TestCase
         self::assertStringContainsString('in the targeted form `typo3_test_run_guide` returns for its suite', $skill);
     }
 
+    #[Decision('D-SKL-114')]
+    #[Test]
+    public function aDefectBlocksSubmissionAndAMissingTestIsWorthAChange(): void
+    {
+        $read = static fn(string $skill): string => (string) preg_replace('/\s+/', ' ', (string) file_get_contents(
+            Paths::root() . '/skills/' . $skill . '/references/checklist.md',
+        ));
+        $core = $read('typo3-core-patch-review');
+        $extension = $read('typo3-extension-patch-review');
+
+        self::assertStringContainsString('**A defect blocks submission.**', $core);
+        self::assertStringContainsString('Submission is the merge in Gerrit, not the push.', $core);
+        self::assertStringContainsString('**a defect blocks the merge.**', $extension);
+        self::assertStringContainsString('**Worth a change** — real, and it does not block. A missing test is this level.', $core);
+        self::assertStringContainsString('stop the merge. A missing test is this level.', $extension);
+    }
+
     #[Decision('D-SKL-071')]
     #[Test]
     public function aProbeIsPutBackToTheStateItFound(): void

@@ -47,15 +47,16 @@ same list, with every entry answered. Answer each entry from the diff:
 
 The levels are the merge decision, because the review exists for that decision:
 
-- **Blocks the merge** — the change is wrong, breaks a version the package
-  declares, or loses data. It opens a security boundary, or removes a public
-  surface without a migration path.
+- **Blocks the merge** — **a defect blocks the merge.** The change is wrong in
+  a case it reaches, breaks a version the package declares, or loses data. It
+  opens a security boundary, or removes a public surface without a migration
+  path.
 
-- **Send it back** — the change works but is not ready. It has a defect in a
-  case it covers, or no test for risky behaviour. It builds by hand what a core
-  API does, or its message breaks the convention.
+- **Send it back** — the code is correct and not ready. It builds by hand what a
+  core API does, or its message breaks the convention.
 
-- **Worth a change** — a concrete cost that does not stop the merge.
+- **Worth a change** — a concrete cost that does not stop the merge. A missing
+  test is this level.
 
 - **Recommendation** — an improvement with no verified violation.
 

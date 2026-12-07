@@ -7,6 +7,7 @@ order it works.
 See [the decisions readme](../readme.md) for how an entry is written and when
 one is added.
 
+- [`D-SKL-114`][D-SKL-114] — A defect a review finds blocks submission · 2026-12-07
 - [`D-SKL-113`][D-SKL-113] — A green core-ci vote on the current patch set is a run of the suites · 2026-12-05
 - [`D-SKL-112`][D-SKL-112] — A skill opens on its scope and a list of its steps · 2026-11-27
 - [`D-SKL-110`][D-SKL-110] — A core patch review reads the prose of the patch as a surface · 2026-11-24
@@ -113,6 +114,7 @@ one is added.
 - [`D-SKL-004`][D-SKL-004] — A question no lookup settles is read from the installed source · 2026-08-02
 - [`D-SKL-001`][D-SKL-001] — The order a task starts in is one file · 2026-08-01
 
+[D-SKL-114]: skl-114-a-defect-a-review-finds-blocks-submission.md
 [D-SKL-113]: skl-113-a-green-core-ci-vote-on-the-current-patch-set-is-a-run-of-the-suites.md
 [D-SKL-112]: skl-112-a-skill-opens-on-its-scope-and-a-list-of-its-steps.md
 [D-SKL-110]: skl-110-a-core-patch-review-reads-the-prose-of-the-patch-as-a-surface.md

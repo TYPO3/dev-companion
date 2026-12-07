@@ -1054,6 +1054,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 
 ### task-skills
 
+- [`D-SKL-114`][D-SKL-114] — A defect a review finds blocks submission · 2026-12-07
 - [`D-SKL-113`][D-SKL-113] — A green core-ci vote on the current patch set is a run of the suites · 2026-12-05
 - [`D-SKL-112`][D-SKL-112] — A skill opens on its scope and a list of its steps · 2026-11-27
 - [`D-SKL-110`][D-SKL-110] — A core patch review reads the prose of the patch as a surface · 2026-11-24
@@ -1160,6 +1161,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-SKL-004`][D-SKL-004] — A question no lookup settles is read from the installed source · 2026-08-02
 - [`D-SKL-001`][D-SKL-001] — The order a task starts in is one file · 2026-08-01
 
+[D-SKL-114]: task-skills/skl-114-a-defect-a-review-finds-blocks-submission.md
 [D-SKL-113]: task-skills/skl-113-a-green-core-ci-vote-on-the-current-patch-set-is-a-run-of-the-suites.md
 [D-SKL-112]: task-skills/skl-112-a-skill-opens-on-its-scope-and-a-list-of-its-steps.md
 [D-SKL-110]: task-skills/skl-110-a-core-patch-review-reads-the-prose-of-the-patch-as-a-surface.md

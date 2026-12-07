@@ -156,14 +156,16 @@ a dropped candidate, with the same evidence written down.
 
 ## Severity
 
-- **Blocks submission** — the patch cannot go up as it is. The hook rejects the
-  message, the change breaks what the rules forbid, or the diff does not match
-  its message.
-- **Sent back in review** — a reviewer would ask for it. That is missing
-  coverage, a missing changelog entry, an unhandled case, a public API
-  obligation not met.
-- **Worth a change** — real, and it does not block. Say so, and do not spend the
-  reader's first paragraphs on it.
+- **Blocks submission** — a merger cannot submit the patch as it is. Submission
+  is the merge in Gerrit, not the push. **A defect blocks submission.** The code
+  does something wrong, fails in a case it reaches, or regresses a behaviour.
+  The hook rejects the message, the change breaks what the rules forbid, or the
+  diff does not match its message.
+- **Sent back in review** — the code is correct, and an obligation the rules
+  state is open. That is a missing changelog entry, or a public API obligation
+  not met.
+- **Worth a change** — real, and it does not block. A missing test is this
+  level. Say so, and do not spend the reader's first paragraphs on it.
 - **Checked and correct** — short, and kept in. It is the only thing that
   separates a surface you read from one you skipped. It names what you read, for
   the same reason a finding names what it collides with.

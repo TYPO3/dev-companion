@@ -1026,6 +1026,42 @@ final class SkillTest extends TestCase
     }
 
     /**
+     * The maintainer asked on 2026-12-07 that every review give the reader a
+     * path to confirm its statements by hand — `R-SKL-030`.
+     */
+    #[Requirement('R-SKL-030')]
+    #[Test]
+    public function everyReviewGivesAManualTestThatConfirmsEachFinding(): void
+    {
+        foreach (array_keys(self::REVIEW_REPORTS) as $name) {
+            self::assertStringContainsString('manual test', strtolower(self::flat(self::reportSection($name))), $name . ' reports without a manual test');
+
+            $reference = (string) file_get_contents(Paths::root() . '/skills/' . $name . '/references/report.md');
+            self::assertStringContainsString(
+                'A step under **Manual test** is one numbered line in three parts. They are what to do, what to watch for and what the step confirms. An em dash separates them. Every finding has a step.',
+                self::flat($reference),
+                $name,
+            );
+
+            preg_match_all('/```markdown\n(.*?)\n```/s', $reference, $blocks);
+            $example = $blocks[1][1] ?? '';
+            $manual = explode("\n## ", (string) strstr($example, "## Manual test\n"))[0];
+            preg_match_all('/^\d+\. .+ — .+ — (.+)$/m', $manual, $steps);
+            self::assertNotEmpty($steps[1], $name . ' shows no step in its example');
+
+            preg_match_all('/^### (\d+)\. /m', $example, $findings);
+            foreach ($findings[1] as $number) {
+                self::assertContains('finding ' . $number, $steps[1], $name . ' leaves finding ' . $number . ' without a step');
+            }
+        }
+
+        self::assertStringContainsString(
+            'Start where the issue starts: reproduce the problem without the patch.',
+            self::flat(self::reportSection('typo3-core-patch-review')),
+        );
+    }
+
+    /**
      * Two reviews compare only where they share a skeleton. The three review
      * skills write the same sections in the same order, and a finding has
      * the same fields. What differs is the head, the severity bands and one
@@ -1035,7 +1071,7 @@ final class SkillTest extends TestCase
     #[Test]
     public function theReviewSkillsReportInOneSkeleton(): void
     {
-        $tail = ['Checked and correct', 'Open', 'Dropped', 'Verification', 'Surfaces', 'Not reached'];
+        $tail = ['Checked and correct', 'Open', 'Dropped', 'Verification', 'Manual test', 'Surfaces', 'Not reached'];
         $fields = ['Where', 'Observed', 'Rule', 'Consequence', 'Remediation', 'Evidence'];
 
         foreach (self::REVIEW_REPORTS as $name => $ownField) {

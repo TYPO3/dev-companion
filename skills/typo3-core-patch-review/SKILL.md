@@ -349,11 +349,23 @@ two reports compare section by section. The report contains:
 - What you checked and found correct.
 - The points you raised while you read and then dropped, each with what dropped
   it.
+- The manual test: the steps a reader follows to confirm each finding and each
+  claim by hand.
 - Each surface of the checklist, marked assessed, unassessed or not applicable
   to this diff. Without it, a reader cannot tell a short review from one that
   looked at less.
 - One line `Not reached: <step> — <why>` for each step of the base order you did
   not reach.
+
+**The manual test is the reader's own path to every statement of the review.** A
+reader who has not read the diff follows it step by step and sees each claim
+come true. Each step says what to do and what to watch for. Start where the
+issue starts: reproduce the problem without the patch. Then apply the patch,
+flush the caches and repeat the same steps. Name the backend user, the module
+and the record each step needs.
+
+Where the review ran a step itself, **Verification** has a `Ran:` line for it.
+The other steps are the reader's to run.
 
 **The report is markdown the reader can copy, and the answer is where it goes.**
 A full report is long, so its form matters. Somebody pastes a review into the

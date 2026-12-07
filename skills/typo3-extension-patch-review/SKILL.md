@@ -178,6 +178,11 @@ two reports compare section by section.
 - Name the changed path each finding is about. A statement about the package
   that ties to no line of this diff belongs in an issue.
 
+- Give the manual test: the steps a reader follows to confirm each finding and
+  each claim by hand. Start without the change, where its description starts.
+  Then apply the change, flush the caches and repeat the same steps. Each step
+  says what to do and what to watch for.
+
 - Close on the surfaces of the checklist. Mark each one assessed, unassessed or
   not applicable to this diff. Without that, a reader cannot tell a review with
   few findings from a review that looked at less.

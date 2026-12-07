@@ -26,6 +26,10 @@ with the same line of another audit. The form has these rules:
   with `typo3_hint_lookup` or `typo3_rule_lookup` and cite that call.
 - A `<path>:<line>` comes from a read of that one file. Output that prints
   several files numbers its own lines, and those are no file's lines.
+- A step under **Manual test** is one numbered line in three parts. They are
+  what to do, what to watch for and what the step confirms. An em dash separates
+  them. Every finding has a step. A finding nobody can see in a running installation takes the read or the
+  command that shows it.
 
 The answer opens with the fence, and nothing follows **Not reached** inside it.
 After the fence stands at most what happens next. These are the finding numbers
@@ -87,6 +91,10 @@ severity headings and one field of a finding are this skill's own.
 
 - Ran: `<command>` — <what it printed>
 - Not run: <every command typo3_project_describe marks a check that you did not run>
+
+## Manual test
+
+1. <what to do> — <what to watch for> — <`setup`, finding <n>, or the claim it confirms>
 
 ## Surfaces
 
@@ -187,6 +195,12 @@ None.
 
 - Ran: `composer lint` — printed no error
 - Not run: `composer test`
+
+## Manual test
+
+1. Install the package on 14.3.0, and log in to the backend as an editor — the list module shows the records A, B and C on one page — setup
+2. Open `Classes/Service/Example.php` at line 42 — the title goes into the WHERE clause without a named parameter — finding 1
+3. Open `composer.json` at line 12 — the constraint is `^14.3` — the declared range
 
 ## Surfaces
 

@@ -7,7 +7,7 @@ review never reached.
 
 Every entry keeps the line form the skeleton gives it. Reviews kept every
 heading and broke the form below it. As a result, no line compared with the same
-line of another review. The form is six rules:
+line of another review. The form is seven rules:
 
 - A head field contains its value alone. An explanation beside it goes into a
   finding or under **Open**.
@@ -24,6 +24,10 @@ line of another review. The form is six rules:
   with `typo3_hint_lookup` or `typo3_rule_lookup` and cite that call.
 - A `<path>:<line>` comes from a read of that one file. Output that prints
   several files numbers its own lines, and those are no file's lines.
+- A step under **Manual test** is one numbered line in three parts. They are
+  what to do, what to watch for and what the step confirms. An em dash separates
+  them. Every finding has a step. A finding nobody can see in a running installation takes the read or the
+  command that shows it.
 
 The answer opens with the fence, and nothing follows **Not reached** inside it.
 After the fence stands at most what happens next. These are the finding numbers
@@ -80,6 +84,10 @@ severity headings and one field of a finding are this skill's own.
 
 - Ran: `<command>` — <what it printed>
 - Not run: <every suite in typo3_test_run_guide's `verifying` that nobody started> — <one of five reasons: it writes into the checkout; the question you asked and its answer; no worktree stood and nobody was there to ask; skipped to finish faster; core-ci voted Verified +1 on patch set <n>, the current one>
+
+## Manual test
+
+1. <what to do> — <what to watch for> — <`setup`, finding <n>, or the claim it confirms>
 
 ## Surfaces
 
@@ -162,6 +170,14 @@ None.
 
 - Ran: `git log -1 --format=%H` — printed the commit in the head
 - Not run: the functional suite — skipped to finish faster
+
+## Manual test
+
+1. Set up the target branch without the patch, and log in to the backend as an editor — the list module shows the records A, B and C on one page — setup
+2. Copy the record B after the record C — the copy lands at the end of the list, as the issue says — the issue
+3. Apply refs/changes/00/90000/2, and flush all caches — the backend loads without an error — setup
+4. Copy the record B after the record C again — the copy lands directly after C — the sort order after a copy
+5. Open `typo3/sysext/backend/Classes/Example.php` at line 42 — the title goes into the WHERE clause without a named parameter — finding 1
 
 ## Surfaces
 

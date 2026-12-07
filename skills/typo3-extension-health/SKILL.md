@@ -186,6 +186,9 @@ two audits compare section by section.
   the bar. A candidate you could neither establish nor disprove is open, not
   dropped.
 
+- Give the manual test: the steps a reader follows to confirm each finding by
+  hand. Each step says what to do and what to watch for.
+
 - Close on coverage, not on a summary. Coverage is the surface list written in
   step 3. Every entry in it has a mark: assessed, unassessed, not requested or
   not applicable. It is that list and not a recollection at the end. A summary

@@ -206,6 +206,7 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 - [`R-SKL-028`][R-SKL-028] — A widened request re-establishes what the patch is and what it requires
 - [`R-SKL-029`][R-SKL-029] — A skill reading a project checks its pinned versions against the day's release
 - [`R-SKL-030`][R-SKL-030] — A review gives a manual test that confirms each finding
+- [`R-SKL-031`][R-SKL-031] — A review opens on a description with its impact
 
 [R-SKL-001]: task-skills/skl-001-a-backend-module-task-activates-its-own-guidance.md
 [R-SKL-002]: task-skills/skl-002-a-testing-task-verifies-the-harness-before-relying-on-it.md
@@ -237,6 +238,7 @@ Where an entry goes and how a session writes one: [documentation/records/writing
 [R-SKL-028]: task-skills/skl-028-a-widened-request-re-establishes-what-the-patch-is-and-what-it-requires.md
 [R-SKL-029]: task-skills/skl-029-a-skill-reading-a-project-checks-its-pinned-versions-against-the-days-release.md
 [R-SKL-030]: task-skills/skl-030-a-review-gives-a-manual-test-that-confirms-each-finding.md
+[R-SKL-031]: task-skills/skl-031-a-review-opens-on-a-description-with-its-impact.md
 
 ### project
 

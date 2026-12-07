@@ -6,7 +6,7 @@ two reviews a reader can compare. A heading you leave out reads as a section the
 review never reached.
 
 Every entry keeps the line form the skeleton gives it. Then each line compares
-with the same line of another review. The form has seven rules:
+with the same line of another review. The form has eight rules:
 
 - A head field contains its value alone. An explanation beside it goes into a
   finding or under **Open**.
@@ -21,6 +21,10 @@ with the same line of another review. The form has seven rules:
   `typo3_task_guide`, and a rule you read in the code names its `<path>:<line>`.
   An id the brief or the skill names without its text is no source yet. Fetch it
   with `typo3_hint_lookup` or `typo3_rule_lookup` and cite that call.
+- **Description** says in plain words what the change does and why, in at
+  most three sentences. A reader who never opened the diff understands it. Its
+  `Example:` line shows one concrete case before and after the change. Its
+  `Impact:` line says who notices the change, and how.
 - A `<path>:<line>` comes from a read of that one file. Output that prints
   several files numbers its own lines, and those are no file's lines.
 - A step under **Manual test** is one numbered line in three parts. They are
@@ -50,6 +54,14 @@ severity headings and one field of a finding are this skill's own.
 | Ran on   | <the installation's TYPO3 version>, or `no installation`    |
 | Pipeline | <what the forge reported, as read>                          |
 | Verdict  | <the highest heading below with a finding>, or `Ready`      |
+
+## Description
+
+<what the change does and why, in plain words, in at most three sentences>
+
+Example: <one concrete case, before the change and after it>
+
+Impact: <who notices the change, and how: editors, integrators, the sites that install it>
 
 ## Blocks the merge
 
@@ -131,6 +143,15 @@ line ends on its call, and the last line after the fence is the work order:
 | Ran on   | no installation                                             |
 | Pipeline | passed                                                      |
 | Verdict  | Blocks the merge                                            |
+
+## Description
+
+The change keeps the place of a record that an editor copies. Before it, a copy
+always landed at the end of the list.
+
+Example: An editor copies the record "Team" after "About us". Before the change the copy lands at the end of the list, and after it the copy sits below "About us".
+
+Impact: Editors see a copy directly after the record they chose.
 
 ## Blocks the merge
 

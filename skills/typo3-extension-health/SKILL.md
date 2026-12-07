@@ -178,6 +178,10 @@ majors you did not establish it on.
 every entry in its line form.** The three review skills share that skeleton, so
 two audits compare section by section.
 
+- Open on a description of the package and its findings in plain words, with
+  their impact and one concrete example. Explain it to a reader who never opened
+  the package.
+
 - Order the findings by severity. Each finding has the fields the skeleton gives
   it. Those fields are the finding gate of the checklist.
 

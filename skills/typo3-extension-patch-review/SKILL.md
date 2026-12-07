@@ -168,6 +168,10 @@ name the checks you did not run.**
 every entry in its line form.** The three review skills use that skeleton, so
 two reports compare section by section.
 
+- Open on a description of the change in plain words, with its impact. Give
+  one concrete example of what it fixes or changes. Explain it to a reader who
+  knows TYPO3 and never opened the diff.
+
 - Order the findings by what stops the merge, and say why each one stops it.
 
 - List what you checked and found correct.

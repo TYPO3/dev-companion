@@ -7,7 +7,7 @@ review never reached.
 
 Every entry keeps the line form the skeleton gives it. Reviews kept every
 heading and broke the form below it. As a result, no line compared with the same
-line of another review. The form is seven rules:
+line of another review. The form is eight rules:
 
 - A head field contains its value alone. An explanation beside it goes into a
   finding or under **Open**.
@@ -22,6 +22,10 @@ line of another review. The form is seven rules:
   `typo3_task_guide`, and a rule you read in the code names its `<path>:<line>`.
   An id the brief or the skill names without its text is no source yet. Fetch it
   with `typo3_hint_lookup` or `typo3_rule_lookup` and cite that call.
+- **Description** says in plain words what the patch changes and why, in at
+  most three sentences. A reader who never opened the diff understands it. Its
+  `Example:` line shows one concrete case before and after the change. Its
+  `Impact:` line says who notices the change, and how.
 - A `<path>:<line>` comes from a read of that one file. Output that prints
   several files numbers its own lines, and those are no file's lines.
 - A step under **Manual test** is one numbered line in three parts. They are
@@ -51,6 +55,14 @@ severity headings and one field of a finding are this skill's own.
 | Fetched  | <every ref this review fetched>, or `not fetched`            |
 | Read on  | <date of the last typo3_gerrit_lookup>                       |
 | Verdict  | <the highest heading below with a finding>, or `Ready`       |
+
+## Description
+
+<what the patch changes and why, in plain words, in at most three sentences>
+
+Example: <one concrete case, before the patch and after it>
+
+Impact: <who notices the change, and how: editors, integrators, extension authors>
 
 ## Blocks submission
 
@@ -133,6 +145,15 @@ order:
 | Fetched  | refs/changes/00/90000/2                                      |
 | Read on  | 2026-01-15                                                   |
 | Verdict  | Blocks submission                                            |
+
+## Description
+
+The patch keeps the place of a record that an editor copies. Before it, a copy
+always landed at the end of the list.
+
+Example: An editor copies the record "Team" after "About us". Before the patch the copy lands at the end of the list, and after it the copy sits below "About us".
+
+Impact: Editors see a copy directly after the record they chose.
 
 ## Blocks submission
 

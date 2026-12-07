@@ -24,6 +24,10 @@ with the same line of another audit. The form has these rules:
   `typo3_task_guide`, and a rule you read in the code names its `<path>:<line>`.
   An id the brief or the skill names without its text is no source yet. Fetch it
   with `typo3_hint_lookup` or `typo3_rule_lookup` and cite that call.
+- **Description** says in plain words what the package does and what the
+  findings mean. It has at most three sentences. Its `Example:` line shows one
+  concrete case of what the most severe finding does. Its `Impact:` line says
+  who notices the findings, and how.
 - A `<path>:<line>` comes from a read of that one file. Output that prints
   several files numbers its own lines, and those are no file's lines.
 - A step under **Manual test** is one numbered line in three parts. They are
@@ -53,6 +57,14 @@ severity headings and one field of a finding are this skill's own.
 | Package         | Key                                      | Kind                                    | TYPO3                                       | PHP                                       |
 |-----------------|------------------------------------------|-----------------------------------------|---------------------------------------------|-------------------------------------------|
 | <composer name> | <extension key>, or `none` for a project | `extension`, `sitepackage` or `project` | <the TYPO3 constraint its manifest declares> | <the PHP constraint its manifest declares> |
+
+## Description
+
+<what the package does and what the findings mean for it, in plain words, in at most three sentences>
+
+Example: <one concrete case of what the most severe finding does>
+
+Impact: <who notices the findings, and how: editors, integrators, the sites that install it>
 
 ## Critical
 
@@ -150,6 +162,15 @@ order:
 | Package      | Key     | Kind        | TYPO3   | PHP   |
 |--------------|---------|-------------|---------|-------|
 | acme/example | example | `extension` | ^14.3   | ^8.2  |
+
+## Description
+
+The package copies records in the backend. One query lets an editor change the
+database through a record title.
+
+Example: An editor gives a record a title with a quote and SQL after it. The next copy of that record runs that SQL.
+
+Impact: Every site that installs the package is open to its editors.
 
 ## Critical
 

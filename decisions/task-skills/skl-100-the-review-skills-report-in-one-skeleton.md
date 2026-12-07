@@ -37,10 +37,11 @@ and the fields of a finding.**
   which the server already serves as a `typo3://skill` reference. The *Report*
   section links it and keeps the reason for the order.
 - **The same in all three:** a head as a `Field | Value` table that ends on the
-  verdict, then the severity headings. Then come *Checked and correct*, *Open*,
-  *Dropped*, *Verification*, *Manual test*, *Surfaces* and *Not reached*.
-  *Manual test* came on 2026-12-07 with `R-SKL-030`. A finding has *Where*,
-  *Observed*, *Rule*, *Consequence*, *Remediation* and *Evidence*.
+  verdict, then *Description* and the severity headings. Then come *Checked and
+  correct*, *Open*, *Dropped*, *Verification*, *Manual test*, *Surfaces* and
+  *Not reached*. *Description* and *Manual test* came on 2026-12-07 with
+  `R-SKL-031` and `R-SKL-030`. A finding has *Where*, *Observed*, *Rule*,
+  *Consequence*, *Remediation* and *Evidence*.
 - **Each skill's own:** the fields of the head, the severity headings and one
   field of a finding. The patch reviews ask *Introduced*, and the audit asks
   *Owner*, which step 10 of the audit already demanded.

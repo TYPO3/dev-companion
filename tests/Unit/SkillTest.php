@@ -1026,6 +1026,30 @@ final class SkillTest extends TestCase
     }
 
     /**
+     * The maintainer asked on 2026-12-07 that every review explain the patch
+     * again in plain words, with its impact — `R-SKL-031`.
+     */
+    #[Requirement('R-SKL-031')]
+    #[Test]
+    public function everyReviewOpensOnADescriptionWithItsImpact(): void
+    {
+        foreach (array_keys(self::REVIEW_REPORTS) as $name) {
+            self::assertStringContainsString('a description of the', strtolower(self::reportSection($name)), $name);
+
+            $reference = (string) file_get_contents(Paths::root() . '/skills/' . $name . '/references/report.md');
+            self::assertStringContainsString('- **Description** says in plain words what the', $reference, $name);
+            self::assertStringContainsString('Its `Impact:` line says who notices the', self::flat($reference), $name);
+
+            preg_match_all('/```markdown\n(.*?)\n```/s', $reference, $blocks);
+            foreach ($blocks[1] as $block) {
+                $description = explode("\n## ", (string) strstr($block, "## Description\n"))[0];
+                self::assertMatchesRegularExpression('/^Example: .+$/m', $description, $name . ' describes without an example');
+                self::assertMatchesRegularExpression('/^Impact: .+$/m', $description, $name . ' describes without an impact');
+            }
+        }
+    }
+
+    /**
      * The maintainer asked on 2026-12-07 that every review give the reader a
      * path to confirm its statements by hand — `R-SKL-030`.
      */
@@ -1110,7 +1134,8 @@ final class SkillTest extends TestCase
             $skeleton = $match[1];
 
             preg_match_all('/^## (.+)$/m', $skeleton, $headings);
-            $bands = array_slice($headings[1], 0, -count($tail));
+            self::assertSame('Description', $headings[1][0], $name . ' opens its report on something else than the description');
+            $bands = array_slice($headings[1], 1, -count($tail));
             self::assertSame($tail, array_slice($headings[1], -count($tail)), $name);
 
             // The severity headings are the checklist's bands, so a rename on

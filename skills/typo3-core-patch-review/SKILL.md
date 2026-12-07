@@ -345,6 +345,9 @@ day.
 every entry in its line form.** The three review skills share that skeleton, so
 two reports compare section by section. The report contains:
 
+- A description of the patch in plain words, with its impact. Give one concrete
+  example of what it fixes or changes. Explain it to a reader who knows TYPO3
+  and never opened the diff.
 - The findings, ordered by what stops the patch, each with why it stops it.
 - What you checked and found correct.
 - The points you raised while you read and then dropped, each with what dropped

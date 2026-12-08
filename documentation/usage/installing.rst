@@ -163,6 +163,50 @@ can build is then missing from the answer.
 <https://github.com/crazywhalecc/static-php-cli>`_ and Composer. Without
 ``--spc`` it stops at a phar, which ``php`` runs.
 
+PHP in a plain container
+------------------------
+
+A project that runs PHP in a container without DDEV needs one setting. The
+setting is ``TYPO3_DEV_COMPANION_CONSOLE``, the command that runs the console of
+the installation. It works with the PHP server and with the static binary,
+because the server runs that command and no PHP of its own.
+
+Put it in the ``env`` of the project's entry. The entry then belongs to that
+project, and no other project sees it:
+
+.. code-block:: json
+
+    {
+      "mcpServers": {
+        "typo3-dev-companion": {
+          "type": "stdio",
+          "command": "/absolute/path/to/typo3-dev-companion-linux-x86_64",
+          "args": [],
+          "env": {
+            "TYPO3_DEV_COMPANION_CONSOLE": "docker compose exec web vendor/bin/typo3"
+          }
+        }
+      }
+    }
+
+The server starts the command in the project root. It replaces the last word
+``typo3`` with ``php`` to run its probe, so the same container answers both.
+Three conditions follow from that:
+
+* The compose file is in the project root.
+* The working directory of the service is the project root in the container.
+  The server passes the console and the autoloader as paths relative to it. With
+  another working directory, the command finds no console and the server reads
+  the package files instead.
+* The last word of the command contains ``typo3``.
+
+A check on 2026-12-08 used a compose service with TYPO3 14.3 and no ``php`` and
+no DDEV on the host. With the setting, ``typo3_icon_lookup`` named the
+installation in ``answeredBy``. Without it, the same call named the package
+files. A working directory other than the project root gave the package files.
+:doc:`../server/asking-the-installation` says how the server asks the
+installation.
+
 As a dependency
 ---------------
 

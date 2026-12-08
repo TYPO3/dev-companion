@@ -727,7 +727,7 @@ final class Installer
      */
     private function hostEntry(): array
     {
-        return PHP_SAPI === 'micro'
+        return Paths::isStaticBinary()
             ? ['command' => $this->entrypoint, 'args' => []]
             : ['command' => 'php', 'args' => [$this->entrypoint]];
     }

@@ -107,7 +107,7 @@ final class BinaryBuild
 
     private function stage(string $root, string $stage): void
     {
-        $this->run(null, ['rm', '-rf', $stage]);
+        (new SystemRunner())->run(['rm', '-rf', $stage]);
         foreach (['src', 'knowledge', 'skills', 'documentation/images'] as $directory) {
             $finder = Finder::create()->files()->in($root . '/' . $directory)->ignoreDotFiles(false);
             if ($directory === 'src') {
@@ -135,13 +135,11 @@ final class BinaryBuild
      *
      * @param list<string> $command
      */
-    private function run(?OutputInterface $output, array $command, ?string $directory = null): bool
+    private function run(OutputInterface $output, array $command, ?string $directory = null): bool
     {
-        if ($output !== null) {
-            Voice::row($output, implode(' ', $command));
-        }
+        Voice::row($output, implode(' ', $command));
         $result = (new SystemRunner())->run($command, $directory);
-        if ($result['ok'] === false && $output !== null) {
+        if ($result['ok'] === false) {
             Voice::problem($output, trim($result['output'] . "\n" . $result['error']));
         }
 

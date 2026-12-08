@@ -152,9 +152,12 @@ front of it. The binary contains the knowledge and the task skills of its
 release. So update it by a new download, not by ``git pull``.
 
 The server cannot start the console of an installation with the PHP inside the
-binary. For a DDEV project it uses ``ddev exec``. Without DDEV it looks for a
-``php`` on the ``PATH``. Where there is none, the answers that need the
-installation say so.
+binary. For a DDEV project it uses ``ddev exec``, and the answer comes from the
+installation itself. Without DDEV it looks for a ``php`` on the ``PATH``.
+
+Where there is neither, the server reads the package files instead. The answer
+names that source in its ``answeredBy`` field. A registry that only the installation
+can build is then missing from the answer.
 
 ``bin/cli binary:build`` makes the binary. It needs `static-php-cli
 <https://github.com/crazywhalecc/static-php-cli>`_ and Composer. Without

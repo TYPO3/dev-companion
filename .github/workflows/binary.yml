@@ -24,9 +24,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { target: linux-x86_64, runner: ubuntu-latest, spc: spc-linux-x86_64 }
-          - { target: linux-aarch64, runner: ubuntu-24.04-arm, spc: spc-linux-aarch64 }
-          - { target: macos-aarch64, runner: macos-latest, spc: spc-macos-aarch64 }
+          - { target: linux-x86_64, runner: ubuntu-latest, spc: spc-linux-x86_64, sha256: 13f09880a269adc39a84ee1ebe5f547026004734dbd9535b602f6edcdd0945a1 }
+          - { target: linux-aarch64, runner: ubuntu-24.04-arm, spc: spc-linux-aarch64, sha256: 4ef81247a24dc9292ca00573ab96b504c63c42b482157c1eeec87576974c3b7f }
+          - { target: macos-aarch64, runner: macos-latest, spc: spc-macos-aarch64, sha256: 7de36e954f7aa88f8b1181870814d3fe2cbb4e31196ff9181e2957f34e67b640 }
     steps:
       - uses: actions/checkout@v7
 
@@ -37,9 +37,15 @@ jobs:
 
       - run: composer install --no-interaction --no-progress
 
+      # A pinned release, checked against the digest GitHub lists for it. A
+      # new release is a change to this file: the version and the three sums.
       - name: Fetch static-php-cli
+        env:
+          SPC_VERSION: 3.0.0
         run: |
-          curl -fsSL -o "$RUNNER_TEMP/spc" "https://dl.static-php.dev/static-php-cli/spc-bin/nightly/${{ matrix.spc }}"
+          curl -fsSL -o "$RUNNER_TEMP/spc.tar.gz" "https://github.com/crazywhalecc/static-php-cli/releases/download/${SPC_VERSION}/${{ matrix.spc }}.tar.gz"
+          echo "${{ matrix.sha256 }}  $RUNNER_TEMP/spc.tar.gz" | shasum -a 256 -c -
+          tar -xzf "$RUNNER_TEMP/spc.tar.gz" -C "$RUNNER_TEMP"
           chmod +x "$RUNNER_TEMP/spc"
 
       - name: Build the binary

@@ -883,7 +883,8 @@ final class Typo3Cli
     /** @return array<int, string> */
     private static function interpreterCandidates(?string $required): array
     {
-        $candidates = [PHP_BINARY];
+        // A static binary runs its embedded server for any argument, so it cannot run `-r`.
+        $candidates = PHP_SAPI === 'micro' ? [] : [PHP_BINARY];
 
         // A machine that has several interpreters names them by version.
         if ($required !== null && preg_match('/^(\d+)\.(\d+)/', $required, $matches) === 1) {
@@ -894,6 +895,11 @@ final class Typo3Cli
                     $candidates[] = $named;
                 }
             }
+        }
+
+        $found = PHP_SAPI === 'micro' ? self::locateBinary('php') : null;
+        if ($found !== null) {
+            $candidates[] = $found;
         }
 
         return array_values(array_unique($candidates));

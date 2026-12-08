@@ -132,6 +132,34 @@ Three points follow from the rules of the client:
   without them called no tool of this server at all. So for Codex, use
   ``install``.
 
+As a static binary
+------------------
+
+A static binary needs no PHP and no Composer on your machine. Use it where PHP
+runs only in a container, and the host has none.
+
+Download the file for your platform from the release page of the repository.
+Then make it executable and run ``install`` in the project:
+
+.. code-block:: bash
+
+    chmod +x typo3-dev-companion-linux-x86_64
+    cd /path/to/your/project
+    /absolute/path/to/typo3-dev-companion-linux-x86_64 install
+
+``install`` writes the binary as the command of the entry, with no ``php`` in
+front of it. The binary contains the knowledge and the task skills of its
+release. So update it by a new download, not by ``git pull``.
+
+The server cannot start the console of an installation with the PHP inside the
+binary. For a DDEV project it uses ``ddev exec``. Without DDEV it looks for a
+``php`` on the ``PATH``. Where there is none, the answers that need the
+installation say so.
+
+``bin/cli binary:build`` makes the binary. It needs `static-php-cli
+<https://github.com/crazywhalecc/static-php-cli>`_ and Composer. Without
+``--spc`` it stops at a phar, which ``php`` runs.
+
 As a dependency
 ---------------
 

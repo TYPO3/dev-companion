@@ -715,7 +715,21 @@ final class Installer
      */
     private function hostSpecific(?string $root): bool
     {
-        return $this->startedBy($root)['args'] === [$this->entrypoint];
+        return $this->startedBy($root) === $this->hostEntry();
+    }
+
+    /**
+     * The entry that starts this very file on the host.
+     *
+     * A static binary is the executable itself, so it takes no `php` before it.
+     *
+     * @return array{command: string, args: list<string>}
+     */
+    private function hostEntry(): array
+    {
+        return PHP_SAPI === 'micro'
+            ? ['command' => $this->entrypoint, 'args' => []]
+            : ['command' => 'php', 'args' => [$this->entrypoint]];
     }
 
     /** @param array{format: string, path: string, key: string, shape?: string, root?: string} $mcp */
@@ -867,7 +881,7 @@ final class Installer
     {
         $installed = $this->installedEntrypoint();
         if ($installed === null) {
-            return ['command' => 'php', 'args' => [$this->entrypoint]];
+            return $this->hostEntry();
         }
         if (is_file($this->project . '/.ddev/config.yaml')) {
             // Windows has no `sh` to rely on, and nobody measured a launcher there.
@@ -879,7 +893,7 @@ final class Installer
             return ['command' => 'php', 'args' => [$root . '/' . $installed]];
         }
 
-        return ['command' => 'php', 'args' => [$this->entrypoint]];
+        return $this->hostEntry();
     }
 
     /**

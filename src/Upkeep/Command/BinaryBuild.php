@@ -90,8 +90,8 @@ final class BinaryBuild
         }
 
         $steps = [
-            [$spc, 'download', '--for-extensions=' . self::EXTENSIONS, '--with-php=' . $php, '--prefer-pre-built'],
-            [$spc, 'build', self::EXTENSIONS, '--build-micro'],
+            [$spc, 'download', '--for-extensions=' . self::EXTENSIONS, '--with-php=' . $php, '--prefer-binary'],
+            [$spc, 'build:php-micro', self::EXTENSIONS],
             [$spc, 'micro:combine', $phar, '--output=' . $work . '/typo3-dev-companion'],
         ];
         foreach ($steps as $step) {

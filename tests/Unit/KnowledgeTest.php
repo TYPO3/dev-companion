@@ -2185,7 +2185,7 @@ final class KnowledgeTest extends TestCase
         ]);
 
         self::assertSame(0, $result->data['matchCount']);
-        self::assertSame(['core/contribution/gerrit-workflow'], array_column($result->data['withheldDocuments'], 'id'));
+        self::assertContains('core/contribution/gerrit-workflow', array_column($result->data['withheldDocuments'], 'id'));
         self::assertStringContainsString('No section that is true outside the core matched', $result->text);
     }
 

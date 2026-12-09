@@ -66,3 +66,13 @@ and the six links of its chain were all work in progress.
 - A second session reports `source-not-answering` from the review server where
   the next call in the same minute answered. Then one retry costs less than the
   round trip it saves the caller.
+
+## Since then
+
+On 2026-12-09 `feedback/2026-12-09-103259-ready-on-a-push-fails-without-a-new-patch-set`
+showed `gerrit-workflow` wrong: Gerrit rejected a push of the current patch set
+with `%ready` as `(no new changes)`. Step 1a. Gerrit's `error-no-new-changes`
+page rejects a commit it already has. `user-upload` says that a push without
+`wip` leaves a WIP change WIP. The account default the session suspected was not
+the cause. The REST API has `POST /changes/<id>/ready`,
+and `gerrit review` over SSH has no ready option. The page now says all three.

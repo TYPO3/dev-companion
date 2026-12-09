@@ -184,9 +184,15 @@ The way back out is not symmetrical:
 
 - `%private` sticks. A further patch set pushed without the option does not
   publish the change. `%remove-private` removes the flag.
-- `%wip` comes off with `%ready` on a push, or with the change's own "Start
-  Review" button. Only the change owner, project owners and the review server's
-  administrators may use `%wip` and `%ready` on a push.
+- `%wip` sticks too. A further patch set pushed without an option leaves the
+  change work in progress. `%ready` on a push removes the flag, and so does the
+  change's own "Start Review" or "Mark As Active" button. Only the change owner,
+  project owners and the review server's administrators may use `%wip` and
+  `%ready` on a push.
+- A push option needs a new commit in the push. Gerrit rejects a commit it
+  already has with `(no new changes)`, and the option takes no effect. Without
+  a new patch set, the button removes the flag. `POST /changes/<number>/ready`
+  with an HTTP password does the same.
 
 What `%private` does not do:
 
@@ -200,7 +206,8 @@ What `%private` does not do:
 
 A Gerrit account can also open every new change as work in progress. So read
 what state a push produced off the change rather than off the command that made
-it.
+it. `typo3_gerrit_lookup` answers `wip` for the change and for each link of its
+chain.
 
 ## Pushing From a Git Worktree
 

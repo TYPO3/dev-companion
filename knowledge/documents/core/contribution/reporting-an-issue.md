@@ -145,7 +145,12 @@ as `h2.` or `h3.`:
 - **Problem** — the symptom, in the words it showed in. An exception message, a
   wrong value, a rendering that differs from the expected one.
 - **Steps to reproduce** — an ordered list from a state somebody else can reach.
-  A step that names a fixture only you have is where a report stalls.
+  A step that names a fixture only you have is where a report stalls. A backend
+  URL somebody types in opens only a module, or a route whose `Routes.php` entry
+  sets `redirect.enable`. Every other route needs the token of a link the
+  backend renders, so the step names the link to click. A functional test that
+  calls the controller action skips that token check. So a test that fails on
+  the defect does not prove the step.
 - **Cause** — the class and method the defect is in, and what it does wrong.
   Optional, and it turns a report into a patch somebody can write.
 - **Suggested fix** — a diff, where the cause section named one.

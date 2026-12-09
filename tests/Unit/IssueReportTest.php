@@ -118,6 +118,28 @@ final class IssueReportTest extends TestCase
         self::assertSame('dev-companion', $draft['form'][2]['value'], 'a draft without tags still has its own');
     }
 
+    /**
+     * A session told the reader to open `/typo3/record/edit/contextual` by
+     * hand, which lands on the dashboard without a token — `D-GUI-038`.
+     */
+    #[Decision('D-GUI-038')]
+    #[Test]
+    public function aStepThatOpensABackendRouteByItsUrlIsACheck(): void
+    {
+        $this->tracker();
+
+        $codes = static fn(string $step): array => array_column(Registry::call('typo3_issue_report_guide', [
+            'subject' => 'Something',
+            'problem' => 'It breaks.',
+            'typo3Version' => '14',
+            'stepsToReproduce' => [$step],
+        ])->data['checks'], 'code');
+
+        self::assertContains('backend-url-step', $codes('Open /typo3/record/edit/contextual?edit[tt_content][1]=edit'));
+        self::assertNotContains('backend-url-step', $codes('Open /typo3/module/web/layout?id=1'));
+        self::assertNotContains('backend-url-step', $codes('Open the page module and click the pencil'));
+    }
+
     #[Test]
     public function aValueTheProjectDoesNotHaveStaysOutOfTheForm(): void
     {

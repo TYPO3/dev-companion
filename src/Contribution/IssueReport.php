@@ -81,7 +81,7 @@ final class IssueReport
 
         $tracker = (string) ($args['tracker'] ?? 'Bug');
         $description = self::description($args);
-        $checks = [...$checks, ...self::markup($description)];
+        $checks = [...$checks, ...self::markup($description), ...self::backendUrl($description)];
 
         $form = [['field' => 'Tracker', 'value' => $tracker], ['field' => 'Subject', 'value' => $subject]];
         $parameters = [
@@ -301,6 +301,26 @@ final class IssueReport
         }
 
         return $checks;
+    }
+
+    /**
+     * A backend URL a reader types in opens only a module or a route whose
+     * `Routes.php` entry sets `redirect.enable`. Every other route lands on the
+     * start module without the token of a link the backend renders, `D-GUI-038`.
+     *
+     * @return list<array{level: string, code: string, message: string}>
+     */
+    private static function backendUrl(string $description): array
+    {
+        if (preg_match('~/typo3/(?!module/|login\b|install)[a-z]~', $description) !== 1) {
+            return [];
+        }
+
+        return [self::check('warning', 'backend-url-step', 'A backend URL opens by itself only for a module or for a '
+            . 'route whose Routes.php entry sets redirect.enable. Every other route needs the token of a link the '
+            . 'backend renders and lands on the start module without it. Name the link to click instead, or check '
+            . 'the route. A functional test that calls the controller action skips the token check, so it does not '
+            . 'prove this step.')];
     }
 
     /** @param array<string, string> $parameters */

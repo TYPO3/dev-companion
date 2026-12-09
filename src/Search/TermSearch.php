@@ -231,7 +231,7 @@ final class TermSearch
                     $strongest = $field;
                 }
             }
-            if ($best <= 0.0 || $strongest === null) {
+            if ($best <= 0.0) {
                 continue;
             }
             $covered += $weight / $dilution;

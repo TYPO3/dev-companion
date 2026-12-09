@@ -877,7 +877,7 @@ final class GerritLookup extends ReadOnlyTool
                 static fn(array $entry): array => [...$entry, ...self::cutFiles($entry, $files)],
                 $answer['changes'],
             ),
-            'backlog' => $direction === 'backlog' && isset($answer['read'], $answer['complete']) ? [
+            'backlog' => $direction === 'backlog' ? [
                 'order' => $backlog,
                 'read' => $answer['read'],
                 'complete' => $answer['complete'],

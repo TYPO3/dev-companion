@@ -73,4 +73,6 @@ Then tell me which feedback you filed and what each one says, and what this
 session cost: the tokens, the number of calls, the time it ran, whatever your
 client reports. Read those where they are written down rather than estimating
 them, name what your client does not report at all, and say whether the figure
-covers this debrief as well.
+covers this debrief as well. Another session can share this project directory,
+so find your own transcript by your session id, not by the newest file, and
+name the file the figures come from.

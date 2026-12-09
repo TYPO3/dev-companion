@@ -357,6 +357,26 @@ Where one of the project's own commands would settle it, run it.
 What a check prints is not the finding. The finding is about the configuration
 that makes the check fail. The run confirms the finding.
 
+## Say what a text you hand on rests on
+
+The same rule applies to every text that leaves the session. That is a commit
+message, an issue, a review comment, a summary the user acts on, and a feedback.
+
+1. Before you hand one on, list each claim in it about behaviour, versions,
+   state or counts.
+2. Mark each claim verified, with the command, the read or the run. Mark the
+   rest not checked.
+3. Check each claim that goes public. Where you cannot, say it as an
+   assumption.
+
+To verify a reproduction step, run the step itself. A test that calls the
+controller skips the route, the token and the form. To verify a count, count
+the list beside it.
+
+**"Are you sure" asks for the evidence, not for a yes.** List each claim with
+its evidence or with "not checked". Then check the unchecked ones before the
+user acts on them.
+
 ## What this server does not know
 
 It does not read your working tree. You find out which files changed and which

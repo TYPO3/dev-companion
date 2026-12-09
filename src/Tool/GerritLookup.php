@@ -70,7 +70,7 @@ final class GerritLookup extends ReadOnlyTool
 
     public static function description(): string
     {
-        return 'Whether a TYPO3 core patch already exists and what state its review is in, read from review.typo3.org. A clone has what landed and says nothing about what is open. So this tool asks the review server rather than a checkout. Six ways in, one per call. issue with a Forge number searches every commit message for it. change with a Change-Id or a change number, or commit with a hash out of a checkout, reads that one change. query and path search by words in the commit message and by repository path, and open narrows both to what is still under review. backlog enumerates the open changes, oldest pushed or longest untouched, narrowed by size, vote state, whether they still merge, branch, date and person. Every change gives its identity, status, current patch set, size, age and label state. One read by name adds its owner, message and paths, votes, comments, relation chain and its Change-Id siblings. Each link of the chain gives its owner and its label state. Where Verified rejects a patch set, the answer names the core-ci jobs that failed it, each with its public log. It adds the Forge issues its trailers name, the other changes its review log names, and whether it contains conflict markers. Four of those decide what a session does and no checkout has them. chain, with chainedAt for the patch set each link sits on. mergeable, which predicts the conflict before the fetch. fetch.ref, which git fetch takes as it stands. And the commit message body. path is the way in for "does somebody already work on this file" and for "has anybody attempted this before". The earlier attempt comes back whatever its name was. You read the diff itself in a checkout: fetch.ref gets you there, and files says how much of the file list to return. An empty answer says whether it means an absence, since a private change is invisible to an anonymous read. issue, query, path and a backlog without a person or a vote filter read Forger first, the index of review.typo3.org. Where Forger does not answer, they read the review server. A change read by name always comes from the review server. source names the host that answered. Forger finds any of the query words, the review server every one. The issue itself is typo3_forge_lookup. This tool reads only: you review, vote and upload yourself.';
+        return 'Whether a TYPO3 core patch already exists and what state its review is in, read from review.typo3.org. A clone has what landed and says nothing about what is open. So this tool asks the review server rather than a checkout. Six ways in, one per call. issue with a Forge number searches every commit message for it. change with a Change-Id or a change number, or commit with a hash out of a checkout, reads that one change. query and path search by words in the commit message and by repository path, and open narrows both to what is still under review. backlog enumerates the open changes, oldest pushed or longest untouched, narrowed by size, vote state, whether they still merge, branch, date and person. Every change gives its identity, status, whether it is work in progress, current patch set, size, age and label state. One read by name adds its owner, message and paths, votes, comments, relation chain and its Change-Id siblings. Each link of the chain gives its owner and its label state. Where Verified rejects a patch set, the answer names the core-ci jobs that failed it, each with its public log. It adds the Forge issues its trailers name, the other changes its review log names, and whether it contains conflict markers. Four of those decide what a session does and no checkout has them. chain, with chainedAt for the patch set each link sits on. mergeable, which predicts the conflict before the fetch. fetch.ref, which git fetch takes as it stands. And the commit message body. path is the way in for "does somebody already work on this file" and for "has anybody attempted this before". The earlier attempt comes back whatever its name was. You read the diff itself in a checkout: fetch.ref gets you there, and files says how much of the file list to return. An empty answer says whether it means an absence, since a private change is invisible to an anonymous read. issue, query, path and a backlog without a person or a vote filter read Forger first, the index of review.typo3.org. Where Forger does not answer, they read the review server. A change read by name always comes from the review server. source names the host that answered. Forger finds any of the query words, the review server every one. The issue itself is typo3_forge_lookup. This tool reads only: you review, vote and upload yourself.';
     }
 
     public static function inputSchema(): array
@@ -212,6 +212,7 @@ final class GerritLookup extends ReadOnlyTool
                         . 'it to decide which hits name the issue and answers null all the same.',
                 ]),
                 'status' => Schema::string('NEW while it is open, MERGED once it landed, ABANDONED once somebody gave it up.'),
+                'wip' => ['type' => 'boolean', 'description' => 'Whether the change is marked work in progress on the review server. Gerrit asks no reviewer to act on such a change, and a new patch set keeps the mark until a push with %ready or the change\'s Start Review button removes it. A [WIP] in the subject is the author\'s word and not this flag.'],
                 'branch' => Schema::string('The branch the change targets.'),
                 'patchSet' => Schema::integer('The patch set that is current on the server, counted from 1. Zero where the server named none.'),
                 'commit' => Schema::string('The commit the current patch set is. A checkout whose HEAD is another commit is not the revision under review. Empty where Forger answered, which names no commit; read the change by name for it.'),
@@ -353,6 +354,7 @@ final class GerritLookup extends ReadOnlyTool
                     'items' => Schema::object([
                         'number' => Schema::integer('The entry\'s change number; pass it back as change to read it.'),
                         'status' => Schema::string('NEW, MERGED or ABANDONED — the entry\'s own state, not the state of the change this answer is about. A MERGED entry says that part of the stack landed.'),
+                        'wip' => ['type' => 'boolean', 'description' => 'Whether the entry is marked work in progress on the review server.'],
                         'subject' => Schema::string('The commit subject of the patch set the chain names.'),
                         'thisChange' => [
                             'type' => 'boolean',
@@ -926,7 +928,7 @@ final class GerritLookup extends ReadOnlyTool
             }
             foreach ($answer['changes'] as $entry) {
                 $lines[] = '';
-                $lines[] = sprintf('## %s (%s)', $entry['subject'], $entry['status']);
+                $lines[] = sprintf('## %s (%s)', $entry['subject'], $entry['status'] . (($entry['wip'] ?? false) ? ', work in progress' : ''));
                 $lines[] = sprintf('Change %d · %s · %s', $entry['number'], $entry['branch'], $entry['url']);
                 if (($entry['owner']['name'] ?? '') !== '') {
                     $lines[] = 'Owner: ' . self::person($entry['owner']);
@@ -1313,7 +1315,7 @@ final class GerritLookup extends ReadOnlyTool
                 count($entry['chain']) - $place - 1,
             )];
         foreach ($entry['chain'] as $related) {
-            $said = [sprintf('%d · %s · %s', $related['number'], $related['status'], $related['subject'])];
+            $said = [sprintf('%d · %s · %s', $related['number'], $related['status'] . (($related['wip'] ?? false) ? ', work in progress' : ''), $related['subject'])];
             $place = match ($related['place'] ?? '') {
                 'above' => 'stacked on this change',
                 'this' => 'this change',
@@ -1464,7 +1466,7 @@ final class GerritLookup extends ReadOnlyTool
     private static function noIssueNamed(array $entry): array
     {
         $subject = is_string($entry['subject'] ?? null) ? $entry['subject'] : '';
-        if (($entry['status'] ?? '') !== 'NEW' || preg_match('/^\[(WIP|POC)\]/i', $subject) === 1) {
+        if (($entry['status'] ?? '') !== 'NEW' || ($entry['wip'] ?? false) === true || preg_match('/^\[(WIP|POC)\]/i', $subject) === 1) {
             return [];
         }
 

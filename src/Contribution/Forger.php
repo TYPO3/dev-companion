@@ -435,6 +435,7 @@ final class Forger implements IssueProvider, ChangeProvider
             'changeId' => self::text($item, 'changeId'),
             'subject' => self::text($item, 'subject'),
             'status' => self::STATES[self::text($item, 'state')] ?? '',
+            'wip' => self::text($item, 'state') === 'wip',
             'branch' => self::text($item, 'branch'),
             'patchSet' => $patchSet,
             'commit' => '',

@@ -1094,6 +1094,29 @@ final class GerritTest extends TestCase
     }
 
     /**
+     * A session told the user a change was ready for review, and it and all six
+     * links of its chain were work in progress. Gerrit sends the flag only where
+     * it is set — `D-ANS-199`.
+     */
+    #[Decision('D-ANS-199')]
+    #[Test]
+    public function aChangeAndEachChainLinkSayWhetherTheyAreWorkInProgress(): void
+    {
+        $gerrit = new Gerrit(static fn(string $url): string => str_replace(
+            ['"_number":91563', '"_change_number":92197,'],
+            ['"_number":91563,"work_in_progress":true', '"_change_number":92197,"work_in_progress":true,'],
+            self::stacked($url),
+        ));
+
+        $change = $gerrit->change('91563')['changes'][0];
+
+        self::assertTrue($change['wip']);
+        self::assertSame([true, false, false, false], array_column($change['chain'], 'wip'));
+        $text = implode("\n", GerritLookup::chain($change, true));
+        self::assertStringContainsString('92197 · NEW, work in progress · [WIP][FEATURE] Provide Record Actions', $text);
+    }
+
+    /**
      * The order says which change sits below, and a session read the list
      * without that and went to git log for the parent. The field says it per
      * entry — `D-ANS-170`.

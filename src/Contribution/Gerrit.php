@@ -1052,6 +1052,7 @@ final class Gerrit implements ChangeProvider
             $chain[] = [
                 'number' => $related,
                 'status' => is_string($entry['status'] ?? null) ? $entry['status'] : '',
+                'wip' => ($entry['work_in_progress'] ?? false) === true,
                 'subject' => is_string($commit['subject'] ?? null) ? $commit['subject'] : '',
                 'thisChange' => $related === $number,
                 'patchSet' => isset($entry['_current_revision_number']) && is_numeric($entry['_current_revision_number'])
@@ -1298,6 +1299,8 @@ final class Gerrit implements ChangeProvider
             'changeId' => is_string($entry['change_id'] ?? null) ? $entry['change_id'] : '',
             'subject' => is_string($entry['subject'] ?? null) ? $entry['subject'] : '',
             'status' => is_string($entry['status'] ?? null) ? $entry['status'] : '',
+            // Gerrit sends the flag only where it is set, `D-ANS-199`.
+            'wip' => ($entry['work_in_progress'] ?? false) === true,
             'branch' => is_string($entry['branch'] ?? null) ? $entry['branch'] : '',
             'patchSet' => $patchSet,
             'commit' => is_string($entry['current_revision'] ?? null) ? $entry['current_revision'] : '',

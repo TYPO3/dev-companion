@@ -2,7 +2,7 @@
 id: R-ANS-017
 title: 'A removal is told what the scanner matcher requires'
 status: tested
-restsOn: [D-ANS-035]
+dependsOn: [D-ANS-035]
 testedBy:
   - HintsTest::aRemovalIsToldWhatTheScannerMatcherRequires
   - KnowledgeTest::theBreakingRouteStatesWhatTheScannerMatcherRequires

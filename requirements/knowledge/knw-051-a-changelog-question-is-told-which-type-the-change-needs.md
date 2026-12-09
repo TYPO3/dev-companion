@@ -2,7 +2,7 @@
 id: R-KNW-051
 title: 'A changelog question is told which type the change needs'
 status: tested
-restsOn: [D-KNW-039]
+dependsOn: [D-KNW-039]
 testedBy:
   - KnowledgeTest::aChangelogQuestionIsToldWhichTypeTheChangeNeeds
 ---

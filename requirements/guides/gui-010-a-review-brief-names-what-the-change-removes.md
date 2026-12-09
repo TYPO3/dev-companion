@@ -2,7 +2,7 @@
 id: R-GUI-010
 title: 'A review brief names what the change removes'
 status: tested
-restsOn: [D-GUI-004]
+dependsOn: [D-GUI-004]
 testedBy:
   - HintsTest::aReviewBriefNamesWhatTheChangeRemoves
 ---

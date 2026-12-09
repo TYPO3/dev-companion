@@ -2,7 +2,7 @@
 id: R-SCO-007
 title: 'Only the caller shortens the tool list'
 status: tested
-restsOn: [D-AUD-004]
+dependsOn: [D-AUD-004]
 testedBy:
   - ExcludedToolsTest
 ---

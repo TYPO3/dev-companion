@@ -2,7 +2,7 @@
 id: R-ANS-021
 title: 'The review answer says which patch set it is about'
 status: tested
-restsOn: [D-ANS-033]
+dependsOn: [D-ANS-033]
 testedBy:
   - GerritTest::aChangeWithoutARevisionSaysSo
   - GerritTest::theAnswerNamesThePatchSetACheckoutIsCheckedAgainst

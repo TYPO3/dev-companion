@@ -2,7 +2,7 @@
 id: R-AUD-003
 title: 'Commit conventions differ by audience'
 status: tested
-restsOn: [D-GUI-017]
+dependsOn: [D-GUI-017]
 testedBy:
   - CommitMessageTest::outsideTheCoreATrailerTheCallerWroteIsStillKept
   - CommitMessageTest::outsideTheCoreNoTrailerIsAddedAndNoneIsDemanded

@@ -2,7 +2,7 @@
 id: R-ANS-022
 title: 'A resource is picked out of a list'
 status: tested
-restsOn: [D-AUD-004]
+dependsOn: [D-AUD-004]
 testedBy:
   - ResourceSurfaceTest
   - ResourceSurfaceTest::everyLinkASkillWritesResolvesToAResourceThisServerServes

@@ -3,7 +3,7 @@ id: R-ANS-034
 title: 'A suite an answer offers says what running it does to the checkout'
 status: tested
 judged: 2026-08-24
-restsOn: [D-ANS-099]
+dependsOn: [D-ANS-099]
 testedBy:
   - HintsTest::aTypeScriptChangeIsOfferedTheSuiteThatStagesTheWorkingTree
   - HintsTest::everySuiteSaysWhatRunningItDoesToTheCheckout

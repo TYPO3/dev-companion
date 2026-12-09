@@ -68,7 +68,7 @@ final class Requirements
     /**
      * Every requirement, keyed and sorted by id.
      *
-     * @return array<string, array{id: string, group: string, file: string, heading: string, written: string, title: string, status: string, judged: string, restsOn: array<int, string>, statement: string, testedBy: string, tests: list<string>}>
+     * @return array<string, array{id: string, group: string, file: string, heading: string, written: string, title: string, status: string, judged: string, dependsOn: array<int, string>, statement: string, testedBy: string, tests: list<string>}>
      */
     public static function all(): array
     {
@@ -131,7 +131,7 @@ final class Requirements
     /**
      * The requirements of one group, in the order its listing shows them.
      *
-     * @return array<string, array{id: string, group: string, file: string, heading: string, written: string, title: string, status: string, judged: string, restsOn: array<int, string>, statement: string, testedBy: string, tests: list<string>}>
+     * @return array<string, array{id: string, group: string, file: string, heading: string, written: string, title: string, status: string, judged: string, dependsOn: array<int, string>, statement: string, testedBy: string, tests: list<string>}>
      */
     public static function group(string $group): array
     {
@@ -211,9 +211,9 @@ final class Requirements
      *
      * @return list<array{id: string, title: string, file: string}>
      */
-    public static function restingOn(string $class, string $method): array
+    public static function checkedBy(string $class, string $method): array
     {
-        return Entry::restingOn(self::all(), 'requirements', $class, $method);
+        return Entry::checkedBy(self::all(), 'requirements', $class, $method);
     }
 
     /**
@@ -243,7 +243,7 @@ final class Requirements
      * One file. Read on its own rather than through all(), which keys by id and
      * would hide the second file that claims one.
      *
-     * @return array{id: string, group: string, file: string, heading: string, written: string, title: string, status: string, judged: string, restsOn: array<int, string>, statement: string, testedBy: string, tests: list<string>}
+     * @return array{id: string, group: string, file: string, heading: string, written: string, title: string, status: string, judged: string, dependsOn: array<int, string>, statement: string, testedBy: string, tests: list<string>}
      */
     public static function read(string $path): array
     {
@@ -274,7 +274,7 @@ final class Requirements
             // The decisions this requirement stands on. A decision can be
             // revoked without any notice that a requirement depended on it,
             // which is the silent case decisions/ exists to prevent.
-            'restsOn' => Entry::names($matter, 'restsOn'),
+            'dependsOn' => Entry::names($matter, 'dependsOn'),
             'statement' => $head['statement'],
             'testedBy' => $testedBy,
             // A test method where one names it, a whole test class where the

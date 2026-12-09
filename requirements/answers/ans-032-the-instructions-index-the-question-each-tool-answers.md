@@ -2,7 +2,7 @@
 id: R-ANS-032
 title: 'The instructions index the question each tool answers'
 status: tested
-restsOn: [D-AUD-011]
+dependsOn: [D-AUD-011]
 testedBy:
   - ScopeTest::theInstructionsIndexTheQuestionEachToolAnswers
   - ScopeTest::theScopeInstructionsOrientTheClientBeforeItsFirstCall

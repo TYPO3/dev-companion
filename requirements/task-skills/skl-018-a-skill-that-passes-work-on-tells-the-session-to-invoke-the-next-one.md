@@ -2,7 +2,7 @@
 id: R-SKL-018
 title: 'A skill that passes work on tells the session to invoke the next one'
 status: tested
-restsOn: [D-SKL-022, D-SKL-053]
+dependsOn: [D-SKL-022, D-SKL-053]
 testedBy:
   - SkillTest::aSkillThatPassesOnSaysToInvokeTheSuccessor
 ---

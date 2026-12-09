@@ -2,7 +2,7 @@
 id: R-ANS-031
 title: 'A symptom reaches the hint that explains it'
 status: tested
-restsOn: [D-ANS-084]
+dependsOn: [D-ANS-084]
 testedBy:
   - HintsTest::aQuotedErrorMessageCrossesTheGateTheWayAPlainPhraseDoes
   - HintsTest::aSymptomReachesTheHintThatExplainsItFromAnotherDomain

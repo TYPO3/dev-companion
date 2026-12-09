@@ -61,7 +61,7 @@ than silent.
 - `bin/cli unresolved:list` reads out a requirement that depends on a revoked
   decision, and it fails nothing. Whether it still stands is a judgement, and
   AGENTS.md states that no check may fail on a state that is legitimately
-  unfinished. What does fail is a `restsOn` that names an id no decision has.
+  unfinished. What does fail is a `dependsOn` that names an id no decision has.
 - The generated listing is two lists, what is still true and then what fell, and
   a revoked entry shows its successor from `revokedBy`. One list of 55 rows made
   a revoked entry look exactly like something to build on.
@@ -77,9 +77,9 @@ than silent.
 
 ## Assumed
 
-- The eleven `restsOn` links, taken from what each requirement already named in
-  prose, are the real dependencies. Nothing checked whether a requirement rests
-  on a decision it never mentions, and 112 of the 123 name none at all.
+- The eleven `dependsOn` links, taken from what each requirement already named
+  in prose, are the real dependencies. Nothing checked whether a requirement
+  rests on a decision it never mentions, and 112 of the 123 name none at all.
 - `revoked` is not so heavy that a session avoids it and leaves an entry `open`
   instead. The word is stronger than `corrected` was, and that is the point, but
   it is also the failure mode.
@@ -96,15 +96,15 @@ than silent.
   decision is still true but the world it came from is gone, which is
   `D-SCO-001`'s shape. That one sat under `corrected` because there was nowhere
   else.
-- `restsOn` stays at eleven entries. A crossing nobody maintains reports
+- `dependsOn` stays at eleven entries. A crossing nobody maintains reports
   nothing, and a report that is always empty reads as "nothing is wrong" rather
   than "nothing was recorded".
 
 ## Confirmed on 2026-08-22
 
 The second **Wrong if** has its answer and sessions maintain the crossing.
-`restsOn` stood on eleven entries and stands on 108 of 222 requirements, so the
-report reads what stands recorded rather than stays empty. The three states
+`dependsOn` stood on eleven entries and stands on 108 of 222 requirements, so
+the report reads what stands recorded rather than stays empty. The three states
 cover the corpus, and 33 of the 39 revoked entries name a successor. The first
 **Wrong if** is a judgement per entry rather than a sweep. Nobody has reached
 for a fourth word, and the six revocations that name no successor are the

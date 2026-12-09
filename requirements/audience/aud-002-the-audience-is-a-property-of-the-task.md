@@ -2,7 +2,7 @@
 id: R-AUD-002
 title: 'The audience is a property of the task'
 status: tested
-restsOn: [D-KNW-005]
+dependsOn: [D-KNW-005]
 testedBy:
   - ScopeTest::aBriefForPathsOfDifferentAudienceSaysWhichStepsAreForWhich
   - ScopeTest::twoPathsOfDifferentAudienceInOneCallStayApart

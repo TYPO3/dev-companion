@@ -2,7 +2,7 @@
 id: R-KNW-041
 title: 'A preview template answer says what the template is handed'
 status: tested
-restsOn: [D-KNW-020]
+dependsOn: [D-KNW-020]
 testedBy:
   - HintsTest::aPreviewTemplateSaysWhatItIsHandedAndWhatAFieldResolvesTo
 ---

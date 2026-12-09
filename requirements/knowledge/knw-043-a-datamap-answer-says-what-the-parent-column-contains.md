@@ -2,7 +2,7 @@
 id: R-KNW-043
 title: 'A datamap answer says what the parent column contains'
 status: tested
-restsOn: [D-KNW-018]
+dependsOn: [D-KNW-018]
 testedBy:
   - HintsTest::aRelationInADatamapSaysWhatTheParentColumnEndsUpContaining
 ---

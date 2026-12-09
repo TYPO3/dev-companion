@@ -2,7 +2,7 @@
 id: R-ANS-035
 title: 'An answer that names a target branch names the lines that take a patch'
 status: tested
-restsOn: [D-ANS-104, D-ANS-073]
+dependsOn: [D-ANS-104, D-ANS-073]
 testedBy:
   - GerritTest::theBranchesThatTakeAPatchStandBesideTheOneAChangeTargets
   - GerritTest::theListIsAnsweredWhateverTheReviewServerDid

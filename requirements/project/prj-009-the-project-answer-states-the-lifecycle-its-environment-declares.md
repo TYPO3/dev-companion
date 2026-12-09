@@ -2,7 +2,7 @@
 id: R-PRJ-009
 title: 'The project answer states the lifecycle its environment declares'
 status: tested
-restsOn: [D-ANS-044]
+dependsOn: [D-ANS-044]
 testedBy:
   - ProjectTest::aHookAConfigBesideTheBaseOneTakesAwayIsNotStillReported
   - ProjectTest::aPullRecipeDdevWroteIsNotOneThisRepositoryDecidedOn

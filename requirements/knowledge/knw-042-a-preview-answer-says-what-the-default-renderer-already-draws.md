@@ -2,7 +2,7 @@
 id: R-KNW-042
 title: 'A preview answer says what the default renderer already draws'
 status: tested
-restsOn: [D-KNW-021]
+dependsOn: [D-KNW-021]
 testedBy:
   - HintsTest::aPreviewAnswerSaysWhatTheDefaultRendererAlreadyDraws
 ---

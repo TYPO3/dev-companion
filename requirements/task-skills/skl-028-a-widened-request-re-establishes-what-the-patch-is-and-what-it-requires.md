@@ -2,7 +2,7 @@
 id: R-SKL-028
 title: A widened request re-establishes what the patch is and what it requires
 status: tested
-restsOn: [D-SKL-079]
+dependsOn: [D-SKL-079]
 testedBy:
   - SkillTest::aWidenedRequestReEstablishesWhatThePatchIsAndWhatItNeeds
 ---

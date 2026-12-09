@@ -2,7 +2,7 @@
 id: R-GUI-013
 title: 'A brief names the guide the recognized work is written up in'
 status: tested
-restsOn: [D-GUI-012]
+dependsOn: [D-GUI-012]
 testedBy:
   - HintsTest::aBriefNamesTheGuideTheWorkIsWrittenUpIn
   - KnowledgeTest::aGuideNamedOutsideTheCoreIsNotTheCoresOwn

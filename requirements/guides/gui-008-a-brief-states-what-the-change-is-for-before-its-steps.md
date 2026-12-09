@@ -2,7 +2,7 @@
 id: R-GUI-008
 title: 'A brief states what the change is for before its steps'
 status: tested
-restsOn: [D-GUI-005]
+dependsOn: [D-GUI-005]
 testedBy:
   - HintsTest::everyBriefOpensOnThePremiseADefectIsJudgedBy
 ---

@@ -2,7 +2,7 @@
 id: R-KNW-044
 title: 'The fixture rule is stated with the empty database under it'
 status: tested
-restsOn: [D-KNW-019]
+dependsOn: [D-KNW-019]
 testedBy:
   - HintsTest::theFixtureRuleIsStatedWithTheEmptyDatabaseUnderIt
 ---

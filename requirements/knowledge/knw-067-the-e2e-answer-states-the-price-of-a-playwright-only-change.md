@@ -2,7 +2,7 @@
 id: R-KNW-067
 title: 'The e2e answer states the price of a Playwright-only change'
 status: tested
-restsOn: [D-KNW-068]
+dependsOn: [D-KNW-068]
 testedBy:
   - KnowledgeTest::theE2eAnswerStatesThePriceOfAPlaywrightOnlyChange
 ---

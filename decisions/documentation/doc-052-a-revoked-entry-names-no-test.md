@@ -3,7 +3,7 @@ id: D-DOC-052
 title: A revoked entry names no test
 date: 2026-08-23
 status: open
-restsOn: [D-DOC-048]
+dependsOn: [D-DOC-048]
 coveredBy:
   - DecisionsTest::aRevokedEntryNamesNoTest
 ---

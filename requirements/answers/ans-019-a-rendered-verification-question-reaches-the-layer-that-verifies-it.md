@@ -2,7 +2,7 @@
 id: R-ANS-019
 title: 'A rendered-verification question reaches the layer that verifies it'
 status: tested
-restsOn: [D-KNW-017]
+dependsOn: [D-KNW-017]
 testedBy:
   - HintsTest::aRenderedVerificationQuestionReachesTheLayerThatVerifiesIt
   - HintsTest::theBrowserLayerIsReachedByAPromptThatNamesOnlyTheOutcome

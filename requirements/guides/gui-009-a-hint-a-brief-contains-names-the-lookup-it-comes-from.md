@@ -2,7 +2,7 @@
 id: R-GUI-009
 title: 'A hint a brief contains names the lookup it comes from'
 status: tested
-restsOn: [D-GUI-007]
+dependsOn: [D-GUI-007]
 testedBy:
   - HintsTest::aBriefThatListedEverythingDoesNotSendTheCallerBackForMore
   - HintsTest::theHintsABriefListsNameTheLookupTheyCameFrom

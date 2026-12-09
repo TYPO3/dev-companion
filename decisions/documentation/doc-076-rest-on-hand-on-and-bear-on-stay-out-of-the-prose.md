@@ -40,8 +40,9 @@ defect and chose a sweep of the corpus over a check.
   `bin/cli prose:check` lists a new sentence that has one.
 - "In hand on a branch" and "by hand on a day" are not the phrase, and the check
   passes over them.
-- The front matter key `restsOn` stays. It is data that checks read, and a
-  rename of it is a change to the format of every requirement.
+- The front matter key `restsOn` of a requirement is `dependsOn` now. The
+  maintainer said the same day that the key was not clear either. The method
+  `restingOn()` is `checkedBy()`.
 - Not swept: "sits in", "stands on", "lands in" and "reaches". Each has a
   literal sense of place in most sentences, and a scan counted about 1,300.
 

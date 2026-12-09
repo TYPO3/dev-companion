@@ -77,13 +77,13 @@ final class Unresolved
     {
         $decisions = Decisions::all();
 
-        $resting = [];
+        $depending = [];
         foreach (Requirements::all() as $requirement) {
-            foreach ($requirement['restsOn'] as $id) {
+            foreach ($requirement['dependsOn'] as $id) {
                 if (DecisionStatus::tryFrom($decisions[$id]['status'] ?? '') !== DecisionStatus::Revoked) {
                     continue;
                 }
-                $resting[] = [
+                $depending[] = [
                     'id' => $requirement['id'],
                     'title' => $requirement['title'],
                     'decision' => $id,
@@ -93,11 +93,11 @@ final class Unresolved
         }
 
         usort(
-            $resting,
+            $depending,
             static fn(array $a, array $b): int => [$a['id'], $a['decision']] <=> [$b['id'], $b['decision']],
         );
 
-        return $resting;
+        return $depending;
     }
 
     /**

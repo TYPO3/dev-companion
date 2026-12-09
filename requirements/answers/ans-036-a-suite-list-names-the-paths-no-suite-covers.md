@@ -2,7 +2,7 @@
 id: R-ANS-036
 title: 'A suite list names the paths no suite covers'
 status: tested
-restsOn: [D-GUI-022]
+dependsOn: [D-GUI-022]
 testedBy:
   - HintsTest::aCallWhoseEveryPathReachesASuiteNamesNoUncoveredPath
   - HintsTest::aPathNoSuiteCoversIsNamedInTheAnswer

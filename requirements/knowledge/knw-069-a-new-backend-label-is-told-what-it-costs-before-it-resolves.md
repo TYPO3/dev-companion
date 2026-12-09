@@ -2,7 +2,7 @@
 id: R-KNW-069
 title: 'A new backend label is told what it costs before it resolves'
 status: tested
-restsOn: [D-KNW-076]
+dependsOn: [D-KNW-076]
 testedBy:
   - HintsTest::aNewBackendLabelIsToldWhatItCostsBeforeItResolves
   - HintsTest::theLabelModuleIsWithheldFromTheMajorsThatHaveNone

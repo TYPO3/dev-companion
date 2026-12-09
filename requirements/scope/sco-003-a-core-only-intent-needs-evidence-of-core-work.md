@@ -2,7 +2,7 @@
 id: R-SCO-003
 title: 'A core-only intent needs evidence of core work'
 status: tested
-restsOn: [D-SCO-002]
+dependsOn: [D-SCO-002]
 testedBy:
   - ScopeTest::aCorePathStillMakesTheSameWordAPatchSubmission
   - ScopeTest::aCoreTaskNamingNoPathKeepsTheSubmissionRules

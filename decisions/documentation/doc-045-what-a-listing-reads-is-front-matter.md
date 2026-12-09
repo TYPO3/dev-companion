@@ -3,7 +3,7 @@ id: D-DOC-045
 title: 'What a listing reads is front matter'
 date: 2026-08-23
 status: open
-restsOn: [D-DOC-004, D-DOC-044]
+dependsOn: [D-DOC-004, D-DOC-044]
 coveredBy:
   - DecisionsTest::everyEntryATestNamesIsListedFromTheFailingEnd
 ---
@@ -20,7 +20,7 @@ file already keeps data.
 ## Evidence
 
 - Three readings parse the same section. `Decisions::uncovered()`,
-  `unnamedByItsTests()` and `restingOn()` each matched
+  `unnamedByItsTests()` and `checkedBy()` each matched
   `/^## Covered by$(.*?)(?=^## |\z)/ms` and then pulled the names out with a
   second pattern. The third arrived on 2026-08-23, which is when the same parser
   a third time no longer looked like a coincidence.
@@ -28,7 +28,7 @@ file already keeps data.
   nine that are not, five say that nothing runs over the entry and why. Three
   name a test and add a clause about what it checks, and one is empty.
 - The front matter already has what a listing reads: `id`, `date`, `status`,
-  `revokedBy`, `restsOn`, and `judged` since `D-DOC-038`. Every one of those
+  `revokedBy`, `dependsOn`, and `judged` since `D-DOC-038`. Every one of those
   went there for the same reason.
 - Two titles could not stand as bare YAML,
   `"Does it still work" is a question for the manual` and `` `main` carries the

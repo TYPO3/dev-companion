@@ -3,7 +3,7 @@ id: D-DOC-046
 title: A title is the name an entry is read by
 date: 2026-08-23
 status: open
-restsOn: [D-DOC-002, D-DOC-045]
+dependsOn: [D-DOC-002, D-DOC-045]
 coveredBy: []
 ---
 

@@ -2,7 +2,7 @@
 id: R-COD-002
 title: 'What the server ships follows the prose rule'
 status: tested
-restsOn: [D-DOC-070]
+dependsOn: [D-DOC-070]
 testedBy:
   - ProseTest::theProseAClientIsHandedIsMeasured
 ---

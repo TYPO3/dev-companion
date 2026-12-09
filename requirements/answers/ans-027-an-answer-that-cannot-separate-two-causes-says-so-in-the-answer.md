@@ -2,7 +2,7 @@
 id: R-ANS-027
 title: 'An answer that cannot separate two causes says so in the answer'
 status: tested
-restsOn: [D-ANS-062]
+dependsOn: [D-ANS-062]
 testedBy:
   - GerritTest::aReviewNoteOnTheIssueTurnsTheHedgeIntoAnAnswer
   - GerritTest::anEmptyAnswerForACommitSaysWhatItCannotSeparate

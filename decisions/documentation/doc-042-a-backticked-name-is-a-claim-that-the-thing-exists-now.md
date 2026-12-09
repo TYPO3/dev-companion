@@ -3,7 +3,7 @@ id: D-DOC-042
 title: A backticked name is a claim that the thing exists now
 date: 2026-08-22
 status: open
-restsOn: [D-DOC-040]
+dependsOn: [D-DOC-040]
 coveredBy:
   - RecordsTest::everyMemberTheRecordsNameInBackticksExists
 ---

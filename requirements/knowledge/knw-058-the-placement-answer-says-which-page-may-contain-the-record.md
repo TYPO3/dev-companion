@@ -2,7 +2,7 @@
 id: R-KNW-058
 title: 'The placement answer says which page may contain the record'
 status: tested
-restsOn: [D-KNW-023]
+dependsOn: [D-KNW-023]
 testedBy:
   - HintsTest::thePlacementAnswerSaysWhichPageMayContainTheRecord
 ---

@@ -2,7 +2,7 @@
 id: R-PRJ-013
 title: 'The project answer states the Node its declared commands run on'
 status: tested
-restsOn: [D-SCO-013, D-SCO-014]
+dependsOn: [D-SCO-013, D-SCO-014]
 testedBy:
   - ProjectTest::aNodeAWorkflowDecidesElsewhereIsStatedBack
   - ProjectTest::aRepositoryThatDeclaresNoNodeIsSaidToDeclareNone

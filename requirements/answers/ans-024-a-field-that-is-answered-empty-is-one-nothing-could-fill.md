@@ -2,7 +2,7 @@
 id: R-ANS-024
 title: 'A field that is answered empty is one nothing could fill'
 status: tested
-restsOn: [D-ANS-056]
+dependsOn: [D-ANS-056]
 testedBy:
   - ForgeTest::aPageThatCouldNotBeFilledIsStillTheHitsThatMatched
   - ForgeTest::aSearchHitIsFilledFromTheIssuesTheHitsAre

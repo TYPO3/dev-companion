@@ -2,7 +2,7 @@
 id: R-ANS-016
 title: 'A content-element task is offered the Extbase fork'
 status: tested
-restsOn: [D-ANS-039]
+dependsOn: [D-ANS-039]
 testedBy:
   - HintsTest::aContentElementTaskIsOfferedTheExtbaseForkWithoutNamingIt
 ---

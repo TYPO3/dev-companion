@@ -2,7 +2,7 @@
 id: R-GUI-012
 title: 'A brief names the hints it left behind'
 status: tested
-restsOn: [D-GUI-007]
+dependsOn: [D-GUI-007]
 testedBy:
   - HintsTest::aBriefNamesTheHintsItLeftBehind
 ---

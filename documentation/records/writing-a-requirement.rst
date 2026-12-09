@@ -133,7 +133,7 @@ A requirement may name the decisions it depends on in its front matter:
     ---
     id: R-FBK-007
     status: tested
-    restsOn: [D-FBK-012, D-FBK-016]
+    dependsOn: [D-FBK-012, D-FBK-016]
     testedBy:
       - SomeTest::theTestThatChecksIt      # written by requirements:cover
     ---
@@ -164,7 +164,7 @@ derived the same judgement again.
     id: R-COD-003
     status: tested
     judged: 2026-08-22
-    restsOn: [D-COD-004]
+    dependsOn: [D-COD-004]
     ---
 
 The reason the entry stays goes into **Tested by**: ``untested`` in as many

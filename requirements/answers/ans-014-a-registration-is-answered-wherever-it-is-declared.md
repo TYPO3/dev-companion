@@ -2,7 +2,7 @@
 id: R-ANS-014
 title: 'A registration is answered wherever it is declared'
 status: tested
-restsOn: [D-ANS-014, D-ANS-019]
+dependsOn: [D-ANS-014, D-ANS-019]
 testedBy:
   - ProjectTest::aFlexFormBoundThroughACallThisDoesNotReadIsStillReported
   - ProjectTest::aFormSetIsAnsweredWithTheDefinitionsItStores

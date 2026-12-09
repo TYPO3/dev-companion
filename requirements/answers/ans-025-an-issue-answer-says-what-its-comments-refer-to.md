@@ -2,7 +2,7 @@
 id: R-ANS-025
 title: 'An issue answer says what its comments refer to'
 status: tested
-restsOn: [D-ANS-057]
+dependsOn: [D-ANS-057]
 testedBy:
   - ForgeTest::theFilesHangingOffAnIssueAreNamed
 ---

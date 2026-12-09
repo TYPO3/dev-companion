@@ -2,7 +2,7 @@
 id: R-ANS-033
 title: A path names the repository it is in
 status: tested
-restsOn: [D-ANS-097]
+dependsOn: [D-ANS-097]
 testedBy:
   - HintsTest::aCoreBriefSpendsItsSlotsOnTheCoreHints
   - HintsTest::anExtensionBriefSpendsItsSlotsOnTheExtensionHints

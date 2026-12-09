@@ -2,7 +2,7 @@
 id: R-SKL-008
 title: 'A task skill does not run without the server it came from'
 status: tested
-restsOn: [D-EVI-002]
+dependsOn: [D-EVI-002]
 testedBy:
   - SkillTest::theBaseStopsTheTaskWhenTheServerIsNotConnected
 ---

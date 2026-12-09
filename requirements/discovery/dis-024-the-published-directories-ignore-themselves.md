@@ -2,7 +2,7 @@
 id: R-DIS-024
 title: 'The published directories ignore themselves'
 status: tested
-restsOn: [D-DIS-010]
+dependsOn: [D-DIS-010]
 testedBy:
   - InstallerRecordTest::neitherCommandWritesIntoTheProjectsGitignore
   - InstallerTest::gitReportsTheProjectsOwnFiles

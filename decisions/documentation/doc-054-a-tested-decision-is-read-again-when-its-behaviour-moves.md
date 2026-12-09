@@ -3,7 +3,7 @@ id: D-DOC-054
 title: A tested decision is read again when its behaviour moves
 date: 2026-08-23
 status: open
-restsOn: [D-DOC-044, D-DOC-048, D-DOC-053]
+dependsOn: [D-DOC-044, D-DOC-048, D-DOC-053]
 coveredBy:
   - UnresolvedTest::anOpenDecisionATestNamesIsNotWaitingForAReader
 ---

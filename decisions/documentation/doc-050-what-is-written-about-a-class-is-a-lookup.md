@@ -3,7 +3,7 @@ id: D-DOC-050
 title: What is written about a class is a lookup
 date: 2026-08-23
 status: open
-restsOn: [D-DOC-044, D-DOC-048]
+dependsOn: [D-DOC-044, D-DOC-048]
 coveredBy:
   - EntriesTest::aPathAnswersWithTheClassesItDeclares
   - EntriesTest::aTestIsListedWhereItNamesTheClassAndAnEntry

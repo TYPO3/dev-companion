@@ -2,7 +2,7 @@
 id: R-SCO-006
 title: 'Every topic says which kind of work it is for'
 status: tested
-restsOn: [D-KNW-005]
+dependsOn: [D-KNW-005]
 testedBy:
   - KnowledgeTest::everyScopeInTheCorpusIsOneTheEnumDeclares
   - ScopeTest::everyCoveredTopicSaysWhatItIsWorthOutsideTheCore

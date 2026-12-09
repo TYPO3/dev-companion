@@ -2,7 +2,7 @@
 id: R-SKL-005
 title: 'The order a task starts in is written once'
 status: tested
-restsOn: [D-EVI-003, D-SKL-003, D-SKL-004, D-SKL-034, D-SKL-037]
+dependsOn: [D-EVI-003, D-SKL-003, D-SKL-004, D-SKL-034, D-SKL-037]
 testedBy:
   - InstallerTest::codexInstallAndUpdateTrackTheirSkillsCentrally
   - SkillTest::anAssessmentAsksBeforeItJudgesAndSaysWhatItDidNotAsk

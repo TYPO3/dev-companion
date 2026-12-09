@@ -2,7 +2,7 @@
 id: R-PRJ-011
 title: 'A project root is a repository that declares TYPO3'
 status: tested
-restsOn: [D-ANS-085]
+dependsOn: [D-ANS-085]
 testedBy:
   - InstanceTest::aNamedInstallationThatIsNotThereIsNotWalkedPast
   - InstanceTest::aPackageInsideAnInstalledProjectIsNotTheProjectRoot

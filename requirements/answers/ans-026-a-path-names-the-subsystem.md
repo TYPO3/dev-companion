@@ -2,7 +2,7 @@
 id: R-ANS-026
 title: 'A path names the subsystem'
 status: tested
-restsOn: [D-ANS-060]
+dependsOn: [D-ANS-060]
 testedBy:
   - HintsTest::anExtbasePersistencePathIsNotAnsweredWithAnotherSubsystem
   - HintsTest::pruningThePathPatternsLeftBothSubjectsReachable

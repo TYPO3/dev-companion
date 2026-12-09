@@ -2,7 +2,7 @@
 id: R-SKL-007
 title: 'An upgrade establishes what breaks before it chooses a range'
 status: tested
-restsOn: [D-EVI-001]
+dependsOn: [D-EVI-001]
 testedBy:
   - SkillTest::aDefectInsideTheDeclaredRangeMatchesTheRemovalSkill
   - SkillTest::anUpgradeIsOrderedWorkAndStopsWhereAnotherSkillStarts

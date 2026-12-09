@@ -2,7 +2,7 @@
 id: R-PRJ-008
 title: 'The project answer says what runs it, not only what it declares'
 status: tested
-restsOn: [D-ANS-013]
+dependsOn: [D-ANS-013]
 testedBy:
   - ProjectTest::aVersionTheEnvironmentDoesNotStateIsNotAVersionItDoesNotHave
   - ProjectTest::anEnvironmentThatIsNotDdevIsSaidToBeUnread

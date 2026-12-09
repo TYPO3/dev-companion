@@ -3,7 +3,7 @@ id: D-DOC-062
 title: "A todo's head is front matter"
 date: 2026-08-27
 status: open
-restsOn: [D-DOC-045, D-DOC-061, D-FBK-002]
+dependsOn: [D-DOC-045, D-DOC-061, D-FBK-002]
 coveredBy:
   - FeedbackTest::aRecordedFeedbackArrivesWithTheCardThatAsksForItsJudgement
   - TodoTest::everyTodoSaysWhatItIsBeforeItSaysAnythingElse

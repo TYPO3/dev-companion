@@ -2,7 +2,7 @@
 id: R-KNW-060
 title: 'The project configuration answer names what DDEV writes and what it cannot configure'
 status: tested
-restsOn: [D-KNW-049]
+dependsOn: [D-KNW-049]
 testedBy:
   - HintsTest::theDdevSettingsAnswerNamesEverySectionItGenerates
 ---

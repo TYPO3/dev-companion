@@ -2,7 +2,7 @@
 id: R-ANS-023
 title: 'A review answer names only changes that name the issue'
 status: tested
-restsOn: [D-ANS-055]
+dependsOn: [D-ANS-055]
 testedBy:
   - GerritTest::aChangeMatchedByItsNumberIsNotAnswered
   - GerritTest::aChangeWhoseMessageDidNotComeBackIsJudgedByItsNumberAlone

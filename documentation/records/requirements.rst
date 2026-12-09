@@ -17,7 +17,7 @@ it. The change ends, and the demand does not.
 
 Requirements are the base. What a change assumed and what would show it wrong is
 a decision. A requirement names the decisions it depends on in its own
-``restsOn:``, see :doc:`what a decision is <decisions>`.
+``dependsOn:``, see :doc:`what a decision is <decisions>`.
 
 A feedback is one route a demand arrives by, and the most common one. It is not
 the purpose of this directory. A reader reads an entry long after the question

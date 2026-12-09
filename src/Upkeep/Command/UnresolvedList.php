@@ -74,12 +74,12 @@ final class UnresolvedList
         // Before the count of what nobody has been back to, because this one is
         // not one of them: the ground under a tested requirement is gone and its
         // test is still green, so nothing else in this report would say so.
-        foreach (Unresolved::requirementsOnRevokedDecisions() as $resting) {
+        foreach (Unresolved::requirementsOnRevokedDecisions() as $depending) {
             Voice::problem($output, sprintf(
                 '%s depends on %s, which is revoked%s.',
-                $resting['id'],
-                $resting['decision'],
-                $resting['revokedBy'] === '' ? '' : ' — see ' . $resting['revokedBy'],
+                $depending['id'],
+                $depending['decision'],
+                $depending['revokedBy'] === '' ? '' : ' — see ' . $depending['revokedBy'],
             ));
         }
 

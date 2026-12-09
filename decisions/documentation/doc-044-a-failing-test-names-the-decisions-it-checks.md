@@ -3,7 +3,7 @@ id: D-DOC-044
 title: A failing test names the decisions it checks
 date: 2026-08-23
 status: open
-restsOn: [D-DOC-043]
+dependsOn: [D-DOC-043]
 coveredBy:
   - DecisionsTest::everyEntryATestNamesIsListedFromTheFailingEnd
 ---
@@ -45,7 +45,7 @@ file somebody has to open. A failure prints neither.
   `phpunit.xml.dist`. It collects the failed and errored tests, and at
   `ExecutionFinished` prints each entry that names one, with its id, its title
   and its path. A run where nothing fails prints nothing.
-- `Decisions::restingOn()` is the lookup, and it is the other direction of the
+- `Decisions::checkedBy()` is the lookup, and it is the other direction of the
   attribute: which entries a test checked rather than what one test declares. A
   list that names a whole class covers every method in it, which the format
   already allows.

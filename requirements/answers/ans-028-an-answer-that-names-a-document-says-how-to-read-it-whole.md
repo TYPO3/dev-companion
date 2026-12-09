@@ -2,7 +2,7 @@
 id: R-ANS-028
 title: 'An answer that names a document says how to read it whole'
 status: tested
-restsOn: [D-ANS-061]
+dependsOn: [D-ANS-061]
 testedBy:
   - CommitMessageGuideTest::theCoreAnswerNamesThePageItsRulesAreWrittenIn
   - KnowledgeTest::aCutScriptSectionSaysHowToReadThePageWhole

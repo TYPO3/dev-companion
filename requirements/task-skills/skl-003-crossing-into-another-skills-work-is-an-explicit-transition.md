@@ -2,7 +2,7 @@
 id: R-SKL-003
 title: "Crossing into another skill's work is an explicit transition"
 status: tested
-restsOn: [D-EVI-002]
+dependsOn: [D-EVI-002]
 testedBy:
   - SkillTest::backendModuleDocumentationIsAnExplicitSkillTransition
 ---

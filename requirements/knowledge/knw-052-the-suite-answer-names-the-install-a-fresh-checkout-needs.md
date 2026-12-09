@@ -2,7 +2,7 @@
 id: R-KNW-052
 title: 'The suite answer names the install a fresh checkout needs'
 status: tested
-restsOn: [D-KNW-041]
+dependsOn: [D-KNW-041]
 testedBy:
   - KnowledgeTest::theInvocationNotesNameTheInstallAFreshCheckoutNeeds
 ---

@@ -2,7 +2,7 @@
 id: R-KNW-059
 title: 'A change is told which cache group contains its old output'
 status: tested
-restsOn: [D-KNW-027]
+dependsOn: [D-KNW-027]
 testedBy:
   - HintsTest::aChangeIsToldWhichCacheGroupContainsItsOldOutput
   - HintsTest::clearingACacheAndDeclaringOneAreDifferentQuestions

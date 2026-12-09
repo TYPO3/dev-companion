@@ -2,7 +2,7 @@
 id: R-SKL-019
 title: 'Every published skill is named by an intent the brief can reach'
 status: tested
-restsOn: [D-SKL-023]
+dependsOn: [D-SKL-023]
 testedBy:
   - SkillTest::aCoreTriageReachesTheSkillThatCoversItWithoutNamingAPath
   - SkillTest::everyPublishedSkillIsNamedByAnIntent

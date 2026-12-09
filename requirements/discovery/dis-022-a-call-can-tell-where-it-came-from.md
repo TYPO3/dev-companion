@@ -2,7 +2,7 @@
 id: R-DIS-022
 title: 'A call can tell where it came from'
 status: tested
-restsOn: [D-DIS-006]
+dependsOn: [D-DIS-006]
 testedBy:
   - StdioServerTest::itWalksUpToTheInstallationFromInsideIt
   - StdioServerTest::theServerWorksOutWhichInstallationItWasStartedIn

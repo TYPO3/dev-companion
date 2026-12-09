@@ -2,7 +2,7 @@
 id: R-KNW-063
 title: 'A template answer states that the file-name fallback runs once per root path'
 status: tested
-restsOn: [D-KNW-052]
+dependsOn: [D-KNW-052]
 testedBy:
   - HintsTest::theFileNameFallbackIsStatedAsOncePerRootPath
   - HintsTest::theFluidFileExtensionIsWithheldWhereItDoesNotResolve

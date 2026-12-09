@@ -2,7 +2,7 @@
 id: R-SKL-025
 title: "An audit's list says what the repository already has unmerged"
 status: tested
-restsOn: [D-SKL-068]
+dependsOn: [D-SKL-068]
 testedBy:
   - SkillTest::anAuditsListSaysWhatTheRepositoryAlreadyContainsUnmerged
 ---

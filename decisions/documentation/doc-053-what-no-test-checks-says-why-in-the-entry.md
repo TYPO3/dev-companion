@@ -3,7 +3,7 @@ id: D-DOC-053
 title: What no test checks says why in the entry
 date: 2026-08-23
 status: open
-restsOn: [D-DOC-043, D-DOC-048, D-DOC-052]
+dependsOn: [D-DOC-043, D-DOC-048, D-DOC-052]
 coveredBy:
   - DecisionsTest::anEntryNamingThisCodeWithNoTestIsReadOut
 ---

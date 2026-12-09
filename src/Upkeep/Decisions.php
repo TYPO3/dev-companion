@@ -136,9 +136,9 @@ final class Decisions
      *
      * @return list<array{id: string, title: string, file: string}>
      */
-    public static function restingOn(string $class, string $method): array
+    public static function checkedBy(string $class, string $method): array
     {
-        return Entry::restingOn(self::all(), 'decisions', $class, $method);
+        return Entry::checkedBy(self::all(), 'decisions', $class, $method);
     }
 
     /**
@@ -295,7 +295,7 @@ final class Decisions
         // not something to build on, and mixed into one list it looked exactly
         // like something to build on. The whole of it goes by group rather than
         // as one run of every entry: an id names its group in the prefix, which
-        // is what a commit and a requirement's `restsOn` arrive with. Inside a
+        // is what a commit and a requirement's `dependsOn` arrive with. Inside a
         // group the order stays the same and newest first. The late decisions
         // across all of them are `bin/cli decisions:list`.
         $sections = $group === '' ? array_fill_keys(array_values(self::GROUPS), []) : ['' => []];

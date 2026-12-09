@@ -2,7 +2,7 @@
 id: R-SKL-023
 title: 'A skill whose product is a report says the report is copyable markdown'
 status: tested
-restsOn: [D-SKL-042]
+dependsOn: [D-SKL-042]
 testedBy:
   - SkillTest::aReportIsCopyableMarkdownAndTheAnswerIsWhereItGoes
 ---

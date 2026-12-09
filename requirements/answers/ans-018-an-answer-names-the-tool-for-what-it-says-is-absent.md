@@ -2,7 +2,7 @@
 id: R-ANS-018
 title: 'An answer names the tool for what it says is absent'
 status: tested
-restsOn: [D-ANS-031]
+dependsOn: [D-ANS-031]
 testedBy:
   - PackageSourcesTest::aMissThatOffersARequeryNamesTheCorpusToAskNext
   - PackageSourcesTest::aMissWithNoRequeryToOfferNamesBothCorporaThatAnswer

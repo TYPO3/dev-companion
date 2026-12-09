@@ -2,7 +2,7 @@
 id: R-DIS-023
 title: 'An install says what is left before a tool can be called'
 status: tested
-restsOn: [D-DIS-009]
+dependsOn: [D-DIS-009]
 testedBy:
   - InstallerAgentSupportTest::everyClientWithAnEntryIsToldWhatIsLeftBeforeAToolCanBeCalled
 ---

@@ -2,7 +2,7 @@
 id: R-PRJ-010
 title: 'The project answer relates its PHP numbers rather than listing them'
 status: tested
-restsOn: [D-ANS-082]
+dependsOn: [D-ANS-082]
 testedBy:
   - ProjectTest::aFloorTheCoreRefusesAndAnEnvironmentUnderItAreBothSaid
   - ProjectTest::aFloorTheEnvironmentRunsIsSaidToBeRun

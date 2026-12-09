@@ -87,7 +87,7 @@ splits the references in two:
 
 **Read what it prints, one at a time.** A bare id says nothing about which entry
 it means, and both wrong pointers on record were bare ids. One was in the
-``restsOn:`` of a requirement, where a check covers existence and not
+``dependsOn:`` of a requirement, where a check covers existence and not
 correctness. The other was an id in a sentence, where no check covers either.
 ``git diff main -- <file>`` settles each one: a line this branch added means
 this branch's entry.
@@ -295,8 +295,8 @@ What depends on one
 -------------------
 
 A requirement names the decisions it depends on, in its own front matter —
-``restsOn: [D-FBK-005]``. That is the one link that neither directory can see on
-its own. A decision can get a revocation while the requirement on top of it
+``dependsOn: [D-FBK-005]``. That is the one link that neither directory can see
+on its own. A decision can get a revocation while the requirement on top of it
 keeps its ``held`` status and its green test. The reason under the requirement
 is then gone. ``bin/cli unresolved:list`` reports that. Nothing fails on it,
 because whether the requirement still stands is a judgement.

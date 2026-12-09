@@ -3,7 +3,7 @@ id: D-DOC-049
 title: A requirement's tests are declared where the test is
 date: 2026-08-23
 status: open
-restsOn: [D-DOC-004, D-DOC-048]
+dependsOn: [D-DOC-004, D-DOC-048]
 coveredBy:
   - RequirementsTest::everyRequirementNamesItsTests
   - RequirementsTest::everyRequirementSaysWhatItsTestsDeclare

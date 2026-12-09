@@ -2,7 +2,7 @@
 id: R-ANS-020
 title: 'The Classes section covers the directory it names'
 status: tested
-restsOn: [D-ANS-045]
+dependsOn: [D-ANS-045]
 testedBy:
   - ProjectTest::aFluidRootIsRenderedAsADirectory
   - ProjectTest::everyDirectoryBelowClassesIsInTheAnswer

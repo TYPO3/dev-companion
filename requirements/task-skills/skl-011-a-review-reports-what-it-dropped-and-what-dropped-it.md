@@ -2,7 +2,7 @@
 id: R-SKL-011
 title: 'A review reports what it dropped and what dropped it'
 status: tested
-restsOn: [D-SKL-007]
+dependsOn: [D-SKL-007]
 testedBy:
   - SkillTest::aReviewReportsWhatItDroppedAndWhatDroppedIt
 ---

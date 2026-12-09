@@ -147,7 +147,7 @@ final class RenumberTest extends TestCase
     }
 
     /**
-     * The one both mis-pointings on record were. A check reads a `restsOn:` for
+     * The one both mis-pointings on record were. A check reads a `dependsOn:` for
      * existence and never for correctness, and a sentence that names an id for
      * neither. So a move of either is a guess, and the entry it would land on
      * is real whichever way the guess went — `D-DOC-015`.
@@ -172,7 +172,7 @@ final class RenumberTest extends TestCase
         ], $named);
 
         self::assertStringContainsString(
-            'restsOn: [D-GUI-901, D-SKL-901]',
+            'dependsOn: [D-GUI-901, D-SKL-901]',
             (string) file_get_contents($root . '/requirements/task-skills/skl-901-a-fixture-requirement-that-depends-on-one.md'),
         );
     }
@@ -536,7 +536,7 @@ final class RenumberTest extends TestCase
 
                 # D-SKL-901 — A fixture entry in another group
 
-                **This entry exists so that a `restsOn:` names two decisions.**
+                **This entry exists so that a `dependsOn:` names two decisions.**
 
                 ## Wrong if
 
@@ -547,12 +547,12 @@ final class RenumberTest extends TestCase
                 ---
                 id: R-SKL-901
                 status: tested
-                restsOn: [D-GUI-901, D-SKL-901]
+                dependsOn: [D-GUI-901, D-SKL-901]
                 ---
 
                 # R-SKL-901 — A fixture requirement that depends on one
 
-                **This requirement exists so that a `restsOn:` names the entry being moved.**
+                **This requirement exists so that a `dependsOn:` names the entry being moved.**
 
                 ## From
 

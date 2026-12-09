@@ -2,7 +2,7 @@
 id: R-SKL-021
 title: 'Every description is written to the budget they share'
 status: tested
-restsOn: [D-SKL-026]
+dependsOn: [D-SKL-026]
 testedBy:
   - SkillTest::everyDescriptionIsWrittenToALengthOfItsOwn
 ---

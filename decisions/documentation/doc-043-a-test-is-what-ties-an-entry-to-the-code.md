@@ -3,7 +3,7 @@ id: D-DOC-043
 title: 'A test is what ties an entry to the code'
 date: 2026-08-22
 status: open
-restsOn: [D-DOC-041, D-DOC-042]
+dependsOn: [D-DOC-041, D-DOC-042]
 coveredBy:
   - DecisionsTest::anEntryNamingThisCodeWithNoTestIsReadOut
   - DecisionsTest::everyEntryATestNamesIsListedFromTheFailingEnd

@@ -2,7 +2,7 @@
 id: R-KNW-068
 title: 'A suite that waits for a keypress says it needs a terminal'
 status: tested
-restsOn: [D-KNW-068]
+dependsOn: [D-KNW-068]
 testedBy:
   - KnowledgeTest::aSuiteThatWaitsForAKeypressSaysItNeedsATerminal
 ---

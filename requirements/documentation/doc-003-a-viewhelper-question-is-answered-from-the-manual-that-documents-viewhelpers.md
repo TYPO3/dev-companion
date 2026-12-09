@@ -2,7 +2,7 @@
 id: R-DOC-003
 title: 'A ViewHelper question is answered from the manual that documents ViewHelpers'
 status: tested
-restsOn: [D-ANS-026, D-ANS-032, D-ANS-036, D-ANS-047]
+dependsOn: [D-ANS-026, D-ANS-032, D-ANS-036, D-ANS-047]
 testedBy:
   - DocumentationTest::aPageOfThatManualIsReadBackAtItsOwnBase
   - DocumentationTest::aQueryWrittenInFluidTagsIsAnsweredFromTheFluidBook

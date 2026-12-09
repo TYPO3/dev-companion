@@ -2,7 +2,7 @@
 id: R-SCO-009
 title: 'Individual tools can be excluded'
 status: tested
-restsOn: [D-AUD-004, D-FBK-042, D-AUD-006]
+dependsOn: [D-AUD-004, D-FBK-042, D-AUD-006]
 testedBy:
   - ExcludedToolsTest::neitherSurfaceCallsAToolExcludedThatIsInTheList
   - ExcludedToolsTest::onlyTheCallerShortensTheList

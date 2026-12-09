@@ -2,7 +2,7 @@
 id: R-DIS-020
 title: 'The project records which clients are installed in it'
 status: tested
-restsOn: [D-DIS-014]
+dependsOn: [D-DIS-014]
 testedBy:
   - InstallerRecordTest
 ---

@@ -2,7 +2,7 @@
 id: R-KNW-076
 title: 'The two routes out of a generated additional.php are given in order'
 status: tested
-restsOn: [D-KNW-085]
+dependsOn: [D-KNW-085]
 testedBy:
   - HintsTest::theRoutesOutOfAGeneratedAdditionalPhpAreOrdered
 ---

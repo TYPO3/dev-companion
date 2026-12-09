@@ -2,7 +2,7 @@
 id: R-SKL-022
 title: 'A review surface names the lookup that can answer it'
 status: tested
-restsOn: [D-SKL-030]
+dependsOn: [D-SKL-030]
 testedBy:
   - SkillTest::aReviewSurfaceNamesTheLookupThatCanAnswerIt
   - SkillTest::everySkillRoutesThroughTheOwnersOfItsOwnFactsInOrder

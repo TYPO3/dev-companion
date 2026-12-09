@@ -2,7 +2,7 @@
 id: R-SKL-012
 title: 'A finding is attributed to the change under review'
 status: tested
-restsOn: [D-SKL-007]
+dependsOn: [D-SKL-007]
 testedBy:
   - SkillTest::aFindingSaysWhetherThePatchIntroducedIt
 ---

@@ -2,7 +2,7 @@
 id: R-DOC-002
 title: 'A manual search says what it matched on'
 status: tested
-restsOn: [D-ANS-021]
+dependsOn: [D-ANS-021]
 testedBy:
   - DocumentationTest::aPageReadBackHasNoMatch
   - DocumentationTest::aQuestionTheTitleDoesNotHaveReachesThePageWhoseHeadingDoes

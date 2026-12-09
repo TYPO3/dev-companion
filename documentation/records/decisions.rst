@@ -18,7 +18,7 @@ is in the code.
 
 An entry backs what depends on it. What must be true from now on is a
 requirement, and the requirement names the decisions it depends on in its own
-``restsOn:``. So a reader finds a revoked decision from the requirement on top
+``dependsOn:``. So a reader finds a revoked decision from the requirement on top
 of it, see :doc:`what a requirement is <requirements>`.
 
 A feedback is one occasion on which a decision gets made. It is not the purpose

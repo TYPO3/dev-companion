@@ -2,7 +2,7 @@
 id: R-FBK-014
 title: 'A judgement takes the card it replaced with it'
 status: tested
-restsOn: [D-FBK-040]
+dependsOn: [D-FBK-040]
 testedBy:
   - TodoTest::noJudgementLeavesBehindTheCardItReplaced
   - TodoTest::theCardAJudgementReplacedIsFoundByTheStepItStillHas
@@ -51,7 +51,6 @@ feedback four decisions had already cited and another todo already served.
 ## Tested by
 
 - `TodoTest::noJudgementLeavesBehindTheCardItReplaced` for the board as it
-  stands, and
-  `TodoTest::theCardAJudgementReplacedIsFoundByTheStepItStillHas` for what
-  is a pair and what is a split. That a session sees it is `bin/cli todo:check`,
-  which reports what `Todo::folded()` returns.
+  stands, and `TodoTest::theCardAJudgementReplacedIsFoundByTheStepItStillHas`
+  for what is a pair and what is a split. That a session sees it is
+  `bin/cli todo:check`, which reports what `Todo::folded()` returns.

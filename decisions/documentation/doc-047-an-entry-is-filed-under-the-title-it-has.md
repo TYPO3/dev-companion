@@ -3,7 +3,7 @@ id: D-DOC-047
 title: An entry is filed under the title it has
 date: 2026-08-23
 status: open
-restsOn: [D-DOC-046]
+dependsOn: [D-DOC-046]
 coveredBy:
   - RenumberTest::anEntryIsRefiledUnderItsTitleAndEveryPathThatNamedItMoves
 ---

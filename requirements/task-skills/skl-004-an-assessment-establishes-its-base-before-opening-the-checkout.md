@@ -2,7 +2,7 @@
 id: R-SKL-004
 title: 'An assessment establishes its base before opening the checkout'
 status: tested
-restsOn: [D-SKL-002]
+dependsOn: [D-SKL-002]
 testedBy:
   - HintsTest::bothSidesOfAnInjectionQuestionReachTheSinkMethod
   - SkillTest::aFocusedRequestNarrowsTheReadingAndNeverTheSurfaceList

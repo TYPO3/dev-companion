@@ -2,7 +2,7 @@
 id: R-FBK-016
 title: 'A field that contains its own call is refused'
 status: tested
-restsOn: [D-FBK-044]
+dependsOn: [D-FBK-044]
 testedBy:
   - FeedbackTest::aFieldNamingTheCallItArrivedInIsRefused
   - FeedbackTest::aReportQuotingTheMarkersIsStillRecorded

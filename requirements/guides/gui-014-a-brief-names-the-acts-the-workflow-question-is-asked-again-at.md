@@ -2,7 +2,7 @@
 id: R-GUI-014
 title: 'A brief names the acts the workflow question is asked again at'
 status: tested
-restsOn: [D-SKL-062]
+dependsOn: [D-SKL-062]
 testedBy:
   - HintsTest::aBriefNamesTheActsTheWorkflowQuestionIsAskedAgainAt
 ---

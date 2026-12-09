@@ -2,7 +2,7 @@
 id: R-KNW-075
 title: "A change to the core commit trailer rule is the maintainer's"
 status: open
-restsOn: [D-KNW-167]
+dependsOn: [D-KNW-167]
 testedBy: untested
 judged: 2026-08-28
 ---

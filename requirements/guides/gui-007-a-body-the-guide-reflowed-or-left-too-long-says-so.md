@@ -2,7 +2,7 @@
 id: R-GUI-007
 title: 'A body the guide reflowed or left too long says so'
 status: tested
-restsOn: [D-GUI-003]
+dependsOn: [D-GUI-003]
 testedBy:
   - CommitMessageGuideTest::aCheckedMessageStillSaysWhatTheWrappingJoined
   - CommitMessageTest::aBodyTheWrappingLeftAloneReportsNoReflow

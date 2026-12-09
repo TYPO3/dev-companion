@@ -2,7 +2,7 @@
 id: R-KNW-065
 title: 'Booting a declared installation is answered as its own subject'
 status: tested
-restsOn: [D-KNW-054]
+dependsOn: [D-KNW-054]
 testedBy:
   - HintsTest::bootingADeclaredInstallationIsAnsweredBeforeThePhpFallback
 ---

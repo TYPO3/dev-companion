@@ -2,7 +2,7 @@
 id: R-SKL-013
 title: 'A surface reported as assessed names what was read'
 status: tested
-restsOn: [D-SKL-007]
+dependsOn: [D-SKL-007]
 testedBy:
   - SkillTest::aSurfaceReportedAsAssessedNamesWhatWasRead
 ---

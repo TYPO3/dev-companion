@@ -113,7 +113,7 @@ final class RequirementCheck
             if ($requirement['judged'] !== '' && preg_match('/^\d{4}-\d{2}-\d{2}$/', $requirement['judged']) !== 1) {
                 $problems[] = $id . ' is judged ' . $requirement['judged'] . ', and a judgement is the date it was made on';
             }
-            foreach ($requirement['restsOn'] as $decision) {
+            foreach ($requirement['dependsOn'] as $decision) {
                 // Whether the decision is still true is a read rather than a
                 // failure, and bin/cli unresolved:list is where that comes out.
                 // What fails here is a pointer at nothing.

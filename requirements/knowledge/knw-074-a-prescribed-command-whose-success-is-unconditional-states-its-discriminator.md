@@ -2,7 +2,7 @@
 id: R-KNW-074
 title: 'A prescribed command whose success is unconditional states its discriminator'
 status: tested
-restsOn: [D-KNW-093]
+dependsOn: [D-KNW-093]
 testedBy:
   - HintsTest::aCommandThatAlwaysSucceedsNamesItsDiscriminator
 ---

@@ -2,7 +2,7 @@
 id: R-FBK-011
 title: 'A recorded feedback takes no secret out of the installation'
 status: tested
-restsOn: [D-FBK-019]
+dependsOn: [D-FBK-019]
 testedBy:
   - FeedbackTest::aLongBase64ValueIsTakenOutAndAWordIsNot
   - FeedbackTest::aPasswordInADatabaseUrlGoesWithoutTheHostGoingWithIt

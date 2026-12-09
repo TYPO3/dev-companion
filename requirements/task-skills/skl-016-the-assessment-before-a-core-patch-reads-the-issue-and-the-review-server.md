@@ -2,7 +2,7 @@
 id: R-SKL-016
 title: 'The assessment before a core patch reads the issue and the review server'
 status: tested
-restsOn: [D-SKL-010]
+dependsOn: [D-SKL-010]
 testedBy:
   - SkillTest::theAssessmentBeforeAPatchReadsTheIssueAndTheReviewServer
 ---

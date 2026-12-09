@@ -2,7 +2,7 @@
 id: R-ANS-030
 title: 'A bound on an answer is asked for and never applied by default'
 status: tested
-restsOn: [D-ANS-064]
+dependsOn: [D-ANS-064]
 testedBy:
   - ForgeTest::theJournalComesBackWholeUnlessACallerAsksForLessOfIt
   - ForgeTest::thePingsAreWhatALimitedReaderDropsAndTheChangesSurviveThem

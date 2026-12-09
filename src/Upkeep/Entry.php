@@ -122,21 +122,21 @@ final class Entry
      * @param array<string, array{id: string, title: string, group: string, file: string, tests: list<string>}> $entries
      * @return list<array{id: string, title: string, file: string}>
      */
-    public static function restingOn(array $entries, string $corpus, string $class, string $method): array
+    public static function checkedBy(array $entries, string $corpus, string $class, string $method): array
     {
-        $resting = [];
+        $checked = [];
         foreach ($entries as $entry) {
             if (!in_array($class . '::' . $method, $entry['tests'], true) && !in_array($class, $entry['tests'], true)) {
                 continue;
             }
-            $resting[] = [
+            $checked[] = [
                 'id' => $entry['id'],
                 'title' => $entry['title'],
                 'file' => $corpus . '/' . $entry['group'] . '/' . $entry['file'],
             ];
         }
 
-        return $resting;
+        return $checked;
     }
 
     /**

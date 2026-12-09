@@ -2,7 +2,7 @@
 id: R-ANS-039
 title: 'The whole orientation fits what a client keeps'
 status: tested
-restsOn: [D-ANS-194]
+dependsOn: [D-ANS-194]
 testedBy:
   - ScopeTest::theWholeOrientationFitsWhatAClientKeeps
 ---

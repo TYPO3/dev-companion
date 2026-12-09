@@ -2,7 +2,7 @@
 id: R-DIS-025
 title: 'A publication that went stale says so before the first call'
 status: tested
-restsOn: [D-DIS-013]
+dependsOn: [D-DIS-013]
 testedBy:
   - InstallerRecordTest::aPublicationThatIsNoLongerTheCurrentOneSaysWhichWayItDrifted
   - ScopeTest::theInstructionsFitWhatAClientKeeps

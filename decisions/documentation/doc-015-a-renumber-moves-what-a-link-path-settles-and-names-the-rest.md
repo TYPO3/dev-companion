@@ -26,18 +26,18 @@ wrong, twice, silently.
   `D-ANS-013` that kept its number while five other files meant the one that
   became `D-ANS-015`. `ans-006` named the `D-ANS-016` that stayed while a
   requirement and a todo named the one that became `D-ANS-019`.
-- Both mis-pointings were **bare** references — an id in a `restsOn:` and an id
-  in a sentence. No citation with a link path has yet gone wrong.
+- Both mis-pointings were **bare** references — an id in a `dependsOn:` and an
+  id in a sentence. No citation with a link path has yet gone wrong.
 - What the checks cover is narrower than it looks. `requirements:check` fires on
-  a `restsOn:` that names no decision, and `decisions:check` on an `R-` citation
-  that names no requirement. No check covers a bare `D-` id in prose, in PHP or
-  in a link path in either direction. A renumber that leaves one behind is
-  silent because the entry it now points at exists.
+  a `dependsOn:` that names no decision, and `decisions:check` on an `R-`
+  citation that names no requirement. No check covers a bare `D-` id in prose,
+  in PHP or in a link path in either direction. A renumber that leaves one
+  behind is silent because the entry it now points at exists.
 - A sweep of everything git tracks on 2026-08-04, at 221 decisions, found 3026
   mentions of a decision id. 1356 sit in the listings `decisions:index`
   regenerates and 438 are an entry's own front matter and heading. Of the 1232
   written by hand, 260 contain a link path that says which entry they mean. 86
-  are a requirement's `restsOn:`, and 886 are bare. That is a mean of 3.97 per
+  are a requirement's `dependsOn:`, and 886 are bare. That is a mean of 3.97 per
   entry, a median of 3, 22 on the worst, and none at all on 35 of them.
 - The linked share rises. The same sweep on 2026-08-02, at 101 decisions, found
   66 of 601 hand-written mentions with a link: 11%, against 21% now.
@@ -63,10 +63,10 @@ wrong, twice, silently.
   path, and the reference definition a generated listing ends with. It prints
   every other one with its file, its line and its text, for a person to read
   against `git diff main -- <file>`.
-- A `restsOn:` gets a name rather than a move, although the id in it is the one
-  thing a check reads. It is the reference that went wrong the first time, and
-  it says nothing about which entry it means. What the existence check gives is
-  that one left behind fails loudly once the old number is free. In the
+- A `dependsOn:` gets a name rather than a move, although the id in it is the
+  one thing a check reads. It is the reference that went wrong the first time,
+  and it says nothing about which entry it means. What the existence check gives
+  is that one left behind fails loudly once the old number is free. In the
   collision case it is not free, which is why the command prints it as well.
 - Every mention has its account. A line that names the old id gets a rewrite or
   a report and never neither. That is the property that makes the printed list

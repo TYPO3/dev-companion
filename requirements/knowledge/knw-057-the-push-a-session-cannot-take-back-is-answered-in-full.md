@@ -2,7 +2,7 @@
 id: R-KNW-057
 title: 'The push a session cannot take back is answered in full'
 status: tested
-restsOn: [D-SKL-005]
+dependsOn: [D-SKL-005]
 testedBy:
   - KnowledgeTest::theUnlistedPushIsAnsweredBesideTheOneThatPublishes
   - KnowledgeTest::theWriteDirectionIsAnsweredAroundThePushItself

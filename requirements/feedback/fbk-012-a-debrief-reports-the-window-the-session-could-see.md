@@ -3,7 +3,7 @@ id: R-FBK-012
 title: 'A debrief reports the window the session could see'
 status: tested
 judged: 2026-08-22
-restsOn: [D-FBK-023]
+dependsOn: [D-FBK-023]
 ---
 
 # R-FBK-012 — A debrief reports the window the session could see

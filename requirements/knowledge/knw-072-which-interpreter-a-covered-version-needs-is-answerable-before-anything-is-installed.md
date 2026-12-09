@@ -2,7 +2,7 @@
 id: R-KNW-072
 title: 'Which interpreter a covered version needs is answerable before anything is installed'
 status: tested
-restsOn: [D-KNW-086, D-KNW-091]
+dependsOn: [D-KNW-086, D-KNW-091]
 testedBy:
   - HintsTest::eachCoveredLineHasItsOwnFloorAndTestedRange
   - HintsTest::whichInterpreterAVersionNeedsIsAnsweredFirst

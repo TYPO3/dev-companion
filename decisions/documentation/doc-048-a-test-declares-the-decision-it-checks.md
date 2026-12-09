@@ -3,7 +3,7 @@ id: D-DOC-048
 title: A test declares the decision it checks
 date: 2026-08-23
 status: open
-restsOn: [D-DOC-043, D-DOC-045]
+dependsOn: [D-DOC-043, D-DOC-045]
 coveredBy:
   - DecisionsTest::everyEntrySaysWhatItsTestsDeclare
   - EntriesTest::aGeneratedListReplacesTheValueTheKeyAlreadyHad

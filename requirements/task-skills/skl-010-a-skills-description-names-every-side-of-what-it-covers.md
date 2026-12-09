@@ -2,7 +2,7 @@
 id: R-SKL-010
 title: "A skill's description names every side of what it covers"
 status: tested
-restsOn: [D-AUD-003]
+dependsOn: [D-AUD-003]
 testedBy:
   - SkillTest::aBackendPreviewTaskMatchesTheSkillThatCoversTheElement
 ---

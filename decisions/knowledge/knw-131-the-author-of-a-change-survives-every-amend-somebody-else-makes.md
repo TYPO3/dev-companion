@@ -3,7 +3,7 @@ id: D-KNW-131
 title: The author of a change survives every amend somebody else makes
 date: 2026-08-27
 status: confirmed
-restsOn: [D-KNW-129]
+dependsOn: [D-KNW-129]
 coveredBy:
   - KnowledgeTest::aPatchSetOnSomebodyElsesChangeSaysWhatItMustGiveThatAuthor
 ---

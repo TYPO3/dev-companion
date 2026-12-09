@@ -2,7 +2,7 @@
 id: R-KNW-049
 title: 'A check that can pass without reading anything says so'
 status: tested
-restsOn: [D-KNW-036]
+dependsOn: [D-KNW-036]
 testedBy:
   - KnowledgeTest::aSuiteThatAsksGitForItsFilesNamesWhereItDoesNotApply
 ---

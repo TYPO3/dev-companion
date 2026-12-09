@@ -2,7 +2,7 @@
 id: R-KNW-066
 title: "A core PHP change is told what the class's public surface commits it to"
 status: tested
-restsOn: [D-KNW-065]
+dependsOn: [D-KNW-065]
 testedBy:
   - HintsTest::wideningAPublicSignatureIsAnsweredAsTheBreakingMoveItIs
 ---

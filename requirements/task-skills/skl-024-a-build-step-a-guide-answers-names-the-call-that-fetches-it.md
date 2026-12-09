@@ -2,7 +2,7 @@
 id: R-SKL-024
 title: 'A build step a guide answers names the call that fetches it'
 status: tested
-restsOn: [D-SKL-045]
+dependsOn: [D-SKL-045]
 testedBy:
   - SkillTest::theBrowserStepNamesTheGuidesThatAnswerIt
 ---

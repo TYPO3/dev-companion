@@ -2,7 +2,7 @@
 id: R-KNW-033
 title: 'A new label names its source language'
 status: tested
-restsOn: [D-KNW-011]
+dependsOn: [D-KNW-011]
 testedBy:
   - HintsTest::aNewLabelNamesTheSourceLanguageAndWhereItsTranslationGoes
 ---

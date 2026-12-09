@@ -85,11 +85,11 @@ final class FailedTestEntries implements Extension
     {
         $lines = [];
         foreach (self::$failed as $name => $test) {
-            $resting = [
-                ...Decisions::restingOn($test['class'], $test['method']),
-                ...Requirements::restingOn($test['class'], $test['method']),
+            $checked = [
+                ...Decisions::checkedBy($test['class'], $test['method']),
+                ...Requirements::checkedBy($test['class'], $test['method']),
             ];
-            foreach ($resting as $entry) {
+            foreach ($checked as $entry) {
                 $lines[] = sprintf('  %s — %s', $entry['id'], $entry['title']);
                 $lines[] = sprintf('    %s (%s)', $entry['file'], $name);
             }

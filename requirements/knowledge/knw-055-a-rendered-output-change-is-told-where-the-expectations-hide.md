@@ -2,7 +2,7 @@
 id: R-KNW-055
 title: 'A rendered-output change is told where the expectations hide'
 status: tested
-restsOn: [D-KNW-044]
+dependsOn: [D-KNW-044]
 testedBy:
   - HintsTest::aRenderedOutputChangeIsToldWhereTheExpectationsHide
   - HintsTest::theIterateNarrowlyNoteNamesTheOneChangeItIsWrongFor

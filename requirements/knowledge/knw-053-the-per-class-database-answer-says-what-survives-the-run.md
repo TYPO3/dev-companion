@@ -2,7 +2,7 @@
 id: R-KNW-053
 title: 'The per-class database answer says what survives the run'
 status: tested
-restsOn: [D-KNW-022]
+dependsOn: [D-KNW-022]
 testedBy:
   - HintsTest::thePerClassDatabaseAnswerSaysWhatSurvivesTheRun
 ---

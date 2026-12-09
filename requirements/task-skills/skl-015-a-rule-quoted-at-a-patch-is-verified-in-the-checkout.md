@@ -2,7 +2,7 @@
 id: R-SKL-015
 title: 'A rule quoted at a patch is verified in the checkout'
 status: tested
-restsOn: [D-KNW-043, D-SKL-005]
+dependsOn: [D-KNW-043, D-SKL-005]
 testedBy:
   - SkillTest::aRuleQuotedAtTheIssueIsVerifiedInTheCheckout
 ---

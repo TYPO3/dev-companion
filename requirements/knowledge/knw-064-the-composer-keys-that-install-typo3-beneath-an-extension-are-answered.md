@@ -2,7 +2,7 @@
 id: R-KNW-064
 title: 'The Composer keys that install TYPO3 beneath an extension are answered'
 status: tested
-restsOn: [D-KNW-053]
+dependsOn: [D-KNW-053]
 testedBy:
   - HintsTest::installingTypo3BeneathTheExtensionNamesTheInertKey
 ---

@@ -3,7 +3,7 @@ id: R-COD-003
 title: 'A unit test checks a small part and stubs what is outside it'
 status: tested
 judged: 2026-08-22
-restsOn: [D-COD-004]
+dependsOn: [D-COD-004]
 ---
 
 # R-COD-003 — A unit test checks a small part and stubs what is outside it

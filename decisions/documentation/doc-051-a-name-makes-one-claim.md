@@ -3,7 +3,7 @@ id: D-DOC-051
 title: A name makes one claim
 date: 2026-08-23
 status: open
-restsOn: [D-DOC-046]
+dependsOn: [D-DOC-046]
 coveredBy:
   - ProseTest::theNamesThatStateTwoClaimsAreReadOut
 ---

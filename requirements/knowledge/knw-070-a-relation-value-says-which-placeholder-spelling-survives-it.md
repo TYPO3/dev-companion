@@ -2,7 +2,7 @@
 id: R-KNW-070
 title: 'A relation value says which placeholder spelling survives it'
 status: tested
-restsOn: [D-KNW-081]
+dependsOn: [D-KNW-081]
 testedBy:
   - HintsTest::aRelationValueSaysWhichPlaceholderSpellingSurvivesIt
 ---

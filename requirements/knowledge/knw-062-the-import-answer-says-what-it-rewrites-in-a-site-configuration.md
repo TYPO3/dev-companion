@@ -2,7 +2,7 @@
 id: R-KNW-062
 title: 'The import answer says what it rewrites in a site configuration'
 status: tested
-restsOn: [D-KNW-048]
+dependsOn: [D-KNW-048]
 testedBy:
   - HintsTest::theImportAnswerSaysWhatItRewritesInASiteConfiguration
 ---

@@ -115,7 +115,7 @@ reports is then not the run that would have happened.
 
 A client can keep the transcripts of several sessions in one project folder. A
 session that took the newest file there once read another session's figures —
-`D-SKL-115 <../../decisions/task-skills/skl-115-a-text-a-session-hands-on-says-what-each-claim-rests-on.md>`_.
+`D-SKL-115 <../../decisions/task-skills/skl-115-a-session-checks-each-claim-before-it-publishes-a-text.md>`_.
 So the prompt asks for the session id and for the name of the file.
 
 A transcript that starts late

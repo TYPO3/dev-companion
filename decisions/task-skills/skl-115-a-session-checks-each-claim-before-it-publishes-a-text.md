@@ -1,17 +1,17 @@
 ---
 id: D-SKL-115
-title: A text a session hands on says what each claim rests on
+title: A session checks each claim before it publishes a text
 date: 2026-12-09
 status: open
 coveredBy: []
 ---
 
-# D-SKL-115 — A text a session hands on says what each claim rests on
+# D-SKL-115 — A session checks each claim before it publishes a text
 
-**`skills/base.md` asks for the evidence of every claim in a text that leaves
-the session, not only of a finding. "Are you sure" asks for that list, not for a
-yes.** A session that kept the rule in its review report gave the user eleven
-claims elsewhere that were false or not checked.
+**A session checks each claim in a commit message, an issue, a review comment, a
+feedback and a summary, not only in a finding. "Are you sure" asks for that
+list, not for a yes.** A session that kept the rule in its review report gave
+the user eleven claims elsewhere that were false or not checked.
 
 ## Evidence
 

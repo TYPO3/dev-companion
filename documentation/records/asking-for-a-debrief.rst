@@ -1,9 +1,9 @@
 Asking for a debrief
 ====================
 
-This page contains the prompt that gets a feedback out of a session this repository
-cannot read. It says when to ask, how to send the prompt, and why the prompt
-asks what it asks.
+This page contains the prompt that gets a feedback out of a session this
+repository cannot read. It says when to ask, how to send the prompt, and why the
+prompt asks what it asks.
 
 A session in a client this repository can read leaves a transcript. Which skills
 activated and which tools the session called are evidence in it. A session in
@@ -89,7 +89,7 @@ The documents
 
 The documents get a question of their own because the model never picks one. The
 host application or the user chooses a resource, not the model mid-task. So a
-client that lists none leaves the session nothing to find.
+client that lists none gives the session nothing to find.
 :doc:`the resource surface <../server/resources/index>` says what that surface
 is and what a picker chooses by.
 

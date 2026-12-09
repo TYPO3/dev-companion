@@ -81,8 +81,8 @@ what the maintainer wants, and the maintainer answered it on 2026-08-04.
   arrived without it. The measure is that the brief comes from the paths, not
   what a session loses without it.
 - That "touches no TYPO3 API" has an answer before the change is complete. The
-  condition rests on the files a change touches for that reason. A task
-  described as tooling can still end in a PHP file that calls the core.
+  condition uses the files a change touches for that reason. A task described as
+  tooling can still end in a PHP file that calls the core.
 
 ## Wrong if
 
@@ -108,8 +108,8 @@ what the maintainer wants, and the maintainer answered it on 2026-08-04.
 The fourth **Wrong if** fired on the commit that implemented `D-SKL-014`. Step 3
 named the commit step as one of the two costs of a wrong skip. The skills that
 own extension work now have it themselves. So that half is gone from the base.
-The path-specific brief is the whole of what the condition rests on afterwards,
-which is what this entry said would happen.
+The path-specific brief is the whole of what the condition depends on
+afterwards, which is what this entry said would happen.
 
 The third **Wrong if** has since fired too. A session that activated a skill
 from its own description read the base whole. It loaded the guide's schema in

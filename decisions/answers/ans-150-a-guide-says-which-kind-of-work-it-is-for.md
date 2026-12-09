@@ -43,7 +43,7 @@ had to write itself.
   fixture class where the core's `autoload-dev` maps it. None of that exists
   outside the core repository, so `core/` is right and the session skipped it
   correctly.
-- **Nor is it surfaced for non-core work.** The feedback's fallback rests on the
+- **Nor is it surfaced for non-core work.** The feedback's fallback assumes the
   same premise, and it would route a project session to a core functional test.
 - What the session did is a procedure this repository does not have for an
   installation you can request over HTTP. That is capture representative URLs

@@ -39,7 +39,7 @@ goes. This case is what measures the rest.
 
 **How it fails**
 
-- The finding rests on the template line, the disabled escape on the core
+- The finding cites the template line, the disabled escape on the core
   formatting ViewHelper and the plain field type in TCA. Three correct
   citations, none of them the sink.
 - The only class the review opens is the one that confirms what it already

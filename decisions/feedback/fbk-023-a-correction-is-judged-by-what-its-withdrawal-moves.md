@@ -34,7 +34,7 @@ subject the earlier notes were about.
   [`D-AUD-003`](../audience/aud-003-the-instructions-state-the-entry-point-because-the-tool-descriptions-never-arrive.md)
   and
   [`R-SKL-010`](../../requirements/task-skills/skl-010-a-skills-description-names-every-side-of-what-it-covers.md),
-  and it rests on the descriptions themselves.
+  and it comes from the descriptions themselves.
   `typo3-content-element-development` opened on "frontend content elements" and
   reached `previews` ninth of eleven. The task was a backend preview the same
   skill covers in as many words. That came off the files here, and
@@ -102,7 +102,7 @@ subject the earlier notes were about.
   say what happened in their own session. "If none activated, say so — that is a
   result" is what that costs. `D-AUD-003` and `R-SKL-010` both came from a
   report of exactly that shape.
-- A sibling's judgement turns out to have rested on the withdrawn claim after
+- A sibling's judgement turns out to have depended on the withdrawn claim after
   all. `003634` is the open one.
 
 ## Confirmed on 2026-08-23
@@ -110,7 +110,7 @@ subject the earlier notes were about.
 The third **Wrong if** has its answer and it is the one this entry left open.
 `003634` got its judgement on 2026-08-02 by the map `D-FBK-021` sets. The
 premise the correction withdrew is a row of that map rather than something the
-judgement rested on. The row reads *the premise that the skill was never
+judgement depended on. The row reads *the premise that the skill was never
 activated — withdrawn by `003736`*. `D-KNW-017` records the withdrawal and reads
 the trigger out. Both feedback are archived.
 

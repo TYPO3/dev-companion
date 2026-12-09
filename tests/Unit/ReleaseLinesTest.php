@@ -105,7 +105,7 @@ final class ReleaseLinesTest extends TestCase
 
     /**
      * The two are what a caller weighs an unknown branch against, so neither
-     * may be absent without a word. `D-ANS-058` rests on a list a caller can
+     * may be absent without a word. `D-ANS-058` depends on a list a caller can
      * read again.
      */
     #[Test]

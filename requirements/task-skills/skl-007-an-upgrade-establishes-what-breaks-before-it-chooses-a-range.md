@@ -29,7 +29,7 @@ is the Extension Scanner, whose silence is worth what the `FullyScanned` /
 `PartiallyScanned` tag says it is worth and nothing more. The second is the
 deprecation annotations on the symbols this package calls. An annotation sits on
 the class, while only the tags the sweep named reach an entry. Both answer from
-the core that is **installed**, which is the boundary the order rests on. What
+the core that is **installed**, which is the boundary the order depends on. What
 the target major changed is official documentation until the installation is on
 it, never recall. The session runs the sweep again once it is.
 

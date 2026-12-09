@@ -54,7 +54,7 @@ command, and does not run it.
 ## Revoked on 2026-08-04
 
 The class this entry left open arrived as a section whose body is a file the
-caller writes out verbatim. Both properties this rested on fail there. The
+caller writes out verbatim. Both properties this entry assumed fail there. The
 document is where the caller acts rather than a long form of something bound
 elsewhere. No hint has the file for the range to sit on. The remedy that
 absorbed the **Wrong if** in August does not apply either. A command could come

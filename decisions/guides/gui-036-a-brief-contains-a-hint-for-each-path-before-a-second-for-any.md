@@ -35,7 +35,7 @@ matcher.**
 ## Decided
 
 - The spread is in `TaskGuide` rather than in `Hints::find()`. The lookup has a
-  limit the caller sets, and `D-ANS-124` rests on the order of the lookup.
+  limit the caller sets, and `D-ANS-124` depends on the order of the lookup.
 - `matchedOn.paths` lists the given paths that a pattern of the hint reaches
   alone. A hint that the task text reaches and no path reaches waits for the
   fill.

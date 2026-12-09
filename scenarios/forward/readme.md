@@ -50,7 +50,7 @@ server does not cover it, the documentation does", and an agent can give it
 perfectly. A gap is an answer that ought to exist and does not.
 
 Only these run and get a record. One run is one file below [runs/](../runs/),
-and it is what the **Status today** line of a review rests on. It records the
+and the **Status today** line of a review comes from it. It records the
 environment, the server it ran against, the skills that activated, the tools the
 session called, and one judgment with evidence per criterion. The verdict stands
 nowhere in it. It follows from the judgments. A review whose mark disagrees with

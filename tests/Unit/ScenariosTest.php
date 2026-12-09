@@ -444,7 +444,7 @@ final class ScenariosTest extends TestCase
      * One recorded run, written to a directory of this test's own. A fixture
      * below scenarios/runs/ would read as a real result of a real session.
      *
-     * It rests on `REVIEW-03`, because this judges every criterion met and
+     * It uses `REVIEW-03`, because this judges every criterion met and
      * that review stands at `covered`. `REVIEW-01` had it until 2026-09-19,
      * when it went to `unrun` for want of a site checkout.
      *

@@ -45,8 +45,8 @@ question was whether to declare it or derive it.
 - That a session with the start as one command runs it, rather than reads the
   four files itself as before. Nothing in this repository can show that. A
   forward run happens in someone else's checkout, and a session here may not
-  grade its own behaviour as evidence. What it rests on instead is that the
-  command is costs strictly less than what it replaces and returns what the four
+  grade its own behaviour as evidence. What it depends on instead is that the
+  command costs strictly less than what it replaces and returns what the four
   files would have.
 - That the line stays current because it is also what makes an item readable. It
   arrives with the item, and it names what the commit that finishes the item

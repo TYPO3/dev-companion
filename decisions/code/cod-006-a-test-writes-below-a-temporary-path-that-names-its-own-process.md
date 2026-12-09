@@ -52,8 +52,8 @@ than about the path.
   that greps itself reports on its own shape instead of on this server's, and
   this rule would be the same shape.
 - `coveredBy` is empty because the failure needs two processes and the suite is
-  one. What the fix rests on is the reproduction above, which nothing here runs
-  again.
+  one. What the fix depends on is the reproduction above, which nothing here
+  runs again.
 
 ## Assumed
 

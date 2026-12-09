@@ -307,6 +307,9 @@ above the heading it names. A path that leaves the tree is an embedded link
   "carries", "owes" and "owns" — `D-DOC-073`. "Its own" as an adjective stays.
 - "Hold" stays out in every sense — `D-DOC-075`. A test "checks" a rule, a file
   "contains" a value, and a statement "is true" on a version.
+- "Rest on", "hand on" and "bear on" stay out — `D-DOC-076`. A decision "depends
+  on" or "assumes" something, a server "gives" or "sends" an answer, and a rule
+  "applies to" a case.
 - A sentence makes sense to a reader who never read the decision behind it. Say
   what to do in literal words, and leave out the picture of the reason —
   `D-DOC-074`. "The cheapest sentence in a review" makes the reader guess.
@@ -548,9 +551,9 @@ bin/cli knowledge:format <path>   # only that part of it
   matter is the copy. So a renamed test rewrites the entry instead of an
   orphaned name in it.
 - The cover checks fail on a copy that says anything else and on an attribute
-  that names an id no entry has. A test that fails prints every entry that
-  rested on it — `D-DOC-048`, `D-DOC-049`. Nothing declares a revoked decision:
-  when a session revokes one, the attribute moves to the entry that revoked it —
+  that names an id no entry has. A test that fails prints every entry it checks
+  — `D-DOC-048`, `D-DOC-049`. Nothing declares a revoked decision: when a
+  session revokes one, the attribute moves to the entry that revoked it —
   `D-DOC-052`.
 - **`bin/cli entries:lookup <path>` prints what the records say about the code
   you are about to change.** That is the entries that name the classes at that
@@ -609,7 +612,7 @@ that goes with it.
   about this server, which is evidence nothing else here has.
 - What outlives it goes to three directories, and none of them is the feedback's
   own. `requirements/` takes what must be true from now on and the tests that
-  check it. `decisions/` takes what a change rested on and what would show it
+  check it. `decisions/` takes what a change assumed and what would show it
   wrong. `todo/` takes the order of the work.
 - Where the session found a **structure** unclear rather than a statement, the
   answer is a document. A structure is which order the steps go in, or what a

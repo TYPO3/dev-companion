@@ -17,10 +17,10 @@ coveredBy:
 count stays behind one read per issue.**
 
 The session that reported it narrowed thirty rows to one with a read of nine
-issues whole. Three of the four it decided cheaply rested on signals no row had.
-The measurement below disproves its own account of why that was affordable. The
-two signals it called free are in the journal, and the enumeration answer has no
-journal in it.
+issues whole. Three of the four it decided at low cost depended on signals no
+row had. The measurement below disproves its own account of why that was
+affordable. The two signals it called free are in the journal, and the
+enumeration answer has no journal in it.
 
 ## Evidence
 

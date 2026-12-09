@@ -57,7 +57,7 @@ preamble names: a gap with a fourth entry written next to three that exist.
 - The judgement of a summary is the map above, and it stands here so nobody
   derives it a second time. What a wrong call costs is one knowledge entry
   written twice, from two judgements of one session. No reader could tell which
-  one either rests on.
+  one either comes from.
 - No todo comes from this feedback. Every step it would name is already a step
   on a sibling's card. A second card for the same step is the overlap
   `bin/cli todo:claim` reports.

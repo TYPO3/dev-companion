@@ -52,7 +52,7 @@ final class Decisions
     /**
      * The labels an entry may have, in the order they have to appear. The
      * evidence at hand comes before the decision on it, the assumptions it
-     * rests on come after, and what would show it wrong follows them. What
+     * makes come after, and what would show it wrong follows them. What
      * would catch that closes the entry. Everything below that line arrived
      * later than the entry did.
      *

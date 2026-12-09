@@ -26,8 +26,8 @@ somebody remembered to write.
   document: its `topic`, plus a sentence read off its `scope`. Both belong to
   the coverage statement, and the document is not consulted.
 - A client picks a resource out of a list rather than calls it mid-task,
-  `R-ANS-022`. So that card is the whole of what the choice rests on. A topic
-  phrased for the scope answer is not a description of the page.
+  `R-ANS-022`. So the choice depends on that card alone. A topic phrased for the
+  scope answer is not a description of the page.
 - The link exists in one direction only. `typo3_rule_lookup` returns
   `alsoInHints` for every query it answers. A hint that names the document that
   expands it is prose somebody wrote by hand, which is the failure `D-KNW-008`

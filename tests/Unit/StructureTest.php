@@ -278,8 +278,8 @@ final class StructureTest extends TestCase
      *
      * `D-ANS-003` decided both halves and nothing checked either. An embedding
      * library would arrive as a dependency, and a generic SQL or schema tool
-     * would arrive as a connection open in this process. What the entry rests
-     * on is that version, scope, binding and source decide what an answer may
+     * would arrive as a connection open in this process. What the entry assumes
+     * is that version, scope, binding and source decide what an answer may
      * return, which a semantic match cannot see.
      *
      * The assertion reads the dependency list whole rather than searches it for

@@ -64,5 +64,5 @@ away from a failure on a corpus that got better.
   conventions alone, and concludes this server has nothing on the subject. Then
   the floor is what needs the attention, not the fixture.
 - The new query drifts under the floor as the corpus grows. Then a fixture is
-  the wrong instrument for this. The guard has to rest on what the answer
+  the wrong instrument for this. The guard has to depend on what the answer
   contains rather than on what a query happens to weigh.

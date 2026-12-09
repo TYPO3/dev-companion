@@ -1,22 +1,22 @@
 ---
 id: D-ANS-115
-title: "A phrasing a requirement rests on is given by the hint's own vocabulary"
+title: "A phrasing a requirement depends on is given by the hint's own vocabulary"
 date: 2026-08-27
 status: open
 coveredBy:
   - HintsTest::thePerClassDatabaseAnswerSaysWhatSurvivesTheRun
 ---
 
-# D-ANS-115 — A phrasing a requirement rests on is given by the hint's own vocabulary
+# D-ANS-115 — A phrasing a requirement depends on is given by the hint's own vocabulary
 
 **A wording something else depends on goes into that hint's `appliesTo`.
-Coverage admission rests on weights every other hint in the corpus decides.**
+Coverage admission depends on weights every other hint in the corpus decides.**
 
 The two ways past `MIN_COVERAGE` differ in what they are a property of. A
 matched pattern is the hint's own and changes only when somebody edits that
 hint. A coverage share comes from term weights over all the candidates, so every
-statement anywhere in the corpus is one of its authors. A requirement that rests
-on the second kind hangs on hints its writer will never read.
+statement anywhere in the corpus is one of its authors. A requirement that needs
+the second kind depends on hints its writer never reads.
 
 ## Evidence
 
@@ -44,7 +44,7 @@ on the second kind hangs on hints its writer will never read.
 ## Decided
 
 - `project-extension-tests` has "test database". So the curated vocabulary
-  admits the wording `R-KNW-053` rests on at 13, rather than a coverage margin
+  admits the wording `R-KNW-053` depends on at 13, rather than a coverage margin
   of 0.0016. It is content rather than a repair: to tell a test database from
   the live one is what `D-KNW-022` wrote the statement for.
 - "live database" was the other candidate and failed. A question about a

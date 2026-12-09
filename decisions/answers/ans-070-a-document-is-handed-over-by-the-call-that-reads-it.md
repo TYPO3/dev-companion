@@ -93,7 +93,7 @@ named the document, the session read the name, and it searched anyway.
 
 On 2026-08-11, that answer came back: the second of the three, recorded as
 [`D-ANS-076`](ans-076-a-search-matching-one-page-answers-with-the-page.md).
-A third wording had its price against it and failed. It would have rested on one
+A third wording had its price against it and failed. It would have used one
 session's own words for a line two sessions had already in hand.
 
 ## Since then

@@ -56,7 +56,7 @@ never resolved. It is one the frontend resolved and then threw away.
   `renderObj` reaches one element without a content type case is a claim a
   render settles rather than a read. So is what a package that defines one with
   no requirement of `fluid_styled_content` requires. The session did not report
-  which of the two its own fix rested on.
+  which of the two its own fix depended on.
 
 ## Assumed
 

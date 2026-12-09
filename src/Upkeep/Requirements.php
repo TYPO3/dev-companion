@@ -272,8 +272,8 @@ final class Requirements
             // which is a legitimate state, could never leave the read.
             'judged' => Entry::value($matter, 'judged'),
             // The decisions this requirement stands on. A decision can be
-            // revoked without any notice that a requirement rested on it, which
-            // is the silent case decisions/ exists to prevent.
+            // revoked without any notice that a requirement depended on it,
+            // which is the silent case decisions/ exists to prevent.
             'restsOn' => Entry::names($matter, 'restsOn'),
             'statement' => $head['statement'],
             'testedBy' => $testedBy,

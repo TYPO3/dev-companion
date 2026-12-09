@@ -24,10 +24,10 @@ reasons, and speed is the fourth. Its `Not run:` line names the reason.**
 - The maintainer answered on 2026-10-28: a review may skip a suite to finish
   faster, and it notes each skip.
 - The fifth `REVIEW-03` run of 2026-10-28 skipped `functional` for speed, and
-  with it the one test its blocker rests on. The blocker rested on the CI log
+  with it the one test its blocker depends on. The blocker came from the CI log
   alone. The fourth run had reproduced that failure with the test on MariaDB.
 - The maintainer answered on 2026-10-29: whole suites may go for speed, and the
-  narrowest test a High or blocking finding rests on runs anyway.
+  narrowest test a High or blocking finding depends on runs anyway.
 
 ## Decided
 
@@ -41,8 +41,8 @@ reasons, and speed is the fourth. Its `Not run:` line names the reason.**
   without it.
 - This entry revokes `D-SKL-104` and `D-SKL-106` and is the `revokedBy` of both.
   Their statements forbade the skip the maintainer allows.
-- A skip for speed never takes the test a High or blocking finding rests on. The
-  review runs that test alone, in the targeted form `typo3_test_run_guide`
+- A skip for speed never takes the test a High or blocking finding depends on.
+  The review runs that test alone, in the targeted form `typo3_test_run_guide`
   returns for its suite, on the database the failure was seen on.
 - `filesFromGit` stays as `D-SKL-106` decided it. From a worktree the guide
   marks `cglGit` and `cglHeaderGit` `verifies: false`.
@@ -66,6 +66,6 @@ reasons, and speed is the fourth. Its `Not run:` line names the reason.**
 
 ## Revoked on 2026-12-05
 
-The maintainer counted a green core-ci vote on the current patch set as a run
-of the suites. So the closed list has five reasons, not four. `D-SKL-113` has
-what stands, the four reasons of this entry included.
+The maintainer counted a green core-ci vote on the current patch set as a run of
+the suites. So the closed list has five reasons, not four. `D-SKL-113` has what
+stands, the four reasons of this entry included.

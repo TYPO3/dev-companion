@@ -151,7 +151,7 @@ a public step, and that verdict allows no public step.
 Forge has no resolution field. The status is all it records, and the reason goes
 in the comment. So the comment says what the status cannot:
 
-- **What the verdict rests on**: what you tried, on which branch, and what
+- **What the verdict depends on**: what you tried, on which branch, and what
   happened instead.
 
 - **The change that ends it**, where you can name one. That is the issue it was

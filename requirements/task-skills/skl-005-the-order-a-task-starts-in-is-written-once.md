@@ -96,8 +96,8 @@ installed version, and an answer built on the read names the version it applies
 to. The base names both dispositions, because a session that has to produce
 working markup cannot write a finding.
 
-It also names the three things a finding can rest on. That is a file read at its
-path and line, a command that ran, or a mechanism traced into an installed
+It also names the three things a finding can come from. That is a file read at
+its path and line, a command that ran, or a mechanism traced into an installed
 package. It requires the finding to say which of them it is, because otherwise a
 derived finding gets the weight of an established one. And it sends the session
 to the second of the three where the repository already declares it. Even a task

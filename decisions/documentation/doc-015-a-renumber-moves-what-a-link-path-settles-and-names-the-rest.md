@@ -22,7 +22,7 @@ wrong, twice, silently.
 ## Evidence
 
 - Four runs of ten todos produced seven duplicate ids. Twice the files that
-  named the old number did not all mean one entry. `R-PRJ-008` rested on the
+  named the old number did not all mean one entry. `R-PRJ-008` depended on the
   `D-ANS-013` that kept its number while five other files meant the one that
   became `D-ANS-015`. `ans-006` named the `D-ANS-016` that stayed while a
   requirement and a todo named the one that became `D-ANS-019`.

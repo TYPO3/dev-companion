@@ -14,8 +14,8 @@ testedBy:
 that answers it.**
 
 A tool description is not a channel under a client that defers schemas. The
-names arrive and nothing else, so the choice rests on a name or not at all. The
-`routing` block says which question goes to which tool and sits behind
+names arrive and nothing else, so the choice depends on a name or on nothing.
+The `routing` block says which question goes to which tool and sits behind
 `typo3_server_scope`. That is a call, and a session that calls nothing never
 makes it. The index is what survives. This requirement keeps it here because the
 budget [`R-ANS-013`](ans-013-the-instructions-fit-what-a-client-keeps.md) fixes

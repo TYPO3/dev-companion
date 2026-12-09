@@ -14,7 +14,7 @@ use TYPO3\DevCompanion\Upkeep\Command\ToolProxy;
  * what it leaves as it came.
  *
  * The relay itself is a subprocess with two pipes, and `tests/Smoke/` drives
- * that. This test checks the rewrite, which is the half a measurement rests on.
+ * that. This test checks the rewrite, which is the half a measurement uses.
  */
 #[Decision('D-EVI-011')]
 final class ToolProxyTest extends TestCase

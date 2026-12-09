@@ -28,7 +28,7 @@ entry revoked `D-KNW-110`, because which trailers a core commit has is one rule.
   reported on 2026-10-07 that an active proposal removes that demand from the
   core. Until it lands, a session in a core checkout reads a demand this page
   does not make.
-- The board's statement of 2026-07-20 that `D-KNW-125` rested on calls the
+- The board's statement of 2026-07-20 that `D-KNW-125` depended on calls the
   certificate "a recommendation to consider, not a precondition". So the board
   supports this rule as well as the one before it.
 - `Build/git-hooks/commit-msg` leaves the line out of the copy it hashes the

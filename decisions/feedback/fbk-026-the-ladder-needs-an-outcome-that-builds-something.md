@@ -79,7 +79,7 @@ same day, because the core's own changelogs say the marker is an input rather
 than the decision. Nothing got built, which is the mechanism as it catches
 itself one step before the cost rather than one step after.
 
-The second fired in the letter: two of the four rest on one session each. What
+The second fired in the letter: two of the four come from one session each. What
 each has instead is an account of what the corpus does not cover, which is not
 the ask this entry warned about. Four in 208 is not a corpus that no longer
 tells anything apart.

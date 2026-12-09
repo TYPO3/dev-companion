@@ -285,8 +285,8 @@ produced an entry. :doc:`writing-a-requirement` and :doc:`writing-a-decision`
 say how to write each one.
 
 * ``requirements/`` — what must be true from now on. A feedback is a question.
-  The requirement it established has to stay true while everything around it changes.
-  So the requirement names what keeps it true: a test, or ``untested``.
+  The requirement it established has to stay true while everything around it
+  changes. So the requirement names what keeps it true: a test, or ``untested``.
 
   An accepted requirement that nobody has implemented yet is in the same
   directory, marked **open**: decided and not done. Add the entry in the commit
@@ -295,9 +295,9 @@ say how to write each one.
   entry. So the two get their names in one commit and in one place. An entry
   goes only when somebody withdraws the requirement.
 
-* ``decisions/`` — what the change rests on. When it rests on an assumption that
-  could turn out wrong later, record the assumption. Record the evidence there
-  was at the time, and what would show the assumption wrong.
+* ``decisions/`` — what the change assumes. When it depends on an assumption
+  that could turn out wrong later, record the assumption. Record the evidence
+  there was at the time, and what would show the assumption wrong.
 
   One decision is one file, in the group its id names. The entry opens with the
   decision in one sentence. A change that nobody would need to reconsider gets
@@ -327,9 +327,10 @@ say how to write each one.
 Unresolved entries
 ------------------
 
-The three states that mean unfinished are legitimate. A principle no test can check is not a defect. Neither is a decision that nothing has come back about. So
-no check may fail on them, and for that reason nothing read them for as long as
-they existed.
+The three states that mean unfinished are legitimate. A principle no test can
+check is not a defect. Neither is a decision that nothing has come back about.
+So no check may fail on them, and for that reason nothing read them for as long
+as they existed.
 
 ``bin/cli unresolved:list`` reads them. The sighting that ``bin/cli todo:next``
 gives out once the queue is empty runs it, and ``bin/cli repository:check``

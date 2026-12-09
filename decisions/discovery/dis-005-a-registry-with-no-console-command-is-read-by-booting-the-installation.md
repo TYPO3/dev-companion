@@ -33,8 +33,8 @@ The registry is not reconstructed from the files the packages ship.
 
 - The container is the source where it comes up complete, and the files are the
   fallback. The answer states which of the two answered plus what the fallback
-  leaves out. A failsafe container is never handed on as a result; it is a
-  reason to fall back.
+  leaves out. The server never gives a failsafe container to the caller as a
+  result; it is a reason to fall back.
 - Against a console command in a package of our own, for now. It would reach the
   same container through the invocation already resolved, and would work for a
   stated `TYPO3_DEV_COMPANION_CONSOLE` where an interpreter derivation does not.

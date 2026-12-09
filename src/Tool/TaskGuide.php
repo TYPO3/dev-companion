@@ -904,7 +904,7 @@ final class TaskGuide extends ReadOnlyTool
 
         // Three of the five in the last arm are steps a review does not take,
         // and their handover to one was the whole of R-GUI-006. What replaces
-        // them is the read a finding rests on rather than a second copy of an
+        // them is the read a finding comes from rather than a second copy of an
         // audit workflow. What the review is about is the audit intent's
         // checklist. The arms before it are each other's counterparts. A review
         // reports the gaps it left, a boot reports what it produced, a diagnosis

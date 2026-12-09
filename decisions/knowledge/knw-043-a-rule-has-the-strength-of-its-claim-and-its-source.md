@@ -58,7 +58,7 @@ was not the innocent party. The one sentence it had on the subject flattened
   `bin/cli hints:probe "must not use f:image for anything but FAL resources"`
   matched no hint, 23 back as the index. The feedback's own `Query` line reached
   `fluid-viewhelpers`, `system-extension-boundaries`, `core-tests` and
-  `fal-basics`, and neither of the two hints that bear on it.
+  `fal-basics`, and neither of the two hints that apply to it.
 - The instructions already draw the line this feedback found, and draw it around
   three artifacts. `knowledge/server-scope.json` sends the caller to the
   checkout for "what changed, which branch you are on, and whether a path still

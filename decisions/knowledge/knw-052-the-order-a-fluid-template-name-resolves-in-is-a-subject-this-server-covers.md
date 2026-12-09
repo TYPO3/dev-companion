@@ -139,7 +139,7 @@ vendor tree.
   opposite in prose and by example, and this entry did not read the resolver.
 - `.fluid.html` turns out to be a demand rather than an option on a v14-only
   extension. The entry calls it "entirely optional", so a conformance finding
-  written against a bare `.html` name would rest on nothing.
+  written against a bare `.html` name would have no basis.
 
 ## Confirmed on 2026-08-03
 

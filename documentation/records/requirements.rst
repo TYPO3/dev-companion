@@ -15,23 +15,22 @@ A requirement has to stay true while everything around it changes. That makes it
 worth a file of its own, rather than a sentence in the change that established
 it. The change ends, and the demand does not.
 
-Requirements are the base. What a change rested on and what would show it wrong
-is a decision. A requirement names the decisions it rests on in its own
+Requirements are the base. What a change assumed and what would show it wrong is
+a decision. A requirement names the decisions it depends on in its own
 ``restsOn:``, see :doc:`what a decision is <decisions>`.
 
 A feedback is one route a demand arrives by, and the most common one. It is not
 the purpose of this directory. A reader reads an entry long after the question
 that produced it had its answer. A demand arrives as readily from a review, from
-a recorded run, or from a read that found no test for a rule everybody
-assumed.
+a recorded run, or from a read that found no test for a rule everybody assumed.
 
 What the state means
 --------------------
 
 ``status`` is ``tested`` or ``open``, and a third state derives from them:
 
-* **open**: accepted and not built yet. It comes out beside **untested**, not
-  in a list of its own. A requirement nobody has implemented and one that could
+* **open**: accepted and not built yet. It comes out beside **untested**, not in
+  a list of its own. A requirement nobody has implemented and one that could
   silently regress are the same kind of thing.
 
 * **untested**: built, and ``testedBy`` names no test. This state never appears
@@ -39,15 +38,15 @@ What the state means
   claim of ``tested`` turns out to be. It is the honest answer for a requirement
   no test can check. ``bin/cli unresolved:list`` shows it.
 
-* **tested**: built, and the tests it names check it. The tests name
-  themselves. A test has ``#[Requirement]``, and ``bin/cli requirements:cover``
-  writes ``testedBy`` from it. So the state follows the tests, not a list somebody
+* **tested**: built, and the tests it names check it. The tests name themselves.
+  A test has ``#[Requirement]``, and ``bin/cli requirements:cover`` writes
+  ``testedBy`` from it. So the state follows the tests, not a list somebody
   keeps.
 
 The three states are the ``RequirementState`` enum.
-``bin/cli requirements:check`` cannot fail on **open** or **untested**,
-because both are legitimate. :doc:`bin/cli unresolved:list <index>` reads them
-out instead, together with the decision about each.
+``bin/cli requirements:check`` cannot fail on **open** or **untested**, because
+both are legitimate. :doc:`bin/cli unresolved:list <index>` reads them out
+instead, together with the decision about each.
 
 That decision is a todo that names the id, or a ``judged:`` date. The date says
 that a session read the entry and left it as it is, see

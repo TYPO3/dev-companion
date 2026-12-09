@@ -364,7 +364,7 @@ final class Typo3RuntimeTest extends TestCase
 
         self::assertSame(Typo3Runtime::STATE_FAILSAFE, $answer['state']);
         self::assertStringContainsString('no essential configuration', $answer['reason']);
-        self::assertNull(Typo3Runtime::topic('icons'), 'a subset that looks whole is never handed on');
+        self::assertNull(Typo3Runtime::topic('icons'), 'a subset that looks whole never reaches the caller');
         self::assertSame($answer['reason'], Typo3Runtime::reason());
     }
 

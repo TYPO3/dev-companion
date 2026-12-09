@@ -106,7 +106,7 @@ to arrive at the opposite of that read.
 
 - The read finds something settles the collision before `BestUrlMatcher`, a
   route order in `SiteMatcher`, or an earlier return that never reaches the
-  sort. The statement would rest on a class read out of its call path.
+  sort. The statement would come from a class read out of its call path.
 - The statement lands and a root-404 query still returns
   `initial-content-references` first. The lever would have been that hint's own
   curation rather than a hint beside it, and this is step 4 of the ladder.

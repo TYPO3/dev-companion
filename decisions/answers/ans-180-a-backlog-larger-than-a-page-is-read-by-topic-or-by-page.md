@@ -38,8 +38,8 @@ counts a fifth dimension, the year an issue was last touched.**
 - `offset` goes to the tracker on one read. A union of two sides has no order
   the tracker can page. So a later page of `involving` reads the whole set and
   cuts it here.
-- The rows of a whole-set read come back without relations and files. The page
-  that is handed on is read again with them, one request for the page.
+- The rows of a whole-set read come back without relations and files. The server
+  reads the page it returns again with them, one request for the page.
 - `touched` beside `year` in `breakdown`. It says which `updatedBefore` makes
   the set fit a page, which the session could not know in advance.
 - No threshold for stale in the answer. `stale` is an order, and `updatedBefore`

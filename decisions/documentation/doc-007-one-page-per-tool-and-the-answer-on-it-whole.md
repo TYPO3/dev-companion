@@ -58,7 +58,7 @@ others nor `… 14 more` where the entries were is what they came for.
 ## Assumed
 
 - A 1,339-line page is one a reader opens and searches. No measure covers that,
-  and the three largest are the ones it rests on.
+  and the three largest are the ones it comes from.
 
 ## Wrong if
 

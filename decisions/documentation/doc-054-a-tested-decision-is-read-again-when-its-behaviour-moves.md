@@ -54,6 +54,6 @@ attribute is the pointer, and the failure is the appointment.
 
 - An entry checked by a test goes stale anyway, and what showed it was
   somebody's read of the corpus rather than a failure. Then the bond is thinner
-  than this rests on, and the pile it removed did something.
+  than this entry assumes, and the pile it removed did something.
 - The 35 stay 35. The point of the oldest's name is that somebody answers it; a
   number that does not move means the visit went rather than narrowed.

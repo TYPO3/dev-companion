@@ -39,8 +39,8 @@ fifty as the set the answer promised.
   within the last year. `limit` stops at 50 and there is no offset, so nothing
   that points at the recent end reaches the rest. `createdBefore` and
   `updatedBefore` both narrow away from it.
-- The areas that route rests on are the small ones. Import/Export (T3D) 26, the
-  case behind `feedback/2026-08-24-110926`, RTE 35, Fluid 40, against
+- The areas that route depends on are the small ones. Import/Export (T3D) 26,
+  the case behind `feedback/2026-08-24-110926`, RTE 35, Fluid 40, against
   Localization 116, Extbase 141 and the 437 above.
 - **An issue filed under no area is in no area.** #110533 has no Category at
   all, read from the tracker on 2026-08-27. So no wording of `category` could
@@ -93,8 +93,8 @@ fifty as the set the answer promised.
   actually bring. Then the recent end is not where a duplicate is, and the
   question wants a match rather than an enumeration.
 - `query` settles a duplicate check in practice, and the empty answers this
-  rests on are the exception. Then the need was better words and not another way
-  in.
+  depends on are the exception. Then the need was better words and not another
+  way in.
 - The issues with no Category turn out to be a set that shrinks. Then an area
   filter reaches nearly everything, the coverage bound above is a historical
   artefact, and only the size bound is real.

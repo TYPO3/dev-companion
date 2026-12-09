@@ -34,7 +34,7 @@ page off the request, has no request to read it from where a condition runs.
   compiles TypoScript. On `.checkouts/14.3` and `main` the frontend's only
   assignment is `frontend/Classes/Http/RequestHandler.php:98` and `:103`, which
   the middleware stack wraps. So the global is unset while the matcher evaluates
-  conditions. A fix that rests on it passes on 13 and fails in silence on 14.
+  conditions. A fix that uses it passes on 13 and fails in silence on 14.
 - Two corrections to how the report gets there, neither of which changes that
   verdict. `PrepareTypoScriptFrontendRendering` is not gone on 14.3; what is
   gone is `TypoScriptFrontendInitialization`, whose work moved into it. And 13.4

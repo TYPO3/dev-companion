@@ -51,7 +51,7 @@ fired: a session had the answer and reported the pointer as absent.
   core checkout with less than the manifest says.
 - **Against the suites in `commands`.** The field is what the repository
   declares, and no manifest declares `runTests.sh`. That absence is the fact
-  `D-ANS-031` rests on, and a suite list in a `declares` array would make the
+  `D-ANS-031` depends on, and a suite list in a `declares` array would make the
   field mean two things.
 - **The mark is on the dispatcher rather than on the `AGENTS.md`.** All four
   covered majors ship `runTests.sh`; only three have the file that forbids the

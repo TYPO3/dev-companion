@@ -564,7 +564,7 @@ final class ScopeTest extends TestCase
         );
         // An address is delivery to a client that renders a resource list and
         // to no other, which is `D-ANS-061`. Nothing in the one statement every
-        // client receives may rest on that.
+        // client receives may depend on that.
         self::assertStringNotContainsString('typo3://', Coverage::instructions());
 
         // Both names have the entry, so taking either away drops it rather

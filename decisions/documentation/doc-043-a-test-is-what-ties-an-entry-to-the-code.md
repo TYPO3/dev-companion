@@ -78,12 +78,12 @@ Nothing else couples the two.
 ## Since then
 
 The **Assumed** above is not measurable and its proxy is: whether the test says
-anything about the entry that rests on it. Read the same day over 555 test names
-under **Covered by**, 150 do and 405 do not, across 187 entries. The names run
-one way, and the way they do not run is the one where somebody stands when the
-code moves. A session changes the behaviour, fixes the test and never learns
-which entry rested on it. That is how `D-ANS-045` came to describe the opposite
-of what its method does.
+anything about the entry that depends on it. Read the same day over 555 test
+names under **Covered by**, 150 do and 405 do not, across 187 entries. The names
+run one way, and the way they do not run is the one where somebody stands when
+the code moves. A session changes the behaviour, fixes the test and never learns
+which entry depended on it. That is how `D-ANS-045` came to describe the
+opposite of what its method does.
 
 The report shows it as the second degree of the same bond rather than as a count
 of its own, and nothing fails on it. **Covered by** has never asked for the name

@@ -409,7 +409,7 @@ final class ForgeTest extends TestCase
      * The text half says it where `relations` is empty, which is the sentence
      * the report was about. A session read `relations: []` as nothing linked
      * while the first line of the description named the issue its whole frame
-     * rested on — `D-ANS-123`.
+     * depended on — `D-ANS-123`.
      */
     #[Decision('D-ANS-123')]
     #[Test]

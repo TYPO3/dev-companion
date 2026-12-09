@@ -31,8 +31,8 @@ tool list. It finished and never learned whether there was anything to read.
   `typo3_task_guide` and name no document.
 - [the resource surface](../../documentation/server/resources/readme.rst): a
   resource is chosen by the host application or by the user rather than by the
-  model mid-task. So a client that renders no list leaves the session nothing to
-  find, and that is the half this side is blindest to.
+  model mid-task. So a session finds nothing in a client that renders no list,
+  and that is the half this side is blindest to.
 - [`D-AUD-003`](aud-003-the-instructions-state-the-entry-point-because-the-tool-descriptions-never-arrive.md)
   is the same shape one surface over. A session whose every criterion the
   conformance skill's body would have met never loaded it, and all thirty-five

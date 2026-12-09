@@ -18,7 +18,7 @@ use TYPO3\DevCompanion\Upkeep\ToolCalls;
  *
  * Nothing here starts an installation: what the environment does with these
  * files is minutes of DDEV and is the record's business. This test checks that the
- * files say what the answer rests on — `D-EVI-010`.
+ * files say what the answer depends on — `D-EVI-010`.
  */
 final class SiteExtensionTest extends TestCase
 {
@@ -43,7 +43,7 @@ final class SiteExtensionTest extends TestCase
     }
 
     /**
-     * The one thing the whole answer rests on. A table is this project's
+     * The one thing the whole answer depends on. A table is this project's
      * because the `EXT:` reference in its ctrl title says so. That is what
      * `Typo3Runtime::extensionIn` reads and the only attribution either side
      * has — `D-EVI-010`.

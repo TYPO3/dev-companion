@@ -67,7 +67,7 @@ repository's question and what makes core work easy is not.
 
 - One labelled set. Nine issues, one reporter, one page of stale Bugs, and
   nobody has read whether the other twenty-one are settleable yet.
-- The fifth reading rests on what `.checkouts/main` models today. A suite
+- The fifth reading depends on what `.checkouts/main` models today. A suite
   reorganisation moves it, and the skill says to look rather than what to find.
 - The settled issue's patch was never read. Change 95182 answers `Not found` on
   the review server's own interface, bare and project-qualified. So this entry

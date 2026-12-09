@@ -57,7 +57,7 @@ rest.
 ## Assumed
 
 - That `echo` from a test body reaches the runner on every covered major. The
-  rendering page states it, and this page rests on that statement.
+  rendering page states it, and this page depends on that statement.
 
 ## Wrong if
 

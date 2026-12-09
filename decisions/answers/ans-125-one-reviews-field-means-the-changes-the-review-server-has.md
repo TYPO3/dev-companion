@@ -46,7 +46,7 @@ that costs less is the authoritative one.
 - The cost is one Gerrit query per issue read, against the one per twelve rows
   `D-ANS-069` already accepted for the answer that costs less. A single-issue
   read is the call a caller makes a handful of times, and it is the one a patch
-  decision rests on.
+  decision depends on.
 - The field's description says its provenance either way, because a union of two
   sources is not self-evident from an array of change numbers.
 

@@ -52,7 +52,7 @@ the judgement of that report established and what it declined to build.
   which is the line the session read.
 - No second session asks for either lever. `bin/cli feedback:list` on 2026-08-27
   reports 18 open in 4 directories. Neither they nor the archive contain another
-  report of a brief whose items did not bear on a mechanical change.
+  report of a brief whose items did not apply to a mechanical change.
 
 ## Decided
 
@@ -78,8 +78,8 @@ the judgement of that report established and what it declined to build.
   applies to paths where both applied it to hints and domains. It touches `src/`
   and the declared `outputSchema`, so it goes to the queue rather than happens
   here.
-- The card leaves `low`. One session, but the first half is precise and rests on
-  a rule this repository already wrote twice, which is what `normal` says.
+- The card leaves `low`. One session, but the first half is precise and uses a
+  rule this repository already wrote twice, which is what `normal` says.
 
 ## Assumed
 
@@ -92,7 +92,7 @@ the judgement of that report established and what it declined to build.
 
 ## Wrong if
 
-- A second session reports a brief whose items did not bear on a mechanical
+- A second session reports a brief whose items did not apply to a mechanical
   change. The change type is then the thing itself rather than a suggestion, and
   the card's second step is what to build.
 - A session passes a `changeType` for a mechanical sweep and the brief is still
@@ -107,7 +107,7 @@ the judgement of that report established and what it declined to build.
 **Built on 2026-08-27**, the first half. `typo3_test_run_guide` names the paths
 that reached no suite, as `uncoveredPaths` in the answer and as a sentence
 beside the narrow one. It stands before the suites rather than after them. The
-call this entry rests on says: "No runTests.sh suite covers
+call this entry uses says: "No runTests.sh suite covers
 Build/git-hooks/commit-msg and
 typo3/sysext/backend/Resources/Private/tsref.xml." The promise is
 [`R-ANS-036`](../../requirements/answers/ans-036-a-suite-list-names-the-paths-no-suite-covers.md).

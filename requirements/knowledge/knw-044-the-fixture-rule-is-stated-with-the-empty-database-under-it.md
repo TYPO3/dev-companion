@@ -10,7 +10,7 @@ testedBy:
 # R-KNW-044 — The fixture rule is stated with the empty database under it
 
 **A functional test's database contains nothing but what that test primed, and
-the knowledge base states that beside the fixture rule that rests on it.**
+the knowledge base states that beside the fixture rule that depends on it.**
 
 Without the premise the CSV fixture rule reads as one convention among several,
 possible another way. A session that reads it so fetches records nobody primed,

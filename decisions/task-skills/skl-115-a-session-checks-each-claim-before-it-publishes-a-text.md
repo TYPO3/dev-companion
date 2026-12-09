@@ -23,8 +23,8 @@ the user eleven claims elsewhere that were false or not checked.
 - `feedback/2026-12-09-104228-addendum-to-the-verified-reasoned-feedback-a`
   corrects it. The count said eleven and the list had nine. Twice the session
   answered "are you sure" with a yes before it checked anything.
-- The rule existed for findings alone. `skills/base.md` had "Say what each
-  finding rests on", and the core review's `report.md` and `checklist.md` ask
+- The rule existed for findings alone. `skills/base.md` had "Say where each
+  finding comes from", and the core review's `report.md` and `checklist.md` ask
   for verified or reasoned per finding. `typo3-core-patch-development` writes
   the commit message and the issue, and said nothing about the claims in them.
 - "Are you sure asks for evidence" stood in `typo3-extension-patch-review` and

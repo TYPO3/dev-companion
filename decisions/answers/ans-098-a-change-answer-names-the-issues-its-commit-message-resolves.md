@@ -52,7 +52,7 @@ names a second.
 - The tracker side is one call for the whole set. `Forge::issuesOf()` reads
   `/issues.json?issue_id=…&status_id=*`, which answered #110493, #110331 and
   #107080 with tracker, status and subject in 0.25 seconds and 5.4 KB on
-  2026-08-24. That is the read `R-ANS-029` rests on for the relations.
+  2026-08-24. That is the read `R-ANS-029` uses for the relations.
 - A trailer without a number is in the wild. The current patch set of 91563 has
   the line `Resolves: #` with nothing after it.
 - The skill covers the other case only. `typo3-core-patch-review` has the

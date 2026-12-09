@@ -74,9 +74,9 @@ the hint has no `since` and no `until`.
 - A covered major stops its requirement of installer major 5. The `app-dir` and
   `web-dir` statements would then need a bound, and nothing in the hint says
   which read came from which side.
-- `typo3/cms-cli` releases a major the core requires. The sentence rests on the
-  fact that the constraint is the core's rather than on any number. But "mirrors
-  the TYPO3 major" would no longer be the shape of the mistake.
+- `typo3/cms-cli` releases a major the core requires. The sentence depends on
+  the fact that the constraint is the core's rather than on any number. But
+  "mirrors the TYPO3 major" would no longer be the shape of the mistake.
 - A session that composes the layout reads the statement and still requires
   `typo3/cms-cli`. The gap would be in the routing rather than in the corpus —
   taken over from `D-KNW-047`.

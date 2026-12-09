@@ -22,8 +22,8 @@ finished the last todo. That is the one session that had done nothing wrong.
 ## Evidence
 
 - The run of 2026-08-02 that finished `todo/540`, the bond where `R-FBK-007`
-  rested on the revoked `D-FBK-005`. The file's removal left the queue empty and
-  `composer test` red on three cases.
+  depended on the revoked `D-FBK-005`. The file's removal left the queue empty
+  and `composer test` red on three cases.
   `CliTest::theSightingsWaitForAnEmptyQueue`,
   `CliTest::whatIsAskedForOneOfSeveralSessionsIsNeverTheQueue` and
   `TodoTest::everyTodoAnswersForSomethingThatCanStillBeRead`, each of which

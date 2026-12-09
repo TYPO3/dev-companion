@@ -47,8 +47,8 @@ same list, with every entry answered. Answer each entry from the diff:
 
 The levels are the merge decision, because the review exists for that decision:
 
-- **Blocks the merge** — **a defect blocks the merge.** The change is wrong in
-  a case it reaches, breaks a version the package declares, or loses data. It
+- **Blocks the merge** — **a defect blocks the merge.** The change is wrong in a
+  case it reaches, breaks a version the package declares, or loses data. It
   opens a security boundary, or removes a public surface without a migration
   path.
 
@@ -76,10 +76,10 @@ A finding needs four things:
 Without them it is a question, not a violation. A question reported as a
 violation makes the author do the reading the review skipped.
 
-Say what the finding rests on: a line you read, a command and its output, or a
-mechanism you traced. A finding from a pipeline configuration is worth less than
-one with a verified line. A report that does not separate the two makes them
-look equal.
+Say where the finding comes from: a line you read, a command and its output, or
+a mechanism you traced. A finding from a pipeline configuration is worth less
+than one with a verified line. A report that does not separate the two makes
+them look equal.
 
 Say whether **this change** introduced it. A defect the diff did not cause is
 pre-existing: report it with that word. A request to fix what the author did not

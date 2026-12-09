@@ -153,4 +153,4 @@ anywhere and logs nothing. The oldest major is the other side of that boundary.
 The third **Wrong if** came out affirmative rather than empty. The directory
 does not decide the extension key, so the correction that session took in its
 own project is a convention. The package half stands as two lists, one of them
-measured and one that rests on a source archive nobody measured.
+measured and one that comes from a source archive nobody measured.

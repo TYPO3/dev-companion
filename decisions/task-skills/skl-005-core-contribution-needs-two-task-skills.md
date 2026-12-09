@@ -63,7 +63,7 @@ this server nothing at all. The corpus behind it had said the same thing since
 - Two skills rather than one. To review a patch and to create one are two task
   shapes with two corpora. The split is the one the extension side already
   makes: `typo3-extension-conformance` reviews, the development skills build.
-  Each rests on what its own cluster shows and nothing else.
+  Each uses what its own cluster shows and nothing else.
 - The entry comes before either skill exists, which departs from the rule that
   the commit that implements a decision writes it. What this entry settles is
   that the domain earned them and where the boundary runs. What they say is open

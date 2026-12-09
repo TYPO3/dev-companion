@@ -119,7 +119,7 @@ it came from. The rest of that file is how the project boots.
 ## Since then
 
 The four answers this entry left open came from the DDEV on the machine, since
-the lock file names none. The field rests on them.
+the lock file names none. The field uses them.
 
 The hooks of one stage concatenate across every configuration file beside the
 first in filename order. A stage no later file mentions keeps what it had. The

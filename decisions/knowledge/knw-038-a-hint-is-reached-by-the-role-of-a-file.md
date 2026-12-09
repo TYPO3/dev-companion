@@ -23,9 +23,9 @@ for a file that resolves files and builds URLs.
 
 - The report is the feedback of 2026-08-02. Thirteen plugin statements,
   registerPlugin, FlexForm, the paginators, cacheHash, as the largest block of
-  the answer, against the two lines that bore on the task. `D-KNW-032` has since
-  split those into five hints, which left the entry hint alone still reached by
-  the bare key.
+  the answer, against the two lines that applied to the task. `D-KNW-032` has
+  since split those into five hints, which left the entry hint alone still
+  reached by the bare key.
 - `Hints::find` on that path alone, before: `system-extension-boundaries`,
   `dependency-injection`, `extbase` at `appliesTo(7) text(0)` — the whole match
   was the directory name. After: the first two, and nothing from the family.

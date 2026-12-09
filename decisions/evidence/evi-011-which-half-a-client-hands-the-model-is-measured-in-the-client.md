@@ -81,8 +81,8 @@ the session read two clients' code and then measured both.
 ## Assumed
 
 - That Haiku 4.5 counts a token the way the models sessions run on count one.
-  The ratio between the halves is what the entry rests on, and both halves went
-  through the same tokenizer.
+  The ratio between the halves is what the entry depends on, and both halves
+  went through the same tokenizer.
 - That a Claude Code release sends what this one sent. Nothing in its
   documentation says either half, and the read was of one build's code.
 - That a definition loaded on demand after `ToolSearch` costs what one sent with

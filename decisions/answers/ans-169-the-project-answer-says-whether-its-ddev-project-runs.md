@@ -47,7 +47,7 @@ This entry moves that boundary for the one fact the next call depends on.
 ## Assumed
 
 - That `status` in `ddev describe -j` is `running` for a project that answers.
-  `Typo3Cli::viaDdev()` rested on the same field before this entry.
+  `Typo3Cli::viaDdev()` used the same field before this entry.
 
 ## Wrong if
 

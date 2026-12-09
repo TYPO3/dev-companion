@@ -47,7 +47,7 @@ rather than one that is absent.
 - `D-KNW-015` stands revoked in place. Its statement was that nothing here says
   so, and something here says so. An entry a reader may still build on has to be
   one whose headline is true when they read it.
-- `R-KNW-042` now rests on this entry rather than on the revoked one, for the
+- `R-KNW-042` now depends on this entry rather than on the revoked one, for the
   reason
   [`D-KNW-020`](knw-020-what-a-preview-template-is-handed-is-stated-on-both-majors.md)
   repoints `R-KNW-041`.

@@ -63,8 +63,8 @@ wording, and 60 of those predate any change of today.
 
 ## Wrong if
 
-- Nobody corrects a title any more because the rename is in the way. The command
-  is what this rests on, and a session that corrects a title by hand and leaves
+- Nobody corrects a title any more because the rename is in the way. This entry
+  depends on the command, and a session that corrects a title by hand and leaves
   the file is what would show it. The check fails on exactly that, so it would
   show as a red check rather than as a quiet drift.
 - The slug rule and a name somebody writes disagree on a character the corpus

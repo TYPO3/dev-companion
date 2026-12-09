@@ -81,7 +81,7 @@ boundary at all.
 
 - The hook a contributor has installed is `Build/git-hooks/commit-msg` from the
   checkout. `D-GUI-003` states that assumption and why nothing here can read the
-  installed copy; this rests on it unchanged.
+  installed copy; this entry uses it unchanged.
 - The hook is the only thing that measures a line. Gerrit's own server-side
   validation was not read, and nothing in the checkout describes it.
 

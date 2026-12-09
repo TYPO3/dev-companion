@@ -371,7 +371,7 @@ final class SkillTest extends TestCase
             "A rebase of somebody else's patch onto current code also writes commits",
             self::flat($base),
         );
-        self::assertStringContainsString('## Say what each finding rests on', $base);
+        self::assertStringContainsString('## Say where each finding comes from', $base);
         self::assertStringContainsString(
             '- A file you read, at its path and its line. - A command you ran, with what it printed. - A mechanism you traced into an installed package',
             self::flat($base),
@@ -1414,7 +1414,7 @@ final class SkillTest extends TestCase
         self::assertNotFalse($stated, 'the base never asks what the order established to be written down');
 
         // Before the sentence that sends the session into the files. Afterwards
-        // it is a summary of the read rather than what the read rests on.
+        // it is a summary of the read rather than what the read depends on.
         self::assertLessThan(
             (int) strpos($base, '**Then** read the checkout'),
             $stated,
@@ -2384,7 +2384,7 @@ final class SkillTest extends TestCase
      * The three rules that decide whether a measurement measured anything, and
      * the sentence that sends a reproduction to show red first.
      *
-     * Five reports credit them and none of them rested on anything.
+     * Five reports credit them and nothing checked any of them.
      * `2026-08-08-224426`, which reported every suite result with what it
      * inspected rather than with the SUCCESS banner. It wrote its functional
      * test red before it touched `GifBuilder.php`. And `2026-08-05-033954`,
@@ -5066,8 +5066,8 @@ final class SkillTest extends TestCase
             $flat,
         );
 
-        // The forge half is no assumption, and the git half does not rest on
-        // for it. A pull request from a fork is in no branch listing.
+        // The forge half is no assumption, and the git half does not replace
+        // it. A pull request from a fork is in no branch listing.
         self::assertStringContainsString('reachable only through the forge', $flat);
         self::assertStringContainsString('Assume none of the three', $flat);
         self::assertStringContainsString('say that you did not read the pull requests and ask the maintainer', $flat);
@@ -5531,7 +5531,7 @@ final class SkillTest extends TestCase
         self::assertStringContainsString('only supported way to get the skills', $readme);
         self::assertStringContainsString('references/base.md', $readme);
 
-        // And what the sentence rests on: the file it says is missing is one
+        // And what the sentence depends on: the file it says is missing is one
         // the installer writes rather than one the directory contains.
         self::assertFileDoesNotExist(Paths::root() . '/skills/typo3-core-patch-review/references/base.md');
         self::assertFileExists(Paths::root() . '/skills/base.md');

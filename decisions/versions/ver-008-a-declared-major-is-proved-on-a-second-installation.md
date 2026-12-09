@@ -99,7 +99,7 @@ overwrite.
   pin inside the work project rewrites is the read the card starts with.
 - That the database is the expensive half of the question. Both reports name it
   and neither measured it.
-- That the situation is ordinary rather than rare. `D-VER-007` rests on the same
+- That the situation is ordinary rather than rare. `D-VER-007` makes the same
   assumption and nothing here has counted the repositories that declare two
   majors.
 

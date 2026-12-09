@@ -53,7 +53,7 @@ sitepackage that trusted it would have named no template at all.
   12.4 and 13.4, `Default.fluid.html` on 14.3. So the copied `Default` resolves
   to no file rather than to a frame. The statement says what this run read
   rather than what the feedback predicted.
-- Nothing else in the corpus rested on the derivation. `templateName`,
+- Nothing else in the corpus depended on the derivation. `templateName`,
   `lib.contentElement` and `uppercamelcase` across `knowledge/` and `skills/`
   reach `content-element-preview`, which pointed at this statement for how the
   name follows from the CType. They reach four statements that only name

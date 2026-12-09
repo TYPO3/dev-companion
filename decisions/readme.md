@@ -191,7 +191,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-ANS-134`][D-ANS-134] — Static label references warn and never hide a resource · 2026-09-01
 - [`D-ANS-126`][D-ANS-126] — The runnable form of a declared command is a field · 2026-08-28
 - [`D-ANS-114`][D-ANS-114] — A page read whole names the hints it declares · 2026-08-27
-- [`D-ANS-115`][D-ANS-115] — A phrasing a requirement rests on is given by the hint's own vocabulary · 2026-08-27
+- [`D-ANS-115`][D-ANS-115] — A phrasing a requirement depends on is given by the hint's own vocabulary · 2026-08-27
 - [`D-ANS-116`][D-ANS-116] — A duplicate check reads the recent end of the backlog · 2026-08-27
 - [`D-ANS-117`][D-ANS-117] — The commit draft names the workflow that covers the commit · 2026-08-27
 - [`D-ANS-118`][D-ANS-118] — A permalink identifier is resolved from the inventories the manual lookup already reads · 2026-08-27
@@ -200,7 +200,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-ANS-121`][D-ANS-121] — A change answer says whether its patch set has conflict markers · 2026-08-27
 - [`D-ANS-122`][D-ANS-122] — A backlog row says whether the code its report cites is still there · 2026-08-27
 - [`D-ANS-123`][D-ANS-123] — An issue answer has the issues its prose cites · 2026-08-27
-- [`D-ANS-124`][D-ANS-124] — A first-hit assertion rests on the hint's own vocabulary · 2026-08-27
+- [`D-ANS-124`][D-ANS-124] — A first-hit assertion depends on the hint's own vocabulary · 2026-08-27
 - [`D-ANS-125`][D-ANS-125] — One reviews field means the changes the review server has · 2026-08-27
 - [`D-ANS-110`][D-ANS-110] — A changelog miss with no re-query names the manual and the rules · 2026-08-26
 - [`D-ANS-111`][D-ANS-111] — A change answer says which comment thread is open · 2026-08-26
@@ -381,7 +381,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-ANS-134]: answers/ans-134-static-label-references-warn-and-never-hide-a-resource.md
 [D-ANS-126]: answers/ans-126-the-runnable-form-of-a-declared-command-is-a-field.md
 [D-ANS-114]: answers/ans-114-a-page-read-whole-names-the-hints-it-declares.md
-[D-ANS-115]: answers/ans-115-a-phrasing-a-requirement-rests-on-is-given-by-the-hints-own-vocabulary.md
+[D-ANS-115]: answers/ans-115-a-phrasing-a-requirement-depends-on-is-given-by-the-hints-own-vocabulary.md
 [D-ANS-116]: answers/ans-116-a-duplicate-check-reads-the-recent-end-of-the-backlog.md
 [D-ANS-117]: answers/ans-117-the-commit-draft-names-the-workflow-that-covers-the-commit.md
 [D-ANS-118]: answers/ans-118-a-permalink-identifier-is-resolved-from-the-inventories-the-manual-lookup-already-reads.md
@@ -390,7 +390,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-ANS-121]: answers/ans-121-a-change-answer-says-whether-its-patch-set-has-conflict-markers.md
 [D-ANS-122]: answers/ans-122-a-backlog-row-says-whether-the-code-its-report-cites-is-still-there.md
 [D-ANS-123]: answers/ans-123-an-issue-answer-has-the-issues-its-prose-cites.md
-[D-ANS-124]: answers/ans-124-a-first-hit-assertion-rests-on-the-hints-own-vocabulary.md
+[D-ANS-124]: answers/ans-124-a-first-hit-assertion-depends-on-the-hints-own-vocabulary.md
 [D-ANS-125]: answers/ans-125-one-reviews-field-means-the-changes-the-review-server-has.md
 [D-ANS-110]: answers/ans-110-a-changelog-miss-with-no-re-query-names-the-manual-and-the-rules.md
 [D-ANS-111]: answers/ans-111-a-change-answer-says-which-comment-thread-is-open.md
@@ -1366,6 +1366,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 
 ### documentation
 
+- [`D-DOC-076`][D-DOC-076] — "Rest on", "hand on" and "bear on" stay out of the prose · 2026-12-09
 - [`D-DOC-075`][D-DOC-075] — The word "hold" stays out of the prose · 2026-12-05
 - [`D-DOC-074`][D-DOC-074] — A sentence makes sense without the decision behind it · 2026-11-28
 - [`D-DOC-073`][D-DOC-073] — A page opens on what it covers · 2026-11-27
@@ -1433,6 +1434,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-DOC-008`][D-DOC-008] — The calls that reach outside stay in the shared table · 2026-08-02
 - [`D-DOC-001`][D-DOC-001] — A table is written so it reads unrendered · 2026-08-01
 
+[D-DOC-076]: documentation/doc-076-rest-on-hand-on-and-bear-on-stay-out-of-the-prose.md
 [D-DOC-075]: documentation/doc-075-the-word-hold-stays-out-of-the-prose.md
 [D-DOC-074]: documentation/doc-074-a-sentence-makes-sense-without-the-decision-behind-it.md
 [D-DOC-073]: documentation/doc-073-a-page-opens-on-what-it-covers.md

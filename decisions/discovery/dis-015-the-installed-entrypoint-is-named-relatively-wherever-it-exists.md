@@ -61,9 +61,9 @@ document as shared and committed.
 
 - That a client spawns the server with the project root as its work directory,
   which is what makes a relative `args` entry resolve. The DDEV branch already
-  rests on it, so this decision does not add the assumption. But it extends it
-  to every client rather than to DDEV projects alone, and it is the first thing
-  the todo has to establish.
+  assumes it, so this decision does not add the assumption. But it extends it to
+  every client rather than to DDEV projects alone, and it is the first thing the
+  todo has to establish.
 
 ## Wrong if
 

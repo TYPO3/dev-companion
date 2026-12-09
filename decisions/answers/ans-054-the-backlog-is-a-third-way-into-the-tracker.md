@@ -129,5 +129,5 @@ difference and reads the other way round. An enumeration by age is a triage's
 entry point. A duplicate of a defect somebody has just found is at the end
 neither order reaches, because both ascend.
 
-Measured: one area has 437 open issues against the 26 the routing rests on. So a
-caller sent here for that question reads a fraction of them.
+Measured: one area has 437 open issues against the 26 the routing depends on. So
+a caller sent here for that question reads a fraction of them.

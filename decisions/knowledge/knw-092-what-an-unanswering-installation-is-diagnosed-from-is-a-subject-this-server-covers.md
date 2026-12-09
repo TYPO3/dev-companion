@@ -124,7 +124,7 @@ rendered error page in a terminal does not cheaply have.
 - The read finds the log contains the trusted-hosts exception after all. A
   writer configured below the ignored check, or a handler that is not the
   core's. The hint's central caveat would be wrong, and this entry would have
-  rested on a list read in one class.
+  come from a list read in one class.
 - A release drops the ignored list, or a project's own `writerConfiguration`
   turns out to be the ordinary case rather than the exception. The statement
   would be version-bound, or wrong more often than right.

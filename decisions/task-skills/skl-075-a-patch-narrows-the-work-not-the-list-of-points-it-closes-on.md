@@ -98,8 +98,8 @@ Measured on 2026-08-25 in this branch, against `feedback/2026-08-24-162543`.
 - A reviewer asks for a squash of two such patches. Then every point in one
   change is what the project wanted and the rule points the wrong way.
 - Two sessions enumerate one issue's points differently off the same comments.
-  Then the split rests on the read rather than on the issue. What the skill must
-  give is how to make the list rather than what to do with it.
+  Then the split depends on the read rather than on the issue. What the skill
+  must give is how to make the list rather than what to do with it.
 - A session narrows a patch to a convenient subset with the wording in place.
   Then it is not the wording, and the gap is a gate. That is what
   `feedback/2026-08-17-212218` reports for another skill, and the answer is a

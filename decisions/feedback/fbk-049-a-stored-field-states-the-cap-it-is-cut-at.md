@@ -76,7 +76,7 @@ brief and finds out afterwards which sentences it cost.
 - Priority `normal`, set by the corpus rather than by the ask. One session
   reported the 4000 cap; 115 records hit the subject cap and nobody told them.
 - The keep-request has its answer and nothing shrinks. What it asks to keep is
-  `R-FBK-015`, which the two tests named above check, so it rests on something
+  `R-FBK-015`, which the two tests named above check, so it depends on something
   other than a class nobody rewrites. Both halves it asks *for* are open, and
   the feedback stays whole behind one card.
 

@@ -111,7 +111,7 @@ the draft ever became a contract.
 
 - The dot in `typo3.` is deliberate and the contract's own tool names will have
   it. The draft states the prefix once and never gives the separator a rule, so
-  this interpretation rests on one sentence.
+  this interpretation comes from one sentence.
 - A client resolves a URI scheme this server hands it against no registry. So
   `typo3://core` and a contract's `typo3://` can coexist in one client until
   something has to tell them apart.

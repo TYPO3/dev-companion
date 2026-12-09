@@ -24,7 +24,7 @@ the node the build needs. Where that bound rules the newest release out, the
 finding names the newest version the bound does allow. It does not name the
 newest that exists, and it does not drop the pin from the report. A raise that
 would move the bound itself is a different change and the skill asks for it. So
-is one that leaves the session's task.
+is one that is outside the session's task.
 
 `R-COD-004` is the same demand on this repository, and `R-ANS-037` on what an
 answer may name.

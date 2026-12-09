@@ -50,7 +50,7 @@ the vote.**
   every suite on every patch set, so a list would add nothing.
 - The rest of `D-SKL-109` stands. A suite may go to finish faster, and the line
   says so. The third reason is false where a worktree contains the patch. A skip
-  for speed never takes the test a High or blocking finding rests on, and the
+  for speed never takes the test a High or blocking finding depends on, and the
   review creates no worktree without the question. From a worktree the guide
   marks `cglGit` and `cglHeaderGit` `verifies: false`.
 - This entry revokes `D-SKL-109`, whose statement counted four reasons.

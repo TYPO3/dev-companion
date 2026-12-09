@@ -32,7 +32,7 @@ the names arrived, in order, before the calls that needed them.
   the index. The query was
   `bin/cli hints:probe "every tool arrives deferred so each first use costs a schema fetch the skill could have batched"`.
   The subject is a client's own mechanics, which `knowledge/` is not about.
-- The placement it would reverse rests on measured runs.
+- The placement it would reverse comes from measured runs.
   [`D-SKL-045`](skl-045-a-build-workflow-names-the-guide-at-the-step-that-needs-it.md)
   put a guide id on the step that reaches the moment.
   [`D-SKL-030`](skl-030-a-review-surface-names-the-lookup-that-can-answer-it.md)

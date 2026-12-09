@@ -274,7 +274,7 @@ two at its start:
 - **A suite that reports success over no files proves nothing.** Where a suite
   reports success, confirm it inspected something — the count of tests or files
   it names. Do that before you read it as proof that the behaviour is gone. A
-  triage is most exposed to this failure. Its verdict is about to rest on "the
+  triage is most exposed to this failure. Its verdict is about to depend on "the
   suite passes".
 
 - **Once you commit the change, `git stash` measures nothing.** On a clean tree

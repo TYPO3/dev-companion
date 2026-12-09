@@ -59,7 +59,7 @@ Behind the guard, the `observation` and `query` descriptions in
 `src/Tool/FeedbackRecord.php` say what a finding needs: the path, the shape,
 where the value came from. They say that a value the installation keeps secret
 is not part of it. That is what asks the session not to paste one in the first
-place, and it is what the residue below rests on.
+place, and it is what the residue below depends on.
 
 Untested, and left to the words of the fields. A base64 value with a `/` in it,
 which the corpus showed looks the same as a class path. base64url and the JWTs

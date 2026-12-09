@@ -166,14 +166,14 @@ final class RenumberTest extends TestCase
 
         self::assertSame([
             'decisions/guides/gui-902-a-fixture-entry-that-stays-where-it-is.md:11',
-            'requirements/task-skills/skl-901-a-fixture-requirement-that-rests-on-one.md:4',
-            'requirements/task-skills/skl-901-a-fixture-requirement-that-rests-on-one.md:13',
+            'requirements/task-skills/skl-901-a-fixture-requirement-that-depends-on-one.md:4',
+            'requirements/task-skills/skl-901-a-fixture-requirement-that-depends-on-one.md:13',
             'tests/Unit/ScopeTest.php:5',
         ], $named);
 
         self::assertStringContainsString(
             'restsOn: [D-GUI-901, D-SKL-901]',
-            (string) file_get_contents($root . '/requirements/task-skills/skl-901-a-fixture-requirement-that-rests-on-one.md'),
+            (string) file_get_contents($root . '/requirements/task-skills/skl-901-a-fixture-requirement-that-depends-on-one.md'),
         );
     }
 
@@ -540,17 +540,17 @@ final class RenumberTest extends TestCase
 
                 ## Wrong if
 
-                - Nothing rests on it.
+                - Nothing depends on it.
 
                 MARKDOWN,
-            'requirements/task-skills/skl-901-a-fixture-requirement-that-rests-on-one.md' => <<<'MARKDOWN'
+            'requirements/task-skills/skl-901-a-fixture-requirement-that-depends-on-one.md' => <<<'MARKDOWN'
                 ---
                 id: R-SKL-901
                 status: tested
                 restsOn: [D-GUI-901, D-SKL-901]
                 ---
 
-                # R-SKL-901 — A fixture requirement that rests on one
+                # R-SKL-901 — A fixture requirement that depends on one
 
                 **This requirement exists so that a `restsOn:` names the entry being moved.**
 

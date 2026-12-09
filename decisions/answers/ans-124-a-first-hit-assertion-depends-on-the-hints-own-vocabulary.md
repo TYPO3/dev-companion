@@ -1,6 +1,6 @@
 ---
 id: D-ANS-124
-title: A first-hit assertion rests on the hint's own vocabulary
+title: A first-hit assertion depends on the hint's own vocabulary
 date: 2026-08-27
 status: open
 readings:
@@ -8,7 +8,7 @@ readings:
 coveredBy: []
 ---
 
-# D-ANS-124 — A first-hit assertion rests on the hint's own vocabulary
+# D-ANS-124 — A first-hit assertion depends on the hint's own vocabulary
 
 **An assertion that names the first hit is a claim about that hint. The tier
 above the score decides first place, and no reachable weight shift moves it.**

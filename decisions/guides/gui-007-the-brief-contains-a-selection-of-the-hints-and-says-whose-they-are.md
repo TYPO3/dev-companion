@@ -58,7 +58,7 @@ judgement.
 
 - That a citation is what the run got wrong, rather than the call it did not
   make. On this task the four hints the brief contained were the ones the
-  results rested on, so the absent three cost that report nothing. What it cost
+  results came from, so the absent three cost that report nothing. What it cost
   was a reader who followed the citation.
 - That a reader takes the source named beside the copy as attribution rather
   than as permission. The sentence says both halves for that reason, and the

@@ -31,7 +31,7 @@ source in the core settles, and what only the maintainer can.
 - The named-argument rule has a source and the corpus names it:
   `NamedArgumentUsageRule` under `custom.namedArguments`, in
   `.checkouts/main/Build/phpstan/` and `14.3` and not in `13.4`.
-- The rule against `empty()` rests on what the construct is rather than on a
+- The rule against `empty()` comes from what the construct is rather than from a
   package. It is a falsy test, so six values satisfy it and the condition states
   none of them. `phpstan/phpstan-strict-rules` rejects the call for that reason
   and is in no core `composer.json` and no `Build/phpstan/*.neon`. So what the

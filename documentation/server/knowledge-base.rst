@@ -82,8 +82,8 @@ what the reader can check:
 `D-KNW-175 <../../decisions/knowledge/knw-175-a-statement-names-the-condition-a-reader-can-check.md>`_
 records the first two and the feedback they came from.
 
-The corpus rests on two upstream sources. A reader who wants the original finds
-them here:
+The corpus uses two upstream sources. A reader who wants the original finds them
+here:
 
 * TYPO3 Core Contribution Guide:
   https://docs.typo3.org/m/typo3/guide-contributionworkflow/main/en-us/

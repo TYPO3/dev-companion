@@ -1574,8 +1574,8 @@ final class HintsTest extends TestCase
 
     /**
      * The three sentences `D-KNW-066` put into `css-browser-target` are what
-     * two sessions report as having stopped them, and they rested on nobody
-     * rewriting the hint. Each anticipates one bad argument rather than stating
+     * two sessions report as having stopped them, and they depended on a hint
+     * nobody rewrites. Each anticipates one bad argument rather than stating
      * the policy: the checkout as precedent, and `.browserslistrc` as a gate.
      * A rewrite that keeps the policy and drops the two refusals leaves a hint
      * that reads complete and stops neither session.
@@ -3113,7 +3113,7 @@ final class HintsTest extends TestCase
         self::assertStringContainsString('ClassConstantMatcher', $written);
 
         // The guard that keeps that reading off a method, and the measurement
-        // it rests on: the attribute the core marks nothing with.
+        // it depends on: the attribute the core marks nothing with.
         self::assertStringContainsString('does not have to sit in the declaring body', $written);
         self::assertStringContainsString('#[\\\\Deprecated] attribute', $written);
 
@@ -3943,7 +3943,7 @@ final class HintsTest extends TestCase
         self::assertSame(
             [],
             array_values(array_filter($ids, static fn(string $id): bool => str_starts_with($id, 'extbase'))),
-            'nothing in the Extbase family bears on a file-resolution helper',
+            'nothing in the Extbase family applies to a file-resolution helper',
         );
 
         // And the same word asked as a question still reaches the family.

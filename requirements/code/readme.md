@@ -3,7 +3,7 @@
 Not what an answer has to be right about, but what `src/` has to stay. That is how a file maps to a class, what stays reachable, and what a check goes through to count as one. Every other group here is about a caller; this one is about the tree the callers reach through. It exists because a repository can be wrong in a way no answer is wrong yet.
 
 Its counterpart is [`decisions/code/`](../../decisions/code/readme.md), which
-checks what a change to that shape rested on.
+checks what a change to that shape assumed.
 
 See [the requirements readme](../readme.md) for how a session writes an entry and when it adds one.
 

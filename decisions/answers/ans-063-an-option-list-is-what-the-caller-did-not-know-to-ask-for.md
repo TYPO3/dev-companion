@@ -33,7 +33,7 @@ Read as a boundary rather than as a confirmation
 - `feedback/2026-08-07-065419`, same session, on `typo3_commit_message_guide`.
   Four calls, each after the change had moved. `summary-length-preferred` caught
   a 62-character subject for one round trip. `breaking-not-assessed` said the
-  classification rested on an assumption rather than a check. That is why the
+  classification came from an assumption rather than a check. That is why the
   session passed `isBreaking` and `isDeprecation` after it read the diff. The
   Releases validation is the one it ranks highest. It had drafted "main, 13.4"
   from its own read, and the guide compared all three branches with what takes a
@@ -44,7 +44,7 @@ Read as a boundary rather than as a confirmation
   `extensions: []` explicitly, which closed a prescribed step instead of left it
   to inference. `typo3_test_run_guide` again. `-b docker` is why the first run
   did not fail on a host that has no podman. `-d postgres` is why two findings
-  rest on a measurement rather than an argument. The session could show
+  come from a measurement rather than an argument. The session could show
   `SQLSTATE[22008]` on postgres where mariadb returned zero rows. It says a
   guide that returned only the suite name would have left that as "this would
   presumably throw".

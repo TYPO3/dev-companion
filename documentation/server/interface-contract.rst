@@ -89,8 +89,8 @@ as ``typo3://tca/…`` for the mandatory part.
 The tool prefix is the half that costs less. ``typo3.`` reads as a reservation
 of names that begin with ``typo3.``, with the dot. So it does not reach a tool
 named ``typo3_rule_lookup``, and every tool here stays as it is. This
-interpretation rests on one sentence. The draft states the prefix once and gives
-no rule for the separator.
+interpretation depends on one sentence. The draft states the prefix once and
+gives no rule for the separator.
 
 The draft is also the first document to define what may present itself as the
 MCP surface of TYPO3. The package name meets the draft there. This package

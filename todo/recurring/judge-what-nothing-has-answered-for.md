@@ -9,7 +9,7 @@ run: [bin/cli unresolved:list]
 Give every entry the listing marks as unnamed one of two answers. A todo below
 that takes it on, or a `judged:` date in its front matter. The date says a
 session read it and left it as it is. The reason goes where the entry already
-keeps it, the sentence **Tested by** gives, or the decision it rests on. The
+keeps it, the sentence **Tested by** gives, or the decision it depends on. The
 date is what stops the next session from the same judgement again. The judgement
 checks nothing and builds nothing. Three states mean unfinished and none of them
 can make a check fail. A requirement marked **open**, one that is `untested`, a

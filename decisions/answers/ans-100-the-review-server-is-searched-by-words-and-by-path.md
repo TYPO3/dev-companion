@@ -98,7 +98,7 @@ stand open on a file, and whether anybody ever tried a fix.
 
 Built on 2026-08-24, with a measurement of what the composition costs. A hit at
 this boundary is 1.6 KB, and the commit message left out, which nothing on this
-path reads, saves 0.9 KB a hit. The form the two arguments come to rests on
+path reads, saves 0.9 KB a hit. The form the two arguments come to depends on
 measurement, and each part is a query that fails without a failure. The value is
 in quotes, because unquoted the pattern belongs to the server's own parser and
 silently answers nothing. The path and what is under it are one group,

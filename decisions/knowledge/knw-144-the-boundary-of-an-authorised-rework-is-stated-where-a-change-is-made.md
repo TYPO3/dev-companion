@@ -62,8 +62,8 @@ the one workflow in which the failure cannot arise.
   another issue and another patch" as a decision. It reads it as much as a
   defect. A session notices a class left non-final the same way it notices an
   absent guard.
-- That the report of one session, which was reading its own transcript, is what
-  this rests on. No second session has reported the same boundary line.
+- That the report of one session, which read its own transcript, is what this
+  depends on. No second session has reported the same boundary line.
 
 ## Wrong if
 

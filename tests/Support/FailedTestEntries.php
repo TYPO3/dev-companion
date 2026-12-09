@@ -99,6 +99,6 @@ final class FailedTestEntries implements Extension
             return;
         }
 
-        fwrite(STDERR, "\nWhat failed above is what these entries rest on:\n" . implode("\n", $lines) . "\n");
+        fwrite(STDERR, "\nWhat failed above is what these entries depend on:\n" . implode("\n", $lines) . "\n");
     }
 }

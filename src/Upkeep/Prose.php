@@ -69,15 +69,16 @@ final class Prose
      * A word the prose rules replace with a plain verb — `D-DOC-073` — or a
      * picture only a reader of the decision behind it decodes — `D-DOC-074`.
      * "own" as an adjective stays, so only the verb form "owns" is here.
-     * "hold" is here in every sense — `D-DOC-075`. The -ing form of each word
+     * "hold" is here in every sense — `D-DOC-075`. "rest on", "hand on" and
+     * "bear on" are here since `D-DOC-076`. The -ing form of each word
  * is here too, because the -ing flag alone does not name the word.
      */
-    private const VAGUE = '/\b(?:hold(?:s|ing)?|held|carr(?:y|ies|ied|ying)|ow(?:e|es|ed|ing)|own(?:s|ing)|hand(?:s|ing)? over|stand(?:s|ing)? in|cheap(?:er|est)?|dispos(?:e|es|ed) of|let go|(?:go|goes|went) quiet|pay(?:s|ing)?|buy(?:s|ing)?|earn(?:s|ing)?)\b/i';
+    private const VAGUE = '/\b(?:hold(?:s|ing)?|held|carr(?:y|ies|ied|ying)|ow(?:e|es|ed|ing)|own(?:s|ing)|hand(?:s|ing)? over|stand(?:s|ing)? in|cheap(?:er|est)?|dispos(?:e|es|ed) of|let go|(?:go|goes|went) quiet|pay(?:s|ing)?|buy(?:s|ing)?|earn(?:s|ing)?|rest(?:s|ed|ing)? on|(?<!\bin )(?<!\bby )hand(?:s|ed|ing)? on|bear(?:s|ing)? on|bore on)\b/i';
 
     /**
      * Where a comment has stopped to name its reason and started to retell it.
      *
-     * AGENTS.md asks a comment that rests on a decision to name its id instead
+     * AGENTS.md asks a comment that depends on a decision to name its id instead
      * of a repeat of what it settled. Ten lines of prose is more than a note on
      * which claim this line makes. Ten lines of a comment is not, which is
      * what this used to count — `D-DOC-035`.
@@ -613,7 +614,7 @@ final class Prose
      * The comments that name an entry and retell it anyway, longest first.
      *
      * Reported and not failed on. A long comment that names an entry can be the
-     * right comment. It may rest on that decision while it explains something
+     * right comment. It may depend on that decision while it explains something
      * else, and only the reader of the block can tell the two apart.
      *
      * @return list<array{file: string, line: int, lines: int, prose: int, names: list<string>}>

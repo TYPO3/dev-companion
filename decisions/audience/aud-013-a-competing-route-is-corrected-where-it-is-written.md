@@ -64,7 +64,7 @@ Forge. This server has a tool that answers the same question better.
   sessions reported it. Every session in a core checkout reads it into its
   context.
 - No test checks this. The lever is a patch in another repository, and the two
-  surfaces it bears on stay as they are. So there is no assertion to write.
+  surfaces it affects stay as they are. So there is no assertion to write.
 
 ## Assumed
 

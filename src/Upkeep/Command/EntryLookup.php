@@ -13,8 +13,8 @@ use TYPO3\DevCompanion\Upkeep\Voice;
 /**
  * What the records say about the code at a path, before a change.
  *
- * The attributes answer from the red end: a red test names the entries that
- * rested on it. That is after the change. This is the call a session makes
+ * The attributes answer from the red end: a red test names the entries it
+ * checks. That is after the change. This is the call a session makes
  * before one. The entries that name the class it is about to edit, and the
  * tests that would print them.
  */

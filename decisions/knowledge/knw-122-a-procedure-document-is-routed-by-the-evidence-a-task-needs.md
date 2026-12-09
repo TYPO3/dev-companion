@@ -52,7 +52,7 @@ the page, and built the harness by hand across six container rounds.
   `SCRIPTS_GUIDE` came after a session had every `runTests.sh` question answered
   there and never reached `typo3_script_lookup` (`D-ANS-061`).
   `BROWSER_CHECK_GUIDE` came after a review had `any/testing/browser-check` and
-  never opened it (`D-KNW-069`). Both rest on the same reading: the moment a
+  never opened it (`D-KNW-069`). Both come from the same reading: the moment a
   caller is about to run something is the moment it is certainly reading. This
   is the third session to lose a page that tool could have named.
 - Half of what the feedback asks for is already on the page. "How the output is

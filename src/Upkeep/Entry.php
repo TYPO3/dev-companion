@@ -117,7 +117,7 @@ final class Entry
      * test declared, and a session in a red test goes to them.
      *
      * A whole class counts for every method in it: an entry that names
-     * `VersionsTest` rests on all of it.
+     * `VersionsTest` depends on all of it.
      *
      * @param array<string, array{id: string, title: string, group: string, file: string, tests: list<string>}> $entries
      * @return list<array{id: string, title: string, file: string}>

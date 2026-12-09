@@ -76,7 +76,7 @@ final class UnresolvedList
         // test is still green, so nothing else in this report would say so.
         foreach (Unresolved::requirementsOnRevokedDecisions() as $resting) {
             Voice::problem($output, sprintf(
-                '%s rests on %s, which is revoked%s.',
+                '%s depends on %s, which is revoked%s.',
                 $resting['id'],
                 $resting['decision'],
                 $resting['revokedBy'] === '' ? '' : ' — see ' . $resting['revokedBy'],

@@ -32,7 +32,7 @@ final class VersionCheck
     private const NAMED_UNCURATED = 12;
 
     /**
-     * What the hints about typo3/testing-framework rest on, per file of the
+     * What the hints about typo3/testing-framework depend on, per file of the
      * package. So a release that changes one of them fails here rather than
      * ages quietly into a wrong answer (`D-KNW-106`). Existence checks the
      * statement that the four boilerplate files are there to copy. Each needle
@@ -219,7 +219,7 @@ final class VersionCheck
      *
      * `since`/`until` on an entry in `knowledge/test-suite-hints.json` is a
      * claim about `Build/Scripts/runTests.sh`, and the whole of `R-KNW-024`
-     * rests on it. The suite comes from the command rather than from the
+     * depends on it. The suite comes from the command rather than from the
      * `suite` field, because the command is what has to run. `build-css` is an
      * npm script, so what the script needs to have is `npm`.
      *

@@ -75,7 +75,7 @@ instance adds is a cause this entry did not name. A skill description that names
 one side of a domain it covers both sides of reads as somebody else's work. A
 read of all seven for that shape found two, and both changed, with `R-SKL-010`
 to check the pair. Its own author later withdrew half the instance, because the
-session may have activated a skill after all. The finding does not rest on it,
+session may have activated a skill after all. The finding does not depend on it,
 because the descriptions came off the files here.
 
 `REVIEW-03` settled the delivery on 2026-08-03. The instructions and all seven

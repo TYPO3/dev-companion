@@ -69,4 +69,4 @@ and the answer is nothing further.
 - A marketplace becomes how Claude Code users find TYPO3 tools at all, and this
   package is absent from where they look.
 - The published skills no longer have the plugin's shape. Then the simple shape
-  above is no longer simple and the price this entry rests on is out of date.
+  above is no longer simple and the price this entry assumes is out of date.

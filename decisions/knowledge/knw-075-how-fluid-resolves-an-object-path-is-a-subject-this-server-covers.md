@@ -96,8 +96,8 @@ ViewHelper.
 
 - The reading finds the boolean on 12.4 and 13.4 raising an error that names the
   ViewHelper as plainly as the v14 message does. The statement is then unbound
-  and one sentence shorter, and the priority rested on a difference that is not
-  there.
+  and one sentence shorter, and the priority depended on a difference that is
+  not there.
 - A Fluid release inside a covered major reorders `getByPath()`. The statement
   then needs a `since` keyed on the engine each branch pins rather than on the
   TYPO3 major. That is a bound nothing in `knowledge/` expresses today.
@@ -116,11 +116,11 @@ reaches the hint alone.
 
 The first **Wrong if** fired in part. The message is not the strict processor's
 alone, since both maintained lines raise it from the argument check. So what the
-priority rested on is wrong as written. The statement has a bound all the same,
-along a line this entry did not predict. A false value passes the lenient check,
-so Fluid skips the loop and a warning is all that remains. On the oldest major
-the compiled template skips the check entirely. That is why the same page throws
-on its first render and renders nothing after it.
+priority depended on is wrong as written. The statement has a bound all the
+same, along a line this entry did not predict. A false value passes the lenient
+check, so Fluid skips the loop and a warning is all that remains. On the oldest
+major the compiled template skips the check entirely. That is why the same page
+throws on its first render and renders nothing after it.
 
 A render of the case established it rather than a read of the source. One
 statement beside it was wrong and the same commit corrects it.

@@ -43,7 +43,7 @@ Five sessions of one cluster, all on Forge #105403 (2026-08-02). Four ran both
 lookups by hand: `feedback/2026-08-02-144511`, `144848`, `145217`, `145230`. The
 fifth, `feedback/2026-08-02-145128`, filed the assessment method it had had to
 rediscover, of which the three rungs are the part no order here stated. That
-session treated a 2024 objection as current after the API it rested on had
+session treated a 2024 objection as current after the API it depended on had
 arrived. It characterised the change before it found that it moved about 141
 expectations across 23 files. It reached the change that introduced the
 behaviour through a tracker search on the feature words rather than through the

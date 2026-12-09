@@ -37,7 +37,7 @@
         "text": "`$GLOBALS['TSFE']` is gone, and `$GLOBALS['TYPO3_REQUEST']` is assigned by the frontend request handler, which the middleware stack wraps. Conditions are matched while that global is still unset, so a provider reading it gets null.",
         "since": 14
       },
-      "The failure is silent, which is what makes it expensive. `$GLOBALS['TSFE']->page ?? []` suppresses the read on null, the provider answers with an empty page record, the condition evaluates false, no error is raised and nothing is logged — the page renders through the wrong branch of the TypoScript. Code resting on either global works on the majors that populate it and fails on the ones that do not, so a verdict verified on one major says nothing about the other.",
+      "The failure is silent, which is what makes it expensive. `$GLOBALS['TSFE']->page ?? []` suppresses the read on null, the provider answers with an empty page record, the condition evaluates false, no error is raised and nothing is logged — the page renders through the wrong branch of the TypoScript. Code that reads either global works on the majors that populate it and fails on the ones that do not, so a verdict verified on one major says nothing about the other.",
       "Where an extension needs the current page record in its own PHP, take it from AfterPageAndLanguageIsResolvedEvent. It is dispatched before conditions are matched on every covered major, so a listener that stores the record is what the provider reads at evaluation time.",
       {
         "text": "The event hands the record over as $event->getPageInformation()->getPageRecord().",

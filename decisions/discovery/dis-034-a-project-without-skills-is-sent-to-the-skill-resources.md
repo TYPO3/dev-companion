@@ -44,7 +44,7 @@ written.
   skill with files was the first call instead.
 - No Codex session without skill files called a tool of this server, with either
   sentence. That is the log. Asked without a tool call, a Codex model also said
-  it had no instructions from this server. That rests on what the model said,
+  it had no instructions from this server. That comes from what the model said,
   and `D-DIS-033` records a round that followed them. So why Codex stays away is
   open, and the outcome is not.
 

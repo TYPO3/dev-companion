@@ -56,7 +56,7 @@ other than the one Composer resolved against.
 ## Assumed
 
 - That a client shows an `isError` result's text to the model, which is what
-  `D-ANS-143` rests on too.
+  `D-ANS-143` assumes too.
 
 ## Wrong if
 

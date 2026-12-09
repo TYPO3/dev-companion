@@ -68,7 +68,7 @@ the question. What decides it is what a reader takes the lines for.
   mostly generated. Then the lines are in the way of exactly the review they
   exist for.
 - A page diff is never again the only place a behaviour change is visible.
-  `3501f48d` is one instance, and one instance is what this rests on.
+  `3501f48d` is one instance, and one instance is what this entry depends on.
 - The derived half grows enough that `bin/cli tools:index` is no longer a quick
   thing to run before a commit. That is the point at which a forgotten run
   becomes the ordinary case rather than the exception `composer ci` catches.

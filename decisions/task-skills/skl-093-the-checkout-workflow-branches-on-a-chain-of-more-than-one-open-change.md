@@ -9,7 +9,7 @@ coveredBy: []
 # D-SKL-093 — The checkout workflow branches on a chain of more than one open change
 
 **`typo3-core-patch-checkout` has a branch for a relation chain. "one change is
-one commit" is the shape it rests on and not the shape a large refactor arrives
+one commit" is the shape it assumes and not the shape a large refactor arrives
 in.**
 
 `chain` reached the review workflow a week ago and never reached the one that

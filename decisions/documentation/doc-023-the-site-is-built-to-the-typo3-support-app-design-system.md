@@ -21,7 +21,7 @@ product's own.
 
 - The palette changed three times in one session: warm neutrals, then matte with
   a mint accent, then matte with a burnt orange. Each time with a contrast
-  measure, and the choice itself rested on nobody.
+  measure, and the choice itself came from nobody.
 - The design system is a design-system project on claude.ai/design, read with
   `DesignSync`. It has six token files, 33 icons from `TYPO3/TYPO3.Icons` under
   the core's own identifiers, and two vendored families. Also a component layer,

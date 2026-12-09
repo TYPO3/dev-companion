@@ -53,7 +53,7 @@ their content rather than their absence.
   that the answer is absent here, which was no longer true the afternoon the
   statements landed. Neither of its **Wrong if** could fire against a gap that
   has closed.
-- `R-KNW-041` now rests on this entry rather than on the revoked one. The
+- `R-KNW-041` now depends on this entry rather than on the revoked one. The
   argument under the requirement moved rather than went. Left with a pointer at
   `D-KNW-014` it reads out of `bin/cli unresolved:list` as a requirement whose
   ground is gone.

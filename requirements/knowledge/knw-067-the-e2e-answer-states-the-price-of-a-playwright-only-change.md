@@ -20,10 +20,10 @@ to the majors that have it gives the targeted form.
 
 Before those commits every e2e case built its Playwright command from the
 project alone and reached no `"$@"`. `-s unit`, `-s functional`, `-s npm`,
-`-s composer` and `-s phpstan` all hand on what follows `--`. So the passthrough
-a caller knows from the other suites is absent here, and absent in a way nothing
-in the invocation notes says. The note that describes `--` is for the suites
-that have it.
+`-s composer` and `-s phpstan` all pass what follows `--` to their command. So
+the passthrough a caller knows from the other suites is absent here, and absent
+in a way nothing in the invocation notes says. The note that describes `--` is
+for the suites that have it.
 
 A session with a two-file diff in hand reads that gap as a question and answers
 it with whatever the entry offers. The entry offered a local Playwright run.

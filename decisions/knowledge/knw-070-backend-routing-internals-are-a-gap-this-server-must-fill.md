@@ -8,12 +8,13 @@ status: open
 # D-KNW-070 — Backend routing internals are a gap this server must fill
 
 **How a backend route has its module, the shape of a sub-route identifier, and
-that a module inherits `navigationComponent` are facts this server must answer. The
-corpus lacks them.**
+that a module inherits `navigationComponent` are facts this server must answer.
+The corpus lacks them.**
 
 The corpus answers how an extension registers a module and how the core handles
 an HTTP request, and nothing in between. A session that reviews a change to the
-routing itself gets the registration conventions, which do not bear on the diff.
+routing itself gets the registration conventions, which do not apply to the
+diff.
 
 ## Evidence
 

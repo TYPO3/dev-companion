@@ -67,7 +67,7 @@ while the behaviour goes.
   `ROUTING_SKILLS` tools. No recorded session has lost a step to a shape change
   in one of those yet.
 - The written installation answers these four the way a real one does. That is
-  what `FixtureTest` already rests on, and this adds no new claim to it.
+  what `FixtureTest` already assumes, and this adds no new claim to it.
 
 ## Wrong if
 

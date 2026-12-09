@@ -13,7 +13,7 @@ coveredBy:
 
 **The decision states are `open`, `confirmed` and `revoked`. An entry consists
 of sections rather than labelled bullets, and a requirement names the decisions
-it rests on.**
+it depends on.**
 
 `corrected` was one word for four outcomes. The status is the only thing a
 reader has before they open a file that may be months old. Naming what a
@@ -38,7 +38,7 @@ than silent.
   The entry still read as though something checked it. The check written here
   caught it on its first run, and caught a second stale name in this entry's own
   first draft.
-- `R-FBK-007` rests on `D-FBK-005`, which stands revoked. The requirement is
+- `R-FBK-007` depends on `D-FBK-005`, which stands revoked. The requirement is
   `held`, its test passes, and nothing anywhere says the argument under it fell.
 
 ## Decided
@@ -58,7 +58,7 @@ than silent.
   directory.
 - Every test named *anywhere* in an entry has to exist, not only the ones under
   `Covered by`. The prose makes the same claim and goes stale the same way.
-- `bin/cli unresolved:list` reads out a requirement that rests on a revoked
+- `bin/cli unresolved:list` reads out a requirement that depends on a revoked
   decision, and it fails nothing. Whether it still stands is a judgement, and
   AGENTS.md states that no check may fail on a state that is legitimately
   unfinished. What does fail is a `restsOn` that names an id no decision has.

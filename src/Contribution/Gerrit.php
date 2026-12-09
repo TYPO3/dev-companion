@@ -1138,7 +1138,7 @@ final class Gerrit implements ChangeProvider
     private const ACCOUNTS = '&o=DETAILED_ACCOUNTS';
 
     /**
-     * The review log, fetched on every change read by name and handed on only
+     * The review log, fetched on every change read by name and returned only
      * where the caller asked for it. The same change is 57.9 KB with it.
      *
      * What it has that the labels do not is why a vote is gone. Gerrit

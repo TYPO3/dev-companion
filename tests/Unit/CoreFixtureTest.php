@@ -57,7 +57,7 @@ final class CoreFixtureTest extends TestCase
     }
 
     /**
-     * What the whole derivation rests on: this root reads as the core monorepo
+     * What the whole derivation needs: this root reads as the core monorepo
      * and says which TYPO3 it is. Without the first every answer that places a
      * path comes back `uncertain`, and without the second every one bound to a
      * version comes back unbound. Nobody would notice either, because a wrong

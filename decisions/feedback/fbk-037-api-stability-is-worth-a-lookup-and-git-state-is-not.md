@@ -30,7 +30,7 @@ Judged against `D-FBK-027` they come apart.
   `git show --name-only --format=%B HEAD` prints the message and the paths
   together. The cost in the report was the shape of the calls, not an access
   path a caller has to discover.
-- The Forge case `D-FBK-027` rests on is the contrast. There the caller met 403,
+- The Forge case `D-FBK-027` uses is the contrast. There the caller met 403,
   then 200 around a challenge page, then JSON whose answer sits in a field
   nobody would guess. Git has no such trap: it is local, documented, and answers
   the first time.

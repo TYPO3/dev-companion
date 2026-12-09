@@ -12,8 +12,8 @@ testedBy:
 **A review verifies a rule about what an API is for in the checkout. It reports
 the rule at the strength its own source puts on it.**
 
-An assessment does not rest on such a rule before that read, and a rule that
-forbids something is the one it rests on hardest.
+An assessment does not use such a rule before that read, and a rule that forbids
+something is the one it depends on most.
 
 A tracker comment and a documentation page are claims about the code, the way a
 path and an identifier are. The assessment that opens a core patch is where one

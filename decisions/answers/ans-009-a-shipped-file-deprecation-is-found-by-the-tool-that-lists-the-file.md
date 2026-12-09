@@ -104,7 +104,7 @@ is lost without a report.
 
 The statement is true, reported by a session that had never read this entry. It
 calls the finding one it could not have derived from a file listing, for the
-reason this entry rests on. The trigger is the presence of the file rather than
+reason this entry gives. The trigger is the presence of the file rather than
 anything the extension calls. It reproduces.
 
 The second **Wrong if** did not fire and what arrived is its opposite. Nothing

@@ -20,10 +20,10 @@ what it obliges, and every audience has one to pick.**
 
 Resources are application-driven. The host offers them for selection, or the
 user searches them, where the model calls a tool in the middle of a task. The
-list is therefore the whole of what the choice rests on, and the spec says what
-a client reads it by. `description` says what the offer is,
-`annotations.priority` sorts what is worth the context, and `size` says what a
-read costs. A resource offered as a name and a mime type is one nobody picks.
+list is therefore everything the choice depends on, and the spec says what a
+client reads it by. `description` says what the offer is, `annotations.priority`
+sorts what is worth the context, and `size` says what a read costs. A resource
+offered as a name and a mime type is one nobody picks.
 
 Who does the pick is the second half. The tool list serves the three audiences
 of

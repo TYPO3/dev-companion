@@ -1,9 +1,9 @@
 Writing a requirement
 =====================
 
-This page covers where a requirement goes, what an entry has and what it rests
+This page covers where a requirement goes, what an entry has and what it depends
 on. It also covers how a session judges an entry that stays open or untested.
-:doc:`requirements` says what a requirement is, what it rests on and what its
+:doc:`requirements` says what a requirement is, what it depends on and what its
 states mean.
 
 Where an entry lives
@@ -123,10 +123,10 @@ What an entry has
   An entry no test checks keeps the section and says ``untested`` in as many
   words.
 
-What it rests on
-----------------
+What it depends on
+------------------
 
-A requirement may name the decisions it rests on in its front matter:
+A requirement may name the decisions it depends on in its front matter:
 
 .. code-block:: markdown
 
@@ -140,7 +140,7 @@ A requirement may name the decisions it rests on in its front matter:
 
 
 ``bin/cli requirements:check`` fails on an id no decision has. Whether somebody
-later revoked a decision the requirement rests on is a read, not a failure.
+later revoked a decision the requirement depends on is a read, not a failure.
 ``bin/cli unresolved:list`` reports it. A revoked decision leaves the test of
 the requirement green and removes the reason under it. Nothing else would say
 so.
@@ -169,7 +169,7 @@ derived the same judgement again.
 
 The reason the entry stays goes into **Tested by**: ``untested`` in as many
 words. Where the reason is a decision, the reason is the entry the requirement
-rests on. The date says only that somebody went and read the entry.
+depends on. The date says only that somebody went and read the entry.
 
 The judgement is a date, not a word, because it is about the entry as it read
 that day. Somebody can rewrite the entry under it, and nothing catches that.

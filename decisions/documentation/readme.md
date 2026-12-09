@@ -5,6 +5,7 @@ What a writer assumed about their form belongs here.
 
 See [the decisions readme](../readme.md) for how a session writes an entry and when it adds one.
 
+- [`D-DOC-076`][D-DOC-076] — "Rest on", "hand on" and "bear on" stay out of the prose · 2026-12-09
 - [`D-DOC-075`][D-DOC-075] — The word "hold" stays out of the prose · 2026-12-05
 - [`D-DOC-074`][D-DOC-074] — A sentence makes sense without the decision behind it · 2026-11-28
 - [`D-DOC-073`][D-DOC-073] — A page opens on what it covers · 2026-11-27
@@ -72,6 +73,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-DOC-008`][D-DOC-008] — The calls that reach outside stay in the shared table · 2026-08-02
 - [`D-DOC-001`][D-DOC-001] — A table is written so it reads unrendered · 2026-08-01
 
+[D-DOC-076]: doc-076-rest-on-hand-on-and-bear-on-stay-out-of-the-prose.md
 [D-DOC-075]: doc-075-the-word-hold-stays-out-of-the-prose.md
 [D-DOC-074]: doc-074-a-sentence-makes-sense-without-the-decision-behind-it.md
 [D-DOC-073]: doc-073-a-page-opens-on-what-it-covers.md

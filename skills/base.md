@@ -18,7 +18,7 @@ In short:
 3. Write down what they established.
 4. Then read the checkout.
 5. Before the first edit, name the files you will create, change or delete.
-6. In the report, say what each finding rests on and which steps you skipped.
+6. In the report, say where each finding comes from and which steps you skipped.
 
 ## Nothing starts until the server answers
 
@@ -219,7 +219,7 @@ order, so skip it where it finds nothing.
 - which steps an earlier answer made unnecessary, and which answer that was.
 
 What the files show belongs in the report at the end. A reader who cannot see
-what an answer rests on cannot tell it from a guess.
+where an answer comes from cannot tell it from a guess.
 
 **Then** read the checkout, and not before. If you read the files first, the
 later steps seem optional. You then judge the code before you know its
@@ -327,9 +327,9 @@ either. This server states what the project contains. It does not state what the
 person meant. Where two answers are both right, name them and ask. A question
 after the work can mean the work was wasted.
 
-## Say what each finding rests on
+## Say where each finding comes from
 
-A finding rests on one of three things:
+A finding comes from one of three things:
 
 - A file you read, at its path and its line.
 - A command you ran, with what it printed.

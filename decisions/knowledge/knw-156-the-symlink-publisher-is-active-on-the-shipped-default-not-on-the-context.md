@@ -52,7 +52,7 @@ and its mechanism was not.
   test-instance pin.** A page that says the test instance sets it sends the next
   reader after a line that is not there. It leaves them in the belief that the
   value is different outside a test.
-- **Against writing the report's own account in.** Its first two rounds rest on
+- **Against writing the report's own account in.** Its first two rounds assume
   an `auto` resolution in play, which the checkout says it is not. The judging
   run that reads a checkout is what keeps that out, the same rule that kept the
   one-paragraph body rule out of `D-KNW-155`.
@@ -70,7 +70,7 @@ and its mechanism was not.
   `auto` with nobody who set it. Then the default is not what decides and the
   context is back in the picture.
 - The default changes on a branch this server covers. Then the statement needs
-  its own `since` inside the 14 boundary rather than rests on the namespace's.
+  its own `since` inside the 14 boundary rather than uses the namespace's.
 
 ## Since then
 

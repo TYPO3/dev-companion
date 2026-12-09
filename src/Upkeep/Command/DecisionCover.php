@@ -16,7 +16,7 @@ use TYPO3\DevCompanion\Upkeep\Voice;
  * declare.
  *
  * The tie has to be readable from both ends. A session in a red test needs the
- * entry that rested on it. A reader of the entry needs the test that would
+ * entry that test checks. A reader of the entry needs the test that would
  * catch its **Wrong if**. Written in both places by hand, the two drifted: an
  * entry named 405 tests that said nothing about it (`D-DOC-043`). One derives
  * from the other now, so drift is not a state the two can be in.

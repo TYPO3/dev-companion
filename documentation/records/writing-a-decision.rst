@@ -4,7 +4,7 @@ Writing a decision, and going back to one
 =========================================
 
 This page covers where a decision entry goes, how to write it, and what a later
-session adds to it. :doc:`decisions` says what a decision is, what rests on it
+session adds to it. :doc:`decisions` says what a decision is, what depends on it
 and what its states mean.
 
 Where an entry lives
@@ -133,7 +133,7 @@ What an entry contains
 
     ## Assumed
 
-    - What the decision rests on that nobody has verified.
+    - What the decision assumes that nobody has verified.
 
     ## Wrong if
 
@@ -188,7 +188,7 @@ What an entry contains
   day of the decision.
 
 * Each section has one bullet per item. Half the entries decide more than one
-  thing, and a fifth rest on more than one assumption. That is why these are
+  thing, and a fifth make more than one assumption. That is why these are
   sections, and not a bullet that repeats its own label.
 
 * ``readings`` lists the days somebody went back to the entry and found nothing
@@ -291,10 +291,10 @@ successor already had. One named a test that disproves it.
 decision about the shape of an answer, or about which source answers a question,
 is as true after a visit as before. That is the ordinary case.
 
-What rests on one
------------------
+What depends on one
+-------------------
 
-A requirement names the decisions it rests on, in its own front matter —
+A requirement names the decisions it depends on, in its own front matter —
 ``restsOn: [D-FBK-005]``. That is the one link that neither directory can see on
 its own. A decision can get a revocation while the requirement on top of it
 keeps its ``held`` status and its green test. The reason under the requirement

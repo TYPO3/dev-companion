@@ -338,7 +338,7 @@ final class DecisionsTest extends TestCase
      * Both stood by hand until 2026-08-23, and the corpus is what that costs.
      * 405 of the tests an entry named said nothing about the entry. So a
      * session that changed the behaviour and fixed the test never learned which
-     * entry had rested on it — `D-DOC-048`.
+     * entry the test checked — `D-DOC-048`.
      */
     #[Decision('D-DOC-048')]
     #[Test]

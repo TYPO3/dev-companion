@@ -84,8 +84,8 @@ hints and never loaded it. That reads as a block that stood in for the route.
   without them, rather than loads the skill. That is the benchmark read as a
   prior about this client, and no run has happened with the block withheld.
 - That what the overlap costs is tokens rather than calls, and that a session
-  spends per call (`D-FBK-020`). Four quoted hints are what that trade rests on;
-  a brief with a whole workflow would be a different one.
+  spends per call (`D-FBK-020`). Four quoted hints are what that trade depends
+  on; a brief with a whole workflow would be a different one.
 
 ## Wrong if
 

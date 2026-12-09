@@ -388,7 +388,7 @@ Contradicts a decision
 
 *Needs an answer.*
 
-This is step 5. The record puts the feedback against the decision it bears on,
+This is step 5. The record puts the feedback against the decision it is about,
 and the question goes to the person who maintains this repository. The answer is
 either a decision that stands with the cost now in it, or a revised decision.
 The feedback earned either answer.

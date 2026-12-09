@@ -16,8 +16,9 @@ without an override (`D-ANS-184`).
 Watch for three things. One that adds a handshake revision above `2025-11-25`
 moves `PROTOCOL_VERSION` in `tests/Smoke/StdioServerTest.php`. The server
 answers an unknown method with `-32600`, where JSON-RPC defines `-32601`, read
-again on 2026-11-27. `D-DIS-006` rests on the release notes with no undeprecated
-way for a client to state where the session is. Read them for that too.
+again on 2026-11-27. `D-DIS-006` depends on the release notes with no
+undeprecated way for a client to state where the session is. Read them for that
+too.
 
 It serves no single requirement because it serves the precondition of all of
 them. Every answer this server gives travels over the protocol version the SDK

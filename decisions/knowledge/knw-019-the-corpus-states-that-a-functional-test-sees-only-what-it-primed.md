@@ -11,7 +11,7 @@ status: open
 corpus states every fixture rule and never states that premise.**
 
 The premise goes to the queue as a statement of its own, beside the rules that
-rest on it. A session that does not accept the premise reads the fixture rules
+depend on it. A session that does not accept the premise reads the fixture rules
 as a convention it may also achieve another way. It then fetches records nobody
 primed, and the failure looks like a broken query rather than an empty table.
 

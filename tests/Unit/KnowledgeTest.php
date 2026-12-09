@@ -1668,7 +1668,7 @@ final class KnowledgeTest extends TestCase
      * branch -r` (`D-ANS-058`).
      *
      * The obligation itself has two checks, the rank test above and the section
-     * lead it asserts. What rested on nobody's rewrite is the half that says
+     * lead it asserts. What depended on nobody's rewrite is the half that says
      * what a reviewer may not demand. And the half that says the checkout does
      * not answer the branch question — `D-KNW-111`.
      */

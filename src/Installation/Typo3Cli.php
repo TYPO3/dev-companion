@@ -165,7 +165,7 @@ final class Typo3Cli
         // is half of it. The caller that acts on it has an answer from the
         // weaker source, and nothing revises that answer where it stands. So
         // the step that ends the state is the second call. A caveat that names
-        // only the first leaves the session at work on what it heard to stop to
+        // only the first keeps the session at work on what it heard to stop to
         // trust. `R-DIS-010`.
         self::$caveat = $ddevReason === '' ? '' : $ddevReason
             . '. Until then the console runs on an interpreter of this machine rather than in the runtime the '

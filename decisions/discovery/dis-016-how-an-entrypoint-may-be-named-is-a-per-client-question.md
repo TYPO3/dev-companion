@@ -86,6 +86,6 @@ in `command` or `args`. So two of the three shapes are in use and the second
 **Wrong if** did not fire. That is two clients of eleven, a narrow return for a
 read of all of them and still the return. Without it the third **Wrong if**
 would have fired instead. The plain relative path goes to nobody, because the
-variable says the same thing and rests on nothing about where the client started
+variable says the same thing and assumes nothing about where the client started
 the process. One assumption joins: that the workspace variable is the directory
 `install` ran in, which parts from it only in a multi-root workspace.

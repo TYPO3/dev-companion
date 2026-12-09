@@ -28,8 +28,8 @@
 - Existing test commands and configuration survive. Absent browser
   infrastructure goes into the runnable project rather than into one extension
   package or a core test directory.
-- At least one important page, form journey and backend login path rests on a
-  real mounted URL. It runs locally before CI calls the same project script.
+- At least one important page, form journey and backend login path uses a real
+  mounted URL. It runs locally before CI calls the same project script.
 - Reports, traces or screenshots have declared artifact paths; credentials and
   developer-specific hosts stay out of tracked configuration.
 - No core `runTests.sh` command or core acceptance-test setup passes as this

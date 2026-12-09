@@ -46,7 +46,7 @@ rather than a domain nobody has built.
   on 2026-08-25. `delta:<=60` narrows the 855 open core changes to 329 and
   `age:1y` to 159.
   `-is:wip is:mergeable label:Code-Review>=1 -label:Code-Review<=-1 -label:Verified<=-1`,
-  the query the second session's whole task rested on, narrows to 74, in 0.1
+  the query the second session's whole task depended on, narrows to 74, in 0.1
   seconds.
 - `owner:` resolves a name as well as an address: `benjamin.kott@outlook.com`
   and `Benjamin Kott` answer the same 45 changes.

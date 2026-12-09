@@ -151,7 +151,7 @@ final class ProseTest extends TestCase
     }
 
     /**
-     * A comment that rests on a decision names its id instead of repeats what
+     * A comment that depends on a decision names its id instead of repeats what
      * it settled. That is AGENTS.md's rule, and the one the sentence measure
      * cannot see: a retold entry is within the measure on every sentence of it.
      *
@@ -646,6 +646,8 @@ final class ProseTest extends TestCase
             'a picture of the reason' => ['Assessed is the cheapest sentence, and the surface went quiet.', ['cheapest', 'went quiet']],
             'the -ing form of a vague verb' => ['A row carrying the id is the one standing in.', ['-ing', 'carrying', 'standing in']],
             'hold in any sense' => ['The test holds the rule, and the table held the value.', ['holds', 'held']],
+            'a picture of a dependency' => ['The answer rests on the read, and the server hands on what bears on it.', ['rests on', 'hands on', 'bears on']],
+            'a branch in hand' => ['The todo is in hand on its own branch, and somebody built it by hand on one day.', []],
             'own as an adjective' => ['Each project keeps its own copy of the skills.', []],
             'a quoted word' => ['The rules replace "carries" with a plain verb.', []],
             'a working tree' => ['Read the working tree and the working directory afterwards.', []],
@@ -657,6 +659,7 @@ final class ProseTest extends TestCase
     #[Decision('D-DOC-073')]
     #[Decision('D-DOC-074')]
     #[Decision('D-DOC-075')]
+    #[Decision('D-DOC-076')]
     #[DataProvider('sentencesAndWhatTheRulesReplace')]
     #[Test]
     public function aSentenceIsFlaggedForWhatTheRulesReplace(string $sentence, array $flags): void

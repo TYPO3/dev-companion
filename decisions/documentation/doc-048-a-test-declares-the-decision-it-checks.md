@@ -21,7 +21,7 @@ The entry named the test and the test said nothing back.
 ## Evidence
 
 - Read on 2026-08-22 over the 555 test names the entries named: 150 said
-  something about the entry that rests on them and 405 did not. The names back
+  something about the entry that depends on them and 405 did not. The names back
   took three passes and a scripted rewrite, which is what one hand-kept copy of
   a bond costs every time either end moves.
 - The prose scan that measured it needed two corrections, first for

@@ -65,8 +65,8 @@ name this server has.
   under an input set that grew. `bin/cli feedback:list` on 2026-08-11 lists 13
   open, all from one checkout.
 - That the withheld domains, named, are what prompts the second call. It is the
-  lever `R-ANS-030` rests on, because a count is what makes a silence readable.
-  No recorded run has measured a session that acts on one.
+  lever `R-ANS-030` depends on, because a count is what makes a silence
+  readable. No recorded run has measured a session that acts on one.
 
 ## Wrong if
 

@@ -68,7 +68,7 @@ nothing a caller could read for it.
   half.
 - Rejected: a judgement whether a check deferred to CI hides something, which
   the feedback also asks for. That is a judgement about one change, and what
-  this server can supply is the fact the judgement rests on.
+  this server can supply is the fact the judgement depends on.
 - Where the repository configures no environment, the answer states the bound
   and names `php -v` as what settles it against. The answer discovers no
   interpreter. The shell a declared command runs in is the caller's own, and the

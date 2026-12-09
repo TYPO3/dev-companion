@@ -36,7 +36,7 @@ file somebody has to open. A failure prints neither.
   finder test in a dated section, `D-DOC-001` two `ProseTest` methods from the
   same day. `Decisions::uncovered()` reads **Covered by** and sees none of them.
 - What a failure prints today is the assertion message and the file and line of
-  the assertion. Nothing in it says which entry rested on the behaviour that
+  the assertion. Nothing in it says which entry depended on the behaviour that
   moved.
 
 ## Decided
@@ -85,5 +85,5 @@ It prints requirements as well, since 2026-08-23. `#[Requirement]` put a
 requirement's tests in its front matter the way `#[Decision]` did a decision's,
 `D-DOC-049`. From that moment the two corpora were one lookup away from each
 other, so the extension is `Tests\Support\FailedTestEntries` and names both. A
-session that made a test red goes to every entry that rested on it, whichever
+session that made a test red goes to every entry that depended on it, whichever
 corpus wrote it down.

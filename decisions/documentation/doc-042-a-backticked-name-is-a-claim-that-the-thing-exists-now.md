@@ -57,8 +57,8 @@ in the present tense that a member exists which does not.
   necessary, not a list kept against future need.
 - The members come from the files rather than through reflection, because the
   records name a private member as readily as a public one.
-- No decision rested on a likeness between two identifiers. Each of the 24 had a
-  read against the class it names. That is what told a rename from an entry that
+- No decision used a likeness between two identifiers. Each of the 24 had a read
+  against the class it names. That is what told a rename from an entry that
   records a removal, and what found the two that are not ours.
 - Rejected: a sixth test. This is a fifth guard of one rule and the four before
   it are where they are. So a class named for the rule is where the next kind

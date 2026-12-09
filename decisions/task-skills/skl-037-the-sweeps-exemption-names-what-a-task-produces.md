@@ -9,8 +9,8 @@ coveredBy:
 
 # D-SKL-037 — The sweep's exemption names what a task produces
 
-**The deprecation sweep's exemption states the property it rests on, a task that
-produces no change, and a patch review is inside it.**
+**The deprecation sweep's exemption states the property it depends on, a task
+that produces no change, and a patch review is inside it.**
 
 It stood as three examples from 2026-08-08, for the read-only task shape that
 had just fallen through the step. The next shape to arrive was not among the
@@ -97,7 +97,7 @@ three and fell through it again.
   safer half.
 - A review asked to finish the patch continues under the review skill rather
   than passes the work on. A deprecation the sweep would have returned lands in
-  the amend. Then the exemption rests on a handover that is not true, and
+  the amend. Then the exemption depends on a handover that is not true, and
   `typo3-core-patch-review` already records one session that made that crossing.
 - A review names the step it did not reach and a reader still cannot tell it
   from one that walked past it. Then the naming is not what the report needed.
@@ -127,7 +127,7 @@ of test code and a fixture page, and never ran the sweep. What the **Wrong if**
 also asks for is a deprecation that lands in the amend, and none did. The
 session says so itself, and names its own "probably nothing for a test file" as
 the reason the exemption stands against. So nothing touched the property this
-entry rests on. The handover it rests on has now failed twice, seventeen days
-apart. The judgement of the trigger is
+entry depends on. The handover it depends on has now failed twice, seventeen
+days apart. The judgement of the trigger is
 [`D-SKL-077`](skl-077-the-crossing-out-of-a-review-is-recognised-on-the-first-edit-meant-to-survive.md),
 which has the card.

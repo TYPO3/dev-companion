@@ -114,7 +114,7 @@ arrives at it with a base in hand it walked once and discharged.
   [`D-SKL-049`](skl-049-the-gate-at-the-end-of-a-workflow-waits-for-its-corrections.md)
   waits on.
 - A session reports the clause as noise because the review already made those
-  calls. The crossing rests on a changed argument rather than on a new call. A
+  calls. The crossing depends on a changed argument rather than on a new call. A
   case where the argument does not change is one the clause reaches wrongly.
 - The clause lands and a session skips `typo3_documentation_lookup` again on a
   diff that changes documented behaviour. That report is inside the review's own

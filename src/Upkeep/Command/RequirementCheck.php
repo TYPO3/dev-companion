@@ -118,7 +118,7 @@ final class RequirementCheck
                 // failure, and bin/cli unresolved:list is where that comes out.
                 // What fails here is a pointer at nothing.
                 if (!isset($decisions[$decision])) {
-                    $problems[] = $id . ' rests on ' . $decision . ', which no decision has';
+                    $problems[] = $id . ' depends on ' . $decision . ', which no decision has';
                 }
             }
             if ($requirement['title'] === '' || $requirement['statement'] === '') {

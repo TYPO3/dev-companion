@@ -52,7 +52,7 @@ it points at is a directory the site does not contain.
 
 ## Decided
 
-- Only `documentation/` is published. What must be true, what a change rested on
+- Only `documentation/` is published. What must be true, what a change assumed
   and the order of the work stay entries in the repository. The site links to
   them there.
 - The copy contains the two changes rather than the sources, so the paths a

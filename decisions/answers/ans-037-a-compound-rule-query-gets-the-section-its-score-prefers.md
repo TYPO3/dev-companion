@@ -165,7 +165,7 @@ reached something.
 
 The miss half landed on 2026-08-03. The boundary counts as a reason only where
 it withheld something. So an empty result with nothing withheld is the miss
-answer whatever the hints did. Re-run, the query this entry rests on answers the
-miss. Then come the per-word counts that name the subset which narrows best,
+answer whatever the hints did. Re-run, the query this entry depends on answers
+the miss. Then come the per-word counts that name the subset which narrows best,
 then the hints and the topic list. Both offered subsets return sections when a
 caller asks them. The other path stays as it was, and a caller can reach it.

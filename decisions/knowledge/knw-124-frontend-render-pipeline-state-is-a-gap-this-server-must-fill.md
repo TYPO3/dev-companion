@@ -18,7 +18,7 @@ it.**
 The corpus answers what a page template receives and how to prove a rendering,
 and nothing about the state the renderer keeps between the two. A session that
 reviews a change to the pipeline itself gets the middleware conventions, which
-do not bear on the diff.
+do not apply to the diff.
 
 ## Evidence
 

@@ -38,8 +38,8 @@ session used the existing workflow and came up short.
 A new skill also needs a **baseline run**. That is the case prompt, run in an
 environment without the skills. A session records it beside the run that uses
 the skill. That run turns "the skill helped" into a measurement, and only a new
-skill needs one. An edit rests on its author's word. The cost would fall on
-every change, and nobody here has seen what such a run would catch
+skill needs one. For an edit, the author's word is enough. The cost would fall
+on every change, and nobody here has seen what such a run would catch
 (`D-SKL-035 <../../decisions/task-skills/skl-035-a-new-skill-is-measured-against-a-run-without-it.md>`_).
 
 What such a run shows is almost always smaller than the domain. It is an order

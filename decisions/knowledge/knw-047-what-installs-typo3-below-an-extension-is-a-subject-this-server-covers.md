@@ -120,8 +120,8 @@ installer ignores.
   corpus, and this entry would have answered a low-cost rung for a step-3
   problem.
 - Nothing here can install a root package without the network. The statement
-  then rests on a read of the installer's source rather than on a run, and it
-  has to say so.
+  then comes from a read of the installer's source rather than from a run, and
+  it has to say so.
 
 ## Since then
 

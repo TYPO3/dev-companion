@@ -185,12 +185,12 @@ final class Factory
     }
 
     /**
-     * What this server offers a picker, and what the choice rests on.
+     * What this server offers a picker, and what the choice depends on.
      *
      * The model calls a tool in the middle of a task and the tool can explain
      * itself in its answer. The host application or the user picks a resource
      * out of a list, so `description`, `annotations.priority` and `size` are
-     * what the choice rests on, `R-ANS-022`. Two families: the documents and
+     * what the choice depends on, `R-ANS-022`. Two families: the documents and
      * the workflows, so all three audiences of `R-AUD-001` have something to
      * pick. Two fields of the spec stay absent. `annotations.audience` means
      * the client's user, and `Mcp\Schema\Annotations` of the SDK in use has no

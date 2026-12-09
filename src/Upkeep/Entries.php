@@ -11,7 +11,7 @@ use TYPO3\DevCompanion\Paths;
  * Both corpora read together: what the records say about a piece of this code.
  *
  * The attributes reach a session from the red end: a red test names the entries
- * that rested on it. This is the other end, and the one a session is at before
+ * it checks. This is the other end, and the one a session is at before
  * it changes anything. Which entries name the class it is about to edit, and
  * which tests would go red for one.
  *

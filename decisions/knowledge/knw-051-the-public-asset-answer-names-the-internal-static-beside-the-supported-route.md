@@ -124,7 +124,7 @@ current API. One line above the signature the docblock reads
 ## Assumed
 
 - That `@internal` on a public static is what settles whether extension code may
-  call it. The docblock and the 107537 changelog are what this rests on, not a
+  call it. The docblock and the 107537 changelog are what this depends on, not a
   policy statement of the core's read for this judgement.
 - That a session which found the method in the class reads the corpus again
   before it decides. Nothing measured that. What this entry knows is that this

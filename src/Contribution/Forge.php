@@ -366,9 +366,9 @@ final class Forge implements IssueProvider
 
         $words = $filter['words'];
         $scan = $whole || $words !== '' || ($offset > 0 && count($sides) > 1);
-        // A page asks for the relations and the files it hands on. A scan
+        // A page asks for the relations and the files it returns. A scan
         // wants none of them, because it reads a thousand rows for four
-        // fields; the rows it hands on are read again with them.
+        // fields; the rows it returns are read again with them.
         $page = $scan
             ? ['limit' => (string) self::COUNTED]
             : ['limit' => (string) $limit, 'include' => 'relations,attachments']

@@ -64,7 +64,7 @@ the read goes. The read is per file and the scan is per name.
 ## Assumed
 
 - That a caller whose query reaches something stops there rather than suspects a
-  better entry behind the one it got. This is what the fallback rests on and
+  better entry behind the one it got. This is what the fallback depends on and
   nothing measured here says how often it is true.
 - That the stated title has the identifier a caller types. It does for
   `Deprecation-46770`, which is one entry; an identifier a title abbreviates is

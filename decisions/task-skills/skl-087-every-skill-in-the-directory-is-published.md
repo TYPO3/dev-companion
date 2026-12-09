@@ -56,7 +56,7 @@ time.
 
 - That a reviewer can review a workflow where its author writes it. A read of a
   skill in this repository is not a read where it loads, which is the argument
-  `D-SKL-027` rested on. What answers it now is that the next release corrects a
+  `D-SKL-027` used. What answers it now is that the next release corrects a
   skill which does not work rather than keeps it back from one.
 - That no project has a copy published under `--drafts` before 2026-08-19.
 

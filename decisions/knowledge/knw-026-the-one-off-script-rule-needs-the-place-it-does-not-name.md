@@ -66,10 +66,11 @@ does not name, and any way to reach it from the moment of need.
 - The clause that would name the document root is absent as well. That is the
   wording half of the same sentence, it lands in the same place, and it is
   therefore one card rather than two.
-- Queued rather than closed on the spot. The sentence rests on where a Composer
-  installation's document root is, and on what DDEV mounts at `/var/www/html`.
-  That is a lookup, and [judging.md](../../documentation/records/judging.rst)
-  keeps a lookup out of a run that has read only this repository.
+- Queued rather than closed on the spot. The sentence depends on where a
+  Composer installation's document root is, and on what DDEV mounts at
+  `/var/www/html`. That is a lookup, and
+  [judging.md](../../documentation/records/judging.rst) keeps a lookup out of a
+  run that has read only this repository.
 - Not step 1b. `D-ANS-003` refused a runtime tool for this, on the evidence of
   this very session.
 - The introspection half is not restated. `003933` covers it, and a second card
@@ -93,7 +94,7 @@ does not name, and any way to reach it from the moment of need.
 ## Wrong if
 
 - `/var/www/html` turns out to be outside what a DDEV TYPO3 project serves. The
-  clause would then rest on a file that outlives the run rather than on one in
+  clause would then depend on a file that outlives the run rather than on one in
   reach, which is a different sentence.
 - A session gets the extended clause and writes into the document root anyway.
   That is step 4 and a rewrite, not a placement.
@@ -105,7 +106,7 @@ does not name, and any way to reach it from the moment of need.
 
 The lookup happened and the first **Wrong if** is what it found. The file was at
 the project root and never served, because the container serves the docroot
-below it. So the clause rests on both reasons rather than on the served one
+below it. So the clause depends on both reasons rather than on the served one
 alone, and `D-KNW-045` has the sentence that landed. Two of the three measures
 had also gone stale with a move between files. What still reached nothing was
 the feedback's own query, which is what this entry is about.

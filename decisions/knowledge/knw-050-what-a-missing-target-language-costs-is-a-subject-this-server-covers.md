@@ -106,7 +106,7 @@ direction, because it never says what the file that lacks the attribute does.
   does not state either.
 - That a statement about what a wrong file does reaches a session that audits. A
   statement about how to write a right one did not. Nothing has measured it, and
-  it is the premise the whole entry rests on.
+  it is the premise the whole entry depends on.
 
 ## Wrong if
 
@@ -118,7 +118,7 @@ direction, because it never says what the file that lacks the attribute does.
   a description of one patch level.
 - XLIFF 1.2 does not in fact require `original`, `source-language` and
   `datatype` on `<file>`. The feedback asserts it and this judgement did not
-  check it, so a schema check recommended on that basis would rest on nothing.
+  check it, so a schema check recommended on that basis would have no basis.
 
 ## Since then
 

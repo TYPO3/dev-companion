@@ -64,7 +64,7 @@ answers the task with a core patch checklist.
   force. A session went in an order that cost it the task: four debug cycles,
   one feedback each. And a second project reached the domain on its own, which
   is the signal [judging.md](../../documentation/records/judging.rst) calls the
-  strongest and which `D-SKL-005` rests on.
+  strongest and which `D-SKL-005` depends on.
 - **An earlier entry read the boundary once already.** `doesNotCover` excludes
   "Running an installation: server and container setup, deployment, backups, the
   editorial use of the backend".

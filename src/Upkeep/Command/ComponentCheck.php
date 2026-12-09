@@ -182,7 +182,7 @@ final class ComponentCheck
 
     /**
      * The attribute names in an entry's markup. The TypeScript is where the
-     * core reads one, so a markup that rests on a behaviour binds where that
+     * core reads one, so a markup that depends on a behaviour binds where that
      * behaviour arrives: `popovertarget` binds the dropdown to v14, where the
      * class list alone is true from v13 (`D-CAT-011`).
      *

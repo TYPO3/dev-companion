@@ -93,7 +93,7 @@ reads.
 
 The vendor was granted. The repository is `TYPO3/dev-companion` on GitHub, and
 the `typo3/` vendor came with it as a yes. That is what the first **Wrong if**
-watched for and what the assumption above rested on. Every address that named
+watched for and what the assumption above depended on. Every address that named
 the old one moved the same day. That is the `support` block in `composer.json`,
 where `Upkeep\Site` reads the repository the rendered site links into, the
 GitHub button and the footer link. And the `compatibility` line each published

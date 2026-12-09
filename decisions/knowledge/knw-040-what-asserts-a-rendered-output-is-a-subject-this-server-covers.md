@@ -83,7 +83,7 @@ caller to iterate narrowly.
   sentence on `core-tests` rather than a recipe, and this entry overstates it.
 - A filtered full functional run turns out faster than any search. Then what the
   corpus must state is the order alone, and the shapes named are noise a caller
-  bears on every unrelated call.
+  reads on every unrelated call.
 - The shapes turn out to belong to the image and asset area rather than to the
   corpus. A session that changes some other rendered value would then reach a
   statement for somebody else's paths.

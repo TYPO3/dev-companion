@@ -101,8 +101,8 @@ every selected column is there. What the judgement did not have is the asymmetry
 in property access. The raw record is in reach only where the record has no
 type, so the advice fails on exactly the tables the report came from.
 
-The second **Assumed** stays open and the hint no longer rests on it. The value
-formats in the flat shape are a data provider's rather than the row's. The
+The second **Assumed** stays open and the hint no longer depends on it. The
+value formats in the flat shape are a data provider's rather than the row's. The
 concrete case the report named is not reproducible in a covered checkout either.
 
 ## Since then

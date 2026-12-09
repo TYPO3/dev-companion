@@ -71,7 +71,7 @@ about what a wrong path in that list costs.
 - That the container start is what the caller spends. The reporting session's
   account is that the run "died before a test ran"; nothing here timed one.
 - That a caller that assembles a list reads the notes before it runs. Every note
-  in this block rests on that, and the measure is a session that reached
+  in this block depends on that, and the measure is a session that reached
   neither.
 
 ## Wrong if

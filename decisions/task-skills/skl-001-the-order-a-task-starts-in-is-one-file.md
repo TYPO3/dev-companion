@@ -139,8 +139,9 @@ What it cost instead was five intent entries and thirty lines in `src/`.
 
 Seven readings confirmed the rule and changed nothing in it. Five are the growth
 this **Wrong if** watches, and each bought one thing. Those are what a finding
-rests on, the deprecation sweep, and the precondition above the order. Then the
-changelog's own axes in place of a query set, and the end of the manual as where
-a PHP identifier goes. One is a strength from a model nothing here has measured,
-and one ran step 3 and reported no gain. Two of the fifteen published skills
-have a recorded forward run, which is what the third **Wrong if** bears on.
+depends on, the deprecation sweep, and the precondition above the order. Then
+the changelog's own axes in place of a query set, and the end of the manual as
+where a PHP identifier goes. One is a strength from a model nothing here has
+measured, and one ran step 3 and reported no gain. Two of the fifteen published
+skills have a recorded forward run, which is what the third **Wrong if** is
+about.

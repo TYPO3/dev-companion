@@ -84,7 +84,7 @@ environment and nothing else falls on the wrong side of each.
 ## Assumed
 
 - That the repository is as reported. Nothing here reads that checkout, so its
-  shape rests on the account and this entry read only the skill's own wording.
+  shape comes from the account and this entry read only the skill's own wording.
 - That a declared environment and no procedure is a shape rather than one
   repository's peculiarity. One report says so.
 

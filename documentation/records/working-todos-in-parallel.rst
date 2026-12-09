@@ -393,7 +393,7 @@ rebase and the suite can run in, and its return costs a fresh
 ``composer install``.
 
 ``composer ci`` **runs in the worktree, after the rebase.** That is the first
-moment the work of the session rests on what ``main`` has become. It is the only
+moment the work of the session includes what ``main`` has become. It is the only
 run that says anything. A run from before the rebase checked a tree that no
 longer exists. One branch at a time, for the same reason: a suite that fails
 after three branches says nothing about which one broke it. The todos themselves
@@ -452,7 +452,7 @@ in which the work came home decides it, not an arbiter.
 
 **The renumber is what is dangerous, not the collision.** Four runs of ten
 produced seven collisions. Twice, the files that named the old number did not
-all mean the same entry. ``R-PRJ-008`` rested on the ``D-ANS-013`` that kept it,
+all mean the same entry. ``R-PRJ-008`` named the ``D-ANS-013`` that kept it,
 while five other files meant the one that became ``D-ANS-015``. ``ans-006``
 named the ``D-ANS-016`` that stayed, while a requirement and a todo named the
 one that became ``D-ANS-019``. A search and replace over the id is wrong in

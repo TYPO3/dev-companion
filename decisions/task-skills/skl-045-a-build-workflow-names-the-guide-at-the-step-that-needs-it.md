@@ -39,8 +39,8 @@ unverified. It called `typo3_rule_lookup` at no point in the session.
   coverage when JavaScript interaction, editor workflow or accessibility is part
   of the feature*, which names no lookup. Its closing handoff names
   `typo3-extension-testing` for test infrastructure. That skill has its own
-  `references/playwright.md` and names neither guide. So the surface hands on to
-  a skill that has no route to the corpus either.
+  `references/playwright.md` and names neither guide. So the surface sends the
+  session to a skill that has no route to the corpus either.
 - `ProjectDescribe`'s `guides` field already records the cost from the other
   side: *four sessions in one week finished without learning they exist*. This
   is the fifth and the one that is different. The array was in its context and

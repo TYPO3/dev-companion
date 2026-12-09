@@ -19,7 +19,7 @@ stand measured against it and neither made the distinction, in either direction.
 
 ## Evidence
 
-- **The condition and what it rested on.**
+- **The condition and what it assumed.**
   [`D-SKL-015`](skl-015-a-step-is-skipped-only-where-it-has-already-run.md)
   wrote it on 2026-08-04. The step is already done where the guide's own answer
   named this skill, and stays where the client matched the skill on its
@@ -52,7 +52,7 @@ stand measured against it and neither made the distinction, in either direction.
 - **The condition comes off step 3**, in `skills/base.md` and in `R-SKL-005`,
   which states the order in prose. The step runs in every session, this skill's
   own tasks included.
-- **What the step rests on instead is the path-specific brief**, which is what
+- **What the step depends on instead is the path-specific brief**, which is what
   both sessions needed and neither had. The tool composes the brief from `paths`
   as well as `task`, and no skill knows which paths the caller has.
 - **This entry names the cost and takes it.** A session the guide routed here
@@ -60,9 +60,9 @@ stand measured against it and neither made the distinction, in either direction.
   step every session has to decide about, and the decision is what neither of
   the two made.
 - **Rejected: writing what would make the call happen where the condition did
-  not cover the session.** It rests on the same distinction. A session that does
-  not establish which route it arrived by cannot establish that it is in the
-  uncovered case. `D-SKL-033` is the other half of why: activation is the
+  not cover the session.** It depends on the same distinction. A session that
+  does not establish which route it arrived by cannot establish that it is in
+  the uncovered case. `D-SKL-033` is the other half of why: activation is the
   client's, and nothing this server publishes forces a call.
 - **The sweep's condition stays**, with the evidence
   [`D-SKL-015`](skl-015-a-step-is-skipped-only-where-it-has-already-run.md)

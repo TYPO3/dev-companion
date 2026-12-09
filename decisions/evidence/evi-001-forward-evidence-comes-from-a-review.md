@@ -58,7 +58,7 @@ commit. `ScenariosTest::everyContractCaseNamesItsTests` fails when a rename
 takes a named test away. What nothing schedules is the read by hand that seven
 of them fall back on where **Tested by** says `untested`. Those are `CORE-04`,
 `CORE-06`, `EXT-01`, `SITE-01`, `SITE-08`, `SKILL-07` and `SKILL-09`. Two of
-those have weight already. `D-EVI-002` rests on `SKILL-07` read by hand, and
+those have weight already. `D-EVI-002` depends on `SKILL-07` read by hand, and
 `SKILL-09` says in as many words that it is what measures the rest. That residue
 is the todo behind this read, not a correction to this entry.
 

@@ -44,7 +44,7 @@ final class SiteExtension
     /**
      * Live rows, which is more pages of the record list than one.
      *
-     * The sighting `D-AUD-017` rests on was a storage folder nobody could
+     * The sighting `D-AUD-017` depends on was a storage folder nobody could
      * maintain through the generic list. A recorded answer with twenty rows on
      * one page would be the case that needs no tool.
      */

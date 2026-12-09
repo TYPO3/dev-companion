@@ -27,7 +27,7 @@ has.
   Extbase *Relations*. `Record API record get has` returns
   `PasswordHasBeenResetEvent` first. The feedback's account of what came back is
   accurate to the page.
-- Its suggestion rests on a premise that is false. *Record objects*,
+- Its suggestion depends on a premise that is false. *Record objects*,
   `ApiOverview/Database/DatabaseRecords/RecordObjects.html`, is one of the 1230
   pages the three manual indexes contribute at 14.3. It scores above zero on all
   three queries. It ranks 28, 13 and 11, and `limit` was 6. Nothing needs

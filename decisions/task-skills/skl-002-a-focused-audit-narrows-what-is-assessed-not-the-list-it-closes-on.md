@@ -39,13 +39,13 @@ a reason to reopen it.
   nothing, and "security-only focused conformance review scope" reaches only
   `security-sinks`, which is about sinks. Nothing in `knowledge/` was ever meant
   to decide this: how much of a task to do is a skill's job.
-- Against it, `R-SKL-004` rests on runs that went narrow. A run that read three
-  XLF files and never asked what governs them. A run that filed translations as
-  "assessed and clean" with `source-language="de"` on screen. Two runs produced
-  no finding about static analysis in a repository with no analyser. One had an
-  absent `Documentation/` that appeared neither as a finding nor as unassessed.
-  In every one of them the short review and the thorough one produced the
-  same-looking report.
+- Against it, `R-SKL-004` comes from runs that went narrow. A run that read
+  three XLF files and never asked what governs them. A run that filed
+  translations as "assessed and clean" with `source-language="de"` on screen.
+  Two runs produced no finding about static analysis in a repository with no
+  analyser. One had an absent `Documentation/` that appeared neither as a
+  finding nor as unassessed. In every one of them the short review and the
+  thorough one produced the same-looking report.
 
 ## Decided
 

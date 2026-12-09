@@ -196,7 +196,7 @@ final class Documents
      * resource.
      *
      * A resource comes out of a list rather than a call mid-task, so the list
-     * is the whole of what the choice rests on, `R-ANS-022`. It says what the
+     * is everything the choice depends on, `R-ANS-022`. It says what the
      * page is and when to reach for it, which the file declares. It says who
      * the answers oblige, which is the directory it sits in.
      */

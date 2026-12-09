@@ -72,9 +72,9 @@ three sources that answer disagree with each other.
 
 ## Wrong if
 
-- The section rests on `AGENTS.md` alone and a caller emits a trailer a reviewer
-  strikes. That is `feedback/2026-08-24-133602` again with this server's answer
-  behind it.
+- The section comes from `AGENTS.md` alone and a caller emits a trailer a
+  reviewer strikes. That is `feedback/2026-08-24-133602` again with this
+  server's answer behind it.
 - A caller reads the section as leave to omit the trailer and a core maintainer
   asks for it. Then the practice is not what the merged history counts.
 - Gerrit or the hook starts to require it. Then it is a rule, and the section is
@@ -104,7 +104,7 @@ core patch, and neither is an agent's own attribution trailer. So the statement
 above describes a section that no longer exists. What the page states is the
 rule, and the sources this entry weighed stand under it as why nothing enforces
 it. `D-KNW-110` is what a reader builds on, and the evidence here is what it
-rests on.
+depends on.
 
 The first **Wrong if** fired in the direction it did not name. It watched for a
 section written from `AGENTS.md` alone. What happened is that a list of every

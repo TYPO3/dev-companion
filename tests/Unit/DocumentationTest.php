@@ -1192,7 +1192,7 @@ final class DocumentationTest extends TestCase
     }
 
     /**
-     * What the shared call table rests on. Two of its entries ask
+     * What the shared call table depends on. Two of its entries ask
      * docs.typo3.org for real so the record has a filled answer to show, and
      * `ToolContractTest` drives the same entries. So a host that is down has to
      * come back as an answer rather than as a red build (`D-DOC-008`).

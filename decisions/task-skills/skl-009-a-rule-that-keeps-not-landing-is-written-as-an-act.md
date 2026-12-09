@@ -98,5 +98,5 @@ lookup answers with three more. So the citation was right and the gap is a
 sentence in the brief that says whose the hints are, which
 [`D-GUI-007`](../guides/gui-007-the-brief-contains-a-selection-of-the-hints-and-says-whose-they-are.md)
 adds. The read above is true for this task and does not generalise. The four
-that came back were the ones the findings rested on. The three the call would
-have added are the reason it stays in the skill.
+that came back were the ones the findings used. The three the call would have
+added are the reason it stays in the skill.

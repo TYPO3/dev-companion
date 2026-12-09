@@ -20,13 +20,13 @@ a candidate it can neither establish nor disprove as open, with the read that
 would settle it named beside it.
 
 Two dismissals have their own line because they are the ones that go wrong. One
-rests on a comment, a docblock or an annotation without a read of the
-implementation it describes. One rests on a path that looks unlikely rather than
-one that is impossible.
+depends on a comment, a docblock or an annotation without a read of the
+implementation it describes. One depends on a path that looks unlikely rather
+than one that is impossible.
 
 It applies to both reviews this server answers for, the core patch review and
 the conformance audit. What makes a dismissal expensive is the reader who bears
-the cost of it rather than the surface it rests on. What the audit adds is one
+the cost of it rather than the surface it is about. What the audit adds is one
 boundary. A subsystem the package does not ship gets not applicable on the
 coverage list and is not a dropped candidate. So the list checks what the review
 entertained as a defect and then found was not one.

@@ -53,8 +53,8 @@ judgement again in every session that ran it.
   and the date is what lets a reader see that a judgement is older than what it
   judged. `bin/cli requirements:check` checks it for a date and to nothing else.
 - The reason stays where the entry already keeps it — the sentence **Held by**
-  must give, or the decision it rests on. Repeating it in the front matter would
-  be the second copy that goes stale.
+  must give, or the decision it depends on. Repeating it in the front matter
+  would be the second copy that goes stale.
 - Rejected: a `checked:` line on a decision, for the other half of the same
   list. `confirmed` already means somebody went back and it was still true, and
   `writing-a-decision.rst` already calls a return to one "a legitimate task with

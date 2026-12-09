@@ -1413,7 +1413,7 @@ final class Extension
             'Configuration/RequestMiddlewares.php',
         ];
         // Where the container answered, the icons are its, and this file is no
-        // longer what the answer rests on. The four above have no such source.
+        // longer the answer's source. The four above have no such source.
         // No registry hands them over, so a read of them is all there ever is.
         if (self::answeredBy() === 'packages') {
             array_unshift($files, 'Configuration/Icons.php');

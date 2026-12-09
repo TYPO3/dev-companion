@@ -50,8 +50,8 @@ sentences pass, and it read no file in `src/` at all.
   the line stands moves the count and not the result: 216 such comments run past
   four lines, 205 past eight, 172 past ten.
 - It reports and does not fail. A long comment that names an entry can be the
-  right comment; it may rest on that decision while it explains something else.
-  Only somebody who reads the block can tell the two apart.
+  right comment; it may depend on that decision while it explains something
+  else. Only somebody who reads the block can tell the two apart.
 - Rejected: a failure on the 240 comments the report finds today. That is a
   sweep in which somebody reads each one, and it sits in the queue as one.
 - Rejected: a ceiling on the comment share per file. `Tool/` sits at 22.5%

@@ -83,7 +83,7 @@ next caller needs is the order, and a path does not give one.
 
 The two entries are still unwritten and nothing asks for them again.
 `knowledge/catalog/reference/entries.json` lists the same seven, and the probe
-this entry rests on returns the same numbers on 2026-08-23. "frontend middleware
+this entry uses returns the same numbers on 2026-08-23. "frontend middleware
 order per major, what each stage has assembled" reaches
 `routing-request-handling` at `appliesTo(10) + text(146)`, alone.
 

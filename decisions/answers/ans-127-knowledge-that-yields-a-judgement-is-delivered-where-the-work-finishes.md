@@ -60,7 +60,7 @@ step.
 
 - That one session that read its own transcript is evidence about more than that
   session. It measured rather than recalled, and it corrected itself once in the
-  same debrief, which is what the evidence rests on.
+  same debrief, which is what the evidence depends on.
 - That a session reads a skill at the step it names. The same session skipped
   two crossings written as steps, so this is the assumption most at risk.
 

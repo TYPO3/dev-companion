@@ -24,7 +24,7 @@ is the only place that can state the range.
 
 ## Evidence
 
-- `D-VER-002` rests on two properties. A caller reads the corpus whole rather
+- `D-VER-002` depends on two properties. A caller reads the corpus whole rather
   than filters it, and the same statements have a bound where a caller acts on
   them. A shipped file has neither. The document is where the caller acts, and
   no hint has the file for the range to sit on.

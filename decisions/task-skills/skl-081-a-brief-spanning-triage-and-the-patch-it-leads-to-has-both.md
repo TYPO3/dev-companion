@@ -102,7 +102,7 @@ items, the commit message among them.
 - A feedback reports the triage half as noise: a caller with the issue already
   in hand, sent to establish what it still claims anyway.
 - A brief of this shape opens nothing once both names arrive. Then no answer is
-  what the choice rests on, and it is `D-SKL-033`'s count.
+  what the choice depends on, and it is `D-SKL-033`'s count.
 - A brief that files reaches the triage skill through one of the three needles
   added below. `write a new forge issue` is the shape that comes closest and
   does not, measured on the corpus in the section under this one.

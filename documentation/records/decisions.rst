@@ -3,21 +3,23 @@
 What a decision is
 ==================
 
-This page covers what an entry in ``decisions/`` is, what checks it, and what its state means. :doc:`writing-a-decision` says where an entry goes and how to write
-it.
+This page covers what an entry in ``decisions/`` is, what checks it, and what
+its state means. :doc:`writing-a-decision` says where an entry goes and how to
+write it.
 
-A commit message says what changed and why. It cannot record the part that may not survive. That part is the assumption the change rests on, the evidence at hand
-at the time, and what would show the decision wrong.
+A commit message says what changed and why. It cannot record the part that may
+not survive. That part is the assumption the change depends on, the evidence at
+hand at the time, and what would show the decision wrong.
 
 One entry is one decision worth a second look. A change nobody would need to
 reconsider gets no entry. The commit that implements an entry writes it. Nothing
 here is a proposal stage: by the time a decision exists, the change it describes
 is in the code.
 
-An entry backs what rests on it. What must be true from now on is a requirement,
-and the requirement names the decisions it rests on in its own ``restsOn:``. So
-a reader finds a revoked decision from the requirement on top of it, see
-:doc:`what a requirement is <requirements>`.
+An entry backs what depends on it. What must be true from now on is a
+requirement, and the requirement names the decisions it depends on in its own
+``restsOn:``. So a reader finds a revoked decision from the requirement on top
+of it, see :doc:`what a requirement is <requirements>`.
 
 A feedback is one occasion on which a decision gets made. It is not the purpose
 of this directory. A reader reads the entry long after that question had its
@@ -27,9 +29,10 @@ question somebody had to answer.
 What checks an entry
 --------------------
 
-A test checks an entry, where a test can. The test declares the id it checks with
-``#[Decision]``, and ``coveredBy`` comes from that. A failed run names the entry the test checked. So a session that changes the behaviour arrives at what rested on
-it.
+A test checks an entry, where a test can. The test declares the id it checks
+with ``#[Decision]``, and ``coveredBy`` comes from that. A failed run names the
+entry the test checked. So a session that changes the behaviour arrives at the
+entry that depends on it.
 
 Most entries are about process, and nothing runs over them.
 ``bin/cli decisions:check`` reads out the entries that point at this

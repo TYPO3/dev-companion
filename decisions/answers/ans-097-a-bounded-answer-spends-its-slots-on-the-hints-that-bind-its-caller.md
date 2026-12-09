@@ -101,3 +101,10 @@ above it do not, because both turn on a later caller's report.
 What the tier demotes is what the notice above a block has something to say
 about, so the order and the notice answer one question. The rule that nothing
 tells the two outside-core scopes apart is true for both.
+
+## Since then
+
+On 2026-12-09 a core rework reported `omittedHints` as a strength. It named
+`backport-syntax-floor`, and that hint caught `new X(...)->method()` in added
+test lines. PHP 8.2 on 14.3 cannot parse it, and every suite on `main` was
+green. A hint the bound left out still reached the session by its id.

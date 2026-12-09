@@ -94,3 +94,9 @@ the fence. So the maintainer chose the filled example on 2026-11-06, and each
 runs cited line numbers out of one output of several files. So a sixth rule ties
 a `<path>:<line>` to a read of that one file. `skills/base.md` says to read each
 file with a call of its own.
+
+## Since then
+
+On 2026-12-09 a core review of change 98395 reported the skeleton as long for an
+answer in a chat. It named no heading it missed or invented. So no **Wrong if**
+above applies, and the length is the cost of a report two readers compare.

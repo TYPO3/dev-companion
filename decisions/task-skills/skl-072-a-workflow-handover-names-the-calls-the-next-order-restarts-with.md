@@ -143,3 +143,11 @@ gate `D-SKL-049` waits on, which the maintainer answered on 2026-10-21 with the
 and the patch skill before it asks for the push. Refused: an id one call hands
 out and another demands, and a question in the commit message guide. Both need
 state between calls, which this server does not keep (`D-DIS-011`).
+
+## Since then
+
+On 2026-12-09 the user asked a session to review change 98395 and finish it
+([`feedback/2026-12-09-103259`](../../feedback/2026-12-09-103259-what-worked-review-to-rework-hand-off-backport.md)).
+`typo3-core-patch-review` said that "finish it" ends the review. The session
+switched to `typo3-core-patch-development` and asked the scope question first.
+That is the crossing this entry describes, reported as a strength.

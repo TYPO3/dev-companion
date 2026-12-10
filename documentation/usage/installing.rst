@@ -132,6 +132,81 @@ Three points follow from the rules of the client:
   without them called no tool of this server at all. So for Codex, use
   ``install``.
 
+As a static binary
+------------------
+
+A static binary needs no PHP and no Composer on your machine. Use it where PHP
+runs only in a container, and the host has none.
+
+Download the file for your platform from the release page of the repository.
+Then make it executable and run ``install`` in the project:
+
+.. code-block:: bash
+
+    chmod +x typo3-dev-companion-linux-x86_64
+    cd /path/to/your/project
+    /absolute/path/to/typo3-dev-companion-linux-x86_64 install
+
+``install`` writes the binary as the command of the entry, with no ``php`` in
+front of it. The binary contains the knowledge and the task skills of its
+release. So update it by a new download, not by ``git pull``.
+
+The server cannot start the console of an installation with the PHP inside the
+binary. For a DDEV project it uses ``ddev exec``, and the answer comes from the
+installation itself. Without DDEV it looks for a ``php`` on the ``PATH``.
+
+Where there is neither, the server reads the package files instead. The answer
+names that source in its ``answeredBy`` field. A registry that only the installation
+can build is then missing from the answer.
+
+``bin/cli binary:build`` makes the binary. It needs `static-php-cli
+<https://github.com/crazywhalecc/static-php-cli>`_ and Composer. Without
+``--spc`` it stops at a phar, which ``php`` runs.
+
+PHP in a plain container
+------------------------
+
+A project that runs PHP in a container without DDEV needs one setting. The
+setting is ``TYPO3_DEV_COMPANION_CONSOLE``, the command that runs the console of
+the installation. It works with the PHP server and with the static binary,
+because the server runs that command and no PHP of its own.
+
+Put it in the ``env`` of the project's entry. The entry then belongs to that
+project, and no other project sees it:
+
+.. code-block:: json
+
+    {
+      "mcpServers": {
+        "typo3-dev-companion": {
+          "type": "stdio",
+          "command": "/absolute/path/to/typo3-dev-companion-linux-x86_64",
+          "args": [],
+          "env": {
+            "TYPO3_DEV_COMPANION_CONSOLE": "docker compose exec web vendor/bin/typo3"
+          }
+        }
+      }
+    }
+
+The server starts the command in the project root. It replaces the last word
+``typo3`` with ``php`` to run its probe, so the same container answers both.
+Three conditions follow from that:
+
+* The compose file is in the project root.
+* The working directory of the service is the project root in the container.
+  The server passes the console and the autoloader as paths relative to it. With
+  another working directory, the command finds no console and the server reads
+  the package files instead.
+* The last word of the command contains ``typo3``.
+
+A check on 2026-12-08 used a compose service with TYPO3 14.3 and no ``php`` and
+no DDEV on the host. With the setting, ``typo3_icon_lookup`` named the
+installation in ``answeredBy``. Without it, the same call named the package
+files. A working directory other than the project root gave the package files.
+:doc:`../server/asking-the-installation` says how the server asks the
+installation.
+
 As a dependency
 ---------------
 

@@ -15,6 +15,12 @@ final class Paths
         return dirname(__DIR__);
     }
 
+    /** Whether this runs as the static binary, which is the server and no PHP to run anything else with. */
+    public static function isStaticBinary(): bool
+    {
+        return PHP_SAPI === 'micro';
+    }
+
     public static function knowledge(): string
     {
         return self::root() . '/knowledge';

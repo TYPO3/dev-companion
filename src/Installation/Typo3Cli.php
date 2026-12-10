@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace TYPO3\DevCompanion\Installation;
 
+use TYPO3\DevCompanion\Paths;
 use TYPO3\DevCompanion\Process\CommandRunner;
 use TYPO3\DevCompanion\Process\SystemRunner;
 
@@ -883,7 +884,8 @@ final class Typo3Cli
     /** @return array<int, string> */
     private static function interpreterCandidates(?string $required): array
     {
-        $candidates = [PHP_BINARY];
+        // A static binary runs its embedded server for any argument, so it cannot run `-r`.
+        $candidates = Paths::isStaticBinary() ? array_filter([self::locateBinary('php')]) : [PHP_BINARY];
 
         // A machine that has several interpreters names them by version.
         if ($required !== null && preg_match('/^(\d+)\.(\d+)/', $required, $matches) === 1) {

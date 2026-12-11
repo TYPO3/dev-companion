@@ -67,7 +67,9 @@ a rule stops the work, follow "When a rule stops the work".
 
 4. Call `typo3_task_guide` with the paths the change touches. Step 3 of the base
    order asks for it in every task. Only the answer of step 2 names those paths,
-   so make this call after it and before the fetch.
+   so make this call after it and before the fetch. This call is required, also
+   where the work ends before a test. The brief names the checks and the hints
+   for those paths, and a report without them misses what they say.
 
 A change can be part of a chain: several changes that build on each other. If
 the answer of step 2 has a `chain` with more than one open link, read
@@ -271,7 +273,7 @@ kept it. Where you rebased, say that you deleted the branch. "Restored" without
 these details is a claim, not a result.
 
 Close the answer with the steps of the base order you skipped. Write one line
-each: `Not reached: {step} — {why}`.
+each: `Not reached: {step} — {why}`. `typo3_task_guide` is never one of them.
 
 ## Option 4: add your own work to the patch set
 

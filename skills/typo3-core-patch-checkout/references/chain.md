@@ -24,7 +24,10 @@ Take six things from it:
 
 - **The move goes link by link.** One change is `git cherry-pick FETCH_HEAD`.
   A chain is one `git cherry-pick {commit}` per open link, the lowest first.
-  Each link's `commit` gives it. Name the branch `review/{change number}` after
+  Take each link's `currentCommit`, which is the revision under review. Where
+  it differs from `commit`, the chain holds an older patch set of that link.
+  Name in the report each link you moved at a newer patch set than the chain
+  holds. Name the branch `review/{change number}` after
   the **tip** change. That is the one the request named.
 
 - **A later amend takes two steps.** You cannot amend a fix that belongs to a

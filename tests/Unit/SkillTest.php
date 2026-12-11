@@ -2167,6 +2167,24 @@ final class SkillTest extends TestCase
         self::assertStringNotContainsString('So no suite runs in it until you install them there.', $skill);
     }
 
+    /**
+     * In the interactive round of 2026-12-11 after `D-DIS-042`, SKILL-13
+     * listed `typo3_task_guide` as "Not reached" because no test ran, and
+     * SKILL-16 reviewed from its own reading without the review skill
+     * (`D-SKL-124`).
+     */
+    #[Decision('D-SKL-124')]
+    #[Test]
+    public function aCorePatchTaskCallsTheGuideAndLoadsTheReviewSkill(): void
+    {
+        $flat = static fn(string $path): string => (string) preg_replace('/\s+/', ' ', (string) file_get_contents(Paths::root() . $path));
+        $checkout = $flat('/skills/typo3-core-patch-checkout/SKILL.md');
+        self::assertStringContainsString('This call is required, also where the work ends before a test.', $checkout);
+        self::assertStringContainsString('`typo3_task_guide` is never one of them.', $checkout);
+        self::assertStringContainsString('Take each link\'s `currentCommit`, which is the revision under review.', $flat('/skills/typo3-core-patch-checkout/references/chain.md'));
+        self::assertStringContainsString('**Load `typo3-core-patch-review` for it**', $flat('/skills/typo3-core-patch-development/SKILL.md'));
+    }
+
     /** SKILL-16 passed `changeType`, which the skills asked for and the tool refuses. */
     #[Decision('D-SKL-120')]
     #[Test]

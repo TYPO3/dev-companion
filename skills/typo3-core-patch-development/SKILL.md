@@ -171,7 +171,9 @@ Do steps 1 and 2 of the section above first. Then:
    [references/foreign-change.md](references/foreign-change.md).
 
 Then continue at "Verify with the project's own commands", and invoke the review
-on the final diff.
+on the final diff. **Load `typo3-core-patch-review` for it**, also where the task
+asks for a review in its own words. A review from your own reading is not that
+review, and its report has none of the review skill's surfaces.
 
 ## Decide what kind of change this is
 

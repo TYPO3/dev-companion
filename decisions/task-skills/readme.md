@@ -24,6 +24,7 @@ one is added.
 - [`D-SKL-121`][D-SKL-121] — A skill writes its placeholders in braces · 2026-12-11
 - [`D-SKL-122`][D-SKL-122] — A chain that stops partway keeps the links that applied · 2026-12-11
 - [`D-SKL-123`][D-SKL-123] — A checkout says the suites run against the built output · 2026-12-11
+- [`D-SKL-124`][D-SKL-124] — A core patch task calls the guide and loads the review skill · 2026-12-11
 - [`D-SKL-116`][D-SKL-116] — A surface the checkout ships nothing for needs no lookup · 2026-12-10
 - [`D-SKL-117`][D-SKL-117] — A finding without a returned rule says so · 2026-12-10
 - [`D-SKL-118`][D-SKL-118] — A patch under review starts from the change · 2026-12-10
@@ -154,6 +155,7 @@ one is added.
 [D-SKL-121]: skl-121-a-skill-writes-its-placeholders-in-braces.md
 [D-SKL-122]: skl-122-a-chain-that-stops-partway-keeps-the-links-that-applied.md
 [D-SKL-123]: skl-123-a-checkout-says-the-suites-run-against-the-built-output.md
+[D-SKL-124]: skl-124-a-core-patch-task-calls-the-guide-and-loads-the-review-skill.md
 [D-SKL-116]: skl-116-a-surface-the-checkout-ships-nothing-for-needs-no-lookup.md
 [D-SKL-117]: skl-117-a-finding-without-a-returned-rule-says-so.md
 [D-SKL-118]: skl-118-a-patch-under-review-starts-from-the-change.md

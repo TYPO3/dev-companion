@@ -1010,6 +1010,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-GUI-048`][D-GUI-048] — An issue says why something has to change, never how · 2026-12-16
 - [`D-GUI-049`][D-GUI-049] — A commit message stays true to its commit · 2026-12-16
 - [`D-GUI-039`][D-GUI-039] — A brief outside the core quotes no hint for the core · 2026-12-10
+- [`D-GUI-040`][D-GUI-040] — A brief that changes nothing leaves the checklist of a weak match out · 2026-12-10
 - [`D-GUI-038`][D-GUI-038] — An issue draft warns on a step that opens a backend route by URL · 2026-12-09
 - [`D-GUI-037`][D-GUI-037] — A core body names no path, and the check says so · 2026-11-24
 - [`D-GUI-035`][D-GUI-035] — A brief opens on the hint its confirmed intent names first · 2026-10-28
@@ -1052,6 +1053,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-GUI-048]: guides/gui-048-an-issue-says-why-something-has-to-change-never-how.md
 [D-GUI-049]: guides/gui-049-a-commit-message-stays-true-to-its-commit.md
 [D-GUI-039]: guides/gui-039-a-brief-outside-the-core-quotes-no-hint-for-the-core.md
+[D-GUI-040]: guides/gui-040-a-brief-that-changes-nothing-leaves-the-checklist-of-a-weak-match-out.md
 [D-GUI-038]: guides/gui-038-an-issue-draft-warns-on-a-step-that-opens-a-backend-route-by-url.md
 [D-GUI-037]: guides/gui-037-a-core-body-names-no-path-and-the-check-says-so.md
 [D-GUI-035]: guides/gui-035-a-brief-opens-on-the-hint-its-confirmed-intent-names-first.md

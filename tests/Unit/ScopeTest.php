@@ -56,6 +56,23 @@ final class ScopeTest extends TestCase
         self::assertFalse(Scope::from($systemExtension->data['scope'])->isOutsideTheCore());
     }
 
+    #[Decision('D-GUI-040')]
+    #[Test]
+    public function aBriefThatChangesNothingLeavesTheChecklistOfAWeakMatchOut(): void
+    {
+        $brief = Registry::call('typo3_task_guide', [
+            'task' => 'Audit a project with a local sitepackage and a site set for conformance; review only',
+            'changeType' => 'audit',
+            'repository' => 'project',
+            'targetVersion' => '14',
+        ])->data;
+
+        self::assertContains('weak', array_column($brief['intents'], 'confidence'));
+        foreach ($brief['checklist'] as $item) {
+            self::assertStringStartsNotWith('Only if', $item);
+        }
+    }
+
     #[Decision('D-GUI-039')]
     #[Test]
     public function aBriefOutsideTheCoreQuotesNoHintForTheCore(): void

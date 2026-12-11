@@ -761,9 +761,14 @@ final class TaskGuide extends ReadOnlyTool
                 $confirmed
             ));
         }
+        // A review, a triage and a diagnosis read and write nothing. The items
+        // of a weak match are steps to build something, and three sessions
+        // read eighteen of them in one audit brief (`D-GUI-040`).
+        $weakItemsLeftOut = $reviews || $triages || $diagnoses;
         foreach ($conditional as $intent) {
-            $lines[] = 'Possibly also: ' . $intent['title'] . ', ' . $intent['condition']
-                . '. Its checklist items are marked as conditional below and its checks are listed separately.';
+            $lines[] = 'Possibly also: ' . $intent['title'] . ', ' . $intent['condition'] . '. ' . ($weakItemsLeftOut
+                ? 'Its checklist is left out, because this work changes nothing. Call typo3_task_guide again if the work turns into it.'
+                : 'Its checklist items are marked as conditional below and its checks are listed separately.');
         }
         // Above the payload rather than under it. A caller in the wrong
         // workflow is in it for the whole answer, and the line is worth nothing
@@ -1035,7 +1040,7 @@ final class TaskGuide extends ReadOnlyTool
                 }
             }
         }
-        foreach ($conditional as $intent) {
+        foreach ($weakItemsLeftOut ? [] : $conditional as $intent) {
             foreach ($intent['checklist'] as $entry) {
                 if (!in_array($entry, $checklist, true)) {
                     $checklist[] = ucfirst((string) $intent['condition']) . ': ' . lcfirst((string) $entry);

@@ -21,6 +21,7 @@ use TYPO3\DevCompanion\Result\Schema;
 use TYPO3\DevCompanion\Result\ToolResult;
 use TYPO3\DevCompanion\Result\VersionScope;
 use TYPO3\DevCompanion\Sdk\ResourceHandler;
+use TYPO3\DevCompanion\Search\Text;
 use TYPO3\DevCompanion\Server\ExcludedTools;
 use TYPO3\DevCompanion\Server\Installer;
 
@@ -288,6 +289,22 @@ final class TaskGuide extends ReadOnlyTool
      * author. "And fix it" is the caller's own word on what they will do.
      */
     private const PATCH = 'patch';
+
+    /**
+     * The intents that build one kind of thing. In a review of code that names
+     * no change, the word for one of them is a subject (`D-GUI-043`).
+     */
+    private const BUILDS = [
+        'backend-module', 'backend-ui', 'icons', 'labels', 'content-element', 'tca-field', 'sitepackage',
+        'site-setting', 'site-language', 'event-listener', 'asset-build', 'distribution-content', 'content-relaunch',
+    ];
+
+    /** The condition of a build intent a review demoted. */
+    private const BUILD_IN_A_REVIEW = 'Only where the review turns into building this. Here the word names a '
+        . 'subject to look at.';
+
+    /** Words that name a change under review rather than a body of code. */
+    private const CHANGE_WORDS = ['patch', 'pull request', 'merge request', 'diff', 'commit', 'gerrit', 'branch'];
 
     /**
      * The intent a stated change type names, where it names one.
@@ -598,6 +615,20 @@ final class TaskGuide extends ReadOnlyTool
         // The three that judge code rather than boot it. Their hints are a map
         // of what to look at, not rules a change has to meet (`D-GUI-041`).
         $judges = $reviews || $triages || $diagnoses;
+        // In a review of code that names no change under review, a word for
+        // something one builds names a subject to look at, not work to do. A
+        // security audit listed "ViewHelpers, TypoScript, TCA" and got six
+        // checklist items about adding a field (`D-GUI-043`).
+        if ($reviews && !self::namesAChange($task, $confirmedIds)) {
+            $intents = array_map(
+                static fn(array $intent): array => in_array($intent['id'], self::BUILDS, true) && !in_array($intent['id'], $statedIntents, true)
+                    ? [...$intent, 'confidence' => 'weak', 'condition' => self::BUILD_IN_A_REVIEW]
+                    : $intent,
+                $intents,
+            );
+            $confirmed = TaskIntents::confirmed($intents);
+            $confirmedIds = array_column($confirmed, 'id');
+        }
         // Both halves recognized, which is what makes the two names an order
         // rather than a choice between them.
         $spansBoth = $writes && array_intersect(
@@ -1516,5 +1547,26 @@ final class TaskGuide extends ReadOnlyTool
         }
 
         return array_values($suggestions);
+    }
+
+    /**
+     * Whether the task names a change under review, by its words or by the
+     * intent that checks one out or reviews one.
+     *
+     * @param array<int, string> $confirmedIds
+     */
+    private static function namesAChange(string $task, array $confirmedIds): bool
+    {
+        if (array_intersect(['patch-review', 'patch-checkout', self::PATCH], $confirmedIds) !== []) {
+            return true;
+        }
+        $text = mb_strtolower($task);
+        foreach (self::CHANGE_WORDS as $word) {
+            if (Text::containsWord($text, $word)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

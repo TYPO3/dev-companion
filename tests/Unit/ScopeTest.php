@@ -57,6 +57,29 @@ final class ScopeTest extends TestCase
         self::assertFalse(Scope::from($systemExtension->data['scope'])->isOutsideTheCore());
     }
 
+    #[Decision('D-GUI-043')]
+    #[Test]
+    public function aReviewThatNamesNoChangeReadsABuildWordAsASubject(): void
+    {
+        $audit = Registry::call('typo3_task_guide', [
+            'task' => 'Security audit of an extension: XSS, file access, ViewHelpers, TypoScript, TCA',
+            'changeType' => 'audit',
+            'repository' => 'extension',
+            'targetVersion' => '14',
+        ])->data;
+        $patch = Registry::call('typo3_task_guide', [
+            'task' => 'Review the pull request that adds a TCA field to the news table',
+            'changeType' => 'audit',
+            'repository' => 'extension',
+            'targetVersion' => '14',
+        ])->data;
+        $confidence = static fn(array $brief): array => array_column($brief['intents'], 'confidence', 'id');
+
+        self::assertSame('weak', $confidence($audit)['tca-field'] ?? null);
+        self::assertSame([], array_column(array_filter($audit['omittedHints'], static fn(array $hint): bool => $hint['owed']), 'id'));
+        self::assertSame('strong', $confidence($patch)['tca-field'] ?? null, 'a change under review may build it');
+    }
+
     #[Decision('D-GUI-042')]
     #[Test]
     public function aReviewOwesOnlyTheHintsAPathOrAConfirmedIntentReached(): void

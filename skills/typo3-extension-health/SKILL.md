@@ -201,7 +201,8 @@ two audits compare section by section.
 
 - **An assessed row cites the lookup its entry names.** A surface you read and
   never asked about is unassessed. The reading alone cannot say whether it is
-  right.
+  right. A surface the checkout ships nothing for is not applicable, and it
+  needs no lookup. The file listing that shows it is enough.
 
 - Unassessed and not requested both mean that you established nothing there, and
   they are not the same thing. Unassessed is a gap of this review. Not requested

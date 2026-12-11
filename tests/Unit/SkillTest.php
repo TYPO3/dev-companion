@@ -4832,6 +4832,7 @@ final class SkillTest extends TestCase
 
     #[Requirement('R-SKL-004')]
     #[Decision('D-SKL-103')]
+    #[Decision('D-SKL-116')]
     #[Test]
     public function theBaseIsEstablishedBeforeTheCheckoutIsOpened(): void
     {
@@ -4872,6 +4873,17 @@ final class SkillTest extends TestCase
         // A field the session reads is not a step it takes, so the report contains
         // the lookup: a run judged three surfaces it never asked.
         self::assertStringContainsString('**An assessed row cites the lookup its entry names.**', self::flat($skill));
+        // And a surface with no files costs no lookup. An audit of a package
+        // without templates, labels or tests fetched 29 hints to cite them,
+        // and used about nine (`D-SKL-116`).
+        self::assertStringContainsString(
+            'A surface the checkout ships nothing for is not applicable, and it needs no lookup.',
+            self::flat($skill),
+        );
+        self::assertStringContainsString(
+            'A surface the checkout ships nothing for is `not applicable`. Its row cites the listing that shows it, and it needs no lookup.',
+            self::flat((string) file_get_contents(Paths::root() . '/skills/typo3-extension-health/references/report.md')),
+        );
         self::assertStringContainsString(
             'An `assessed` row cites in **Backed by** the lookup its surface entry names, as the trace records it. A surface whose lookup the trace lacks is `unassessed`, whatever you read.',
             self::flat((string) file_get_contents(

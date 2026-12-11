@@ -185,7 +185,9 @@ final class TaskGuide extends ReadOnlyTool
         . 'and a surface without it is unassessed:';
 
     /** The call one surface entry needs, its task item's second half. */
-    private const SURFACE_LOOKUP = 'typo3_hint_lookup with the paths the checkout has for %s, or with ids %s where it has none';
+    private const SURFACE_LOOKUP = 'typo3_hint_lookup with the paths the checkout has for %s, or with ids %s where '
+        . 'its files have no path to name. They are about: %s. Where the checkout ships nothing for it, the surface '
+        . 'is not applicable and needs no lookup';
 
     /** The call one omitted hint needs. */
     private const OMITTED_LOOKUP = 'typo3_hint_lookup with id "%s"';
@@ -584,10 +586,17 @@ final class TaskGuide extends ReadOnlyTool
                 if ($intent['id'] === self::AUDIT) {
                     $surfaces = array_map(static fn(array $surface): array => [
                         ...$surface,
+                        // With the titles, so a session can tell a surface it
+                        // has no files for before it fetches the hints. One
+                        // fetched 29 by id and used about nine (`D-SKL-116`).
                         'lookup' => sprintf(
                             self::SURFACE_LOOKUP,
                             $surface['surface'],
                             json_encode($surface['hints'], JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR),
+                            implode('; ', array_map(
+                                static fn(string $id): string => $id . ' ' . (string) (Hints::byId($id)['title'] ?? ''),
+                                $surface['hints'],
+                            )),
                         ),
                     ], $intent['surfaces']);
                 }

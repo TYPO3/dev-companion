@@ -7955,7 +7955,11 @@ final class HintsTest extends TestCase
                 // The call stands on the entry, so the task item made from it
                 // names the call. A run made the items and asked two of eight.
                 self::assertStringContainsString('"' . $id . '"', $surface['lookup'], $surface['surface']);
+                // And what it is about, so a surface without files is passed
+                // over before its hints are fetched (`D-SKL-116`).
+                self::assertStringContainsString($id . ' ' . Hints::byId($id)['title'], $surface['lookup']);
             }
+            self::assertStringContainsString('the surface is not applicable and needs no lookup', $surface['lookup']);
             self::assertStringStartsWith('typo3_hint_lookup ', $surface['lookup']);
             self::assertStringContainsString($surface['surface'] . ' — ' . $surface['lookup'], $review->text);
         }

@@ -19,6 +19,9 @@ with the same line of another audit. The form has these rules:
 - An `assessed` row cites in **Backed by** the lookup its surface entry names,
   as the trace records it. A surface whose lookup the trace lacks is
   `unassessed`, whatever you read.
+- A surface the checkout ships nothing for is `not applicable`. Its row cites
+  the listing that shows it, and it needs no lookup. Fetch a surface's hints
+  only where it has files to judge.
 - A **Rule** line ends on the call that returned the rule, as the trace records
   it. That is the tool and the id or query it took. A rule from the brief names
   `typo3_task_guide`, and a rule you read in the code names its `<path>:<line>`.

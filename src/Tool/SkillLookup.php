@@ -31,9 +31,9 @@ final class SkillLookup extends ReadOnlyTool
         . 'Every tool a step names that is not in your tool list reads an installation. The step says beside it '
         . 'which file in the checkout gives the same fact. Mark each declared command check, '
         . 'change or unknown yourself, from what it runs. The order continues at typo3_task_guide. Pass repository '
-        . 'and targetVersion there, also where a step says to leave targetVersion out: this server cannot read which '
-        . 'majors the package declares. Where the package declares several, pass the one the task is for and name '
-        . 'it in the report.';
+        . 'there, and as targetVersion the typo3/cms-core constraint from composer.json as written, also where a '
+        . 'step says to leave targetVersion out: this server cannot read which majors the package declares. Pass a '
+        . 'single version only for a task about one major.';
 
     public static function name(): string
     {

@@ -14,6 +14,7 @@ use TYPO3\DevCompanion\Knowledge\Scope;
 use TYPO3\DevCompanion\Knowledge\TaskIntents;
 use TYPO3\DevCompanion\Knowledge\Versions;
 use TYPO3\DevCompanion\Paths;
+use TYPO3\DevCompanion\Result\VersionScope;
 use TYPO3\DevCompanion\Tests\Support\Decision;
 use TYPO3\DevCompanion\Tests\Support\Requirement;
 use TYPO3\DevCompanion\Tests\Support\TemporaryInstallation;
@@ -373,6 +374,37 @@ final class VersionsTest extends TestCase
         self::assertSame(14, $result->data['targetVersion']);
         self::assertStringContainsString('TYPO3 v13 and v14 at once', $result->text);
         self::assertStringContainsString('^13.4 || ^14.3', $result->text);
+    }
+
+    #[Decision('D-VER-010')]
+    #[Test]
+    public function aStatedConstraintIsAnsweredForEveryMajorItAdmits(): void
+    {
+        // A hosted server reads no composer.json. The session on a package
+        // declaring `^14.3 || 15.*.*@dev` passed 14.3 and lost v15 unseen.
+        Instance::discoverFrom(null);
+
+        self::assertSame([14, 15], Versions::targets('^14.3 || 15.*.*@dev'));
+        self::assertSame(15, Versions::target('^14.3 || 15.*.*@dev'));
+        self::assertSame([14], Versions::targets('14.3'), 'a version still names one major');
+
+        $brief = Registry::call('typo3_task_guide', [
+            'task' => 'Security review of an extension, review only',
+            'changeType' => 'audit',
+            'repository' => 'extension',
+            'targetVersion' => '^14.3 || 15.*.*@dev',
+        ]);
+        self::assertSame([14, 15], $brief->data['targetVersions']);
+        self::assertStringContainsString('Answered for TYPO3 v14 and v15 at once', $brief->text);
+        self::assertStringContainsString('"^14.3 || 15.*.*@dev"', $brief->text);
+
+        $narrowed = Registry::call('typo3_task_guide', [
+            'task' => 'Security review of an extension, review only',
+            'changeType' => 'audit',
+            'repository' => 'extension',
+            'targetVersion' => '14.3',
+        ]);
+        self::assertStringContainsString(sprintf(VersionScope::ONE_MAJOR_UNREAD, 14), $narrowed->text);
     }
 
     #[Requirement('R-DIS-016')]

@@ -46,7 +46,9 @@ Takes
     # The answer leaves out a section bound to another major. Defaults to every
     # major this repository declares typo3/cms-core for, or to the installation this
     # server started in. Where there is neither, every section comes back with the
-    # range it is true for. Ignored for documentId, which returns the document as
+    # range it is true for. Or pass the typo3/cms-core constraint of the package's
+    # composer.json as written, for example "^13.4 || ^14.3", to be answered for
+    # every major it admits. Ignored for documentId, which returns the document as
     # written.
     targetVersion: string  # optional
 

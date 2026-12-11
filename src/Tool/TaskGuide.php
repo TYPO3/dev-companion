@@ -431,7 +431,7 @@ final class TaskGuide extends ReadOnlyTool
                 'task' => ['type' => 'string', 'minLength' => 1, 'description' => 'Short description of the TYPO3 core task, in English.'],
                 'paths' => ['type' => 'array', 'items' => ['type' => 'string'], 'default' => [], 'description' => 'The files the task is about, as they are in the repository they belong to. Pass them where the work touches more than one place. The answer places each on its own, so a core path and an extension path in one call get two verdicts. An extension key counts as a path. A subsystem with no path to name belongs in task, because the answer reads every entry here as a file.'],
                 'repository' => ['type' => 'string', 'enum' => ['core', 'project', 'extension'], 'description' => 'The kind of repository the work is in: the TYPO3 core, the site repository around an installation, or a package. Pass it where the call names no path yet. A path and the repository this server started in decide before it. Without any of the three, the answer is the one for the core.'],
-                'targetVersion' => ['type' => 'string', 'description' => 'The TYPO3 version this task is for, for example "13.4" or "14". The answer leaves out conventions that are not true there, those the repository needs for another major it declares included. Defaults to every major this repository declares typo3/cms-core for, or to the installation this server started in where there is no declaration.'],
+                'targetVersion' => ['type' => 'string', 'description' => 'The TYPO3 version this task is for, for example "13.4" or "14". The answer leaves out conventions that are not true there, those the repository needs for another major it declares included. Defaults to every major this repository declares typo3/cms-core for, or to the installation this server started in where there is no declaration. Or pass the typo3/cms-core constraint of the package\'s composer.json as written, for example "^13.4 || ^14.3", to be answered for every major it admits.'],
                 'changeType' => ['type' => 'string', 'enum' => ['bugfix', 'feature', 'cleanup', 'test', 'documentation', 'deprecation', self::AUDIT, self::TRIAGE, self::OPERATIONS, self::DIAGNOSIS, 'unknown'], 'default' => 'unknown', 'description' => 'What kind of change the task is. Four of them write no file and get a brief of their own instead of the steps a patch needs. audit asks for what a review of a body of code needs. triage asks for what a decision on an open bug report needs. That is whether it still happens, what a previous attempt cost, and what a maintainer needs before it can move. operations asks for what a run of an installation needs. That is the boot of the environment a repository declares, the import of its data and the build of its assets. diagnosis asks for what the search for the cause of a reported defect needs, before anybody has agreed what to change. A review of a report against code, a review of a diff and the reason something is broken are three briefs and not one. A task that describes any of the four gets that shape without the type stated.'],
             ],
             'required' => ['task'],
@@ -752,8 +752,11 @@ final class TaskGuide extends ReadOnlyTool
         // and a line about it is noise. It speaks for the repository that
         // serves several majors. Whether the answer is true for all of them, or
         // narrows to one because the caller stated it.
-        if (count($targets) > 1 || VersionScope::severalDeclared() !== []) {
-            $lines[] = VersionScope::line($targets);
+        // And for the caller that stated one major to a server that read no
+        // checkout, which is the one case where nothing else says what the
+        // narrowed answer left out.
+        if (count($targets) > 1 || VersionScope::severalDeclared() !== [] || ($stated !== null && Instance::describe() === null)) {
+            $lines[] = VersionScope::line($targets, $stated);
         }
         if ($confirmed !== []) {
             $lines[] = 'Recognized as: ' . implode(', ', array_map(

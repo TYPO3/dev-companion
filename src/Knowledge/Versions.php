@@ -109,9 +109,33 @@ final class Versions
      */
     public static function target(?string $stated = null): ?int
     {
-        $major = self::major($stated);
+        $admitted = self::stated($stated);
+        if ($admitted !== null) {
+            return $admitted === [] ? null : max($admitted);
+        }
 
-        return $major ?? Instance::typo3Major();
+        return self::major($stated) ?? Instance::typo3Major();
+    }
+
+    /**
+     * The covered majors a stated Composer constraint admits, or null where the
+     * caller stated a version or nothing.
+     *
+     * A server that reads no checkout cannot see the declaration, so the caller
+     * passes it as written: `^14.3 || 15.*.*@dev`. A version names one major and
+     * a constraint names a range. Only the second contains an operator, a
+     * wildcard or an alternative.
+     *
+     * @return array<int, int>|null
+     */
+    public static function stated(?string $stated): ?array
+    {
+        $stated = trim((string) $stated);
+        if ($stated === '' || preg_match('/^v?\d+(\.\d+){0,2}$/', $stated) === 1) {
+            return null;
+        }
+
+        return self::declared($stated);
     }
 
     /**
@@ -128,14 +152,20 @@ final class Versions
      * deprecation.
      *
      * What the caller states still wins and stays a single major, because
-     * somebody who says "14" asks about 14. Only where the caller stated
-     * nothing does the declaration decide. Where there is no declaration this
+     * somebody who says "14" asks about 14. A constraint the caller states is
+     * the declaration itself, read by a server that has no checkout to read it
+     * from. Only where the caller stated nothing does the repository's own
+     * declaration decide. Where there is no declaration this
      * is the installed version, exactly as before.
      *
      * @return array<int, int>
      */
     public static function targets(?string $stated = null): array
     {
+        $admitted = self::stated($stated);
+        if ($admitted !== null && $admitted !== []) {
+            return $admitted;
+        }
         $major = self::major($stated);
         if ($major !== null) {
             return [$major];

@@ -72,6 +72,9 @@ final class SkillLookupTest extends TestCase
 
         self::assertSame('first', array_key_first($answer->data));
         self::assertStringContainsString('The order continues at typo3_task_guide', $answer->data['first']);
+        // The constraint, as the instructions ask (`D-VER-010`). A run read
+        // "pass the one the task is for" beside them as a contradiction.
+        self::assertStringContainsString('as targetVersion the typo3/cms-core constraint from composer.json as written', $answer->data['first']);
         self::assertStringStartsWith($answer->data['first'], $answer->text);
     }
 
@@ -106,7 +109,7 @@ final class SkillLookupTest extends TestCase
     {
         $instructions = Coverage::instructions('', true);
 
-        self::assertStringContainsString('call typo3_task_guide with the task, repository', $instructions);
+        self::assertStringContainsString('Call typo3_task_guide first, with the task, repository', $instructions);
         foreach (Skills::skills() as $skill) {
             self::assertStringContainsString(
                 "\n- " . substr($skill['id'], strlen('typo3-')) . ': ',

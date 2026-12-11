@@ -57,7 +57,9 @@ Takes
     # leaves out conventions that are not true there, those the repository needs for
     # another major it declares included. Defaults to every major this repository
     # declares typo3/cms-core for, or to the installation this server started in
-    # where there is no declaration.
+    # where there is no declaration. Or pass the typo3/cms-core constraint of the
+    # package's composer.json as written, for example "^13.4 || ^14.3", to be
+    # answered for every major it admits.
     targetVersion: string  # optional
     # One of: bugfix, feature, cleanup, test, documentation, deprecation, audit,
     # triage, operations, diagnosis, unknown. What kind of change the task is. Four

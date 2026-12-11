@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace TYPO3\DevCompanion\Result;
 
+use TYPO3\DevCompanion\Installation\Instance;
 use TYPO3\DevCompanion\Installation\Project;
 use TYPO3\DevCompanion\Knowledge\Versions;
 
@@ -16,6 +17,16 @@ use TYPO3\DevCompanion\Knowledge\Versions;
 final class VersionScope
 {
     /**
+     * Said where one major was stated and no checkout was read to say whether
+     * the package serves another. A session on a package that declares
+     * `^14.3 || 15.*.*@dev` passed 14.3 and read the narrowed brief as complete.
+     */
+    public const ONE_MAJOR_UNREAD = 'Answered for TYPO3 v%d alone, because targetVersion stated it. This server '
+        . 'reads no composer.json, so it cannot tell whether the package declares typo3/cms-core for another '
+        . 'major as well. Where it does, pass that constraint as written, for example "^13.4 || ^14.3", and the '
+        . 'answer keeps what is true on each of them.';
+
+    /**
      * The case worth a note is the one this said nothing about for a long time.
      * A repository that declares `^13.4 || ^14.3` gets both majors. A caller
      * that does not know this reads a statement labelled for one of them as the
@@ -26,15 +37,21 @@ final class VersionScope
      *
      * @param array<int, int> $targets
      */
-    public static function line(array $targets): string
+    public static function line(array $targets, ?string $stated = null): string
     {
         if ($targets === []) {
             return 'No target TYPO3 version was stated and none was found to read, so every statement comes back '
                 . 'with the versions it is true for. Pass targetVersion to have the ones that do not apply left out.';
         }
 
-        $constraint = Project::coreConstraint();
-        $declared = self::severalDeclared();
+        // A server that reads no checkout knows the declaration only where the
+        // caller passed it. Then the constraint it passed is the declaration.
+        $passed = Versions::stated($stated) !== null;
+        $constraint = $passed ? trim((string) $stated) : Project::coreConstraint();
+        $declared = $passed ? (count($targets) > 1 ? $targets : []) : self::severalDeclared();
+        if (count($targets) === 1 && $declared === [] && !$passed && $stated !== null && Instance::describe() === null) {
+            return sprintf(self::ONE_MAJOR_UNREAD, $targets[0]);
+        }
 
         // The filter is invisible from inside the answer, and that is how a
         // careful caller switches a wider default off. A session reads the
@@ -51,8 +68,8 @@ final class VersionScope
                 'Answered for TYPO3 v%d alone, because targetVersion stated it. This repository declares '
                 . 'typo3/cms-core as %s, so one codebase serves %s here, and every statement that is true only on '
                 . '%s is missing from this answer — on a repository like this one those are not somebody else\'s '
-                . 'rules, they are the constraint this code lives under. Leave targetVersion out to be answered '
-                . 'for all of them at once.',
+                . 'rules, they are the constraint this code lives under. Leave targetVersion out, or pass the '
+                . 'constraint, to be answered for all of them at once.',
                 $targets[0],
                 $constraint === null ? 'a range' : '"' . $constraint . '"',
                 self::majorList($declared),

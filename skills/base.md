@@ -82,7 +82,10 @@ report.
 
    Leave `targetVersion` out unless the task is about one major alone. Without
    it, the guide answers for every major the package declares, the installed one
-   included. A version you pass narrows the answer to that version.
+   included. A version you pass narrows the answer to that version. A server that
+   reads no checkout cannot see the declaration. There, pass the
+   `typo3/cms-core` constraint from `composer.json` as written, for example
+   `^13.4 || ^14.3`.
 
    Run it in every session, also for this skill's own tasks. The guide builds
    the brief from the paths as well as the task text. No skill knows which paths

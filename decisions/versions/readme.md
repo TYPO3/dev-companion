@@ -4,6 +4,7 @@ The knowledge base covers four TYPO3 lines at once, and every one of these entri
 
 See [the decisions readme](../readme.md) for how a session writes an entry and when it adds one.
 
+- [`D-VER-011`][D-VER-011] — A covered branch name is the line it carries · 2026-12-11
 - [`D-VER-010`][D-VER-010] — A stated constraint is answered for every major it admits · 2026-12-10
 - [`D-VER-009`][D-VER-009] — A deprecation's migration target is asked for by its own issue number · 2026-08-21
 - [`D-VER-006`][D-VER-006] — A narrowed statement is split before it is bound · 2026-08-18
@@ -14,6 +15,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-VER-003`][D-VER-003] — The Fluid engine gets no version axis of its own · 2026-07-30
 - [`D-VER-001`][D-VER-001] — A version range is data on the statement, not a sentence in it · 2026-07-29
 
+[D-VER-011]: ver-011-a-covered-branch-name-is-the-line-it-carries.md
 [D-VER-010]: ver-010-a-stated-constraint-is-answered-for-every-major-it-admits.md
 [D-VER-009]: ver-009-a-deprecations-migration-target-is-asked-for-by-its-own-issue-number.md
 [D-VER-006]: ver-006-a-narrowed-statement-is-split-before-it-is-bound.md

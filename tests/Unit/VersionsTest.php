@@ -506,8 +506,11 @@ final class VersionsTest extends TestCase
         self::assertSame(Versions::majors(), Versions::declared('*'));
 
         // Unreadable is not "everything": the caller falls back to the single
-        // installed version, which is what this has always answered.
-        self::assertSame([], Versions::declared('dev-main'));
+        // installed version, which is what this has always answered. A covered
+        // branch is readable, and `dev-main` is the line `main` carries
+        // (`D-VER-011`).
+        self::assertSame([Versions::target('main')], Versions::declared('dev-main'));
+        self::assertSame([], Versions::declared('dev-feature'));
         self::assertSame([], Versions::declared(null));
         self::assertSame([], Versions::declared('   '));
     }
@@ -678,5 +681,29 @@ final class VersionsTest extends TestCase
             'Answered for TYPO3 v14',
             Registry::call('typo3_hint_lookup', ['id' => 'extension-manifest'])->text,
         );
+    }
+
+    /** SKILL-16 passed `main` and got `buildJavascript`, a suite that ends with 12. */
+    #[Decision('D-VER-011')]
+    #[Test]
+    public function aCoveredBranchNameIsTheLineItCarries(): void
+    {
+        $development = array_values(array_filter(
+            Versions::covered(),
+            static fn(array $line): bool => $line['branch'] === 'main',
+        ))[0]['major'];
+
+        self::assertSame($development, Versions::target('main'));
+        self::assertSame($development, Versions::target('dev-main'));
+        self::assertSame([14, $development], Versions::targets('^14.3 || dev-main'));
+        self::assertNull(Versions::target('feature-branch'));
+
+        $brief = Registry::call('typo3_task_guide', [
+            'task' => 'Finish Gerrit change 98396 \'Keep the CKEditor 5 instance alive across DOM moves\': rebase onto current main',
+            'repository' => 'core',
+            'targetVersion' => 'main',
+        ])->data;
+        self::assertSame($development, $brief['targetVersion']);
+        self::assertStringNotContainsString('buildJavascript', (string) json_encode($brief['checks']));
     }
 }

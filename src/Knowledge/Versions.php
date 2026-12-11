@@ -131,7 +131,7 @@ final class Versions
     public static function stated(?string $stated): ?array
     {
         $stated = trim((string) $stated);
-        if ($stated === '' || preg_match('/^v?\d+(\.\d+){0,2}$/', $stated) === 1) {
+        if ($stated === '' || preg_match('/^v?\d+(\.\d+){0,2}$/', $stated) === 1 || self::branchMajor($stated) !== null) {
             return null;
         }
 
@@ -192,9 +192,16 @@ final class Versions
      */
     public static function declared(?string $constraint): array
     {
+        // A `dev-main` alternative admits the line that branch carries. Here and
+        // not in admits(), which also reads constraints on other packages.
+        $branches = array_filter(array_map(
+            static fn(string $alternative): ?int => self::branchMajor($alternative),
+            preg_split('/\s*\|\|?\s*/', trim((string) $constraint)) ?: [],
+        ));
+
         return array_values(array_filter(
             self::majors(),
-            static fn(int $major): bool => self::admits($constraint, $major),
+            static fn(int $major): bool => in_array($major, $branches, true) || self::admits($constraint, $major),
         ));
     }
 
@@ -385,10 +392,32 @@ final class Versions
     {
         $version = trim((string) $version);
         if (preg_match('/^v?(\d+)/', $version, $matches) !== 1) {
-            return null;
+            return self::branchMajor($version);
         }
 
         return (int) $matches[1];
+    }
+
+    /**
+     * The major of a covered line named by its branch, `main` or `dev-main`.
+     *
+     * A session that works on the core's development branch names it that way.
+     * Read as nothing, `main` filtered no statement, and a brief for 15 listed
+     * a suite that ends with 12 (`D-VER-011`).
+     */
+    private static function branchMajor(string $version): ?int
+    {
+        $branch = strtolower((string) preg_replace('/^dev-/i', '', trim($version)));
+        if ($branch === '' || preg_match('/^\d/', $branch) === 1) {
+            return null;
+        }
+        foreach (self::covered() as $line) {
+            if (strtolower($line['branch']) === $branch) {
+                return $line['major'];
+            }
+        }
+
+        return null;
     }
 
     /**

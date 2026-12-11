@@ -1225,6 +1225,111 @@ final class GerritTest extends TestCase
     }
 
     /**
+     * Every session that rebased change 97304 found with git what the review
+     * server knew: the change sat 70 commits behind main, and the merged link
+     * 98395 landed as patch set 4, not as the patch set 3 the chain held
+     * (`D-ANS-201`).
+     */
+    #[Decision('D-ANS-201')]
+    #[Test]
+    public function aChangeSaysWhetherItIsOnTheTipAndAMergedLinkWhatItLandedAs(): void
+    {
+        $tip = str_repeat('f', 40);
+        $parent = str_repeat('e', 40);
+        $held = str_repeat('3', 40);
+        $landed = str_repeat('4', 40);
+        $gerrit = new Gerrit(static function (string $url) use ($tip, $parent, $held, $landed): string {
+            if (str_contains($url, '/branches/')) {
+                return ")]}'\n" . '{"ref":"refs/heads/main","revision":"' . $tip . '"}';
+            }
+            if (str_contains($url, '/related')) {
+                return ")]}'\n" . '{"changes":['
+                    . '{"project":"Packages/TYPO3.CMS","_change_number":97304,"_revision_number":103,"_current_revision_number":103,"status":"NEW",'
+                    . '"commit":{"commit":"' . str_repeat('a', 40) . '","parents":[{"commit":"' . $parent . '"}],"subject":"Render the record form"}},'
+                    . '{"project":"Packages/TYPO3.CMS","_change_number":98395,"_revision_number":3,"_current_revision_number":4,"status":"MERGED",'
+                    . '"commit":{"commit":"' . $held . '","parents":[{"commit":"' . str_repeat('0', 40) . '"}],"subject":"Skip invalid columnsOnly"}}]}';
+            }
+            if (str_contains($url, '%20OR%20change')) {
+                return ")]}'\n" . '[{"project":"Packages/TYPO3.CMS","branch":"main","status":"MERGED","_number":98395,'
+                    . '"current_revision_number":4,"current_revision":"' . $landed . '"},'
+                    . '{"project":"Packages/TYPO3.CMS","branch":"main","status":"NEW","_number":97304,'
+                    . '"current_revision_number":103,"current_revision":"' . str_repeat('a', 40) . '"}]';
+            }
+            if (str_contains($url, '/changes/?')) {
+                return ")]}'\n" . '[{"project":"Packages/TYPO3.CMS","branch":"main","status":"NEW","_number":97304,'
+                    . '"change_id":"I' . str_repeat('1', 40) . '","subject":"Render the record form",'
+                    . '"current_revision_number":103,"current_revision":"' . str_repeat('a', 40) . '",'
+                    . '"revisions":{"' . str_repeat('a', 40) . '":{"_number":103,"commit":{"parents":[{"commit":"' . $parent . '"}],"message":"Render the record form\n"}}}}]';
+            }
+
+            return ")]}'\n{}";
+        });
+
+        $change = $gerrit->change('97304')['changes'][0];
+        self::assertSame([$parent, $tip], [$change['parent'], $change['branchTip']]);
+        [$self, $merged] = $change['chain'];
+        self::assertSame([$held, $landed], [$merged['commit'], $merged['mergedAs']]);
+        self::assertNull($self['mergedAs']);
+
+        self::assertSame(
+            ['Sits on eeeeeeeeeee; main is at fffffffffff. `git rev-list --count eeeeeeeeeee..fffffffffff` '
+                . 'counts how far behind it is, after a fetch of main.'],
+            GerritLookup::current($change),
+        );
+        self::assertStringContainsString(
+            'merged as 44444444444, a later patch set than the chain holds, so a rebase skips it',
+            implode("\n", GerritLookup::chain($change, true)),
+        );
+
+        $change['branchTip'] = $parent;
+        self::assertSame(['Sits on eeeeeeeeeee, the tip of main: current on its branch.'], GerritLookup::current($change));
+    }
+
+    /**
+     * The interactive SKILL-13 of 2026-12-11 read link 98396 as patch set 4
+     * with the commit of patch set 3, which the chain holds, and fetched both
+     * refs to find out (`D-ANS-202`).
+     */
+    #[Decision('D-ANS-202')]
+    #[Test]
+    public function anOpenLinkTheChainHoldsAnOlderPatchSetOfNamesItsCurrentCommit(): void
+    {
+        $held = str_repeat('3', 40);
+        $current = str_repeat('4', 40);
+        $gerrit = new Gerrit(static function (string $url) use ($held, $current): string {
+            if (str_contains($url, '/related')) {
+                return ")]}'\n" . '{"changes":['
+                    . '{"project":"Packages/TYPO3.CMS","_change_number":97304,"_revision_number":103,"_current_revision_number":103,"status":"NEW",'
+                    . '"commit":{"commit":"' . str_repeat('a', 40) . '","parents":[{"commit":"' . $held . '"}],"subject":"Render the record form"}},'
+                    . '{"project":"Packages/TYPO3.CMS","_change_number":98396,"_revision_number":3,"_current_revision_number":4,"status":"NEW",'
+                    . '"commit":{"commit":"' . $held . '","parents":[{"commit":"' . str_repeat('0', 40) . '"}],"subject":"Keep the CKEditor 5 instance alive"}}]}';
+            }
+            if (str_contains($url, '%20OR%20change')) {
+                return ")]}'\n" . '[{"project":"Packages/TYPO3.CMS","branch":"main","status":"NEW","_number":98396,'
+                    . '"current_revision_number":4,"current_revision":"' . $current . '"},'
+                    . '{"project":"Packages/TYPO3.CMS","branch":"main","status":"NEW","_number":97304,'
+                    . '"current_revision_number":103,"current_revision":"' . str_repeat('a', 40) . '"}]';
+            }
+            if (str_contains($url, '/changes/?')) {
+                return ")]}'\n" . '[{"project":"Packages/TYPO3.CMS","branch":"main","status":"NEW","_number":97304,'
+                    . '"change_id":"I' . str_repeat('1', 40) . '","subject":"Render the record form",'
+                    . '"current_revision_number":103,"current_revision":"' . str_repeat('a', 40) . '",'
+                    . '"revisions":{"' . str_repeat('a', 40) . '":{"_number":103,"commit":{"parents":[{"commit":"' . $held . '"}],"message":"Render the record form\n"}}}}]';
+            }
+
+            return ")]}'\n{}";
+        });
+
+        [$self, $below] = $gerrit->change('97304')['changes'][0]['chain'];
+        self::assertSame([$held, $current], [$below['commit'], $below['currentCommit']]);
+        self::assertSame($self['commit'], $self['currentCommit']);
+        self::assertStringContainsString(
+            'commit 33333333333 is patch set 3 · patch set 4 is 44444444444',
+            implode("\n", GerritLookup::chain($gerrit->change('97304')['changes'][0], true)),
+        );
+    }
+
+    /**
      * By the number and not by the Change-Id. `/changes/<Change-Id>/…/related`
      * answered 404 `Multiple changes found` on 2026-08-21 for the backport pair
      * `D-ANS-080` puts in this answer. So the handle the caller passed is not
@@ -1366,7 +1471,7 @@ final class GerritTest extends TestCase
 
         self::assertStringContainsString(
             '- 92323 · MERGED · [TASK] Avoid `json_encode()` workarounds in Settings API · stacked on this change · '
-                . 'chained at patch set 8, now at 10 · https://review.typo3.org/c/Packages/TYPO3.CMS/+/92323',
+                . 'chained at patch set 8, now at 10 · commit b4c6d8e0f2a · https://review.typo3.org/c/Packages/TYPO3.CMS/+/92323',
             implode("\n", GerritLookup::chain($stacked, true)),
         );
         self::assertStringContainsString(

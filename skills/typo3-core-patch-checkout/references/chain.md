@@ -6,23 +6,27 @@ directly.
 
 ## Read the chain before the fetch
 
-Take five things from it:
+Take six things from it:
 
 - **Which links are still open.** You must move those, and their number is the
   number of commits to move. The merged links below them are already on the
   branch, or should be.
 
-- **Whether the merged link below is an ancestor.** Compare `chainedAt` with
-  `patchSet` on that link. A link with `chainedAt` 18 and `patchSet` 23 merged
-  as a revision the chain never sat on. Then `git merge-base --is-ancestor`
-  answers no. Some of the conflicts follow from that one difference. Nothing in
-  a checkout shows it.
+- **Whether the merged link below is an ancestor.** Compare `mergedAs` with
+  `commit` on that link. Unequal, the link merged as a revision the chain never
+  sat on, and `git merge-base --is-ancestor` answers no. Skip that link in the
+  move, because its content is on the branch already as `mergedAs`. Some of the
+  conflicts follow from that one difference. Nothing in a checkout shows it.
+
+- **How far the chain is behind.** The change has `parent` and `branchTip`.
+  Equal, it is current on its branch. Otherwise the answer names the
+  `git rev-list --count` that counts the commits in between.
 
 - **The move is a range.** One change is `git cherry-pick FETCH_HEAD`. A chain
   is `git cherry-pick BASE..TIP`, or the same move as
   `git rebase --onto origin/main BASE TIP`. Name the branch
   `review/{change number}` after the **tip** change. That is the one the request
-  named.
+  named. Each link's `commit` gives the bounds.
 
 - **A later amend takes two steps.** You cannot amend a fix that belongs to a
   lower commit from the tip. Detach to that commit, amend, apply again what sat

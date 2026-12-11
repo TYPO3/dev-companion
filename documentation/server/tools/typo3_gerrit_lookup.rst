@@ -251,6 +251,15 @@ Answers with
         # commit is not the revision under review. Empty where Forger answered,
         # which names no commit; read the change by name for it.
         commit: string  # optional
+        # The commit the current patch set sits on. Empty where the call read no
+        # commit, which a search does not.
+        parent: string  # optional
+        # The commit the target branch points at now, on an open change read by
+        # name. Equal to parent, the change is current on its branch. Otherwise `git
+        # rev-list --count <parent>..<branchTip>` in a checkout counts how far
+        # behind it is; the review server gives no count. Null on a closed change,
+        # on a search, and where the review server did not answer.
+        branchTip: string or null  # optional
         # The Gerrit project the push went to.
         project: string  # optional
         owner:  # optional
@@ -497,6 +506,23 @@ Answers with
             chainedAt: integer
             # Where a person reads that change.
             url: string
+            # The commit of the patch set the chain holds for this entry, which a
+            # range of the chain starts or ends at.
+            commit: string  # optional
+            # The commit that patch set sits on.
+            parent: string  # optional
+            # On an entry that did not merge, the commit of the patch set it stands
+            # at now. Unequal to commit, the chain holds an older patch set of it:
+            # fetch this one for the revision under review, and know that the
+            # entries above sit on the older one. Null on a merged entry, which
+            # mergedAs covers, and where the read of the links did not answer.
+            currentCommit: string or null  # optional
+            # On a MERGED entry, the commit on the branch, since the core submits by
+            # cherry-pick. Unequal to commit, the chain holds an older patch set
+            # than the one that landed, and a rebase of the chain skips this entry
+            # rather than applies it. Null on an entry that did not merge and where
+            # the read of the links did not answer.
+            mergedAs: string or null  # optional
             # Where the entry stands against the change the answer is about: above
             # is stacked on it, below is what it stands on, this is the change
             # itself. Empty where the chain does not contain the change.

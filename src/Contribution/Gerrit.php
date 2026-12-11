@@ -527,6 +527,9 @@ final class Gerrit implements ChangeProvider
         foreach ($answer['changes'] as $index => $found) {
             $answer['changes'][$index]['comments'] = $this->comments($found['number'], $found['commentCount']);
             $answer['changes'][$index]['chain'] = $this->linked($this->chain($found['number']));
+            $answer['changes'][$index]['branchTip'] = $found['status'] === 'NEW'
+                ? $this->branchTip($found['project'], $found['branch'])
+                : null;
             $answer['changes'][$index]['ci'] = self::rejected($found['labels'])
                 ? $this->ci->failed($found['branch'], $found['number'], $found['patchSet'])
                 : null;
@@ -971,7 +974,8 @@ final class Gerrit implements ChangeProvider
                 implode(' OR ', array_map(static fn(int $number): string => 'change:' . $number, $numbers)),
                 count($numbers),
                 0,
-                self::ACCOUNTS,
+                // The current revision is what a merged link landed as.
+                self::ACCOUNTS . self::CURRENT_REVISION,
             );
             foreach ($answer['changes'] as $change) {
                 $read[$change['number']] = $change;
@@ -981,6 +985,17 @@ final class Gerrit implements ChangeProvider
         foreach ($chain as $at => $link) {
             $change = $read[$link['number']] ?? null;
             $chain[$at]['owner'] = $change['owner'] ?? null;
+            // A merged change's current patch set is the commit on the branch,
+            // since the core submits by cherry-pick. It is not the commit the
+            // chain holds where the link merged at a later patch set.
+            $chain[$at]['mergedAs'] = $change !== null && $link['status'] === 'MERGED' && $change['commit'] !== ''
+                ? $change['commit']
+                : null;
+            // An open link's current patch set, where the chain holds an
+            // older one. A session took commit for it (`D-ANS-202`).
+            $chain[$at]['currentCommit'] = $change !== null && $link['status'] !== 'MERGED' && $change['commit'] !== ''
+                ? $change['commit']
+                : null;
             $chain[$at]['labels'] = $change['labels'] ?? null;
             $chain[$at]['ci'] = $change !== null && $link['status'] === 'NEW' && self::rejected($change['labels'])
                 ? $this->ci->failed($change['branch'], $change['number'], $change['patchSet'])
@@ -1004,6 +1019,39 @@ final class Gerrit implements ChangeProvider
         }
 
         return false;
+    }
+
+    /**
+     * The commit a branch of a project points at now, or null where the review
+     * server did not answer.
+     *
+     * How far a change is behind is a count of commits, which no endpoint of
+     * the review server gives. The tip and the parent are what a checkout
+     * counts it from, and equal they say it is current (`D-ANS-201`).
+     */
+    private function branchTip(string $project, string $branch): ?string
+    {
+        if ($project === '' || $branch === '') {
+            return null;
+        }
+
+        $url = self::HOST . '/projects/' . rawurlencode($project) . '/branches/' . rawurlencode($branch);
+        /** @var string|null $cached */
+        $cached = Cache::get($url, self::CACHE_DURATION);
+        $this->read($url);
+        if (is_string($cached)) {
+            return $cached;
+        }
+
+        $decoded = Fetch::decode($this->fetch->get($url, ['Accept: application/json']));
+        $tip = is_string($decoded['revision'] ?? null) && preg_match('/^[0-9a-f]{40}$/', $decoded['revision']) === 1
+            ? $decoded['revision']
+            : null;
+        if ($tip !== null) {
+            Cache::put($url, $tip);
+        }
+
+        return $tip;
     }
 
     /**
@@ -1061,6 +1109,11 @@ final class Gerrit implements ChangeProvider
                 'chainedAt' => isset($entry['_revision_number']) && is_numeric($entry['_revision_number'])
                     ? (int) $entry['_revision_number']
                     : 0,
+                // The commit of the patch set the chain holds, and the one it
+                // sits on. Every session that rebased a chain read both out of
+                // git, link by link (`D-ANS-201`).
+                'commit' => is_string($commit['commit'] ?? null) ? $commit['commit'] : '',
+                'parent' => is_string($commit['parents'][0]['commit'] ?? null) ? $commit['parents'][0]['commit'] : '',
                 // The same two fields a change URL consists of, which this
                 // endpoint answers per entry, `D-ANS-103`.
                 'url' => self::url($related, is_string($entry['project'] ?? null) ? $entry['project'] : ''),
@@ -1304,6 +1357,10 @@ final class Gerrit implements ChangeProvider
             'branch' => is_string($entry['branch'] ?? null) ? $entry['branch'] : '',
             'patchSet' => $patchSet,
             'commit' => is_string($entry['current_revision'] ?? null) ? $entry['current_revision'] : '',
+            // What the current patch set sits on, where `o=CURRENT_COMMIT`
+            // came. Compared with the branch tip it says whether the change is
+            // current on its branch (`D-ANS-201`).
+            'parent' => is_string($commit['parents'][0]['commit'] ?? null) ? $commit['parents'][0]['commit'] : '',
             'project' => $project,
             // Every row has the account id. The name, the username and
             // the address come with `o=DETAILED_ACCOUNTS`, which a change read

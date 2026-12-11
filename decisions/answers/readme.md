@@ -4,6 +4,8 @@ What a lookup retrieves, what it withholds, and what a caller may read into a re
 
 See [the decisions readme](../readme.md) for how a session writes an entry and when it adds one.
 
+- [`D-ANS-201`][D-ANS-201] — A change says whether it is current and a merged link what it landed as · 2026-12-11
+- [`D-ANS-202`][D-ANS-202] — An open link names the commit of its current patch set · 2026-12-11
 - [`D-ANS-200`][D-ANS-200] — Every tool takes the target version · 2026-12-10
 - [`D-ANS-199`][D-ANS-199] — A change answer says whether the change is work in progress · 2026-12-09
 - [`D-ANS-197`][D-ANS-197] — An issue answer is built from the first provider that answers · 2026-11-27
@@ -195,6 +197,8 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-002`][D-ANS-002] — Rarity, field length and corpus length decide a lookup's rank · 2026-07-30
 - [`D-ANS-003`][D-ANS-003] — Retrieval stays lexical and runtime inspection stays narrow · 2026-07-30
 
+[D-ANS-201]: ans-201-a-change-says-whether-it-is-current-and-a-merged-link-what-it-landed-as.md
+[D-ANS-202]: ans-202-an-open-link-names-the-commit-of-its-current-patch-set.md
 [D-ANS-200]: ans-200-every-tool-takes-the-target-version.md
 [D-ANS-199]: ans-199-a-change-answer-says-whether-the-change-is-work-in-progress.md
 [D-ANS-197]: ans-197-an-issue-answer-is-built-from-the-first-provider-that-answers.md

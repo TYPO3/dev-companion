@@ -216,6 +216,8 @@ final class GerritLookup extends ReadOnlyTool
                 'branch' => Schema::string('The branch the change targets.'),
                 'patchSet' => Schema::integer('The patch set that is current on the server, counted from 1. Zero where the server named none.'),
                 'commit' => Schema::string('The commit the current patch set is. A checkout whose HEAD is another commit is not the revision under review. Empty where Forger answered, which names no commit; read the change by name for it.'),
+                'parent' => Schema::string('The commit the current patch set sits on. Empty where the call read no commit, which a search does not.'),
+                'branchTip' => Schema::nullable(['type' => 'string', 'description' => 'The commit the target branch points at now, on an open change read by name. Equal to parent, the change is current on its branch. Otherwise `git rev-list --count <parent>..<branchTip>` in a checkout counts how far behind it is; the review server gives no count. Null on a closed change, on a search, and where the review server did not answer.']),
                 'project' => Schema::string('The Gerrit project the push went to.'),
                 'owner' => self::owner(),
                 'updated' => Schema::string('When the change last moved.'),
@@ -364,6 +366,10 @@ final class GerritLookup extends ReadOnlyTool
                         'patchSet' => Schema::integer('The patch set the entry stands at now.'),
                         'chainedAt' => Schema::integer('The patch set of the entry that the chain stands on. Lower than patchSet means the stack contains the older one and that change has moved on since. Act on the entry by its number rather than on the patch set named here.'),
                         'url' => Schema::string('Where a person reads that change.'),
+                        'commit' => Schema::string('The commit of the patch set the chain holds for this entry, which a range of the chain starts or ends at.'),
+                        'parent' => Schema::string('The commit that patch set sits on.'),
+                        'currentCommit' => Schema::nullable(['type' => 'string', 'description' => 'On an entry that did not merge, the commit of the patch set it stands at now. Unequal to commit, the chain holds an older patch set of it: fetch this one for the revision under review, and know that the entries above sit on the older one. Null on a merged entry, which mergedAs covers, and where the read of the links did not answer.']),
+                        'mergedAs' => Schema::nullable(['type' => 'string', 'description' => 'On a MERGED entry, the commit on the branch, since the core submits by cherry-pick. Unequal to commit, the chain holds an older patch set than the one that landed, and a rebase of the chain skips this entry rather than applies it. Null on an entry that did not merge and where the read of the links did not answer.']),
                         'place' => Schema::string('Where the entry stands against the change the answer is about: above is stacked on it, below is what it stands on, this is the change itself. Empty where the chain does not contain the change.'),
                         'owner' => Schema::nullable(self::owner() + ['description' => 'Who is the owner of the entry. A chain can mix owners, and the checkout skill\'s rule applies per link. Null where the read of the links did not answer.']),
                         'labels' => Schema::nullable([
@@ -943,6 +949,7 @@ final class GerritLookup extends ReadOnlyTool
                         ? sprintf('Patch set %d', $entry['patchSet'])
                         : sprintf('Patch set %d · %s', $entry['patchSet'], $entry['commit']);
                 }
+                $lines = [...$lines, ...self::current($entry)];
                 if ($entry['fetch'] !== null) {
                     $fetchable = true;
                     $lines[] = sprintf('Fetch: git fetch %s %s', $entry['fetch']['remote'], $entry['fetch']['ref']);
@@ -1280,6 +1287,38 @@ final class GerritLookup extends ReadOnlyTool
     }
 
     /**
+     * Whether an open change sits on the tip of its branch, as one line.
+     *
+     * Four sessions counted how far behind a change was with git, and one
+     * found out from a conflict (`D-ANS-201`). The review server gives the tip
+     * and the parent, not the count, so the line names the command.
+     *
+     * @param array<string, mixed> $entry
+     * @return list<string>
+     */
+    public static function current(array $entry): array
+    {
+        $tip = $entry['branchTip'] ?? null;
+        $parent = $entry['parent'] ?? '';
+        if (!is_string($tip) || !is_string($parent) || $parent === '') {
+            return [];
+        }
+        if ($tip === $parent) {
+            return [sprintf('Sits on %s, the tip of %s: current on its branch.', substr($parent, 0, 11), $entry['branch'])];
+        }
+
+        return [sprintf(
+            'Sits on %s; %s is at %s. `git rev-list --count %s..%s` counts how far behind it is, after a fetch of %s.',
+            substr($parent, 0, 11),
+            $entry['branch'],
+            substr($tip, 0, 11),
+            substr($parent, 0, 11),
+            substr($tip, 0, 11),
+            $entry['branch'],
+        )];
+    }
+
+    /**
      * The stack the change sits in, where there is one.
      *
      * A change read alone says a feature exists. The stack under it says what
@@ -1327,6 +1366,20 @@ final class GerritLookup extends ReadOnlyTool
             }
             if (self::behind($related)) {
                 $said[] = sprintf('chained at patch set %d, now at %d', $related['chainedAt'], $related['patchSet']);
+            }
+            // The chain holds an older patch set of an open link, and its
+            // commit is that one, not the current (`D-ANS-202`).
+            $moved = is_string($related['currentCommit'] ?? null) && $related['currentCommit'] !== ($related['commit'] ?? '');
+            if (($related['commit'] ?? '') !== '') {
+                $said[] = 'commit ' . substr($related['commit'], 0, 11) . ($moved ? ' is patch set ' . $related['chainedAt'] : '');
+            }
+            if ($moved) {
+                $said[] = 'patch set ' . $related['patchSet'] . ' is ' . substr($related['currentCommit'], 0, 11);
+            }
+            if (is_string($related['mergedAs'] ?? null)) {
+                $said[] = $related['mergedAs'] === ($related['commit'] ?? '')
+                    ? 'on the branch as this commit'
+                    : 'merged as ' . substr($related['mergedAs'], 0, 11) . ', a later patch set than the chain holds, so a rebase skips it';
             }
             foreach ($related['labels'] ?? [] as $label) {
                 if ($label['state'] !== '') {

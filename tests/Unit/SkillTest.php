@@ -4833,6 +4833,7 @@ final class SkillTest extends TestCase
     #[Requirement('R-SKL-004')]
     #[Decision('D-SKL-103')]
     #[Decision('D-SKL-116')]
+    #[Decision('D-SKL-117')]
     #[Test]
     public function theBaseIsEstablishedBeforeTheCheckoutIsOpened(): void
     {
@@ -4882,6 +4883,12 @@ final class SkillTest extends TestCase
         );
         self::assertStringContainsString(
             'A surface the checkout ships nothing for is `not applicable`. Its row cites the listing that shows it, and it needs no lookup.',
+            self::flat((string) file_get_contents(Paths::root() . '/skills/typo3-extension-health/references/report.md')),
+        );
+        // Four of six findings had no rule behind them, and a session cited the
+        // brief for two that it did not state (`D-SKL-117`).
+        self::assertStringContainsString(
+            'Where no call returned a rule, write `- **Rule:** none returned — <what the finding rests on>`.',
             self::flat((string) file_get_contents(Paths::root() . '/skills/typo3-extension-health/references/report.md')),
         );
         self::assertStringContainsString(

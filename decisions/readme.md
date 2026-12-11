@@ -1059,6 +1059,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 ### task-skills
 
 - [`D-SKL-116`][D-SKL-116] — A surface the checkout ships nothing for needs no lookup · 2026-12-10
+- [`D-SKL-117`][D-SKL-117] — A finding without a returned rule says so · 2026-12-10
 - [`D-SKL-115`][D-SKL-115] — A session checks each claim before it publishes a text · 2026-12-09
 - [`D-SKL-114`][D-SKL-114] — A defect a review finds blocks submission · 2026-12-07
 - [`D-SKL-113`][D-SKL-113] — A green core-ci vote on the current patch set is a run of the suites · 2026-12-05
@@ -1168,6 +1169,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-SKL-001`][D-SKL-001] — The order a task starts in is one file · 2026-08-01
 
 [D-SKL-116]: task-skills/skl-116-a-surface-the-checkout-ships-nothing-for-needs-no-lookup.md
+[D-SKL-117]: task-skills/skl-117-a-finding-without-a-returned-rule-says-so.md
 [D-SKL-115]: task-skills/skl-115-a-session-checks-each-claim-before-it-publishes-a-text.md
 [D-SKL-114]: task-skills/skl-114-a-defect-a-review-finds-blocks-submission.md
 [D-SKL-113]: task-skills/skl-113-a-green-core-ci-vote-on-the-current-patch-set-is-a-run-of-the-suites.md

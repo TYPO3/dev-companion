@@ -27,6 +27,10 @@ with the same line of another audit. The form has these rules:
   `typo3_task_guide`, and a rule you read in the code names its `<path>:<line>`.
   An id the brief or the skill names without its text is no source yet. Fetch it
   with `typo3_hint_lookup` or `typo3_rule_lookup` and cite that call.
+- Where no call returned a rule, write `- **Rule:** none returned — <what the
+  finding rests on>`. That can be what you read in the code or a practice
+  outside TYPO3. Never cite a call that did not state the rule. A citation that
+  looks sourced and is not misleads the reader who checks it.
 - **Description** says in plain words what the package does and what the
   findings mean. It has at most three sentences. Its `Example:` line shows one
   concrete case of what the most severe finding does. Its `Impact:` line says

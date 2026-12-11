@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace TYPO3\DevCompanion\Tool;
 
+use TYPO3\DevCompanion\Knowledge\Coverage;
 use TYPO3\DevCompanion\Result\Schema;
 use TYPO3\DevCompanion\Result\ToolResult;
 use TYPO3\DevCompanion\Sdk\Skills;
@@ -27,10 +28,8 @@ final class SkillLookup extends ReadOnlyTool
      * steps they could not take before they reached this.
      */
     private const WITHOUT_A_PROJECT = 'This server reads no project, so read this before the workflow. '
-        . 'typo3_project_describe, typo3_extension_describe and every other tool a step names that is not in your '
-        . 'tool list read an installation. Take each of those facts from the checkout: the TYPO3 and PHP version, '
-        . 'the packages and the declared commands from composer.json, ext_emconf.php, .ddev/config.yaml and the CI '
-        . 'file, and a registration or a label from the file that declares it. Mark each declared command check, '
+        . 'Every tool a step names that is not in your tool list reads an installation. The step says beside it '
+        . 'which file in the checkout gives the same fact. Mark each declared command check, '
         . 'change or unknown yourself, from what it runs. The order continues at typo3_task_guide. Pass repository '
         . 'and targetVersion there, also where a step says to leave targetVersion out: this server cannot read which '
         . 'majors the package declares. Where the package declares several, pass the one the task is for and name '
@@ -63,6 +62,7 @@ final class SkillLookup extends ReadOnlyTool
             'type' => 'object',
             'properties' => [
                 'id' => ['type' => 'string', 'description' => 'The id of one skill, for example typo3-extension-testing. The typo3- prefix is optional. Leave it out for the list of every skill.'],
+                'base' => ['type' => 'boolean', 'default' => true, 'description' => 'false leaves references/base.md out. It is the same file in every skill, so pass false for every skill after the first in a session.'],
                 'reference' => ['type' => 'string', 'description' => 'One file the skill names, for example references/audit-contract.md, in place of the skill itself. The answer for a skill lists the ones it has.'],
             ],
         ];
@@ -75,7 +75,7 @@ final class SkillLookup extends ReadOnlyTool
             'id' => Schema::nullableString('The skill the answer is for. Null where the call named none, or one this server does not publish.'),
             'file' => Schema::nullableString('The file in body, as the skill names it: SKILL.md or a reference. Null where the answer is the list.'),
             'body' => Schema::string('The file, whole. Empty where the answer is the list.'),
-            'base' => Schema::string('references/base.md, the order every task starts in, which every skill sends its reader to first. Here with SKILL.md, empty otherwise.'),
+            'base' => Schema::string('references/base.md, the order every task starts in, which every skill sends its reader to first. Here with SKILL.md, empty otherwise and where base was false.'),
             'references' => Schema::listOf(Schema::string(), 'The other files this skill names, each one a value for reference.'),
             'skills' => Schema::listOf(Schema::object([
                 'id' => Schema::string(),
@@ -126,8 +126,10 @@ final class SkillLookup extends ReadOnlyTool
             ], ['Pass one of references, or leave reference out for the skill itself.']);
         }
 
-        $body = $reference === '' ? Skills::read($id) : Skills::reference($id, $reference);
-        $base = $reference === '' ? Skills::reference($id, Skills::BASE) : '';
+        $body = Coverage::inPlaceOfAbsentTools($reference === '' ? Skills::read($id) : Skills::reference($id, $reference));
+        $base = $reference === '' && ($args['base'] ?? true) !== false
+            ? Coverage::inPlaceOfAbsentTools(Skills::reference($id, Skills::BASE))
+            : '';
         $first = $reference === '' && !ExcludedTools::offers(ProjectDescribe::name()) ? self::WITHOUT_A_PROJECT : '';
 
         return ToolResult::create(

@@ -68,7 +68,20 @@
         "typo3-core-patch-development": "write and push a core patch",
         "typo3-core-patch-review": "review a core patch"
       },
-      "then": "Query in English: the match is lexical."
+      "then": "Query in English: the match is lexical.",
+      "substitutes": {
+        "typo3_project_describe": "composer.json (require, scripts), composer.lock, .ddev/config.yaml and the CI file at the root of the checkout",
+        "typo3_extension_describe": "the package's composer.json, ext_emconf.php, Configuration/, Resources/Private/Language/ and Tests/",
+        "typo3_label_lookup": "the XLF file the label reference names, in Resources/Private/Language/ of its package",
+        "typo3_fluid_namespace_list": "the namespaces each installed package registers in ext_localconf.php, and the {namespace} or xmlns declarations of the template",
+        "typo3_configuration_lookup": "config/system/settings.php and additional.php, then ext_localconf.php of each installed package",
+        "typo3_schema_lookup": "Configuration/TCA/ and Configuration/TCA/Overrides/ of each installed package, and its ext_tables.sql",
+        "typo3_record_lookup": "the database through the project's own client, for example ddev mysql, with SELECT alone",
+        "typo3_service_lookup": "Configuration/Services.yaml or Services.php of each installed package",
+        "typo3_flexform_lookup": "the FlexForm file the TCA of the field names, usually in Configuration/FlexForms/",
+        "typo3_backend_module_lookup": "Configuration/Backend/Modules.php of each installed package, the core's in vendor/typo3/ included",
+        "typo3_icon_lookup": "Configuration/Icons.php of each installed package, the core's in vendor/typo3/ included"
+      }
     }
   },
   "covers": [

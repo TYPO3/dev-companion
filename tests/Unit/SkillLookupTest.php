@@ -76,6 +76,32 @@ final class SkillLookupTest extends TestCase
     }
 
     #[Test]
+    public function baseFalseLeavesTheSharedOrderOut(): void
+    {
+        $answer = Registry::call('typo3_skill_lookup', ['id' => 'typo3-extension-testing', 'base' => false]);
+
+        self::assertSame('', $answer->data['base']);
+        self::assertStringNotContainsString(Skills::reference('typo3-extension-testing', Skills::BASE), $answer->text);
+    }
+
+    #[Decision('D-DIS-039')]
+    #[Test]
+    public function anAnswerThatNamesAnAbsentToolNamesTheFileThatReplacesIt(): void
+    {
+        putenv(ExcludedTools::VARIABLE . '=typo3_project_describe,typo3_icon_lookup');
+
+        $notice = Coverage::absentToolsNotice('Call typo3_project_describe first, then typo3_hint_lookup.');
+
+        self::assertStringContainsString('- typo3_project_describe: composer.json', $notice);
+        self::assertSame('', Coverage::absentToolsNotice('typo3_hint_lookup answers it.'));
+
+        // A skill says it in the step, so nothing in front repeats it.
+        $skill = Registry::call('typo3_skill_lookup', ['id' => 'typo3-extension-testing'])->text;
+        self::assertStringContainsString('`typo3_project_describe` (not in your tool list here: read composer.json', $skill);
+        self::assertStringNotContainsString('typo3_project_describe:', Coverage::absentToolsNotice($skill));
+    }
+
+    #[Test]
     public function theInstructionsOutsideAnyRepositoryNameEveryPublishedSkill(): void
     {
         $instructions = Coverage::instructions('', true);

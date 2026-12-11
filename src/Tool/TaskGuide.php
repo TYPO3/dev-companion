@@ -770,6 +770,10 @@ final class TaskGuide extends ReadOnlyTool
                 $skills,
             )),
         );
+        // Each answer has base.md whole, and it is longer than most skills.
+        if (count($skills) > 1 && ExcludedTools::offers(SkillLookup::name())) {
+            $skillsOwed .= ' Pass base=false to typo3_skill_lookup for the second skill: the first answer has base.md.';
+        }
         $staleSkillsOwed = $stale === [] ? '' : sprintf(
             self::SKILLS_STALE,
             implode(', ', $stale),

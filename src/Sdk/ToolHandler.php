@@ -8,6 +8,7 @@ use Mcp\Schema\Content\TextContent;
 use Mcp\Schema\Result\CallToolResult;
 use Mcp\Server\ClientGateway;
 use Mcp\Server\Handler\ToolHandlerInterface;
+use TYPO3\DevCompanion\Knowledge\Coverage;
 use TYPO3\DevCompanion\Knowledge\Versions;
 use TYPO3\DevCompanion\Server\CodeAge;
 use TYPO3\DevCompanion\Server\PhpExtensions;
@@ -64,6 +65,7 @@ final class ToolHandler implements ToolHandlerInterface
             CodeAge::isStale() ? CodeAge::NOTICE : '',
             Upstream::notice(),
             Versions::outsideCoverage(Versions::target(is_scalar($stated) ? (string) $stated : null)) ?? '',
+            Coverage::absentToolsNotice($result->text),
         ])));
 
         return new CallToolResult([new TextContent($result->text)], structuredContent: $result->data);

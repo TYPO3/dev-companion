@@ -163,6 +163,61 @@ final class Coverage
         return $coverage;
     }
 
+    /**
+     * What replaces each tool this answer names and the caller is not offered.
+     *
+     * Skills, hints and guides name the tools that read an installation. They
+     * stay true for a server that reads one. Three sessions on a server that
+     * reads none read a step they could not take and had to find the file
+     * that answers it themselves (`D-DIS-039`).
+     */
+    public static function absentToolsNotice(string $answer): string
+    {
+        // A tool whose replacement the answer already states beside it, as a
+        // skill does, needs no second line.
+        $lines = [];
+        foreach (self::substitutes() as $tool => $substitute) {
+            if (str_contains($answer, $tool) && !str_contains($answer, $substitute)) {
+                $lines[] = '- ' . $tool . ': ' . $substitute;
+            }
+        }
+
+        return $lines === [] ? '' : implode("\n", [
+            'This answer names tools that are not in your tool list. Read the same fact in the checkout:',
+            ...$lines,
+        ]);
+    }
+
+    /**
+     * A skill file with each absent tool marked where it first stands, and the
+     * file that replaces it beside it. Three sessions asked for the step
+     * itself to say it, rather than a list in front of the skill (`D-DIS-039`).
+     */
+    public static function inPlaceOfAbsentTools(string $file): string
+    {
+        foreach (self::substitutes() as $tool => $substitute) {
+            $at = strpos($file, '`' . $tool . '`');
+            if ($at !== false) {
+                $file = substr_replace($file, '`' . $tool . '` (not in your tool list here: read ' . $substitute . ')', $at, strlen($tool) + 2);
+            }
+        }
+
+        return $file;
+    }
+
+    /**
+     * The replacement of each absent tool.
+     *
+     * @return array<string, string>
+     */
+    private static function substitutes(): array
+    {
+        $outside = self::decoded()['instructions']['outside'] ?? [];
+        $substitutes = is_array($outside['substitutes'] ?? null) ? $outside['substitutes'] : [];
+
+        return array_intersect_key(array_map('strval', $substitutes), array_flip(ExcludedTools::all()));
+    }
+
     /** Whether a rendered entry sends the caller to a tool it is not offered. */
     private static function namesExcludedTool(string $text): bool
     {

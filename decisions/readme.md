@@ -55,6 +55,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 ### discovery
 
 - [`D-DIS-038`][D-DIS-038] — A server outside any repository serves the skills from a tool · 2026-12-10
+- [`D-DIS-039`][D-DIS-039] — An answer names the file that replaces an absent tool · 2026-12-10
 - [`D-DIS-036`][D-DIS-036] — Install writes no permission into a Cursor project · 2026-11-06
 - [`D-DIS-037`][D-DIS-037] — A stopped DDEV project answers with an error and starts nothing · 2026-11-06
 - [`D-DIS-035`][D-DIS-035] — A recorded install names where the skills are · 2026-10-28
@@ -88,6 +89,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-DIS-004`][D-DIS-004] — The version comes from the core package, not from the console · 2026-07-29
 
 [D-DIS-038]: discovery/dis-038-a-server-outside-any-repository-serves-the-skills-from-a-tool.md
+[D-DIS-039]: discovery/dis-039-an-answer-names-the-file-that-replaces-an-absent-tool.md
 [D-DIS-036]: discovery/dis-036-install-writes-no-permission-into-a-cursor-project.md
 [D-DIS-037]: discovery/dis-037-a-stopped-ddev-project-answers-with-an-error-and-starts-nothing.md
 [D-DIS-035]: discovery/dis-035-a-recorded-install-names-where-the-skills-are.md

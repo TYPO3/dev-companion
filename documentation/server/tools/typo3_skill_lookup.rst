@@ -31,6 +31,9 @@ Takes
     # The id of one skill, for example typo3-extension-testing. The typo3- prefix is
     # optional. Leave it out for the list of every skill.
     id: string  # optional
+    # false leaves references/base.md out. It is the same file in every skill, so
+    # pass false for every skill after the first in a session.
+    base: boolean  # optional
     # One file the skill names, for example references/audit-contract.md, in place
     # of the skill itself. The answer for a skill lists the ones it has.
     reference: string  # optional
@@ -55,7 +58,8 @@ Answers with
     # The file, whole. Empty where the answer is the list.
     body: string
     # references/base.md, the order every task starts in, which every skill sends
-    # its reader to first. Here with SKILL.md, empty otherwise.
+    # its reader to first. Here with SKILL.md, empty otherwise and where base was
+    # false.
     base: string
     # The other files this skill names, each one a value for reference.
     references: [string]

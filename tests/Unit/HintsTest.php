@@ -9125,16 +9125,22 @@ final class HintsTest extends TestCase
             $brief->text,
         );
 
-        // Quoted whole rather than in summary, which is what makes the citation
+        // Quoted rather than in summary, which is what makes the citation
         // right. A reader who follows it to typo3_hint_lookup finds the same
-        // statements, not a longer version of them.
+        // statements, not a longer version of them. A review quotes the first
+        // of them and counts the rest (`D-GUI-041`).
         $owned = [];
         foreach ($lookup->data['hints'] as $hint) {
             $owned[$hint['id']] = $hint;
         }
         foreach ($brief->data['hints'] as $hint) {
             self::assertArrayHasKey($hint['id'], $owned, $hint['id'] . ' is not one of the lookup\'s');
-            self::assertSame($owned[$hint['id']], $hint, $hint['id'] . ' is not what the lookup answers');
+            $whole = $owned[$hint['id']];
+            $left = $hint['statementsLeft'] ?? 0;
+            unset($hint['statementsLeft']);
+            self::assertSame(count($whole['hints']), count($hint['hints']) + $left, $hint['id'] . ' counts its statements wrong');
+            $whole['hints'] = array_slice($whole['hints'], 0, count($hint['hints']));
+            self::assertSame($whole, $hint, $hint['id'] . ' is not what the lookup answers');
         }
 
         // And a selection of them, which is the other half of what the sentence

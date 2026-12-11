@@ -289,6 +289,7 @@ final class Schema
                 'versions' => self::string('The same range as a sentence, empty when the statement binds to no version.'),
                 'scope' => self::obliges('this statement'),
             ], ['text', 'since', 'until', 'versions', 'scope'])),
+            'statementsLeft' => ['type' => 'integer', 'description' => 'How many statements of this hint the answer left out after the ones in hints. typo3_hint_lookup with this id returns all of them. Absent where hints is the whole hint.'],
         ], ['id', 'title', 'category', 'scope', 'hints']);
     }
 

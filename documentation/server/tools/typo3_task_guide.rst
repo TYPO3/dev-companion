@@ -183,14 +183,15 @@ Answers with
     # What the caller does with surfaces, stated beside them. Empty where surfaces
     # is.
     surfacesOwed: string
-    # What typo3_hint_lookup answers for these paths, quoted whole here — the
-    # strongest few per group of paths, not everything it is true on them. The hint
-    # a recognized kind of work names first opens the list, fetched by id where the
-    # paths do not reach it. A hint that declares a different kind of repository
-    # from the paths given ranks below the ones that bind them. A rule taken from
-    # one of these belongs to that lookup. So a report that cites it names
-    # typo3_hint_lookup, and a caller who needs more of the subject calls it
-    # directly. omittedHints names what the brief left out.
+    # What typo3_hint_lookup answers for these paths, quoted whole here, except in a
+    # review, a triage or a diagnosis, which quotes the first statements and counts
+    # the rest in statementsLeft — the strongest few per group of paths, not
+    # everything it is true on them. The hint a recognized kind of work names first
+    # opens the list, fetched by id where the paths do not reach it. A hint that
+    # declares a different kind of repository from the paths given ranks below the
+    # ones that bind them. A rule taken from one of these belongs to that lookup. So
+    # a report that cites it names typo3_hint_lookup, and a caller who needs more of
+    # the subject calls it directly. omittedHints names what the brief left out.
     hints:
       - id: string
         title: string
@@ -227,6 +228,10 @@ Answers with
             # wherever somebody writes TYPO3: an API that throws throws in a
             # sitepackage too.
             scope: string or null
+        # How many statements of this hint the answer left out after the ones in
+        # hints. typo3_hint_lookup with this id returns all of them. Absent where
+        # hints is the whole hint.
+        statementsLeft: integer  # optional
     # Whose the hints are, and whether typo3_hint_lookup contains more of them for
     # these paths or nothing more. Where no hint matched, the call to make once the
     # paths are known.
@@ -1497,14 +1502,6 @@ Called with:
             # For packages/acme_events/Classes/Domain/Repository/EventRepository.php — extension
 
             ### PHP
-
-            ## Which Class Contains a Database Query
-            Hints:
-            - The core reads the database from repositories, controllers, services and many other classes. No core rule says which class of an extension contains a query.
-            - A repository for each table is a convention of your own extension, and a recommendation rather than a rule. It gives one place for the queries of a table, the restrictions set once, and a class a unit test replaces with a stub.
-            - A repository for a table without an Extbase model extends no class and returns rows. Most of the core's own repositories are built that way. Inject the ConnectionPool through its constructor.
-            - A query method is public. A private findBy method in a service is a query the next caller writes again, and a test cannot call it directly.
-            - Where the extension already keeps its queries in services or controllers, follow its layout and tell the user the choice. A review reports a private query method, not the layout.
 
             ## Models, Repositories and the Table Behind Them
             Hints:

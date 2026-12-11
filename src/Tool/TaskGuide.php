@@ -46,6 +46,16 @@ final class TaskGuide extends ReadOnlyTool
     public const HINTS_PER_GROUP = 4;
 
     /**
+     * How many statements of each hint a brief for a review, a triage or a
+     * diagnosis quotes.
+     *
+     * Such a brief is a map of what to look at, not the rules a change has to
+     * meet. An audit of a sitepackage quoted 25 KB of hints in a 36 KB brief,
+     * and eight of the sixteen the session read produced no finding.
+     */
+    public const STATEMENTS_PER_HINT_IN_A_REVIEW = 3;
+
+    /**
      * How many suites a brief names, out of the list `typo3_test_run_guide`
      * returns for the same paths.
      *
@@ -466,7 +476,7 @@ final class TaskGuide extends ReadOnlyTool
                 'lookup' => Schema::string('The call this surface needs before anybody judges it, for the task item that names the surface.'),
             ], ['surface', 'hints', 'lookup']), 'The surfaces a review of a project or an extension writes into its reply before the first read, and closes on with each marked ' . self::SURFACE_STATUSES . '. Empty for every other brief, and for a review of the core, whose skill lists surfaces of its own.'),
             'surfacesOwed' => Schema::string('What the caller does with surfaces, stated beside them. Empty where surfaces is.'),
-            'hints' => Schema::listOf(Schema::hintRecord(), 'What typo3_hint_lookup answers for these paths, quoted whole here — the strongest few per group of paths, not everything it is true on them. The hint a recognized kind of work names first opens the list, fetched by id where the paths do not reach it. A hint that declares a different kind of repository from the paths given ranks below the ones that bind them. A rule taken from one of these belongs to that lookup. So a report that cites it names typo3_hint_lookup, and a caller who needs more of the subject calls it directly. omittedHints names what the brief left out.'),
+            'hints' => Schema::listOf(Schema::hintRecord(), 'What typo3_hint_lookup answers for these paths, quoted whole here, except in a review, a triage or a diagnosis, which quotes the first statements and counts the rest in statementsLeft — the strongest few per group of paths, not everything it is true on them. The hint a recognized kind of work names first opens the list, fetched by id where the paths do not reach it. A hint that declares a different kind of repository from the paths given ranks below the ones that bind them. A rule taken from one of these belongs to that lookup. So a report that cites it names typo3_hint_lookup, and a caller who needs more of the subject calls it directly. omittedHints names what the brief left out.'),
             'hintsOwed' => Schema::string('Whose the hints are, and whether typo3_hint_lookup contains more of them for these paths or nothing more. Where no hint matched, the call to make once the paths are known.'),
             'omittedHints' => Schema::listOf(Schema::object([
                 ...Schema::hintReference()['properties'],
@@ -654,6 +664,13 @@ final class TaskGuide extends ReadOnlyTool
                 $ranked,
                 static fn(array $hint): bool => ($hint['scope'] ?? null) !== Scope::Core,
             )) : $ranked;
+            // And a hint another group already quotes is not quoted again. An
+            // audit of a project and its sitepackage got the same upgrade hint
+            // twice, once per group.
+            $quotable = array_values(array_filter(
+                $quotable,
+                static fn(array $hint): bool => !in_array((string) $hint['id'], $quoted, true),
+            ));
             $matched['matchedHints'] = array_slice($quotable, 0, self::HINTS_PER_GROUP);
             $quoted = [...$quoted, ...array_column($matched['matchedHints'], 'id')];
             $found[] = ['scope' => $group['scope'], 'paths' => $group['paths'], 'result' => $matched];
@@ -859,6 +876,7 @@ final class TaskGuide extends ReadOnlyTool
                     $group['result']['matchedHints'],
                     $group['scope'],
                     $target,
+                    $reviews || $triages || $diagnoses ? self::STATEMENTS_PER_HINT_IN_A_REVIEW : null,
                 );
             }
             $lines[] = implode("\n\n", $sectionTexts);
@@ -1133,7 +1151,7 @@ final class TaskGuide extends ReadOnlyTool
             'guides' => $guides,
             'surfaces' => $surfaces,
             'surfacesOwed' => $surfaces === [] ? '' : self::SURFACES_OWED,
-            'hints' => MatchedHints::records($hints['matchedHints']),
+            'hints' => MatchedHints::records($hints['matchedHints'], $reviews || $triages || $diagnoses ? self::STATEMENTS_PER_HINT_IN_A_REVIEW : null),
             'hintsOwed' => $hintsOwed,
             'omittedHints' => $omitted,
             'omittedHintsOwed' => $omittedHintsOwed,

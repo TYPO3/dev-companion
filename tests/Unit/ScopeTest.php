@@ -25,6 +25,7 @@ use TYPO3\DevCompanion\Tests\Support\Requirement;
 use TYPO3\DevCompanion\Tests\Support\TemporaryInstallation;
 use TYPO3\DevCompanion\Tool\Registry;
 use TYPO3\DevCompanion\Tool\ServerScope;
+use TYPO3\DevCompanion\Tool\TaskGuide;
 
 #[Requirement('R-KNW-022')]
 final class ScopeTest extends TestCase
@@ -54,6 +55,39 @@ final class ScopeTest extends TestCase
 
         $systemExtension = Registry::call('typo3_task_guide', ['task' => 'Add a content element', 'paths' => ['core']]);
         self::assertFalse(Scope::from($systemExtension->data['scope'])->isOutsideTheCore());
+    }
+
+    #[Decision('D-GUI-041')]
+    #[Test]
+    public function aReviewBriefQuotesTheFirstStatementsOfAHint(): void
+    {
+        $args = [
+            'task' => 'Audit the site package for TYPO3 conformance and upgrade readiness (review only, no fixes)',
+            'repository' => 'project',
+            'targetVersion' => '14',
+            'paths' => ['extensions/site', 'config/sites/main/config.yaml', 'config/system/settings.php', 'composer.json'],
+        ];
+        $reviewed = Registry::call('typo3_task_guide', [...$args, 'changeType' => 'audit']);
+        $changed = Registry::call('typo3_task_guide', [...$args, 'changeType' => 'feature']);
+        $review = $reviewed->text;
+        $change = $changed->text;
+
+        // The structured half is what a client may show instead of the text,
+        // and on the hosted server it was: the cut there had not reached it.
+        $left = array_filter(array_column($reviewed->data['hints'], 'statementsLeft'));
+        self::assertNotSame([], $left);
+        foreach ($reviewed->data['hints'] as $hint) {
+            self::assertLessThanOrEqual(TaskGuide::STATEMENTS_PER_HINT_IN_A_REVIEW + 1, count($hint['hints']));
+        }
+        self::assertSame([], array_filter(array_column($changed->data['hints'], 'statementsLeft')));
+
+        self::assertMatchesRegularExpression('/^- \\d+ more statements: typo3_hint_lookup with id "[a-z0-9-]+"\\.$/m', $review);
+        self::assertStringNotContainsString('more statements: typo3_hint_lookup', $change, 'a change keeps whole hints');
+        self::assertLessThan(strlen($change), strlen($review));
+
+        // One hint, one block, whichever group of paths matched it first.
+        preg_match_all('/^## (.+)$/m', substr($review, (int) strpos($review, "\nHints:\n")), $titles);
+        self::assertSame(array_unique($titles[1]), $titles[1]);
     }
 
     #[Decision('D-GUI-040')]

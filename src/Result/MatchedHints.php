@@ -18,27 +18,49 @@ use TYPO3\DevCompanion\Knowledge\Versions;
  */
 final class MatchedHints
 {
+    /** Where a block quotes the first statements of a hint, the line that names the rest. */
+    public const STATEMENTS_LEFT = '- %d more statements: typo3_hint_lookup with id "%s".';
+
     /**
      * Matched hints as data, without the internal match patterns.
      *
      * @param array<int, array<string, mixed>> $hints
      * @return array<int, array<string, mixed>>
      */
-    public static function records(array $hints): array
+    public static function records(array $hints, ?int $statements = null): array
     {
-        return array_map(static fn(array $hint): array => [
-            'id' => (string) $hint['id'],
-            'title' => (string) $hint['title'],
-            'category' => (string) $hint['category'],
-            'scope' => ($hint['scope'] ?? null)?->value,
-            'hints' => array_map(static fn(array $statement): array => [
-                'text' => $statement['text'],
-                'since' => $statement['since'],
-                'until' => $statement['until'],
-                'versions' => Versions::label($statement['since'], $statement['until']),
-                'scope' => ($statement['scope'] ?? null)?->value,
-            ], $hint['hints']),
-        ], array_values($hints));
+        return array_map(static function (array $hint) use ($statements): array {
+            $entries = array_slice($hint['hints'], 0, self::quoting(count($hint['hints']), $statements));
+            $record = [
+                'id' => (string) $hint['id'],
+                'title' => (string) $hint['title'],
+                'category' => (string) $hint['category'],
+                'scope' => ($hint['scope'] ?? null)?->value,
+                'hints' => array_map(static fn(array $statement): array => [
+                    'text' => $statement['text'],
+                    'since' => $statement['since'],
+                    'until' => $statement['until'],
+                    'versions' => Versions::label($statement['since'], $statement['until']),
+                    'scope' => ($statement['scope'] ?? null)?->value,
+                ], $entries),
+            ];
+            $rest = count($hint['hints']) - count($entries);
+            if ($rest > 0) {
+                $record['statementsLeft'] = $rest;
+            }
+
+            return $record;
+        }, array_values($hints));
+    }
+
+    /**
+     * How many statements of a hint an answer quotes: all of them, or the
+     * first `$statements` where that leaves more than one out. A line that
+     * names one statement is as long as the statement.
+     */
+    private static function quoting(int $count, ?int $statements): int
+    {
+        return $statements === null || $count <= $statements + 1 ? $count : $statements;
     }
 
     /**
@@ -154,11 +176,12 @@ final class MatchedHints
      *
      * `$of` is the scope of the paths this block matched for. So a statement
      * that declares whose it is can get a label where the answer is for
-     * somebody else.
+     * somebody else. `$statements` quotes that many of each hint and names the
+     * rest by the call that returns them.
      *
      * @param array<int, array<string, mixed>> $hints
      */
-    public static function sections(array $hints, Scope $of, ?int $target): string
+    public static function sections(array $hints, Scope $of, ?int $target, ?int $statements = null): string
     {
         $examples = self::examples($target);
         $sectionTexts = [];
@@ -171,8 +194,13 @@ final class MatchedHints
                     $block[] = $notice;
                 }
                 $block[] = 'Hints:';
-                foreach ($hint['hints'] as $entry) {
+                $entries = array_slice($hint['hints'], 0, self::quoting(count($hint['hints']), $statements));
+                foreach ($entries as $entry) {
                     $block[] = '- ' . self::statement($entry, $of);
+                }
+                $rest = count($hint['hints']) - count($entries);
+                if ($rest > 0) {
+                    $block[] = sprintf(self::STATEMENTS_LEFT, $rest, $hint['id']);
                 }
                 if (isset($examples[$hint['id']])) {
                     $block[] = $examples[$hint['id']];

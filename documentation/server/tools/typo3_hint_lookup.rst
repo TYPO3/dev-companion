@@ -145,6 +145,10 @@ Answers with
             # wherever somebody writes TYPO3: an API that throws throws in a
             # sitepackage too.
             scope: string or null
+        # How many statements of this hint the answer left out after the ones in
+        # hints. typo3_hint_lookup with this id returns all of them. Absent where
+        # hints is the whole hint.
+        statementsLeft: integer  # optional
     # How much of the task the closest hint above covers, between 0 and 1, where 1
     # is every word of it. A hint answers on its own from 0.5. Below that it is here
     # because it claims one of the paths you named or a phrase somebody anticipated.

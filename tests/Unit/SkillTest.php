@@ -1969,6 +1969,40 @@ final class SkillTest extends TestCase
         self::assertStringContainsString('Take the unresolved comments as the work list.', $skill);
     }
 
+    /** SKILL-13 found `review/97304` taken, compared `HEAD` on a chain and restored what the user wanted to test. */
+    #[Decision('D-SKL-119')]
+    #[Test]
+    public function aCheckoutKeepsAnExistingReviewBranchAndFindsItsCommitByChangeId(): void
+    {
+        $skill = (string) preg_replace('/\s+/', ' ', (string) file_get_contents(
+            Paths::root() . '/skills/typo3-core-patch-checkout/SKILL.md',
+        ));
+        self::assertStringContainsString('If that branch already exists, it contains work of the user', $skill);
+        self::assertStringContainsString('Find that commit by its `Change-Id` trailer, not by `HEAD`.', $skill);
+        self::assertStringContainsString('**Exception: the user runs the suites.**', $skill);
+    }
+
+    /** SKILL-16 passed `changeType`, which the skills asked for and the tool refuses. */
+    #[Decision('D-SKL-120')]
+    #[Test]
+    public function aSkillAsksTheCommitMessageGuideForNoArgumentItRefuses(): void
+    {
+        $properties = array_keys(Registry::definitions()[array_search(
+            'typo3_commit_message_guide',
+            array_column(Registry::definitions(), 'name'),
+            true,
+        )]['inputSchema']['properties']);
+        self::assertNotContains('changeType', $properties);
+        foreach (['typo3-core-patch-development', 'typo3-core-patch-review'] as $name) {
+            $skill = (string) preg_replace('/\s+/', ' ', (string) file_get_contents(
+                Paths::root() . '/skills/' . $name . '/SKILL.md',
+            ));
+            self::assertStringNotContainsString('the message and the change type', $skill, $name);
+            self::assertStringNotContainsString('the drafted message and the change type', $skill, $name);
+            self::assertStringContainsString('so the tool takes no `changeType`', $skill, $name);
+        }
+    }
+
     #[Decision('D-SKL-113')]
     #[Test]
     public function aReviewWithNobodyToAskCreatesNoWorktree(): void

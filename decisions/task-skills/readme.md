@@ -10,6 +10,8 @@ one is added.
 - [`D-SKL-116`][D-SKL-116] — A surface the checkout ships nothing for needs no lookup · 2026-12-10
 - [`D-SKL-117`][D-SKL-117] — A finding without a returned rule says so · 2026-12-10
 - [`D-SKL-118`][D-SKL-118] — A patch under review starts from the change · 2026-12-10
+- [`D-SKL-119`][D-SKL-119] — A checkout keeps an existing review branch and finds its commit by Change-Id · 2026-12-10
+- [`D-SKL-120`][D-SKL-120] — A skill asks the commit message guide for no argument it refuses · 2026-12-10
 - [`D-SKL-115`][D-SKL-115] — A session checks each claim before it publishes a text · 2026-12-09
 - [`D-SKL-114`][D-SKL-114] — A defect a review finds blocks submission · 2026-12-07
 - [`D-SKL-113`][D-SKL-113] — A green core-ci vote on the current patch set is a run of the suites · 2026-12-05
@@ -121,6 +123,8 @@ one is added.
 [D-SKL-116]: skl-116-a-surface-the-checkout-ships-nothing-for-needs-no-lookup.md
 [D-SKL-117]: skl-117-a-finding-without-a-returned-rule-says-so.md
 [D-SKL-118]: skl-118-a-patch-under-review-starts-from-the-change.md
+[D-SKL-119]: skl-119-a-checkout-keeps-an-existing-review-branch-and-finds-its-commit-by-change-id.md
+[D-SKL-120]: skl-120-a-skill-asks-the-commit-message-guide-for-no-argument-it-refuses.md
 [D-SKL-115]: skl-115-a-session-checks-each-claim-before-it-publishes-a-text.md
 [D-SKL-114]: skl-114-a-defect-a-review-finds-blocks-submission.md
 [D-SKL-113]: skl-113-a-green-core-ci-vote-on-the-current-patch-set-is-a-run-of-the-suites.md

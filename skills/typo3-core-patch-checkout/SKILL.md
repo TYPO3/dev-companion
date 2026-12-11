@@ -88,7 +88,10 @@ The request usually says which of the four it wants.
    The result is a commit you made, not the revision under review. Put it on a
    branch named `review/<change number>`. A reader can tell that branch from the
    user's work, find it again and delete it on purpose. If the checkout is not
-   clean, create the branch in a worktree.
+   clean, create the branch in a worktree. If that branch already exists, it
+   contains work of the user's or of an earlier attempt. Do not reset it. Add a
+   suffix, such as `review/<change number>-main`, and name the branch in the
+   answer.
 
 4. **As the base for your own work.** "Extend their patch with ours", "amend
    somebody else's change" and "add this to the change" ask for it. The result
@@ -139,6 +142,8 @@ all four options. Only the destination differs:
 
 Then compare the checkout's commit with the commit from step 1. If they differ,
 explain why. With option 3 they always differ, and step 5 says what to report.
+Find that commit by its `Change-Id` trailer, not by `HEAD`. On a chain, `HEAD`
+is the top link. A local copy of an older patch set has the same subject.
 
 ## 5. Rebase onto current code only where the work needs it
 
@@ -192,6 +197,11 @@ goes on, on the review branch. Steps 2, 3, 5 and 6 below would move the checkout
 off the result or delete it. So run only steps 1 and 4. Then report the branch,
 the commit, and what on it is not the author's. Say that you left the checkout
 there on purpose. Neither "restored" nor silence is a correct report.
+
+**Exception: the user runs the suites.** "So I can run the tests against it"
+asks for the result to stay. Where the patch applied, run only steps 1 and 4.
+Report the branch or the worktree, the commit, and the commands that remove it
+afterwards. Where a rule stopped the work, restore the checkout as below.
 
 On the branch path, run these six steps in this order. Each one makes the next
 one possible.

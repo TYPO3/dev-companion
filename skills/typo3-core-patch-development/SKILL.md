@@ -308,9 +308,10 @@ that manual is in `typo3_rule_lookup` with
 
 ## Commit and push
 
-**Check the message with `typo3_commit_message_guide`.** Pass `workflow="core"`,
-the drafted message and the change type. It reports what is still wrong before
-the hook does. Always state the workflow. The default is a repository of your
+**Check the message with `typo3_commit_message_guide`.** Pass `workflow="core"`
+and the drafted message as `message`. Its subject keyword is the change type, so
+the tool takes no `changeType`. It reports what is still wrong before the hook
+does. Always state the workflow. The default is a repository of your
 own, which needs neither the Forge issue nor the `Releases:` trailer.
 
 The rules behind it are one page: `typo3_rule_lookup` with

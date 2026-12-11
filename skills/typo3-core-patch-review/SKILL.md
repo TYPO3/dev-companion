@@ -316,8 +316,9 @@ the patch off once, so each cause gets its share. `typo3_rule_lookup` with
 
 ## 5. Check the commit message and the target branch
 
-Call `typo3_commit_message_guide` with `workflow="core"`, the message and the
-change type. It says whether the core accepts the message. Without
+Call `typo3_commit_message_guide` with `workflow="core"` and the message as
+`message`. Its subject keyword is the change type, so the tool takes no
+`changeType`. It says whether the core accepts the message. Without
 `workflow="core"`, it checks the message as for a repository of its own. Then it
 asks for no Forge issue.
 

@@ -9,7 +9,8 @@
     "appliesTo": [
       "Configuration/Sets/",
       "site set",
-      "set",
+      "settings.definitions.yaml",
+      "settings definitions",
       "setup.typoscript",
       "constants.typoscript",
       ".typoscript",

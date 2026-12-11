@@ -56,6 +56,23 @@ final class ScopeTest extends TestCase
         self::assertFalse(Scope::from($systemExtension->data['scope'])->isOutsideTheCore());
     }
 
+    #[Decision('D-GUI-039')]
+    #[Test]
+    public function aBriefOutsideTheCoreQuotesNoHintForTheCore(): void
+    {
+        $brief = Registry::call('typo3_task_guide', [
+            'task' => 'Set up PHPStan and php-cs-fixer for an extension and run them in CI',
+            'changeType' => 'cleanup',
+            'repository' => 'extension',
+            'targetVersion' => '14',
+        ])->data;
+
+        $quoted = array_column($brief['hints'], 'id');
+        self::assertNotContains('core-static-analysis', $quoted);
+        self::assertNotContains('site-sets', $quoted);
+        self::assertContains('core-static-analysis', array_column($brief['omittedHints'], 'id'));
+    }
+
     /** A server outside any repository reads none, and the caller knows which one it sits in. */
     #[Decision('D-SCO-019')]
     #[Test]

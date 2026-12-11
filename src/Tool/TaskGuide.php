@@ -647,7 +647,14 @@ final class TaskGuide extends ReadOnlyTool
                     'category' => (string) $hint['category'],
                 ];
             }
-            $matched['matchedHints'] = array_slice($ranked, 0, self::HINTS_PER_GROUP);
+            // A hint for the core stays named, not quoted, in a call outside it.
+            // Ranked last, it still filled a free place. A PHPStan setup for an
+            // extension got the core's phpstan.neon rules whole (`D-GUI-039`).
+            $quotable = $group['scope']->isOutsideTheCore() ? array_values(array_filter(
+                $ranked,
+                static fn(array $hint): bool => ($hint['scope'] ?? null) !== Scope::Core,
+            )) : $ranked;
+            $matched['matchedHints'] = array_slice($quotable, 0, self::HINTS_PER_GROUP);
             $quoted = [...$quoted, ...array_column($matched['matchedHints'], 'id')];
             $found[] = ['scope' => $group['scope'], 'paths' => $group['paths'], 'result' => $matched];
         }

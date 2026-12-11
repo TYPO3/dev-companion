@@ -104,10 +104,33 @@ final class Registry
             // Closed against an argument nothing here knows, for every tool at
             // once. Open, the validator drops a misspelt parameter and the tool
             // answers as if it was never sent, `D-ANS-053`.
-            'inputSchema' => $tool::inputSchema() + ['additionalProperties' => false],
+            'inputSchema' => self::acceptingTheVersion($tool::inputSchema()) + ['additionalProperties' => false],
             'annotations' => $tool::annotations(),
             'outputSchema' => Schema::withOwed($tool::outputSchema()),
         ], self::offered());
+    }
+
+    /** What a tool that answers the same for every version says about the one it is passed. */
+    public const ANY_VERSION = 'Accepted so that one targetVersion can go on every call, as the instructions say. '
+        . 'This tool answers the same for every TYPO3 version.';
+
+    /**
+     * The schema with a targetVersion, where the tool declares none of its own.
+     *
+     * The instructions say to pass it on every call. A closed schema then
+     * refused it on the tools whose answer does not depend on a version, and a
+     * session lost a round trip on `typo3_gerrit_lookup` (`D-ANS-200`).
+     *
+     * @param array<string, mixed> $schema
+     * @return array<string, mixed>
+     */
+    private static function acceptingTheVersion(array $schema): array
+    {
+        $properties = (array) ($schema['properties'] ?? []);
+        $properties['targetVersion'] ??= ['type' => 'string', 'description' => self::ANY_VERSION];
+        $schema['properties'] = $properties;
+
+        return $schema;
     }
 
     /**

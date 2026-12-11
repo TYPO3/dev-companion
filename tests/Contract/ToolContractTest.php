@@ -96,6 +96,20 @@ final class ToolContractTest extends TestCase
         }
     }
 
+    /** The instructions say to pass targetVersion on every call, so every tool takes it. */
+    #[Decision('D-ANS-200')]
+    #[Test]
+    public function everyToolTakesTheTargetVersion(): void
+    {
+        foreach (Registry::definitions() as $definition) {
+            self::assertArrayHasKey(
+                'targetVersion',
+                $definition['inputSchema']['properties'],
+                $definition['name'] . ' refuses the targetVersion the instructions say to pass',
+            );
+        }
+    }
+
     /**
      * A title is for the person a client lists the tool to, and it stays short
      * enough for a listing and a permission dialog. A title that recites the

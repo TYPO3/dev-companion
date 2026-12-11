@@ -98,6 +98,9 @@ Takes
     # in its own subject and needs no argument; the checks read [WIP] and [PoC]
     # there the same way.
     workInProgress: boolean  # optional
+    # Accepted so that one targetVersion can go on every call, as the instructions
+    # say. This tool answers the same for every TYPO3 version.
+    targetVersion: string  # optional
 
 Answers with
 ------------

@@ -35,7 +35,11 @@ typo3_extension_describe. Answers from: packages.
 Takes
 -----
 
-Nothing.
+.. code-block:: yaml
+
+    # Accepted so that one targetVersion can go on every call, as the instructions
+    # say. This tool answers the same for every TYPO3 version.
+    targetVersion: string  # optional
 
 Answers with
 ------------

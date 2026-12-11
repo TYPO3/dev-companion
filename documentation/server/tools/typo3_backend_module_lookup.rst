@@ -41,6 +41,9 @@ Takes
     # reports a value a variable or a constant computes as unresolvable rather than
     # follows it. Not with query.
     file: string  # optional
+    # Accepted so that one targetVersion can go on every call, as the instructions
+    # say. This tool answers the same for every TYPO3 version.
+    targetVersion: string  # optional
 
 Answers with
 ------------

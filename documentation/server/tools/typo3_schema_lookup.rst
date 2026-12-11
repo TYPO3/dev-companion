@@ -40,6 +40,9 @@ Takes
     # The table to list the derived columns of, for example "tt_content". Omit to
     # list every table TYPO3 derives columns for, with how many each gets.
     table: string  # optional
+    # Accepted so that one targetVersion can go on every call, as the instructions
+    # say. This tool answers the same for every TYPO3 version.
+    targetVersion: string  # optional
 
 Answers with
 ------------

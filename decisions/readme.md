@@ -120,6 +120,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 
 ### answers
 
+- [`D-ANS-200`][D-ANS-200] — Every tool takes the target version · 2026-12-10
 - [`D-ANS-199`][D-ANS-199] — A change answer says whether the change is work in progress · 2026-12-09
 - [`D-ANS-197`][D-ANS-197] — An issue answer is built from the first provider that answers · 2026-11-27
 - [`D-ANS-198`][D-ANS-198] — A change answer is built from the first provider that answers · 2026-11-27
@@ -310,6 +311,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-ANS-002`][D-ANS-002] — Rarity, field length and corpus length decide a lookup's rank · 2026-07-30
 - [`D-ANS-003`][D-ANS-003] — Retrieval stays lexical and runtime inspection stays narrow · 2026-07-30
 
+[D-ANS-200]: answers/ans-200-every-tool-takes-the-target-version.md
 [D-ANS-199]: answers/ans-199-a-change-answer-says-whether-the-change-is-work-in-progress.md
 [D-ANS-197]: answers/ans-197-an-issue-answer-is-built-from-the-first-provider-that-answers.md
 [D-ANS-198]: answers/ans-198-a-change-answer-is-built-from-the-first-provider-that-answers.md

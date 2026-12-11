@@ -35,6 +35,9 @@ Takes
     # "SYS/formEngine/formDataGroup". Named apart from path, which is a file
     # everywhere else on this server — D-ANS-137.
     configurationPath: string
+    # Accepted so that one targetVersion can go on every call, as the instructions
+    # say. This tool answers the same for every TYPO3 version.
+    targetVersion: string  # optional
 
 Answers with
 ------------

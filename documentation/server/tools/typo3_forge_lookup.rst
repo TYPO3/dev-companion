@@ -174,6 +174,9 @@ Takes
     # enumeration stops at 50 a page; offset reaches the next one, and breakdown
     # answers how a larger set spreads.
     limit: integer  # optional
+    # Accepted so that one targetVersion can go on every call, as the instructions
+    # say. This tool answers the same for every TYPO3 version.
+    targetVersion: string  # optional
 
 The call has exactly one of these sets of arguments:
 

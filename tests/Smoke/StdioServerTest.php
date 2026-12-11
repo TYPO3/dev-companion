@@ -868,6 +868,19 @@ final class StdioServerTest extends TestCase
         );
     }
 
+    /** SKILL-13 passed targetVersion to the Gerrit lookup as the instructions say, and was refused. */
+    #[Decision('D-ANS-200')]
+    #[Test]
+    public function aToolThatAnswersForEveryVersionTakesTheTargetVersion(): void
+    {
+        $response = $this->session([$this->request(2, 'tools/call', [
+            'name' => 'typo3_server_scope',
+            'arguments' => ['targetVersion' => '15.0'],
+        ])])[2];
+
+        self::assertArrayNotHasKey('error', $response);
+    }
+
     #[Test]
     public function anUnknownToolIsAnError(): void
     {

@@ -38,6 +38,9 @@ Takes
     tag: string  # optional
     # Maximum services to return.
     limit: integer  # optional
+    # Accepted so that one targetVersion can go on every call, as the instructions
+    # say. This tool answers the same for every TYPO3 version.
+    targetVersion: string  # optional
 
 Answers with
 ------------

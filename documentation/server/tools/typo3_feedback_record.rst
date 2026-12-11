@@ -79,6 +79,9 @@ Takes
     # What the server should have answered or should be able to do instead. At most
     # 4000 characters; the channel cuts a longer text there rather than refuses it.
     suggestion: string  # optional
+    # Accepted so that one targetVersion can go on every call, as the instructions
+    # say. This tool answers the same for every TYPO3 version.
+    targetVersion: string  # optional
 
 Answers with
 ------------

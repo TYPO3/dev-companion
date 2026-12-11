@@ -186,6 +186,9 @@ Takes
     # How many changes come back from a search or the backlog. A change read by name
     # is one answer whatever this says.
     limit: integer  # optional
+    # Accepted so that one targetVersion can go on every call, as the instructions
+    # say. This tool answers the same for every TYPO3 version.
+    targetVersion: string  # optional
 
 The call has exactly one of these sets of arguments:
 

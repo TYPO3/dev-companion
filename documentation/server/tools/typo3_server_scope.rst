@@ -31,6 +31,9 @@ Takes
     # instructions clients receive at initialize time, and the tools your list
     # lacks. The withheld field says what each part left out would have contained.
     sections: [string]  # optional
+    # Accepted so that one targetVersion can go on every call, as the instructions
+    # say. This tool answers the same for every TYPO3 version.
+    targetVersion: string  # optional
 
 Answers with
 ------------

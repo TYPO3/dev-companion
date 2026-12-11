@@ -44,6 +44,9 @@ Takes
     # and "list_type" beside it for a plugin on TYPO3 12 and 13. Omit it for a
     # column that declares one structure and no record type.
     record: object  # optional
+    # Accepted so that one targetVersion can go on every call, as the instructions
+    # say. This tool answers the same for every TYPO3 version.
+    targetVersion: string  # optional
 
 Answers with
 ------------

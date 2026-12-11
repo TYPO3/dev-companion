@@ -578,7 +578,9 @@ final class TaskGuide extends ReadOnlyTool
         $scope = count($placed) === 1 ? $placed[0]['scope'] : Scope::of('', $task, $stated);
         $outsideCore = Scope::everyPlacedPathIsOutsideTheCore($groups);
 
-        $coreWork = Scope::isCoreWork($paths, $task);
+        // A caller who states the core states core work, where nothing in
+        // the call placed it elsewhere (`D-SCO-020`).
+        $coreWork = Scope::isCoreWork($paths, $task) || ($stated === Scope::Core && $scope === Scope::Core);
         $statedIntent = self::CHANGE_TYPE_INTENT[$changeType] ?? '';
         $statedIntents = $statedIntent === '' ? [] : [$statedIntent];
         $intents = TaskIntents::limitedToPaths(

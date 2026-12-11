@@ -7,6 +7,7 @@ above it.
 See [the decisions readme](../readme.md) for how a session writes an entry and when it adds one.
 
 - [`D-SCO-019`][D-SCO-019] — A repository the caller states places a call nothing else placed · 2026-12-10
+- [`D-SCO-020`][D-SCO-020] — A link to review is the core, and a stated core is core work · 2026-12-10
 - [`D-SCO-018`][D-SCO-018] — A patch from review is core work · 2026-11-27
 - [`D-SCO-017`][D-SCO-017] — The root manifest belongs to the repository the session is in · 2026-10-28
 - [`D-SCO-015`][D-SCO-015] — An intent's routing line names the core artifact it needs · 2026-08-28
@@ -23,6 +24,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-SCO-006`][D-SCO-006] — Every surface says who this server answers for · 2026-07-29
 
 [D-SCO-019]: sco-019-a-repository-the-caller-states-places-a-call-nothing-else-placed.md
+[D-SCO-020]: sco-020-a-link-to-review-is-the-core-and-a-stated-core-is-core-work.md
 [D-SCO-018]: sco-018-a-patch-from-review-is-core-work.md
 [D-SCO-017]: sco-017-the-root-manifest-belongs-to-the-repository-the-session-is-in.md
 [D-SCO-015]: sco-015-an-intents-routing-line-names-the-core-artifact-it-needs.md

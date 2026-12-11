@@ -46,7 +46,7 @@
           "call": "typo3_changelog_lookup"
         },
         {
-          "question": "an issue or a change under review",
+          "question": "an issue, a change under review, a Forge or Gerrit link",
           "call": "typo3_forge_lookup, typo3_gerrit_lookup"
         }
       ],
@@ -65,7 +65,7 @@
         "typo3-development-installation": "local installation, DDEV, a site that does not boot",
         "typo3-core-issue-triage": "forge backlog, whether an issue still reproduces",
         "typo3-core-patch-checkout": "get a Gerrit change into a checkout",
-        "typo3-core-patch-development": "write and push a core patch",
+        "typo3-core-patch-development": "write, finish and push a core patch",
         "typo3-core-patch-review": "review a core patch"
       },
       "then": "Query in English: the match is lexical.",

@@ -540,10 +540,21 @@
       "rebase the chain",
       "relation chain",
       "rebase the patch",
-      "rebase the change"
+      "rebase the change",
+      "take over",
+      "current on main",
+      "onto current main",
+      "up to date with main",
+      "pick up the change",
+      "pick up the patch",
+      "continue the change",
+      "continue the patch"
     ],
     "matchWeak": [
       "review.typo3.org",
+      "rebase on main",
+      "rebase onto main",
+      "sync with main",
       "refs/changes",
       "patch set"
     ],
@@ -628,7 +639,15 @@
       "finish this patch",
       "finish a patch",
       "finish the change",
-      "complete the patch"
+      "complete the patch",
+      "take over the change",
+      "take over the patch",
+      "continue the change",
+      "continue the patch",
+      "continue it",
+      "finish patch",
+      "finish change",
+      "complete patch"
     ],
     "rulesQuery": "",
     "checklist": [],
@@ -658,7 +677,15 @@
       "reviewing my",
       "review a",
       "and review",
-      "review it"
+      "review it",
+      "please review",
+      "review please",
+      "review, please",
+      "to review",
+      "review https://review.typo3.org",
+      "review review.typo3.org",
+      ", review,",
+      ", review and"
     ],
     "rulesQuery": "",
     "checklist": [

@@ -197,6 +197,36 @@ final class ScopeTest extends TestCase
         self::assertContains('core-static-analysis', array_column($brief['omittedHints'], 'id'));
     }
 
+    /** A Gerrit link's path is Packages/TYPO3.CMS, which is the core and not a package. */
+    #[Decision('D-SCO-020')]
+    #[Test]
+    public function aLinkToReviewPlacesTheCoreAndNoPackage(): void
+    {
+        $link = 'Review https://review.typo3.org/c/Packages/TYPO3.CMS/+/98396 for me';
+        self::assertSame(Scope::Core, Scope::of('', $link));
+
+        $skills = Registry::call('typo3_task_guide', ['task' => $link])->data['skills'];
+        self::assertSame(['typo3-core-patch-review'], $skills);
+    }
+
+    /** A caller who states the core gets the core's skills for words that name no core marker. */
+    #[Decision('D-SCO-020')]
+    #[Test]
+    public function aStatedCoreRoutesToTheCoreSkills(): void
+    {
+        $task = ['task' => '[BUGFIX] Keep the editor alive across DOM moves. Review, please.'];
+
+        self::assertSame(['typo3-extension-health'], Registry::call('typo3_task_guide', $task)->data['skills']);
+        self::assertSame(
+            ['typo3-core-patch-review'],
+            Registry::call('typo3_task_guide', [...$task, 'repository' => 'core'])->data['skills'],
+        );
+        self::assertSame(
+            ['typo3-extension-health'],
+            Registry::call('typo3_task_guide', [...$task, 'repository' => 'extension'])->data['skills'],
+        );
+    }
+
     /** A server outside any repository reads none, and the caller knows which one it sits in. */
     #[Decision('D-SCO-019')]
     #[Test]

@@ -6,6 +6,7 @@ namespace TYPO3\DevCompanion\Tests\Unit;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Input\StringInput;
 use Symfony\Component\Console\Output\BufferedOutput;
@@ -169,6 +170,37 @@ final class ScenariosTest extends TestCase
         ])->data['skills'];
 
         self::assertContains('typo3-core-patch-checkout', $skills);
+    }
+
+    /**
+     * A change somebody else pushed and the caller now finishes. The checkout
+     * comes first, because the change is on review and not in the checkout.
+     */
+    /** A session's own summary of SKILL-16, terse as such a summary is. */
+    #[Decision('D-GUI-045')]
+    #[Test]
+    public function aTerseSummaryStillNamesTheReviewAndThePatch(): void
+    {
+        $skills = Registry::call('typo3_task_guide', [
+            'task' => 'Finish patch 98396: Keep the CKEditor 5 instance alive across DOM moves; write Forge issue, review, rebase on main',
+            'repository' => 'core',
+            'changeType' => 'bugfix',
+        ])->data['skills'];
+
+        self::assertContains('typo3-core-patch-review', $skills);
+        self::assertContains('typo3-core-patch-development', $skills);
+    }
+
+    #[Decision('D-GUI-045')]
+    #[TestWith(['Finish this patch for me, review it thoroughly and make sure it is current on main. https://review.typo3.org/c/Packages/TYPO3.CMS/+/98396'])]
+    #[TestWith(['Take over the change https://review.typo3.org/c/Packages/TYPO3.CMS/+/98396 and continue it'])]
+    #[Test]
+    public function aChangeTakenOverFromReviewStartsWithTheCheckout(string $task): void
+    {
+        $skills = Registry::call('typo3_task_guide', ['task' => $task])->data['skills'];
+
+        self::assertSame('typo3-core-patch-checkout', $skills[0] ?? null);
+        self::assertContains('typo3-core-patch-development', $skills);
     }
 
     /** @return array<string, array{0: string, 1: string}> */

@@ -35,6 +35,9 @@ enum Scope: string
     /** Nothing in the call placed the work. Paths only. */
     case Uncertain = 'uncertain';
 
+    /** A link to the review server or the tracker, which the prose keeps only the host of. */
+    private const TRACKER_LINK = '~(?:https?://)?(review|forge)\.typo3\.org/\S*~';
+
     /**
      * Paths and phrases that place a task in an extension.
      *
@@ -209,7 +212,10 @@ enum Scope: string
     public static function of(string $path, string $text = '', ?self $stated = null): self
     {
         $lowered = self::normalise($path);
-        $prose = mb_strtolower($text);
+        // A link to review or the tracker names its host and nothing else. The
+        // path of a Gerrit link is Packages/TYPO3.CMS, and the extension marker
+        // read it as a package (`D-SCO-020`).
+        $prose = (string) preg_replace(self::TRACKER_LINK, '$1.typo3.org', mb_strtolower($text));
 
         // What this path says about itself. Nothing said about the call as a
         // whole moves it, which is what keeps two paths of one call apart.

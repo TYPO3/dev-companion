@@ -19,14 +19,22 @@ use TYPO3\DevCompanion\Server\ExcludedTools;
 final class SkillLookup extends ReadOnlyTool
 {
     /**
-     * Said with a skill where the two describe tools are not offered.
+     * Said in front of a skill where the two describe tools are not offered.
      *
-     * `skills/base.md` opens its order with them. Three recorded sessions took
-     * the whole order as void when the first call was not there.
+     * `skills/base.md` opens its order with them, and its step 3 leaves
+     * `targetVersion` out. Three recorded sessions took the whole order as void
+     * when the first call was not there. Behind the skill, four more read the
+     * steps they could not take before they reached this.
      */
-    private const WITHOUT_A_PROJECT = 'typo3_project_describe and typo3_extension_describe are not in your tool '
-        . 'list, because this server reads no project. Read the TYPO3 version, the packages and the declared '
-        . 'commands in the checkout yourself. Then continue the order at typo3_task_guide and pass targetVersion.';
+    private const WITHOUT_A_PROJECT = 'This server reads no project, so read this before the workflow. '
+        . 'typo3_project_describe, typo3_extension_describe and every other tool a step names that is not in your '
+        . 'tool list read an installation. Take each of those facts from the checkout: the TYPO3 and PHP version, '
+        . 'the packages and the declared commands from composer.json, ext_emconf.php, .ddev/config.yaml and the CI '
+        . 'file, and a registration or a label from the file that declares it. Mark each declared command check, '
+        . 'change or unknown yourself, from what it runs. The order continues at typo3_task_guide. Pass repository '
+        . 'and targetVersion there, also where a step says to leave targetVersion out: this server cannot read which '
+        . 'majors the package declares. Where the package declares several, pass the one the task is for and name '
+        . 'it in the report.';
 
     public static function name(): string
     {
@@ -63,6 +71,7 @@ final class SkillLookup extends ReadOnlyTool
     public static function outputSchema(): array
     {
         return Schema::object([
+            'first' => Schema::string('What to read before body where this server reads no project: what replaces the calls a step names and this server does not offer. Empty where it offers them.'),
             'id' => Schema::nullableString('The skill the answer is for. Null where the call named none, or one this server does not publish.'),
             'file' => Schema::nullableString('The file in body, as the skill names it: SKILL.md or a reference. Null where the answer is the list.'),
             'body' => Schema::string('The file, whole. Empty where the answer is the list.'),
@@ -72,7 +81,7 @@ final class SkillLookup extends ReadOnlyTool
                 'id' => Schema::string(),
                 'summary' => Schema::string('The work the skill is for, in its own words.'),
             ], ['id', 'summary']), 'Every skill this server publishes, where the call named none or missed.'),
-        ], ['id', 'file', 'body', 'base', 'references', 'skills']);
+        ], ['first', 'id', 'file', 'body', 'base', 'references', 'skills']);
     }
 
     public static function answer(array $args): ToolResult
@@ -93,6 +102,7 @@ final class SkillLookup extends ReadOnlyTool
             }
 
             return ToolResult::create(implode("\n", $lines), [
+                'first' => '',
                 'id' => null,
                 'file' => null,
                 'body' => '',
@@ -106,6 +116,7 @@ final class SkillLookup extends ReadOnlyTool
         $reference = trim((string) ($args['reference'] ?? ''));
         if ($reference !== '' && $reference !== Skills::BASE && !in_array($reference, $references, true)) {
             return ToolResult::create(sprintf('%s names no file %s.', $id, $reference), [
+                'first' => '',
                 'id' => $id,
                 'file' => null,
                 'body' => '',
@@ -117,17 +128,13 @@ final class SkillLookup extends ReadOnlyTool
 
         $body = $reference === '' ? Skills::read($id) : Skills::reference($id, $reference);
         $base = $reference === '' ? Skills::reference($id, Skills::BASE) : '';
-        $due = [];
-        if ($reference === '') {
-            $due[] = 'Follow this workflow from its first step. base is where it starts.';
-            if (!ExcludedTools::offers(ProjectDescribe::name())) {
-                $due[] = self::WITHOUT_A_PROJECT;
-            }
-        }
+        $first = $reference === '' && !ExcludedTools::offers(ProjectDescribe::name()) ? self::WITHOUT_A_PROJECT : '';
 
         return ToolResult::create(
-            $body . ($base === '' ? '' : "\n\n---\n\n" . Skills::BASE . "\n\n" . $base),
+            ($first === '' ? '' : $first . "\n\n---\n\n")
+                . $body . ($base === '' ? '' : "\n\n---\n\n" . Skills::BASE . "\n\n" . $base),
             [
+                'first' => $first,
                 'id' => $id,
                 'file' => $reference === '' ? 'SKILL.md' : $reference,
                 'body' => $body,
@@ -135,7 +142,7 @@ final class SkillLookup extends ReadOnlyTool
                 'references' => $references,
                 'skills' => [],
             ],
-            $due,
+            $reference === '' ? ['Follow this workflow from its first step. base is where it starts.'] : [],
         );
     }
 }

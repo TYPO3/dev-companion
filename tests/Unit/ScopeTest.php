@@ -56,6 +56,29 @@ final class ScopeTest extends TestCase
         self::assertFalse(Scope::from($systemExtension->data['scope'])->isOutsideTheCore());
     }
 
+    /** A server outside any repository reads none, and the caller knows which one it sits in. */
+    #[Decision('D-SCO-019')]
+    #[Test]
+    public function aStatedRepositoryPlacesACallNothingElsePlaced(): void
+    {
+        $task = ['task' => 'Add functional tests for the persistence', 'changeType' => 'test'];
+
+        $unplaced = Registry::call('typo3_task_guide', $task)->data;
+        self::assertSame(Scope::Uncertain, Scope::from($unplaced['scope']));
+        self::assertStringContainsString('runTests.sh', json_encode($unplaced['checks'], JSON_THROW_ON_ERROR));
+
+        $stated = Registry::call('typo3_task_guide', [...$task, 'repository' => 'extension'])->data;
+        self::assertSame(Scope::Extension, Scope::from($stated['scope']));
+        self::assertStringNotContainsString('runTests.sh', json_encode($stated['checks'], JSON_THROW_ON_ERROR));
+
+        $path = Registry::call('typo3_task_guide', [
+            ...$task,
+            'repository' => 'extension',
+            'paths' => ['typo3/sysext/core/Classes/DataHandling/DataHandler.php'],
+        ])->data;
+        self::assertSame(Scope::Core, Scope::from($path['scope']));
+    }
+
     /**
      * The installation the session sits in is the weakest of the signals, so a
      * path into the core still overrules it — `D-SCO-005`.

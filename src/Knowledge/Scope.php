@@ -203,8 +203,10 @@ enum Scope: string
      *
      * @param string $path one path, or '' where the call named none and only
      *                     what the caller said about it can decide
+     * @param self|null $stated the repository the caller says it works in,
+     *                          read where nothing else placed the work
      */
-    public static function of(string $path, string $text = ''): self
+    public static function of(string $path, string $text = '', ?self $stated = null): self
     {
         $lowered = self::normalise($path);
         $prose = mb_strtolower($text);
@@ -232,7 +234,7 @@ enum Scope: string
                 }
             }
             if (in_array($lowered, self::ROOT_MANIFEST, true)) {
-                $repository = self::ofTheRepositoryStartedIn();
+                $repository = self::ofTheRepositoryStartedIn($stated);
                 if ($repository !== self::Uncertain) {
                     return $repository;
                 }
@@ -295,11 +297,17 @@ enum Scope: string
         // That signal, and where there is no installation either, nothing in
         // the call has placed the work at all. That is not the core by default:
         // it is the case R-AUD-002 names, and the answer says so.
-        return self::ofTheRepositoryStartedIn();
+        return self::ofTheRepositoryStartedIn($stated);
     }
 
-    /** What the repository the session works in is, as a scope. */
-    private static function ofTheRepositoryStartedIn(): self
+    /**
+     * What the repository the session works in is, as a scope.
+     *
+     * A server outside any repository reads none, and the caller sits in one.
+     * So what the caller states answers where the server found nothing, and
+     * never against what the server read.
+     */
+    private static function ofTheRepositoryStartedIn(?self $stated = null): self
     {
         return match (Instance::startedIn()) {
             // The project rather than an extension inside it: nothing named a
@@ -307,7 +315,7 @@ enum Scope: string
             Instance::KIND_COMPOSER_PROJECT => self::Project,
             Instance::KIND_CORE_CHECKOUT => self::Core,
             Instance::KIND_EXTENSION_REPOSITORY => self::Extension,
-            default => self::Uncertain,
+            default => $stated ?? self::Uncertain,
         };
     }
 
@@ -383,10 +391,10 @@ enum Scope: string
      * @param array<int, string> $paths
      * @return array<int, array{path: string, scope: self}>
      */
-    public static function ofEach(array $paths, string $text = ''): array
+    public static function ofEach(array $paths, string $text = '', ?self $stated = null): array
     {
         return array_values(array_map(
-            static fn(string $path): array => ['path' => $path, 'scope' => self::of($path, $text)],
+            static fn(string $path): array => ['path' => $path, 'scope' => self::of($path, $text, $stated)],
             $paths,
         ));
     }
@@ -452,10 +460,10 @@ enum Scope: string
      * @param array<int, array{path: string, scope: self}> $scopes
      * @return array<int, array{scope: self, paths: array<int, string>}>
      */
-    public static function groups(array $paths, array $scopes, string $text): array
+    public static function groups(array $paths, array $scopes, string $text, ?self $stated = null): array
     {
         if ($paths === []) {
-            return [['scope' => self::of('', $text), 'paths' => []]];
+            return [['scope' => self::of('', $text, $stated), 'paths' => []]];
         }
 
         $groups = [];

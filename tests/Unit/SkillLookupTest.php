@@ -68,9 +68,11 @@ final class SkillLookupTest extends TestCase
     {
         putenv(ExcludedTools::VARIABLE . '=typo3_project_describe,typo3_extension_describe');
 
-        $owed = Registry::call('typo3_skill_lookup', ['id' => 'typo3-extension-testing'])->data['owed'];
+        $answer = Registry::call('typo3_skill_lookup', ['id' => 'typo3-extension-testing']);
 
-        self::assertStringContainsString('continue the order at typo3_task_guide', implode(' ', $owed));
+        self::assertSame('first', array_key_first($answer->data));
+        self::assertStringContainsString('The order continues at typo3_task_guide', $answer->data['first']);
+        self::assertStringStartsWith($answer->data['first'], $answer->text);
     }
 
     #[Test]
@@ -78,7 +80,7 @@ final class SkillLookupTest extends TestCase
     {
         $instructions = Coverage::instructions('', true);
 
-        self::assertStringStartsWith('Call typo3_task_guide', $instructions);
+        self::assertStringContainsString('call typo3_task_guide with the task, repository', $instructions);
         foreach (Skills::skills() as $skill) {
             self::assertStringContainsString(
                 "\n- " . substr($skill['id'], strlen('typo3-')) . ': ',

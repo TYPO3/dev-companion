@@ -47,6 +47,12 @@ Takes
     # An extension key counts as a path. A subsystem with no path to name belongs in
     # task, because the answer reads every entry here as a file.
     paths: [string]  # optional
+    # One of: core, project, extension. The kind of repository the work is in: the
+    # TYPO3 core, the site repository around an installation, or a package. Pass it
+    # where the call names no path yet. A path and the repository this server
+    # started in decide before it. Without any of the three, the answer is the one
+    # for the core.
+    repository: string  # optional
     # The TYPO3 version this task is for, for example "13.4" or "14". The answer
     # leaves out conventions that are not true there, those the repository needs for
     # another major it declares included. Defaults to every major this repository

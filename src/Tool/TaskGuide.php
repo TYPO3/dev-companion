@@ -21,6 +21,7 @@ use TYPO3\DevCompanion\Result\Schema;
 use TYPO3\DevCompanion\Result\ToolResult;
 use TYPO3\DevCompanion\Result\VersionScope;
 use TYPO3\DevCompanion\Sdk\ResourceHandler;
+use TYPO3\DevCompanion\Server\ExcludedTools;
 use TYPO3\DevCompanion\Server\Installer;
 
 /**
@@ -413,6 +414,15 @@ final class TaskGuide extends ReadOnlyTool
         return 'Answers what one change needs, which a repository\'s own conventions file cannot. That file states its rules once for every task. This narrows them to the kind of change, the paths and the TYPO3 majors in front of you. It goes down to whether this fix needs a changelog entry. Where such a rule stays general it names the call that settles it, the branches a Releases: trailer takes among them. The answer is a task checklist with the hints and core checks that match. Not only for work that ends in a patch. Whether an open bug report is still true is changeType "triage", and a review of a body of code is "audit". An audit of a project or an extension comes back with the surfaces to write down before the first read. A boot of an installation is "operations", and the cause of a defect before anybody changes it is "diagnosis". All four get a brief of their own rather than the steps a patch needs. Built from bundled conventions only: it does not read your checkout, so it also names what you have to establish there yourself. It routes to the lookups that fit the task. It names the task skill that covers the work where a published one does. It names the guide that writes the work up where this server has one. The hints for a set of paths without the checklist around them are typo3_hint_lookup, and a procedure read whole is typo3_rule_lookup. Work that reads as a project or third-party extension gets what transfers only. The answer leaves out the core checks, checklist items and steps that name something only the core repository has.';
     }
 
+    /**
+     * What a caller can state its repository as: `repository` in the schema.
+     *
+     * Six of fourteen recorded sessions outside any repository called before
+     * they knew a path. Each got the core's checks for an extension or a
+     * project, although each knew which of the three it sat in.
+     */
+    private const REPOSITORIES = [Scope::Core, Scope::Project, Scope::Extension];
+
     public static function inputSchema(): array
     {
         return [
@@ -420,6 +430,7 @@ final class TaskGuide extends ReadOnlyTool
             'properties' => [
                 'task' => ['type' => 'string', 'minLength' => 1, 'description' => 'Short description of the TYPO3 core task, in English.'],
                 'paths' => ['type' => 'array', 'items' => ['type' => 'string'], 'default' => [], 'description' => 'The files the task is about, as they are in the repository they belong to. Pass them where the work touches more than one place. The answer places each on its own, so a core path and an extension path in one call get two verdicts. An extension key counts as a path. A subsystem with no path to name belongs in task, because the answer reads every entry here as a file.'],
+                'repository' => ['type' => 'string', 'enum' => ['core', 'project', 'extension'], 'description' => 'The kind of repository the work is in: the TYPO3 core, the site repository around an installation, or a package. Pass it where the call names no path yet. A path and the repository this server started in decide before it. Without any of the three, the answer is the one for the core.'],
                 'targetVersion' => ['type' => 'string', 'description' => 'The TYPO3 version this task is for, for example "13.4" or "14". The answer leaves out conventions that are not true there, those the repository needs for another major it declares included. Defaults to every major this repository declares typo3/cms-core for, or to the installation this server started in where there is no declaration.'],
                 'changeType' => ['type' => 'string', 'enum' => ['bugfix', 'feature', 'cleanup', 'test', 'documentation', 'deprecation', self::AUDIT, self::TRIAGE, self::OPERATIONS, self::DIAGNOSIS, 'unknown'], 'default' => 'unknown', 'description' => 'What kind of change the task is. Four of them write no file and get a brief of their own instead of the steps a patch needs. audit asks for what a review of a body of code needs. triage asks for what a decision on an open bug report needs. That is whether it still happens, what a previous attempt cost, and what a maintainer needs before it can move. operations asks for what a run of an installation needs. That is the boot of the environment a repository declares, the import of its data and the build of its assets. diagnosis asks for what the search for the cause of a reported defect needs, before anybody has agreed what to change. A review of a report against code, a review of a diff and the reason something is broken are three briefs and not one. A task that describes any of the four gets that shape without the type stated.'],
             ],
@@ -512,8 +523,10 @@ final class TaskGuide extends ReadOnlyTool
         // discovery steps drop out where nothing in the call is core work. The
         // notice names the paths they are not for where something is
         // (D-SCO-009).
-        $scopes = Scope::ofEach($paths, $task);
-        $groups = Scope::groups($paths, $scopes, $task);
+        $stated = Scope::tryFrom((string) ($args['repository'] ?? ''));
+        $stated = in_array($stated, self::REPOSITORIES, true) ? $stated : null;
+        $scopes = Scope::ofEach($paths, $task, $stated);
+        $groups = Scope::groups($paths, $scopes, $task, $stated);
         $outside = Scope::pathsOf($scopes, Scope::Project, Scope::Extension);
         // One group is the ordinary call, and its scope is the call's. Where
         // the paths disagree there is no one answer, so the whole-call verdict
@@ -521,7 +534,7 @@ final class TaskGuide extends ReadOnlyTool
         // nothing is not that disagreement and does not veto the placement
         // either. It takes the one the rest of the call has (`D-SCO-016`).
         $placed = Scope::placed($groups);
-        $scope = count($placed) === 1 ? $placed[0]['scope'] : Scope::of('', $task);
+        $scope = count($placed) === 1 ? $placed[0]['scope'] : Scope::of('', $task, $stated);
         $outsideCore = Scope::everyPlacedPathIsOutsideTheCore($groups);
 
         $coreWork = Scope::isCoreWork($paths, $task);
@@ -1411,11 +1424,12 @@ final class TaskGuide extends ReadOnlyTool
         }
 
         // One entry per tool: an intent that already suggested a tool keeps its
-        // own wording, and the generic fallback for that tool goes.
+        // own wording, and the generic fallback for that tool goes. A tool this
+        // server does not offer is no next call.
         $suggestions = [];
         foreach ($candidates as $candidate) {
             $tool = strtok($candidate, ' ,');
-            if ($tool === false || isset($suggestions[$tool])) {
+            if ($tool === false || isset($suggestions[$tool]) || !ExcludedTools::offers($tool)) {
                 continue;
             }
             $suggestions[$tool] = [

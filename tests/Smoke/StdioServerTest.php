@@ -349,7 +349,7 @@ final class StdioServerTest extends TestCase
         $stderr = null;
         $instructions = (string) $this->call($initialize, $this->temporaryRoot, $stderr)[1]['result']['instructions'];
 
-        self::assertStringStartsWith('Call typo3_task_guide with the task before you read the first file', $instructions);
+        self::assertStringStartsWith('Read the TYPO3 version in composer.json first', $instructions);
         self::assertStringContainsString('This server reads no project', $instructions);
         self::assertStringContainsString('targetVersion', $instructions);
         self::assertStringContainsString('typo3_skill_lookup', $instructions);

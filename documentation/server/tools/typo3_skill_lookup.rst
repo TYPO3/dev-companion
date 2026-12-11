@@ -43,6 +43,9 @@ Answers with
 
 .. code-block:: yaml
 
+    # What to read before body where this server reads no project: what replaces the
+    # calls a step names and this server does not offer. Empty where it offers them.
+    first: string
     # The skill the answer is for. Null where the call named none, or one this
     # server does not publish.
     id: string or null
@@ -114,6 +117,7 @@ Called with:
         .. code-block:: json
 
             {
+                "first": "",
                 "id": null,
                 "file": null,
                 "body": "",
@@ -225,6 +229,7 @@ Called with:
         .. code-block:: json
 
             {
+                "first": "",
                 "id": null,
                 "file": null,
                 "body": "",

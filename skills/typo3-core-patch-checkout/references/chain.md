@@ -22,11 +22,10 @@ Take six things from it:
   Equal, it is current on its branch. Otherwise the answer names the
   `git rev-list --count` that counts the commits in between.
 
-- **The move is a range.** One change is `git cherry-pick FETCH_HEAD`. A chain
-  is `git cherry-pick BASE..TIP`, or the same move as
-  `git rebase --onto origin/main BASE TIP`. Name the branch
-  `review/{change number}` after the **tip** change. That is the one the request
-  named. Each link's `commit` gives the bounds.
+- **The move goes link by link.** One change is `git cherry-pick FETCH_HEAD`.
+  A chain is one `git cherry-pick {commit}` per open link, the lowest first.
+  Each link's `commit` gives it. Name the branch `review/{change number}` after
+  the **tip** change. That is the one the request named.
 
 - **A later amend takes two steps.** You cannot amend a fix that belongs to a
   lower commit from the tip. Detach to that commit, amend, apply again what sat
@@ -38,6 +37,20 @@ Take six things from it:
 - **Which links fail.** Every link has its labels. A link that Verified rejects
   names the core-ci jobs that failed, each with its log. A rebase that rebuilds
   output must know whether the build is the failure.
+
+## A stop partway up the chain
+
+A conflict that stops the work at one link leaves the links below it applied.
+They are a result. The person who moves the rest starts from them.
+
+- **End only the pick that stopped.** After a pick of one link,
+  `git cherry-pick --abort` returns to the link below it.
+- **A range loses them.** After `git cherry-pick BASE..TIP`, `--abort` undoes
+  every link of the range, the applied ones too. Run `git reset --merge` and
+  then `git cherry-pick --quit` instead. Both keep the commits made so far.
+- **Keep the branch.** Report `applied N of M, stopped at {change number}`.
+  Name the files and hunks that stopped it, the branch and its commit. Give the
+  command that deletes the branch.
 
 ## Whose chain it is
 

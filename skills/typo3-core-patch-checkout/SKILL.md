@@ -203,6 +203,12 @@ asks for the result to stay. Where the patch applied, run only steps 1 and 4.
 Report the branch or the worktree, the commit, and the commands that remove it
 afterwards. Where a rule stopped the work, restore the checkout as below.
 
+**Exception: a chain that stopped partway.** The links below the one that
+stopped applied, and they are a result. Step 1 ends only the pick of that link.
+Step 3 keeps the branch. Report `applied N of M, stopped at {change number}`.
+[references/chain.md](references/chain.md), section "A stop partway up the
+chain", says how the links stay.
+
 On the branch path, run these six steps in this order. Each one makes the next
 one possible.
 

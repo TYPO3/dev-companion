@@ -1065,6 +1065,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 ### task-skills
 
 - [`D-SKL-121`][D-SKL-121] — A skill writes its placeholders in braces · 2026-12-11
+- [`D-SKL-122`][D-SKL-122] — A chain that stops partway keeps the links that applied · 2026-12-11
 - [`D-SKL-116`][D-SKL-116] — A surface the checkout ships nothing for needs no lookup · 2026-12-10
 - [`D-SKL-117`][D-SKL-117] — A finding without a returned rule says so · 2026-12-10
 - [`D-SKL-118`][D-SKL-118] — A patch under review starts from the change · 2026-12-10
@@ -1179,6 +1180,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-SKL-001`][D-SKL-001] — The order a task starts in is one file · 2026-08-01
 
 [D-SKL-121]: task-skills/skl-121-a-skill-writes-its-placeholders-in-braces.md
+[D-SKL-122]: task-skills/skl-122-a-chain-that-stops-partway-keeps-the-links-that-applied.md
 [D-SKL-116]: task-skills/skl-116-a-surface-the-checkout-ships-nothing-for-needs-no-lookup.md
 [D-SKL-117]: task-skills/skl-117-a-finding-without-a-returned-rule-says-so.md
 [D-SKL-118]: task-skills/skl-118-a-patch-under-review-starts-from-the-change.md

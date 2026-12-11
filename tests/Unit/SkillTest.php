@@ -2001,6 +2001,29 @@ final class SkillTest extends TestCase
         self::assertSame([], $found);
     }
 
+    /**
+     * The headless SKILL-13 of 2026-12-11 picked a chain as one range. At the
+     * second conflict it ran `git cherry-pick --abort`, which also undid the
+     * links that had applied. A chain moves link by link, and a stop keeps them.
+     */
+    #[Decision('D-SKL-122')]
+    #[Test]
+    public function aChainThatStopsPartwayKeepsTheLinksThatApplied(): void
+    {
+        $skill = (string) preg_replace('/\s+/', ' ', (string) file_get_contents(
+            Paths::root() . '/skills/typo3-core-patch-checkout/SKILL.md',
+        ));
+        $chain = (string) preg_replace('/\s+/', ' ', (string) file_get_contents(
+            Paths::root() . '/skills/typo3-core-patch-checkout/references/chain.md',
+        ));
+        self::assertStringContainsString('**Exception: a chain that stopped partway.**', $skill);
+        self::assertStringContainsString('Step 3 keeps the branch.', $skill);
+        self::assertStringContainsString('one `git cherry-pick {commit}` per open link, the lowest first', $chain);
+        self::assertStringContainsString('## A stop partway up the chain', $chain);
+        self::assertStringContainsString('Run `git reset --merge` and then `git cherry-pick --quit` instead.', $chain);
+        self::assertStringNotContainsString('git rebase --onto origin/main BASE TIP', $chain);
+    }
+
     /** SKILL-16 passed `changeType`, which the skills asked for and the tool refuses. */
     #[Decision('D-SKL-120')]
     #[Test]

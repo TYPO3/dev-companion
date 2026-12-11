@@ -57,6 +57,37 @@ final class ScopeTest extends TestCase
         self::assertFalse(Scope::from($systemExtension->data['scope'])->isOutsideTheCore());
     }
 
+    #[Decision('D-GUI-042')]
+    #[Test]
+    public function aReviewOwesOnlyTheHintsAPathOrAConfirmedIntentReached(): void
+    {
+        $args = [
+            'task' => 'Audit a sitepackage for TYPO3 conformance and upgrade readiness, review only',
+            'repository' => 'project',
+            'targetVersion' => '^14.3',
+            'paths' => [
+                'extensions/site/composer.json',
+                'extensions/site/Configuration/Sets/Site/config.yaml',
+                'extensions/site/Configuration/Sets/Site/setup.typoscript',
+                'config/sites/main/config.yaml',
+            ],
+        ];
+        $review = Registry::call('typo3_task_guide', [...$args, 'changeType' => 'audit']);
+        $change = Registry::call('typo3_task_guide', [...$args, 'changeType' => 'feature']);
+
+        $owed = array_column(array_filter($review->data['omittedHints'], static fn(array $hint): bool => $hint['owed']), 'id');
+        // The weak sitepackage intent names the form hints in its checklist.
+        self::assertContains('sitepackage', array_column($review->data['intents'], 'id'));
+        self::assertNotContains('form-mail-layout', $owed);
+        self::assertNotContains('site-search', $owed);
+        self::assertStringNotContainsString('form-mail-layout', $review->data['omittedHintsOwed']);
+
+        self::assertContains('form-mail-layout', array_column($change->data['omittedHints'], 'id'), 'the case this guards');
+        foreach ($change->data['omittedHints'] as $hint) {
+            self::assertTrue($hint['owed'], $hint['id'] . ' is owed in a brief that writes something');
+        }
+    }
+
     #[Decision('D-GUI-041')]
     #[Test]
     public function aReviewBriefQuotesTheFirstStatementsOfAHint(): void

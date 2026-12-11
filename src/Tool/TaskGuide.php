@@ -110,6 +110,15 @@ final class TaskGuide extends ReadOnlyTool
      * the four blocks below it, moved on to the code, and made about a hundred
      * further calls. The id never came back.
      */
+    /**
+     * The hints a brief that judges code matched on words of the task alone,
+     * said apart from the ones still due (`D-GUI-042`). A word like "inline"
+     * or "icons" reached a hint the checkout had no subject for, and a careful
+     * session would have spent a call on each.
+     */
+    public const HINTS_OMITTED_BY_WORDS = 'Matched on words of the task alone, and not quoted below: %s. Call one '
+        . 'only where the checkout has its subject. A review that passes one over owes no line about it.';
+
     public const HINTS_OMITTED = 'Still due after this brief, and not quoted below: %s. Each is the one '
         . 'typo3_hint_lookup call by id its entry names as lookup, and an id left out of a batch is still due. '
         . 'A subject named here and not below is one this brief did not reach.';
@@ -481,7 +490,8 @@ final class TaskGuide extends ReadOnlyTool
             'omittedHints' => Schema::listOf(Schema::object([
                 ...Schema::hintReference()['properties'],
                 'lookup' => Schema::string('The call this hint still needs, one per id.'),
-            ], ['id', 'title', 'category', 'lookup']), 'What typo3_hint_lookup also returns for these paths and this brief did not name, named rather than counted. A hint declared for another kind of repository is here for that reason rather than for a weak match. Empty means what hints contains is everything that matched. A subject listed here and not in hints is one the brief did not reach. It is the gap the pointer to that lookup stands for.'),
+                'owed' => ['type' => 'boolean', 'description' => 'Whether the call is due. False in a review, a triage or a diagnosis for a hint only words of the task reached, neither a path nor a confirmed intent. Call such a hint only where the checkout has its subject.'],
+            ], ['id', 'title', 'category', 'lookup', 'owed']), 'What typo3_hint_lookup also returns for these paths and this brief did not name, named rather than counted. A hint declared for another kind of repository is here for that reason rather than for a weak match. Empty means what hints contains is everything that matched. A subject listed here and not in hints is one the brief did not reach. It is the gap the pointer to that lookup stands for.'),
             'omittedHintsOwed' => Schema::string('What the caller does with omittedHints, stated beside them: the lookup of each entry. Empty where omittedHints is.'),
             'rules' => Schema::listOf(Schema::knowledgeMatch(), 'Rule sections that apply to this task.'),
             'checks' => Schema::listOf(Schema::string(), 'Commands to run, ready to execute from the core root. They '
@@ -585,6 +595,9 @@ final class TaskGuide extends ReadOnlyTool
         // diagnosis intent's own items arrive in that brief anyway.
         $diagnoses = $reading && !$operates && in_array(self::DIAGNOSIS, $confirmedIds, true);
         $changesNothing = $reviews || $triages || $operates || $diagnoses;
+        // The three that judge code rather than boot it. Their hints are a map
+        // of what to look at, not rules a change has to meet (`D-GUI-041`).
+        $judges = $reviews || $triages || $diagnoses;
         // Both halves recognized, which is what makes the two names an order
         // rather than a choice between them.
         $spansBoth = $writes && array_intersect(
@@ -643,6 +656,9 @@ final class TaskGuide extends ReadOnlyTool
         $listed = [];
         $leads = self::leadHintIds($confirmed);
         $quoted = [];
+        // The listed hints a path or a confirmed intent reached. In a brief
+        // that judges code, the rest matched words of the task alone.
+        $owing = [];
         foreach ($groups as $group) {
             $matched = Hints::find($group['paths'], $task, HintLookup::MAX_HINTS, null, $targets);
             $groupLeads = array_diff($leads, $quoted);
@@ -656,6 +672,9 @@ final class TaskGuide extends ReadOnlyTool
                     'title' => (string) $hint['title'],
                     'category' => (string) $hint['category'],
                 ];
+                if (($hint['matchedOn']['paths'] ?? []) !== []) {
+                    $owing[(string) $hint['id']] = true;
+                }
             }
             // A hint for the core stays named, not quoted, in a call outside it.
             // Ranked last, it still filled a free place. A PHPStan setup for an
@@ -682,14 +701,23 @@ final class TaskGuide extends ReadOnlyTool
         // not reach at all. The list is the one base.md says the caller still
         // has to call, so a hint named and in neither list is one nobody asks for
         // (`D-GUI-033`).
-        foreach (self::namedHintIds($intents) as $id) {
+        // A brief that judges code leaves the checklist of a weak intent out
+        // (`D-GUI-040`), so the hints that checklist names are not owed either.
+        // An audit of a sitepackage was told twenty ids were still due, forms
+        // and site search among them, from a weak sitepackage match.
+        foreach (self::namedHintIds($judges ? TaskIntents::confirmed($intents) : $intents) as $id) {
             $hint = Hints::byId($id, $targets);
             if ($hint !== null) {
                 $listed[$id] ??= ['id' => $id, 'title' => (string) $hint['title'], 'category' => (string) $hint['category']];
+                $owing[$id] = true;
             }
         }
         $omitted = array_map(
-            static fn(array $hint): array => [...$hint, 'lookup' => sprintf(self::OMITTED_LOOKUP, $hint['id'])],
+            static fn(array $hint): array => [
+                ...$hint,
+                'lookup' => sprintf(self::OMITTED_LOOKUP, $hint['id']),
+                'owed' => !$judges || isset($owing[$hint['id']]),
+            ],
             array_values(array_diff_key($listed, array_flip(array_column($hints['matchedHints'], 'id')))),
         );
         $testHints = array_slice(TestSuiteHints::find($task, $domains, $target), 0, self::SUITES_PER_BRIEF);
@@ -740,10 +768,18 @@ final class TaskGuide extends ReadOnlyTool
         // Above the brief rather than under its `Hints:` heading. A caller
         // reads what is still due while they decide what to do, and a line
         // below a payload after they have decided (`D-ANS-146`).
-        $omittedHintsOwed = $omitted === [] ? '' : sprintf(self::HINTS_OMITTED, implode(', ', array_column($omitted, 'id')));
-        if ($omitted !== []) {
-            $lines[] = $omittedHintsOwed;
-            foreach ($omitted as $hint) {
+        $owedHints = array_values(array_filter($omitted, static fn(array $hint): bool => $hint['owed']));
+        $wordHints = array_values(array_filter($omitted, static fn(array $hint): bool => !$hint['owed']));
+        $omittedHintsOwed = implode(' ', array_filter([
+            $owedHints === [] ? '' : sprintf(self::HINTS_OMITTED, implode(', ', array_column($owedHints, 'id'))),
+            $wordHints === [] ? '' : sprintf(self::HINTS_OMITTED_BY_WORDS, implode(', ', array_column($wordHints, 'id'))),
+        ]));
+        foreach ([[$owedHints, self::HINTS_OMITTED], [$wordHints, self::HINTS_OMITTED_BY_WORDS]] as [$part, $sentence]) {
+            if ($part === []) {
+                continue;
+            }
+            $lines[] = sprintf($sentence, implode(', ', array_column($part, 'id')));
+            foreach ($part as $hint) {
                 $lines[] = '- ' . $hint['lookup'] . ' — ' . $hint['title'];
             }
             $lines[] = '';
@@ -876,7 +912,7 @@ final class TaskGuide extends ReadOnlyTool
                     $group['result']['matchedHints'],
                     $group['scope'],
                     $target,
-                    $reviews || $triages || $diagnoses ? self::STATEMENTS_PER_HINT_IN_A_REVIEW : null,
+                    $judges ? self::STATEMENTS_PER_HINT_IN_A_REVIEW : null,
                 );
             }
             $lines[] = implode("\n\n", $sectionTexts);
@@ -1151,7 +1187,7 @@ final class TaskGuide extends ReadOnlyTool
             'guides' => $guides,
             'surfaces' => $surfaces,
             'surfacesOwed' => $surfaces === [] ? '' : self::SURFACES_OWED,
-            'hints' => MatchedHints::records($hints['matchedHints'], $reviews || $triages || $diagnoses ? self::STATEMENTS_PER_HINT_IN_A_REVIEW : null),
+            'hints' => MatchedHints::records($hints['matchedHints'], $judges ? self::STATEMENTS_PER_HINT_IN_A_REVIEW : null),
             'hintsOwed' => $hintsOwed,
             'omittedHints' => $omitted,
             'omittedHintsOwed' => $omittedHintsOwed,

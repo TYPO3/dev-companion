@@ -250,6 +250,10 @@ Answers with
         category: string
         # The call this hint still needs, one per id.
         lookup: string
+        # Whether the call is due. False in a review, a triage or a diagnosis for a
+        # hint only words of the task reached, neither a path nor a confirmed
+        # intent. Call such a hint only where the checkout has its subject.
+        owed: boolean
     # What the caller does with omittedHints, stated beside them: the lookup of each
     # entry. Empty where omittedHints is.
     omittedHintsOwed: string
@@ -897,7 +901,8 @@ Called with:
                         "id": "persistence-query-class",
                         "title": "Which Class Contains a Database Query",
                         "category": "PHP",
-                        "lookup": "typo3_hint_lookup with id \"persistence-query-class\""
+                        "lookup": "typo3_hint_lookup with id \"persistence-query-class\"",
+                        "owed": true
                     }
                 ],
                 "omittedHintsOwed": "Still due after this brief, and not quoted below: persistence-query-class. Each is the one typo3_hint_lookup call by id its entry names as lookup, and an id left out of a batch is still due. A subject named here and not below is one this brief did not reach.",
@@ -1788,7 +1793,8 @@ Called with:
                         "id": "events-extension-points",
                         "title": "Events and Extension Points",
                         "category": "PHP",
-                        "lookup": "typo3_hint_lookup with id \"events-extension-points\""
+                        "lookup": "typo3_hint_lookup with id \"events-extension-points\"",
+                        "owed": true
                     }
                 ],
                 "omittedHintsOwed": "Still due after this brief, and not quoted below: events-extension-points. Each is the one typo3_hint_lookup call by id its entry names as lookup, and an id left out of a batch is still due. A subject named here and not below is one this brief did not reach.",

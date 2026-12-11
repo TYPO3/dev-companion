@@ -560,6 +560,7 @@ Called with:
               Identify the XLF resource already used at the consuming code, then ask typo3_label_lookup with that resource. It applies the installation's resource overrides, but a match from another module or package is not reusable in this context. Where the console cannot be reached it reads the installed package's XLF file instead and says so; only where there is no installation at all is there nothing to ask.
 
             Next lookups for this task:
+            - typo3_skill_lookup — with id "typo3-core-patch-development", before anything else below, unless this project has the skill installed — it gives the working order for this task, and this brief is one call inside it
             - typo3_commit_message_guide — with workflow="core" and isDeprecation=true, for the keyword and prefix rules a message pushed to Gerrit must meet
             - typo3_changelog_lookup — for what 14 changed about this area — the first stop when you have not built on it recently, not only a lookup after the fact
             - typo3_hint_lookup — with the concrete file paths, once they are known
@@ -1002,6 +1003,10 @@ Called with:
                     }
                 ],
                 "nextTools": [
+                    {
+                        "tool": "typo3_skill_lookup",
+                        "when": "with id \"typo3-core-patch-development\", before anything else below, unless this project has the skill installed — it gives the working order for this task, and this brief is one call inside it"
+                    },
                     {
                         "tool": "typo3_commit_message_guide",
                         "when": "with workflow=\"core\" and isDeprecation=true, for the keyword and prefix rules a message pushed to Gerrit must meet"
@@ -1566,6 +1571,7 @@ Called with:
               Identify the XLF resource already used at the consuming code, then ask typo3_label_lookup with that resource. It applies the installation's resource overrides, but a match from another module or package is not reusable in this context. Where the console cannot be reached it reads the installed package's XLF file instead and says so; only where there is no installation at all is there nothing to ask.
 
             Next lookups for this task:
+            - typo3_skill_lookup — with id "typo3-core-patch-development", before anything else below, unless this project has the skill installed — it gives the working order for this task, and this brief is one call inside it
             - typo3_hint_lookup — with id=events-extension-points, for the registration each covered line has and what an event class must give its listeners
             - typo3_extension_describe — for what the extension dispatching the event already registers
             - typo3_changelog_lookup — for what 14 changed about this area — the first stop when you have not built on it recently, not only a lookup after the fact
@@ -1913,6 +1919,10 @@ Called with:
                     }
                 ],
                 "nextTools": [
+                    {
+                        "tool": "typo3_skill_lookup",
+                        "when": "with id \"typo3-core-patch-development\", before anything else below, unless this project has the skill installed — it gives the working order for this task, and this brief is one call inside it"
+                    },
                     {
                         "tool": "typo3_hint_lookup",
                         "when": "with id=events-extension-points, for the registration each covered line has and what an event class must give its listeners"

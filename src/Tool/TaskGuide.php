@@ -299,6 +299,10 @@ final class TaskGuide extends ReadOnlyTool
         'site-setting', 'site-language', 'event-listener', 'asset-build', 'distribution-content', 'content-relaunch',
     ];
 
+    /** The first next call where the brief names a skill (`D-GUI-044`). */
+    private const SKILL_FIRST = 'typo3_skill_lookup with id "%s", before anything else below, unless this project '
+        . 'has the skill installed — it gives the working order for this task, and this brief is one call inside it';
+
     /** The condition of a build intent a review demoted. */
     private const BUILD_IN_A_REVIEW = 'Only where the review turns into building this. Here the word names a '
         . 'subject to look at.';
@@ -631,6 +635,10 @@ final class TaskGuide extends ReadOnlyTool
         }
         // Both halves recognized, which is what makes the two names an order
         // rather than a choice between them.
+        // A stated change type that writes is the caller's own work, and in the
+        // core it keeps the patch workflow first beside a review it also names.
+        // "Finish and review a core bugfix patch" lost it to the review (`D-GUI-044`).
+        $writes = $writes || ($stated && $changeType !== 'unknown');
         $spansBoth = $writes && array_intersect(
             [self::TRIAGE, self::AUDIT, self::OPERATIONS_INTENT, self::DIAGNOSIS],
             $confirmedIds,
@@ -645,7 +653,7 @@ final class TaskGuide extends ReadOnlyTool
         // changes nothing routes only the workflows that change nothing either.
         // The words of the change under review name what it is about, not what
         // the caller does (`D-SKL-039`).
-        $skills = TaskIntents::skills($confirmed, $coreWork && !$outsideCore, $changesNothing);
+        $skills = TaskIntents::skills($confirmed, $coreWork && !$outsideCore, $changesNothing, $writes);
         $guides = self::guideRecords(TaskIntents::guides($confirmed, $coreWork && !$outsideCore, $changesNothing));
         // The core's review has a checklist of other surfaces, so only the
         // side `typo3-extension-health` covers gets these.
@@ -1184,7 +1192,8 @@ final class TaskGuide extends ReadOnlyTool
             array_column($hints['matchedHints'], 'id'),
             $target,
             $outsideCore,
-            $changesNothing
+            $changesNothing,
+            $skills,
         );
         $lines[] = '';
         $lines[] = 'Next lookups for this task:';
@@ -1447,6 +1456,7 @@ final class TaskGuide extends ReadOnlyTool
      * @param array<int, array<string, mixed>> $intents
      * @param array<int, string> $domains
      * @param array<int, string> $hintIds ids of the hints this brief matched
+     * @param array<int, string> $skills the skills the brief names
      * @return array<int, array{tool: string, when: string}>
      */
     private static function nextTools(
@@ -1456,8 +1466,15 @@ final class TaskGuide extends ReadOnlyTool
         ?int $target,
         bool $outsideCore,
         bool $changesNothing,
+        array $skills = [],
     ): array {
-        $candidates = [];
+        // The skill first, where the brief names one. A session on a core
+        // patch read a brief that named typo3-core-patch-development, followed
+        // this list from its top, and never loaded the skill (`D-GUI-044`).
+        $candidates = $skills === [] ? [] : [sprintf(
+            self::SKILL_FIRST,
+            implode('", then "', $skills),
+        )];
         foreach ($intents as $intent) {
             foreach ($intent['tools'] as $tool) {
                 $candidates[] = (string) $tool;

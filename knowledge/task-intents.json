@@ -623,7 +623,12 @@
       "work them off",
       "write the patch",
       "write a patch",
-      "implement what"
+      "implement what",
+      "finish the patch",
+      "finish this patch",
+      "finish a patch",
+      "finish the change",
+      "complete the patch"
     ],
     "rulesQuery": "",
     "checklist": [],
@@ -650,7 +655,10 @@
       "security review",
       "reviewing the",
       "reviewing this",
-      "reviewing my"
+      "reviewing my",
+      "review a",
+      "and review",
+      "review it"
     ],
     "rulesQuery": "",
     "checklist": [

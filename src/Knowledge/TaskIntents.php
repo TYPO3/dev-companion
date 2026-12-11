@@ -254,11 +254,22 @@ final class TaskIntents
      * reaches the caller in its checklist items, and only the route stays back.
      *
      * @param array<int, array<string, mixed>> $intents
+     * @param bool $writes the caller's own work writes, by its words or its stated change type
      * @return array<int, string>
      */
-    public static function skills(array $intents, bool $coreWork, bool $changesNothing): array
+    public static function skills(array $intents, bool $coreWork, bool $changesNothing, bool $writes = false): array
     {
         $named = self::covering($intents, $coreWork ? 'skillCore' : 'skill', $changesNothing);
+        // Core work that writes keeps its own workflow first, also beside a
+        // review the task names as well (`D-GUI-044`).
+        if ($coreWork && $writes && !$changesNothing && $named !== []) {
+            $patch = self::declared(self::PATCH, 'skillCore');
+
+            // Added where nothing named it, and then first: what the caller
+            // reviews is the patch it writes. Where the words named it, their
+            // order stands, so a triage still comes before its fix.
+            return $patch === '' || in_array($patch, $named, true) ? $named : [$patch, ...$named];
+        }
         if ($named !== [] || !$coreWork || $changesNothing) {
             return $named;
         }

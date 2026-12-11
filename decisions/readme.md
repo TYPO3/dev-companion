@@ -1016,6 +1016,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-GUI-041`][D-GUI-041] — A review brief quotes the first statements of a hint · 2026-12-10
 - [`D-GUI-042`][D-GUI-042] — A review owes only the hints a path or a confirmed intent reached · 2026-12-10
 - [`D-GUI-043`][D-GUI-043] — A review that names no change reads a build word as a subject · 2026-12-10
+- [`D-GUI-044`][D-GUI-044] — A brief that names a skill opens its next calls with it · 2026-12-10
 - [`D-GUI-038`][D-GUI-038] — An issue draft warns on a step that opens a backend route by URL · 2026-12-09
 - [`D-GUI-037`][D-GUI-037] — A core body names no path, and the check says so · 2026-11-24
 - [`D-GUI-035`][D-GUI-035] — A brief opens on the hint its confirmed intent names first · 2026-10-28
@@ -1062,6 +1063,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-GUI-041]: guides/gui-041-a-review-brief-quotes-the-first-statements-of-a-hint.md
 [D-GUI-042]: guides/gui-042-a-review-owes-only-the-hints-a-path-or-a-confirmed-intent-reached.md
 [D-GUI-043]: guides/gui-043-a-review-that-names-no-change-reads-a-build-word-as-a-subject.md
+[D-GUI-044]: guides/gui-044-a-brief-that-names-a-skill-opens-its-next-calls-with-it.md
 [D-GUI-038]: guides/gui-038-an-issue-draft-warns-on-a-step-that-opens-a-backend-route-by-url.md
 [D-GUI-037]: guides/gui-037-a-core-body-names-no-path-and-the-check-says-so.md
 [D-GUI-035]: guides/gui-035-a-brief-opens-on-the-hint-its-confirmed-intent-names-first.md

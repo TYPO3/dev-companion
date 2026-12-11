@@ -57,6 +57,25 @@ final class ScopeTest extends TestCase
         self::assertFalse(Scope::from($systemExtension->data['scope'])->isOutsideTheCore());
     }
 
+    #[Decision('D-GUI-044')]
+    #[Test]
+    public function aBriefThatNamesASkillOpensItsNextCallsWithIt(): void
+    {
+        // The task of the session on 98396, as it called the guide.
+        $brief = Registry::call('typo3_task_guide', [
+            'task' => 'Finish and review a core bugfix patch in rte_ckeditor TypeScript: keep the CKEditor 5 custom '
+                . 'element instance alive across DOM moves; create Forge issue; rebase on main',
+            'changeType' => 'bugfix',
+            'repository' => 'core',
+            'paths' => ['Build/Sources/TypeScript/rte-ckeditor/ckeditor5.ts'],
+            'targetVersion' => '14',
+        ])->data;
+
+        self::assertSame(['typo3-core-patch-development', 'typo3-core-patch-review'], $brief['skills']);
+        self::assertSame('typo3_skill_lookup', $brief['nextTools'][0]['tool']);
+        self::assertStringContainsString('"typo3-core-patch-development", then "typo3-core-patch-review"', $brief['nextTools'][0]['when']);
+    }
+
     #[Decision('D-GUI-043')]
     #[Test]
     public function aReviewThatNamesNoChangeReadsABuildWordAsASubject(): void
@@ -1946,7 +1965,13 @@ final class ScopeTest extends TestCase
         ]);
 
         self::assertTrue(Scope::from($result->data['scope'])->isOutsideTheCore());
-        $first = $result->data['nextTools'][0];
+        // After the skill, which opens the list wherever the brief names one
+        // (`D-GUI-044`).
+        $routes = array_values(array_filter(
+            $result->data['nextTools'],
+            static fn(array $next): bool => $next['tool'] !== 'typo3_skill_lookup',
+        ));
+        $first = $routes[0];
         self::assertSame('typo3_hint_lookup', $first['tool']);
         self::assertStringContainsString('project-extension-tests', $first['when']);
         self::assertNotContains(

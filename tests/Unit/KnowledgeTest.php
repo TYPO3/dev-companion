@@ -699,7 +699,7 @@ final class KnowledgeTest extends TestCase
         self::assertStringContainsString('<lts>.x', $brief->text);
 
         self::assertStringContainsString(
-            '`<lts>.x` directory',
+            '`{lts}.x` directory',
             (string) file_get_contents(Paths::root() . '/skills/typo3-core-patch-development/SKILL.md'),
         );
     }

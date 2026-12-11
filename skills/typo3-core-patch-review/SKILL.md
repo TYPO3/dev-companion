@@ -283,7 +283,7 @@ with a dropped candidate. Only what makes a path impossible disproves it, and
 often only a probe can show that.
 
 **Put the tree back to what the probe found, which is not always the committed
-state.** `git checkout -- <path>` restores the file from the index, and in a
+state.** `git checkout -- {path}` restores the file from the index, and in a
 review the index contains the patch set. On a file with no other change, that
 undoes the probe. On a file that also has a change the user asked you for, it
 undoes that change too. Nothing reports the loss.
@@ -291,9 +291,9 @@ undoes that change too. Nothing reports the loss.
 Where the file has work of your own, do one of these before the probe:
 
 - Copy the file aside, and copy it back afterwards.
-- Run `git add <path>`, so the restore lands on your work.
+- Run `git add {path}`, so the restore lands on your work.
 
-Verify with `git diff --stat <path>` rather than with `git status`. A clean
+Verify with `git diff --stat {path}` rather than with `git status`. A clean
 status confirms the restore on a file you did not edit. On a file you did edit,
 it means the loss.
 
@@ -358,7 +358,7 @@ two reports compare section by section. The report contains:
 - Each surface of the checklist, marked assessed, unassessed or not applicable
   to this diff. Without it, a reader cannot tell a short review from one that
   looked at less.
-- One line `Not reached: <step> — <why>` for each step of the base order you did
+- One line `Not reached: {step} — {why}` for each step of the base order you did
   not reach.
 
 **The manual test is the reader's own path to every statement of the review.** A

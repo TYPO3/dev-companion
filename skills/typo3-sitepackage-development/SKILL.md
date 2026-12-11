@@ -204,7 +204,7 @@ The files alone do not prove the package. A request to each page does.
 
 2. Where no page uses a layout yet, set one page's layout in its page
    properties. Without a backend, write its `backend_layout` field as
-   `pagets__<identifier>` through DataHandler, never by SQL:
+   `pagets__{identifier}` through DataHandler, never by SQL:
 
    - A write by SQL skips the caches, the history and the reference index.
    - `typo3_hint_lookup` with `ids` set to `datahandler-seeding` and

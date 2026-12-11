@@ -24,18 +24,18 @@ with the same line of another audit. The form has these rules:
   only where it has files to judge.
 - A **Rule** line ends on the call that returned the rule, as the trace records
   it. That is the tool and the id or query it took. A rule from the brief names
-  `typo3_task_guide`, and a rule you read in the code names its `<path>:<line>`.
+  `typo3_task_guide`, and a rule you read in the code names its `{path}:{line}`.
   An id the brief or the skill names without its text is no source yet. Fetch it
   with `typo3_hint_lookup` or `typo3_rule_lookup` and cite that call.
-- Where no call returned a rule, write `- **Rule:** none returned — <what the
-  finding rests on>`. That can be what you read in the code or a practice
+- Where no call returned a rule, write `- **Rule:** none returned — {what the
+  finding rests on}`. That can be what you read in the code or a practice
   outside TYPO3. Never cite a call that did not state the rule. A citation that
   looks sourced and is not misleads the reader who checks it.
 - **Description** says in plain words what the package does and what the
   findings mean. It has at most three sentences. Its `Example:` line shows one
   concrete case of what the most severe finding does. Its `Impact:` line says
   who notices the findings, and how.
-- A `<path>:<line>` comes from a read of that one file. Output that prints
+- A `{path}:{line}` comes from a read of that one file. Output that prints
   several files numbers its own lines, and those are no file's lines.
 - A step under **Manual test** is one numbered line in three parts. They are
   what to do, what to watch for and what the step confirms. An em dash separates
@@ -51,39 +51,39 @@ The skeleton is the same in the three review skills. The fields of the head, the
 severity headings and one field of a finding are this skill's own.
 
 ```markdown
-# Audit: <package name>
+# Audit: {package name}
 
 | Field    | Value                                                        |
 |----------|--------------------------------------------------------------|
 | Checkout | `standalone`, `inside an installation` or `the installation` |
-| Commit   | <hash of the checkout you read>                              |
-| Ran on   | <the installation's TYPO3 version>, or `no installation`     |
-| Request  | <the surfaces the request named>, or `all`                   |
-| Verdict  | <the highest heading below with a finding>, or `Clean`       |
+| Commit   | {hash of the checkout you read}                              |
+| Ran on   | {the installation's TYPO3 version}, or `no installation`     |
+| Request  | {the surfaces the request named}, or `all`                   |
+| Verdict  | {the highest heading below with a finding}, or `Clean`       |
 
 | Package         | Key                                      | Kind                                    | TYPO3                                       | PHP                                       |
 |-----------------|------------------------------------------|-----------------------------------------|---------------------------------------------|-------------------------------------------|
-| <composer name> | <extension key>, or `none` for a project | `extension`, `sitepackage` or `project` | <the TYPO3 constraint its manifest declares> | <the PHP constraint its manifest declares> |
+| {composer name} | {extension key}, or `none` for a project | `extension`, `sitepackage` or `project` | {the TYPO3 constraint its manifest declares} | {the PHP constraint its manifest declares} |
 
 ## Description
 
-<what the package does and what the findings mean for it, in plain words, in at most three sentences>
+{what the package does and what the findings mean for it, in plain words, in at most three sentences}
 
-Example: <one concrete case of what the most severe finding does>
+Example: {one concrete case of what the most severe finding does}
 
-Impact: <who notices the findings, and how: editors, integrators, the sites that install it>
+Impact: {who notices the findings, and how: editors, integrators, the sites that install it}
 
 ## Critical
 
-### 1. <the finding in one sentence>
+### 1. {the finding in one sentence}
 
-- **Where:** `<path>:<line>` or <the runtime registration>
-- **Observed:** <the behaviour or the configuration>
-- **Rule:** <the rule or documentation it collides with> — <the lookup that answered>
-- **Consequence:** <what breaks, for whom, and when somebody would notice>
-- **Remediation:** <the scoped change>; check: `<the project check that proves it>`
-- **Owner:** <the skill that covers the change, or `unassigned`>
-- **Evidence:** <verified: the command, the sink read or the test run> or <reasoned: the reading>
+- **Where:** `{path}:{line}` or {the runtime registration}
+- **Observed:** {the behaviour or the configuration}
+- **Rule:** {the rule or documentation it collides with} — {the lookup that answered}
+- **Consequence:** {what breaks, for whom, and when somebody would notice}
+- **Remediation:** {the scoped change}; check: `{the project check that proves it}`
+- **Owner:** {the skill that covers the change, or `unassigned`}
+- **Evidence:** {verified: the command, the sink read or the test run} or {reasoned: the reading}
 
 ## High
 
@@ -95,35 +95,35 @@ Impact: <who notices the findings, and how: editors, integrators, the sites that
 
 ## Checked and correct
 
-- <surface or claim> — <what you read to establish it>
+- {surface or claim} — {what you read to establish it}
 
 ## Open
 
-- <candidate> — <the reading or the run that would settle it>
-- <candidate> — unverified: <the class you did not read>
+- {candidate} — {the reading or the run that would settle it}
+- {candidate} — unverified: {the class you did not read}
 
 ## Dropped
 
-- <candidate> — <what disproved it, at its path and line>
+- {candidate} — {what disproved it, at its path and line}
 
 ## Verification
 
-- Ran: `<command>` — <what it printed>
-- Not run: <every command typo3_project_describe marks a check that you did not run>
+- Ran: `{command}` — {what it printed}
+- Not run: {every command typo3_project_describe marks a check that you did not run}
 
 ## Manual test
 
-1. <what to do> — <what to watch for> — <`setup`, finding <n>, or the claim it confirms>
+1. {what to do} — {what to watch for} — <`setup`, finding {n}, or the claim it confirms>
 
 ## Surfaces
 
 | Surface   | Status                                                  | Backed by        |
 |-----------|---------------------------------------------------------|------------------|
-| <surface> | assessed, unassessed, not requested or not applicable   | <what you read>  |
+| {surface} | assessed, unassessed, not requested or not applicable   | {what you read}  |
 
 ## Not reached
 
-- Not reached: <step> — <why>
+- Not reached: {step} — {why}
 ```
 
 The package table takes one row per package you audit. A project takes its root
@@ -137,7 +137,7 @@ three cases, so read the `composer.json` at that root:
 - `standalone`: that `composer.json` declares the package under audit. A TYPO3
   that `composer install` set up below it for development leaves it standalone.
 - `inside an installation`: that `composer.json` is a project, and the package
-  sits in a directory below it, such as `packages/<key>`.
+  sits in a directory below it, such as `packages/{key}`.
 - `the installation`: the package under audit is that project, and its **Kind**
   is `project`.
 

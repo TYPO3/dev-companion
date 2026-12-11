@@ -130,7 +130,7 @@ them. A skipped row is not a triaged row, and the list is still what the user
 asked for.
 
 **End the list with each step of the base order you did not reach.** Give each
-one a line: `Not reached: <step> — <why>`. A list of the backlog changes no
+one a line: `Not reached: {step} — {why}`. A list of the backlog changes no
 code, so the deprecation sweep is one of them.
 
 ## 2. Establish what the issue claims
@@ -208,7 +208,7 @@ off.** Where a defect was known and not fixed, the suite often keeps it as a
 data-provider row in a comment. The reason is in a comment beside it. The
 fixture under it already models the situation.
 
-Run `grep -rn "@todo" <sysext>/Tests` for the subsystem the report is about.
+Run `grep -rn "@todo" {sysext}/Tests` for the subsystem the report is about.
 That is the whole search. The reason text says whether a hit is this report.
 "Fails, not expanded to sub-pages" is one. "Wrong assertion" is a note to
 whoever wrote the test. There are few hits, and they are worth the one grep.
@@ -339,7 +339,7 @@ stopped at the code path, say so. The next person's work is exactly the part you
 left.
 
 End the verdict with each step of the base order you did not reach. Use the same
-form: `Not reached: <step> — <why>`.
+form: `Not reached: {step} — {why}`.
 
 **The verdict is markdown the reader can copy, and the answer is where it
 goes.** You write it for the person who acts on it, and rendered output does not

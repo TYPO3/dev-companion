@@ -297,10 +297,10 @@ Run `git fetch --prune` first. Compare each branch against the base it targets,
 not against the one the audit ran on. Otherwise the remote-tracking branches
 answer for a state that has moved.
 
-1. `git diff --name-only <base>...<branch>` names the files the branch touches.
+1. `git diff --name-only {base}...{branch}` names the files the branch touches.
    A branch that names none contains nothing the base does not already have.
 
-2. Then run `git diff <base> <branch> -- <those files>`. An empty diff means one
+2. Then run `git diff {base} {branch} -- {those files}`. An empty diff means one
    thing: **the base already contains what the branch has in those files**.
 
 3. A non-empty diff does not mean that the branch contains something new. A fix

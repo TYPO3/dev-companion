@@ -49,7 +49,7 @@ When the user asks you to change the package, follow "Where the review ends".
    - the commit messages;
    - whether it merges, and what the repository's own pipeline reported.
 
-   `git fetch <remote> <ref>` and `git diff <base>...<head>` give the first
+   `git fetch {remote} {ref}` and `git diff {base}...{head}` give the first
    four. The forge's own client or its web page gives the last. Every lookup
    below takes one of them as its argument.
 

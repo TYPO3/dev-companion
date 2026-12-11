@@ -86,11 +86,11 @@ The request usually says which of the four it wants.
 3. **Rebased onto current code.** This answers another question: does the change
    still apply and pass on current code? "Cherry-pick it onto main" asks for it.
    The result is a commit you made, not the revision under review. Put it on a
-   branch named `review/<change number>`. A reader can tell that branch from the
+   branch named `review/{change number}`. A reader can tell that branch from the
    user's work, find it again and delete it on purpose. If the checkout is not
    clean, create the branch in a worktree. If that branch already exists, it
    contains work of the user's or of an earlier attempt. Do not reset it. Add a
-   suffix, such as `review/<change number>-main`, and name the branch in the
+   suffix, such as `review/{change number}-main`, and name the branch in the
    answer.
 
 4. **As the base for your own work.** "Extend their patch with ours", "amend
@@ -136,9 +136,9 @@ all four options. Only the destination differs:
 
 - Option 1: check out the commit detached.
 - Option 2: create a worktree on the commit. Your branch stays where it is.
-- Option 3: cherry-pick the commit onto a new branch `review/<change number>` at
+- Option 3: cherry-pick the commit onto a new branch `review/{change number}` at
   current code.
-- Option 4: start the branch `review/<change number>` at the commit itself.
+- Option 4: start the branch `review/{change number}` at the commit itself.
 
 Then compare the checkout's commit with the commit from step 1. If they differ,
 explain why. With option 3 they always differ, and step 5 says what to report.
@@ -258,7 +258,7 @@ kept it. Where you rebased, say that you deleted the branch. "Restored" without
 these details is a claim, not a result.
 
 Close the answer with the steps of the base order you skipped. Write one line
-each: `Not reached: <step> — <why>`.
+each: `Not reached: {step} — {why}`.
 
 ## Option 4: add your own work to the patch set
 

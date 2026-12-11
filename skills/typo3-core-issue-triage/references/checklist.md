@@ -156,7 +156,7 @@ in the comment. So the comment says what the status cannot:
 
 - **The change that ends it**, where you can name one. That is the issue it was
   filed under, and per branch the commit and its change on the review server.
-  Then the first release each commit is in, which `git tag --contains <commit>`
+  Then the first release each commit is in, which `git tag --contains {commit}`
   answers. The `Releases:` trailer names the branches the author wrote the
   change for, not the release that contains it.
 

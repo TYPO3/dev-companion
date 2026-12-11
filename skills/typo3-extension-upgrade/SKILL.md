@@ -173,7 +173,7 @@ point the upgrade reached, and do not edit its files from here.
    the package claims about itself. An unrun cell is a claim without proof.
 
    End the answer with each step of the base order you did not reach. Give each
-   one a line: `Not reached: <step> — <why>`.
+   one a line: `Not reached: {step} — {why}`.
 
 5. **Draft the commit message** with `typo3_commit_message_guide` and
    `workflow="project"`. The change goes into the package's own repository. The

@@ -243,7 +243,7 @@ message and checks it. The element goes into an extension or a sitepackage, and
 that is the workflow the argument names.
 
 End the answer with each step of the base order you did not reach. Give each one
-a line: `Not reached: <step> — <why>`.
+a line: `Not reached: {step} — {why}`.
 
 ## When something breaks
 

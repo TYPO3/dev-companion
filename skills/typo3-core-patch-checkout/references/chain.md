@@ -21,7 +21,7 @@ Take five things from it:
 - **The move is a range.** One change is `git cherry-pick FETCH_HEAD`. A chain
   is `git cherry-pick BASE..TIP`, or the same move as
   `git rebase --onto origin/main BASE TIP`. Name the branch
-  `review/<change number>` after the **tip** change. That is the one the request
+  `review/{change number}` after the **tip** change. That is the one the request
   named.
 
 - **A later amend takes two steps.** You cannot amend a fix that belongs to a

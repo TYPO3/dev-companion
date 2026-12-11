@@ -27,7 +27,7 @@ server is not connected, and nothing warns you then. So check first that the
 server answers. The first call of the order does that.
 
 - Your client may put the server name in front of each tool name, as in
-  `mcp__<server>__typo3_project_describe`. A search for the bare name then finds
+  `mcp__{server}__typo3_project_describe`. A search for the bare name then finds
   nothing, although the server is there. A `select:` on the bare names finds
   nothing too. Search for the full name before you decide that the server is
   missing.

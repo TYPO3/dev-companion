@@ -295,7 +295,7 @@ directory, the file name and what checks the file.
 Decide the type from what the change does, not from habit. An entry for a change
 that needs none is as much a review finding as a missing entry.
 
-Write the file into the `<lts>.x` directory of the oldest branch the `Releases:`
+Write the file into the `{lts}.x` directory of the oldest branch the `Releases:`
 trailer names. Where two maintained lines take the change, write it into both
 `.x` directories. The branches the patch reaches decide this. The branch you
 write the patch on decides nothing.
@@ -367,9 +367,9 @@ set into the checkout and puts the checkout back afterwards. It hands back the
 working copy, the patch set it fetched, and whether it had to rebase the patch.
 
 Your own change that this checkout still contains needs no handover. That is the
-case when the tree is clean and `git cat-file -e <commit>` finds the commit.
+case when the tree is clean and `git cat-file -e {commit}` finds the commit.
 `typo3_gerrit_lookup` gives that commit for the current patch set. Then
-`git switch -c review/<change number> <commit>` is the whole step, and the work
+`git switch -c review/{change number} {commit}` is the whole step, and the work
 continues here.
 
 ### The push
@@ -378,7 +378,7 @@ continues here.
 can be undone. The push is public and cannot.
 
 **Before you ask for the push, end your answer with each step of the base order
-you did not reach.** Give each one a line: `Not reached: <step> — <why>`. The
+you did not reach.** Give each one a line: `Not reached: {step} — {why}`. The
 user decides about the push from that list. A walk through the base in an
 earlier review does not replace a step.
 

@@ -1118,7 +1118,7 @@ final class SkillTest extends TestCase
                 'An id the brief or the skill names without its text is no source yet.',
                 // The fifth REVIEW-01 run cited `.mage.yml:516` out of one dump
                 // of thirteen files, in a file of 58 lines.
-                'A `<path>:<line>` comes from a read of that one file.',
+                'A `{path}:{line}` comes from a read of that one file.',
                 'The answer opens with the fence, and nothing follows **Not reached** inside it.',
                 'After the fence stands at most what happens next',
             ] as $rule) {
@@ -1243,7 +1243,7 @@ final class SkillTest extends TestCase
         self::assertStringContainsString('Send a placeholder unless the user agreed', $skill);
         self::assertStringContainsString('or a root `sys_template` row that clears', $skill);
         self::assertStringContainsString('Delete neither, and report what it contained', $skill);
-        self::assertStringContainsString('write its `backend_layout` field as `pagets__<identifier>` through DataHandler, never by SQL', $skill);
+        self::assertStringContainsString('write its `backend_layout` field as `pagets__{identifier}` through DataHandler, never by SQL', $skill);
         foreach (['datahandler-seeding', 'datahandler-writing'] as $id) {
             self::assertNotNull(Hints::byId($id), $id . ' is not a hint');
             self::assertStringContainsString('`' . $id . '`', $skill);
@@ -1390,7 +1390,7 @@ final class SkillTest extends TestCase
         $skills = ['typo3-core-issue-triage', 'typo3-core-patch-checkout', 'typo3-core-patch-review', 'typo3-core-patch-development'];
         foreach ($skills as $skill) {
             self::assertStringContainsString(
-                '`Not reached: <step> — <why>`',
+                '`Not reached: {step} — {why}`',
                 self::flat((string) file_get_contents(Paths::root() . '/skills/' . $skill . '/SKILL.md')),
                 $skill . ' writes a report and has no form for the steps it did not reach',
             );
@@ -1749,7 +1749,7 @@ final class SkillTest extends TestCase
             'leaves unverified stands under **Open** and under no severity',
             self::flat($report),
         );
-        self::assertStringContainsString('- <candidate> — unverified: <the class you did not read>', $report);
+        self::assertStringContainsString('- {candidate} — unverified: {the class you did not read}', $report);
         // The sinks themselves are a tool's to answer, so the checklist asks
         // rather than keep a list that goes stale in a published copy.
         self::assertStringContainsString('`typo3_hint_lookup` for the sinks', $checklist);
@@ -1982,6 +1982,25 @@ final class SkillTest extends TestCase
         self::assertStringContainsString('**Exception: the user runs the suites.**', $skill);
     }
 
+    /**
+     * Claude Code escapes `<` and `>` in a skill it loads from a server, so the
+     * interactive SKILL-13 read `review/&lt;change number&gt;`. A tag the text
+     * names as a tag stays, a placeholder is written in braces.
+     */
+    #[Decision('D-SKL-121')]
+    #[Test]
+    public function aSkillWritesItsPlaceholdersInBraces(): void
+    {
+        $found = [];
+        foreach ((new Finder())->files()->in(Paths::root() . '/skills')->name('*.md') as $file) {
+            preg_match_all('/<(?!\/)(?!f:)(?!(?:html|head|body)>)[a-z][^<>`]*>/', $file->getContents(), $matches);
+            foreach ($matches[0] as $placeholder) {
+                $found[] = $file->getRelativePathname() . ': ' . $placeholder;
+            }
+        }
+        self::assertSame([], $found);
+    }
+
     /** SKILL-16 passed `changeType`, which the skills asked for and the tool refuses. */
     #[Decision('D-SKL-120')]
     #[Test]
@@ -2045,7 +2064,7 @@ final class SkillTest extends TestCase
         $report = (string) file_get_contents(
             Paths::root() . '/skills/typo3-core-patch-review/references/report.md',
         );
-        self::assertStringContainsString('core-ci voted Verified +1 on patch set <n>, the current one>', $report);
+        self::assertStringContainsString('core-ci voted Verified +1 on patch set {n}, the current one}', $report);
     }
 
     #[Decision('D-SKL-113')]
@@ -2099,13 +2118,13 @@ final class SkillTest extends TestCase
         // Where the restore lands, which is what makes the two routes under it
         // one rule rather than a preference between two commands.
         self::assertStringContainsString(
-            '`git checkout -- <path>` restores the file from the index, '
+            '`git checkout -- {path}` restores the file from the index, '
                 . 'and in a review the index contains the patch set',
             $skill,
         );
         // And the check, which is the half that pointed the wrong way: the file
         // was clean afterwards, exactly as the sentence below asked for.
-        self::assertStringContainsString('Verify with `git diff --stat <path>`', $skill);
+        self::assertStringContainsString('Verify with `git diff --stat {path}`', $skill);
         self::assertStringNotContainsString('`git status` to confirm it is clean', $skill);
     }
 
@@ -2363,7 +2382,7 @@ final class SkillTest extends TestCase
             'look for the one the core already wrote and switched off',
             $skill,
         );
-        self::assertStringContainsString('grep -rn "@todo" <sysext>/Tests', $skill);
+        self::assertStringContainsString('grep -rn "@todo" {sysext}/Tests', $skill);
         self::assertStringContainsString('`markTestSkipped` is a different thing', $skill);
         // Before the test-writing it replaces, or it is advice arriving after
         // the work it would have saved.
@@ -2519,7 +2538,7 @@ final class SkillTest extends TestCase
         // What the comment contains what the status cannot, and where the release
         // it names comes from.
         self::assertStringContainsString('Forge has no resolution field', $checklist);
-        self::assertStringContainsString('`git tag --contains <commit>`', $checklist);
+        self::assertStringContainsString('`git tag --contains {commit}`', $checklist);
         self::assertStringContainsString(
             'The `Releases:` trailer names the branches the author wrote the change for',
             $checklist,
@@ -2758,7 +2777,7 @@ final class SkillTest extends TestCase
         self::assertNotFalse($crossing);
         self::assertNotFalse($shortPath, 'the skill sends an own change it has through the checkout skill');
         self::assertGreaterThan($crossing, $shortPath);
-        self::assertStringContainsString('`git switch -c review/<change number> <commit>` is the whole step', $skill);
+        self::assertStringContainsString('`git switch -c review/{change number} {commit}` is the whole step', $skill);
     }
 
     /**
@@ -4936,7 +4955,7 @@ final class SkillTest extends TestCase
         // Four of six findings had no rule behind them, and a session cited the
         // brief for two that it did not state (`D-SKL-117`).
         self::assertStringContainsString(
-            'Where no call returned a rule, write `- **Rule:** none returned — <what the finding rests on>`.',
+            'Where no call returned a rule, write `- **Rule:** none returned — {what the finding rests on}`.',
             self::flat((string) file_get_contents(Paths::root() . '/skills/typo3-extension-health/references/report.md')),
         );
         self::assertStringContainsString(
@@ -5124,8 +5143,8 @@ final class SkillTest extends TestCase
         // files the base edited afterwards diffs exactly like an open one. That
         // is the read the run that reported this got to in four attempts and
         // the next one would repeat.
-        self::assertStringContainsString('git diff --name-only <base>...<branch>', $skill);
-        self::assertStringContainsString('git diff <base> <branch> -- <those files>', $skill);
+        self::assertStringContainsString('git diff --name-only {base}...{branch}', $skill);
+        self::assertStringContainsString('git diff {base} {branch} -- {those files}', $skill);
         self::assertStringContainsString('the base already contains what the branch has in those files', $flat);
         self::assertStringContainsString('A non-empty diff does not mean that the branch contains something new', $flat);
         self::assertStringContainsString(

@@ -7,6 +7,7 @@ order it works.
 See [the decisions readme](../readme.md) for how an entry is written and when
 one is added.
 
+- [`D-SKL-121`][D-SKL-121] — A skill writes its placeholders in braces · 2026-12-11
 - [`D-SKL-116`][D-SKL-116] — A surface the checkout ships nothing for needs no lookup · 2026-12-10
 - [`D-SKL-117`][D-SKL-117] — A finding without a returned rule says so · 2026-12-10
 - [`D-SKL-118`][D-SKL-118] — A patch under review starts from the change · 2026-12-10
@@ -120,6 +121,7 @@ one is added.
 - [`D-SKL-004`][D-SKL-004] — A question no lookup settles is read from the installed source · 2026-08-02
 - [`D-SKL-001`][D-SKL-001] — The order a task starts in is one file · 2026-08-01
 
+[D-SKL-121]: skl-121-a-skill-writes-its-placeholders-in-braces.md
 [D-SKL-116]: skl-116-a-surface-the-checkout-ships-nothing-for-needs-no-lookup.md
 [D-SKL-117]: skl-117-a-finding-without-a-returned-rule-says-so.md
 [D-SKL-118]: skl-118-a-patch-under-review-starts-from-the-change.md

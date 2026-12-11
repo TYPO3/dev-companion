@@ -18,14 +18,14 @@ with the same line of another review. The form has eight rules:
   takes two rows, the part you read and the rest as `unassessed`.
 - A **Rule** line ends on the call that returned the rule, as the trace records
   it. That is the tool and the id or query it took. A rule from the brief names
-  `typo3_task_guide`, and a rule you read in the code names its `<path>:<line>`.
+  `typo3_task_guide`, and a rule you read in the code names its `{path}:{line}`.
   An id the brief or the skill names without its text is no source yet. Fetch it
   with `typo3_hint_lookup` or `typo3_rule_lookup` and cite that call.
 - **Description** says in plain words what the change does and why, in at
   most three sentences. A reader who never opened the diff understands it. Its
   `Example:` line shows one concrete case before and after the change. Its
   `Impact:` line says who notices the change, and how.
-- A `<path>:<line>` comes from a read of that one file. Output that prints
+- A `{path}:{line}` comes from a read of that one file. Output that prints
   several files numbers its own lines, and those are no file's lines.
 - A step under **Manual test** is one numbered line in three parts. They are
   what to do, what to watch for and what the step confirms. An em dash separates
@@ -41,39 +41,39 @@ The skeleton is the same in the three review skills. The fields of the head, the
 severity headings and one field of a finding are this skill's own.
 
 ```markdown
-# Review: <title of the change>
+# Review: {title of the change}
 
 | Field    | Value                                                       |
 |----------|-------------------------------------------------------------|
-| Change   | <pull request, patch or branch, with its link or ref>       |
-| Head     | <hash of the head commit you read>                          |
-| Target   | <branch>                                                    |
+| Change   | {pull request, patch or branch, with its link or ref}       |
+| Head     | {hash of the head commit you read}                          |
+| Target   | {branch}                                                    |
 | Merges   | `yes`, or the conflicting paths                             |
-| TYPO3    | <the TYPO3 constraint the manifest declares>                |
-| PHP      | <the PHP constraint the manifest declares>                  |
-| Ran on   | <the installation's TYPO3 version>, or `no installation`    |
-| Pipeline | <what the forge reported, as read>                          |
-| Verdict  | <the highest heading below with a finding>, or `Ready`      |
+| TYPO3    | {the TYPO3 constraint the manifest declares}                |
+| PHP      | {the PHP constraint the manifest declares}                  |
+| Ran on   | {the installation's TYPO3 version}, or `no installation`    |
+| Pipeline | {what the forge reported, as read}                          |
+| Verdict  | {the highest heading below with a finding}, or `Ready`      |
 
 ## Description
 
-<what the change does and why, in plain words, in at most three sentences>
+{what the change does and why, in plain words, in at most three sentences}
 
-Example: <one concrete case, before the change and after it>
+Example: {one concrete case, before the change and after it}
 
-Impact: <who notices the change, and how: editors, integrators, the sites that install it>
+Impact: {who notices the change, and how: editors, integrators, the sites that install it}
 
 ## Blocks the merge
 
-### 1. <the finding in one sentence>
+### 1. {the finding in one sentence}
 
-- **Where:** `<path>:<line>`
-- **Observed:** <what the change does there>
-- **Rule:** <the rule, documentation or reading it collides with> — <the lookup that answered>
-- **Consequence:** <what breaks, for whom, and on which declared version>
-- **Remediation:** <the smallest change that settles it>
-- **Introduced:** <by this change, or pre-existing>
-- **Evidence:** <verified: the command, the line or the mechanism traced> or <reasoned: the reading>
+- **Where:** `{path}:{line}`
+- **Observed:** {what the change does there}
+- **Rule:** {the rule, documentation or reading it collides with} — {the lookup that answered}
+- **Consequence:** {what breaks, for whom, and on which declared version}
+- **Remediation:** {the smallest change that settles it}
+- **Introduced:** {by this change, or pre-existing}
+- **Evidence:** {verified: the command, the line or the mechanism traced} or {reasoned: the reading}
 
 ## Send it back
 
@@ -83,30 +83,30 @@ Impact: <who notices the change, and how: editors, integrators, the sites that i
 
 ## Checked and correct
 
-- <surface or claim> — <what you read to establish it>
+- {surface or claim} — {what you read to establish it}
 
 ## Open
 
-- <candidate> — <the reading or the run that would settle it>
+- {candidate} — {the reading or the run that would settle it}
 
 ## Dropped
 
-- <candidate> — <what disproved it, at its path and line>
+- {candidate} — {what disproved it, at its path and line}
 
 ## Verification
 
-- Ran: `<command>` — <what it printed>
-- Not run: <every check the repository declares that you did not run>
+- Ran: `{command}` — {what it printed}
+- Not run: {every check the repository declares that you did not run}
 
 ## Manual test
 
-1. <what to do> — <what to watch for> — <`setup`, finding <n>, or the claim it confirms>
+1. {what to do} — {what to watch for} — <`setup`, finding {n}, or the claim it confirms>
 
 ## Surfaces
 
 | Surface                    | Status                                     | Backed by        |
 |----------------------------|--------------------------------------------|------------------|
-| The change itself          | assessed, unassessed or not applicable     | <what you read>  |
+| The change itself          | assessed, unassessed or not applicable     | {what you read}  |
 | What it removes or renames |                                            |                  |
 | The declared range         |                                            |                  |
 | The API it reaches for     |                                            |                  |
@@ -119,7 +119,7 @@ Impact: <who notices the change, and how: editors, integrators, the sites that i
 
 ## Not reached
 
-- Not reached: <step> — <why>
+- Not reached: {step} — {why}
 ```
 
 Number the findings across the severity headings, so `3` names one finding in

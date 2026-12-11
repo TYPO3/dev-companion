@@ -19,14 +19,14 @@ line of another review. The form is eight rules:
   takes two rows, the part you read and the rest as `unassessed`.
 - A **Rule** line ends on the call that returned the rule, as the trace records
   it. That is the tool and the id or query it took. A rule from the brief names
-  `typo3_task_guide`, and a rule you read in the code names its `<path>:<line>`.
+  `typo3_task_guide`, and a rule you read in the code names its `{path}:{line}`.
   An id the brief or the skill names without its text is no source yet. Fetch it
   with `typo3_hint_lookup` or `typo3_rule_lookup` and cite that call.
 - **Description** says in plain words what the patch changes and why, in at
   most three sentences. A reader who never opened the diff understands it. Its
   `Example:` line shows one concrete case before and after the change. Its
   `Impact:` line says who notices the change, and how.
-- A `<path>:<line>` comes from a read of that one file. Output that prints
+- A `{path}:{line}` comes from a read of that one file. Output that prints
   several files numbers its own lines, and those are no file's lines.
 - A step under **Manual test** is one numbered line in three parts. They are
   what to do, what to watch for and what the step confirms. An em dash separates
@@ -42,39 +42,39 @@ The skeleton is the same in the three review skills. The fields of the head, the
 severity headings and one field of a finding are this skill's own.
 
 ```markdown
-# Review: <subject line of the commit under review>
+# Review: {subject line of the commit under review}
 
 | Field    | Value                                                        |
 |----------|--------------------------------------------------------------|
-| Change   | <change number>, patch set <n>, or `not pushed`              |
-| Commit   | <hash of the patch set>                                      |
-| HEAD     | <hash of the checkout's HEAD>                                |
-| Target   | <branch>                                                     |
-| Releases | <the branches `Releases:` names>                             |
-| Issue    | #<number> — <title of the issue>                             |
-| Fetched  | <every ref this review fetched>, or `not fetched`            |
-| Read on  | <date of the last typo3_gerrit_lookup>                       |
-| Verdict  | <the highest heading below with a finding>, or `Ready`       |
+| Change   | {change number}, patch set {n}, or `not pushed`              |
+| Commit   | {hash of the patch set}                                      |
+| HEAD     | {hash of the checkout's HEAD}                                |
+| Target   | {branch}                                                     |
+| Releases | {the branches `Releases:` names}                             |
+| Issue    | #{number} — {title of the issue}                             |
+| Fetched  | {every ref this review fetched}, or `not fetched`            |
+| Read on  | {date of the last typo3_gerrit_lookup}                       |
+| Verdict  | {the highest heading below with a finding}, or `Ready`       |
 
 ## Description
 
-<what the patch changes and why, in plain words, in at most three sentences>
+{what the patch changes and why, in plain words, in at most three sentences}
 
-Example: <one concrete case, before the patch and after it>
+Example: {one concrete case, before the patch and after it}
 
-Impact: <who notices the change, and how: editors, integrators, extension authors>
+Impact: {who notices the change, and how: editors, integrators, extension authors}
 
 ## Blocks submission
 
-### 1. <the finding in one sentence>
+### 1. {the finding in one sentence}
 
-- **Where:** `<path>:<line>`
-- **Observed:** <what the patch does there>
-- **Rule:** <the rule or behaviour it collides with> — <the lookup that answered>
-- **Consequence:** <what breaks, for whom, and when somebody would notice>
-- **Remediation:** <the smallest change that settles it>
-- **Introduced:** <by this patch, or pre-existing>
-- **Evidence:** <verified: the command, the probe or the code read> or <reasoned: the reading>
+- **Where:** `{path}:{line}`
+- **Observed:** {what the patch does there}
+- **Rule:** {the rule or behaviour it collides with} — {the lookup that answered}
+- **Consequence:** {what breaks, for whom, and when somebody would notice}
+- **Remediation:** {the smallest change that settles it}
+- **Introduced:** {by this patch, or pre-existing}
+- **Evidence:** {verified: the command, the probe or the code read} or {reasoned: the reading}
 
 ## Sent back in review
 
@@ -82,30 +82,30 @@ Impact: <who notices the change, and how: editors, integrators, extension author
 
 ## Checked and correct
 
-- <surface or claim> — <what you read to establish it>
+- {surface or claim} — {what you read to establish it}
 
 ## Open
 
-- <candidate> — <the reading or the run that would settle it>
+- {candidate} — {the reading or the run that would settle it}
 
 ## Dropped
 
-- <candidate> — <what disproved it, at its path and line>
+- {candidate} — {what disproved it, at its path and line}
 
 ## Verification
 
-- Ran: `<command>` — <what it printed>
-- Not run: <every suite in typo3_test_run_guide's `verifying` that nobody started> — <one of five reasons: it writes into the checkout; the question you asked and its answer; no worktree stood and nobody was there to ask; skipped to finish faster; core-ci voted Verified +1 on patch set <n>, the current one>
+- Ran: `{command}` — {what it printed}
+- Not run: {every suite in typo3_test_run_guide's `verifying` that nobody started} — {one of five reasons: it writes into the checkout; the question you asked and its answer; no worktree stood and nobody was there to ask; skipped to finish faster; core-ci voted Verified +1 on patch set {n}, the current one}
 
 ## Manual test
 
-1. <what to do> — <what to watch for> — <`setup`, finding <n>, or the claim it confirms>
+1. {what to do} — {what to watch for} — <`setup`, finding {n}, or the claim it confirms>
 
 ## Surfaces
 
 | Surface                        | Status                                     | Backed by        |
 |--------------------------------|--------------------------------------------|------------------|
-| Public API                     | assessed, unassessed or not applicable     | <what you read>  |
+| Public API                     | assessed, unassessed or not applicable     | {what you read}  |
 | Behaviour                      |                                            |                  |
 | Compatibility                  |                                            |                  |
 | Tests                          |                                            |                  |
@@ -120,7 +120,7 @@ Impact: <who notices the change, and how: editors, integrators, extension author
 
 ## Not reached
 
-- Not reached: <step> — <why>
+- Not reached: {step} — {why}
 ```
 
 Number the findings across the severity headings, so `3` names one finding in

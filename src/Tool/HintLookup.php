@@ -118,6 +118,34 @@ final class HintLookup extends ReadOnlyTool
         return $best === null ? null : round($best, 2);
     }
 
+    /**
+     * The matched hints of a core path without those written for a project or
+     * an extension, which move to the front of the available ones.
+     *
+     * @param array{matchedHints: array<int, array<string, mixed>>, availableHints: array<int, array<string, mixed>>} $result
+     * @return array{matchedHints: array<int, array<string, mixed>>, availableHints: array<int, array<string, mixed>>}
+     */
+    private static function withoutOutsideHints(array $result): array
+    {
+        $kept = [];
+        $named = [];
+        foreach ($result['matchedHints'] as $hint) {
+            if (($hint['scope'] ?? null) instanceof Scope && $hint['scope']->isOutsideTheCore()) {
+                $named[] = [
+                    'id' => (string) $hint['id'],
+                    'title' => (string) $hint['title'],
+                    'category' => (string) $hint['category'],
+                ];
+                continue;
+            }
+            $kept[] = $hint;
+        }
+        $result['matchedHints'] = $kept;
+        $result['availableHints'] = [...$named, ...$result['availableHints']];
+
+        return $result;
+    }
+
     public static function answer(array $args): ToolResult
     {
         $paths = array_map('strval', $args['paths'] ?? []);
@@ -148,6 +176,14 @@ final class HintLookup extends ReadOnlyTool
         foreach ($groups as $group) {
             foreach ($ids === [] ? [''] : $ids as $one) {
                 $matched = Hints::find($group['paths'], $task ?? '', $limit, $one, $targets, $index);
+                // Matched by core paths alone, a project or extension convention
+                // is named, not quoted. A CKEditor patch got the build scripts of
+                // a project and the asset build of an extension in full, a third
+                // of the answer. A query that asks for one still gets it, with
+                // the label that says whose it is (`D-GUI-047`).
+                if ($group['scope'] === Scope::Core && $one === '' && trim($task ?? '') === '') {
+                    $matched = self::withoutOutsideHints($matched);
+                }
                 $found[] = ['scope' => $group['scope'], 'paths' => $group['paths'], 'result' => $matched];
             }
         }

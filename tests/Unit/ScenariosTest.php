@@ -217,6 +217,30 @@ final class ScenariosTest extends TestCase
         self::assertContains('project-extension-tests', array_column($brief['omittedHints'], 'id'));
     }
 
+    /** SKILL-16's hint call for three core paths of a CKEditor patch. */
+    #[Decision('D-GUI-047')]
+    #[Test]
+    public function aHintLookupForCorePathsNamesAProjectHintAndDoesNotQuoteIt(): void
+    {
+        $paths = [
+            'Build/Sources/TypeScript/rte-ckeditor/ckeditor5.ts',
+            'Build/Sources/TypeScript/rte-ckeditor/tests/ckeditor5-test.ts',
+            'typo3/sysext/rte_ckeditor/Resources/Public/JavaScript/ckeditor5.js',
+        ];
+        $answer = Registry::call('typo3_hint_lookup', ['paths' => $paths, 'targetVersion' => '15.0'])->data;
+        $quoted = array_column($answer['hints'], 'id');
+        $named = array_column($answer['availableHints'], 'id');
+
+        foreach (['extension-asset-build', 'project-build-and-scripts'] as $id) {
+            self::assertNotContains($id, $quoted);
+            self::assertContains($id, $named);
+        }
+        self::assertContains('backend-typescript', $quoted);
+
+        $byId = Registry::call('typo3_hint_lookup', ['paths' => $paths, 'id' => 'extension-asset-build'])->data;
+        self::assertSame(['extension-asset-build'], array_column($byId['hints'], 'id'));
+    }
+
     /** SKILL-16's own summary, which named no language and got the PHP suites. */
     #[Decision('D-KNW-193')]
     #[Test]

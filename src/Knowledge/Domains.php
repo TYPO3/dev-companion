@@ -81,6 +81,10 @@ final class Domains
         self::TYPESCRIPT => [
             'typescript', 'javascript', 'web component', 'custom element', 'lit',
             'backend ui',
+            // The editor and the document it lives in. A CKEditor patch named
+            // neither language and fell back to PHP, with its suites
+            // (`D-KNW-193`).
+            'ckeditor', 'dom',
         ],
         // The first seven are the vocabulary of somebody who already knows the
         // answer is CSS. The rest is what a caller can see. It is there because

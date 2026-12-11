@@ -548,6 +548,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-KNW-194`][D-KNW-194] — A service class keeps no state between calls · 2026-12-15
 - [`D-KNW-195`][D-KNW-195] — An interface in the core declares no constructor · 2026-12-15
 - [`D-KNW-196`][D-KNW-196] — A backport rewrites a test file that only main has · 2026-12-15
+- [`D-KNW-193`][D-KNW-193] — A CKEditor task is TypeScript work · 2026-12-10
 - [`D-KNW-191`][D-KNW-191] — The class of a query in an extension is a recommendation · 2026-12-05
 - [`D-KNW-186`][D-KNW-186] — A password question reaches the install tool and a project commits settings.php · 2026-11-06
 - [`D-KNW-187`][D-KNW-187] — The describe answer repeats the caveat in the catalog · 2026-11-06
@@ -744,6 +745,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-KNW-194]: knowledge/knw-194-a-service-class-keeps-no-state-between-calls.md
 [D-KNW-195]: knowledge/knw-195-an-interface-in-the-core-declares-no-constructor.md
 [D-KNW-196]: knowledge/knw-196-a-backport-rewrites-a-test-file-that-only-main-has.md
+[D-KNW-193]: knowledge/knw-193-a-ckeditor-task-is-typescript-work.md
 [D-KNW-191]: knowledge/knw-191-the-class-of-a-query-in-an-extension-is-a-recommendation.md
 [D-KNW-186]: knowledge/knw-186-a-password-question-reaches-the-install-tool-and-a-project-commits-settings-php.md
 [D-KNW-187]: knowledge/knw-187-the-describe-answer-repeats-the-caveat-in-the-catalog.md
@@ -1020,6 +1022,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-GUI-043`][D-GUI-043] — A review that names no change reads a build word as a subject · 2026-12-10
 - [`D-GUI-044`][D-GUI-044] — A brief that names a skill opens its next calls with it · 2026-12-10
 - [`D-GUI-045`][D-GUI-045] — A change taken over from review starts with the checkout · 2026-12-10
+- [`D-GUI-046`][D-GUI-046] — A core brief names a hint for another repository and does not quote it · 2026-12-10
 - [`D-GUI-038`][D-GUI-038] — An issue draft warns on a step that opens a backend route by URL · 2026-12-09
 - [`D-GUI-037`][D-GUI-037] — A core body names no path, and the check says so · 2026-11-24
 - [`D-GUI-035`][D-GUI-035] — A brief opens on the hint its confirmed intent names first · 2026-10-28
@@ -1068,6 +1071,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-GUI-043]: guides/gui-043-a-review-that-names-no-change-reads-a-build-word-as-a-subject.md
 [D-GUI-044]: guides/gui-044-a-brief-that-names-a-skill-opens-its-next-calls-with-it.md
 [D-GUI-045]: guides/gui-045-a-change-taken-over-from-review-starts-with-the-checkout.md
+[D-GUI-046]: guides/gui-046-a-core-brief-names-a-hint-for-another-repository-and-does-not-quote-it.md
 [D-GUI-038]: guides/gui-038-an-issue-draft-warns-on-a-step-that-opens-a-backend-route-by-url.md
 [D-GUI-037]: guides/gui-037-a-core-body-names-no-path-and-the-check-says-so.md
 [D-GUI-035]: guides/gui-035-a-brief-opens-on-the-hint-its-confirmed-intent-names-first.md

@@ -720,10 +720,20 @@ final class TaskGuide extends ReadOnlyTool
             // A hint for the core stays named, not quoted, in a call outside it.
             // Ranked last, it still filled a free place. A PHPStan setup for an
             // extension got the core's phpstan.neon rules whole (`D-GUI-039`).
-            $quotable = $group['scope']->isOutsideTheCore() ? array_values(array_filter(
-                $ranked,
-                static fn(array $hint): bool => ($hint['scope'] ?? null) !== Scope::Core,
-            )) : $ranked;
+            // The same holds the other way round. A core patch got the DDEV
+            // setup of an extension's test suite quoted whole (`D-GUI-046`).
+            $quotable = match (true) {
+                $group['scope']->isOutsideTheCore() => array_values(array_filter(
+                    $ranked,
+                    static fn(array $hint): bool => ($hint['scope'] ?? null) !== Scope::Core,
+                )),
+                $group['scope'] === Scope::Core => array_values(array_filter(
+                    $ranked,
+                    static fn(array $hint): bool => !(($hint['scope'] ?? null) instanceof Scope
+                        && $hint['scope']->isOutsideTheCore()),
+                )),
+                default => $ranked,
+            };
             // And a hint another group already quotes is not quoted again. An
             // audit of a project and its sitepackage got the same upgrade hint
             // twice, once per group.

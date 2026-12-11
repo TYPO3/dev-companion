@@ -203,6 +203,34 @@ final class ScenariosTest extends TestCase
         self::assertContains('typo3-core-patch-development', $skills);
     }
 
+    /** SKILL-13's own call, which got the DDEV setup of an extension's tests quoted. */
+    #[Decision('D-GUI-046')]
+    #[Test]
+    public function aCoreBriefNamesAnExtensionHintAndDoesNotQuoteIt(): void
+    {
+        $brief = Registry::call('typo3_task_guide', [
+            'task' => 'Fetch a Gerrit change (97304) into the checkout and rebase it onto current main so tests can run',
+            'repository' => 'core',
+        ])->data;
+
+        self::assertNotContains('project-extension-tests', array_column($brief['hints'], 'id'));
+        self::assertContains('project-extension-tests', array_column($brief['omittedHints'], 'id'));
+    }
+
+    /** SKILL-16's own summary, which named no language and got the PHP suites. */
+    #[Decision('D-KNW-193')]
+    #[Test]
+    public function aCkeditorPatchIsTypeScriptWork(): void
+    {
+        $domains = Registry::call('typo3_task_guide', [
+            'task' => 'Finish patch 98396: Keep the CKEditor 5 instance alive across DOM moves; write Forge issue, review, rebase on main',
+            'repository' => 'core',
+            'changeType' => 'bugfix',
+        ])->data['domains'];
+
+        self::assertSame(['typescript'], $domains);
+    }
+
     /** @return array<string, array{0: string, 1: string}> */
     public static function theCasesWhoseOwnWordsHaveToReachAnIntent(): array
     {

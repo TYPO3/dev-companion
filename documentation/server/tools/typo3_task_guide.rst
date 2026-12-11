@@ -1500,18 +1500,17 @@ Called with:
             - @internal on a class or a method marks what another extension may not use, whatever the visibility says. A change to it takes no deprecation, and an Important changelog entry rather than a Breaking one where installations used it. So a caller in another extension is a finding in that caller. Nothing checks either boundary: checkComposer compares each extension's constraints against the root composer.json, and no integrity check reads a cross-extension call.
             - A patch that begins in one extension and adds a class or a method in another has crossed. The addition is the second extension's: its tests cover it, and the hints for its subsystem judge it, whatever the patch is named after. A boundary that really moves is a contract change and says so in its commit message.
 
+            # For packages/acme_events/Classes/Domain/Repository/EventRepository.php — extension
+
+            ### PHP
+
             ## Which Class Contains a Database Query
-            Binding for work outside the TYPO3 core — a project repository or a distributed extension. In the core it is context for what such a repository has to do, and no condition of a patch.
             Hints:
             - The core reads the database from repositories, controllers, services and many other classes. No core rule says which class of an extension contains a query.
             - A repository for each table is a convention of your own extension, and a recommendation rather than a rule. It gives one place for the queries of a table, the restrictions set once, and a class a unit test replaces with a stub.
             - A repository for a table without an Extbase model extends no class and returns rows. Most of the core's own repositories are built that way. Inject the ConnectionPool through its constructor.
             - A query method is public. A private findBy method in a service is a query the next caller writes again, and a test cannot call it directly.
             - Where the extension already keeps its queries in services or controllers, follow its layout and tell the user the choice. A review reports a private query method, not the layout.
-
-            # For packages/acme_events/Classes/Domain/Repository/EventRepository.php — extension
-
-            ### PHP
 
             ## Models, Repositories and the Table Behind Them
             Hints:

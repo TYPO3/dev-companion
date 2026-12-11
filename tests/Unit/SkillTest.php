@@ -1955,6 +1955,20 @@ final class SkillTest extends TestCase
         self::assertStringContainsString('the `Not run:` line is that list minus what ran.', $skill);
     }
 
+    /** SKILL-16 finished a change under review, and the skill opened on a new issue. */
+    #[Decision('D-SKL-118')]
+    #[Test]
+    public function aPatchUnderReviewStartsFromTheChangeAndItsIssueTrailer(): void
+    {
+        $skill = (string) preg_replace('/\s+/', ' ', (string) file_get_contents(
+            Paths::root() . '/skills/typo3-core-patch-development/SKILL.md',
+        ));
+        self::assertStringContainsString('## Where the task names a change under review', $skill);
+        self::assertStringContainsString('Call `typo3_gerrit_lookup` with the change number.', $skill);
+        self::assertStringContainsString('Take the issue from the `Resolves:` trailer.', $skill);
+        self::assertStringContainsString('Take the unresolved comments as the work list.', $skill);
+    }
+
     #[Decision('D-SKL-113')]
     #[Test]
     public function aReviewWithNobodyToAskCreatesNoWorktree(): void

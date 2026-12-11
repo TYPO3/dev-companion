@@ -20,7 +20,8 @@ them here goes out of date in somebody else's checkout, and nothing reports it.
 ## Steps at a glance
 
 1. Establish the issue: what it reports, what it asks for, and whether somebody
-   already fixed it.
+   already fixed it. Where the task names a change under review, start from the
+   change instead.
 2. Decide what kind of change this is and how far it reaches.
 3. Stop where the finding is a vulnerability.
 4. Make the change.
@@ -31,6 +32,9 @@ them here goes out of date in somebody else's checkout, and nothing reports it.
 9. Amend the patch after the review.
 
 ## Establish the issue before you believe it
+
+Where the task names a change under review, do steps 1 and 2 here. Then go on
+at "Where the task names a change under review" below.
 
 1. Work through [references/base.md](references/base.md) first. It fixes the
    order every task starts in.
@@ -128,6 +132,41 @@ them here goes out of date in somebody else's checkout, and nothing reports it.
    that does not exist" or "there is no API for this yet". The reason was true
    on the day somebody wrote it. The branch may have changed since. The issue
    text looks the same whether the reason still applies or not.
+
+## Where the task names a change under review
+
+A task that says "finish this patch" and gives a change number starts from the
+change, not from the issue. The change already has an issue, patch sets and
+review comments. A new issue or a new commit duplicates them.
+
+Do steps 1 and 2 of the section above first. Then:
+
+1. **Call `typo3_gerrit_lookup` with the change number.** It gives the
+   current patch set, its commit, the `Change-Id`, the issue trailer and the
+   unresolved comments.
+
+2. **Compare the `Change-Id` with any local commit on the same subject.** The
+   same `Change-Id` is an older or a newer copy of the same change. A local
+   commit is not the current patch set because it has the same subject.
+
+3. **Take the issue from the `Resolves:` trailer.** Read it with
+   `typo3_forge_lookup` as step 3 of the section above says. Draft a new issue
+   only where the commit message names none. Then tell the user that you
+   drafted one.
+
+4. **Get the current patch set into the checkout** as "A change that is already
+   on the review server" says.
+
+5. **Check whether it is current on the target branch.** Its parent is the tip
+   of `origin/main`, or of the release branch it targets. Otherwise rebase as
+   "Rebase where the branch moved" says.
+
+6. **Take the unresolved comments as the work list.** "Amend after review" says
+   how to answer each one. A change by another author also needs
+   [references/foreign-change.md](references/foreign-change.md).
+
+Then continue at "Verify with the project's own commands", and invoke the review
+on the final diff.
 
 ## Decide what kind of change this is
 

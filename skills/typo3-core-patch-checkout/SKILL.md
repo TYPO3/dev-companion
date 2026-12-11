@@ -100,8 +100,9 @@ The request usually says which of the four it wants.
    add your own work to the patch set" before you commit anything.
 
 **A worktree needs its own dependencies.** A new worktree has no installed
-dependencies, because git does not track them. So no suite runs in it until you
-install them there. `typo3_test_run_guide` says this above its suites. The same
+dependencies, because git does not track them. So a suite that reads them fails
+in it until you install them there. A suite whose runner installs its own, such
+as the core's JavaScript suites, runs. `typo3_test_run_guide` says this above its suites. The same
 answer names a check that gets its file list from git. In a worktree, that check
 reports success after it read nothing. Read both before you run anything in a
 worktree.
@@ -182,6 +183,12 @@ runner. A suite run through a globally installed binary is a result nobody can
 reproduce. A check that inspected no files has not passed. In a worktree, the
 check that reads its file list from git does exactly that by default. The same
 answer says what to install in a worktree first.
+
+**The suites run against the built output.** Where the checkout commits built
+files, as the core does for its JavaScript, the tests import the built file. A
+change to the source shows in them only after a rebuild. A build that fails
+leaves the old output in place, and the suites stay green. So rebuild after
+every change to the source, and check that the build passed.
 
 Say which branch and which patch set every result is about. Name the worktree
 where you ran in one, and the commit where you rebased. A pass without them

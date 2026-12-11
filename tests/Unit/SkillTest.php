@@ -2148,6 +2148,25 @@ final class SkillTest extends TestCase
         self::assertStringNotContainsString('git rebase --onto origin/main BASE TIP', $chain);
     }
 
+    /**
+     * The interactive SKILL-16 of 2026-12-11 got two false passes: a source
+     * mutation the built JavaScript never saw, and a failed build that left
+     * the old file in place. Its build and JavaScript suites ran in a fresh
+     * worktree, which the skill said no suite does (`D-SKL-123`).
+     */
+    #[Decision('D-SKL-123')]
+    #[Test]
+    public function aCheckoutSaysTheSuitesRunAgainstTheBuiltOutput(): void
+    {
+        $skill = (string) preg_replace('/\s+/', ' ', (string) file_get_contents(
+            Paths::root() . '/skills/typo3-core-patch-checkout/SKILL.md',
+        ));
+        self::assertStringContainsString('**The suites run against the built output.**', $skill);
+        self::assertStringContainsString('A build that fails leaves the old output in place, and the suites stay green.', $skill);
+        self::assertStringContainsString('A suite whose runner installs its own, such as the core\'s JavaScript suites, runs.', $skill);
+        self::assertStringNotContainsString('So no suite runs in it until you install them there.', $skill);
+    }
+
     /** SKILL-16 passed `changeType`, which the skills asked for and the tool refuses. */
     #[Decision('D-SKL-120')]
     #[Test]
@@ -3654,7 +3673,7 @@ final class SkillTest extends TestCase
         self::assertStringContainsString('## 2. Choose how to check it out', $body);
         // What the worktree path costs and the branch path does not. That is
         // the half a trigger alone would route a task into a body without.
-        self::assertStringContainsString('no suite runs in it until you install them there', $body);
+        self::assertStringContainsString('a suite that reads them fails in it until you install them there', $body);
     }
 
     /**

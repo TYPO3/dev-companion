@@ -27,7 +27,7 @@ final class SkillLookup extends ReadOnlyTool
      * when the first call was not there. Behind the skill, four more read the
      * steps they could not take before they reached this.
      */
-    private const WITHOUT_A_PROJECT = 'This server reads no project, so read this before the workflow. '
+    public const WITHOUT_A_PROJECT = 'This server reads no project, so read this before the workflow. '
         . 'Every tool a step names that is not in your tool list reads an installation. The step says beside it '
         . 'which file in the checkout gives the same fact. Mark each declared command check, '
         . 'change or unknown yourself, from what it runs. The order continues at typo3_task_guide. Pass repository '

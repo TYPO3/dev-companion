@@ -55,6 +55,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 ### discovery
 
 - [`D-DIS-041`][D-DIS-041] — The brief names the skill list as the first way in · 2026-12-11
+- [`D-DIS-042`][D-DIS-042] — A skill read natively is the body the tool serves · 2026-12-11
 - [`D-DIS-038`][D-DIS-038] — A server outside any repository serves the skills from a tool · 2026-12-10
 - [`D-DIS-039`][D-DIS-039] — An answer names the file that replaces an absent tool · 2026-12-10
 - [`D-DIS-040`][D-DIS-040] — The instructions outside any repository let a listed skill load directly · 2026-12-10
@@ -91,6 +92,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-DIS-004`][D-DIS-004] — The version comes from the core package, not from the console · 2026-07-29
 
 [D-DIS-041]: discovery/dis-041-the-brief-names-the-skill-list-as-the-first-way-in.md
+[D-DIS-042]: discovery/dis-042-a-skill-read-natively-is-the-body-the-tool-serves.md
 [D-DIS-038]: discovery/dis-038-a-server-outside-any-repository-serves-the-skills-from-a-tool.md
 [D-DIS-039]: discovery/dis-039-an-answer-names-the-file-that-replaces-an-absent-tool.md
 [D-DIS-040]: discovery/dis-040-the-instructions-outside-any-repository-let-a-listed-skill-load-directly.md

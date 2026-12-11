@@ -11,7 +11,10 @@ use Symfony\Component\Yaml\Yaml;
 use TYPO3\DevCompanion\Knowledge\Coverage;
 use TYPO3\DevCompanion\Knowledge\Scope;
 use TYPO3\DevCompanion\Paths;
+use TYPO3\DevCompanion\Server\ExcludedTools;
 use TYPO3\DevCompanion\Server\Installer;
+use TYPO3\DevCompanion\Tool\ProjectDescribe;
+use TYPO3\DevCompanion\Tool\SkillLookup;
 
 /**
  * The published task skills, as the resource surface offers them.
@@ -100,6 +103,34 @@ final class Skills
     public static function read(string $id): string
     {
         return (string) file_get_contents(self::published($id));
+    }
+
+    /**
+     * The body as this server serves it, natively and through
+     * `typo3_skill_lookup` alike (`D-DIS-042`).
+     *
+     * Where the two describe tools are not offered, the note that the order
+     * continues at `typo3_task_guide` stands under the front matter, which a
+     * host parses first. Every tool the server leaves out is marked with the
+     * file that gives the same fact.
+     */
+    public static function served(string $id): string
+    {
+        $body = Coverage::inPlaceOfAbsentTools(self::read($id));
+        if (ExcludedTools::offers(ProjectDescribe::name())) {
+            return $body;
+        }
+        $end = preg_match('/\A---\n.*?\n---\n/s', $body, $matter) === 1 ? strlen($matter[0]) : 0;
+
+        // Plain text: Claude Code escapes `>` as it does `<`, so a quote
+        // arrived as `&gt;` (`D-DIS-042`).
+        return substr($body, 0, $end) . "\n" . SkillLookup::WITHOUT_A_PROJECT . "\n" . substr($body, $end);
+    }
+
+    /** One reference as this server serves it, each left-out tool marked. */
+    public static function servedReference(string $id, string $reference): string
+    {
+        return Coverage::inPlaceOfAbsentTools(self::reference($id, $reference));
     }
 
     /**
@@ -243,11 +274,11 @@ final class Skills
      */
     public static function manifest(string $id): array
     {
-        $resources = [self::manifestEntry(ResourceHandler::skillUri($id), self::read($id))];
+        $resources = [self::manifestEntry(ResourceHandler::skillUri($id), self::served($id))];
         foreach (self::references($id) as $reference) {
             $resources[] = self::manifestEntry(
                 ResourceHandler::skillReferenceUri($id, $reference),
-                self::reference($id, $reference),
+                self::servedReference($id, $reference),
             );
         }
 

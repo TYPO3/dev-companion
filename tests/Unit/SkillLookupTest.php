@@ -4,14 +4,18 @@ declare(strict_types=1);
 
 namespace TYPO3\DevCompanion\Tests\Unit;
 
+use Mcp\Server\ClientGateway;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use TYPO3\DevCompanion\Knowledge\Coverage;
 use TYPO3\DevCompanion\Paths;
+use TYPO3\DevCompanion\Sdk\ResourceHandler;
+use TYPO3\DevCompanion\Sdk\SkillReferenceHandler;
 use TYPO3\DevCompanion\Sdk\Skills;
 use TYPO3\DevCompanion\Server\ExcludedTools;
 use TYPO3\DevCompanion\Tests\Support\Decision;
 use TYPO3\DevCompanion\Tool\Registry;
+use TYPO3\DevCompanion\Tool\SkillLookup;
 use TYPO3\DevCompanion\Tool\TaskGuide;
 
 /** The task skills as a tool answers them, and as the instructions outside any repository name them. */
@@ -78,6 +82,37 @@ final class SkillLookupTest extends TestCase
         // "pass the one the task is for" beside them as a contradiction.
         self::assertStringContainsString('as targetVersion the typo3/cms-core constraint from composer.json as written', $answer->data['first']);
         self::assertStringStartsWith($answer->data['first'], $answer->text);
+    }
+
+    /**
+     * The native route served the raw files. Two interactive runs of
+     * 2026-12-11 read `typo3_project_describe` as required and missing, and
+     * one called `typo3_task_guide` ninth (`D-DIS-042`).
+     */
+    #[Decision('D-DIS-042')]
+    #[Test]
+    public function aSkillReadNativelyIsTheBodyTheToolServes(): void
+    {
+        putenv(ExcludedTools::VARIABLE . '=typo3_project_describe,typo3_extension_describe');
+        $id = 'typo3-core-patch-checkout';
+        $gateway = self::createStub(ClientGateway::class);
+
+        $body = (new ResourceHandler())->read(ResourceHandler::skillUri($id), $gateway);
+        self::assertStringStartsWith("---\nname: " . $id . "\n", $body);
+        self::assertStringContainsString("---\n\n" . SkillLookup::WITHOUT_A_PROJECT . "\n", $body);
+
+        $base = (new SkillReferenceHandler())->read(
+            ResourceHandler::skillReferenceUri($id, Skills::BASE),
+            ['skill' => $id, 'reference' => 'base.md'],
+            $gateway,
+        );
+        self::assertStringContainsString('`typo3_project_describe` (not in your tool list here: read ', $base);
+        self::assertSame(Registry::call('typo3_skill_lookup', ['id' => $id])->data['base'], $base);
+
+        // A host checks every file against the digest skills/list declares.
+        $manifest = array_column(Skills::manifest($id)['resources'], 'digest', 'uri');
+        self::assertSame('sha256:' . hash('sha256', $body), $manifest[ResourceHandler::skillUri($id)]);
+        self::assertSame('sha256:' . hash('sha256', $base), $manifest[ResourceHandler::skillReferenceUri($id, Skills::BASE)]);
     }
 
     #[Test]

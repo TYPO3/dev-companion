@@ -59,7 +59,7 @@ final class ResourceHandler implements ResourceHandlerInterface
         }
 
         if (str_starts_with($uri, self::SKILL_PREFIX) && str_ends_with($uri, self::SKILL_BODY)) {
-            return Skills::read(substr(
+            return Skills::served(substr(
                 $uri,
                 strlen(self::SKILL_PREFIX),
                 -strlen(self::SKILL_BODY),

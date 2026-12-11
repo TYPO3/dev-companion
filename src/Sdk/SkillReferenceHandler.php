@@ -21,7 +21,7 @@ final class SkillReferenceHandler implements ResourceTemplateHandlerInterface
     /** @param array<string, string> $variables */
     public function read(string $uri, array $variables, ClientGateway $gateway): string
     {
-        return Skills::reference(
+        return Skills::servedReference(
             $variables['skill'] ?? '',
             ResourceHandler::SKILL_REFERENCES . ($variables['reference'] ?? ''),
         );

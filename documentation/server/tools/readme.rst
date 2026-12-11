@@ -199,6 +199,12 @@ Each page names the sources that can answer that tool, under its annotations and
         Find what the dependency injection container of the TYPO3 installation
         you work in assembles.
 
+    .. card:: :doc:`typo3_skill_lookup <typo3_skill_lookup>`
+        :label: Lookup
+        :action: Open reference
+
+        Return a task skill.
+
     .. card:: :doc:`typo3_snapshot_scope <typo3_snapshot_scope>`
         :label: Scope
         :action: Open reference
@@ -270,6 +276,7 @@ Each page names the sources that can answer that tool, under its annotations and
     typo3_script_lookup
     typo3_server_scope
     typo3_service_lookup
+    typo3_skill_lookup
     typo3_snapshot_scope
     typo3_system_extension_lookup
     typo3_task_guide

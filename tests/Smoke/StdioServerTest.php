@@ -349,10 +349,10 @@ final class StdioServerTest extends TestCase
         $stderr = null;
         $instructions = (string) $this->call($initialize, $this->temporaryRoot, $stderr)[1]['result']['instructions'];
 
-        self::assertStringStartsWith('This server started outside any repository', $instructions);
+        self::assertStringStartsWith('Call typo3_task_guide with the task before you read the first file', $instructions);
+        self::assertStringContainsString('This server reads no project', $instructions);
         self::assertStringContainsString('targetVersion', $instructions);
-        self::assertStringContainsString('TYPO3_DEV_COMPANION_ROOT', $instructions);
-        self::assertStringContainsString('skill://', $instructions);
+        self::assertStringContainsString('typo3_skill_lookup', $instructions);
         self::assertStringNotContainsString(Installer::ABSENT, $instructions);
         self::assertStringNotContainsString('typo3_project_describe', $instructions);
         self::assertStringContainsString('started in ' . $this->temporaryRoot . ', which lies in no repository', (string) $stderr);

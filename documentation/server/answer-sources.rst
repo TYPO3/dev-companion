@@ -100,6 +100,7 @@ versions rather than to an installation.
 - :doc:`typo3_rule_lookup <tools/typo3_rule_lookup>`
 - :doc:`typo3_script_lookup <tools/typo3_script_lookup>`
 - :doc:`typo3_server_scope <tools/typo3_server_scope>`
+- :doc:`typo3_skill_lookup <tools/typo3_skill_lookup>`
 - :doc:`typo3_snapshot_scope <tools/typo3_snapshot_scope>`
 - :doc:`typo3_system_extension_lookup <tools/typo3_system_extension_lookup>`
 - :doc:`typo3_task_guide <tools/typo3_task_guide>`

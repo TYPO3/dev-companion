@@ -112,8 +112,9 @@ final class TaskGuide extends ReadOnlyTool
      * no resource (`D-DIS-034`). What the skill is worth is the order it
      * gives, and a brief is one call inside that order.
      */
-    public const SKILLS_OWNING = 'Owned by: %s. Load it where this project has it installed, and read %s where it '
-        . 'has none — the skill gives the working order for this kind of work, and this brief is one call inside it.';
+    public const SKILLS_OWNING = 'Owned by: %s. Load it where this project has it installed. Where it has none, call '
+        . 'typo3_skill_lookup with that id before you read further in the checkout, or read %s — the skill gives '
+        . 'the working order for this kind of work, and this brief is one call inside it.';
 
     /**
      * The same line where the task reads something and then changes it
@@ -124,7 +125,8 @@ final class TaskGuide extends ReadOnlyTool
      * what is there comes before what writes the change.
      */
     public const SKILLS_IN_ORDER = 'Owned by: %s — in that order, because this task establishes what is there '
-        . 'before it changes it. Load both where this project has them installed, and read %s where it has none: '
+        . 'before it changes it. Load both where this project has them installed. Where it has none, call '
+        . 'typo3_skill_lookup with each id before you read further in the checkout, or read %s: '
         . 'each gives the working order for its half, and this brief is one call inside the first.';
 
     /**

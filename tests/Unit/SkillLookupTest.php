@@ -1,0 +1,104 @@
+<?php
+
+declare(strict_types=1);
+
+namespace TYPO3\DevCompanion\Tests\Unit;
+
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
+use TYPO3\DevCompanion\Knowledge\Coverage;
+use TYPO3\DevCompanion\Sdk\Skills;
+use TYPO3\DevCompanion\Server\ExcludedTools;
+use TYPO3\DevCompanion\Tests\Support\Decision;
+use TYPO3\DevCompanion\Tool\Registry;
+
+/** The task skills as a tool answers them, and as the instructions outside any repository name them. */
+#[Decision('D-DIS-038')]
+final class SkillLookupTest extends TestCase
+{
+    protected function tearDown(): void
+    {
+        putenv(ExcludedTools::VARIABLE);
+    }
+
+    #[Test]
+    public function oneCallAnswersTheSkillAndTheOrderEveryTaskStartsIn(): void
+    {
+        $answer = Registry::call('typo3_skill_lookup', ['id' => 'typo3-extension-testing'])->data;
+
+        self::assertSame(Skills::read('typo3-extension-testing'), $answer['body']);
+        self::assertSame(Skills::reference('typo3-extension-testing', Skills::BASE), $answer['base']);
+        self::assertNotContains(Skills::BASE, $answer['references']);
+    }
+
+    #[Test]
+    public function theIdAnswersWithoutItsPrefix(): void
+    {
+        self::assertSame(
+            'typo3-extension-health',
+            Registry::call('typo3_skill_lookup', ['id' => 'extension-health'])->data['id'],
+        );
+    }
+
+    #[Test]
+    public function aReferenceTheSkillNamesAnswersAlone(): void
+    {
+        $skill = Registry::call('typo3_skill_lookup', ['id' => 'typo3-extension-health'])->data;
+        $answer = Registry::call('typo3_skill_lookup', [
+            'id' => 'typo3-extension-health',
+            'reference' => $skill['references'][0],
+        ])->data;
+
+        self::assertSame(Skills::reference('typo3-extension-health', $skill['references'][0]), $answer['body']);
+        self::assertSame('', $answer['base']);
+    }
+
+    #[Test]
+    public function aCallWithoutAnIdListsEveryPublishedSkill(): void
+    {
+        $answer = Registry::call('typo3_skill_lookup', [])->data;
+
+        self::assertSame(array_column(Skills::skills(), 'id'), array_column($answer['skills'], 'id'));
+        self::assertSame($answer['skills'], Registry::call('typo3_skill_lookup', ['id' => 'no-such'])->data['skills']);
+    }
+
+    /** `skills/base.md` opens with two calls a server outside any project does not offer. */
+    #[Test]
+    public function aSkillSaysWhereItsOrderContinuesWithoutTheDescribeTools(): void
+    {
+        putenv(ExcludedTools::VARIABLE . '=typo3_project_describe,typo3_extension_describe');
+
+        $owed = Registry::call('typo3_skill_lookup', ['id' => 'typo3-extension-testing'])->data['owed'];
+
+        self::assertStringContainsString('continue the order at typo3_task_guide', implode(' ', $owed));
+    }
+
+    #[Test]
+    public function theInstructionsOutsideAnyRepositoryNameEveryPublishedSkill(): void
+    {
+        $instructions = Coverage::instructions('', true);
+
+        self::assertStringStartsWith('Call typo3_task_guide', $instructions);
+        foreach (Skills::skills() as $skill) {
+            self::assertStringContainsString(
+                "\n- " . substr($skill['id'], strlen('typo3-')) . ': ',
+                $instructions,
+            );
+        }
+    }
+
+    /** The tools a hosted server leaves out, which is the longest form the statement takes. */
+    #[Test]
+    public function theInstructionsOutsideAnyRepositoryFitWhatAClientKeeps(): void
+    {
+        putenv(ExcludedTools::VARIABLE . '=typo3_label_lookup,typo3_fluid_namespace_list,'
+            . 'typo3_configuration_lookup,typo3_schema_lookup,typo3_record_lookup,typo3_service_lookup,'
+            . 'typo3_flexform_lookup,typo3_backend_module_lookup,typo3_icon_lookup,typo3_project_describe,'
+            . 'typo3_extension_describe');
+
+        $instructions = Coverage::instructions('', true);
+
+        self::assertLessThanOrEqual(Coverage::INSTRUCTIONS_BUDGET, mb_strlen($instructions));
+        self::assertStringEndsWith('typo3_server_scope names them.', $instructions);
+    }
+}

@@ -125,8 +125,8 @@ Answers with
     staleSkills: [string]
     # The task skills that cover the recognized work, named so that a caller who
     # reached this server without one can load it. This server cannot see whether
-    # your project contains a copy, so skillsOwed names the skill:// resource it
-    # serves each one at as well. A review, a triage, a boot and a diagnosis name
+    # your project contains a copy, so skillsOwed names the typo3://skill resource
+    # it serves each one at as well. A review, a triage, a boot and a diagnosis name
     # only the workflows that change nothing either. intents still recognizes the
     # kind of change under review, and the workflow that writes one is not the one
     # you are in. Empty means no published skill covers what the brief recognized,
@@ -378,7 +378,7 @@ Called with:
             Paths:
             - typo3/sysext/core/Classes/Utility/GeneralUtility.php
             Recognized as: Deprecation
-            Owned by: typo3-core-patch-development. Load it where this project has it installed, and read skill://typo3-core-patch-development/SKILL.md where it has none — the skill gives the working order for this kind of work, and this brief is one call inside it.
+            Owned by: typo3-core-patch-development. Load it where this project has it installed. Where it has none, call typo3_skill_lookup with that id before you read further in the checkout, or read typo3://skill/typo3-core-patch-development/SKILL.md — the skill gives the working order for this kind of work, and this brief is one call inside it.
             Written up in the pages below, each one typo3_rule_lookup call with that documentId, no resource list needed — the procedure for this kind of work, which this brief does not repeat. Read the one whose sentence names the work you are about to do:
             - any/writing/the-prose-a-patch-carries (any) — The Prose a Patch Contains. Before you write the comments and docblocks of a patch somebody else reviews, and again before you submit the patch. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.
 
@@ -585,7 +585,7 @@ Called with:
                 "skills": [
                     "typo3-core-patch-development"
                 ],
-                "skillsOwed": "Owned by: typo3-core-patch-development. Load it where this project has it installed, and read skill://typo3-core-patch-development/SKILL.md where it has none — the skill gives the working order for this kind of work, and this brief is one call inside it.",
+                "skillsOwed": "Owned by: typo3-core-patch-development. Load it where this project has it installed. Where it has none, call typo3_skill_lookup with that id before you read further in the checkout, or read typo3://skill/typo3-core-patch-development/SKILL.md — the skill gives the working order for this kind of work, and this brief is one call inside it.",
                 "staleSkills": [],
                 "staleSkillsOwed": "",
                 "guides": [
@@ -1449,7 +1449,7 @@ Called with:
             - typo3/sysext/core/Classes/Database/Query/QueryBuilder.php
             Recognized as: Writing the change
             Possibly also: Registering an event listener, only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this. Its checklist items are marked as conditional below and its checks are listed separately.
-            Owned by: typo3-core-patch-development. Load it where this project has it installed, and read skill://typo3-core-patch-development/SKILL.md where it has none — the skill gives the working order for this kind of work, and this brief is one call inside it.
+            Owned by: typo3-core-patch-development. Load it where this project has it installed. Where it has none, call typo3_skill_lookup with that id before you read further in the checkout, or read typo3://skill/typo3-core-patch-development/SKILL.md — the skill gives the working order for this kind of work, and this brief is one call inside it.
             Written up in the pages below, each one typo3_rule_lookup call with that documentId, no resource list needed — the procedure for this kind of work, which this brief does not repeat. Read the one whose sentence names the work you are about to do:
             - any/writing/the-prose-a-patch-carries (any) — The Prose a Patch Contains. Before you write the comments and docblocks of a patch somebody else reviews, and again before you submit the patch. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.
 
@@ -1610,7 +1610,7 @@ Called with:
                 "skills": [
                     "typo3-core-patch-development"
                 ],
-                "skillsOwed": "Owned by: typo3-core-patch-development. Load it where this project has it installed, and read skill://typo3-core-patch-development/SKILL.md where it has none — the skill gives the working order for this kind of work, and this brief is one call inside it.",
+                "skillsOwed": "Owned by: typo3-core-patch-development. Load it where this project has it installed. Where it has none, call typo3_skill_lookup with that id before you read further in the checkout, or read typo3://skill/typo3-core-patch-development/SKILL.md — the skill gives the working order for this kind of work, and this brief is one call inside it.",
                 "staleSkills": [],
                 "staleSkillsOwed": "",
                 "guides": [

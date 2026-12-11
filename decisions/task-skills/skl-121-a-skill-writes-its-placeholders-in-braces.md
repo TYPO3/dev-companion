@@ -19,7 +19,7 @@ the text names as a tag, such as `<html>` or `<f:asset.css>`, stays.**
   `review/&lt;change number&gt;`. Feedback 213 filed it as a defect.
 - The server serves a plain `<`. A `resources/read` on the host returned
   `review/<change number>`, so Claude Code escapes the body it injects.
-- Headless sessions load no skill from a server and saw no escape.
+- Headless sessions load through `typo3_skill_lookup` and saw no escape.
 
 ## Decided
 

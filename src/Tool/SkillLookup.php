@@ -1,0 +1,141 @@
+<?php
+
+declare(strict_types=1);
+
+namespace TYPO3\DevCompanion\Tool;
+
+use TYPO3\DevCompanion\Result\Schema;
+use TYPO3\DevCompanion\Result\ToolResult;
+use TYPO3\DevCompanion\Sdk\Skills;
+use TYPO3\DevCompanion\Server\ExcludedTools;
+
+/**
+ * The task skills, for a session whose project has none installed.
+ *
+ * The typo3://skill resources serve the same files. Eighteen recorded sessions
+ * read none of them, also where a brief named the URI, and all of them called
+ * tools. So the same bytes come from a tool.
+ */
+final class SkillLookup extends ReadOnlyTool
+{
+    /**
+     * Said with a skill where the two describe tools are not offered.
+     *
+     * `skills/base.md` opens its order with them. Three recorded sessions took
+     * the whole order as void when the first call was not there.
+     */
+    private const WITHOUT_A_PROJECT = 'typo3_project_describe and typo3_extension_describe are not in your tool '
+        . 'list, because this server reads no project. Read the TYPO3 version, the packages and the declared '
+        . 'commands in the checkout yourself. Then continue the order at typo3_task_guide and pass targetVersion.';
+
+    public static function name(): string
+    {
+        return 'typo3_skill_lookup';
+    }
+
+    public static function title(): string
+    {
+        return 'Read a task skill';
+    }
+
+    /** @return array<int, Source> */
+    public static function answersFrom(): array
+    {
+        return [Source::Knowledge];
+    }
+
+    public static function description(): string
+    {
+        return 'Return a task skill: the workflow an agent follows for one kind of TYPO3 work, with the order of the steps and the call that answers each fact. Call it with the id typo3_task_guide names in skills, before you read the checkout further, where your project has no copy of that skill installed. The answer has the skill and the order every task starts in, so one call is the whole workflow. Call it with no id for the list of skills and what each is for. Pass reference for one of the files a skill names. typo3_task_guide is the call that decides which skill a task belongs to, and it gives the checks and hints of that one task.';
+    }
+
+    public static function inputSchema(): array
+    {
+        return [
+            'type' => 'object',
+            'properties' => [
+                'id' => ['type' => 'string', 'description' => 'The id of one skill, for example typo3-extension-testing. The typo3- prefix is optional. Leave it out for the list of every skill.'],
+                'reference' => ['type' => 'string', 'description' => 'One file the skill names, for example references/audit-contract.md, in place of the skill itself. The answer for a skill lists the ones it has.'],
+            ],
+        ];
+    }
+
+    public static function outputSchema(): array
+    {
+        return Schema::object([
+            'id' => Schema::nullableString('The skill the answer is for. Null where the call named none, or one this server does not publish.'),
+            'file' => Schema::nullableString('The file in body, as the skill names it: SKILL.md or a reference. Null where the answer is the list.'),
+            'body' => Schema::string('The file, whole. Empty where the answer is the list.'),
+            'base' => Schema::string('references/base.md, the order every task starts in, which every skill sends its reader to first. Here with SKILL.md, empty otherwise.'),
+            'references' => Schema::listOf(Schema::string(), 'The other files this skill names, each one a value for reference.'),
+            'skills' => Schema::listOf(Schema::object([
+                'id' => Schema::string(),
+                'summary' => Schema::string('The work the skill is for, in its own words.'),
+            ], ['id', 'summary']), 'Every skill this server publishes, where the call named none or missed.'),
+        ], ['id', 'file', 'body', 'base', 'references', 'skills']);
+    }
+
+    public static function answer(array $args): ToolResult
+    {
+        $asked = trim((string) ($args['id'] ?? ''));
+        $published = array_column(Skills::skills(), 'summary', 'id');
+        $id = isset($published[$asked]) ? $asked : 'typo3-' . $asked;
+
+        if (!isset($published[$id])) {
+            $skills = [];
+            $lines = [$asked === '' ? 'The task skills this server publishes:' : sprintf(
+                'No skill has the id %s. The task skills this server publishes:',
+                $asked,
+            )];
+            foreach ($published as $skill => $summary) {
+                $skills[] = ['id' => $skill, 'summary' => $summary];
+                $lines[] = '- ' . $skill . ': ' . $summary;
+            }
+
+            return ToolResult::create(implode("\n", $lines), [
+                'id' => null,
+                'file' => null,
+                'body' => '',
+                'base' => '',
+                'references' => [],
+                'skills' => $skills,
+            ], ['Call typo3_skill_lookup again with the id of the skill that covers the task.']);
+        }
+
+        $references = array_values(array_diff(Skills::references($id), [Skills::BASE]));
+        $reference = trim((string) ($args['reference'] ?? ''));
+        if ($reference !== '' && $reference !== Skills::BASE && !in_array($reference, $references, true)) {
+            return ToolResult::create(sprintf('%s names no file %s.', $id, $reference), [
+                'id' => $id,
+                'file' => null,
+                'body' => '',
+                'base' => '',
+                'references' => $references,
+                'skills' => [],
+            ], ['Pass one of references, or leave reference out for the skill itself.']);
+        }
+
+        $body = $reference === '' ? Skills::read($id) : Skills::reference($id, $reference);
+        $base = $reference === '' ? Skills::reference($id, Skills::BASE) : '';
+        $due = [];
+        if ($reference === '') {
+            $due[] = 'Follow this workflow from its first step. base is where it starts.';
+            if (!ExcludedTools::offers(ProjectDescribe::name())) {
+                $due[] = self::WITHOUT_A_PROJECT;
+            }
+        }
+
+        return ToolResult::create(
+            $body . ($base === '' ? '' : "\n\n---\n\n" . Skills::BASE . "\n\n" . $base),
+            [
+                'id' => $id,
+                'file' => $reference === '' ? 'SKILL.md' : $reference,
+                'body' => $body,
+                'base' => $base,
+                'references' => $references,
+                'skills' => [],
+            ],
+            $due,
+        );
+    }
+}

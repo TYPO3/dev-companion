@@ -41,7 +41,7 @@ final class Skills
      * The order every task starts in, which is a file in a skill only once the
      * skill goes out.
      */
-    private const BASE = 'references/base.md';
+    public const BASE = 'references/base.md';
 
     /** @return array<int, array{id: string, title: string, summary: string, path: string}> */
     public static function skills(): array

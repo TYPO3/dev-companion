@@ -7,6 +7,7 @@ namespace TYPO3\DevCompanion\Knowledge;
 use TYPO3\DevCompanion\Feedback\Channel;
 use TYPO3\DevCompanion\Paths;
 use TYPO3\DevCompanion\Server\ExcludedTools;
+use TYPO3\DevCompanion\Tool\SkillLookup;
 
 /**
  * The server's own description of what it knows and which tool answers what.
@@ -60,6 +61,20 @@ final class Coverage
         if (Channel::isAvailable()) {
             $instructions .= ' Every tool here is read-only except typo3_feedback_record, '
                 . 'which creates a new markdown feedback under feedback/ and writes nothing else.';
+        }
+
+        // Outside any repository the tools left out are the ones that read a
+        // project, and the statement already says that this server reads none.
+        // In front, the list was the first thing a session read. Twelve of
+        // eighteen recorded sessions took it as "nothing here is for this
+        // project" and never called. So it goes behind, as a count.
+        if ($outsideAnyRepository) {
+            $excluded = count(ExcludedTools::all());
+
+            return $notice . $instructions . ($excluded === 0 ? '' : sprintf(
+                ' %d tools that read a project are not in your tool list; typo3_server_scope names them.',
+                $excluded,
+            ));
         }
 
         // In front of it, not behind. What a client does not get belongs before
@@ -218,17 +233,16 @@ final class Coverage
     private static function assembled(mixed $stored, bool $offered, bool $outsideAnyRepository = false): string
     {
         $stored = is_array($stored) ? $stored : [];
-        $outside = $outsideAnyRepository && is_array($stored['outside'] ?? null) ? $stored['outside'] : [];
-        $calls = is_array($outside['calls'] ?? null) ? $outside['calls'] : [];
+        // The statement outside any repository is a statement of its own, not
+        // the other one with words swapped. A session there starts at another
+        // call, asks for other things and has no skill installed.
+        if ($outsideAnyRepository && is_array($stored['outside'] ?? null)) {
+            $stored = $stored['outside'];
+        }
         $index = array_map(
-            static fn(array $entry): string => '- ' . (string) $entry['question'] . ': '
-                . (string) ($calls[$entry['question']] ?? $entry['call']),
+            static fn(array $entry): string => '- ' . (string) $entry['question'] . ': ' . (string) $entry['call'],
             is_array($stored['index'] ?? null) ? $stored['index'] : [],
         );
-        if ($outside !== []) {
-            $stored['start'] = $outside['start'] ?? $stored['start'] ?? '';
-            $stored['note'] = $outside['note'] ?? $stored['note'] ?? '';
-        }
         if ($offered) {
             $index = array_filter($index, static fn(string $entry): bool => !self::namesExcludedTool($entry));
         }
@@ -240,7 +254,18 @@ final class Coverage
             $paragraphs[] = implode("\n", ['What to call for what:', ...$index]);
             $paragraphs[] = (string) ($stored['note'] ?? '');
         }
+        // Named one by one, with what each is for. Eight recorded sessions saw
+        // that skills exist and did not spend three calls to learn which.
+        $skills = is_array($stored['skills'] ?? null) ? $stored['skills'] : [];
+        if ($skills !== [] && ExcludedTools::offers(SkillLookup::name())) {
+            $paragraphs[] = implode("\n", [(string) $stored['skillsHeading'], ...array_map(
+                static fn(string $id, string $for): string => '- ' . substr($id, strlen('typo3-')) . ': ' . $for,
+                array_keys($skills),
+                $skills,
+            )]);
+        }
         $paragraphs[] = (string) ($stored['then'] ?? '');
+        $paragraphs = array_filter($paragraphs, static fn(string $paragraph): bool => $paragraph !== '');
 
         return implode("\n\n", $paragraphs);
     }

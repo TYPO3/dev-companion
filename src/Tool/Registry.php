@@ -34,6 +34,7 @@ final class Registry
         RuleLookup::class,
         ScriptLookup::class,
         TaskGuide::class,
+        SkillLookup::class,
         TestRunGuide::class,
         HintLookup::class,
         DocumentationLookup::class,

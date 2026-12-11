@@ -73,6 +73,7 @@ final class ToolCalls
             'typo3_reference_list',
             'typo3_rule_lookup',
             'typo3_script_lookup',
+            'typo3_skill_lookup',
             'typo3_system_extension_lookup',
             'typo3_task_guide',
             'typo3_test_run_guide',
@@ -272,6 +273,8 @@ final class ToolCalls
             'system extensions: miss' => ['typo3_system_extension_lookup', ['query' => 'typo3/cms-content-blocks']],
             'system extensions: everything' => ['typo3_system_extension_lookup', []],
             'references' => ['typo3_reference_list', []],
+            'skills: list' => ['typo3_skill_lookup', []],
+            'skills: miss' => ['typo3_skill_lookup', ['id' => 'typo3-frontend-theme']],
             'domain: EXT reference' => ['typo3_translation_domain_lookup', [
                 'path' => 'EXT:backend/Resources/Private/Language/locallang_alt_doc.xlf',
             ]],

@@ -31,11 +31,44 @@
     "note": "Activate the typo3-* skill that covers the task: it makes these calls.",
     "then": "targetVersion or the version the server read filters the answers, and a statement that is not true on every covered line states its range.\n\nQuery this server in English whatever language you speak with the user. Its match is lexical, so a query in another language reaches only the loanwords. Translate the subject before you call, and the answer back.\n\ntypo3_server_scope says what it covers, by which tool, and which installation it reads.",
     "outside": {
-      "start": "This server started outside any repository, so it reads no project and no installation. Pass targetVersion on every call: the version the user named, or ask, or say in the answer which one you assumed. Where the answer depends on the user's project, tell them that TYPO3_DEV_COMPANION_ROOT in this server's entry lets it read that project. Call typo3_task_guide for the workflow the task belongs to. Call it again at the first test, check, commit or shipped file the task did not name. Not every task ends in a patch. It also answers a triage of the backlog, whether a report still reproduces, and what a fix costs.",
-      "calls": {
-        "the whole procedure, not one fact out of it": "typo3_rule_lookup by topic, then by the documentId a match names"
+      "start": "Call typo3_task_guide with the task before you read the first file of a TYPO3 task. It needs no project, and it names the task skill and the checks. Then call typo3_skill_lookup with that skill and follow it. Call typo3_task_guide again before the first test, check or commit. This server reads no project. You read the checkout, and this server answers what the checkout cannot. Check a statement about the core here before you report it. Pass targetVersion on every call: the version the checkout declares or the user named.",
+      "index": [
+        {
+          "question": "how the core does something, an API or a configuration",
+          "call": "typo3_documentation_lookup"
+        },
+        {
+          "question": "a convention, also a security one",
+          "call": "typo3_hint_lookup"
+        },
+        {
+          "question": "what a version broke, deprecated or added",
+          "call": "typo3_changelog_lookup"
+        },
+        {
+          "question": "an issue or a change under review",
+          "call": "typo3_forge_lookup, typo3_gerrit_lookup"
+        }
+      ],
+      "skillsHeading": "Task skills, each an id for typo3_skill_lookup after typo3-:",
+      "skills": {
+        "typo3-extension-health": "review or audit of a package, security included",
+        "typo3-extension-testing": "tests, PHPStan, php-cs-fixer, a failing check",
+        "typo3-extension-upgrade": "another TYPO3 or PHP version, deprecations",
+        "typo3-extension-patch-review": "one pull request or patch",
+        "typo3-extension-documentation": "manual, README",
+        "typo3-extension-asset-build": "npm, bundler, built CSS and JavaScript",
+        "typo3-sitepackage-development": "sitepackage, site set, page templates",
+        "typo3-content-element-development": "content elements",
+        "typo3-backend-module-development": "backend modules",
+        "typo3-distribution-content": "initial content a package ships",
+        "typo3-development-installation": "local installation, DDEV, a site that does not boot",
+        "typo3-core-issue-triage": "forge backlog, whether an issue still reproduces",
+        "typo3-core-patch-checkout": "get a Gerrit change into a checkout",
+        "typo3-core-patch-development": "write and push a core patch",
+        "typo3-core-patch-review": "review a core patch"
       },
-      "note": "The skill:// resources are the task workflows; read the one that covers the task: it makes these calls."
+      "then": "Query in English: the match is lexical."
     }
   },
   "covers": [
@@ -338,7 +371,8 @@
       "topic": "Task workflows for extension, sitepackage and project work: backend modules, content elements, package health, change review, distribution content, asset builds, sitepackages, documentation, tests, the development installation, and upgrades",
       "depth": "The skills this server publishes, one resource per workflow: the order of the steps, with the lookup that answers each fact. bin/typo3-dev-companion install writes the same files into the client's own skills directory.",
       "tools": [
-        "typo3_task_guide"
+        "typo3_task_guide",
+        "typo3_skill_lookup"
       ],
       "source": "skill://typo3-backend-module-development/SKILL.md, skill://typo3-content-element-development/SKILL.md, skill://typo3-development-installation/SKILL.md, skill://typo3-distribution-content/SKILL.md, skill://typo3-extension-documentation/SKILL.md, skill://typo3-extension-health/SKILL.md, skill://typo3-extension-patch-review/SKILL.md, skill://typo3-extension-asset-build/SKILL.md, skill://typo3-extension-testing/SKILL.md, skill://typo3-extension-upgrade/SKILL.md, skill://typo3-sitepackage-development/SKILL.md",
       "scope": "any"
@@ -347,7 +381,8 @@
       "topic": "The core's own task workflows: saying what an open issue still claims, getting a patch under review into a checkout, writing a patch and taking it to review, and reviewing somebody else's patch set",
       "depth": "The same shape, with steps that stop at the core repository: the Forge issue, the patch set ref, runTests.sh, the changelog entry and the Gerrit push. A triage writes a verdict only, and a checkout stops at conflicts the patch does not decide.",
       "tools": [
-        "typo3_task_guide"
+        "typo3_task_guide",
+        "typo3_skill_lookup"
       ],
       "source": "skill://typo3-core-issue-triage/SKILL.md, skill://typo3-core-patch-checkout/SKILL.md, skill://typo3-core-patch-development/SKILL.md, skill://typo3-core-patch-review/SKILL.md",
       "scope": "core"

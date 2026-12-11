@@ -7,10 +7,12 @@ namespace TYPO3\DevCompanion\Tests\Unit;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use TYPO3\DevCompanion\Knowledge\Coverage;
+use TYPO3\DevCompanion\Paths;
 use TYPO3\DevCompanion\Sdk\Skills;
 use TYPO3\DevCompanion\Server\ExcludedTools;
 use TYPO3\DevCompanion\Tests\Support\Decision;
 use TYPO3\DevCompanion\Tool\Registry;
+use TYPO3\DevCompanion\Tool\TaskGuide;
 
 /** The task skills as a tool answers them, and as the instructions outside any repository name them. */
 #[Decision('D-DIS-038')]
@@ -116,6 +118,38 @@ final class SkillLookupTest extends TestCase
                 $instructions,
             );
         }
+    }
+
+    /** An interactive Claude Code lists the server's skills itself, and SKILL-16 still went through the tool. */
+    #[Decision('D-DIS-040')]
+    #[Test]
+    public function theInstructionsOutsideAnyRepositoryLetAListedSkillLoadDirectly(): void
+    {
+        self::assertStringContainsString(
+            'Then follow it from your skill list or typo3_skill_lookup.',
+            Coverage::instructions('', true),
+        );
+    }
+
+    /**
+     * The interactive SKILL-16 of 2026-12-11 had all three owed skills in its
+     * list and loaded none. The brief said "where this project has them
+     * installed" and "Load both" over three names.
+     */
+    #[Decision('D-DIS-041')]
+    #[Test]
+    public function theBriefNamesTheSkillListAsTheFirstWayIn(): void
+    {
+        foreach ([TaskGuide::SKILLS_OWNING, TaskGuide::SKILLS_IN_ORDER] as $line) {
+            self::assertStringContainsString('now, before the next step: from your skill list', $line);
+            self::assertStringContainsString('the server name as a prefix', $line);
+            self::assertStringNotContainsString('installed', $line);
+        }
+        self::assertStringNotContainsString('both', TaskGuide::SKILLS_IN_ORDER);
+        self::assertStringContainsString(
+            'for each skill after the first',
+            (string) file_get_contents(Paths::root() . '/src/Tool/TaskGuide.php'),
+        );
     }
 
     /** The tools a hosted server leaves out, which is the longest form the statement takes. */

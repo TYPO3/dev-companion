@@ -31,7 +31,7 @@
     "note": "Activate the typo3-* skill that covers the task: it makes these calls.",
     "then": "targetVersion or the version the server read filters the answers, and a statement that is not true on every covered line states its range.\n\nQuery this server in English whatever language you speak with the user. Its match is lexical, so a query in another language reaches only the loanwords. Translate the subject before you call, and the answer back.\n\ntypo3_server_scope says what it covers, by which tool, and which installation it reads.",
     "outside": {
-      "start": "Call typo3_task_guide first, with the task, repository (core, project or extension) and the typo3/cms-core constraint in composer.json as targetVersion. It names the task skill and the checks. Then call typo3_skill_lookup with that skill and follow it. Call typo3_task_guide again with the paths before the first test, check or commit. This server reads no project, and it answers what the checkout cannot. Check a statement about the core here before you report it. Pass that targetVersion on every call.",
+      "start": "Call typo3_task_guide first, with the task, repository (core, project or extension) and the typo3/cms-core constraint in composer.json as targetVersion. It names the task skill and the checks. Then follow it from your skill list or typo3_skill_lookup. Call typo3_task_guide again with the paths before the first test, check or commit. This server reads no project, and it answers what the checkout cannot. Check a statement about the core here before you report it. Pass that targetVersion on every call.",
       "index": [
         {
           "question": "how the core does something, an API or a configuration",

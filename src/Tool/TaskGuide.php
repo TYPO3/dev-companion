@@ -133,9 +133,9 @@ final class TaskGuide extends ReadOnlyTool
      * no resource (`D-DIS-034`). What the skill is worth is the order it
      * gives, and a brief is one call inside that order.
      */
-    public const SKILLS_OWNING = 'Owned by: %s. Load it where this project has it installed. Where it has none, call '
-        . 'typo3_skill_lookup with that id before you read further in the checkout, or read %s — the skill gives '
-        . 'the working order for this kind of work, and this brief is one call inside it.';
+    public const SKILLS_OWNING = 'Owned by: %s. Load it now, before the next step: from your skill list, where '
+        . 'its name may carry the server name as a prefix, or else call typo3_skill_lookup with that id, or read '
+        . '%s. The skill gives the working order for this kind of work, and this brief is one call inside it.';
 
     /**
      * The same line where the task reads something and then changes it
@@ -146,9 +146,9 @@ final class TaskGuide extends ReadOnlyTool
      * what is there comes before what writes the change.
      */
     public const SKILLS_IN_ORDER = 'Owned by: %s — in that order, because this task establishes what is there '
-        . 'before it changes it. Load both where this project has them installed. Where it has none, call '
-        . 'typo3_skill_lookup with each id before you read further in the checkout, or read %s: '
-        . 'each gives the working order for its half, and this brief is one call inside the first.';
+        . 'before it changes it. Load each now, before the next step: from your skill list, where its name may '
+        . 'carry the server name as a prefix, or else call typo3_skill_lookup with each id, or read %s. '
+        . 'Each gives the working order for its part, and this brief is one call inside the first.';
 
     /**
      * Said where the skill's name stands, for the copy this project has of it
@@ -891,7 +891,7 @@ final class TaskGuide extends ReadOnlyTool
         );
         // Each answer has base.md whole, and it is longer than most skills.
         if (count($skills) > 1 && ExcludedTools::offers(SkillLookup::name())) {
-            $skillsOwed .= ' Pass base=false to typo3_skill_lookup for the second skill: the first answer has base.md.';
+            $skillsOwed .= ' Pass base=false to typo3_skill_lookup for each skill after the first: the first answer has base.md.';
         }
         $staleSkillsOwed = $stale === [] ? '' : sprintf(
             self::SKILLS_STALE,

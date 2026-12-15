@@ -3257,6 +3257,27 @@ final class HintsTest extends TestCase
         self::assertStringContainsString('the service returns it', $written);
     }
 
+    #[Decision('D-KNW-196')]
+    #[Test]
+    public function aBackportConflictInATestFileIsAnsweredWithANewFile(): void
+    {
+        $sections = array_column(
+            Documents::search('cherry-pick conflict in a test file the release branch does not have'),
+            'body',
+            'heading',
+        );
+        self::assertArrayHasKey('A Backport Conflict in a Test File', $sections);
+        $written = (string) preg_replace('/\s+/', ' ', $sections['A Backport Conflict in a Test File']);
+        self::assertStringContainsString('Put only the tests of this patch into it', $written);
+        self::assertStringContainsString('fail without the fix', $written);
+
+        // The hint a backport task reaches names the section.
+        self::assertStringContainsString(
+            'A Backport Conflict in a Test File',
+            json_encode(Hints::byId('backport-syntax-floor'), JSON_THROW_ON_ERROR),
+        );
+    }
+
     #[Decision('D-KNW-126')]
     #[Test]
     public function theBackportHintNamesEveryFormTheReleaseLinesCannotParse(): void

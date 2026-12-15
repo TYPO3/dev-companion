@@ -444,3 +444,30 @@ in the same module. Neither side of that conflict is a resolution.
 has the resolution. Gerrit's "Cherry pick" action commits the conflict markers
 rather than refuse. So search a backport made that way for them before anything
 else.
+
+## A Backport Conflict in a Test File
+
+A cherry-pick can stop on a test file that the release branch does not have. An
+earlier commit on `main` created the file, and nobody backported that commit.
+Git reports `CONFLICT (modify/delete)` and leaves the whole file from `main` in
+the working tree.
+
+Do not keep that file. It contains tests for features the release branch does
+not have, and it calls APIs that branch does not have.
+
+1. Write the test file again. Put only the tests of this patch into it.
+2. Use the APIs of the release branch. A command or a public service can exist
+   on `main` alone, so look each one up on the branch.
+3. Compare each staged file with the commit on `main`:
+   `git diff --cached <main-commit> -- <file>`. You must be able to explain each
+   difference by the branch.
+4. Commit the backport, then prove that the new tests fail without the fix:
+
+```bash
+git checkout HEAD~1 -- <classes the patch changed>
+# run the new tests, which must fail now
+git checkout HEAD -- <classes the patch changed>
+```
+
+Do not use `git stash` for that proof. The fix is in the commit, so the stash
+takes nothing away. All worktrees of a checkout also share one stash.

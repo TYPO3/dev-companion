@@ -1,7 +1,8 @@
 ---
 date: 2026-12-15T12:04:07+00:00
 category: missing-knowledge
-status: open
+status: closed
+closed: 2026-12-15
 model: claude-opus-5-5
 tool: typo3_hint_lookup, typo3-core-patch-development, typo3-core-patch-checkout
 directory: /Users/benni/Development/TYPO3/Klaus-Dieter

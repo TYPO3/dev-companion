@@ -33,8 +33,8 @@ them here goes out of date in somebody else's checkout, and nothing reports it.
 
 ## Establish the issue before you believe it
 
-Where the task names a change under review, do steps 1 and 2 here. Then go on
-at "Where the task names a change under review" below.
+Where the task names a change under review, do steps 1 and 2 here. Then go on at
+"Where the task names a change under review" below.
 
 1. Work through [references/base.md](references/base.md) first. It fixes the
    order every task starts in.
@@ -141,9 +141,9 @@ review comments. A new issue or a new commit duplicates them.
 
 Do steps 1 and 2 of the section above first. Then:
 
-1. **Call `typo3_gerrit_lookup` with the change number.** It gives the
-   current patch set, its commit, the `Change-Id`, the issue trailer and the
-   unresolved comments.
+1. **Call `typo3_gerrit_lookup` with the change number.** It gives the current
+   patch set, its commit, the `Change-Id`, the issue trailer and the unresolved
+   comments.
 
 2. **Compare the `Change-Id` with any local commit on the same subject.** The
    same `Change-Id` is an older or a newer copy of the same change. A local
@@ -151,8 +151,8 @@ Do steps 1 and 2 of the section above first. Then:
 
 3. **Take the issue from the `Resolves:` trailer.** Read it with
    `typo3_forge_lookup` as step 3 of the section above says. Draft a new issue
-   only where the commit message names none. Then tell the user that you
-   drafted one.
+   only where the commit message names none. Then tell the user that you drafted
+   one.
 
 4. **Get the current patch set into the checkout** as "A change that is already
    on the review server" says.
@@ -311,8 +311,8 @@ that manual is in `typo3_rule_lookup` with
 **Check the message with `typo3_commit_message_guide`.** Pass `workflow="core"`
 and the drafted message as `message`. Its subject keyword is the change type, so
 the tool takes no `changeType`. It reports what is still wrong before the hook
-does. Always state the workflow. The default is a repository of your
-own, which needs neither the Forge issue nor the `Releases:` trailer.
+does. Always state the workflow. The default is a repository of your own, which
+needs neither the Forge issue nor the `Releases:` trailer.
 
 The rules behind it are one page: `typo3_rule_lookup` with
 `documentId="core/contribution/commit-messages"`. The server also serves it as
@@ -371,6 +371,22 @@ case when the tree is clean and `git cat-file -e {commit}` finds the commit.
 `typo3_gerrit_lookup` gives that commit for the current patch set. Then
 `git switch -c review/{change number} {commit}` is the whole step, and the work
 continues here.
+
+### A backport to a release branch
+
+The core team member who merges a patch usually makes the backport. Where the
+user asks you for one, do these steps before the cherry-pick:
+
+1. **Ask the user first where the branch is older than the one line back from
+   `main`.** Such a line takes only a fix that is critical for security or for
+   data consistency. The user decides that, and you do not.
+
+2. **Call `typo3_hint_lookup` for the id `backport-syntax-floor`.** It names the
+   PHP forms on `main` that a release branch cannot parse.
+
+3. **Read the backport sections of the Gerrit workflow page.** They say what the
+   commit message keeps. They also resolve a conflict in a built file, and in a
+   test file the branch does not have.
 
 ### The push
 

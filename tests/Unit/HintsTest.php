@@ -3225,6 +3225,25 @@ final class HintsTest extends TestCase
         }
     }
 
+    #[Decision('D-KNW-195')]
+    #[Test]
+    public function anInterfaceInTheCoreDeclaresNoConstructor(): void
+    {
+        foreach ([
+            'may an interface declare a constructor',
+            'add an abstract class that implements an interface',
+        ] as $task) {
+            self::assertContains('interface-design', array_column(Hints::find([], $task, 6)['matchedHints'], 'id'), $task);
+        }
+        $path = 'typo3/sysext/core/Classes/Pagination/PaginationInterface.php';
+        self::assertContains('interface-design', array_column(Hints::find([$path], '', 6)['matchedHints'], 'id'));
+
+        $written = json_encode(Hints::byId('interface-design'), JSON_THROW_ON_ERROR);
+        self::assertStringContainsString('never declares __construct', $written);
+        self::assertStringContainsString('No abstract class implements every method', $written);
+        self::assertStringContainsString('no precedent', $written);
+    }
+
     /**
      * D-KNW-072. The move that is not a move, which every statement above misses.
      *

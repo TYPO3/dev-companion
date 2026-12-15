@@ -93,5 +93,36 @@
       "So the type settles the backport rather than following it. A patch that changes what is rendered and names a maintained line in its Releases trailer is a contradiction to settle before the entry is written.",
       "Where a patch removes or changes a member, typo3_hint_lookup with the id public-api-surface says whether it needs an entry."
     ]
+  },
+  {
+    "id": "interface-design",
+    "title": "Designing an Interface in the Core",
+    "scope": "core",
+    "domains": [
+      "php"
+    ],
+    "appliesTo": [
+      "Interface.php",
+      "new interface",
+      "interface design",
+      "constructor in an interface",
+      "interface declares a constructor",
+      "__construct in an interface",
+      "abstract class implements an interface",
+      "abstract base class"
+    ],
+    "hints": [
+      "An interface never declares __construct. An interface describes what a caller uses, and the constructor is how the container or a factory builds the object.",
+      "A constructor in an interface locks every implementation to one signature. PHP then compares the constructor of each implementation, so one with another signature fatals as it loads. No implementation can take its own dependencies by constructor injection.",
+      "Runtime information goes into the arguments of the interface methods instead. The constructor is then free for the dependencies of the implementation.",
+      "No abstract class implements every method of an interface. Extensions then extend the class, so the class and its protected members become the real API and the interface separates nothing. Put shared code into a service the implementation receives, or into a trait.",
+      "The core still contains both patterns. PaginationInterface and LockingStrategyInterface declare a constructor, for example. They are debt and no precedent for a patch.",
+      "A review reports a new constructor in an interface as a blocker, and a new abstract class that implements a whole interface as a finding. It reports neither for code the patch only moves past.",
+      "The removal of a constructor from an existing interface is a breaking change, so it goes to the development line with a Breaking entry.",
+      {
+        "text": "XmlSitemapDataProviderInterface is the worked example. Its constructor went, one method receives all runtime information as a request object, and the abstract base class is deprecated.",
+        "since": 15
+      }
+    ]
   }
 ]

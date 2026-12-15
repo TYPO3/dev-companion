@@ -267,6 +267,7 @@ Called with:
             - extension-schema-sql — Declaring Tables and Columns (PHP)
             - core-tca-derived-schema — DefaultTcaSchema and the Columns It Derives (PHP)
             - deprecated-apis — Deprecated APIs (PHP)
+            - interface-design — Designing an Interface in the Core (PHP)
             - extension-documentation — Documenting a Project Extension (Documentation)
             - form-framework — EXT:form Configuration and Runtime (PHP)
             - events-extension-points — Events and Extension Points (PHP)
@@ -633,6 +634,11 @@ Called with:
                     {
                         "id": "deprecated-apis",
                         "title": "Deprecated APIs",
+                        "category": "PHP"
+                    },
+                    {
+                        "id": "interface-design",
+                        "title": "Designing an Interface in the Core",
                         "category": "PHP"
                     },
                     {
@@ -1729,6 +1735,7 @@ Called with:
             - extension-schema-sql — Declaring Tables and Columns (PHP)
             - core-tca-derived-schema — DefaultTcaSchema and the Columns It Derives (PHP)
             - deprecated-apis — Deprecated APIs (PHP)
+            - interface-design — Designing an Interface in the Core (PHP)
             - extension-documentation — Documenting a Project Extension (Documentation)
             - form-framework — EXT:form Configuration and Runtime (PHP)
             - events-extension-points — Events and Extension Points (PHP)
@@ -1979,6 +1986,11 @@ Called with:
                     {
                         "id": "deprecated-apis",
                         "title": "Deprecated APIs",
+                        "category": "PHP"
+                    },
+                    {
+                        "id": "interface-design",
+                        "title": "Designing an Interface in the Core",
                         "category": "PHP"
                     },
                     {

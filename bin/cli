@@ -13,7 +13,7 @@ declare(strict_types=1);
  * The server itself is bin/typo3-dev-companion, and stays out of this.
  */
 
-require dirname(__DIR__) . '/vendor/autoload.php';
+require dirname(__DIR__) . '/src/bootstrap.php';
 
 use TYPO3\DevCompanion\Upkeep\Cli;
 

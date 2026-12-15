@@ -54,3 +54,6 @@ The first **Wrong if** fired on 2026-11-27. mcp/sdk v0.10.0 logs a refused
 notification before `initialize` and answers nothing. `Server\StdioTransport`
 went, and `Entrypoint` runs the SDK's transport. The smoke test that covered the
 override passes on the SDK alone.
+
+The class came back on 2026-12-15, because `D-COD-009` supports v0.9 again for
+TYPO3 12.4 and 13.4. It goes with that support.

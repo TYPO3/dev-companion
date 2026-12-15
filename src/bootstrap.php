@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * Locates and loads the Composer autoloader for the stdio entrypoint.
+ * Locates and loads the Composer autoloader for both binaries and the tests.
  *
  * The file lives in a different place according to how this package is in use.
  * In a standalone checkout it is ./vendor/autoload.php, while as an installed
@@ -26,6 +26,7 @@ declare(strict_types=1);
     foreach ($candidates as $candidate) {
         if (is_file($candidate)) {
             require $candidate;
+            TYPO3\DevCompanion\Sdk\LegacyNames::register();
 
             return;
         }

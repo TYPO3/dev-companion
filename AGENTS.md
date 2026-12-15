@@ -38,6 +38,7 @@ src/               # grouped by what a class is: only Paths and the bootstrap si
 src/Server/        # starting this server and setting a project up for it
 src/Server/Entrypoint.php  # what `bin/typo3-dev-companion` runs: the commands, the usage, the transport
 src/Server/Factory.php     # builds the mcp/sdk server from the tool definitions
+src/Server/StdioTransport.php  # the SDK's stdio transport, minus the answer v0.9 gives to a notification before the session
 src/Server/Installer.php   # writes the client setup, publishes the skills, puts back a publication that has gone stale
 src/Server/ExcludedTools.php  # what TYPO3_DEV_COMPANION_EXCLUDE_TOOLS takes away
 src/Server/CodeAge.php  # whether the running process is older than the code in its checkout
@@ -67,6 +68,7 @@ src/Search/        # the lexical matching every prose and label lookup goes thro
 src/Feedback/      # the feedback channel; a development tool, offered from a standalone checkout alone
 src/Feedback/Card.php  # the todo a feedback arrives with
 src/Sdk/           # the adapters onto mcp/sdk: tool dispatch, the typo3:// resources, and the Skills extension over the skill ones
+src/Sdk/LegacyNames.php  # the class names of mcp/sdk v0.10 on an installation that takes v0.9
 src/Paths.php      # where this checkout keeps things; the one class both halves share
 src/bootstrap.php  # locates the Composer autoloader
 src/Upkeep/        # what `bin/cli` runs on this repository, and nothing the server answers with

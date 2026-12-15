@@ -10,8 +10,12 @@ run: [composer outdated mcp/sdk]
 Take a patch or minor release on its own merit. `v0.10.0` shipped on 2026-11-10
 and is what `composer.lock` contains since 2026-11-27. It split the SDK into
 `Mcp\Schema`, `Mcp\Server` and `Mcp\Client`, and its own stdio transport answers
-nothing to a notification before the session. So the server runs that transport
-without an override (`D-ANS-184`).
+nothing to a notification before the session.
+
+`composer.json` allows v0.9 beside it, because TYPO3 12.4 and 13.4 rule v0.10
+out (`D-COD-009`). So a raise keeps v0.9 in the constraint, and the `mcp/sdk
+v0.9` job in `ci.yml` has to stay green. `Sdk\LegacyNames` and
+`Server\StdioTransport` are what that support costs.
 
 Watch for three things. One that adds a handshake revision above `2025-11-25`
 moves `PROTOCOL_VERSION` in `tests/Smoke/StdioServerTest.php`. The server

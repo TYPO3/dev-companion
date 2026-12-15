@@ -3179,6 +3179,28 @@ final class HintsTest extends TestCase
         self::assertStringContainsString('whether or not the parameter is optional', $message);
     }
 
+    #[Decision('D-KNW-192')]
+    #[Test]
+    public function aProtectedMemberOfAnOrdinaryClassNeedsNoEntry(): void
+    {
+        $hint = json_encode(Hints::byId('public-api-surface'), JSON_THROW_ON_ERROR);
+        $bodies = (string) preg_replace(
+            '/\s+/',
+            ' ',
+            implode("\n", array_column(Documents::search('breaking change protected method XCLASS subclass changelog'), 'body')),
+        );
+
+        foreach ([$hint, $bodies] as $written) {
+            self::assertStringContainsString('needs no changelog entry and no', $written);
+            // The two kinds of class whose protected members stay API.
+            self::assertStringContainsString('abstract class', $written);
+            self::assertStringContainsString('says extensions may extend it', $written);
+        }
+        // The section a query for the general rule reaches names the exemption.
+        $general = implode("\n", array_column(Documents::search('breaking change'), 'body'));
+        self::assertStringContainsString('`## Protected Members`', $general);
+    }
+
     /**
      * D-KNW-072. The move that is not a move, which every statement above misses.
      *

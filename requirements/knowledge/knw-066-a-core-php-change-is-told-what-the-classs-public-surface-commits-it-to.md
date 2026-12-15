@@ -2,7 +2,7 @@
 id: R-KNW-066
 title: "A core PHP change is told what the class's public surface commits it to"
 status: tested
-dependsOn: [D-KNW-065]
+dependsOn: [D-KNW-065, D-KNW-192]
 testedBy:
   - HintsTest::wideningAPublicSignatureIsAnsweredAsTheBreakingMoveItIs
 ---
@@ -24,6 +24,10 @@ changelog entry and the release managers' decision about the target branch. A
 fix that two maintained release lines need cannot include the signature change
 at all. The additive shape and a final class or method first are the two moves
 that avoid it, and the second is itself a breaking change.
+
+That cost is the cost of a public method. For a protected member, the answer
+says which classes keep the Breaking rule and that every other class needs no
+entry.
 
 The answer sits in two places, because the path cannot state it. A session that
 asks reaches `public-api-surface`. The development skill asks a session that

@@ -508,8 +508,27 @@ final class CommitMessageTest extends TestCase
         // as unsubmittable. The next widened a signature on an `@internal`
         // class and settled it from the docblock with `sed`. It filed no entry
         // at all where the core wants an Important — `D-KNW-123`.
-        self::assertStringContainsString('a member marked @internal needs an Important entry', $message);
+        self::assertStringContainsString('a public member marked @internal needs an Important entry', $message);
         self::assertStringContainsString('and it still needs an entry', $message);
+    }
+
+    #[Decision('D-KNW-192')]
+    #[Test]
+    public function theAssumedClassificationExemptsAnOrdinaryProtectedMember(): void
+    {
+        $result = CommitMessage::create([
+            'keyword' => 'TASK',
+            'summary' => 'Do a thing',
+            'issue' => '1',
+            'releases' => ['main'],
+            'workflow' => CommitMessage::WORKFLOW_CORE,
+        ]);
+
+        $message = $this->checksWithCode($result['checks'], 'breaking-not-assessed')[0]['message'];
+
+        self::assertStringContainsString('A protected member needs no entry', $message);
+        self::assertStringContainsString('unless its class is abstract', $message);
+        self::assertStringContainsString('extensions may extend the class', $message);
     }
 
     /** @return array<string, array{0: array<string, mixed>}> */

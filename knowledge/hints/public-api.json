@@ -33,11 +33,15 @@
         "scope": "core"
       },
       {
-        "text": "The core files such a change as breaking on the possibility of an override rather than on a demonstrated one. Its changelog entries name the affected installations as the extensions extending the method, and one that calls that set very unlikely files it as breaking anyway.",
+        "text": "A protected member of an ordinary core class needs no changelog entry and no extension scanner matcher. Only a subclass or an XCLASS can break on a change to it, and the integrator takes that risk. Two kinds of class keep the Breaking rule for their protected members: an abstract class, and a class whose file has a comment that says extensions may extend it.",
         "scope": "core"
       },
       {
-        "text": "The exception is a member the core has taken out of its public API with @internal, which takes an Important entry instead of a Breaking one. The change still needs an entry; only its type changes, and that is what lets such a change reach a release line.",
+        "text": "The core files a changed public method as breaking on the possibility of an override rather than on a demonstrated one. Its changelog entries name the affected installations as the extensions extending the method, and one that calls that set very unlikely files it as breaking anyway.",
+        "scope": "core"
+      },
+      {
+        "text": "The exception is a public member the core has taken out of its public API with @internal, which takes an Important entry instead of a Breaking one. The change still needs an entry; only its type changes, and that is what lets such a change reach a release line.",
         "scope": "core"
       },
       {
@@ -84,7 +88,8 @@
       "The core files these as breaking routinely rather than as exceptions, and its changelog guide offers \"Frontend output may change\" as an example of what an Impact section says.",
       "Important is not the smaller version of breaking. It is the last resort for a change none of the other three types describes, so what takes it is an addition that leaves existing output alone.",
       "Where the effect is the same, the target branch decides between the two. Such a change is breaking on main, and on a maintained release line it takes an Important instead — that line takes a breaking entry only as a rare exemption for a very important fix.",
-      "So the type settles the backport rather than following it. A patch that changes what is rendered and names a maintained line in its Releases trailer is a contradiction to settle before the entry is written."
+      "So the type settles the backport rather than following it. A patch that changes what is rendered and names a maintained line in its Releases trailer is a contradiction to settle before the entry is written.",
+      "Where a patch removes or changes a member, typo3_hint_lookup with the id public-api-surface says whether it needs an entry."
     ]
   }
 ]

@@ -415,8 +415,9 @@ Called with:
             - A constructor is the exception. PHP compares no constructor between a class and its subclass unless an interface or an abstract constructor declares it. So a changed constructor reaches a subclass only through its parent::__construct() call: an argument the parent no longer takes at the end is dropped without a word, one removed in between moves the rest, and an added required one fails. Code that calls new with the old arguments meets the same.
             - The core settles a changed constructor on who calls it. A service that only the container builds changes its dependencies in a [TASK] with no changelog entry. A class that code constructs by hand, or a base built to extend, gets a Breaking entry.
             - Nothing in a core checkout reports it. No core class has to override the method, so the unit, functional, coding-guidelines and static-analysis runs are all green on the change.
-            - The core files such a change as breaking on the possibility of an override rather than on a demonstrated one. Its changelog entries name the affected installations as the extensions extending the method, and one that calls that set very unlikely files it as breaking anyway.
-            - The exception is a member the core has taken out of its public API with @internal, which takes an Important entry instead of a Breaking one. The change still needs an entry; only its type changes, and that is what lets such a change reach a release line.
+            - A protected member of an ordinary core class needs no changelog entry and no extension scanner matcher. Only a subclass or an XCLASS can break on a change to it, and the integrator takes that risk. Two kinds of class keep the Breaking rule for their protected members: an abstract class, and a class whose file has a comment that says extensions may extend it.
+            - The core files a changed public method as breaking on the possibility of an override rather than on a demonstrated one. Its changelog entries name the affected installations as the extensions extending the method, and one that calls that set very unlikely files it as breaking anyway.
+            - The exception is a public member the core has taken out of its public API with @internal, which takes an Important entry instead of a Breaking one. The change still needs an entry; only its type changes, and that is what lets such a change reach a release line.
             - So the target branch is decided here rather than at commit-message time. A maintained release line accepts no breaking change, no deprecation and no feature, which leaves Important the only one of the four it takes — a fix for one cannot include the signature change at all.
             - Add rather than widen where the change has to reach a release line: a method of its own, or the state passed on something the callee already receives — the core puts the calling ContentObjectRenderer on the request as the currentContentObject attribute instead of into a signature. Declaring the class or the method final first saves nothing, because that is itself a breaking change with an entry of its own.
             - Which entries decide each of those, and what the extension scanner can and cannot find, is typo3_rule_lookup(query "breaking change").
@@ -491,7 +492,7 @@ Called with:
               changelog.
 
             Each excerpt above is one section of a longer document, and each page below lists the `##` headings that are not above. Where the task is the whole procedure rather than the fact you searched for, read the page — typo3_rule_lookup with documentId, which needs no resource list:
-            - core/contribution/commit-messages — TYPO3 Core Commit Message Rules: 11 of its 13 headings are not above — Who Reads It, Summary Line, Work in Progress, Body, The Longest Line The Hook Accepts, Relationships, Release Targets, The Trailers A Core Commit Has, What The Commit Hook Writes, Changed Signatures, The Changelog Entry a Message Announces.
+            - core/contribution/commit-messages — TYPO3 Core Commit Message Rules: 12 of its 14 headings are not above — Who Reads It, Summary Line, Work in Progress, Body, The Longest Line The Hook Accepts, Relationships, Release Targets, The Trailers A Core Commit Has, What The Commit Hook Writes, Changed Signatures, Protected Members, The Changelog Entry a Message Announces.
 
             Relevant TYPO3 core checks — the list to run, whatever this task turns out to be:
             - `CI=true ./Build/Scripts/runTests.sh -s unit`
@@ -753,14 +754,21 @@ Called with:
                                 "scope": "core"
                             },
                             {
-                                "text": "The core files such a change as breaking on the possibility of an override rather than on a demonstrated one. Its changelog entries name the affected installations as the extensions extending the method, and one that calls that set very unlikely files it as breaking anyway.",
+                                "text": "A protected member of an ordinary core class needs no changelog entry and no extension scanner matcher. Only a subclass or an XCLASS can break on a change to it, and the integrator takes that risk. Two kinds of class keep the Breaking rule for their protected members: an abstract class, and a class whose file has a comment that says extensions may extend it.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
                                 "scope": "core"
                             },
                             {
-                                "text": "The exception is a member the core has taken out of its public API with @internal, which takes an Important entry instead of a Breaking one. The change still needs an entry; only its type changes, and that is what lets such a change reach a release line.",
+                                "text": "The core files a changed public method as breaking on the possibility of an override rather than on a demonstrated one. Its changelog entries name the affected installations as the extensions extending the method, and one that calls that set very unlikely files it as breaking anyway.",
+                                "since": null,
+                                "until": null,
+                                "versions": "",
+                                "scope": "core"
+                            },
+                            {
+                                "text": "The exception is a public member the core has taken out of its public API with @internal, which takes an Important entry instead of a Breaking one. The change still needs an entry; only its type changes, and that is what lets such a change reach a release line.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
@@ -873,7 +881,7 @@ Called with:
                         "body": "- A deprecation must not use `[!!!]`.\n- A deprecation may only use `[TASK]` or `[FEATURE]`.\n- A deprecation must have a changelog RST file.\n- A deprecation needs migration guidance and may need extension scanner\n  considerations.\n- All of the above is the author's side. The reader's side works the other way\n  round. It asks what a given version deprecated, and what that means for code\n  that uses it. The Extension Scanner in the Install Tool checks an installation\n  against two directories. Those are the changelog files below\n  `Documentation/Changelog/` of the core package, and the matchers below the\n  install package's `Configuration/ExtensionScanner/Php/`. Both ship with a\n  Composer installation.",
                         "versions": "",
                         "coverage": 1,
-                        "score": 69,
+                        "score": 70,
                         "truncated": false
                     },
                     {
@@ -1030,8 +1038,9 @@ Called with:
             - A constructor is the exception. PHP compares no constructor between a class and its subclass unless an interface or an abstract constructor declares it. So a changed constructor reaches a subclass only through its parent::__construct() call: an argument the parent no longer takes at the end is dropped without a word, one removed in between moves the rest, and an added required one fails. Code that calls new with the old arguments meets the same.
             - The core settles a changed constructor on who calls it. A service that only the container builds changes its dependencies in a [TASK] with no changelog entry. A class that code constructs by hand, or a base built to extend, gets a Breaking entry.
             - Nothing in a core checkout reports it. No core class has to override the method, so the unit, functional, coding-guidelines and static-analysis runs are all green on the change.
-            - The core files such a change as breaking on the possibility of an override rather than on a demonstrated one. Its changelog entries name the affected installations as the extensions extending the method, and one that calls that set very unlikely files it as breaking anyway.
-            - The exception is a member the core has taken out of its public API with @internal, which takes an Important entry instead of a Breaking one. The change still needs an entry; only its type changes, and that is what lets such a change reach a release line.
+            - A protected member of an ordinary core class needs no changelog entry and no extension scanner matcher. Only a subclass or an XCLASS can break on a change to it, and the integrator takes that risk. Two kinds of class keep the Breaking rule for their protected members: an abstract class, and a class whose file has a comment that says extensions may extend it.
+            - The core files a changed public method as breaking on the possibility of an override rather than on a demonstrated one. Its changelog entries name the affected installations as the extensions extending the method, and one that calls that set very unlikely files it as breaking anyway.
+            - The exception is a public member the core has taken out of its public API with @internal, which takes an Important entry instead of a Breaking one. The change still needs an entry; only its type changes, and that is what lets such a change reach a release line.
             - So the target branch is decided here rather than at commit-message time. A maintained release line accepts no breaking change, no deprecation and no feature, which leaves Important the only one of the four it takes — a fix for one cannot include the signature change at all.
             - Add rather than widen where the change has to reach a release line: a method of its own, or the state passed on something the callee already receives — the core puts the calling ContentObjectRenderer on the request as the currentContentObject attribute instead of into a signature. Declaring the class or the method final first saves nothing, because that is itself a breaking change with an entry of its own.
             - Which entries decide each of those, and what the extension scanner can and cannot find, is typo3_rule_lookup(query "breaking change").
@@ -1185,14 +1194,21 @@ Called with:
                                 "scope": "core"
                             },
                             {
-                                "text": "The core files such a change as breaking on the possibility of an override rather than on a demonstrated one. Its changelog entries name the affected installations as the extensions extending the method, and one that calls that set very unlikely files it as breaking anyway.",
+                                "text": "A protected member of an ordinary core class needs no changelog entry and no extension scanner matcher. Only a subclass or an XCLASS can break on a change to it, and the integrator takes that risk. Two kinds of class keep the Breaking rule for their protected members: an abstract class, and a class whose file has a comment that says extensions may extend it.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
                                 "scope": "core"
                             },
                             {
-                                "text": "The exception is a member the core has taken out of its public API with @internal, which takes an Important entry instead of a Breaking one. The change still needs an entry; only its type changes, and that is what lets such a change reach a release line.",
+                                "text": "The core files a changed public method as breaking on the possibility of an override rather than on a demonstrated one. Its changelog entries name the affected installations as the extensions extending the method, and one that calls that set very unlikely files it as breaking anyway.",
+                                "since": null,
+                                "until": null,
+                                "versions": "",
+                                "scope": "core"
+                            },
+                            {
+                                "text": "The exception is a public member the core has taken out of its public API with @internal, which takes an Important entry instead of a Breaking one. The change still needs an entry; only its type changes, and that is what lets such a change reach a release line.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",

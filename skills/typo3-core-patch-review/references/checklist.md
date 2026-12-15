@@ -24,6 +24,10 @@ can check it. Where you did not read a surface, mark it unassessed.
 
   No suite in the checkout can fail on that. So answer the surface from the
   declaration rather than from a green run.
+
+  Then read the visibility and the class of each member. Call
+  `typo3_hint_lookup` for the id `public-api-surface`. It says which members
+  need a changelog entry. Do not report a missing entry for a member it exempts.
 - **Behaviour.** What the patch changes for code that calls it, the paths it
   does not touch included. That is a guard that was unreachable before and is
   live after. Or it is a value the code used to write and now does not. It is a

@@ -270,16 +270,17 @@ An added parameter is one, an optional parameter included. A public or protected
 method on a class that is not final is an override point. Every subclass that
 declares the old signature fatals as it loads.
 
-- The obligation exists because a subclass can override the member. It applies
-  even where nobody has found an override. `Breaking-101133` files a changed
-  parameter of `IconFactory->getIcon()` against "custom extensions extending the
-  method". `Breaking-110218` declares `LogRecord` final and calls the affected
+- The obligation exists because a subclass can override a public method. It
+  applies even where nobody has found an override. `## Protected Members` has
+  the rule for the others. `Breaking-101133` files a changed parameter of
+  `IconFactory->getIcon()` against "custom extensions extending the method".
+  `Breaking-110218` declares `LogRecord` final and calls the affected
   installations very unlikely.
-- A member marked `@internal` takes an `Important` instead. `Important-107342`
-  extended `FormPersistenceManagerInterface::listForms()` by two optional
-  arguments and reached `13.4.x` on that ground. The change still needs an
-  entry. Only its type changes, and that is what lets such a change reach a
-  release line.
+- A public member marked `@internal` takes an `Important` instead.
+  `Important-107342` extended `FormPersistenceManagerInterface::listForms()` by
+  two optional arguments and reached `13.4.x` on that ground. The change still
+  needs an entry. Only its type changes, and that is what lets such a change
+  reach a release line.
 - Neither needs a matcher, and both are `NotScanned`. A matcher keys on where
   code calls a member. An override is not a call, and an added optional
   parameter leaves every existing call site valid.
@@ -299,6 +300,20 @@ declares the old signature fatals as it loads.
   `Deprecation-86047` narrows public members of `TypoScriptFrontendController`
   to protected. A subclass that re-declares the member as protected fatals with
   "Access level … must be public". The core files nothing for that either.
+
+## Protected Members
+
+- A protected member of an ordinary class needs no changelog entry and no
+  matcher. That is true for a removal and for a changed signature.
+- Only a subclass or an XCLASS can break on such a change. The integrator takes
+  that risk.
+- Do not add an `Important` entry as a fallback. In a review, do not report a
+  missing entry.
+- Two kinds of class keep the Breaking rule for their protected members:
+  - an abstract class, for example `AbstractContentObject`;
+  - a class whose file has a comment that says extensions may extend it.
+- Judge the rest of the patch on its own. A patch that also changes the output
+  or the configuration of an installation can still need an entry.
 
 ## Deprecations
 

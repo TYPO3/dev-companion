@@ -141,3 +141,12 @@ a matcher either way.
 
 The second **Wrong if** was true and decided the placement. Keyed on paths, the
 hint displaced a better one out of a brief, so the patterns came off.
+
+## Since then
+
+The section above says the core files a changed protected member as a break.
+That is true only for an abstract class and for a class that the core offers for
+extension.
+[`D-KNW-192`](knw-192-a-protected-member-of-an-ordinary-core-class-needs-no-changelog-entry.md)
+has the evidence. The statement of this entry is about a public method and still
+stands.

@@ -4,6 +4,7 @@ Where a statement sits, what verifies it when the core cannot, and what a packag
 
 See [the decisions readme](../readme.md) for how a session writes an entry and when it adds one.
 
+- [`D-KNW-192`][D-KNW-192] — A protected member of an ordinary core class needs no changelog entry · 2026-12-15
 - [`D-KNW-191`][D-KNW-191] — The class of a query in an extension is a recommendation · 2026-12-05
 - [`D-KNW-186`][D-KNW-186] — A password question reaches the install tool and a project commits settings.php · 2026-11-06
 - [`D-KNW-187`][D-KNW-187] — The describe answer repeats the caveat in the catalog · 2026-11-06
@@ -186,6 +187,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-KNW-028`][D-KNW-028] — How a file becomes a processed one is a subject this server covers · 2026-08-02
 - [`D-KNW-004`][D-KNW-004] — Package knowledge needs a producer before it needs discovery · 2026-07-30
 
+[D-KNW-192]: knw-192-a-protected-member-of-an-ordinary-core-class-needs-no-changelog-entry.md
 [D-KNW-191]: knw-191-the-class-of-a-query-in-an-extension-is-a-recommendation.md
 [D-KNW-186]: knw-186-a-password-question-reaches-the-install-tool-and-a-project-commits-settings-php.md
 [D-KNW-187]: knw-187-the-describe-answer-repeats-the-caveat-in-the-catalog.md

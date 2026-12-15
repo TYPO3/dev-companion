@@ -29,10 +29,11 @@ extension on stderr and answers every call with that sentence —
 Choose a way in
 ---------------
 
-There are two ways, and the first is the usual one:
+There are two ways, and the first is the one we recommend:
 
 * **A standalone checkout.** One clone serves every project on the machine. It
-  stays out of the dependencies of each project.
+  has its own ``vendor/`` directory, so it never conflicts with the dependencies
+  of a project.
 
 * **A Composer dependency.** The project requires the package. Use it where
   every checkout of the project needs the same client entry, as in a team or a
@@ -137,6 +138,12 @@ As a dependency
 
 The package is on Packagist as ``typo3/dev-companion``. The project that uses it
 requires it, and needs nothing else.
+
+We recommend the standalone checkout where the project gives no reason for a
+dependency. As a dependency, the server shares the packages of the project.
+Composer then chooses versions that fit both, such as an older ``mcp/sdk`` on
+TYPO3 12.4 and 13.4. Where Composer finds no such versions, use the standalone
+checkout.
 
 .. steps::
 

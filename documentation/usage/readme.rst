@@ -28,7 +28,8 @@ Each step is short here and names the page with the detail.
         :ref:`The client table <installing-clients>` says which file each
         client gets.
 
-        A project can also require the package instead of naming a checkout.
+        We recommend the checkout, because it shares no dependency with the
+        project. A project can also require the package instead.
         :doc:`installing` covers that case and every other one.
 
     .. step:: Finish in the client

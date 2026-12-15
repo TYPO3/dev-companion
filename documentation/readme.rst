@@ -39,8 +39,8 @@ TYPO3 Dev Companion
 
 .. band:: Quickstart
 
-You need **PHP 8.2+** and Composer. One checkout serves every project on the
-machine. Run the last two lines from the root of the project your agent works
+You need **PHP 8.2+** and Composer. We recommend a standalone checkout: one
+serves every project on the machine, and it shares no dependency with them. Run the last two lines from the root of the project your agent works
 in:
 
 .. code-block:: bash

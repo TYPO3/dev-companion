@@ -25,7 +25,7 @@ points at, and it starts nothing on the machine as a side effect of a lookup.
 Requirements: **PHP 8.2+** with the extensions `composer.json` requires, and
 Composer. `composer check-platform-reqs` names one that is missing. One
 standalone checkout serves every project on the machine and stays out of each
-project's dependencies:
+project's dependencies. It is the install we recommend:
 
 ```bash
 git clone https://github.com/TYPO3/dev-companion.git typo3-dev-companion

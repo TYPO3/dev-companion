@@ -30,7 +30,8 @@ can check it. Where you did not read a surface, mark it unassessed.
   need a changelog entry. Do not report a missing entry for a member it exempts.
 - **Class design.** What the diff adds that others build on. Where it adds or
   changes an interface, or an abstract class that implements one, call
-  `typo3_hint_lookup` for the id `interface-design`.
+  `typo3_hint_lookup` for the id `interface-design`. Where it adds a property to
+  a service class that a method writes to, call it for the id `service-state`.
 - **Behaviour.** What the patch changes for code that calls it, the paths it
   does not touch included. That is a guard that was unreachable before and is
   live after. Or it is a value the code used to write and now does not. It is a

@@ -27,7 +27,8 @@
         "scope": "core"
       },
       "A service the container resolves by class name rather than by injection is a different question: di-service-not-found.",
-      "A change to the wiring reaches a running instance only once its DI cache is flushed, which page-cache-flushing says."
+      "A change to the wiring reaches a running instance only once its DI cache is flushed, which page-cache-flushing says.",
+      "What a service may keep in its properties is typo3_hint_lookup with the id service-state."
     ]
   },
   {
@@ -50,6 +51,40 @@
     "hints": [
       "Some extension points are resolved by class name through the container rather than through makeInstance(), and there a service that is not public simply is not found. Autoconfiguration covers the singletons, the middlewares, the request handlers and the icon providers; anything else that the core looks up that way — the page title providers are the one that bites, because PageTitleProviderManager reads the class name out of TypoScript and asks the container for it — needs its own Services.yaml entry with public: true. The failure is a service-not-found at request time, not a wiring error at build time.",
       "An ExpressionLanguage provider behind a TypoScript condition is the same rule reached from another extension point, and fails differently: typoscript-condition-providers."
+    ]
+  },
+  {
+    "id": "service-state",
+    "title": "What a Service Keeps in Its Properties",
+    "domains": [
+      "php"
+    ],
+    "appliesTo": [
+      "stateless service",
+      "stateful service",
+      "service state",
+      "instance state",
+      "keeps state",
+      "shared service",
+      "shared: false",
+      "cache.runtime",
+      "runtime cache",
+      "side effect",
+      "collects messages"
+    ],
+    "hints": [
+      "A service keeps no state between calls. Its properties contain the injected dependencies and its configuration, and nothing a call writes. The container builds a service once and gives everybody the same instance, so what one call leaves in a property reaches the next caller.",
+      "A value computed once goes into the runtime cache, which lives as long as the PHP process. Inject it with #[Autowire(service: 'cache.runtime')] on the constructor parameter.",
+      "The state of one operation goes into an object of its own, such as a context or a result. The caller creates it and passes it to each call, or the service returns it. Collected messages, counters and buffers are such state.",
+      "shared: false in the service configuration gives each consumer an instance of its own. The core sets it on classes that keep state. It limits the damage for such a class and is no reason to write a new one.",
+      {
+        "text": "DataHandler and ExtendedFileUtility keep state today. That is legacy and no precedent, so a patch adds no further state to them.",
+        "scope": "core"
+      },
+      {
+        "text": "A review reports a new property that collects state during a run. It proposes an object the caller passes in or the service returns.",
+        "scope": "core"
+      }
     ]
   }
 ]

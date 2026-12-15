@@ -3244,6 +3244,19 @@ final class HintsTest extends TestCase
         self::assertStringContainsString('no precedent', $written);
     }
 
+    #[Decision('D-KNW-194')]
+    #[Test]
+    public function aServiceKeepsNoStateBetweenCalls(): void
+    {
+        $task = 'stateless service class no instance state runtime cache shared service side effects';
+        self::assertSame('service-state', Hints::find([], $task, 6)['matchedHints'][0]['id']);
+
+        $written = json_encode(Hints::byId('service-state'), JSON_THROW_ON_ERROR);
+        self::assertStringContainsString('keeps no state between calls', $written);
+        self::assertStringContainsString('cache.runtime', $written);
+        self::assertStringContainsString('the service returns it', $written);
+    }
+
     /**
      * D-KNW-072. The move that is not a move, which every statement above misses.
      *

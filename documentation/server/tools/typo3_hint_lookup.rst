@@ -342,6 +342,7 @@ Called with:
             - page-not-found-within-a-site — What a Not-Found Means When the Site Was Matched (PHP)
             - record-system-properties — What a Record Object Contains, and What Moved Into _system (PHP)
             - content-element-record-row — What a Row Handed to lib.contentElement Must Contain (PHP)
+            - service-state — What a Service Keeps in Its Properties (PHP)
             - typoscript-conditions — What a TypoScript Condition Is Handed (TypoScript)
             - tca-inline-children — What an Inline Child Table Needs (PHP)
             - site-search — What indexed_search Indexes Without a Crawler (PHP)
@@ -1009,6 +1010,11 @@ Called with:
                     {
                         "id": "content-element-record-row",
                         "title": "What a Row Handed to lib.contentElement Must Contain",
+                        "category": "PHP"
+                    },
+                    {
+                        "id": "service-state",
+                        "title": "What a Service Keeps in Its Properties",
                         "category": "PHP"
                     },
                     {
@@ -1811,6 +1817,7 @@ Called with:
             - page-not-found-within-a-site — What a Not-Found Means When the Site Was Matched (PHP)
             - record-system-properties — What a Record Object Contains, and What Moved Into _system (PHP)
             - content-element-record-row — What a Row Handed to lib.contentElement Must Contain (PHP)
+            - service-state — What a Service Keeps in Its Properties (PHP)
             - typoscript-conditions — What a TypoScript Condition Is Handed (TypoScript)
             - tca-inline-children — What an Inline Child Table Needs (PHP)
             - site-search — What indexed_search Indexes Without a Crawler (PHP)
@@ -2366,6 +2373,11 @@ Called with:
                     {
                         "id": "content-element-record-row",
                         "title": "What a Row Handed to lib.contentElement Must Contain",
+                        "category": "PHP"
+                    },
+                    {
+                        "id": "service-state",
+                        "title": "What a Service Keeps in Its Properties",
                         "category": "PHP"
                     },
                     {

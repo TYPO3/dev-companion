@@ -158,12 +158,19 @@ the shortest line that matches.
   `origin/main..origin/14.3` contains none at all.
 - A bug fix and a task go to `main` and to the one release line back from it. A
   defect present on an older maintained line does not put that line in the
-  trailer. The older lines take priority bug fixes and grave or
-  security-relevant defects. When you name one for an ordinary fix, you ask a
-  merger to cherry-pick onto the wrong line.
+  trailer.
+- The support phase of the line is the reason. For 18 months after its LTS
+  release, a line gets regular bug fixes. After that it gets only security and
+  critical fixes, and then ELTS follows. https://typo3.org/cms/roadmap states
+  the two phases. `https://get.typo3.org/api/v1/major/13` gives the LTS release
+  date of a major as `release_date`.
+- A line in its second phase takes no backport by default. The exception is a
+  fix that is critical for security or for data consistency.
+- The developer decides that exception, and you do not. Ask before you name the
+  older line in the trailer, and before you prepare a backport for it.
 - So decide the trailer in two steps. First, find on which lines the defect is.
-  Second, decide whether its severity justifies an older line. The second step
-  does not follow from the first, so state it yourself.
+  Second, where an older line has it and the fix is critical in that sense, ask
+  the developer.
 - To list what a release branch got since its cut, use
   `origin/main..origin/14.3`. A plain log on that branch, or a `--since` window
   over it, also lists the history it shares with `main`. It reports every change

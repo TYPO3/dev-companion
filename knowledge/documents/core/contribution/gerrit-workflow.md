@@ -190,8 +190,8 @@ The way back out is not symmetrical:
   project owners and the review server's administrators may use `%wip` and
   `%ready` on a push.
 - A push option needs a new commit in the push. Gerrit rejects a commit it
-  already has with `(no new changes)`, and the option takes no effect. Without
-  a new patch set, the button removes the flag. `POST /changes/<number>/ready`
+  already has with `(no new changes)`, and the option takes no effect. Without a
+  new patch set, the button removes the flag. `POST /changes/<number>/ready`
   with an HTTP password does the same.
 
 What `%private` does not do:
@@ -412,9 +412,10 @@ takes care of the backport. The `Releases:` line in the commit message names the
 branches the change is meant for.
 
 Do not name every branch where the defect is. A bug fix and a task go to `main`
-and to the one line back from it. An older maintained line takes priority bug
-fixes and grave or security-relevant defects. So when you name one, you claim
-something about the severity and not only about where the defect is.
+and to the one line back from it. An older maintained line takes only a fix that
+is critical for security or for data consistency. Ask the developer before you
+name that line or prepare a backport for it. `Release Targets` in
+`core/contribution/commit-messages` has the reason.
 
 Whether a change reaches each branch its `Releases:` line names is one git call
 per branch. It writes nothing into the checkout. With the patch set fetched:

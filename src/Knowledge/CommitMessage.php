@@ -542,8 +542,8 @@ final class CommitMessage
      * defect is on it stays the author's read, `D-ANS-058`. A branch nobody
      * knows is a warning rather than an error, because the list ages in one
      * direction only. A maintained line further back than the ordinary reach is
-     * legitimate exactly where the severity justifies it. So the check names what
-     * the trailer then claims rather than refuses it, `D-ANS-073`.
+     * legitimate where the developer decided it for a critical fix. So the check
+     * says whom to ask rather than refuses it, `D-ANS-203`.
      *
      * @return array{level: string, code: string, message: string}|null
      */
@@ -566,9 +566,9 @@ final class CommitMessage
                 'level' => 'warning',
                 'code' => 'older-release-line',
                 'message' => sprintf(
-                    '%s is maintained, and a %s is released on %s. An older line takes a priority bug fix and a '
-                        . 'grave or security-relevant defect, so naming it claims the severity justifies it — say so in '
-                        . 'the body, or leave the line out.',
+                    '%s is maintained, and a %s is released on %s. An older line takes only a fix that is '
+                        . 'critical for security or for data consistency, and the developer decides that. Ask the '
+                        . 'developer before you name the line, or leave it out.',
                     $release,
                     $keyword,
                     implode(', ', $ordinary),
@@ -720,9 +720,9 @@ final class CommitMessage
                 'message' => sprintf(
                     'The draft contains "Releases: %s". Replace it with the branches this change is released on. '
                         . 'The lines that can take a patch at all are %s, which is not the list this change belongs '
-                        . 'on: a bug fix and a task go to %s, and an older line is named only where the severity '
-                        . 'justifies it — a priority bug fix, a grave or security-relevant defect. Which lines have the '
-                        . 'defect is the other half and is your reading, verified on each branch you name.',
+                        . 'on: a bug fix and a task go to %s, and an older line is named only where the '
+                        . 'developer says so, for a fix that is critical for security or for data consistency. Which '
+                        . 'lines have the defect is the other half and is your reading, verified on each branch you name.',
                     self::RELEASE_PLACEHOLDER,
                     implode(', ', ReleaseLines::releasable()),
                     implode(', ', ReleaseLines::ordinary()),

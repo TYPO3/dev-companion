@@ -84,3 +84,7 @@ the same day, the guide still raises no check, which is this entry's rule. A
 bugfix goes to the two ordinary lines, and an older one is the author's severity
 claim. The session's question to the user is the answer the rule wants, so the
 guide adds no note for a line the trailer leaves out.
+
+**2026-12-15.**
+[`D-ANS-203`](ans-203-the-developer-decides-a-fix-for-an-older-release-line.md)
+gives the severity question to the developer. The reach of two lines stays.

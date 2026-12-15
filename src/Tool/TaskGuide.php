@@ -299,11 +299,11 @@ final class TaskGuide extends ReadOnlyTool
             // this asked for a read nobody could make. A session answered it
             // from typo3_commit_message_guide instead and said so
             // (`D-GUI-023`). That tool states which lines take the change and
-            // what a name for an older one claims. Which of them have the
+            // who decides about an older one. Which of them have the
             // defect is still the caller's read, on whatever branches they
             // have.
             'Settle which release branches the fix goes to with typo3_commit_message_guide, which names the '
-                . 'lines a change of this type takes and says what claiming an older one costs. Whether the '
+                . 'lines a change of this type takes and says when the developer decides about an older one. Whether the '
                 . 'defect is on them is your reading, and a checkout containing one branch cannot make it.',
             // The obligation the core's own conventions file leaves at
             // "user-facing changes need an entry". A session on a bugfix

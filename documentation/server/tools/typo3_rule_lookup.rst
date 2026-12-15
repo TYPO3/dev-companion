@@ -256,43 +256,6 @@ Called with:
               It answers from the installation and from the published changelog rather than
               from a checkout.
 
-            ## Release Targets
-            Source: TYPO3 Core Commit Message Rules (typo3://guides/core/contribution/commit-messages) — matches 100% of the query terms
-
-            - `Releases:` names branches: `main` and the maintained release lines, comma
-              separated.
-            - Which lines those are changes with every LTS release and every support window
-              that closes. So it is a lookup and not a rule to remember.
-              `typo3_commit_message_guide` names them where you leave the trailer out. It
-              reports a branch that is out of regular support as an error.
-            - A line out of regular support still has releases, and the ELTS partners make
-              them. A patch you push to Gerrit does not reach those releases.
-            - The branch list in a checkout does not answer this. `git branch -r` reaches
-              back to `TYPO3_3-6`. A count of `Releases:` trailers on recent commits samples
-              what other changes needed rather than what this one does.
-            - Which of the maintained lines a change reaches is your judgement of where the
-              defect is. The trailer claims that you verified the defect there. You verify
-              it when you read the changed file on each branch you name.
-            - A feature, a deprecation and a breaking change go to `main`. A backport of one
-              happens, and it is the release managers' call. `origin/main..origin/13.4`
-              contains three `[FEATURE]` commits against 969 `[BUGFIX]` ones, and
-              `origin/main..origin/14.3` contains none at all.
-            - A bug fix and a task go to `main` and to the one release line back from it. A
-              defect present on an older maintained line does not put that line in the
-              trailer. The older lines take priority bug fixes and grave or
-              security-relevant defects. When you name one for an ordinary fix, you ask a
-              merger to cherry-pick onto the wrong line.
-            - So decide the trailer in two steps. First, find on which lines the defect is.
-              Second, decide whether its severity justifies an older line. The second step
-              does not follow from the first, so state it yourself.
-            - To list what a release branch got since its cut, use
-              `origin/main..origin/14.3`. A plain log on that branch, or a `--since` window
-              over it, also lists the history it shares with `main`. It reports every change
-              made before the branch existed as if the branch had taken it. The `[FEATURE]`
-              count on 14.3 is 0 with the range and 188 with the plain log. The two commands
-              differ by one operator and give opposite answers about whether features reach
-              a release line.
-
             ## Review Readiness
             Source: TYPO3 Core Contribution Rules (typo3://guides/core/contribution/rules) — matches 100% of the query terms
 
@@ -301,8 +264,22 @@ Called with:
             - A breaking change, a migration and a deprecation need clear notes.
             - Security-sensitive behavior needs extra care and focused tests.
 
+            ## The Changelog Entry a Message Announces
+            Source: TYPO3 Core Commit Message Rules (typo3://guides/core/contribution/commit-messages) — matches 100% of the query terms
+
+            - A breaking change, a deprecation and a feature add a changelog file in the
+              same patch. So does anything else that may require manual action. A casual bug
+              fix adds none, because the commit message informs the reader.
+            - One page says which of the four types that is, and which directory a
+              backport's file goes into. It says what name the file has and what reports one
+              that is wrong. That is `typo3_rule_lookup` with
+              `documentId="core/contribution/changelog"`, which also stands as
+              `typo3://guides/core/contribution/changelog`.
+            - The `Releases:` trailer decides that directory. The oldest branch the trailer
+              names is the release whose directory the file goes into.
+
             Each excerpt above is one section of a longer document, and each page below lists the `##` headings that are not above. Where the task is the whole procedure rather than the fact you searched for, read the page — typo3_rule_lookup with documentId, which needs no resource list:
-            - core/contribution/commit-messages — TYPO3 Core Commit Message Rules: 11 of its 15 headings are not above — Who Reads It, Summary Line, Work in Progress, Body, The Longest Line The Hook Accepts, Relationships, The Trailers A Core Commit Has, What The Commit Hook Writes, Service Constructors, Protected Members, The Changelog Entry a Message Announces.
+            - core/contribution/commit-messages — TYPO3 Core Commit Message Rules: 11 of its 15 headings are not above — Who Reads It, Summary Line, Work in Progress, Body, The Longest Line The Hook Accepts, Relationships, Release Targets, The Trailers A Core Commit Has, What The Commit Hook Writes, Service Constructors, Protected Members.
             - core/contribution/changelog — The Changelog Entry a Core Patch Needs: 5 of its 6 headings are not above — Which Change Needs a Changelog File, Where a Changelog File Goes, What a Changelog File Is Called, What a Changelog File Contains, What Checks a Changelog File.
             - core/contribution/rules — TYPO3 Core Contribution Rules: 4 of its 5 headings are not above — Contribution Flow, Code Style, Testing, Documentation.
 
@@ -363,22 +340,22 @@ Called with:
                         "truncated": false
                     },
                     {
-                        "documentId": "core/contribution/commit-messages",
-                        "title": "TYPO3 Core Commit Message Rules",
-                        "uri": "typo3://guides/core/contribution/commit-messages",
-                        "heading": "Release Targets",
-                        "body": "- `Releases:` names branches: `main` and the maintained release lines, comma\n  separated.\n- Which lines those are changes with every LTS release and every support window\n  that closes. So it is a lookup and not a rule to remember.\n  `typo3_commit_message_guide` names them where you leave the trailer out. It\n  reports a branch that is out of regular support as an error.\n- A line out of regular support still has releases, and the ELTS partners make\n  them. A patch you push to Gerrit does not reach those releases.\n- The branch list in a checkout does not answer this. `git branch -r` reaches\n  back to `TYPO3_3-6`. A count of `Releases:` trailers on recent commits samples\n  what other changes needed rather than what this one does.\n- Which of the maintained lines a change reaches is your judgement of where the\n  defect is. The trailer claims that you verified the defect there. You verify\n  it when you read the changed file on each branch you name.\n- A feature, a deprecation and a breaking change go to `main`. A backport of one\n  happens, and it is the release managers' call. `origin/main..origin/13.4`\n  contains three `[FEATURE]` commits against 969 `[BUGFIX]` ones, and\n  `origin/main..origin/14.3` contains none at all.\n- A bug fix and a task go to `main` and to the one release line back from it. A\n  defect present on an older maintained line does not put that line in the\n  trailer. The older lines take priority bug fixes and grave or\n  security-relevant defects. When you name one for an ordinary fix, you ask a\n  merger to cherry-pick onto the wrong line.\n- So decide the trailer in two steps. First, find on which lines the defect is.\n  Second, decide whether its severity justifies an older line. The second step\n  does not follow from the first, so state it yourself.\n- To list what a release branch got since its cut, use\n  `origin/main..origin/14.3`. A plain log on that branch, or a `--since` window\n  over it, also lists the history it shares with `main`. It reports every change\n  made before the branch existed as if the branch had taken it. The `[FEATURE]`\n  count on 14.3 is 0 with the range and 188 with the plain log. The two commands\n  differ by one operator and give opposite answers about whether features reach\n  a release line.",
+                        "documentId": "core/contribution/rules",
+                        "title": "TYPO3 Core Contribution Rules",
+                        "uri": "typo3://guides/core/contribution/rules",
+                        "heading": "Review Readiness",
+                        "body": "- A reviewer can reproduce the change from the issue or the task description.\n- The patch explains the problem and the chosen fix in a few sentences.\n- A breaking change, a migration and a deprecation need clear notes.\n- Security-sensitive behavior needs extra care and focused tests.",
                         "versions": "",
                         "coverage": 1,
                         "score": 30,
                         "truncated": false
                     },
                     {
-                        "documentId": "core/contribution/rules",
-                        "title": "TYPO3 Core Contribution Rules",
-                        "uri": "typo3://guides/core/contribution/rules",
-                        "heading": "Review Readiness",
-                        "body": "- A reviewer can reproduce the change from the issue or the task description.\n- The patch explains the problem and the chosen fix in a few sentences.\n- A breaking change, a migration and a deprecation need clear notes.\n- Security-sensitive behavior needs extra care and focused tests.",
+                        "documentId": "core/contribution/commit-messages",
+                        "title": "TYPO3 Core Commit Message Rules",
+                        "uri": "typo3://guides/core/contribution/commit-messages",
+                        "heading": "The Changelog Entry a Message Announces",
+                        "body": "- A breaking change, a deprecation and a feature add a changelog file in the\n  same patch. So does anything else that may require manual action. A casual bug\n  fix adds none, because the commit message informs the reader.\n- One page says which of the four types that is, and which directory a\n  backport's file goes into. It says what name the file has and what reports one\n  that is wrong. That is `typo3_rule_lookup` with\n  `documentId=\"core/contribution/changelog\"`, which also stands as\n  `typo3://guides/core/contribution/changelog`.\n- The `Releases:` trailer decides that directory. The oldest branch the trailer\n  names is the release whose directory the file goes into.",
                         "versions": "",
                         "coverage": 1,
                         "score": 30,

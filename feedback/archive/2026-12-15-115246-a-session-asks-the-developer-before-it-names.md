@@ -1,7 +1,8 @@
 ---
 date: 2026-12-15T11:52:46+00:00
 category: wrong-answer
-status: open
+status: closed
+closed: 2026-12-15
 model: claude-opus-5-5
 tool: typo3_rule_lookup, typo3_commit_message_guide, typo3-core-patch-development
 directory: /Users/benni/Development/TYPO3/Klaus-Dieter

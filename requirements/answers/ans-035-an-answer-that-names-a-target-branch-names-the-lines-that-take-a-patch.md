@@ -38,5 +38,4 @@ names a branch. The other half of the demand, that the answer stops at what the
 lines are, is
 [`D-ANS-073`](../../decisions/answers/ans-073-what-can-take-a-patch-and-where-this-one-goes-are-two-readings.md).
 A bug fix and a task reach the development line and the one release line back
-from it. To name an older one is a claim about severity the author makes rather
-than a consequence of a list.
+from it. The developer decides about an older one, and no list does.

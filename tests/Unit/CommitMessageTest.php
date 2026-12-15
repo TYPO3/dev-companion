@@ -1052,16 +1052,17 @@ final class CommitMessageTest extends TestCase
     /**
      * `D-ANS-073`. A maintained line further back than the ordinary reach is
      * neither an error nor nothing. A bug fix and a task go to the development
-     * line and the one back from it. The severity of the defect justifies an older
-     * one, rather than the presence of the defect there.
+     * line and the one back from it. The developer decides about an older one,
+     * for a critical fix alone, `D-ANS-203`.
      *
      * The case asserts the change type and the lines it does go to, because
-     * that is the half a session acts on. A warning that 13.4 claims a severity
-     * says what to drop; "a BUGFIX goes to main, 14.3" says what to write
-     * instead. A trim that keeps the severity sentence alone tells a caller
-     * their trailer is wrong and not what the right one is.
+     * that is the half a session acts on. A warning that 13.4 needs an answer
+     * says what to ask; "a BUGFIX goes to main, 14.3" says what to write
+     * instead. A trim that keeps the first sentence alone tells a caller their
+     * trailer is wrong and not what the right one is.
      */
     #[Decision('D-ANS-073')]
+    #[Decision('D-ANS-203')]
     #[Test]
     public function aMaintainedLineFurtherBackSaysWhatItClaims(): void
     {
@@ -1081,7 +1082,8 @@ final class CommitMessageTest extends TestCase
         self::assertCount(1, $checks, 'the lines within the ordinary reach are not compared with the trailer');
         self::assertSame('warning', $checks[0]['level']);
         self::assertStringContainsString($older, $checks[0]['message']);
-        self::assertStringContainsString('priority bug fix', $checks[0]['message']);
+        self::assertStringContainsString('critical for security or for data consistency', $checks[0]['message']);
+        self::assertStringContainsString('Ask the developer before you name the line', $checks[0]['message']);
         self::assertStringContainsString('BUGFIX', $checks[0]['message']);
         self::assertStringContainsString(implode(', ', ReleaseLines::ordinary()), $checks[0]['message']);
 

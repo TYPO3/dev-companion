@@ -91,10 +91,10 @@ final class ReleaseLines
      * one release line back from it.
      *
      * Not the same question as `releasable()`, and a read of the two as one is
-     * what `D-ANS-073` corrects. An older maintained line takes a patch the
-     * severity justifies rather than one that is merely present there. A trailer
-     * that names it anyway asks a merger to cherry-pick onto a line the change
-     * was never meant for.
+     * what `D-ANS-073` corrects. An older maintained line takes a critical fix
+     * the developer decided on, `D-ANS-203`, and not every fix for a defect it
+     * has. A trailer that names it anyway asks a merger to cherry-pick onto a
+     * line the change was never meant for.
      *
      * @return array<int, string>
      */

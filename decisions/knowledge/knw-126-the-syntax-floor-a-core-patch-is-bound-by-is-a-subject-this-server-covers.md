@@ -5,7 +5,8 @@ date: 2026-08-27
 status: open
 readings:
   - 2026-09-01
-coveredBy: []
+coveredBy:
+  - HintsTest::theBackportHintNamesEveryFormTheReleaseLinesCannotParse
 ---
 
 # D-KNW-126 — The syntax floor a core patch is bound by is a subject this server covers
@@ -92,3 +93,14 @@ trailer commits a change to. So the caller had to join them.
   `typo3_commit_message_guide` and not the corpus. That would show the delivery
   judgement above backwards, and the answer is the tool warning the feedback
   asked for.
+
+## Since then
+
+**2026-12-15.** The first **Wrong if** fired. Gerrit change 98406 failed on a
+typed class constant
+([`feedback/2026-12-15-120407`](../../feedback/archive/2026-12-15-120407-typed-class-constants-are-a-second-php-8-3-form.md)).
+On PHP 8.2, `php -l` fails in 1033 files of `.checkouts/main` at `0e943c5a2a`
+and in none of `.checkouts/14.3`. The forms are four: `new` without parentheses,
+the typed constant, `clone` with a second argument and the readonly anonymous
+class. One statement of the hint names all four and does not split, because the
+answer to each is the same.

@@ -3257,6 +3257,19 @@ final class HintsTest extends TestCase
         self::assertStringContainsString('the service returns it', $written);
     }
 
+    #[Decision('D-KNW-126')]
+    #[Test]
+    public function theBackportHintNamesEveryFormTheReleaseLinesCannotParse(): void
+    {
+        $task = 'backport to release branch PHP syntax minimum version';
+        self::assertSame('backport-syntax-floor', Hints::find([], $task, 6)['matchedHints'][0]['id']);
+
+        $written = json_encode(Hints::byId('backport-syntax-floor'), JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
+        foreach (['new X()->method()', 'typed class constant', 'clone($this, [...])', 'new readonly class'] as $form) {
+            self::assertStringContainsString($form, $written);
+        }
+    }
+
     /**
      * D-KNW-072. The move that is not a move, which every statement above misses.
      *

@@ -94,6 +94,9 @@
       "release branch",
       "which PHP syntax may I write",
       "new without parentheses",
+      "typed class constant",
+      "clone with",
+      "readonly anonymous class",
       "new_expression_parentheses",
       "parse error on the release branch",
       "PHP 8.4 syntax"
@@ -104,11 +107,11 @@
       "Read the floor off each branch the trailer names rather than remembering it: the php key of that branch's own composer.json is the requirement, and the php-versions hint is the same question asked per line.",
       "Running the file under that floor is what catches it, and reading the diff is not. The -p option of Build/Scripts/runTests.sh names the interpreter a suite runs on, and php -l on the changed files under the same interpreter is the fast half of it.",
       {
-        "text": "Instantiation without parentheses — new X()->method() — is the one such form the core writes today: the development line uses it throughout and no released line parses it. Asymmetric visibility and property hooks are the other candidates and occur nowhere in the core yet, so the rule above is what to apply rather than a list of features to remember.",
+        "text": "The development line writes four such forms, and no released line parses them: new X()->method() without parentheses, a typed class constant such as private const string NAME, clone($this, [...]) with a second argument, and new readonly class for an anonymous class. In a backport, drop the type of the constant, and write the other three the way the release branch does. The development line can take up a fifth form on any day, so the run under the floor decides and this list does not.",
         "since": 15
       },
       {
-        "text": "Parenthesising it is not the stable form. The development line's Build/php-cs-fixer/config.php enables new_expression_parentheses, whose default removes them, so -s cgl rewrites (new X())->method() straight back to the syntax the older branch cannot read. Binding the instance to a variable first is the form both lines keep.",
+        "text": "In a patch written on the development line, parentheses around the new are not the stable form. That line's Build/php-cs-fixer/config.php enables new_expression_parentheses, whose default removes them, so -s cgl rewrites (new X())->method() straight back. Binding the instance to a variable first is the form both lines keep. In a backport commit on a release branch, (new X())->method() stays, because the config of that branch does not enable the rule.",
         "since": 15
       }
     ]

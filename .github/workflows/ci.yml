@@ -34,3 +34,95 @@ jobs:
 
       - name: Lint, analyse, test
         run: composer run-script ci
+
+  # TYPO3 12.4 and 13.4 take mcp/sdk v0.9, and every leg of the matrix above
+  # resolves the newest one. The static analysis reads the names of v0.10, so
+  # this leg runs the tests alone — D-COD-009.
+  oldest-sdk:
+    name: mcp/sdk v0.9
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+
+      - name: Resolve dependencies with the oldest SDK
+        run: composer update --no-interaction --no-progress --with 'mcp/sdk:^0.9.0' --with 'phpdocumentor/reflection-docblock:^5.6.5'
+
+      - name: Test
+        run: composer test
+
+  # The package as a dependency of a project, on every version that
+  # knowledge/versions.json covers. Resolved alone it can be green while no
+  # TYPO3 project can require it.
+  install:
+    name: Install into TYPO3 ${{ matrix.typo3 }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - typo3: '12.4'
+            constraint: '^12.4'
+            php: '8.2'
+          - typo3: '13.4'
+            constraint: '^13.4'
+            php: '8.2'
+          - typo3: '14.3'
+            constraint: '^14.3'
+            php: '8.2'
+          - typo3: 'main'
+            constraint: 'dev-main'
+            php: '8.5'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: package
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: gd, intl, pdo_sqlite
+          coverage: none
+
+      # Composer refuses a release with an open advisory, and 12.4 has no
+      # public release without one. What this job checks is the resolution.
+      - name: Create a TYPO3 project
+        env:
+          CONSTRAINT: ${{ matrix.constraint }}
+        run: |
+          mkdir project && cd project
+          composer init --no-interaction --name=typo3/dev-companion-install --stability=dev
+          composer config prefer-stable true
+          composer config allow-plugins true
+          composer config audit.block-insecure false
+          composer config repositories.dev-companion '{"type": "path", "url": "../package", "options": {"symlink": false}}'
+          composer require --no-interaction --no-progress "typo3/cms-core:$CONSTRAINT" "typo3/cms-backend:$CONSTRAINT" "typo3/cms-extbase:$CONSTRAINT" "typo3/cms-fluid:$CONSTRAINT" "typo3/cms-frontend:$CONSTRAINT"
+
+      - name: Require the package
+        working-directory: project
+        run: composer require --dev --no-interaction --no-progress "typo3/dev-companion:@dev"
+
+      - name: Install the client entry
+        working-directory: project
+        run: |
+          vendor/bin/typo3-dev-companion install
+          test -f .mcp.json
+          test -d .agents/skills
+
+      - name: Ask the server which TYPO3 it runs in
+        working-directory: project
+        env:
+          TYPO3: ${{ matrix.typo3 }}
+        run: |
+          printf '%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' \
+            '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"typo3_project_describe","arguments":{}}}' \
+            | vendor/bin/typo3-dev-companion > answer.jsonl
+          php -r 'foreach (file("answer.jsonl") as $line) { $answer = json_decode($line, true); if (($answer["id"] ?? null) === 2) { echo $answer["result"]["content"][0]["text"], "\n"; } }' > answer.txt
+          head -n 1 answer.txt
+          head -n 1 answer.txt | grep -qF "TYPO3 ${TYPO3/main/15.}"

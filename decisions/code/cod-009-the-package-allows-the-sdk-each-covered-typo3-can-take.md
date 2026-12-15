@@ -34,11 +34,11 @@ which is an active LTS. GitHub issue 40 reported it.
 - `src/bootstrap.php` registers the map, not Composer's `files`. So a TYPO3
   request of the project never runs it.
 - `ci.yml` installs the package into a project per covered TYPO3 and asks the
-  server a question. A second job runs the suite on v0.9.
+  server a question. One leg of the PHP matrix runs the suite on v0.9.
 - The documentation recommends the standalone checkout, because it shares no
   dependency with a project. The maintainer chose on 2026-12-15 to keep the
   dependency install for 13.4 all the same.
-- `coveredBy: []`. The two jobs check this, because a resolution needs the
+- `coveredBy: []`. The two matrices check this, because a resolution needs the
   network.
 
 ## Assumed

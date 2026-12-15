@@ -13,8 +13,8 @@ and is what `composer.lock` contains since 2026-11-27. It split the SDK into
 nothing to a notification before the session.
 
 `composer.json` allows v0.9 beside it, because TYPO3 12.4 and 13.4 rule v0.10
-out (`D-COD-009`). So a raise keeps v0.9 in the constraint, and the `mcp/sdk
-v0.9` job in `ci.yml` has to stay green. `Sdk\LegacyNames` and
+out (`D-COD-009`). So a raise keeps v0.9 in the constraint, and the leg with
+`mcp/sdk` v0.9 in `ci.yml` has to stay green. `Sdk\LegacyNames` and
 `Server\StdioTransport` are what that support costs.
 
 Watch for three things. One that adds a handshake revision above `2025-11-25`

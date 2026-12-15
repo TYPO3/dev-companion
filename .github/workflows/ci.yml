@@ -7,7 +7,7 @@ on:
 
 jobs:
   test:
-    name: PHP ${{ matrix.php }}
+    name: PHP ${{ matrix.php }}${{ matrix.sdk == '^0.9.0' && ' with mcp/sdk v0.9' || '' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -16,6 +16,16 @@ jobs:
         # PHP there is — the declaration has no upper end, so a line nobody
         # runs here is one this package claims and never tried.
         php: ['8.2', '8.3', '8.4', '8.5']
+        sdk: ['^0.10']
+        docblock: ['^6.0']
+        script: ['ci']
+        include:
+          # What TYPO3 12.4 and 13.4 resolve. The static analysis reads the
+          # names of v0.10, so this leg runs the tests alone — D-COD-009.
+          - php: '8.2'
+            sdk: '^0.9.0'
+            docblock: '^5.6.5'
+            script: 'test'
     steps:
       - uses: actions/checkout@v7
 
@@ -30,52 +40,27 @@ jobs:
       # with the lock installed every leg would have run the same one.
       # documentation.yml is where the lock itself is still installed.
       - name: Resolve dependencies for this version
-        run: composer update --no-interaction --no-progress
+        run: composer update --no-interaction --no-progress --with 'mcp/sdk:${{ matrix.sdk }}' --with 'phpdocumentor/reflection-docblock:${{ matrix.docblock }}'
 
       - name: Lint, analyse, test
-        run: composer run-script ci
-
-  # TYPO3 12.4 and 13.4 take mcp/sdk v0.9, and every leg of the matrix above
-  # resolves the newest one. The static analysis reads the names of v0.10, so
-  # this leg runs the tests alone — D-COD-009.
-  oldest-sdk:
-    name: mcp/sdk v0.9
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.2'
-          coverage: none
-
-      - name: Resolve dependencies with the oldest SDK
-        run: composer update --no-interaction --no-progress --with 'mcp/sdk:^0.9.0' --with 'phpdocumentor/reflection-docblock:^5.6.5'
-
-      - name: Test
-        run: composer test
+        run: composer run-script ${{ matrix.script }}
 
   # The package as a dependency of a project, on every version that
   # knowledge/versions.json covers. Resolved alone it can be green while no
   # TYPO3 project can require it.
   install:
-    name: Install into TYPO3 ${{ matrix.typo3 }}
+    name: Install into TYPO3 ${{ matrix.typo3 }} on PHP ${{ matrix.php }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
+        # The lowest and the newest PHP, because Composer resolves other
+        # packages on each. The suite above runs on the versions between.
+        typo3: ['12.4', '13.4', '14.3']
+        php: ['8.2', '8.5']
         include:
-          - typo3: '12.4'
-            constraint: '^12.4'
-            php: '8.2'
-          - typo3: '13.4'
-            constraint: '^13.4'
-            php: '8.2'
-          - typo3: '14.3'
-            constraint: '^14.3'
-            php: '8.2'
+          # The core's main requires PHP 8.5.
           - typo3: 'main'
-            constraint: 'dev-main'
             php: '8.5'
     steps:
       - uses: actions/checkout@v7
@@ -92,7 +77,7 @@ jobs:
       # public release without one. What this job checks is the resolution.
       - name: Create a TYPO3 project
         env:
-          CONSTRAINT: ${{ matrix.constraint }}
+          CONSTRAINT: ${{ matrix.typo3 == 'main' && 'dev-main' || format('^{0}', matrix.typo3) }}
         run: |
           mkdir project && cd project
           composer init --no-interaction --name=typo3/dev-companion-install --stability=dev

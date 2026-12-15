@@ -3,7 +3,8 @@ id: D-KNW-166
 title: A changed constructor is settled on who calls it
 date: 2026-10-05
 status: open
-coveredBy: []
+coveredBy:
+  - HintsTest::aChangedConstructorOfAContainerServiceNeedsNoEntry
 ---
 
 # D-KNW-166 — A changed constructor is settled on who calls it
@@ -41,3 +42,15 @@ Breaking one.**
 
 - A reviewer asks for a changelog entry on a dependency change of a container
   service, and the core files one.
+
+## Since then
+
+**2026-12-15.** A core maintainer reported the same rule
+([`feedback/2026-12-15-114109`](../../feedback/archive/2026-12-15-114109-a-changed-constructor-of-a-di-wired-service.md)).
+The hint had it, and `## Changed Signatures` of the commit message page still
+read as if a constructor were a method. The page now has a section of its own,
+and the `breaking-not-assessed` check names the exemption.
+
+Gerrit change 95027 shows both halves. It replaced the mailer in the constructor
+of `RecoveryService` and files no Breaking entry. For `EmailFinisher` a reviewer
+asked for one. The merged patch adds an optional last argument instead.

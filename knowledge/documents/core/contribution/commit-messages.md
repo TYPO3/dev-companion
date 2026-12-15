@@ -271,11 +271,11 @@ method on a class that is not final is an override point. Every subclass that
 declares the old signature fatals as it loads.
 
 - The obligation exists because a subclass can override a public method. It
-  applies even where nobody has found an override. `## Protected Members` has
-  the rule for the others. `Breaking-101133` files a changed parameter of
-  `IconFactory->getIcon()` against "custom extensions extending the method".
-  `Breaking-110218` declares `LogRecord` final and calls the affected
-  installations very unlikely.
+  applies even where nobody has found an override. `## Protected Members` and
+  `## Service Constructors` have the exceptions. `Breaking-101133` files a
+  changed parameter of `IconFactory->getIcon()` against "custom extensions
+  extending the method". `Breaking-110218` declares `LogRecord` final and calls
+  the affected installations very unlikely.
 - A public member marked `@internal` takes an `Important` instead.
   `Important-107342` extended `FormPersistenceManagerInterface::listForms()` by
   two optional arguments and reached `13.4.x` on that ground. The change still
@@ -288,8 +288,7 @@ declares the old signature fatals as it loads.
   line takes no breaking change. So a fix for a release line cannot change the
   signature at all. Only an additive fix reaches that line. That is a method of
   its own, or state on an object the callee already receives. Do not first
-  declare the class or the method final. That is itself a `[!!!]` change, which
-  a release line does not take either.
+  declare the class or the method final. That is itself a `[!!!]` change.
 - Nothing in a core checkout reports any of this. No core class has to override
   the method. So the unit, functional, coding-guidelines and static-analysis
   runs are all green on the change.
@@ -300,6 +299,26 @@ declares the old signature fatals as it loads.
   `Deprecation-86047` narrows public members of `TypoScriptFrontendController`
   to protected. A subclass that re-declares the member as protected fatals with
   "Access level … must be public". The core files nothing for that either.
+
+## Service Constructors
+
+- A service class that the container builds needs no changelog entry and no
+  `[!!!]` for its constructor. That is true for an added, a removed and a
+  replaced dependency.
+- The container passes the dependencies, so no extension calls that constructor.
+  In a review, do not report a missing entry.
+- PHP does not compare a constructor with the constructor of the parent class.
+  So a subclass with the old constructor still loads. The exception is a
+  constructor that an interface or an abstract method declares.
+- Three kinds of class keep the Breaking rule for their constructor:
+  - a class that code creates with `new`, for example a DTO, a value object or
+    an event;
+  - an abstract class that extensions extend;
+  - a service class that extensions often extend, for example the
+    `EmailFinisher` of the form extension.
+- For the last kind, keep the old constructor call valid instead. Add the new
+  dependency as an optional last argument. Then the patch needs no Breaking
+  entry.
 
 ## Protected Members
 

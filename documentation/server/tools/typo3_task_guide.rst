@@ -413,7 +413,7 @@ Called with:
             - A public or protected method on a class that is not final is an override point: something outside the package may already override it, and PHP compares the two declarations when that subclass is loaded.
             - Adding a parameter to such a method is a signature change, an optional one included. The subclass that declares the old signature fatals as it is autoloaded — "Declaration of Sub::start() must be compatible with Base::start()" — and nothing in the class being edited names it.
             - A constructor is the exception. PHP compares no constructor between a class and its subclass unless an interface or an abstract constructor declares it. So a changed constructor reaches a subclass only through its parent::__construct() call: an argument the parent no longer takes at the end is dropped without a word, one removed in between moves the rest, and an added required one fails. Code that calls new with the old arguments meets the same.
-            - The core settles a changed constructor on who calls it. A service that only the container builds changes its dependencies in a [TASK] with no changelog entry. A class that code constructs by hand, or a base built to extend, gets a Breaking entry.
+            - The core settles a changed constructor on who calls it. A service that only the container builds changes its dependencies with no changelog entry and no [!!!], and a review reports no missing one. A class that code constructs with new, such as a DTO, a value object or an event, gets a Breaking entry. So does a class that extensions often extend, such as a form finisher, unless the new dependency is an optional last argument.
             - Nothing in a core checkout reports it. No core class has to override the method, so the unit, functional, coding-guidelines and static-analysis runs are all green on the change.
             - A protected member of an ordinary core class needs no changelog entry and no extension scanner matcher. Only a subclass or an XCLASS can break on a change to it, and the integrator takes that risk. Two kinds of class keep the Breaking rule for their protected members: an abstract class, and a class whose file has a comment that says extensions may extend it.
             - The core files a changed public method as breaking on the possibility of an override rather than on a demonstrated one. Its changelog entries name the affected installations as the extensions extending the method, and one that calls that set very unlikely files it as breaking anyway.
@@ -492,7 +492,7 @@ Called with:
               changelog.
 
             Each excerpt above is one section of a longer document, and each page below lists the `##` headings that are not above. Where the task is the whole procedure rather than the fact you searched for, read the page — typo3_rule_lookup with documentId, which needs no resource list:
-            - core/contribution/commit-messages — TYPO3 Core Commit Message Rules: 12 of its 14 headings are not above — Who Reads It, Summary Line, Work in Progress, Body, The Longest Line The Hook Accepts, Relationships, Release Targets, The Trailers A Core Commit Has, What The Commit Hook Writes, Changed Signatures, Protected Members, The Changelog Entry a Message Announces.
+            - core/contribution/commit-messages — TYPO3 Core Commit Message Rules: 13 of its 15 headings are not above — Who Reads It, Summary Line, Work in Progress, Body, The Longest Line The Hook Accepts, Relationships, Release Targets, The Trailers A Core Commit Has, What The Commit Hook Writes, Changed Signatures, Service Constructors, Protected Members, The Changelog Entry a Message Announces.
 
             Relevant TYPO3 core checks — the list to run, whatever this task turns out to be:
             - `CI=true ./Build/Scripts/runTests.sh -s unit`
@@ -740,7 +740,7 @@ Called with:
                                 "scope": null
                             },
                             {
-                                "text": "The core settles a changed constructor on who calls it. A service that only the container builds changes its dependencies in a [TASK] with no changelog entry. A class that code constructs by hand, or a base built to extend, gets a Breaking entry.",
+                                "text": "The core settles a changed constructor on who calls it. A service that only the container builds changes its dependencies with no changelog entry and no [!!!], and a review reports no missing one. A class that code constructs with new, such as a DTO, a value object or an event, gets a Breaking entry. So does a class that extensions often extend, such as a form finisher, unless the new dependency is an optional last argument.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",
@@ -881,7 +881,7 @@ Called with:
                         "body": "- A deprecation must not use `[!!!]`.\n- A deprecation may only use `[TASK]` or `[FEATURE]`.\n- A deprecation must have a changelog RST file.\n- A deprecation needs migration guidance and may need extension scanner\n  considerations.\n- All of the above is the author's side. The reader's side works the other way\n  round. It asks what a given version deprecated, and what that means for code\n  that uses it. The Extension Scanner in the Install Tool checks an installation\n  against two directories. Those are the changelog files below\n  `Documentation/Changelog/` of the core package, and the matchers below the\n  install package's `Configuration/ExtensionScanner/Php/`. Both ship with a\n  Composer installation.",
                         "versions": "",
                         "coverage": 1,
-                        "score": 70,
+                        "score": 71,
                         "truncated": false
                     },
                     {
@@ -1036,7 +1036,7 @@ Called with:
             - A public or protected method on a class that is not final is an override point: something outside the package may already override it, and PHP compares the two declarations when that subclass is loaded.
             - Adding a parameter to such a method is a signature change, an optional one included. The subclass that declares the old signature fatals as it is autoloaded — "Declaration of Sub::start() must be compatible with Base::start()" — and nothing in the class being edited names it.
             - A constructor is the exception. PHP compares no constructor between a class and its subclass unless an interface or an abstract constructor declares it. So a changed constructor reaches a subclass only through its parent::__construct() call: an argument the parent no longer takes at the end is dropped without a word, one removed in between moves the rest, and an added required one fails. Code that calls new with the old arguments meets the same.
-            - The core settles a changed constructor on who calls it. A service that only the container builds changes its dependencies in a [TASK] with no changelog entry. A class that code constructs by hand, or a base built to extend, gets a Breaking entry.
+            - The core settles a changed constructor on who calls it. A service that only the container builds changes its dependencies with no changelog entry and no [!!!], and a review reports no missing one. A class that code constructs with new, such as a DTO, a value object or an event, gets a Breaking entry. So does a class that extensions often extend, such as a form finisher, unless the new dependency is an optional last argument.
             - Nothing in a core checkout reports it. No core class has to override the method, so the unit, functional, coding-guidelines and static-analysis runs are all green on the change.
             - A protected member of an ordinary core class needs no changelog entry and no extension scanner matcher. Only a subclass or an XCLASS can break on a change to it, and the integrator takes that risk. Two kinds of class keep the Breaking rule for their protected members: an abstract class, and a class whose file has a comment that says extensions may extend it.
             - The core files a changed public method as breaking on the possibility of an override rather than on a demonstrated one. Its changelog entries name the affected installations as the extensions extending the method, and one that calls that set very unlikely files it as breaking anyway.
@@ -1180,7 +1180,7 @@ Called with:
                                 "scope": null
                             },
                             {
-                                "text": "The core settles a changed constructor on who calls it. A service that only the container builds changes its dependencies in a [TASK] with no changelog entry. A class that code constructs by hand, or a base built to extend, gets a Breaking entry.",
+                                "text": "The core settles a changed constructor on who calls it. A service that only the container builds changes its dependencies with no changelog entry and no [!!!], and a review reports no missing one. A class that code constructs with new, such as a DTO, a value object or an event, gets a Breaking entry. So does a class that extensions often extend, such as a form finisher, unless the new dependency is an optional last argument.",
                                 "since": null,
                                 "until": null,
                                 "versions": "",

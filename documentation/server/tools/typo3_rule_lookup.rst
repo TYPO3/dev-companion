@@ -217,11 +217,11 @@ Called with:
             declares the old signature fatals as it loads.
 
             - The obligation exists because a subclass can override a public method. It
-              applies even where nobody has found an override. `## Protected Members` has
-              the rule for the others. `Breaking-101133` files a changed parameter of
-              `IconFactory->getIcon()` against "custom extensions extending the method".
-              `Breaking-110218` declares `LogRecord` final and calls the affected
-              installations very unlikely.
+              applies even where nobody has found an override. `## Protected Members` and
+              `## Service Constructors` have the exceptions. `Breaking-101133` files a
+              changed parameter of `IconFactory->getIcon()` against "custom extensions
+              extending the method". `Breaking-110218` declares `LogRecord` final and calls
+              the affected installations very unlikely.
             - A public member marked `@internal` takes an `Important` instead.
               `Important-107342` extended `FormPersistenceManagerInterface::listForms()` by
               two optional arguments and reached `13.4.x` on that ground. The change still
@@ -234,8 +234,7 @@ Called with:
               line takes no breaking change. So a fix for a release line cannot change the
               signature at all. Only an additive fix reaches that line. That is a method of
               its own, or state on an object the callee already receives. Do not first
-              declare the class or the method final. That is itself a `[!!!]` change, which
-              a release line does not take either.
+              declare the class or the method final. That is itself a `[!!!]` change.
             - Nothing in a core checkout reports any of this. No core class has to override
               the method. So the unit, functional, coding-guidelines and static-analysis
               runs are all green on the change.
@@ -303,7 +302,7 @@ Called with:
             - Security-sensitive behavior needs extra care and focused tests.
 
             Each excerpt above is one section of a longer document, and each page below lists the `##` headings that are not above. Where the task is the whole procedure rather than the fact you searched for, read the page — typo3_rule_lookup with documentId, which needs no resource list:
-            - core/contribution/commit-messages — TYPO3 Core Commit Message Rules: 10 of its 14 headings are not above — Who Reads It, Summary Line, Work in Progress, Body, The Longest Line The Hook Accepts, Relationships, The Trailers A Core Commit Has, What The Commit Hook Writes, Protected Members, The Changelog Entry a Message Announces.
+            - core/contribution/commit-messages — TYPO3 Core Commit Message Rules: 11 of its 15 headings are not above — Who Reads It, Summary Line, Work in Progress, Body, The Longest Line The Hook Accepts, Relationships, The Trailers A Core Commit Has, What The Commit Hook Writes, Service Constructors, Protected Members, The Changelog Entry a Message Announces.
             - core/contribution/changelog — The Changelog Entry a Core Patch Needs: 5 of its 6 headings are not above — Which Change Needs a Changelog File, Where a Changelog File Goes, What a Changelog File Is Called, What a Changelog File Contains, What Checks a Changelog File.
             - core/contribution/rules — TYPO3 Core Contribution Rules: 4 of its 5 headings are not above — Contribution Flow, Code Style, Testing, Documentation.
 
@@ -346,7 +345,7 @@ Called with:
                         "title": "TYPO3 Core Commit Message Rules",
                         "uri": "typo3://guides/core/contribution/commit-messages",
                         "heading": "Changed Signatures",
-                        "body": "A signature change is the third breaking move beside a removal and a narrowing.\nAn added parameter is one, an optional parameter included. A public or protected\nmethod on a class that is not final is an override point. Every subclass that\ndeclares the old signature fatals as it loads.\n\n- The obligation exists because a subclass can override a public method. It\n  applies even where nobody has found an override. `## Protected Members` has\n  the rule for the others. `Breaking-101133` files a changed parameter of\n  `IconFactory->getIcon()` against \"custom extensions extending the method\".\n  `Breaking-110218` declares `LogRecord` final and calls the affected\n  installations very unlikely.\n- A public member marked `@internal` takes an `Important` instead.\n  `Important-107342` extended `FormPersistenceManagerInterface::listForms()` by\n  two optional arguments and reached `13.4.x` on that ground. The change still\n  needs an entry. Only its type changes, and that is what lets such a change\n  reach a release line.\n- Neither needs a matcher, and both are `NotScanned`. A matcher keys on where\n  code calls a member. An override is not a call, and an added optional\n  parameter leaves every existing call site valid.\n- So a signature change decides the target branch first. A maintained release\n  line takes no breaking change. So a fix for a release line cannot change the\n  signature at all. Only an additive fix reaches that line. That is a method of\n  its own, or state on an object the callee already receives. Do not first\n  declare the class or the method final. That is itself a `[!!!]` change, which\n  a release line does not take either.\n- Nothing in a core checkout reports any of this. No core class has to override\n  the method. So the unit, functional, coding-guidelines and static-analysis\n  runs are all green on the change.\n- A member promoted from protected to public is not a signature change and needs\n  none of it. The core promotes one in a plain `[TASK]` or `[BUGFIX]` commit\n  that has no changelog file. Such a patch reaches a maintained release line,\n  which a breaking change cannot. The changelog records only the opposite move:\n  `Deprecation-86047` narrows public members of `TypoScriptFrontendController`\n  to protected. A subclass that re-declares the member as protected fatals with\n  \"Access level … must be public\". The core files nothing for that either.",
+                        "body": "A signature change is the third breaking move beside a removal and a narrowing.\nAn added parameter is one, an optional parameter included. A public or protected\nmethod on a class that is not final is an override point. Every subclass that\ndeclares the old signature fatals as it loads.\n\n- The obligation exists because a subclass can override a public method. It\n  applies even where nobody has found an override. `## Protected Members` and\n  `## Service Constructors` have the exceptions. `Breaking-101133` files a\n  changed parameter of `IconFactory->getIcon()` against \"custom extensions\n  extending the method\". `Breaking-110218` declares `LogRecord` final and calls\n  the affected installations very unlikely.\n- A public member marked `@internal` takes an `Important` instead.\n  `Important-107342` extended `FormPersistenceManagerInterface::listForms()` by\n  two optional arguments and reached `13.4.x` on that ground. The change still\n  needs an entry. Only its type changes, and that is what lets such a change\n  reach a release line.\n- Neither needs a matcher, and both are `NotScanned`. A matcher keys on where\n  code calls a member. An override is not a call, and an added optional\n  parameter leaves every existing call site valid.\n- So a signature change decides the target branch first. A maintained release\n  line takes no breaking change. So a fix for a release line cannot change the\n  signature at all. Only an additive fix reaches that line. That is a method of\n  its own, or state on an object the callee already receives. Do not first\n  declare the class or the method final. That is itself a `[!!!]` change.\n- Nothing in a core checkout reports any of this. No core class has to override\n  the method. So the unit, functional, coding-guidelines and static-analysis\n  runs are all green on the change.\n- A member promoted from protected to public is not a signature change and needs\n  none of it. The core promotes one in a plain `[TASK]` or `[BUGFIX]` commit\n  that has no changelog file. Such a patch reaches a maintained release line,\n  which a breaking change cannot. The changelog records only the opposite move:\n  `Deprecation-86047` narrows public members of `TypoScriptFrontendController`\n  to protected. A subclass that re-declares the member as protected fatals with\n  \"Access level … must be public\". The core files nothing for that either.",
                         "versions": "",
                         "coverage": 1,
                         "score": 30,
@@ -435,7 +434,7 @@ Called with:
             - Proving a Rendering Survived a Change: What to Capture, and Why Not the Templates, Capture Twice Before You Edit Anything, What Has to Run Between the Two Captures, Reading the Diff, What It Does Not Prove
             - The Prose a Patch Contains: Say What Is, Name Who Acts, One Thought per Sentence, End on the Object, Name the Place Instead of Pointing at It, Use the Words the Codebase Uses, A Longer Correct Sentence Beats a Short Broken One, Keep the Sentence Short and Plain, One Term for One Thing, Across the Patch, Read the Prose as One Text, One Fact, One Place, Say Why, Length Is a Ceiling, The Check Before You Submit It
             - The Changelog Entry a Core Patch Needs: Which Change Needs a Changelog File, Where a Changelog File Goes, What a Changelog File Is Called, What a Changelog File Contains, What Checks a Changelog File, Reading Changelog Entries Instead of Writing One
-            - TYPO3 Core Commit Message Rules: Who Reads It, Summary Line, Work in Progress, Body, The Longest Line The Hook Accepts, Relationships, Release Targets, The Trailers A Core Commit Has, What The Commit Hook Writes, Breaking Changes, Changed Signatures, Protected Members, Deprecations, The Changelog Entry a Message Announces
+            - TYPO3 Core Commit Message Rules: Who Reads It, Summary Line, Work in Progress, Body, The Longest Line The Hook Accepts, Relationships, Release Targets, The Trailers A Core Commit Has, What The Commit Hook Writes, Breaking Changes, Changed Signatures, Service Constructors, Protected Members, Deprecations, The Changelog Entry a Message Announces
             - The Build Output the Core Commits: Where the Committed Build Output Comes From, Reading a Minified Diff Without a Build, Rebuilding It Where Nothing of Yours Is at Risk, Output No Source Produces Any More, Rebuilding Every Commit of a Chain, A Backport That Conflicts in a Generated File, The Same Module Built on Two Branches
             - TYPO3 Gerrit Workflow: One-Time Setup, Where This Checkout Pushes, Fetch a Change Into This Checkout, Apply a Change to Current Code, Push a Patch for Review, Push a Private or Work in Progress Change, Pushing From a Git Worktree, Update an Existing Patch, Answer a Review Comment, Open a Patch Set on Somebody Else's Change, The Forge Issue a Change Hangs Off, Release Branches and Backports
             - Rebasing a Stale Patch: 1. What Main Landed on These Paths, 2. Whether a Fix Survived the Rewrite, 3. Removed Members That Still Have Callers, 4. The Suites That Cover What It Rewrote, The Committed JavaScript
@@ -594,6 +593,7 @@ Called with:
                             "What The Commit Hook Writes",
                             "Breaking Changes",
                             "Changed Signatures",
+                            "Service Constructors",
                             "Protected Members",
                             "Deprecations",
                             "The Changelog Entry a Message Announces"

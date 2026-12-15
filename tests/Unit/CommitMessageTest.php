@@ -529,6 +529,7 @@ final class CommitMessageTest extends TestCase
         self::assertStringContainsString('A protected member needs no entry', $message);
         self::assertStringContainsString('unless its class is abstract', $message);
         self::assertStringContainsString('extensions may extend the class', $message);
+        self::assertStringContainsString('constructor of a service that only the container builds', $message);
     }
 
     /** @return array<string, array{0: array<string, mixed>}> */

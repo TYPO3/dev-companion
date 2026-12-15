@@ -868,6 +868,7 @@ final class CommitMessage
                     . 'signature whether or not the parameter is optional. A widened visibility is not one of '
                     . 'them. A protected member needs no entry, unless its class is abstract or a comment in '
                     . 'the file says that extensions may extend the class. '
+                    . 'A changed constructor of a service that only the container builds needs none either. '
                     . 'Read the class and member docblocks while you are at it: a public member marked '
                     . '@internal needs an Important entry rather than a Breaking one, and it still needs an entry '
                     . '— only its type changes, which is what lets such a change reach a maintained release '

@@ -3201,6 +3201,30 @@ final class HintsTest extends TestCase
         self::assertStringContainsString('`## Protected Members`', $general);
     }
 
+    #[Decision('D-KNW-166')]
+    #[Test]
+    public function aChangedConstructorOfAContainerServiceNeedsNoEntry(): void
+    {
+        $hint = json_encode(Hints::byId('public-api-surface'), JSON_THROW_ON_ERROR);
+        self::assertStringContainsString('no changelog entry and no [!!!]', $hint);
+
+        $sections = array_column(
+            Documents::search('constructor change dependency injection breaking changelog'),
+            'body',
+            'heading',
+        );
+        self::assertArrayHasKey('Service Constructors', $sections);
+        $written = (string) preg_replace('/\s+/', ' ', $sections['Service Constructors']);
+        self::assertStringContainsString('needs no changelog entry and no `[!!!]`', $written);
+
+        // The classes whose constructor somebody outside the container calls.
+        foreach ([$hint, $written] as $answer) {
+            self::assertStringContainsString('a DTO, a value object or an event', $answer);
+            self::assertStringContainsString('extensions often extend', $answer);
+            self::assertStringContainsString('optional last argument', $answer);
+        }
+    }
+
     /**
      * D-KNW-072. The move that is not a move, which every statement above misses.
      *

@@ -92,6 +92,10 @@ Where the task names a change under review, do steps 1 and 2 here. Then go on at
      user submits the form, because that needs an account and this server has
      none.
 
+     The issue says why something has to change, never how. Describe the problem
+     and how to reproduce it for a bug, and the intention for a task. Never
+     propose a solution there, also where you already have the patch.
+
 4. Call `typo3_gerrit_lookup` with the same issue number, **before any code
    exists**. The answer can cancel the work, and it costs one call.
 

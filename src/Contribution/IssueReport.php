@@ -81,7 +81,11 @@ final class IssueReport
 
         $tracker = (string) ($args['tracker'] ?? 'Bug');
         $description = self::description($args);
-        $checks = [...$checks, ...self::markup($description), ...self::backendUrl($description)];
+        $checks = [...$checks, ...self::markup($description), ...self::beyondTheProblem($description), ...self::backendUrl($description)];
+        if ($tracker === 'Bug' && preg_match('~\b(?:steps|reproduc\w*)\b~i', $description) !== 1) {
+            $checks[] = self::check('warning', 'missing-steps', 'A Bug says how to reproduce it. Pass stepsToReproduce, '
+                . 'from a state somebody else can reach.');
+        }
 
         $form = [['field' => 'Tracker', 'value' => $tracker], ['field' => 'Subject', 'value' => $subject]];
         $parameters = [
@@ -232,7 +236,7 @@ final class IssueReport
 
     /**
      * The description as passed, or composed from its parts in the order the
-     * core's own reports use: Problem, Steps to reproduce, Cause, Suggested fix.
+     * core's own reports use: Problem, then Steps to reproduce.
      *
      * @param array<string, mixed> $args
      */
@@ -257,14 +261,6 @@ final class IssueReport
                 static fn(string $step): string => '# ' . $step,
                 $steps,
             ));
-        }
-        $cause = trim((string) ($args['cause'] ?? ''));
-        if ($cause !== '') {
-            $sections[] = "h2. Cause\n\n" . $cause;
-        }
-        $fix = trim((string) ($args['suggestedFix'] ?? ''), "\n");
-        if (trim($fix) !== '') {
-            $sections[] = "h2. Suggested fix\n\n<pre><code class=\"diff\">\n" . $fix . "\n</code></pre>";
         }
 
         return implode("\n\n", $sections);
@@ -297,10 +293,31 @@ final class IssueReport
         }
         if (preg_match('~^[+-][^+-].*\n[+-][^+-]~m', $outside) === 1) {
             $checks[] = self::check('warning', 'bare-diff', 'Redmine reads lines that start with + and - as markup '
-                . 'and drops the removed ones. A diff goes into <pre><code class="diff">.');
+                . 'and drops the removed ones. Output that has such lines goes into <pre>.');
         }
 
         return $checks;
+    }
+
+    /**
+     * A section or a diff that says more than the problem, `D-GUI-048`. It
+     * reads the labels alone, so a solution in running prose passes.
+     *
+     * @return list<array{level: string, code: string, message: string}>
+     */
+    private static function beyondTheProblem(string $description): array
+    {
+        $outside = (string) preg_replace('~<pre\b.*?</pre>~s', '', $description);
+        $label = '~^(?:h[1-6]\.|[#*]+)?\s*(?:(?:(?:suggested|proposed|possible|potential|recommended|technical)\s+)?'
+            . '(?:fix|solution|patch|approach|implementation)|(?:root\s+)?cause)\s*(?:[:*]|$)~mi';
+        $diff = '~<code class="diff">|^```diff|^diff --git |^@@ -\d~m';
+        if (preg_match($label, $outside) !== 1 && preg_match($diff, $description) !== 1) {
+            return [];
+        }
+
+        return [self::check('error', 'beyond-the-problem', 'An issue says why something has to change, never how. '
+            . 'Describe the problem or the intention, and take the cause, the solution and the diff out of the '
+            . 'description. They belong in the patch.')];
     }
 
     /**

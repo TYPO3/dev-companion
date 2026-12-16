@@ -6,12 +6,14 @@ namespace TYPO3\DevCompanion\Tests\Unit;
 
 use PHPUnit\Framework\Attributes\After;
 use PHPUnit\Framework\Attributes\Before;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use TYPO3\DevCompanion\Contribution\Forge;
 use TYPO3\DevCompanion\Contribution\IssueTracker;
 use TYPO3\DevCompanion\Http\Cache;
 use TYPO3\DevCompanion\Tests\Support\Decision;
+use TYPO3\DevCompanion\Tool\IssueReportGuide;
 use TYPO3\DevCompanion\Tool\Registry;
 
 /**
@@ -45,7 +47,6 @@ final class IssueReportTest extends TestCase
             'subject' => 'Styleguide generator hashes every demo password again',
             'problem' => 'styleguide:generate -c tca takes 13 seconds.',
             'stepsToReproduce' => ['Install the styleguide', 'Run @typo3 styleguide:generate -c tca@'],
-            'suggestedFix' => "-        \$hash = \$hasher->getHashedPassword(\$password);\n+        \$hash = \$this->hash;",
             'typo3Version' => '14.3.5',
             'phpVersion' => '8.4.12',
             'category' => 'styleguide',
@@ -60,9 +61,7 @@ final class IssueReportTest extends TestCase
 
         self::assertSame(
             "h2. Problem\n\nstyleguide:generate -c tca takes 13 seconds.\n\nh2. Steps to reproduce\n\n"
-                . "# Install the styleguide\n# Run @typo3 styleguide:generate -c tca@\n\nh2. Suggested fix\n\n"
-                . "<pre><code class=\"diff\">\n-        \$hash = \$hasher->getHashedPassword(\$password);\n"
-                . "+        \$hash = \$this->hash;\n</code></pre>",
+                . "# Install the styleguide\n# Run @typo3 styleguide:generate -c tca@",
             $draft['description'],
         );
         self::assertSame([
@@ -97,7 +96,8 @@ final class IssueReportTest extends TestCase
         self::assertContains('possible-duplicates', array_column($draft['checks'], 'code'));
         self::assertContains('fixed-version-set', array_column($draft['checks'], 'code'));
         self::assertContains('typo3-version-shortened', array_column($draft['checks'], 'code'));
-        self::assertNotContains('bare-diff', array_column($draft['checks'], 'code'), 'a diff inside <pre> is no finding');
+        self::assertNotContains('beyond-the-problem', array_column($draft['checks'], 'code'));
+        self::assertNotContains('missing-steps', array_column($draft['checks'], 'code'));
     }
 
     #[Test]
@@ -116,6 +116,68 @@ final class IssueReportTest extends TestCase
         }
         self::assertSame('Tags', $draft['form'][2]['field']);
         self::assertSame('dev-companion', $draft['form'][2]['value'], 'a draft without tags still has its own');
+    }
+
+    #[Decision('D-GUI-048')]
+    #[Test]
+    public function theDescriptionTakesTheProblemAndTheSteps(): void
+    {
+        $properties = IssueReportGuide::inputSchema()['properties'];
+
+        self::assertArrayHasKey('problem', $properties);
+        self::assertArrayHasKey('stepsToReproduce', $properties);
+        self::assertArrayNotHasKey('cause', $properties);
+        self::assertArrayNotHasKey('suggestedFix', $properties);
+        self::assertStringContainsString('why something has to change, never how', IssueReportGuide::description());
+    }
+
+    #[Decision('D-GUI-048')]
+    #[Test]
+    #[DataProvider('aDescriptionAndWhetherItGoesBeyondTheProblem')]
+    public function aDescriptionThatGoesBeyondTheProblemIsACheck(string $description, bool $beyond): void
+    {
+        $this->tracker();
+
+        $checks = array_column(Registry::call('typo3_issue_report_guide', [
+            'subject' => 'Something',
+            'description' => $description,
+            'typo3Version' => '14',
+        ])->data['checks'], 'level', 'code');
+
+        self::assertSame($beyond ? 'error' : null, $checks['beyond-the-problem'] ?? null);
+    }
+
+    /** @return array<string, array{string, bool}> */
+    public static function aDescriptionAndWhetherItGoesBeyondTheProblem(): array
+    {
+        return [
+            'a suggested fix' => ["h2. Problem\n\nIt breaks.\n\nh2. Suggested fix\n\nCast it.", true],
+            'a solution in bold' => ["It breaks.\n\n*Proposed solution:* cast it.", true],
+            'the implementation of a task' => ["h2. Intention\n\nEditors lose work.\n\nh2. Implementation\n\nAdd a class.", true],
+            'the intention of a task' => ["h2. Intention\n\nEditors lose work when the session ends.", false],
+            'a cause' => ["It breaks.\n\nh3. Root cause\n\nFoo::bar() returns null.", true],
+            'a diff' => ["It breaks.\n\n<pre><code class=\"diff\">\n-a\n+b\n</code></pre>", true],
+            'the problem and its steps' => ["h2. Problem\n\nIt breaks.\n\nh2. Steps to reproduce\n\n# Open it", false],
+            'the words in a sentence' => ["The fix for #100 broke this.\nCause and effect swap places.", false],
+            'a cause in a stack trace' => ["It breaks.\n\n<pre>\nCause: timeout\n</pre>", false],
+        ];
+    }
+
+    #[Decision('D-GUI-048')]
+    #[Test]
+    public function aBugWithoutStepsIsACheck(): void
+    {
+        $this->tracker();
+
+        $codes = static fn(string $tracker): array => array_column(Registry::call('typo3_issue_report_guide', [
+            'subject' => 'Something',
+            'tracker' => $tracker,
+            'problem' => 'It breaks.',
+            'typo3Version' => '14',
+        ])->data['checks'], 'code');
+
+        self::assertContains('missing-steps', $codes('Bug'));
+        self::assertNotContains('missing-steps', $codes('Feature'));
     }
 
     /**

@@ -11,15 +11,16 @@ link that opens the tracker's new-issue form with every field filled in. The
 fields are tracker, subject, description, TYPO3 Version, PHP Version, category,
 priority, target version, complexity, Is Regression, tags and parent task.
 Submitting stays yours: the form needs an account, and this tool files nothing.
-Pass the description as Textile, or as its parts: problem, stepsToReproduce,
-cause and suggestedFix. The draft writes the parts in the order the core's own
-reports use. The checks name what the tracker would render wrong and a Bug
-without its TYPO3 Version. They also name a category or target version the
-project does not have. The same call searches the tracker for issues that match
-searchFor, the subject by default, and lists them as possible duplicates. Every
-draft has the tag dev-companion. typo3_forge_lookup reads issues that already
-exist, and settles a negative this search leaves open. Answers from: knowledge,
-network.
+Pass the description as Textile, or as its parts: problem and stepsToReproduce.
+An issue says why something has to change, never how: the problem and its steps
+for a Bug, the intention for every other tracker. It never proposes a solution,
+so leave out the cause, the fix, the implementation and any diff. The checks
+name those, what the tracker would render wrong, and a Bug without its steps or
+its TYPO3 Version. They also name a category or target version the project does
+not have. The same call searches the tracker for issues that match searchFor,
+the subject by default, and lists them as possible duplicates. Every draft has
+the tag dev-companion. typo3_forge_lookup reads issues that already exist, and
+settles a negative this search leaves open. Answers from: knowledge, network.
 
 .. facts::
 
@@ -34,26 +35,25 @@ Takes
 
 .. code-block:: yaml
 
-    # The title. Name the subsystem and what it does wrong; a triage reads this line
-    # instead of the report.
+    # The title. Name the subsystem and what it does wrong, or the intention of a
+    # task, not how to change it; a triage reads this line instead of the report.
     subject: string
     # One of: Bug, Feature, Task, Story, Epic. Bug for something broken. The core
     # project offers these five and no other.
     tracker: string  # optional
-    # The whole description as Textile. Left out, the draft composes it from
-    # problem, stepsToReproduce, cause and suggestedFix.
+    # The whole description as Textile: the problem and the steps to reproduce it
+    # for a Bug, the intention for every other tracker. Why, never how: no cause and
+    # no solution. Left out, the draft composes it from problem and
+    # stepsToReproduce.
     description: string  # optional
     # The symptom, in the words it showed in: an exception message, a wrong value, a
-    # rendering that differs from the expected one. Textile.
+    # rendering that differs from the expected one. For every other tracker, the
+    # intention: what is missing or in the way today, and why that matters. Why,
+    # never how: no cause and no solution. Textile.
     problem: string  # optional
     # One step per entry, from a state somebody else can reach. The draft writes
-    # them as an ordered list.
+    # them as an ordered list. A Bug needs them.
     stepsToReproduce: [string]  # optional
-    # The class and method the defect is in, and what it does wrong. Textile.
-    cause: string  # optional
-    # A diff. The draft wraps it in <pre><code class="diff"> so the tracker keeps
-    # the removed lines.
-    suggestedFix: string  # optional
     # The TYPO3 major you saw it on, such as 14. A full release number is cut to its
     # major. A Bug does not go without it.
     typo3Version: string  # optional

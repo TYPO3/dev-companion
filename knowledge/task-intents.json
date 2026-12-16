@@ -446,8 +446,9 @@
     ],
     "rulesQuery": "",
     "checklist": [
+      "Say why something has to change, never how. A Bug describes the problem and the steps that reproduce it, and every other tracker the intention. Never propose a solution: leave out the cause, the fix, the implementation and any diff, also where you know them.",
       "File it on the TYPO3 Core project at forge.typo3.org under tracker Bug, and fill TYPO3 Version with the major it was seen on. That is the one field a Bug report must have; PHP Version, Complexity, Is Regression, Sprint Focus and Tags are optional and most reports leave them empty.",
-      "The description renders Textile and not Markdown: h2. for a heading, # and * for the two kinds of list, @Foo::bar()@ for an identifier, and <pre><code class=\"php\"> for a block. Three backticks render as three backticks, and a diff pasted as plain text is read as markup and rewritten.",
+      "The description renders Textile and not Markdown: h2. for a heading, # and * for the two kinds of list, @Foo::bar()@ for an identifier, and <pre><code class=\"php\"> for a block. Three backticks render as three backticks, and lines that start with + and - are read as markup and rewritten outside <pre>.",
       "Take the Category value from the project's own list rather than from memory. It is administered on the tracker and a name recalled from another project is a field nobody can file under.",
       "Leave Target version empty. It says which release a fix is scheduled for, which is settled when somebody takes the fix on and not when the defect is described."
     ],

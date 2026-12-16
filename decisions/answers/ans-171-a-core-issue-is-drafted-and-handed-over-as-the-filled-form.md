@@ -41,10 +41,10 @@ tag `dev-companion`.
 - `guide`, because the answer is a composed draft that always exists, as
   `typo3_commit_message_guide` is. It names `typo3_forge_lookup` and that tool
   names it back.
-- The description comes as Textile or as its four parts in the order of the
-  reporting page. The checks are the page's markup traps, the Bug's one required
-  field, and a category or target version the project does not have. A value the
-  project does not have stays out of the form.
+- The description comes as Textile or as its parts in the order of the reporting
+  page. `D-GUI-048` says which parts. The checks are the page's markup traps,
+  the Bug's one required field, and a category or target version the project
+  does not have. A value the project does not have stays out of the form.
 - The duplicate search runs in the same call, because the reporting page needed
   it first anyway. An empty search is not a negative, and the answer says so.
 - Where the login link would pass 7900 characters, the link fills everything but

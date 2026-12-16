@@ -1,6 +1,6 @@
 ---
 description: >-
-  What a new issue on the TYPO3 Core project contains: how you establish that nobody has filed it yet, the trackers it goes under, the fields of a Bug and the one it does not go without, where the area comes from, who sets the target version, and the Textile the description renders as.
+  What a new issue on the TYPO3 Core project contains: how you establish that nobody has filed it yet, the trackers it goes under, the fields of a Bug and the one it does not go without, where the area comes from, who sets the target version, the Textile the description renders as, and why it states the problem or the intention and proposes no solution.
 whenToUse: >-
   When you write the title and the description of a core bug report, or fill in the new-issue form on forge.typo3.org — the report a patch's Resolves: trailer points at included.
 hints: []
@@ -53,7 +53,8 @@ search by day still finds those issues, and a search by area misses them.
   `Task`, `Story` and `Epic` and nothing else. So a tracker Redmine has
   elsewhere is not one this project takes.
 - **Subject** — the title, and the line a triage reads instead of the report.
-  Name the subsystem and what it does wrong.
+  Name the subsystem and what it does wrong, or the intention of a task. Leave
+  out how to change it.
 - **Description** — the report itself, which Redmine renders as Textile. The
   section below is the syntax, and the one after it the shape.
 - **TYPO3 Version** — the major the report is against, on its own rather than as
@@ -112,8 +113,8 @@ you.
 - Ordered list: `#` and a space, one per line. Unordered: `*` and a space.
 - Inline code: `@Foo::bar()@`. A backtick renders as a backtick.
 - Code block: `<pre><code class="php">` … `</code></pre>`, and the class selects
-  the syntax highlight. `class="diff"` colours a diff. `<pre>` on its own keeps
-  the format and adds no highlight.
+  the syntax highlight. `<pre>` on its own keeps the format and adds no
+  highlight.
 - Bold: `*word*`. Quote: `bq.` or `>` at the start of the line.
 
 Nothing inside `<pre>` needs an escape. A placeholder written as `<type>`
@@ -125,9 +126,9 @@ into the filed report:
 
 - **A Markdown fence is not a fence.** Three backticks render as three
   backticks, in a paragraph that has lost the block's indentation with it.
-- **Redmine reads a diff pasted as text as markup.** A leading `+` and `-`
-  around the lines between them become an insertion span. The removed lines
-  disappear into it. Wrap a diff in `<pre><code class="diff">`.
+- **Redmine reads lines that start with `+` and `-` as markup.** They become an
+  insertion span, and the `-` lines disappear into it. Wrap output that has such
+  lines in `<pre>`.
 - **The auto-linker eats a placeholder inside a URL.** `https://<domain>/route`
   becomes a link whose text is doubly escaped. Put the URL in `@…@` where it
   contains a placeholder.
@@ -138,12 +139,23 @@ not what `#` produces.
 
 ## What the Description Says
 
+**An issue says why something has to change, never how. It never proposes a
+solution.** That is true for every tracker:
+
+- A `Bug` describes the problem and how to reproduce it.
+- Every other tracker, `Task` included, describes the intention. That is what is
+  missing or in the way today, and why it matters.
+
+Leave out the cause, the fix, the implementation and any diff, also where you
+know them. The patch contains the solution, and its review decides on it.
+
 Somebody who decides whether to reproduce a core report reads it. So you write
 it in the order that decision goes. The core's own reports use these headings,
 as `h2.` or `h3.`:
 
-- **Problem** — the symptom, in the words it showed in. An exception message, a
-  wrong value, a rendering that differs from the expected one.
+- **Problem** — the symptom, in the words it showed in, or the intention of a
+  task. An exception message, a wrong value, a rendering that differs from the
+  expected one.
 - **Steps to reproduce** — an ordered list from a state somebody else can reach.
   A step that names a fixture only you have is where a report stalls. A backend
   URL somebody types in opens only a module, or a route whose `Routes.php` entry
@@ -151,9 +163,6 @@ as `h2.` or `h3.`:
   backend renders, so the step names the link to click. A functional test that
   calls the controller action skips that token check. So a test that fails on
   the defect does not prove the step.
-- **Cause** — the class and method the defect is in, and what it does wrong.
-  Optional, and it turns a report into a patch somebody can write.
-- **Suggested fix** — a diff, where the cause section named one.
 
 The description is what the reporter saw. What people decide about the report
 goes into its comments afterwards and never back into this field.

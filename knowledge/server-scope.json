@@ -127,7 +127,7 @@
     },
     {
       "topic": "What a new core issue contains: the fields of a Bug, where the area comes from, who sets the target version, and the markup the description renders as",
-      "depth": "Curated prose for writing a report: the trackers, the fields of a Bug, the order a report is written in, and the Textile markup the description renders as. typo3_issue_report_guide drafts and checks the issue and opens the filled-in form. Filing it needs an account and stays the caller's.",
+      "depth": "Curated prose for writing a report: the trackers, the fields of a Bug, why a description states the problem or the intention and never the solution, and the Textile markup it renders as. typo3_issue_report_guide drafts and checks the issue and opens the filled-in form. Filing it needs an account and stays the caller's.",
       "tools": [
         "typo3_issue_report_guide",
         "typo3_rule_lookup",

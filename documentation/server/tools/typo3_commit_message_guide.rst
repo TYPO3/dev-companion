@@ -9,25 +9,27 @@ Draft and check a TYPO3 commit message. A person who wants to know what the
 commit did reads the message. So write it in plain English and only as long as
 that answer needs; the diff has the detail. Every message has a body of one or
 two sentences: the decision behind the change, and what matters that the diff
-does not show. Either assemble one from parts (keyword plus summary) or pass a
-message you have to check and correct it. The returned draft is ready to commit.
-Its body wraps at 72 characters, and at 71 for workflow="core". That is one
-under the hook, because the core's own AGENTS.md says no line may reach 72. The
-checks name every run of lines the wrap joined and every line it could not bring
-under the width. Defaults to a repository of your own. There the subject and
-body conventions apply, and nothing demands a Forge issue, a Releases: trailer
-or a changelog. The draft still writes the issues you pass as Resolves: and
-Related: trailers there. That is the form a TYPO3 repository on GitHub links a
-commit to what it closes by. Pass workflow="core" for a patch against the TYPO3
-core, which requires the Forge issue and the Releases: trailer. Where the call
-passes none, the answer names the branches for that trailer. That is the lines
-that take a patch today, and the ones a change of this shape goes to. A change
-still in work says so with workInProgress or with [WIP] in its own subject. The
-Forge issue is no error there, since the merge is what requires the trailer. A
-core body that counts what the change touched, so many files or so many
-spellings, gets a check that says so. The core's own bodies do not count. So
-does a core body that names a file path or a fully qualified class name. So does
-a body with one list item that is a sentence. Answers from: knowledge.
+does not show. A message has to stay true: after every change to the commit,
+read it against the new diff, correct it and check it here again. Either
+assemble one from parts (keyword plus summary) or pass a message you have to
+check and correct it. The returned draft is ready to commit. Its body wraps at
+72 characters, and at 71 for workflow="core". That is one under the hook,
+because the core's own AGENTS.md says no line may reach 72. The checks name
+every run of lines the wrap joined and every line it could not bring under the
+width. Defaults to a repository of your own. There the subject and body
+conventions apply, and nothing demands a Forge issue, a Releases: trailer or a
+changelog. The draft still writes the issues you pass as Resolves: and Related:
+trailers there. That is the form a TYPO3 repository on GitHub links a commit to
+what it closes by. Pass workflow="core" for a patch against the TYPO3 core,
+which requires the Forge issue and the Releases: trailer. Where the call passes
+none, the answer names the branches for that trailer. That is the lines that
+take a patch today, and the ones a change of this shape goes to. A change still
+in work says so with workInProgress or with [WIP] in its own subject. The Forge
+issue is no error there, since the merge is what requires the trailer. A core
+body that counts what the change touched, so many files or so many spellings,
+gets a check that says so. The core's own bodies do not count. So does a core
+body that names a file path or a fully qualified class name. So does a body with
+one list item that is a sentence. Answers from: knowledge.
 
 .. facts::
 
@@ -109,6 +111,9 @@ Answers with
 
     # The commit message, ready to use.
     message: string
+    # What the caller does with message: read it against the final diff, and again
+    # after every change to the commit.
+    messageOwed: string
     checks:
       - # One of: error, warning, info.
         level: string
@@ -175,6 +180,8 @@ Called with:
             Checks:
             - INFO: No commit message readiness issues found by the local checks.
 
+            This tool never sees the diff, so it cannot say whether the message is true. Read each statement of the message against the final diff before you commit. After every later change to the commit, do that again, correct what is no longer true, and pass the message to this tool again.
+
             Checked without the core workflow: keyword, 52/72 limits and wrapping apply, no Forge issue and no Releases: trailer are demanded, and the Resolves: and Related: lines name the issues this call passed. workflow="core" for a patch against the TYPO3 core.
 
             typo3_task_guide — with the paths this commit touches. This commit is one step of work in your own repository, and the brief names the core conventions that transfer to it and the hints for those paths.
@@ -185,6 +192,7 @@ Called with:
 
             {
                 "message": "[BUGFIX] Show hidden records in the import preview\n\nThe preview reads the records the import writes, hidden ones included.\n\nResolves: #106123",
+                "messageOwed": "This tool never sees the diff, so it cannot say whether the message is true. Read each statement of the message against the final diff before you commit. After every later change to the commit, do that again, correct what is no longer true, and pass the message to this tool again.",
                 "checks": [
                     {
                         "level": "info",
@@ -232,6 +240,8 @@ Called with:
             Checks:
             - INFO: No commit message readiness issues found by the local checks.
 
+            This tool never sees the diff, so it cannot say whether the message is true. Read each statement of the message against the final diff before you commit. After every later change to the commit, do that again, correct what is no longer true, and pass the message to this tool again.
+
             Checked without the core workflow: keyword, 52/72 limits and wrapping apply, no Forge issue and no Releases: trailer are demanded, and the Resolves: and Related: lines name the issues this call passed. workflow="core" for a patch against the TYPO3 core.
 
             typo3_task_guide — with the paths this commit touches. This commit is one step of work in your own repository, and the brief names the core conventions that transfer to it and the hints for those paths.
@@ -242,6 +252,7 @@ Called with:
 
             {
                 "message": "[TASK] Do a thing\n\nBody.\n\nResolves: #1\nReleases: main",
+                "messageOwed": "This tool never sees the diff, so it cannot say whether the message is true. Read each statement of the message against the final diff before you commit. After every later change to the commit, do that again, correct what is no longer true, and pass the message to this tool again.",
                 "checks": [
                     {
                         "level": "info",

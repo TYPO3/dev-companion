@@ -11,6 +11,7 @@ use TYPO3\DevCompanion\Knowledge\CommitMessage;
 use TYPO3\DevCompanion\Knowledge\ReleaseLines;
 use TYPO3\DevCompanion\Tests\Support\Decision;
 use TYPO3\DevCompanion\Tests\Support\Requirement;
+use TYPO3\DevCompanion\Tool\Registry;
 
 final class CommitMessageTest extends TestCase
 {
@@ -680,6 +681,24 @@ final class CommitMessageTest extends TestCase
         $result = CommitMessage::create($parsed['input']);
 
         self::assertStringEndsWith("Releases: main\nChange-Id: I1234", $result['message']);
+    }
+
+    /** The call cannot see the diff, so it says what the caller checks — `D-GUI-049`. */
+    #[Decision('D-GUI-049')]
+    #[Test]
+    #[DataProvider('workflows')]
+    public function everyAnswerSaysToReadTheMessageAgainstTheDiffAgain(string $workflow): void
+    {
+        foreach ([
+            ['keyword' => 'TASK', 'summary' => 'Sort the list'],
+            ['message' => "[TASK] Sort the list\n\nEditors look for a name."],
+        ] as $args) {
+            $answer = Registry::call('typo3_commit_message_guide', $args + ['workflow' => $workflow]);
+
+            self::assertStringContainsString('against the final diff', $answer->data['messageOwed']);
+            self::assertStringContainsString('After every later change', $answer->data['messageOwed']);
+            self::assertStringContainsString($answer->data['messageOwed'], $answer->text);
+        }
     }
 
     #[Test]

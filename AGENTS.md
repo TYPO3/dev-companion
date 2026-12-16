@@ -710,6 +710,10 @@ shows the detail, so the message does not have to.
 - The prose rule applies here too: one point per sentence. A subject nobody
   understands without the diff open is too short. Nothing measures a commit
   message, so you check all of it by a reread before `git commit`.
+- **The message stays true to the commit.** After every change to a commit,
+  reread its message against the whole new diff and correct what is no longer
+  true. An amend, a rebase, a cherry-pick and a resolved conflict are such
+  changes — `D-GUI-049`.
 - **Clear the first section of `bin/cli prose:check`** before a commit that adds
   prose. It names each new sentence the prose rules replace.
 - **No trailer names the tool or the session that wrote the commit.** Not

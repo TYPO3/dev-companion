@@ -506,6 +506,7 @@
     "rulesQuery": "gerrit push patch set",
     "checklist": [
       "One patch is one commit: improve it by amending, never by adding a second commit.",
+      "After every change to the commit, read its message against the whole new diff and correct what is no longer true. Do it before each push: an amend keeps the old message.",
       "Push with git push origin HEAD:refs/for/<branch> and keep the Change-Id line untouched."
     ],
     "checks": [

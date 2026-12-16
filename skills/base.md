@@ -372,6 +372,10 @@ To check a reproduction step, do the step itself. A test that calls the
 controller skips the route, the token and the form. To check a count, count the
 list beside it.
 
+**A commit message has to stay true.** After every change to a commit, read its
+message against the whole new diff. Correct what is no longer true. Do this
+also after an amend, a rebase or a resolved conflict.
+
 **"Are you sure" asks for the evidence, not for a yes.** List each statement
 with its evidence or with "not checked". Then check the unchecked ones before
 the user acts on them.

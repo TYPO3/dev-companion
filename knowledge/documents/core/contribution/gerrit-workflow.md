@@ -248,6 +248,9 @@ git push origin HEAD:refs/for/main
 - Keep the `Change-Id:` line as it is. It links the new patch set to the
   existing review. A changed or removed `Change-Id` opens an unrelated second
   change.
+- Read the commit message against the new diff before you push, and correct what
+  is no longer true. An amend with `--no-edit` keeps the old message, and
+  nothing checks that it still describes the patch.
 - Gerrit never overwrites an earlier patch set. Reviewers can diff between them,
   so an amend is safe.
 - Before you amend, fetch the current patch set when it is not already the local

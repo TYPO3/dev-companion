@@ -427,6 +427,10 @@ A patch that came back is the same change, not a new one. Fetch the patch set
 that exists and amend it. Keep the `Change-Id` that links it to its review. The
 Gerrit workflow page says how to do each of these.
 
+**Bring the commit message up to date with every amend.** Read it against the
+whole new diff, and correct what is no longer true. Then pass it to
+`typo3_commit_message_guide` with `workflow="core"`, before the push.
+
 **Answer every review comment.** Address it in the patch or answer it in the
 review. Never ignore one, because an unanswered comment keeps a change unmerged.
 The answer is a reply in the comment's own thread, and the reply decides whether

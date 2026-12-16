@@ -1148,8 +1148,8 @@ final class ScopeTest extends TestCase
      * ordering — the installation is the weakest evidence there is, and the
      * text says nothing about where this patch goes.
      *
-     * What keeps it small is that nothing is withheld. Both Gerrit steps arrive
-     * whole, each with a condition the contributor answers with no lookup. So
+     * What keeps it small is that nothing is withheld. All three Gerrit steps
+     * arrive whole, each with a condition the contributor answers with no lookup. So
      * the cost is a prefix rather than a lookup.
      */
     #[Requirement('R-SCO-003')]
@@ -1171,13 +1171,14 @@ final class ScopeTest extends TestCase
         // The core's own checklist is still stated as fact around it.
         self::assertContains('Confirm the target TYPO3 core branch and issue context.', $result->data['checklist']);
 
-        // The two steps that turn on where the patch goes get a prefix, not a
+        // The three steps that turn on where the patch goes get a prefix, not a
         // drop: the rule stays readable without a second question.
         $conditional = array_values(array_filter(
             $result->data['checklist'],
             static fn(string $entry): bool => str_starts_with($entry, 'If the patch goes to the TYPO3 core itself:'),
         ));
-        self::assertCount(2, $conditional);
+        self::assertCount(3, $conditional);
+        self::assertStringContainsString('read its message against the whole new diff', implode("\n", $conditional));
         self::assertStringContainsString('refs/for/', implode("\n", $conditional));
         self::assertStringContainsString('Change-Id', implode("\n", $conditional));
     }

@@ -23,6 +23,25 @@ Guide.
 - The diff shows the detail, so the message does not repeat it. Nothing here
   asks for a full account of the change.
 
+## Keep It Current
+
+**The message describes the commit as it is now.** An amend, a fixup, a resolved
+conflict or a backport can make a sentence of it false.
+
+After each change, and before each push:
+
+1. Read the whole message against the whole diff of the commit, not against the
+   last change alone.
+2. Check the subject, each sentence of the body and each trailer. Does the diff
+   still do what the sentence says?
+3. Correct what is no longer true. Add a decision the change brought. Remove
+   what the commit no longer does.
+4. Pass the corrected message to `typo3_commit_message_guide` with
+   `workflow="core"`.
+
+Describe the result and not its history. "Address review comments" belongs in
+the review and not in the message. The `Change-Id:` line stays as it is.
+
 ## Summary Line
 
 - Start with one of `[BUGFIX]`, `[FEATURE]`, `[TASK]`, or `[DOCS]`.

@@ -105,7 +105,8 @@ Impact: {who notices the change, and how: editors, integrators, extension author
 
 | Surface                        | Status                                     | Backed by        |
 |--------------------------------|--------------------------------------------|------------------|
-| Public API                     | assessed, unassessed or not applicable     | {what you read}  |
+| Gain                           | assessed, unassessed or not applicable     | {what you read}  |
+| Public API                     |                                            |                  |
 | Behaviour                      |                                            |                  |
 | Compatibility                  |                                            |                  |
 | Tests                          |                                            |                  |

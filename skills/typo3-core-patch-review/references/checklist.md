@@ -15,6 +15,14 @@ can check it. Where you did not read a surface, mark it unassessed.
 
 ## Review surfaces
 
+- **Gain.** What the patch improves noticeably, or how it moves the architecture
+  forward. `typo3_rule_lookup` with `documentId="core/contribution/rules"`,
+  section "Whether to Make the Patch", says what counts as either. Read the
+  issue and the chain before you answer, because a later change can be the gain.
+
+  Where the patch has neither, report that as a finding, **Sent back in
+  review**. It asks the author to name the gain or to abandon the change.
+  Correct code does not answer this surface.
 - **Public API.** What the diff removes, renames, or changes the signature of,
   and what the contribution rules require for each of those. A read of the new
   code does not show this surface. So enumerate it from the diff's deletions,

@@ -13,6 +13,21 @@ Keep it practical, versioned, and conservative. Prefer links to the official
 TYPO3 documentation when a rule depends on a specific branch or a current
 policy.
 
+## Whether to Make the Patch
+
+- Consider no patch where the change neither improves something noticeably nor
+  moves the architecture forward. Each patch costs a review, the test runs and a
+  rebase of every open patch on the same lines.
+- An improvement is noticeable where you can name who notices it and what they
+  notice. That is an editor, an integrator, an extension author or a core
+  developer. A fixed defect, a measured speed gain and a test for an uncovered
+  behavior are examples.
+- A patch moves the architecture forward where it removes a dependency, a
+  duplicate or an obsolete concept. It also does so where it prepares a later
+  change that you can name.
+- The same behavior in another notation is neither. "Cleaner" and "more modern"
+  name no gain on their own.
+
 ## Contribution Flow
 
 - Work against the TYPO3 core repository and target the intended active branch.

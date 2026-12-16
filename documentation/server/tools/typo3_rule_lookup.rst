@@ -281,7 +281,7 @@ Called with:
             Each excerpt above is one section of a longer document, and each page below lists the `##` headings that are not above. Where the task is the whole procedure rather than the fact you searched for, read the page — typo3_rule_lookup with documentId, which needs no resource list:
             - core/contribution/commit-messages — TYPO3 Core Commit Message Rules: 12 of its 16 headings are not above — Who Reads It, Keep It Current, Summary Line, Work in Progress, Body, The Longest Line The Hook Accepts, Relationships, Release Targets, The Trailers A Core Commit Has, What The Commit Hook Writes, Service Constructors, Protected Members.
             - core/contribution/changelog — The Changelog Entry a Core Patch Needs: 5 of its 6 headings are not above — Which Change Needs a Changelog File, Where a Changelog File Goes, What a Changelog File Is Called, What a Changelog File Contains, What Checks a Changelog File.
-            - core/contribution/rules — TYPO3 Core Contribution Rules: 4 of its 5 headings are not above — Contribution Flow, Code Style, Testing, Documentation.
+            - core/contribution/rules — TYPO3 Core Contribution Rules: 5 of its 6 headings are not above — Whether to Make the Patch, Contribution Flow, Code Style, Testing, Documentation.
 
             The hints also cover this — call typo3_hint_lookup with the id:
             - documentation-changelog — Documentation and Changelog
@@ -416,7 +416,7 @@ Called with:
             - TYPO3 Gerrit Workflow: One-Time Setup, Where This Checkout Pushes, Fetch a Change Into This Checkout, Apply a Change to Current Code, Push a Patch for Review, Push a Private or Work in Progress Change, Pushing From a Git Worktree, Update an Existing Patch, Answer a Review Comment, Open a Patch Set on Somebody Else's Change, The Forge Issue a Change Hangs Off, Release Branches and Backports, A Backport Conflict in a Test File
             - Rebasing a Stale Patch: 1. What Main Landed on These Paths, 2. Whether a Fix Survived the Rewrite, 3. Removed Members That Still Have Callers, 4. The Suites That Cover What It Rewrote, The Committed JavaScript
             - Filing a TYPO3 Core Bug Report: Whether Somebody Has Already Reported It, What a Report Contains, The Area, The Target Version, The Markup, What the Description Says
-            - TYPO3 Core Contribution Rules: Contribution Flow, Code Style, Testing, Documentation, Review Readiness
+            - TYPO3 Core Contribution Rules: Whether to Make the Patch, Contribution Flow, Code Style, Testing, Documentation, Review Readiness
             - TYPO3 Contribution Sources: Core Contribution Guide, Local Policy
             - Exercising Asset Publishing in a Functional Test: The Symlink Publisher Is Active, and Not Because of the Context, Publishing Does Nothing for a Package Inside the Public Path, A Regular File at the Target Is What Fails, What the Test Instance Pins
             - Proving What a Rendering Change Renders: The Probe, Putting the Snippet Into TypoScript, Reading What It Rendered, Saying Which Part of the Response Changed, Printing What a Service Contains Mid-Request, Why the userFunc Has an Attribute, Where lib.parseFunc_RTE Comes From, Running It, Removing the Probe
@@ -636,6 +636,7 @@ Called with:
                         "id": "core/contribution/rules",
                         "title": "TYPO3 Core Contribution Rules",
                         "topics": [
+                            "Whether to Make the Patch",
                             "Contribution Flow",
                             "Code Style",
                             "Testing",

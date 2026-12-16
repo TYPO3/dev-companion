@@ -2716,6 +2716,35 @@ final class SkillTest extends TestCase
         self::assertStringContainsString('a change that has to announce itself, or a breaking one', $skill);
     }
 
+    /** The rule has one place, and both skills ask for the gain where it still decides something. */
+    #[Requirement('R-SKL-032')]
+    #[Decision('D-SKL-125')]
+    #[Test]
+    public function aCorePatchNamesItsGainBeforeItsCode(): void
+    {
+        $rules = self::flat(Documents::read('core/contribution/rules'));
+        self::assertStringContainsString('## Whether to Make the Patch', $rules);
+        self::assertStringContainsString(
+            'Consider no patch where the change neither improves something noticeably nor moves the architecture forward.',
+            $rules,
+        );
+
+        $section = 'section "Whether to Make the Patch"';
+        $skill = self::flat((string) file_get_contents(
+            Paths::root() . '/skills/typo3-core-patch-development/SKILL.md',
+        ));
+        self::assertStringContainsString($section, $skill);
+        self::assertStringContainsString('recommend not to make it. The user decides.', $skill);
+        self::assertLessThan(strpos($skill, '## Make the change'), strpos($skill, $section));
+
+        $checklist = self::flat((string) file_get_contents(
+            Paths::root() . '/skills/typo3-core-patch-review/references/checklist.md',
+        ));
+        self::assertStringContainsString('- **Gain.**', $checklist);
+        self::assertStringContainsString($section, $checklist);
+        self::assertStringContainsString('name the gain or to abandon the change', $checklist);
+    }
+
     /**
      * The scope half of the same assessment. `R-SKL-016` has the notes read for
      * the status, the relations and the maintainer's reason. The list of what

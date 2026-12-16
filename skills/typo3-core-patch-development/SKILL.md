@@ -22,7 +22,8 @@ them here goes out of date in somebody else's checkout, and nothing reports it.
 1. Establish the issue: what it reports, what it asks for, and whether somebody
    already fixed it. Where the task names a change under review, start from the
    change instead.
-2. Decide what kind of change this is and how far it reaches.
+2. Decide what kind of change this is, how far it reaches and whether it is
+   worth a patch.
 3. Stop where the finding is a vulnerability.
 4. Make the change.
 5. Verify it with the project's own commands.
@@ -198,6 +199,16 @@ declaration of a public or protected member: a parameter, a type, a visibility
 or `final`. Call `typo3_hint_lookup` for the id `public-api-surface` before you
 write it. The answer decides the target branch. A fix for a maintained release
 line must know it first.
+
+**Then decide whether the change is worth a patch at all.** Write one sentence
+that names the gain. It says who notices the improvement and what they notice,
+or how the patch moves the architecture forward. `typo3_rule_lookup` with
+`documentId="core/contribution/rules"`, section "Whether to Make the Patch",
+says what counts as either.
+
+Where you can write neither, stop before the code. Tell the user what the patch
+would change and what it would cost, and recommend not to make it. The user
+decides. An open issue is not a gain on its own, and neither is a finished diff.
 
 ## Where the finding is a vulnerability
 

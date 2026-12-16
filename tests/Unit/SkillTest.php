@@ -2716,6 +2716,32 @@ final class SkillTest extends TestCase
         self::assertStringContainsString('a change that has to announce itself, or a breaking one', $skill);
     }
 
+    /** Reports closed with their technical cause for years left the defect in place. */
+    #[Requirement('R-SKL-034')]
+    #[Decision('D-SKL-127')]
+    #[Test]
+    public function aReportIsJudgedFromTheSideOfThePersonItAffects(): void
+    {
+        $page = self::flat(Documents::read('core/contribution/commit-messages'));
+        self::assertStringContainsString('"that was always there, it was only broken"', $page);
+        self::assertStringContainsString('A technical cause explains a defect. It does not make the behavior correct.', $page);
+        self::assertStringContainsString('A thing that was always broken does not become a feature because it works now.', $page);
+        self::assertStringContainsString('Several reports of one problem show that people do not understand the behavior.', $page);
+        // Without the limit, the test turns each wish into a defect.
+        self::assertStringContainsString('An expectation alone is a wish.', $page);
+
+        self::assertStringContainsString(
+            'A technical cause explains a defect and does not excuse it.',
+            self::flat((string) file_get_contents(Paths::root() . '/skills/typo3-core-patch-development/SKILL.md')),
+        );
+
+        $checklist = self::flat((string) file_get_contents(
+            Paths::root() . '/skills/typo3-core-issue-triage/references/checklist.md',
+        ));
+        self::assertStringContainsString('A technical cause is not an intent.', $checklist);
+        self::assertStringContainsString('An earlier closure of the same report is not a source.', $checklist);
+    }
+
     /** The skill called every change without an inconsistency a feature, a repair that needs an endpoint included. */
     #[Requirement('R-SKL-033')]
     #[Decision('D-SKL-126')]

@@ -185,6 +185,10 @@ architecture stays a bugfix. `typo3_rule_lookup` with
 `documentId="core/contribution/commit-messages"`, section "Which Keyword a
 Change Has", settles the cases between them.
 
+Write the judgement from that person's side into the assessment. A technical
+cause explains a defect and does not excuse it. An earlier closure does not
+answer the question either.
+
 Where the thing is plainly broken, that is the argument. Where it is not, look
 for an inconsistency.
 

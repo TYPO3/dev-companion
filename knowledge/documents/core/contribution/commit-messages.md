@@ -68,6 +68,30 @@ The size of the diff does not decide it either.
   precedent. It adds an endpoint and a web component, and its trailer names two
   release lines beside `main`.
 
+**Judge it from the side of the person it helps, and write that judgement
+down.** Imagine that you announce the change to them as new. Where they would
+answer "that was always there, it was only broken", it is a `[BUGFIX]`.
+
+- A technical cause explains a defect. It does not make the behavior correct.
+  The person sees a control that fails, and not the reason for it.
+- A thing that was always broken does not become a feature because it works now.
+  How long the defect existed says nothing about the keyword.
+- An issue somebody closed earlier is not a judgement either. Read the reason
+  for the closure, and judge the effect again.
+- Several reports of one problem show that people do not understand the
+  behavior. That is evidence of a defect, also where each report got an
+  explanation.
+- The limit is what the version offers. A control, a documented ability or the
+  same action that works in another place is an offer. An expectation alone is a
+  wish.
+- The keyword is a public statement. A repair announced as a feature tells
+  people that the project did not see the defect.
+
+Keep three questions apart. The effect on the person decides the keyword. The
+size, the risk and the security decide the backport. What an administrator has
+to know decides what the patch documents. A new table or setting is an argument
+for the second and the third question, and not for the first.
+
 The keyword decides which branches the change can reach. A fix under `[FEATURE]`
 reaches `main` alone, and the people with the defect do not get it. A feature
 under `[BUGFIX]` brings new functionality to a release line that takes none.

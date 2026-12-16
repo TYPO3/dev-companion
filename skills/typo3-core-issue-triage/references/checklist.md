@@ -70,6 +70,16 @@ docblock, the test that pins the behaviour, or the changelog entry that
 introduced it. Do not write "works as designed" without a source. Without one,
 it is only your opinion.
 
+Also needs: the judgement from the side of the person who reported it. Say what
+the interface offered them, what they did, and what they got. A technical cause
+is not an intent. "The browser does not allow it" or "the API works like this"
+says why it fails, and not that it should. Where the version offers the action
+and it fails, the verdict is "Still happens".
+
+An earlier closure of the same report is not a source. Several reports of one
+problem show that people do not understand the behavior. That is evidence of a
+defect, also where each report got an explanation. Name them in the verdict.
+
 The need behind the report stays. Say what it would take as a feature, and that
 the argument for a feature is a different one. A bugfix needs an inconsistency
 inside one version. Find the place where the system already does the right

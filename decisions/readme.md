@@ -1080,6 +1080,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 
 - [`D-SKL-125`][D-SKL-125] — A core patch names its gain before its code · 2026-12-16
 - [`D-SKL-126`][D-SKL-126] — The effect of a core change decides its keyword · 2026-12-16
+- [`D-SKL-127`][D-SKL-127] — A technical cause is not a judgement · 2026-12-16
 - [`D-SKL-121`][D-SKL-121] — A skill writes its placeholders in braces · 2026-12-11
 - [`D-SKL-122`][D-SKL-122] — A chain that stops partway keeps the links that applied · 2026-12-11
 - [`D-SKL-116`][D-SKL-116] — A surface the checkout ships nothing for needs no lookup · 2026-12-10
@@ -1197,6 +1198,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 
 [D-SKL-125]: task-skills/skl-125-a-core-patch-names-its-gain-before-its-code.md
 [D-SKL-126]: task-skills/skl-126-the-effect-of-a-core-change-decides-its-keyword.md
+[D-SKL-127]: task-skills/skl-127-a-technical-cause-is-not-a-judgement.md
 [D-SKL-121]: task-skills/skl-121-a-skill-writes-its-placeholders-in-braces.md
 [D-SKL-122]: task-skills/skl-122-a-chain-that-stops-partway-keeps-the-links-that-applied.md
 [D-SKL-116]: task-skills/skl-116-a-surface-the-checkout-ships-nothing-for-needs-no-lookup.md

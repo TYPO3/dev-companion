@@ -175,6 +175,19 @@ on the final diff.
 
 ## Decide what kind of change this is
 
+**Name whom the change helps, and what they can do before and after it.** That
+decides between a bugfix, a feature and a task. Something the version offers
+that did not work is a bugfix. Something the version never offered is a feature.
+The same ability in an easier form is a task.
+
+The means does not decide it. A fix that needs a new endpoint for a clean
+architecture stays a bugfix. `typo3_rule_lookup` with
+`documentId="core/contribution/commit-messages"`, section "Which Keyword a
+Change Has", settles the cases between them.
+
+Where the thing is plainly broken, that is the argument. Where it is not, look
+for an inconsistency.
+
 **The argument for a bugfix is an inconsistency inside one version.** "The
 branch handles the same input one way here and another way there" is a defect a
 reviewer can act on. "This would be better if it also did that" is a wish.
@@ -182,8 +195,8 @@ Agreement with the wish does not make it a bug.
 
 So look for a place where the system already does the right thing. If you find
 one, the wish becomes a bugfix. If you find none, that is also an answer. The
-change is a feature, and step 2 of the issue section already told you what a
-feature must include.
+change is a feature or a task. Step 2 of the issue section already told you what
+each must include.
 
 **Establish the blast radius here, before you start the work.** The blast radius
 is how much behaviour that the suites already test has to change with the patch.

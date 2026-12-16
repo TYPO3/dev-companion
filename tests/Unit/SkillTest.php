@@ -2716,6 +2716,32 @@ final class SkillTest extends TestCase
         self::assertStringContainsString('a change that has to announce itself, or a breaking one', $skill);
     }
 
+    /** The skill called every change without an inconsistency a feature, a repair that needs an endpoint included. */
+    #[Requirement('R-SKL-033')]
+    #[Decision('D-SKL-126')]
+    #[Test]
+    public function aCoreChangeGetsItsKeywordFromWhomItHelps(): void
+    {
+        $page = self::flat(Documents::read('core/contribution/commit-messages'));
+        self::assertStringContainsString('## Which Keyword a Change Has', $page);
+        self::assertStringContainsString('what the change does for the person it helps', $page);
+        self::assertStringContainsString('A control nobody can operate is broken', $page);
+        self::assertStringContainsString(
+            'A new endpoint, class or component that a fix needs is the means, and the change stays a `[BUGFIX]`.',
+            $page,
+        );
+
+        $section = 'section "Which Keyword a Change Has"';
+        $skill = self::flat((string) file_get_contents(
+            Paths::root() . '/skills/typo3-core-patch-development/SKILL.md',
+        ));
+        self::assertStringContainsString($section, $skill);
+        self::assertStringContainsString('The change is a feature or a task', $skill);
+        self::assertStringContainsString($section, self::flat((string) file_get_contents(
+            Paths::root() . '/skills/typo3-core-patch-review/references/checklist.md',
+        )));
+    }
+
     /** The rule has one place, and both skills ask for the gain where it still decides something. */
     #[Requirement('R-SKL-032')]
     #[Decision('D-SKL-125')]

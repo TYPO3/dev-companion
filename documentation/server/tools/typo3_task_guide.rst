@@ -492,7 +492,7 @@ Called with:
               changelog.
 
             Each excerpt above is one section of a longer document, and each page below lists the `##` headings that are not above. Where the task is the whole procedure rather than the fact you searched for, read the page — typo3_rule_lookup with documentId, which needs no resource list:
-            - core/contribution/commit-messages — TYPO3 Core Commit Message Rules: 14 of its 16 headings are not above — Who Reads It, Keep It Current, Summary Line, Work in Progress, Body, The Longest Line The Hook Accepts, Relationships, Release Targets, The Trailers A Core Commit Has, What The Commit Hook Writes, Changed Signatures, Service Constructors, Protected Members, The Changelog Entry a Message Announces.
+            - core/contribution/commit-messages — TYPO3 Core Commit Message Rules: 15 of its 17 headings are not above — Who Reads It, Keep It Current, Which Keyword a Change Has, Summary Line, Work in Progress, Body, The Longest Line The Hook Accepts, Relationships, Release Targets, The Trailers A Core Commit Has, What The Commit Hook Writes, Changed Signatures, Service Constructors, Protected Members, The Changelog Entry a Message Announces.
 
             Relevant TYPO3 core checks — the list to run, whatever this task turns out to be:
             - `CI=true ./Build/Scripts/runTests.sh -s unit`
@@ -881,7 +881,7 @@ Called with:
                         "body": "- A deprecation must not use `[!!!]`.\n- A deprecation may only use `[TASK]` or `[FEATURE]`.\n- A deprecation must have a changelog RST file.\n- A deprecation needs migration guidance and may need extension scanner\n  considerations.\n- All of the above is the author's side. The reader's side works the other way\n  round. It asks what a given version deprecated, and what that means for code\n  that uses it. The Extension Scanner in the Install Tool checks an installation\n  against two directories. Those are the changelog files below\n  `Documentation/Changelog/` of the core package, and the matchers below the\n  install package's `Configuration/ExtensionScanner/Php/`. Both ship with a\n  Composer installation.",
                         "versions": "",
                         "coverage": 1,
-                        "score": 75,
+                        "score": 76,
                         "truncated": false
                     },
                     {

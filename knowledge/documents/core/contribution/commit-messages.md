@@ -42,6 +42,40 @@ After each change, and before each push:
 Describe the result and not its history. "Address review comments" belongs in
 the review and not in the message. The `Change-Id:` line stays as it is.
 
+## Which Keyword a Change Has
+
+The keyword says what the change does for the person it helps. Name that person
+first: an editor, an integrator, an extension author or a core developer. Then
+compare what they can do before the change and after it.
+
+- `[BUGFIX]`: something the version already offers did not work for them, and
+  now it does. A control nobody can operate is broken, also where no error
+  appears.
+- `[FEATURE]`: they can do something the version never offered.
+- `[TASK]`: they can do the same as before. The change makes it easier to use,
+  or it changes the code alone.
+
+What the code needs for that does not decide the keyword. A new endpoint, class
+or component that a fix needs is the means, and the change stays a `[BUGFIX]`.
+The size of the diff does not decide it either.
+
+- A user interface that nobody could operate gets a `[BUGFIX]`. One that worked
+  and is now clearer gets a `[TASK]`. One with a new ability gets a `[FEATURE]`.
+- An addition that extension authors are meant to use is a `[FEATURE]` for them.
+  Mark the means of a fix `@internal`, or put the public API into a change of
+  its own.
+- `[BUGFIX] Offload decorative thumbnail generation in file list` is the
+  precedent. It adds an endpoint and a web component, and its trailer names two
+  release lines beside `main`.
+
+The keyword decides which branches the change can reach. A fix under `[FEATURE]`
+reaches `main` alone, and the people with the defect do not get it. A feature
+under `[BUGFIX]` brings new functionality to a release line that takes none.
+
+The official appendix defines a `[BUGFIX]` as a fix for a bug and a `[FEATURE]`
+as a new feature. It does not settle the cases above. Those are this server's
+reading.
+
 ## Summary Line
 
 - Start with one of `[BUGFIX]`, `[FEATURE]`, `[TASK]`, or `[DOCS]`.

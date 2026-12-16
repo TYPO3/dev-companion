@@ -37,6 +37,7 @@ See [the requirements readme](../readme.md) for how a session writes an entry an
 - [`R-SKL-030`][R-SKL-030] — A review gives a manual test that confirms each finding
 - [`R-SKL-031`][R-SKL-031] — A review opens on a description with its impact
 - [`R-SKL-032`][R-SKL-032] — A core patch without a gain is considered for no patch
+- [`R-SKL-033`][R-SKL-033] — A core change gets its keyword from whom it helps
 
 [R-SKL-001]: skl-001-a-backend-module-task-activates-its-own-guidance.md
 [R-SKL-002]: skl-002-a-testing-task-verifies-the-harness-before-relying-on-it.md
@@ -70,3 +71,4 @@ See [the requirements readme](../readme.md) for how a session writes an entry an
 [R-SKL-030]: skl-030-a-review-gives-a-manual-test-that-confirms-each-finding.md
 [R-SKL-031]: skl-031-a-review-opens-on-a-description-with-its-impact.md
 [R-SKL-032]: skl-032-a-core-patch-without-a-gain-is-considered-for-no-patch.md
+[R-SKL-033]: skl-033-a-core-change-gets-its-keyword-from-whom-it-helps.md

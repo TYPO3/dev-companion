@@ -67,7 +67,10 @@ can check it. Where you did not read a surface, mark it unassessed.
   the repository, report the follow-up change it needs. Do not skip the finding
   because the page is outside.
 - **Commit shape.** Subject, body, issue reference, target branch line, and the
-  markers the change type requires.
+  markers the change type requires. Judge the keyword by what the change does
+  for the person it helps, not by what the diff adds. `typo3_rule_lookup` with
+  `documentId="core/contribution/commit-messages"`, section "Which Keyword a
+  Change Has", says how.
 - **Prose.** The comments, the docblocks, the test names and the commit message,
   read against `any/writing/the-prose-a-patch-carries`. Read them as one text,
   in the order a reviewer meets them. Compare the terms across all of them, the

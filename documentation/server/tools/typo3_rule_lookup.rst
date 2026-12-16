@@ -279,7 +279,7 @@ Called with:
               names is the release whose directory the file goes into.
 
             Each excerpt above is one section of a longer document, and each page below lists the `##` headings that are not above. Where the task is the whole procedure rather than the fact you searched for, read the page — typo3_rule_lookup with documentId, which needs no resource list:
-            - core/contribution/commit-messages — TYPO3 Core Commit Message Rules: 12 of its 16 headings are not above — Who Reads It, Keep It Current, Summary Line, Work in Progress, Body, The Longest Line The Hook Accepts, Relationships, Release Targets, The Trailers A Core Commit Has, What The Commit Hook Writes, Service Constructors, Protected Members.
+            - core/contribution/commit-messages — TYPO3 Core Commit Message Rules: 13 of its 17 headings are not above — Who Reads It, Keep It Current, Which Keyword a Change Has, Summary Line, Work in Progress, Body, The Longest Line The Hook Accepts, Relationships, Release Targets, The Trailers A Core Commit Has, What The Commit Hook Writes, Service Constructors, Protected Members.
             - core/contribution/changelog — The Changelog Entry a Core Patch Needs: 5 of its 6 headings are not above — Which Change Needs a Changelog File, Where a Changelog File Goes, What a Changelog File Is Called, What a Changelog File Contains, What Checks a Changelog File.
             - core/contribution/rules — TYPO3 Core Contribution Rules: 5 of its 6 headings are not above — Whether to Make the Patch, Contribution Flow, Code Style, Testing, Documentation.
 
@@ -411,7 +411,7 @@ Called with:
             - Proving a Rendering Survived a Change: What to Capture, and Why Not the Templates, Capture Twice Before You Edit Anything, What Has to Run Between the Two Captures, Reading the Diff, What It Does Not Prove
             - The Prose a Patch Contains: Say What Is, Name Who Acts, One Thought per Sentence, End on the Object, Name the Place Instead of Pointing at It, Use the Words the Codebase Uses, A Longer Correct Sentence Beats a Short Broken One, Keep the Sentence Short and Plain, One Term for One Thing, Across the Patch, Read the Prose as One Text, One Fact, One Place, Say Why, Length Is a Ceiling, The Check Before You Submit It
             - The Changelog Entry a Core Patch Needs: Which Change Needs a Changelog File, Where a Changelog File Goes, What a Changelog File Is Called, What a Changelog File Contains, What Checks a Changelog File, Reading Changelog Entries Instead of Writing One
-            - TYPO3 Core Commit Message Rules: Who Reads It, Keep It Current, Summary Line, Work in Progress, Body, The Longest Line The Hook Accepts, Relationships, Release Targets, The Trailers A Core Commit Has, What The Commit Hook Writes, Breaking Changes, Changed Signatures, Service Constructors, Protected Members, Deprecations, The Changelog Entry a Message Announces
+            - TYPO3 Core Commit Message Rules: Who Reads It, Keep It Current, Which Keyword a Change Has, Summary Line, Work in Progress, Body, The Longest Line The Hook Accepts, Relationships, Release Targets, The Trailers A Core Commit Has, What The Commit Hook Writes, Breaking Changes, Changed Signatures, Service Constructors, Protected Members, Deprecations, The Changelog Entry a Message Announces
             - The Build Output the Core Commits: Where the Committed Build Output Comes From, Reading a Minified Diff Without a Build, Rebuilding It Where Nothing of Yours Is at Risk, Output No Source Produces Any More, Rebuilding Every Commit of a Chain, A Backport That Conflicts in a Generated File, The Same Module Built on Two Branches
             - TYPO3 Gerrit Workflow: One-Time Setup, Where This Checkout Pushes, Fetch a Change Into This Checkout, Apply a Change to Current Code, Push a Patch for Review, Push a Private or Work in Progress Change, Pushing From a Git Worktree, Update an Existing Patch, Answer a Review Comment, Open a Patch Set on Somebody Else's Change, The Forge Issue a Change Hangs Off, Release Branches and Backports, A Backport Conflict in a Test File
             - Rebasing a Stale Patch: 1. What Main Landed on These Paths, 2. Whether a Fix Survived the Rewrite, 3. Removed Members That Still Have Callers, 4. The Suites That Cover What It Rewrote, The Committed JavaScript
@@ -561,6 +561,7 @@ Called with:
                         "topics": [
                             "Who Reads It",
                             "Keep It Current",
+                            "Which Keyword a Change Has",
                             "Summary Line",
                             "Work in Progress",
                             "Body",

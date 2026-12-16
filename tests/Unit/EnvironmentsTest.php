@@ -502,7 +502,7 @@ final class EnvironmentsTest extends TestCase
             self::assertNotSame(
                 [],
                 array_filter($setup, static fn(string $argument): bool => str_starts_with($argument, $option)),
-                $setup === [] ? '' : $option . ' is left for a person to be asked for',
+                $option . ' is left for a person to be asked for',
             );
         }
     }

@@ -1084,6 +1084,21 @@ final class KnowledgeTest extends TestCase
     }
 
     /**
+     * A suite needs an instance it may overwrite, and the page said nothing
+     * on one — `D-KNW-206`.
+     */
+    #[Decision('D-KNW-206')]
+    #[Test]
+    public function aBrowserSuiteFindsTheInstanceItRunsAgainst(): void
+    {
+        $section = Documents::search('playwright test database instance seed')[0];
+
+        self::assertSame('The instance the suite runs against', $section['heading']);
+        self::assertStringContainsString('In the development checkout, do not run `typo3 setup`.', $section['body']);
+        self::assertStringContainsString('`ddev import-db --database=test --file=<dump>`', $section['body']);
+    }
+
+    /**
      * Three form specs failed first on properties of ext:form, and the
      * Playwright page had nothing on a form — `D-KNW-205`.
      */

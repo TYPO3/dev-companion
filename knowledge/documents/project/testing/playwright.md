@@ -363,6 +363,26 @@ out of `.build/public`, and the console is `.build/bin/typo3`. A spec reaches
 the site over HTTP through `TYPO3_BASE_URL` and calls no console. So neither
 path appears in a Playwright file.
 
+## The instance the suite runs against
+
+A suite needs an instance whose content it knows. CI has no production database.
+The development database contains content nobody may overwrite. So the suite runs
+against a database of its own, filled from a dump the repository commits.
+
+- **In CI, `typo3 setup` builds the instance.** A CI checkout has no
+  `settings.php` to lose. `typo3 setup --no-interaction` reads the connection
+  from the `TYPO3_DB_*` variables. It reads the first administrator from the
+  `TYPO3_SETUP_ADMIN_*` variables. It refuses a database that already has
+  tables.
+- **In the development checkout, do not run `typo3 setup`.** Without `--force`
+  it stops at the existing `settings.php`. With `--force` it deletes that file
+  and writes a new one from the factory configuration. The encryption key and
+  the connection to the development database go with it.
+- **Under DDEV, the test data is a second database.**
+  `ddev import-db --database=test --file=<dump>` creates it and gives the `db`
+  user access. `ddev export-db --database=test --file=<dump>` writes it back
+  after a change to the seed.
+
 ## What you do not commit
 
 `.env.local` is the first entry. `Build/.auth/` contains the session the setup

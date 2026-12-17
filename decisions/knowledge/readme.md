@@ -13,6 +13,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-KNW-203`][D-KNW-203] — An existing fixer rule set that passes stays · 2026-12-17
 - [`D-KNW-204`][D-KNW-204] — A project audit reads the deployment and the proxy · 2026-12-17
 - [`D-KNW-205`][D-KNW-205] — The Playwright page says what an ext:form form renders · 2026-12-17
+- [`D-KNW-206`][D-KNW-206] — The Playwright page says which instance the suite runs against · 2026-12-17
 - [`D-KNW-192`][D-KNW-192] — A protected member of an ordinary core class needs no changelog entry · 2026-12-15
 - [`D-KNW-194`][D-KNW-194] — A service class keeps no state between calls · 2026-12-15
 - [`D-KNW-195`][D-KNW-195] — An interface in the core declares no constructor · 2026-12-15
@@ -208,6 +209,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-KNW-203]: knw-203-an-existing-fixer-rule-set-that-passes-stays.md
 [D-KNW-204]: knw-204-a-project-audit-reads-the-deployment-and-the-proxy.md
 [D-KNW-205]: knw-205-the-playwright-page-says-what-an-ext-form-form-renders.md
+[D-KNW-206]: knw-206-the-playwright-page-says-which-instance-the-suite-runs-against.md
 [D-KNW-192]: knw-192-a-protected-member-of-an-ordinary-core-class-needs-no-changelog-entry.md
 [D-KNW-194]: knw-194-a-service-class-keeps-no-state-between-calls.md
 [D-KNW-195]: knw-195-an-interface-in-the-core-declares-no-constructor.md

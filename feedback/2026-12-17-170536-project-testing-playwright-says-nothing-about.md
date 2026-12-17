@@ -11,7 +11,7 @@ tool: typo3_rule_lookup, typo3-extension-testing
 
 ## Observation
 
-Task: add Playwright coverage to a TYPO3 14.3 project with DDEV and GitHub Actions. The guide and the skill reference cover the runner and the specs, and say to keep test data deterministic. They say nothing on how a project gets a deterministic instance: CI has no production database, and locally the development database holds content nobody may overwrite. This was the largest part of the work. The session found by trial that `typo3 extension:setup` cannot create the schema in an empty database, and that `typo3 setup` rewrites settings.php.
+Task: add Playwright coverage to a TYPO3 14.3 project with DDEV and GitHub Actions. The session found by trial that `typo3 extension:setup` cannot create the schema in an empty database. The code of 12.4, 13.4 and 14.3 asks the schema migrator for `create_table` as well, so only a run can settle the claim. The section "The instance the suite runs against" in `project/testing/playwright` now covers `typo3 setup` in CI, `--force` and settings.php, and a second database under DDEV (`D-KNW-206`).
 
 ## Query
 
@@ -19,4 +19,4 @@ typo3_rule_lookup documentId=project/testing/playwright
 
 ## Suggestion
 
-Add a section on the instance the suite runs against: how to build the schema in an empty database from the CLI on each major, what `typo3 setup --force` does to settings.php and how to avoid it, how to keep the test database apart from the development one under DDEV, and how CI seeds it.
+Run `typo3 extension:setup` on an empty database on each covered major, and write down what it does. Say how the site DDEV serves reads the test database rather than the development one while the suite runs.

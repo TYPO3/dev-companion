@@ -182,6 +182,7 @@ final class Documentation
      *   queries: list<string>,
      *   results: list<array{
      *     title: string,
+     *     query: string,
      *     url: string,
      *     document: string,
      *     documentTitle: string,
@@ -194,6 +195,7 @@ final class Documentation
      *     property: array{type: ?string, default: ?string, required: bool, versions: list<array{kind: string, version: string, url: ?string}>}|null,
      *     viewhelper: array{tag: string, class: string, xmlNamespace: ?string, arguments: list<array{name: string, type: ?string, required: bool, default: ?string}>}|null
      *   }>,
+     *   unansweredQueries: list<array{query: string, reason: 'no-match'|'outranked'}>,
      *   unavailable: array{cause: string, reason: string}|null
      * }
      */
@@ -216,6 +218,7 @@ final class Documentation
             foreach ([...$index, ...$this->declared($base, $named)] as $page) {
                 $pages[$document . '|' . $page['url']] = [
                     'score' => 0,
+                    'query' => '',
                     'coverage' => 0.0,
                     'matched' => [],
                     'title' => $page['title'],
@@ -244,6 +247,7 @@ final class Documentation
         // The score weighs every manual against every other manual's pages.
         // What makes a term worth something is how few of all the pages there
         // are contain it, in a title, a path or a heading.
+        $reached = [];
         $searchable = array_map(
             static fn(array $page): array => $page['searchable'] + ['headings' => implode("\n", $page['headings'])],
             array_values($pages),
@@ -281,6 +285,9 @@ final class Documentation
             // ones it brushes past. Two questions in one call otherwise return
             // one question's pages twice over.
             $best = max([0, ...$scores]);
+            if ($best > 0) {
+                $reached[$query] = true;
+            }
             foreach ($scores as $key => $score) {
                 $relative = $best === 0 ? 0 : (int) round($score / $best * 1000);
                 if ($relative <= $pages[$key]['score']) {
@@ -293,6 +300,7 @@ final class Documentation
                 // always returned it and this lookup dropped it in the
                 // destructure. It labels rather than filters — `D-ANS-051`.
                 $pages[$key]['score'] = $relative;
+                $pages[$key]['query'] = $query;
                 $pages[$key]['matched'] = $matched[$key];
                 $pages[$key]['coverage'] = $askedFor > 0.0 ? $covered[$key] / $askedFor : 0.0;
                 $pages[$key]['section'] = $sections[$key] ?? $pages[$key]['title'];
@@ -321,6 +329,7 @@ final class Documentation
             };
             $results[] = [
                 'title' => $candidate['title'],
+                'query' => $candidate['query'],
                 'url' => $url,
                 'document' => $candidate['document'],
                 'documentTitle' => $candidate['documentTitle'],
@@ -341,7 +350,17 @@ final class Documentation
             ];
         }
 
-        return $this->answer('search', $results === [] ? 'empty' : 'answered', $queries, $targetVersion, $results, null);
+        // A query no shown page answers says so by name, so a call of five
+        // questions does not read as five answers — `D-ANS-211`.
+        $answered = array_flip(array_column($results, 'query'));
+        $unanswered = [];
+        foreach ($queries as $query) {
+            if (!isset($answered[$query])) {
+                $unanswered[] = ['query' => $query, 'reason' => isset($reached[$query]) ? 'outranked' : 'no-match'];
+            }
+        }
+
+        return $this->answer('search', $results === [] ? 'empty' : 'answered', $queries, $targetVersion, $results, null, $unanswered);
     }
 
     /**
@@ -355,6 +374,7 @@ final class Documentation
      *   queries: list<string>,
      *   results: list<array{
      *     title: string,
+     *     query: string,
      *     url: string,
      *     document: string,
      *     documentTitle: string,
@@ -367,6 +387,7 @@ final class Documentation
      *     property: array{type: ?string, default: ?string, required: bool, versions: list<array{kind: string, version: string, url: ?string}>}|null,
      *     viewhelper: array{tag: string, class: string, xmlNamespace: ?string, arguments: list<array{name: string, type: ?string, required: bool, default: ?string}>}|null
      *   }>,
+     *   unansweredQueries: list<array{query: string, reason: 'no-match'|'outranked'}>,
      *   unavailable: array{cause: string, reason: string}|null
      * }
      */
@@ -415,6 +436,7 @@ final class Documentation
 
         return $this->answer('page', 'answered', [], $targetVersion, [[
             'title' => $title,
+            'query' => '',
             'url' => $url,
             'document' => $owner['document'],
             'documentTitle' => $owner['title'],
@@ -1145,15 +1167,17 @@ final class Documentation
      * @param 'answered'|'empty'|'unavailable' $status
      * @param list<string> $queries
      * @param 'search'|'page' $mode
-     * @param list<array{title: string, url: string, document: string, documentTitle: string, documentVersion: string, section: string, excerpt: string, content: string, coverage: float|null, matched: list<array{term: string, field: string}>, property: array{type: ?string, default: ?string, required: bool, versions: list<array{kind: string, version: string, url: ?string}>}|null, viewhelper: array{tag: string, class: string, xmlNamespace: ?string, arguments: list<array{name: string, type: ?string, required: bool, default: ?string}>}|null}> $results
+     * @param list<array{title: string, query: string, url: string, document: string, documentTitle: string, documentVersion: string, section: string, excerpt: string, content: string, coverage: float|null, matched: list<array{term: string, field: string}>, property: array{type: ?string, default: ?string, required: bool, versions: list<array{kind: string, version: string, url: ?string}>}|null, viewhelper: array{tag: string, class: string, xmlNamespace: ?string, arguments: list<array{name: string, type: ?string, required: bool, default: ?string}>}|null}> $results
      * @param array{cause: string, reason: string}|null $unavailable
+     * @param list<array{query: string, reason: 'no-match'|'outranked'}> $unanswered
      * @return array{
      *   mode: 'search'|'page',
      *   status: 'answered'|'empty'|'unavailable',
      *   targetVersion: string,
      *   source: string,
      *   queries: list<string>,
-     *   results: list<array{title: string, url: string, document: string, documentTitle: string, documentVersion: string, section: string, excerpt: string, content: string, coverage: float|null, matched: list<array{term: string, field: string}>, property: array{type: ?string, default: ?string, required: bool, versions: list<array{kind: string, version: string, url: ?string}>}|null, viewhelper: array{tag: string, class: string, xmlNamespace: ?string, arguments: list<array{name: string, type: ?string, required: bool, default: ?string}>}|null}>,
+     *   results: list<array{title: string, query: string, url: string, document: string, documentTitle: string, documentVersion: string, section: string, excerpt: string, content: string, coverage: float|null, matched: list<array{term: string, field: string}>, property: array{type: ?string, default: ?string, required: bool, versions: list<array{kind: string, version: string, url: ?string}>}|null, viewhelper: array{tag: string, class: string, xmlNamespace: ?string, arguments: list<array{name: string, type: ?string, required: bool, default: ?string}>}|null}>,
+     *   unansweredQueries: list<array{query: string, reason: 'no-match'|'outranked'}>,
      *   unavailable: array{cause: string, reason: string}|null
      * }
      */
@@ -1164,6 +1188,7 @@ final class Documentation
         string $targetVersion,
         array $results,
         ?array $unavailable,
+        array $unanswered = [],
     ): array {
         return [
             'mode' => $mode,
@@ -1172,6 +1197,7 @@ final class Documentation
             'source' => Manuals::HOST,
             'queries' => $queries,
             'results' => $results,
+            'unansweredQueries' => $unanswered,
             'unavailable' => $unavailable,
         ];
     }

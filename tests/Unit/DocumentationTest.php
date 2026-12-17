@@ -329,6 +329,23 @@ final class DocumentationTest extends TestCase
     }
 
     /**
+     * Five queries in one call returned four results, and nothing said which
+     * query had none — `D-ANS-211`.
+     */
+    #[Decision('D-ANS-211')]
+    #[Test]
+    public function aQueryWithoutAResultIsNamed(): void
+    {
+        $answer = (new Documentation($this->manuals()))->lookup(['inline', 'qwzxv', 'irre'], '14.3', 1);
+
+        self::assertSame('inline', $answer['results'][0]['query']);
+        self::assertSame(
+            [['query' => 'qwzxv', 'reason' => 'no-match'], ['query' => 'irre', 'reason' => 'outranked']],
+            $answer['unansweredQueries'],
+        );
+    }
+
+    /**
      * The host publishes the manuals of the core under `/m/` and this one
      * elsewhere. So a search that built every base the same way reached three
      * books, none of which documents a ViewHelper. Whichever of them had

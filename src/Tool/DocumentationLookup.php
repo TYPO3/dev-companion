@@ -97,6 +97,7 @@ final class DocumentationLookup extends ReadOnlyTool
                 . 'declare has no page with its title, while the property or ViewHelper it belongs to does.'),
             'results' => Schema::listOf(Schema::object([
                 'title' => Schema::string(),
+                'query' => Schema::string('The query this page answers best, one of queries. Empty in page mode.'),
                 'url' => Schema::string('Canonical URL of the documentation page that matched.'),
                 'document' => Schema::string('Official document identifier.'),
                 'documentTitle' => Schema::string(),
@@ -137,14 +138,18 @@ final class DocumentationLookup extends ReadOnlyTool
                         'default' => Schema::nullableString('Null where the reference states none.'),
                     ], ['name', 'type', 'required', 'default']), 'Every argument the reference documents, in its order.'),
                 ], ['tag', 'class', 'xmlNamespace', 'arguments'], 'What the ViewHelper reference states of the ViewHelper this page documents, read from its viewhelpers.json. The excerpt names the same arguments. Null for every other page.')),
-            ], ['title', 'url', 'document', 'documentTitle', 'documentVersion', 'section', 'excerpt', 'content', 'coverage', 'matched', 'property', 'viewhelper'])),
+            ], ['title', 'query', 'url', 'document', 'documentTitle', 'documentVersion', 'section', 'excerpt', 'content', 'coverage', 'matched', 'property', 'viewhelper'])),
+            'unansweredQueries' => Schema::listOf(Schema::object([
+                'query' => Schema::string(),
+                'reason' => ['type' => 'string', 'enum' => ['no-match', 'outranked'], 'description' => '"no-match" is a query no page title, heading, path or declared name matched: rephrase it. "outranked" is a query whose pages answer another query of the call, or fall past limit: ask it alone.'],
+            ], ['query', 'reason']), 'Every query no result answers, so a call of several queries says which of them came back empty. Empty where every query has a result, and in page mode.'),
             'unavailable' => Schema::unavailable([
                 'version-not-covered' => 'the release asked about is outside the ones this server knows the manuals '
                     . 'for, and a second call changes nothing.',
                 'source-not-answering' => 'docs.typo3.org did not answer this time, and the same call may answer '
                     . 'the next.',
             ]),
-        ], ['mode', 'status', 'targetVersion', 'source', 'queries', 'results', 'unavailable']);
+        ], ['mode', 'status', 'targetVersion', 'source', 'queries', 'results', 'unansweredQueries', 'unavailable']);
     }
 
     public static function answer(array $args): ToolResult
@@ -170,6 +175,7 @@ final class DocumentationLookup extends ReadOnlyTool
                 'source' => 'https://docs.typo3.org',
                 'queries' => $queries,
                 'results' => [],
+                'unansweredQueries' => [],
                 'unavailable' => [
                     'cause' => 'version-not-covered',
                     'reason' => sprintf(
@@ -235,6 +241,11 @@ final class DocumentationLookup extends ReadOnlyTool
                     (int) round(max($covered) * 100),
                 );
                 $lines[] = 'These pages contain words of the question rather than its subject; ask again with the subject alone.';
+            }
+            foreach ($answer['unansweredQueries'] as $unanswered) {
+                $lines[] = $unanswered['reason'] === 'no-match'
+                    ? sprintf('No page matched "%s". Rephrase it.', $unanswered['query'])
+                    : sprintf('The pages "%s" matched answer another query, or fall past the limit. Ask it alone.', $unanswered['query']);
             }
             foreach ($answer['results'] as $result) {
                 $lines[] = '';

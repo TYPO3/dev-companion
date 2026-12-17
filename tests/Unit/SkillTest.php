@@ -2155,6 +2155,19 @@ final class SkillTest extends TestCase
      * worktree, which the skill said no suite does (`D-SKL-123`).
      */
     /**
+     * Without the describe tools, a session sorted the composer scripts by a
+     * guess and ran php-cs-fixer as a change — `D-SKL-140`.
+     */
+    #[Decision('D-SKL-140')]
+    #[Test]
+    public function anAuditWithoutTheDescribeToolsSortsTheScriptsByTheirBodies(): void
+    {
+        $skill = self::flat((string) file_get_contents(Paths::root() . '/skills/typo3-extension-health/SKILL.md'));
+        self::assertStringContainsString('Where `typo3_project_describe` is absent, sort the scripts in `composer.json` by their bodies yourself:', $skill);
+        self::assertStringContainsString('Its dry-run form is the check', $skill);
+    }
+
+    /**
      * Three sessions met a request about something the checkout does not have,
      * and the brief matched the words and said nothing on the premise —
      * `D-GUI-052`.

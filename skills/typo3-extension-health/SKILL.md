@@ -247,6 +247,18 @@ A review that changes nothing still runs the checks `typo3_project_describe`
 marks. Some of them write a cache file into the checkout. So read `git status`
 after them, and report what they printed and wrote under **Verification**.
 
+Where `typo3_project_describe` is absent, sort the scripts in `composer.json` by
+their bodies yourself:
+
+- A linter or an analyser reports and changes nothing. It is a check.
+- A command that writes into the checkout is a change: a fixer, a build,
+  `composer install`. Its dry-run form is the check, such as
+  `php-cs-fixer fix --dry-run` or `rector process --dry-run`.
+- A test suite runs the code of the project, and its body does not say what it
+  writes. Run it, and read `git status` after it.
+
+Name the rule you sorted by under **Verification**.
+
 A focused review runs the checks that concern a surface it reads. It lists every
 other check under **Not run**, with the reason that it concerns no surface in
 scope.

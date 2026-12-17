@@ -1174,6 +1174,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-SKL-137`][D-SKL-137] — The pinned versions surface names a source for each kind of pin · 2026-12-17
 - [`D-SKL-138`][D-SKL-138] — A stop report says what each conflicting commit changed · 2026-12-17
 - [`D-SKL-139`][D-SKL-139] — A review probe in TypeScript checks the built file · 2026-12-17
+- [`D-SKL-140`][D-SKL-140] — An audit without the describe tools sorts the scripts by their bodies · 2026-12-17
 - [`D-SKL-125`][D-SKL-125] — A core patch names its gain before its code · 2026-12-16
 - [`D-SKL-126`][D-SKL-126] — The effect of a core change decides its keyword · 2026-12-16
 - [`D-SKL-127`][D-SKL-127] — A technical cause is not a judgement · 2026-12-16
@@ -1306,6 +1307,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-SKL-137]: task-skills/skl-137-the-pinned-versions-surface-names-a-source-for-each-kind-of-pin.md
 [D-SKL-138]: task-skills/skl-138-a-stop-report-says-what-each-conflicting-commit-changed.md
 [D-SKL-139]: task-skills/skl-139-a-review-probe-in-typescript-checks-the-built-file.md
+[D-SKL-140]: task-skills/skl-140-an-audit-without-the-describe-tools-sorts-the-scripts-by-their-bodies.md
 [D-SKL-125]: task-skills/skl-125-a-core-patch-names-its-gain-before-its-code.md
 [D-SKL-126]: task-skills/skl-126-the-effect-of-a-core-change-decides-its-keyword.md
 [D-SKL-127]: task-skills/skl-127-a-technical-cause-is-not-a-judgement.md

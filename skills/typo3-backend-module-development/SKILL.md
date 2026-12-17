@@ -64,16 +64,23 @@ as "no match".
 
 ## 2. Decide where the module goes and whom it is for
 
-Settle four things together before the first file:
+Settle five things together before the first file:
 
 - the parent module it appears under;
 - its name;
 - who may open it;
-- what data it keeps.
+- what data it keeps;
+- what data it reads.
 
-Each one limits the next, so it is one decision and not four. `typo3_task_guide`
-says what goes wrong when you get each one wrong. Take them from what this
-installation already registers, not from the extension you copy.
+Each one limits the next, so it is one decision and not five.
+
+**Find the source of the data in the checkout before the first file.** Name the
+table, the repository or the service the module lists from. Then find it with
+`git ls-files` and a search for its name. Where the checkout has none, stop. Ask
+the user whether to build that source or where it lives. A module without its
+source is a frame with nothing to show. `typo3_task_guide` says what goes wrong
+when you get each one wrong. Take them from what this installation already
+registers, not from the extension you copy.
 
 Ask the user which parent an editor should find the module under, and whom it is
 for. No lookup answers that. Ask before you register the module, not after. A

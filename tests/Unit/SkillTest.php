@@ -272,6 +272,17 @@ final class SkillTest extends TestCase
         'typo3-extension-patch-review',
     ];
 
+    #[Decision('D-SKL-136')]
+    #[Test]
+    public function aModuleFindsTheSourceOfItsDataFirst(): void
+    {
+        $skill = self::flat((string) file_get_contents(Paths::root() . '/skills/typo3-backend-module-development/SKILL.md'));
+
+        self::assertStringContainsString('- what data it reads.', $skill);
+        self::assertStringContainsString('**Find the source of the data in the checkout before the first file.**', $skill);
+        self::assertStringContainsString('Where the checkout has none, stop.', $skill);
+    }
+
     #[Decision('D-SKL-135')]
     #[Test]
     public function aSecurityFindingCanBeProvedWithoutAChangeToTheCheckout(): void

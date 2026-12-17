@@ -3257,6 +3257,18 @@ final class HintsTest extends TestCase
         self::assertStringContainsString('the service returns it', $written);
     }
 
+    #[Decision('D-KNW-197')]
+    #[Test]
+    public function aNewRequiredParameterGoesBeforeTheOptionalOnes(): void
+    {
+        $task = 'add a required constructor argument after an optional parameter';
+        self::assertSame('public-api-surface', Hints::find([], $task, 6)['matchedHints'][0]['id']);
+
+        $written = json_encode(Hints::byId('public-api-surface'), JSON_THROW_ON_ERROR);
+        self::assertStringContainsString('A new required parameter goes before the optional ones', $written);
+        self::assertStringContainsString('reports a deprecation', $written);
+    }
+
     #[Decision('D-KNW-196')]
     #[Test]
     public function aBackportConflictInATestFileIsAnsweredWithANewFile(): void

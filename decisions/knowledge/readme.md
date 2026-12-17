@@ -4,6 +4,7 @@ Where a statement sits, what verifies it when the core cannot, and what a packag
 
 See [the decisions readme](../readme.md) for how a session writes an entry and when it adds one.
 
+- [`D-KNW-197`][D-KNW-197] — A new required parameter goes before the optional ones · 2026-12-17
 - [`D-KNW-192`][D-KNW-192] — A protected member of an ordinary core class needs no changelog entry · 2026-12-15
 - [`D-KNW-194`][D-KNW-194] — A service class keeps no state between calls · 2026-12-15
 - [`D-KNW-195`][D-KNW-195] — An interface in the core declares no constructor · 2026-12-15
@@ -190,6 +191,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-KNW-028`][D-KNW-028] — How a file becomes a processed one is a subject this server covers · 2026-08-02
 - [`D-KNW-004`][D-KNW-004] — Package knowledge needs a producer before it needs discovery · 2026-07-30
 
+[D-KNW-197]: knw-197-a-new-required-parameter-goes-before-the-optional-ones.md
 [D-KNW-192]: knw-192-a-protected-member-of-an-ordinary-core-class-needs-no-changelog-entry.md
 [D-KNW-194]: knw-194-a-service-class-keeps-no-state-between-calls.md
 [D-KNW-195]: knw-195-an-interface-in-the-core-declares-no-constructor.md

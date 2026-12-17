@@ -273,6 +273,20 @@ final class SkillTest extends TestCase
     ];
 
     /**
+     * A stop report named the conflicting commits on main, not what they
+     * changed on purpose — `D-SKL-138`.
+     */
+    #[Decision('D-SKL-138')]
+    #[Test]
+    public function aStopReportLooksUpEachConflictingCommitByItsIssue(): void
+    {
+        $checklist = self::flat((string) file_get_contents(Paths::root() . '/skills/typo3-core-patch-checkout/references/checklist.md'));
+
+        self::assertStringContainsString('For each commit on the target branch that conflicts, its issue and what it changed on purpose.', $checklist);
+        self::assertStringContainsString('as `issue` to `typo3_forge_lookup`', $checklist);
+    }
+
+    /**
      * The Pinned versions surface asked for the current release and named no
      * call that knows one. A session never tried `typo3_ter_lookup` for a
      * third-party extension — `D-SKL-137`.

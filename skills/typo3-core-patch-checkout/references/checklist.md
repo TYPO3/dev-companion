@@ -90,6 +90,10 @@ and the diff between two patch sets does not show it.
   hit.
 - What the two sides wanted, in one sentence each. The person who rebases the
   patch later needs that, and a diff does not say it.
+- For each commit on the target branch that conflicts, its issue and what it
+  changed on purpose. Read the `Resolves:` line of its message. Pass that number
+  as `issue` to `typo3_forge_lookup`. Where the commit adds a changelog entry,
+  pass the entry's name as `query` to `typo3_changelog_lookup`.
 - Whether you resolved anything before the stop, and what. An aborted rebase
   still tells the next person which hunks resolved without a decision.
 

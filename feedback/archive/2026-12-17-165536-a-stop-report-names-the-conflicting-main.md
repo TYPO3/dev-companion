@@ -1,7 +1,8 @@
 ---
 date: 2026-12-17T16:55:36+00:00
 category: idea
-status: open
+status: closed
+closed: 2026-12-17
 source: dev-companion-cloud#247
 model: claude-opus-5-5
 tool: typo3-core-patch-checkout, typo3_forge_lookup, typo3_changelog_lookup

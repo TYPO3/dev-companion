@@ -8,6 +8,7 @@ use PHPUnit\Framework\Attributes\After;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use TYPO3\DevCompanion\Contribution\CoreCi;
 use TYPO3\DevCompanion\Contribution\Gerrit;
 use TYPO3\DevCompanion\Http\Cache;
 use TYPO3\DevCompanion\Knowledge\ReleaseLines;
@@ -1222,6 +1223,49 @@ final class GerritTest extends TestCase
         $text = implode("\n", GerritLookup::chain($change, true));
         self::assertStringContainsString('Verified REJECT · Code-Review NEED · owned by Benjamin Kott', $text);
         self::assertStringContainsString('Failed: e2e playwright composer sqlite 8.5 pre-merge 2/4 · log https://git.typo3.org/typo3/CI/cms/-/jobs/70/raw', $text);
+    }
+
+    /**
+     * A GitLab that refuses the job list leaves the pipeline it already gave,
+     * and says what to read instead. A `ci` of null read as a Verified-1 with
+     * no failure behind it.
+     */
+    #[Decision('D-ANS-204')]
+    #[Test]
+    public function aRefusedJobListKeepsThePipelineAndSaysWhatToReadInstead(): void
+    {
+        $gerrit = new Gerrit(static function (string $url): ?string {
+            if (str_contains($url, 'git.typo3.org') && str_contains($url, '/jobs')) {
+                return null;
+            }
+            if (str_contains($url, 'git.typo3.org')) {
+                return '[{"id":7,"status":"failed","web_url":"https://git.typo3.org/typo3/CI/cms/-/pipelines/7"}]';
+            }
+            if (str_contains($url, '/related')) {
+                return self::RELATED;
+            }
+            if (str_contains($url, '%20OR%20change')) {
+                return ")]}'\n["
+                    . '{"project":"Packages/TYPO3.CMS","branch":"main","status":"NEW","_number":92197,"current_revision_number":9,'
+                    . '"submit_records":[{"labels":[{"label":"Verified","status":"REJECT"},{"label":"Code-Review","status":"NEED"}]}]}]';
+            }
+
+            return self::STACKED;
+        });
+
+        $ci = $gerrit->change('91563')['changes'][0]['chain'][0]['ci'];
+
+        self::assertSame('https://git.typo3.org/typo3/CI/cms/-/pipelines/7', $ci['pipeline']);
+        self::assertSame([], $ci['failedJobs']);
+        self::assertSame(CoreCi::JOBS_REFUSED, $ci['failedJobsOwed']);
+        self::assertSame(
+            ['Core CI: pipeline failed · https://git.typo3.org/typo3/CI/cms/-/pipelines/7', CoreCi::JOBS_REFUSED],
+            GerritLookup::pipeline($ci),
+        );
+        self::assertSame(
+            ['Core CI: ' . CoreCi::UNANSWERED],
+            GerritLookup::pipeline(['pipeline' => '', 'status' => '', 'failedJobs' => [], 'failedJobsOwed' => CoreCi::UNANSWERED]),
+        );
     }
 
     /**

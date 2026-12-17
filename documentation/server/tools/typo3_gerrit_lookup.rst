@@ -408,15 +408,16 @@ Answers with
                 on: string
         # The pipeline core-ci ran on git.typo3.org for the current patch set, and
         # the jobs in it that failed. Read where Verified stands at REJECT, which on
-        # the core is core-ci's vote. Null where Verified does not reject, on a
-        # search, and where git.typo3.org did not answer.
+        # the core is core-ci's vote. Null where Verified does not reject, and on a
+        # search.
         ci:  # optional
           # Where a person reads the pipeline. Empty where core-ci ran none for this
           # patch set, which a Verified-1 from a person looks like.
           pipeline: string
           # The pipeline's own state: failed, running, success.
           status: string
-          # Empty where nothing failed, and where the pipeline is still running.
+          # Empty where nothing failed, where the pipeline is still running, and
+          # where failedJobsOwed says git.typo3.org did not answer.
           failedJobs:
             - # The job, which names the suite, the database, the PHP version and
               # the chunk: "e2e playwright composer sqlite 8.5 pre-merge 2/4".
@@ -428,6 +429,9 @@ Answers with
               # the API answers 401 for the same trace. The failing test names are
               # in it.
               log: string
+          # Where git.typo3.org did not answer for the pipeline or its jobs, what to
+          # read instead. Empty where it answered.
+          failedJobsOwed: string
         # How many comments the change has, which the review server states whether
         # or not the call read them.
         commentCount: integer  # optional
@@ -580,14 +584,15 @@ Answers with
             # The pipeline core-ci ran on git.typo3.org for the current patch set,
             # and the jobs in it that failed. Read where Verified stands at REJECT,
             # which on the core is core-ci's vote. Null where Verified does not
-            # reject, on a search, and where git.typo3.org did not answer.
+            # reject, and on a search.
             ci:
               # Where a person reads the pipeline. Empty where core-ci ran none for
               # this patch set, which a Verified-1 from a person looks like.
               pipeline: string
               # The pipeline's own state: failed, running, success.
               status: string
-              # Empty where nothing failed, and where the pipeline is still running.
+              # Empty where nothing failed, where the pipeline is still running, and
+              # where failedJobsOwed says git.typo3.org did not answer.
               failedJobs:
                 - # The job, which names the suite, the database, the PHP version
                   # and the chunk: "e2e playwright composer sqlite 8.5 pre-merge
@@ -600,6 +605,9 @@ Answers with
                   # where the API answers 401 for the same trace. The failing test
                   # names are in it.
                   log: string
+              # Where git.typo3.org did not answer for the pipeline or its jobs,
+              # what to read instead. Empty where it answered.
+              failedJobsOwed: string
         # The other changes the review log names, by number or by review URL, that
         # are neither this change, its chain nor its Change-Id siblings. An
         # alternative an author pushes as a separate change is stacked on nothing,

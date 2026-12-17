@@ -547,7 +547,7 @@ final class GerritLookup extends ReadOnlyTool
     {
         return Schema::nullable([
             'type' => 'object',
-            'description' => 'The pipeline core-ci ran on git.typo3.org for the current patch set, and the jobs in it that failed. Read where Verified stands at REJECT, which on the core is core-ci\'s vote. Null where Verified does not reject, on a search, and where git.typo3.org did not answer.',
+            'description' => 'The pipeline core-ci ran on git.typo3.org for the current patch set, and the jobs in it that failed. Read where Verified stands at REJECT, which on the core is core-ci\'s vote. Null where Verified does not reject, and on a search.',
             'properties' => [
                 'pipeline' => Schema::string('Where a person reads the pipeline. Empty where core-ci ran none for this patch set, which a Verified-1 from a person looks like.'),
                 'status' => Schema::string('The pipeline\'s own state: failed, running, success.'),
@@ -556,9 +556,10 @@ final class GerritLookup extends ReadOnlyTool
                     'stage' => Schema::string(),
                     'url' => Schema::string('Where a person reads the job.'),
                     'log' => Schema::string('The job\'s whole log as plain text, readable without a login where the API answers 401 for the same trace. The failing test names are in it.'),
-                ], ['name', 'stage', 'url', 'log']), 'Empty where nothing failed, and where the pipeline is still running.'),
+                ], ['name', 'stage', 'url', 'log']), 'Empty where nothing failed, where the pipeline is still running, and where failedJobsOwed says git.typo3.org did not answer.'),
+                'failedJobsOwed' => Schema::string('Where git.typo3.org did not answer for the pipeline or its jobs, what to read instead. Empty where it answered.'),
             ],
-            'required' => ['pipeline', 'status', 'failedJobs'],
+            'required' => ['pipeline', 'status', 'failedJobs', 'failedJobsOwed'],
         ]);
     }
 
@@ -1423,6 +1424,9 @@ final class GerritLookup extends ReadOnlyTool
         if ($ci === null) {
             return [];
         }
+        if ($ci['pipeline'] === '' && $ci['failedJobsOwed'] !== '') {
+            return ['Core CI: ' . $ci['failedJobsOwed']];
+        }
         if ($ci['pipeline'] === '') {
             return ['Core CI ran no pipeline for this patch set, so the Verified vote is a person\'s.'];
         }
@@ -1430,6 +1434,9 @@ final class GerritLookup extends ReadOnlyTool
         $lines = [sprintf('Core CI: pipeline %s · %s', $ci['status'], $ci['pipeline'])];
         foreach ($ci['failedJobs'] as $job) {
             $lines[] = sprintf('Failed: %s · log %s', $job['name'], $job['log']);
+        }
+        if ($ci['failedJobsOwed'] !== '') {
+            $lines[] = $ci['failedJobsOwed'];
         }
 
         return $lines;

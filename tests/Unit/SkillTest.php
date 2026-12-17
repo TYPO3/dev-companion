@@ -272,6 +272,19 @@ final class SkillTest extends TestCase
         'typo3-extension-patch-review',
     ];
 
+    #[Decision('D-SKL-134')]
+    #[Test]
+    public function aTaskReadsItsDistanceToTheUpstreamAndAnAuditTheAdvisories(): void
+    {
+        $base = self::flat((string) file_get_contents(Paths::root() . '/skills/base.md'));
+        $health = self::flat((string) file_get_contents(Paths::root() . '/skills/typo3-extension-health/SKILL.md'));
+
+        self::assertStringContainsString('- how far the checkout is from its upstream.', $base);
+        self::assertStringContainsString('`git fetch` and then `git status -sb` give that distance', $base);
+        self::assertStringContainsString('In a project, run `composer audit --locked` before you read the checkout', $health);
+        self::assertStringContainsString('check the upstream lock before you report an advisory as a finding', $health);
+    }
+
     #[Decision('D-SKL-133')]
     #[Test]
     public function anAuditOnACoreThatDidNotBootSaysSo(): void

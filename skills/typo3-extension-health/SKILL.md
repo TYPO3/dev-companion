@@ -26,6 +26,7 @@ depends on a version.
 2. Read the checklist.
 3. Write the surface list into your reply.
 4. Narrow the reading to the surfaces the request names, never the list.
+5. In a project, run `composer audit --locked`.
 
 Then ask for the conventions of each surface, read the checkout and write the
 report. A request for a review ends there. A request for changes continues with
@@ -69,6 +70,11 @@ steps of its own.
    the surface would read: the lookups and the files. Without the entry, the
    reader cannot ask for the rest. A request that names no surface is not a
    focused one, and you read every entry.
+
+5. In a project, run `composer audit --locked` before you read the checkout. It
+   reads the lock file and changes nothing. Where the lock is behind its
+   upstream, the upstream can have the fix already. So check the upstream lock
+   before you report an advisory as a finding.
 
 ## Ask before you judge, on every surface in scope
 

@@ -109,9 +109,8 @@ report.
 
 5. **`typo3_changelog_lookup` with `type: deprecation`**, once for each major
    the package declares and once for the major below. This is the deprecation
-   sweep. The section "The
-   deprecation sweep" says how to make the call, how to read the answer and when
-   to skip it.
+   sweep. The section "The deprecation sweep" says how to make the call, how to
+   read the answer and when to skip it.
 
 ## The deprecation sweep
 
@@ -155,12 +154,12 @@ A sweep of a major lists what that major deprecated. An older deprecation can
 still raise there, because the core removes some only one major later.
 
 1. Sweep the major below the lowest declared one as well.
-2. Keep each entry whose `removal` lies above that declared major. The entry
-   has that field where its text names the version.
+2. Keep each entry whose `removal` lies above that declared major. The entry has
+   that field where its text names the version.
 3. Check those entries in the checkout like every other hit.
 
-An installation that came up across majors has such calls more often than a
-new package.
+An installation that came up across majors has such calls more often than a new
+package.
 
 ### What an empty sweep means
 
@@ -231,6 +230,12 @@ order, so skip it where it finds nothing.
 - the packages in scope;
 - the declared commands;
 - which steps an earlier answer made unnecessary, and which answer that was.
+- how far the checkout is from its upstream.
+
+`git fetch` and then `git status -sb` give that distance. The status line names
+the upstream and the commits ahead and behind. A checkout behind its upstream
+reads like the current state and is not. Say the distance in the answer where it
+is not zero. A finding about a file the upstream changed since names it too.
 
 What the files show belongs in the report at the end. A reader who cannot see
 where an answer comes from cannot tell it from a guess.
@@ -387,8 +392,8 @@ controller skips the route, the token and the form. To check a count, count the
 list beside it.
 
 **A commit message has to stay true.** After every change to a commit, read its
-message against the whole new diff. Correct what is no longer true. Do this
-also after an amend, a rebase or a resolved conflict.
+message against the whole new diff. Correct what is no longer true. Do this also
+after an amend, a rebase or a resolved conflict.
 
 **"Are you sure" asks for the evidence, not for a yes.** List each statement
 with its evidence or with "not checked". Then check the unchecked ones before

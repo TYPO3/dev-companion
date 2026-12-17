@@ -1,7 +1,8 @@
 ---
 date: 2026-12-17T16:59:30+00:00
 category: missing-knowledge
-status: open
+status: closed
+closed: 2026-12-17
 source: dev-companion-cloud#120
 model: claude-fable-5-2
 tool: typo3-extension-health, typo3_task_guide

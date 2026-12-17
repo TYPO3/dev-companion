@@ -272,6 +272,22 @@ final class SkillTest extends TestCase
         'typo3-extension-patch-review',
     ];
 
+    #[Decision('D-SKL-135')]
+    #[Test]
+    public function aSecurityFindingCanBeProvedWithoutAChangeToTheCheckout(): void
+    {
+        $root = Paths::root() . '/skills/';
+        $recipe = self::flat((string) file_get_contents($root . 'typo3-extension-testing/references/security-proof.md'));
+        $testing = (string) file_get_contents($root . 'typo3-extension-testing/SKILL.md');
+        $checklist = self::flat((string) file_get_contents($root . 'typo3-extension-health/references/checklist.md'));
+
+        self::assertStringContainsString('Put a backend user with `admin` 0 into that group', $recipe);
+        self::assertStringContainsString('Store the payload through `DataHandler`', $recipe);
+        self::assertStringContainsString('writes its instance below `typo3temp/var/tests`', $recipe);
+        self::assertStringContainsString('[references/security-proof.md](references/security-proof.md)', $testing);
+        self::assertStringContainsString('`typo3-extension-testing` gives the recipe in its reference `security-proof.md`', $checklist);
+    }
+
     #[Decision('D-SKL-134')]
     #[Test]
     public function aTaskReadsItsDistanceToTheUpstreamAndAnAuditTheAdvisories(): void

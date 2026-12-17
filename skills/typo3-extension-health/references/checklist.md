@@ -138,8 +138,10 @@ value from a second encoding or quoting.
 
 Ask `typo3_hint_lookup` for the sinks of the surface in hand. Follow the value
 into the installed package that emits or executes it. Where you can render or
-run the path, let the repository's own test settle it. Otherwise report the
-finding as unverified and say which class you did not read.
+run the path, let the repository's own test settle it. Where the user said to
+change nothing, `typo3-extension-testing` gives the recipe in its reference
+`security-proof.md`. Otherwise report the finding as unverified and say which
+class you did not read.
 
 A wrong security verdict does real harm. Disprove a security candidate before
 you dismiss it. After a wrong dismissal, the maintainer has to read what the

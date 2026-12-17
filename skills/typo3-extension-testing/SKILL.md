@@ -63,6 +63,8 @@ choose a layer, read only its implementation guide:
   accessibility or visual tests.
 - [references/static-quality.md](references/static-quality.md) for static
   analysis, coding standards and the commands that run them.
+- [references/security-proof.md](references/security-proof.md) for a test that
+  proves a security finding and leaves the checkout as it was.
 
 Choose the lowest layer that can observe the behaviour:
 

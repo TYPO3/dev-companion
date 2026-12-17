@@ -1109,6 +1109,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-SKL-132`][D-SKL-132] — A security finding goes to the security team · 2026-12-17
 - [`D-SKL-133`][D-SKL-133] — An audit on a core that did not boot says so · 2026-12-17
 - [`D-SKL-134`][D-SKL-134] — A task reads its distance to the upstream · 2026-12-17
+- [`D-SKL-135`][D-SKL-135] — A security finding can be proved without a change to the checkout · 2026-12-17
 - [`D-SKL-125`][D-SKL-125] — A core patch names its gain before its code · 2026-12-16
 - [`D-SKL-126`][D-SKL-126] — The effect of a core change decides its keyword · 2026-12-16
 - [`D-SKL-127`][D-SKL-127] — A technical cause is not a judgement · 2026-12-16
@@ -1234,6 +1235,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-SKL-132]: task-skills/skl-132-a-security-finding-goes-to-the-security-team.md
 [D-SKL-133]: task-skills/skl-133-an-audit-on-a-core-that-did-not-boot-says-so.md
 [D-SKL-134]: task-skills/skl-134-a-task-reads-its-distance-to-the-upstream.md
+[D-SKL-135]: task-skills/skl-135-a-security-finding-can-be-proved-without-a-change-to-the-checkout.md
 [D-SKL-125]: task-skills/skl-125-a-core-patch-names-its-gain-before-its-code.md
 [D-SKL-126]: task-skills/skl-126-the-effect-of-a-core-change-decides-its-keyword.md
 [D-SKL-127]: task-skills/skl-127-a-technical-cause-is-not-a-judgement.md

@@ -1,6 +1,6 @@
 {
   "source": "https://get.typo3.org/api/v1/major/",
-  "readAt": "2026-08-05",
+  "readAt": "2026-12-17",
   "confirmedBy": "git -C <typo3-core-checkout> log -1 origin/<branch>",
   "development": {
     "major": 15,

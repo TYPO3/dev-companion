@@ -3257,6 +3257,29 @@ final class HintsTest extends TestCase
         self::assertStringContainsString('the service returns it', $written);
     }
 
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function sinksAnAuditMissed(): array
+    {
+        return [
+            'a fluid tag name' => ['variable in a fluid tag name is escaped', 'in a tag name such as <h{layout}>'],
+            'children of escapeOutput false' => ['escapeOutput false escapeChildren', 'with escapeOutput false and no escapeChildren still escapes its children'],
+            'a typoscript where clause' => ['typoscript select.where with data field unquoted', 'reaches SQL unquoted'],
+            'a typoscript wrap' => ['noTrimWrap without htmlSpecialChars in a body class', 'stdWrap encodes nothing unless asked'],
+            'a script that reads a data attribute' => ['value in a data attribute read by javascript innerHTML', 'element.dataset and getAttribute() return the decoded text'],
+        ];
+    }
+
+    #[Decision('D-KNW-202')]
+    #[DataProvider('sinksAnAuditMissed')]
+    #[Test]
+    public function securitySinksNamesTheSinkAnAuditMissed(string $task, string $statement): void
+    {
+        self::assertSame('security-sinks', Hints::find([], $task, 6)['matchedHints'][0]['id']);
+        self::assertStringContainsString($statement, implode("\n", array_column(Hints::byId('security-sinks')['hints'], 'text')));
+    }
+
     #[Decision('D-KNW-201')]
     #[Test]
     public function aHintNamesAStaticSelectValueAsEditorInput(): void

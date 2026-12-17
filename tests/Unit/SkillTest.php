@@ -272,6 +272,19 @@ final class SkillTest extends TestCase
         'typo3-extension-patch-review',
     ];
 
+    #[Decision('D-SKL-130')]
+    #[Test]
+    public function aReviewOnlyAuditReadsNoWorkHalf(): void
+    {
+        $body = self::flat((string) file_get_contents(Paths::root() . '/skills/typo3-extension-health/SKILL.md'));
+        $work = (string) file_get_contents(Paths::root() . '/skills/typo3-extension-health/references/working-the-list.md');
+
+        self::assertStringContainsString('Read that file only after the user asks for a change to the package', $body);
+        self::assertStringNotContainsString('Write one item per finding, in the severity order', $body);
+        self::assertStringStartsWith('# Work the Agreed List', $work);
+        self::assertMatchesRegularExpression('/^1\. Write one item per finding/m', $work, 'the reference counts its own steps from 1');
+    }
+
     #[Decision('D-SKL-129')]
     #[Test]
     public function theSweepReachesADeprecationFromTheMajorBefore(): void
@@ -756,7 +769,7 @@ final class SkillTest extends TestCase
         // `D-SKL-014` is the placement; which bodies get it came off each one.
         self::assertSame('project', CommitMessageGuide::inputSchema()['properties']['workflow']['default']);
         foreach (self::COMMITTING_SKILLS as $name) {
-            $skill = (string) file_get_contents(Paths::root() . '/skills/' . $name . '/SKILL.md');
+            $skill = self::instructions($name);
             self::assertStringContainsString(
                 'typo3_commit_message_guide',
                 $skill,
@@ -794,9 +807,7 @@ final class SkillTest extends TestCase
         // place is the order. The report half says where a review ends. The
         // commit stands after that gate rather than in the review's answer,
         // which is what `R-GUI-006` keeps out of one.
-        $health = self::flat((string) file_get_contents(
-            Paths::root() . '/skills/typo3-extension-health/SKILL.md',
-        ));
+        $health = self::flat(self::instructions('typo3-extension-health'));
         $gate = '**A request that asked for a review ends here.**';
         self::assertStringContainsString($gate, $health);
         self::assertGreaterThan(
@@ -1539,9 +1550,7 @@ final class SkillTest extends TestCase
         // condition the failed session read past, that an official API or
         // configuration detail decides the finding. A session with a behaviour
         // question does not match itself against that.
-        $skill = (string) file_get_contents(
-            Paths::root() . '/skills/typo3-extension-health/SKILL.md',
-        );
+        $skill = self::instructions('typo3-extension-health');
         self::assertStringContainsString('does this still work here', $skill);
         // And the one step of the base an audit legitimately skips, said where
         // this workflow starts writing. A review that took the exemption came
@@ -4250,7 +4259,7 @@ final class SkillTest extends TestCase
     public function everySkillRoutesThroughTheOwnersOfItsOwnFactsInOrder(): void
     {
         foreach (self::ROUTING_SKILLS as $name => $tools) {
-            $skill = self::flat((string) file_get_contents(Paths::root() . '/skills/' . $name . '/SKILL.md'));
+            $skill = self::flat(self::instructions($name));
             $position = -1;
             foreach ($tools as $tool) {
                 $next = self::routing($skill, $tool);
@@ -5229,9 +5238,7 @@ final class SkillTest extends TestCase
     #[Test]
     public function anAuditsListSaysWhatTheRepositoryAlreadyContainsUnmerged(): void
     {
-        $skill = (string) file_get_contents(
-            Paths::root() . '/skills/typo3-extension-health/SKILL.md',
-        );
+        $skill = self::instructions('typo3-extension-health');
         $flat = self::flat($skill);
 
         $write = strpos($skill, 'Write one item per finding');
@@ -5459,7 +5466,7 @@ final class SkillTest extends TestCase
         ] as $name) {
             self::assertMatchesRegularExpression(
                 '/[Ii]nvoke the (skill|workflow) that (owns|covers)/',
-                self::flat((string) file_get_contents(Paths::root() . '/skills/' . $name . '/SKILL.md')),
+                self::flat(self::instructions($name)),
                 $name . ' passes on to an owner it decides per case and does not say to invoke it',
             );
         }
@@ -5638,6 +5645,24 @@ final class SkillTest extends TestCase
      * test about something the change never touched. That is what a rewrap of
      * the corpus did to six of them.
      */
+    /**
+     * A skill's body and the references it sends a session to, base.md
+     * aside. A step that moved into a reference is still the skill's step.
+     */
+    private static function instructions(string $name): string
+    {
+        $text = (string) file_get_contents(Paths::root() . '/skills/' . $name . '/SKILL.md');
+        $references = Paths::root() . '/skills/' . $name . '/references';
+        if (!is_dir($references)) {
+            return $text;
+        }
+        foreach (Finder::create()->files()->in($references)->name('*.md')->notName('base.md')->sortByName() as $file) {
+            $text .= "\n" . $file->getContents();
+        }
+
+        return $text;
+    }
+
     private static function flat(string $skill): string
     {
         return (string) preg_replace('/\s+/', ' ', $skill);

@@ -9,6 +9,7 @@ one is added.
 
 - [`D-SKL-128`][D-SKL-128] — A change inside a chain has a section of its own · 2026-12-17
 - [`D-SKL-129`][D-SKL-129] — The sweep reaches a deprecation from the major before · 2026-12-17
+- [`D-SKL-130`][D-SKL-130] — A review-only audit reads no work half · 2026-12-17
 - [`D-SKL-125`][D-SKL-125] — A core patch names its gain before its code · 2026-12-16
 - [`D-SKL-126`][D-SKL-126] — The effect of a core change decides its keyword · 2026-12-16
 - [`D-SKL-127`][D-SKL-127] — A technical cause is not a judgement · 2026-12-16
@@ -129,6 +130,7 @@ one is added.
 
 [D-SKL-128]: skl-128-a-change-inside-a-chain-has-a-section-of-its-own.md
 [D-SKL-129]: skl-129-the-sweep-reaches-a-deprecation-from-the-major-before.md
+[D-SKL-130]: skl-130-a-review-only-audit-reads-no-work-half.md
 [D-SKL-125]: skl-125-a-core-patch-names-its-gain-before-its-code.md
 [D-SKL-126]: skl-126-the-effect-of-a-core-change-decides-its-keyword.md
 [D-SKL-127]: skl-127-a-technical-cause-is-not-a-judgement.md

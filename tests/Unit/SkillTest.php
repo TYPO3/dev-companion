@@ -272,6 +272,16 @@ final class SkillTest extends TestCase
         'typo3-extension-patch-review',
     ];
 
+    #[Decision('D-SKL-129')]
+    #[Test]
+    public function theSweepReachesADeprecationFromTheMajorBefore(): void
+    {
+        $base = self::flat((string) file_get_contents(Paths::root() . '/skills/base.md'));
+
+        self::assertStringContainsString('once for each major the package declares and once for the major below', $base);
+        self::assertStringContainsString('Keep each entry whose `removal` lies above that declared major', $base);
+    }
+
     #[Decision('D-SKL-001')]
     #[Decision('D-SKL-083')]
     #[Decision('D-SKL-084')]

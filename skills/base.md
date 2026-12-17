@@ -108,7 +108,8 @@ report.
    The `hints` field is present in both cases and does not tell them apart.
 
 5. **`typo3_changelog_lookup` with `type: deprecation`**, once for each major
-   the package declares. This is the deprecation sweep. The section "The
+   the package declares and once for the major below. This is the deprecation
+   sweep. The section "The
    deprecation sweep" says how to make the call, how to read the answer and when
    to skip it.
 
@@ -147,6 +148,19 @@ the Extension Scanner can find the remaining call sites, or whether you must
 read them.
 
 The sweep needs no file of the checkout, so it comes before the reading.
+
+### A deprecation from the major before
+
+A sweep of a major lists what that major deprecated. An older deprecation can
+still raise there, because the core removes some only one major later.
+
+1. Sweep the major below the lowest declared one as well.
+2. Keep each entry whose `removal` lies above that declared major. The entry
+   has that field where its text names the version.
+3. Check those entries in the checkout like every other hit.
+
+An installation that came up across majors has such calls more often than a
+new package.
 
 ### What an empty sweep means
 

@@ -69,7 +69,9 @@ Takes
     # Restrict to entries with any of these index tags, together with tag where both
     # are passed. A package sweeps the major once with the kinds of file it ships,
     # for example TypoScript, TSConfig, Fluid, YAML and Frontend, rather than reads
-    # every entry.
+    # every entry. Such a filter leaves out an entry tagged only with its system
+    # extension, the deprecation of ext_emconf.php among them. So ask for each file
+    # the package ships by its name, as a query of its own.
     tags: [string]  # optional
     # Restrict to entries with this index tag. "ext:form" is the system extension a
     # change is in. "FullyScanned" or "NotScanned" is what the Extension Scanner has

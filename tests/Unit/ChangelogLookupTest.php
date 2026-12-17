@@ -480,4 +480,15 @@ final class ChangelogLookupTest extends TestCase
 
         self::assertSame($byVersion->text, $byTarget->text);
     }
+
+    #[Decision('D-ANS-207')]
+    #[Test]
+    public function aTagSweepIsToldToAskForEachShippedFileByName(): void
+    {
+        $tags = ChangelogLookup::inputSchema()['properties']['tags']['description'];
+        self::assertStringContainsString('ask for each file the package ships by its name', $tags);
+
+        $skill = (string) preg_replace('/\s+/', ' ', (string) file_get_contents(dirname(__DIR__, 2) . '/skills/typo3-sitepackage-development/SKILL.md'));
+        self::assertStringContainsString('query each file the package ships by its name', $skill);
+    }
 }

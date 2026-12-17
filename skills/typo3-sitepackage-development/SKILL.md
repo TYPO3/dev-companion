@@ -53,8 +53,9 @@ copy of them here would go out of date, and nobody could correct it.
 
 5. Run the deprecation sweep of the base with `tags` set to `TypoScript`,
    `TSConfig`, `Fluid`, `YAML` and `Frontend`. Send `excludeTags` set to
-   `PHP-API`. These tags are the kinds of file a sitepackage ships. Also keep
-   the entries about a file the package ships, such as `ext_localconf.php`.
+   `PHP-API`. These tags are the kinds of file a sitepackage ships. Then query
+   each file the package ships by its name, such as `ext_emconf.php`. A tag
+   filter leaves out an entry tagged only `ext:core`.
 
 6. Take the vendor from the project's own packages. Take the author from the
    root `composer.json` or from the git configuration.

@@ -5,6 +5,7 @@ because it looks exactly like an installation that has nothing to say.
 
 See [the decisions readme](../readme.md) for how a session writes an entry and when it adds one.
 
+- [`D-DIS-043`][D-DIS-043] — A step names the console command beside the file · 2026-12-18
 - [`D-DIS-041`][D-DIS-041] — The brief names the skill list as the first way in · 2026-12-11
 - [`D-DIS-042`][D-DIS-042] — A skill read natively is the body the tool serves · 2026-12-11
 - [`D-DIS-038`][D-DIS-038] — A server outside any repository serves the skills from a tool · 2026-12-10
@@ -42,6 +43,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-DIS-001`][D-DIS-001] — The root package counts as an installed package · 2026-07-29
 - [`D-DIS-004`][D-DIS-004] — The version comes from the core package, not from the console · 2026-07-29
 
+[D-DIS-043]: dis-043-a-step-names-the-console-command-beside-the-file.md
 [D-DIS-041]: dis-041-the-brief-names-the-skill-list-as-the-first-way-in.md
 [D-DIS-042]: dis-042-a-skill-read-natively-is-the-body-the-tool-serves.md
 [D-DIS-038]: dis-038-a-server-outside-any-repository-serves-the-skills-from-a-tool.md

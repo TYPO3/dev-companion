@@ -9,8 +9,8 @@ coveredBy:
 
 # D-DIS-039 — An answer names the file that replaces an absent tool
 
-**An answer that names an absent tool gets a notice in front. It names the
-file in the checkout that gives the same fact.**
+**An answer that names an absent tool gets a notice in front. It names the file
+in the checkout that gives the same fact.**
 
 ## Evidence
 
@@ -26,13 +26,14 @@ file in the checkout that gives the same fact.**
 ## Decided
 
 - The maintainer asked for both on 2026-12-10.
-- Files rather than commands. A file is there in every checkout. A command
-  depends on the version and the packages installed.
+- Files rather than commands, until `D-DIS-043` added a command beside the file.
+  A file is there in every checkout. A command depends on the version and the
+  packages installed.
 - The replacements stand in `knowledge/server-scope.json`, one per tool, beside
   the other texts for a server outside any repository.
-- A skill says it in the step itself, where the absent tool first stands in
-  each file. Three more sessions on 2026-12-10 asked for that rather than a
-  list in front of the skill. The list stays for every other answer.
+- A skill says it in the step itself, where the absent tool first stands in each
+  file. Three more sessions on 2026-12-10 asked for that rather than a list in
+  front of the skill. The list stays for every other answer.
 
 ## Wrong if
 

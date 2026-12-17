@@ -141,6 +141,29 @@ final class SkillLookupTest extends TestCase
         self::assertStringNotContainsString('typo3_project_describe:', Coverage::absentToolsNotice($skill));
     }
 
+    /**
+     * A console command stands beside the file, guarded by whether the console
+     * lists it rather than by a version (`dev-companion-cloud#81`).
+     */
+    #[Decision('D-DIS-043')]
+    #[Test]
+    public function aStepWithAnAbsentRegistryToolNamesTheConsoleCommandThatPrintsIt(): void
+    {
+        putenv(ExcludedTools::VARIABLE . '=typo3_backend_module_lookup,typo3_configuration_lookup,typo3_project_describe');
+
+        $notice = Coverage::absentToolsNotice('typo3_backend_module_lookup, typo3_configuration_lookup and typo3_project_describe');
+        self::assertStringContainsString('run the console command `debug:backend:modules` where the console lists it', $notice);
+        self::assertStringContainsString('`configuration:show <path> --type=active` where the console lists it', $notice);
+        self::assertStringContainsString('the console commands `site:list` and `site:show` for the sites', $notice);
+
+        $skill = Registry::call('typo3_skill_lookup', ['id' => 'typo3-backend-module-development'])->text;
+        self::assertStringContainsString(
+            '`typo3_backend_module_lookup` (not in your tool list here: read Configuration/Backend/Modules.php',
+            $skill,
+        );
+        self::assertStringContainsString('`debug:backend:modules` where the console lists it)', $skill);
+    }
+
     #[Test]
     public function theInstructionsOutsideAnyRepositoryNameEveryPublishedSkill(): void
     {

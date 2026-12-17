@@ -176,6 +176,73 @@ test('the page module opens for an authenticated editor', async ({ page }) => {
 });
 ```
 
+## Build/tests/browser/frontend/form.spec.ts
+
+```ts
+import { test, expect } from '@playwright/test';
+
+// The page with the form, one required field as the editor labelled it, and
+// the text the confirmation shows.
+const formPage = '/contact';
+const requiredLabel = 'Name';
+const confirmation = 'Thank you';
+
+test('a required field left empty is answered by the server', async ({ page }) => {
+  await page.goto(formPage);
+  const form = page.locator('form').filter({ has: page.getByRole('button', { name: 'Submit' }) });
+
+  // The browser's own required check stops the submit before the server
+  // sees it. The spec is about the server's validation.
+  await form.evaluate((element) => element.setAttribute('novalidate', ''));
+  await form.getByRole('button', { name: 'Submit' }).click();
+
+  await expect(form.getByRole('alert')).not.toHaveCount(0);
+});
+
+test('a filled form reaches its confirmation', async ({ page }) => {
+  await page.goto(formPage);
+  const form = page.locator('form').filter({ has: page.getByRole('button', { name: 'Submit' }) });
+
+  // ext:form appends the required mark to the label, so its name is "Name *".
+  const field = form.getByLabel(`${requiredLabel} *`, { exact: true });
+  await expect(field).toHaveCount(1);
+  await field.fill('Playwright');
+  await form.getByRole('button', { name: 'Submit' }).click();
+
+  await expect(page.locator('body')).toContainText(confirmation);
+});
+```
+
+## What an ext:form form renders
+
+A site suite asserts a form more often than anything else. Five properties of
+ext:form decide how a spec addresses it.
+
+- **The label has the required mark.** ext:form appends a `<span>` with `*` to
+  the label of a required field. So the accessible name is "Name *", and
+  `getByLabel('Name', { exact: true })` matches nothing.
+- **The browser checks a required field first.** The form editor writes
+  `required` into the field's `fluidAdditionalAttributes`. A spec of the
+  server's validation sets `novalidate` on the form before the submit. A form
+  definition written by hand can lack the attribute.
+- **The error is an alert.** Each field with an error has a `<span>` with
+  `role="alert"` below it. A spec asserts that, not the error class.
+- **The URL after the submit is the action URL.** The form posts to the page
+  with the plugin's arguments and `#` plus the form's id. So a spec asserts the
+  content, not the URL. A Redirect finisher answers with a 303 to its own page
+  and its own fragment.
+- **The honeypot is a text field.** It has a random name, `aria-hidden="true"`
+  and `tabindex="-1"`, and the CSS moves it off the screen. `getByRole` leaves
+  it out. A loop over every `input` fills it, and the server then sends the form
+  back with no visible error.
+
+## The aria state of a field with an error
+
+**Since:** 14
+
+A field with an error has `aria-invalid="true"`. Its `aria-describedby` names
+the `<span>` with the error. A spec can assert both on the field itself.
+
 ## Reaching into a module
 
 The spec above asserts the URL and nothing in the page, which is why it contains

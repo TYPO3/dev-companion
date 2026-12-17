@@ -1083,6 +1083,24 @@ final class KnowledgeTest extends TestCase
         self::assertStringContainsString('Push the top link once', $section['body']);
     }
 
+    /**
+     * Three form specs failed first on properties of ext:form, and the
+     * Playwright page had nothing on a form — `D-KNW-205`.
+     */
+    #[Decision('D-KNW-205')]
+    #[TestWith(['playwright ext:form form required field label'])]
+    #[TestWith(['playwright form honeypot'])]
+    #[Test]
+    public function aFormSpecFindsWhatExtFormRenders(string $task): void
+    {
+        $section = Documents::search($task)[0];
+
+        self::assertSame('What an ext:form form renders', $section['heading']);
+        self::assertStringContainsString('So the accessible name is "Name *"', $section['body']);
+        self::assertStringContainsString('`role="alert"`', $section['body']);
+        self::assertStringContainsString('The honeypot is a text field.', $section['body']);
+    }
+
     #[Decision('D-SKL-021')]
     #[Test]
     public function theFetchDirectionNamesTheRemoteTheChangeRefIsOn(): void

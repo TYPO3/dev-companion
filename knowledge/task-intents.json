@@ -388,7 +388,7 @@
     "rulesQuery": "",
     "checklist": [
       "Read what the repository already has before adding anything: a .php-cs-fixer.dist.php, an .editorconfig, a Composer script naming either, and a CI step calling one. Half an infrastructure is the ordinary case, and a second rule set beside an existing one is a second answer to maintain.",
-      "Take the rule set from typo3/coding-standards rather than assembling one, and let the solver pick the release: the package is below 1.0 and its PHP floor decides which one the extension's declared range can have.",
+      "Where the repository has no rule set, take the one from typo3/coding-standards rather than assembling one, and let the solver pick the release: the package is below 1.0 and its PHP floor decides which one the extension's declared range can have. Where it has a rule set that passes, keep it. Report the difference to typo3/coding-standards as a finding, with the size of the diff a dry run of that set shows, and make a switch its own commit when the user asks for one.",
       "Keep the check and the fix as two commands. The fixing run exits 0 whether it rewrote the tree or not, so only the dry run is a verdict CI can read.",
       "Confirm what the fixer's paths actually reach with its own dry run before the first write, and read the file list rather than the summary. The shipped extension configuration scans the whole package directory, and what an installed TYPO3 beneath it costs depends on where that installation was put.",
       "Where the tree does not pass the check yet, the conformance commits come first and the commit adding the check comes last, so no commit fails the check it introduces. Verify by running the check at the new HEAD."

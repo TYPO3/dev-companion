@@ -10,6 +10,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-KNW-200`][D-KNW-200] — The core reads a set's constants file and keeps an undeclared setting · 2026-12-17
 - [`D-KNW-201`][D-KNW-201] — A hint names a static select value as editor input · 2026-12-17
 - [`D-KNW-202`][D-KNW-202] — security-sinks names the sinks three audits missed · 2026-12-17
+- [`D-KNW-203`][D-KNW-203] — An existing fixer rule set that passes stays · 2026-12-17
 - [`D-KNW-192`][D-KNW-192] — A protected member of an ordinary core class needs no changelog entry · 2026-12-15
 - [`D-KNW-194`][D-KNW-194] — A service class keeps no state between calls · 2026-12-15
 - [`D-KNW-195`][D-KNW-195] — An interface in the core declares no constructor · 2026-12-15
@@ -202,6 +203,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-KNW-200]: knw-200-the-core-reads-a-sets-constants-file-and-keeps-an-undeclared-setting.md
 [D-KNW-201]: knw-201-a-hint-names-a-static-select-value-as-editor-input.md
 [D-KNW-202]: knw-202-security-sinks-names-the-sinks-three-audits-missed.md
+[D-KNW-203]: knw-203-an-existing-fixer-rule-set-that-passes-stays.md
 [D-KNW-192]: knw-192-a-protected-member-of-an-ordinary-core-class-needs-no-changelog-entry.md
 [D-KNW-194]: knw-194-a-service-class-keeps-no-state-between-calls.md
 [D-KNW-195]: knw-195-an-interface-in-the-core-declares-no-constructor.md

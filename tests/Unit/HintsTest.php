@@ -3271,6 +3271,20 @@ final class HintsTest extends TestCase
         ];
     }
 
+    #[Decision('D-KNW-203')]
+    #[Test]
+    public function anExistingFixerRuleSetThatPassesStays(): void
+    {
+        $task = 'keep the existing php-cs-fixer rule set or switch to typo3/coding-standards';
+        self::assertSame('extension-coding-standards', Hints::find([], $task, 6)['matchedHints'][0]['id']);
+
+        $hint = implode("\n", array_column(Hints::byId('extension-coding-standards')['hints'], 'text'));
+        self::assertStringContainsString('with a rule list of its own that passes stays', $hint);
+
+        $checklist = json_encode(TaskIntents::load(), JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
+        self::assertStringContainsString('Where the repository has no rule set, take the one from typo3/coding-standards', $checklist);
+    }
+
     #[Decision('D-KNW-202')]
     #[DataProvider('sinksAnAuditMissed')]
     #[Test]

@@ -297,6 +297,13 @@ Verify with `git diff --stat {path}` rather than with `git status`. A clean
 status confirms the restore on a file you did not edit. On a file you did edit,
 it means the loss.
 
+**A probe in TypeScript runs against the built file.** The JavaScript tests
+import the output of the build, not the source. A build that fails leaves the
+old output, and the tests stay green. So rebuild after the probe, and read the
+result of the build. Then check that the built file changed. Where
+`Build/tsconfig.json` sets `noUnusedLocals`, a private method the probe leaves
+unused fails the build. Disable the call with a condition rather than remove it.
+
 **A finding that turns on what the frontend rendered is one no reading can
 settle.** TypoScript defaults, TypoScript in an `ext_localconf.php` and anything
 below `lib.parseFunc` are such cases. So is a PHP change to the request

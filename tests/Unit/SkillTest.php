@@ -2154,6 +2154,23 @@ final class SkillTest extends TestCase
      * the old file in place. Its build and JavaScript suites ran in a fresh
      * worktree, which the skill said no suite does (`D-SKL-123`).
      */
+    /**
+     * A review probe removed a call, the build failed on the unused method,
+     * and the tests stayed green on the old file — `D-SKL-139`.
+     */
+    #[Decision('D-SKL-139')]
+    #[Test]
+    public function aReviewProbeInTypeScriptRebuildsAndChecksTheBuiltFile(): void
+    {
+        $skill = self::flat((string) file_get_contents(Paths::root() . '/skills/typo3-core-patch-review/SKILL.md'));
+        self::assertStringContainsString('**A probe in TypeScript runs against the built file.**', $skill);
+        self::assertStringContainsString('Then check that the built file changed.', $skill);
+        self::assertStringContainsString('Disable the call with a condition rather than remove it.', $skill);
+
+        $hints = (string) file_get_contents(Paths::knowledge() . '/test-suite-hints.json');
+        self::assertStringContainsString('a build that fails leaves the old file, and the tests stay green', $hints);
+    }
+
     #[Decision('D-SKL-123')]
     #[Test]
     public function aCheckoutSaysTheSuitesRunAgainstTheBuiltOutput(): void

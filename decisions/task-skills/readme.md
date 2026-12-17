@@ -18,6 +18,7 @@ one is added.
 - [`D-SKL-136`][D-SKL-136] — A module finds the source of its data first · 2026-12-17
 - [`D-SKL-137`][D-SKL-137] — The pinned versions surface names a source for each kind of pin · 2026-12-17
 - [`D-SKL-138`][D-SKL-138] — A stop report says what each conflicting commit changed · 2026-12-17
+- [`D-SKL-139`][D-SKL-139] — A review probe in TypeScript checks the built file · 2026-12-17
 - [`D-SKL-125`][D-SKL-125] — A core patch names its gain before its code · 2026-12-16
 - [`D-SKL-126`][D-SKL-126] — The effect of a core change decides its keyword · 2026-12-16
 - [`D-SKL-127`][D-SKL-127] — A technical cause is not a judgement · 2026-12-16
@@ -149,6 +150,7 @@ one is added.
 [D-SKL-136]: skl-136-a-module-finds-the-source-of-its-data-first.md
 [D-SKL-137]: skl-137-the-pinned-versions-surface-names-a-source-for-each-kind-of-pin.md
 [D-SKL-138]: skl-138-a-stop-report-says-what-each-conflicting-commit-changed.md
+[D-SKL-139]: skl-139-a-review-probe-in-typescript-checks-the-built-file.md
 [D-SKL-125]: skl-125-a-core-patch-names-its-gain-before-its-code.md
 [D-SKL-126]: skl-126-the-effect-of-a-core-change-decides-its-keyword.md
 [D-SKL-127]: skl-127-a-technical-cause-is-not-a-judgement.md

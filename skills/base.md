@@ -82,8 +82,8 @@ report.
 
    Leave `targetVersion` out unless the task is about one major alone. Without
    it, the guide answers for every major the package declares, the installed one
-   included. A version you pass narrows the answer to that version. A server that
-   reads no checkout cannot see the declaration. There, pass the
+   included. A version you pass narrows the answer to that version. A server
+   that reads no checkout cannot see the declaration. There, pass the
    `typo3/cms-core` constraint from `composer.json` as written, for example
    `^13.4 || ^14.3`.
 
@@ -348,6 +348,11 @@ Where the project contradicts the user's request, say so before you build on
 either. This server states what the project contains. It does not state what the
 person meant. Where two answers are both right, name them and ask. A question
 after the work can mean the work was wasted.
+
+One search of the checkout may come before the order is over. It establishes
+whether the subject the request names is there: the class, the table, the data.
+It is a search for one name, not a read of the code. Where the subject is not
+there, ask before the calls that plan the work.
 
 ## Say where each finding comes from
 

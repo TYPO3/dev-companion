@@ -546,6 +546,8 @@ Called with:
             - Write the commit message with typo3_commit_message_guide and workflow="core": summarize the changed behavior, the affected area and the commands you ran, and it returns a draft that has the keyword, the trailers and the wrapping.
 
             Establish in your checkout — this server cannot see it:
+            - Whether the subject the task names exists in the checkout: the class, the table, the module or the data
+              Search the checkout for it before you choose where the work goes. Where it is not there, ask the user rather than build what the request assumed. A word with two meanings in TYPO3 has two searches: "repository" is an Extbase repository and the git repository.
             - Which files the task actually touches
               git status --short and git diff --name-only in the core checkout, then call typo3_hint_lookup with those paths for the conventions that apply to them.
             - Which tests already cover them
@@ -978,6 +980,10 @@ Called with:
                 ],
                 "checkoutDiscovery": [
                     {
+                        "establish": "Whether the subject the task names exists in the checkout: the class, the table, the module or the data",
+                        "how": "Search the checkout for it before you choose where the work goes. Where it is not there, ask the user rather than build what the request assumed. A word with two meanings in TYPO3 has two searches: \"repository\" is an Extbase repository and the git repository."
+                    },
+                    {
                         "establish": "Which files the task actually touches",
                         "how": "git status --short and git diff --name-only in the core checkout, then call typo3_hint_lookup with those paths for the conventions that apply to them."
                     },
@@ -1122,6 +1128,8 @@ Called with:
             - Write the commit message with typo3_commit_message_guide and workflow="core": summarize the changed behavior, the affected area and the commands you ran, and it returns a draft that has the keyword, the trailers and the wrapping.
 
             Establish in your checkout — this server cannot see it:
+            - Whether the subject the task names exists in the checkout: the class, the table, the module or the data
+              Search the checkout for it before you choose where the work goes. Where it is not there, ask the user rather than build what the request assumed. A word with two meanings in TYPO3 has two searches: "repository" is an Extbase repository and the git repository.
             - Which files the task actually touches
               git status --short and git diff --name-only in the core checkout, then call typo3_hint_lookup with those paths for the conventions that apply to them.
             - Which tests already cover them
@@ -1378,6 +1386,10 @@ Called with:
                 ],
                 "checkoutDiscovery": [
                     {
+                        "establish": "Whether the subject the task names exists in the checkout: the class, the table, the module or the data",
+                        "how": "Search the checkout for it before you choose where the work goes. Where it is not there, ask the user rather than build what the request assumed. A word with two meanings in TYPO3 has two searches: \"repository\" is an Extbase repository and the git repository."
+                    },
+                    {
                         "establish": "Which files the task actually touches",
                         "how": "git status --short and git diff --name-only in the core checkout, then call typo3_hint_lookup with those paths for the conventions that apply to them."
                     },
@@ -1556,6 +1568,8 @@ Called with:
             - Write the commit message with typo3_commit_message_guide and workflow="core": summarize the changed behavior, the affected area and the commands you ran, and it returns a draft that has the keyword, the trailers and the wrapping.
 
             Establish in your checkout — this server cannot see it:
+            - Whether the subject the task names exists in the checkout: the class, the table, the module or the data
+              Search the checkout for it before you choose where the work goes. Where it is not there, ask the user rather than build what the request assumed. A word with two meanings in TYPO3 has two searches: "repository" is an Extbase repository and the git repository.
             - Which files the task actually touches
               git status --short and git diff --name-only in the core checkout, then call typo3_hint_lookup with those paths for the conventions that apply to them.
             - Which tests already cover them
@@ -1892,6 +1906,10 @@ Called with:
                     "Write the commit message with typo3_commit_message_guide and workflow=\"core\": summarize the changed behavior, the affected area and the commands you ran, and it returns a draft that has the keyword, the trailers and the wrapping."
                 ],
                 "checkoutDiscovery": [
+                    {
+                        "establish": "Whether the subject the task names exists in the checkout: the class, the table, the module or the data",
+                        "how": "Search the checkout for it before you choose where the work goes. Where it is not there, ask the user rather than build what the request assumed. A word with two meanings in TYPO3 has two searches: \"repository\" is an Extbase repository and the git repository."
+                    },
                     {
                         "establish": "Which files the task actually touches",
                         "how": "git status --short and git diff --name-only in the core checkout, then call typo3_hint_lookup with those paths for the conventions that apply to them."

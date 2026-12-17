@@ -2155,6 +2155,28 @@ final class SkillTest extends TestCase
      * worktree, which the skill said no suite does (`D-SKL-123`).
      */
     /**
+     * Three sessions met a request about something the checkout does not have,
+     * and the brief matched the words and said nothing on the premise —
+     * `D-GUI-052`.
+     */
+    #[Decision('D-GUI-052')]
+    #[Test]
+    public function aBriefSaysToCheckThatTheSubjectOfTheRequestExists(): void
+    {
+        $brief = Registry::call('typo3_task_guide', [
+            'task' => 'Add tests for the repository persistence behavior',
+            'changeType' => 'test',
+            'repository' => 'extension',
+            'targetVersion' => '14.3',
+        ]);
+        self::assertStringStartsWith('Whether the subject the task names exists in the checkout', $brief->data['checkoutDiscovery'][0]['establish']);
+        self::assertStringContainsString('"repository" is an Extbase repository and the git repository', $brief->data['checkoutDiscovery'][0]['how']);
+
+        $base = self::flat((string) file_get_contents(Paths::root() . '/skills/base.md'));
+        self::assertStringContainsString('One search of the checkout may come before the order is over.', $base);
+    }
+
+    /**
      * A review probe removed a call, the build failed on the unused method,
      * and the tests stayed green on the old file — `D-SKL-139`.
      */

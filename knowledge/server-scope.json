@@ -582,6 +582,10 @@
   ],
   "checkoutDiscovery": [
     {
+      "establish": "Whether the subject the task names exists in the checkout: the class, the table, the module or the data",
+      "how": "Search the checkout for it before you choose where the work goes. Where it is not there, ask the user rather than build what the request assumed. A word with two meanings in TYPO3 has two searches: \"repository\" is an Extbase repository and the git repository."
+    },
+    {
       "establish": "Which files the task actually touches",
       "how": "git status --short and git diff --name-only in the core checkout, then call typo3_hint_lookup with those paths for the conventions that apply to them."
     },

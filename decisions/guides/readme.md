@@ -6,6 +6,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 
 - [`D-GUI-050`][D-GUI-050] — A task that ships the content names the distribution skill · 2026-12-17
 - [`D-GUI-051`][D-GUI-051] — A brief for several declared majors names the rule for the one not installed · 2026-12-17
+- [`D-GUI-052`][D-GUI-052] — A brief says to check that the subject of the request exists · 2026-12-17
 - [`D-GUI-048`][D-GUI-048] — An issue says why something has to change, never how · 2026-12-16
 - [`D-GUI-049`][D-GUI-049] — A commit message stays true to its commit · 2026-12-16
 - [`D-GUI-039`][D-GUI-039] — A brief outside the core quotes no hint for the core · 2026-12-10
@@ -57,6 +58,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 
 [D-GUI-050]: gui-050-a-task-that-ships-the-content-names-the-distribution-skill.md
 [D-GUI-051]: gui-051-a-brief-for-several-declared-majors-names-the-rule-for-the-one-not-installed.md
+[D-GUI-052]: gui-052-a-brief-says-to-check-that-the-subject-of-the-request-exists.md
 [D-GUI-048]: gui-048-an-issue-says-why-something-has-to-change-never-how.md
 [D-GUI-049]: gui-049-a-commit-message-stays-true-to-its-commit.md
 [D-GUI-039]: gui-039-a-brief-outside-the-core-quotes-no-hint-for-the-core.md

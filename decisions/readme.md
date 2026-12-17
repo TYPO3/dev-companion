@@ -1021,6 +1021,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 ### guides
 
 - [`D-GUI-050`][D-GUI-050] — A task that ships the content names the distribution skill · 2026-12-17
+- [`D-GUI-051`][D-GUI-051] — A brief for several declared majors names the rule for the one not installed · 2026-12-17
 - [`D-GUI-048`][D-GUI-048] — An issue says why something has to change, never how · 2026-12-16
 - [`D-GUI-049`][D-GUI-049] — A commit message stays true to its commit · 2026-12-16
 - [`D-GUI-039`][D-GUI-039] — A brief outside the core quotes no hint for the core · 2026-12-10
@@ -1071,6 +1072,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-GUI-001`][D-GUI-001] — A missing release target becomes a placeholder, not `main` · 2026-07-29
 
 [D-GUI-050]: guides/gui-050-a-task-that-ships-the-content-names-the-distribution-skill.md
+[D-GUI-051]: guides/gui-051-a-brief-for-several-declared-majors-names-the-rule-for-the-one-not-installed.md
 [D-GUI-048]: guides/gui-048-an-issue-says-why-something-has-to-change-never-how.md
 [D-GUI-049]: guides/gui-049-a-commit-message-stays-true-to-its-commit.md
 [D-GUI-039]: guides/gui-039-a-brief-outside-the-core-quotes-no-hint-for-the-core.md

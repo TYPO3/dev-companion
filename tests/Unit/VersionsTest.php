@@ -376,6 +376,25 @@ final class VersionsTest extends TestCase
         self::assertStringContainsString('^13.4 || ^14.3', $result->text);
     }
 
+    /**
+     * A test task on `^14.3 || 15.0.x-dev` ran on 14.3 alone, and the rule for
+     * the other major stood in a section the session skipped — `D-GUI-051`.
+     */
+    #[Decision('D-GUI-051')]
+    #[Test]
+    public function aBriefForSeveralDeclaredMajorsNamesTheRuleForTheOneNotInstalled(): void
+    {
+        Instance::discoverFrom(null);
+        $rule = 'documentId="extension/compatibility/a-declared-major-that-is-not-installed"';
+        $task = ['task' => 'Add test coverage for the new validator', 'changeType' => 'test', 'paths' => ['Classes/Validation/Validator.php']];
+
+        $several = Registry::call('typo3_task_guide', $task + ['targetVersion' => '^14.3 || 15.0.x-dev']);
+        self::assertStringContainsString($rule, implode("\n", array_column($several->data['nextTools'], 'when')));
+
+        $one = Registry::call('typo3_task_guide', $task + ['targetVersion' => '14.3']);
+        self::assertStringNotContainsString($rule, implode("\n", array_column($one->data['nextTools'], 'when')));
+    }
+
     #[Decision('D-VER-010')]
     #[Test]
     public function aStatedConstraintIsAnsweredForEveryMajorItAdmits(): void

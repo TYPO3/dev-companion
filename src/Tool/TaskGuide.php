@@ -1206,6 +1206,7 @@ final class TaskGuide extends ReadOnlyTool
             $outsideCore,
             $changesNothing,
             $skills,
+            $targets,
         );
         $lines[] = '';
         $lines[] = 'Next lookups for this task:';
@@ -1469,6 +1470,7 @@ final class TaskGuide extends ReadOnlyTool
      * @param array<int, string> $domains
      * @param array<int, string> $hintIds ids of the hints this brief matched
      * @param array<int, string> $skills the skills the brief names
+     * @param array<int, int> $targets every major the stated constraint admits
      * @return array<int, array{tool: string, when: string}>
      */
     private static function nextTools(
@@ -1479,6 +1481,7 @@ final class TaskGuide extends ReadOnlyTool
         bool $outsideCore,
         bool $changesNothing,
         array $skills = [],
+        array $targets = [],
     ): array {
         // The skill first, where the brief names one. A session on a core
         // patch read a brief that named typo3-core-patch-development, followed
@@ -1491,6 +1494,15 @@ final class TaskGuide extends ReadOnlyTool
             foreach ($intent['tools'] as $tool) {
                 $candidates[] = (string) $tool;
             }
+        }
+        // A package that declares several majors runs on one of them here.
+        // base.md names the rule only in a section a session skips — `D-GUI-051`.
+        if ($outsideCore && count($targets) > 1) {
+            $candidates[] = sprintf(
+                'typo3_rule_lookup with documentId="extension/compatibility/a-declared-major-that-is-not-installed", '
+                    . 'where one of the declared majors %s is not installed',
+                implode(', ', $targets),
+            );
         }
 
         if (array_intersect([Domains::CSS, Domains::FLUID], $domains) !== []) {
@@ -1562,10 +1574,16 @@ final class TaskGuide extends ReadOnlyTool
         $suggestions = [];
         foreach ($candidates as $candidate) {
             $tool = strtok($candidate, ' ,');
-            if ($tool === false || isset($suggestions[$tool]) || !ExcludedTools::offers($tool)) {
+            if ($tool === false || !ExcludedTools::offers($tool)) {
                 continue;
             }
-            $suggestions[$tool] = [
+            // A rule document named by id is a call of its own, not the
+            // generic fallback for its tool.
+            $key = preg_match('/documentId="([^"]+)"/', $candidate, $document) === 1 ? $tool . '#' . $document[1] : $tool;
+            if (isset($suggestions[$key])) {
+                continue;
+            }
+            $suggestions[$key] = [
                 'tool' => $tool,
                 // The candidates stand as one sentence, "tool, when", so the
                 // separator has to come off with the tool name. Otherwise both

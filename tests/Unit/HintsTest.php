@@ -3257,6 +3257,17 @@ final class HintsTest extends TestCase
         self::assertStringContainsString('the service returns it', $written);
     }
 
+    #[Decision('D-KNW-199')]
+    #[Test]
+    public function aHintSaysTheDeprecationLogIsOffByDefault(): void
+    {
+        self::assertSame('deprecated-apis', Hints::find([], 'turn on the deprecation log', 6)['matchedHints'][0]['id']);
+
+        $written = json_encode(Hints::byId('deprecated-apis'), JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
+        self::assertStringContainsString('The deprecation log is off by default', $written);
+        self::assertStringContainsString("['disabled'] to false", $written);
+    }
+
     #[Decision('D-KNW-198')]
     #[Test]
     public function theFileAnswerSaysWhereTheCoreSanitizesAnSvg(): void

@@ -128,6 +128,14 @@ Answers with
         # The name of the entry's page, which as the query reaches this entry alone.
         # An issue number can reach several, a Breaking and the Feature beside it.
         name: string
+        # What changed, as the entry's own Description section states it: the names
+        # it removes or deprecates. Returned where the call reached one entry, like
+        # migration, and empty otherwise.
+        description: string
+        # What the change does to code that still uses the old way, as the entry's
+        # own Impact section states it. Returned where the call reached one entry,
+        # like migration, and empty otherwise.
+        impact: string
         # What to write instead, as the entry's own Migration section states it,
         # code blocks included. Returned where the call reached one entry: by its
         # name, or by any query that matched one. A sweep of seventy-five is a list
@@ -137,9 +145,8 @@ Answers with
         # Index tags. FullyScanned or PartiallyScanned means the extension scanner
         # has a matcher for it.
         tags: [string]
-        # Where to read the description and the migration: an EXT: reference where
-        # the installation ships the entry, and the docs.typo3.org URL where it does
-        # not.
+        # Where to read the entry whole: an EXT: reference where the installation
+        # ships the entry, and the docs.typo3.org URL where it does not.
         file: string
         # The entry as docs.typo3.org renders it, on every entry.
         url: string
@@ -252,7 +259,7 @@ The answer has exactly one of these sets of fields:
 Answered
 --------
 
-Recorded on 2026-12-05 by ``bin/cli tools:record``. Of two working directories,
+Recorded on 2026-12-17 by ``bin/cli tools:record``. Of two working directories,
 because what this server answers depends on the one a client is in. Neither
 fills the whole surface. Answered against core-checkout, TYPO3 14.3.11-dev, the
 14.3 core checkout below .checkouts/. Its console is out of reach:
@@ -289,6 +296,30 @@ From the 14.3 core checkout
             1 changelog entry with "ext_tables.php":
             - 14.3 Deprecation: ext_tables.php in extensions (#109438) — removed in v15.0
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109438-ExtTablesPhpInExtensions.html — PHP-API, NotScanned, ext:core
+
+            Description
+            Extensions that still ship an `ext_tables.php` file will now trigger
+            a PHP `E_USER_DEPRECATED` error when the file is loaded during
+            a non-cached request or cache warm-up.
+
+            The `ext_tables.php` file was historically used to register backend
+            modules, page doktypes, user settings, and other runtime configuration.
+            All of these use cases now have dedicated alternatives in modern TYPO3:
+
+            -   Backend modules: [`Configuration/Backend/Modules.php`](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/FileStructure/Configuration/Backend/Index.html#file-extension-configuration-backend-modules-php)
+            -   Backend routes: [`Configuration/Backend/Routes.php`](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/FileStructure/Configuration/Backend/Index.html#file-extension-configuration-backend-routes-php)
+            -   User settings: [`Configuration/TCA/Overrides/be_users.php`](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/FileStructure/Configuration/TCA/Index.html#file-extension-configuration-tca-overridessomefile-php)
+                (see [forge#108843](https://forge.typo3.org/issues/108843))
+            -   Page doktype allowed record types: [`Configuration/TCA/Overrides/pages.php`](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/FileStructure/Configuration/TCA/Index.html#file-extension-configuration-tca-overridessomefile-php)
+                (see [forge#108557](https://forge.typo3.org/issues/108557))
+
+            Impact
+            A PHP `E_USER_DEPRECATED` error is triggered for every third-party
+            extension that still provides an `ext_tables.php` file whenever
+            `ext_tables.php` files are loaded without caching, for example during
+            cache warm-up or in a development context.
+
+            Support for `ext_tables.php` will be removed in TYPO3 v15.0.
 
             Migration
             Move all registration from `ext_tables.php` to the appropriate
@@ -371,7 +402,7 @@ From the 14.3 core checkout
             Once all registrations have been moved, the `ext_tables.php` file
             can be removed from the extension.
 
-            The migration above is the entry's own section. Read the file for the rest of the description. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you.
+            The description, the impact and the migration above are the entry's own sections. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you.
             An entry marked manual is what docs.typo3.org renders today, after every merge, and it links by URL. For a major that is not released yet it is still being written. An identifier search reaches it by the PHP classes and methods it names, and by no other identifier.
             A deprecated API keeps working until the next major release. An entry that states a removal version overrides that, and some state one more than a major away. An empty removal is what the entry states, not a promise that no removal is planned.
 
@@ -392,6 +423,8 @@ From the 14.3 core checkout
                         "title": "ext_tables.php in extensions",
                         "name": "Deprecation-109438-ExtTablesPhpInExtensions",
                         "removal": "15.0",
+                        "description": "Extensions that still ship an `ext_tables.php` file will now trigger\na PHP `E_USER_DEPRECATED` error when the file is loaded during\na non-cached request or cache warm-up.\n\nThe `ext_tables.php` file was historically used to register backend\nmodules, page doktypes, user settings, and other runtime configuration.\nAll of these use cases now have dedicated alternatives in modern TYPO3:\n\n-   Backend modules: [`Configuration/Backend/Modules.php`](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/FileStructure/Configuration/Backend/Index.html#file-extension-configuration-backend-modules-php)\n-   Backend routes: [`Configuration/Backend/Routes.php`](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/FileStructure/Configuration/Backend/Index.html#file-extension-configuration-backend-routes-php)\n-   User settings: [`Configuration/TCA/Overrides/be_users.php`](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/FileStructure/Configuration/TCA/Index.html#file-extension-configuration-tca-overridessomefile-php)\n    (see [forge#108843](https://forge.typo3.org/issues/108843))\n-   Page doktype allowed record types: [`Configuration/TCA/Overrides/pages.php`](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/FileStructure/Configuration/TCA/Index.html#file-extension-configuration-tca-overridessomefile-php)\n    (see [forge#108557](https://forge.typo3.org/issues/108557))",
+                        "impact": "A PHP `E_USER_DEPRECATED` error is triggered for every third-party\nextension that still provides an `ext_tables.php` file whenever\n`ext_tables.php` files are loaded without caching, for example during\ncache warm-up or in a development context.\n\nSupport for `ext_tables.php` will be removed in TYPO3 v15.0.",
                         "migration": "Move all registration from `ext_tables.php` to the appropriate\nconfiguration files.\n\n### User settings {#user-settings}\n\nUser settings previously registered via\n`\\TYPO3\\CMS\\Core\\Utility\\ExtensionManagementUtility::addFieldsToUserSettings()` in\n`ext_tables.php` should now be registered via\n`\\TYPO3\\CMS\\Core\\Utility\\ExtensionManagementUtility::addUserSetting()` in\n[`Configuration/TCA/Overrides/be_users.php`](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/FileStructure/Configuration/TCA/Index.html#file-extension-configuration-tca-overridessomefile-php).\n\nBefore:\n\n**ext_tables.php**\n\n```php\nuse TYPO3\\CMS\\Core\\Utility\\ExtensionManagementUtility;\n\n$GLOBALS['TYPO3_USER_SETTINGS']['columns']['myCustomSetting'] = [\n    'type' => 'check',\n    'label' => 'LLL:EXT:my_ext/Resources/Private/Language/locallang.xlf:myCustomSetting',\n];\nExtensionManagementUtility::addFieldsToUserSettings(\n    'myCustomSetting',\n    'after:emailMeAtLogin'\n);\n```\n\nAfter:\n\n**Configuration/TCA/Overrides/be_users.php**\n\n```php\nuse TYPO3\\CMS\\Core\\Utility\\ExtensionManagementUtility;\n\nExtensionManagementUtility::addUserSetting(\n    'myCustomSetting',\n    [\n        'label' => 'LLL:EXT:my_ext/Resources/Private/Language/locallang.xlf:myCustomSetting',\n        'config' => [\n            'type' => 'check',\n            'renderType' => 'checkboxToggle',\n        ],\n    ],\n    'after:emailMeAtLogin'\n);\n```\n\n### Page doktype allowed record types {#page-doktype-allowed-record-types}\n\nPage doktypes previously registered via `\\TYPO3\\CMS\\Core\\DataHandling\\PageDoktypeRegistry->add()` in\n`ext_tables.php` should now use the TCA option\n`allowedRecordTypes` in [`Configuration/TCA/Overrides/pages.php`](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/FileStructure/Configuration/TCA/Index.html#file-extension-configuration-tca-overridessomefile-php).\n\nBefore:\n\n**ext_tables.php**\n\n```php\n\\TYPO3\\CMS\\Core\\Utility\\GeneralUtility::makeInstance(\n    \\TYPO3\\CMS\\Core\\DataHandling\\PageDoktypeRegistry::class\n)->add(116, [\n    'allowedTables' => ['tt_content', 'my_custom_record'],\n]);\n```\n\nAfter:\n\n**Configuration/TCA/Overrides/pages.php**\n\n```php\n$GLOBALS['TCA']['pages']['types']['116']['allowedRecordTypes'] = [\n    'tt_content',\n    'my_custom_record',\n];\n```\n\nOnce all registrations have been moved, the `ext_tables.php` file\ncan be removed from the extension.",
                         "tags": [
                             "PHP-API",
@@ -483,7 +516,7 @@ From the 14.3 core checkout
                 ],
                 "removalRule": "A deprecated API keeps working until the next major release. An entry that states a removal version overrides that, and some state one more than a major away. An empty removal is what the entry states, not a promise that no removal is planned.",
                 "owed": [
-                    "The migration above is the entry's own section. Read the file for the rest of the description. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you."
+                    "The description, the impact and the migration above are the entry's own sections. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you."
                 ]
             }
 
@@ -499,6 +532,30 @@ From the fixture installation
             1 changelog entry with "ext_tables.php":
             - 14.3 Deprecation: ext_tables.php in extensions (#109438) — removed in v15.0
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109438-ExtTablesPhpInExtensions.html — PHP-API, NotScanned, ext:core
+
+            Description
+            Extensions that still ship an `ext_tables.php` file will now trigger
+            a PHP `E_USER_DEPRECATED` error when the file is loaded during
+            a non-cached request or cache warm-up.
+
+            The `ext_tables.php` file was historically used to register backend
+            modules, page doktypes, user settings, and other runtime configuration.
+            All of these use cases now have dedicated alternatives in modern TYPO3:
+
+            -   Backend modules: [`Configuration/Backend/Modules.php`](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/FileStructure/Configuration/Backend/Index.html#file-extension-configuration-backend-modules-php)
+            -   Backend routes: [`Configuration/Backend/Routes.php`](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/FileStructure/Configuration/Backend/Index.html#file-extension-configuration-backend-routes-php)
+            -   User settings: [`Configuration/TCA/Overrides/be_users.php`](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/FileStructure/Configuration/TCA/Index.html#file-extension-configuration-tca-overridessomefile-php)
+                (see [forge#108843](https://forge.typo3.org/issues/108843))
+            -   Page doktype allowed record types: [`Configuration/TCA/Overrides/pages.php`](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/FileStructure/Configuration/TCA/Index.html#file-extension-configuration-tca-overridessomefile-php)
+                (see [forge#108557](https://forge.typo3.org/issues/108557))
+
+            Impact
+            A PHP `E_USER_DEPRECATED` error is triggered for every third-party
+            extension that still provides an `ext_tables.php` file whenever
+            `ext_tables.php` files are loaded without caching, for example during
+            cache warm-up or in a development context.
+
+            Support for `ext_tables.php` will be removed in TYPO3 v15.0.
 
             Migration
             Move all registration from `ext_tables.php` to the appropriate
@@ -581,7 +638,7 @@ From the fixture installation
             Once all registrations have been moved, the `ext_tables.php` file
             can be removed from the extension.
 
-            The migration above is the entry's own section. Read the file for the rest of the description. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you.
+            The description, the impact and the migration above are the entry's own sections. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you.
             An entry marked manual is what docs.typo3.org renders today, after every merge, and it links by URL. For a major that is not released yet it is still being written. An identifier search reaches it by the PHP classes and methods it names, and by no other identifier.
             A deprecated API keeps working until the next major release. An entry that states a removal version overrides that, and some state one more than a major away. An empty removal is what the entry states, not a promise that no removal is planned.
 
@@ -602,6 +659,8 @@ From the fixture installation
                         "title": "ext_tables.php in extensions",
                         "name": "Deprecation-109438-ExtTablesPhpInExtensions",
                         "removal": "15.0",
+                        "description": "Extensions that still ship an `ext_tables.php` file will now trigger\na PHP `E_USER_DEPRECATED` error when the file is loaded during\na non-cached request or cache warm-up.\n\nThe `ext_tables.php` file was historically used to register backend\nmodules, page doktypes, user settings, and other runtime configuration.\nAll of these use cases now have dedicated alternatives in modern TYPO3:\n\n-   Backend modules: [`Configuration/Backend/Modules.php`](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/FileStructure/Configuration/Backend/Index.html#file-extension-configuration-backend-modules-php)\n-   Backend routes: [`Configuration/Backend/Routes.php`](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/FileStructure/Configuration/Backend/Index.html#file-extension-configuration-backend-routes-php)\n-   User settings: [`Configuration/TCA/Overrides/be_users.php`](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/FileStructure/Configuration/TCA/Index.html#file-extension-configuration-tca-overridessomefile-php)\n    (see [forge#108843](https://forge.typo3.org/issues/108843))\n-   Page doktype allowed record types: [`Configuration/TCA/Overrides/pages.php`](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/FileStructure/Configuration/TCA/Index.html#file-extension-configuration-tca-overridessomefile-php)\n    (see [forge#108557](https://forge.typo3.org/issues/108557))",
+                        "impact": "A PHP `E_USER_DEPRECATED` error is triggered for every third-party\nextension that still provides an `ext_tables.php` file whenever\n`ext_tables.php` files are loaded without caching, for example during\ncache warm-up or in a development context.\n\nSupport for `ext_tables.php` will be removed in TYPO3 v15.0.",
                         "migration": "Move all registration from `ext_tables.php` to the appropriate\nconfiguration files.\n\n### User settings {#user-settings}\n\nUser settings previously registered via\n`\\TYPO3\\CMS\\Core\\Utility\\ExtensionManagementUtility::addFieldsToUserSettings()` in\n`ext_tables.php` should now be registered via\n`\\TYPO3\\CMS\\Core\\Utility\\ExtensionManagementUtility::addUserSetting()` in\n[`Configuration/TCA/Overrides/be_users.php`](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/FileStructure/Configuration/TCA/Index.html#file-extension-configuration-tca-overridessomefile-php).\n\nBefore:\n\n**ext_tables.php**\n\n```php\nuse TYPO3\\CMS\\Core\\Utility\\ExtensionManagementUtility;\n\n$GLOBALS['TYPO3_USER_SETTINGS']['columns']['myCustomSetting'] = [\n    'type' => 'check',\n    'label' => 'LLL:EXT:my_ext/Resources/Private/Language/locallang.xlf:myCustomSetting',\n];\nExtensionManagementUtility::addFieldsToUserSettings(\n    'myCustomSetting',\n    'after:emailMeAtLogin'\n);\n```\n\nAfter:\n\n**Configuration/TCA/Overrides/be_users.php**\n\n```php\nuse TYPO3\\CMS\\Core\\Utility\\ExtensionManagementUtility;\n\nExtensionManagementUtility::addUserSetting(\n    'myCustomSetting',\n    [\n        'label' => 'LLL:EXT:my_ext/Resources/Private/Language/locallang.xlf:myCustomSetting',\n        'config' => [\n            'type' => 'check',\n            'renderType' => 'checkboxToggle',\n        ],\n    ],\n    'after:emailMeAtLogin'\n);\n```\n\n### Page doktype allowed record types {#page-doktype-allowed-record-types}\n\nPage doktypes previously registered via `\\TYPO3\\CMS\\Core\\DataHandling\\PageDoktypeRegistry->add()` in\n`ext_tables.php` should now use the TCA option\n`allowedRecordTypes` in [`Configuration/TCA/Overrides/pages.php`](https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/FileStructure/Configuration/TCA/Index.html#file-extension-configuration-tca-overridessomefile-php).\n\nBefore:\n\n**ext_tables.php**\n\n```php\n\\TYPO3\\CMS\\Core\\Utility\\GeneralUtility::makeInstance(\n    \\TYPO3\\CMS\\Core\\DataHandling\\PageDoktypeRegistry::class\n)->add(116, [\n    'allowedTables' => ['tt_content', 'my_custom_record'],\n]);\n```\n\nAfter:\n\n**Configuration/TCA/Overrides/pages.php**\n\n```php\n$GLOBALS['TCA']['pages']['types']['116']['allowedRecordTypes'] = [\n    'tt_content',\n    'my_custom_record',\n];\n```\n\nOnce all registrations have been moved, the `ext_tables.php` file\ncan be removed from the extension.",
                         "tags": [
                             "PHP-API",
@@ -640,7 +699,7 @@ From the fixture installation
                 ],
                 "removalRule": "A deprecated API keeps working until the next major release. An entry that states a removal version overrides that, and some state one more than a major away. An empty removal is what the entry states, not a promise that no removal is planned.",
                 "owed": [
-                    "The migration above is the entry's own section. Read the file for the rest of the description. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you."
+                    "The description, the impact and the migration above are the entry's own sections. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you."
                 ]
             }
 
@@ -665,7 +724,7 @@ From the 14.3 core checkout
 
         .. code-block:: text
 
-            397 of the 990 entries narrowed by version and type are tagged "FullyScanned" — showing the first 20:
+            398 of the 994 entries narrowed by version and type are tagged "FullyScanned" — showing the first 20:
             - 15.0 Deprecation: TcaSchemaCapability::RestrictionWebMount (#110086) — removed in v16.0
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount.html — PHP-API, FullyScanned, ext:core
             - 15.0 Deprecation: StringUtility::multibyteStringPad() method (#110202) — removed in v16.0
@@ -692,6 +751,8 @@ From the 14.3 core checkout
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111326-LanguageAspectOverlaysOn.html — PHP-API, FullyScanned, ext:core
             - 15.0 Deprecation: Deprecate hooks for page permissions (#111328)
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111328-PagePermissionHooks.html — Backend, PHP-API, FullyScanned, ext:core
+            - 15.0 Deprecation: BackendUtility::BEgetRootLine() and getRecordPath() (#111786)
+              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111786-BackendUtilityBEgetRootLineAndGetRecordPath.html — Backend, PHP-API, FullyScanned, ext:backend
             - 14.3 Deprecation: Lowlevel DatabaseIntegrityCheck class (#107931) — removed in v15.0
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-107931-LowlevelDatabaseIntegrityCheck.html — PHP-API, FullyScanned, ext:lowlevel
             - 14.3 Deprecation: BackendUtility item list label methods (#109519) — removed in v15.0
@@ -704,10 +765,8 @@ From the 14.3 core checkout
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109548-GeneralUtilityLocationHeaderUrlWithoutRequest.html — PHP-API, FullyScanned, ext:core
             - 14.3 Deprecation: GeneralUtility::getIndpEnv() (#109551)
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109551-GeneralUtilityGetIndpEnv.html — PHP-API, FullyScanned, ext:core
-            - 14.2 Deprecation: BackendUserAuthentication::recordEditAccessInternals() and $errorMsg (#108568)
-              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108568-BackendUserAuthenticationRecordEditAccessInternals.html — PHP-API, FullyScanned, ext:core
 
-            Read the file for the description and the migration, or ask again with the name of one entry as the query, such as "Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount". That reaches the one entry and returns its migration section whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you.
+            Read the file for the description and the migration, or ask again with the name of one entry as the query, such as "Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount". That reaches the one entry and returns its description, impact and migration whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you.
             An entry marked manual is what docs.typo3.org renders today, after every merge, and it links by URL. For a major that is not released yet it is still being written. An identifier search reaches it by the PHP classes and methods it names, and by no other identifier.
             A deprecated API keeps working until the next major release. An entry that states a removal version overrides that, and some state one more than a major away. An empty removal is what the entry states, not a promise that no removal is planned.
 
@@ -717,7 +776,7 @@ From the 14.3 core checkout
 
             {
                 "query": "",
-                "matchCount": 397,
+                "matchCount": 398,
                 "matchedIn": "name",
                 "tags": [
                     "Backend",
@@ -785,6 +844,8 @@ From the 14.3 core checkout
                         "title": "TcaSchemaCapability::RestrictionWebMount",
                         "name": "Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount",
                         "removal": "16.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -803,6 +864,8 @@ From the 14.3 core checkout
                         "title": "StringUtility::multibyteStringPad() method",
                         "name": "Deprecation-110202-StringUtilityMultibyteStringPad",
                         "removal": "16.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -821,6 +884,8 @@ From the 14.3 core checkout
                         "title": "DataHandler->setCorrelationId()",
                         "name": "Deprecation-110285-DataHandlerSetCorrelationId",
                         "removal": "16.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -839,6 +904,8 @@ From the 14.3 core checkout
                         "title": "AbstractXmlSitemapDataProvider",
                         "name": "Deprecation-110334-AbstractXmlSitemapDataProvider",
                         "removal": "16.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -857,6 +924,8 @@ From the 14.3 core checkout
                         "title": "LazyLoadingProxy and LazyObjectStorage",
                         "name": "Deprecation-110347-LazyLoadingProxyAndLazyObjectStorage",
                         "removal": "16.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -875,6 +944,8 @@ From the 14.3 core checkout
                         "title": "CommandRegistry->getSchedulableCommands()",
                         "name": "Deprecation-110477-CommandRegistryGetSchedulableCommands",
                         "removal": "16.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "CLI",
@@ -894,6 +965,8 @@ From the 14.3 core checkout
                         "title": "ResourceStorage->getStorageRecord()",
                         "name": "Deprecation-110762-ResourceStorageGetStorageRecord",
                         "removal": "",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "FAL",
@@ -913,6 +986,8 @@ From the 14.3 core checkout
                         "title": "PathUtility basename(), dirname(), pathinfo()",
                         "name": "Deprecation-110966-PathUtilityBasenameDirnameAndPathinfo",
                         "removal": "16.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -931,6 +1006,8 @@ From the 14.3 core checkout
                         "title": "BackendUtility::getModuleData()",
                         "name": "Deprecation-111116-BackendUtilityGetModuleData",
                         "removal": "",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "Backend",
@@ -950,6 +1027,8 @@ From the 14.3 core checkout
                         "title": "Module access gates",
                         "name": "Deprecation-111236-ModuleAccessGates",
                         "removal": "16.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "Backend",
@@ -969,6 +1048,8 @@ From the 14.3 core checkout
                         "title": "DataHandler->clear_cacheCmd()",
                         "name": "Deprecation-111298-DataHandlerClearCacheCmd",
                         "removal": "",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -987,6 +1068,8 @@ From the 14.3 core checkout
                         "title": "LanguageAspect::OVERLAYS_ON",
                         "name": "Deprecation-111326-LanguageAspectOverlaysOn",
                         "removal": "16.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -1005,6 +1088,8 @@ From the 14.3 core checkout
                         "title": "Deprecate hooks for page permissions",
                         "name": "Deprecation-111328-PagePermissionHooks",
                         "removal": "",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "Backend",
@@ -1019,11 +1104,34 @@ From the 14.3 core checkout
                     },
                     {
                         "type": "Deprecation",
+                        "version": "15.0",
+                        "issue": "111786",
+                        "title": "BackendUtility::BEgetRootLine() and getRecordPath()",
+                        "name": "Deprecation-111786-BackendUtilityBEgetRootLineAndGetRecordPath",
+                        "removal": "",
+                        "description": "",
+                        "impact": "",
+                        "migration": "",
+                        "tags": [
+                            "Backend",
+                            "PHP-API",
+                            "FullyScanned",
+                            "ext:backend"
+                        ],
+                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111786-BackendUtilityBEgetRootLineAndGetRecordPath.html",
+                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111786-BackendUtilityBEgetRootLineAndGetRecordPath.html",
+                        "publishedIn": "manual",
+                        "touches": []
+                    },
+                    {
+                        "type": "Deprecation",
                         "version": "14.3",
                         "issue": "107931",
                         "title": "Lowlevel DatabaseIntegrityCheck class",
                         "name": "Deprecation-107931-LowlevelDatabaseIntegrityCheck",
                         "removal": "15.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -1042,6 +1150,8 @@ From the 14.3 core checkout
                         "title": "BackendUtility item list label methods",
                         "name": "Deprecation-109519-BackendUtilityItemListLabelMethods",
                         "removal": "15.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -1060,6 +1170,8 @@ From the 14.3 core checkout
                         "title": "GeneralUtility::isOnCurrentHost() without PSR-7 request",
                         "name": "Deprecation-109523-GeneralUtilityIsOnCurrentHostWithoutRequest",
                         "removal": "",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -1078,6 +1190,8 @@ From the 14.3 core checkout
                         "title": "GeneralUtility::sanitizeLocalUrl() needs PSR-7 request",
                         "name": "Deprecation-109544-GeneralUtilitySanitizeLocalUrlWithoutRequest",
                         "removal": "",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -1096,6 +1210,8 @@ From the 14.3 core checkout
                         "title": "GeneralUtility::locationHeaderUrl() without PSR-7 request",
                         "name": "Deprecation-109548-GeneralUtilityLocationHeaderUrlWithoutRequest",
                         "removal": "",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -1114,6 +1230,8 @@ From the 14.3 core checkout
                         "title": "GeneralUtility::getIndpEnv()",
                         "name": "Deprecation-109551-GeneralUtilityGetIndpEnv",
                         "removal": "",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -1122,24 +1240,6 @@ From the 14.3 core checkout
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109551-GeneralUtilityGetIndpEnv.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109551-GeneralUtilityGetIndpEnv.html",
-                        "publishedIn": "manual",
-                        "touches": []
-                    },
-                    {
-                        "type": "Deprecation",
-                        "version": "14.2",
-                        "issue": "108568",
-                        "title": "BackendUserAuthentication::recordEditAccessInternals() and $errorMsg",
-                        "name": "Deprecation-108568-BackendUserAuthenticationRecordEditAccessInternals",
-                        "removal": "",
-                        "migration": "",
-                        "tags": [
-                            "PHP-API",
-                            "FullyScanned",
-                            "ext:core"
-                        ],
-                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108568-BackendUserAuthenticationRecordEditAccessInternals.html",
-                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108568-BackendUserAuthenticationRecordEditAccessInternals.html",
                         "publishedIn": "manual",
                         "touches": []
                     }
@@ -1221,7 +1321,7 @@ From the 14.3 core checkout
                 ],
                 "removalRule": "A deprecated API keeps working until the next major release. An entry that states a removal version overrides that, and some state one more than a major away. An empty removal is what the entry states, not a promise that no removal is planned.",
                 "owed": [
-                    "Read the file for the description and the migration, or ask again with the name of one entry as the query, such as \"Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount\". That reaches the one entry and returns its migration section whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you."
+                    "Read the file for the description and the migration, or ask again with the name of one entry as the query, such as \"Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount\". That reaches the one entry and returns its description, impact and migration whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you."
                 ]
             }
 
@@ -1234,7 +1334,7 @@ From the fixture installation
 
         .. code-block:: text
 
-            147 of the 292 entries narrowed by version and type are tagged "FullyScanned" — showing the first 20:
+            148 of the 296 entries narrowed by version and type are tagged "FullyScanned" — showing the first 20:
             - 15.0 Deprecation: TcaSchemaCapability::RestrictionWebMount (#110086) — removed in v16.0
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount.html — PHP-API, FullyScanned, ext:core
             - 15.0 Deprecation: StringUtility::multibyteStringPad() method (#110202) — removed in v16.0
@@ -1261,6 +1361,8 @@ From the fixture installation
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111326-LanguageAspectOverlaysOn.html — PHP-API, FullyScanned, ext:core
             - 15.0 Deprecation: Deprecate hooks for page permissions (#111328)
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111328-PagePermissionHooks.html — Backend, PHP-API, FullyScanned, ext:core
+            - 15.0 Deprecation: BackendUtility::BEgetRootLine() and getRecordPath() (#111786)
+              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111786-BackendUtilityBEgetRootLineAndGetRecordPath.html — Backend, PHP-API, FullyScanned, ext:backend
             - 14.3 Deprecation: Lowlevel DatabaseIntegrityCheck class (#107931) — removed in v15.0
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-107931-LowlevelDatabaseIntegrityCheck.html — PHP-API, FullyScanned, ext:lowlevel
             - 14.3 Deprecation: BackendUtility item list label methods (#109519) — removed in v15.0
@@ -1273,10 +1375,8 @@ From the fixture installation
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109548-GeneralUtilityLocationHeaderUrlWithoutRequest.html — PHP-API, FullyScanned, ext:core
             - 14.3 Deprecation: GeneralUtility::getIndpEnv() (#109551)
               https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109551-GeneralUtilityGetIndpEnv.html — PHP-API, FullyScanned, ext:core
-            - 14.2 Deprecation: BackendUserAuthentication::recordEditAccessInternals() and $errorMsg (#108568)
-              https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108568-BackendUserAuthenticationRecordEditAccessInternals.html — PHP-API, FullyScanned, ext:core
 
-            Read the file for the description and the migration, or ask again with the name of one entry as the query, such as "Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount". That reaches the one entry and returns its migration section whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you.
+            Read the file for the description and the migration, or ask again with the name of one entry as the query, such as "Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount". That reaches the one entry and returns its description, impact and migration whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you.
             An entry marked manual is what docs.typo3.org renders today, after every merge, and it links by URL. For a major that is not released yet it is still being written. An identifier search reaches it by the PHP classes and methods it names, and by no other identifier.
             A deprecated API keeps working until the next major release. An entry that states a removal version overrides that, and some state one more than a major away. An empty removal is what the entry states, not a promise that no removal is planned.
 
@@ -1286,7 +1386,7 @@ From the fixture installation
 
             {
                 "query": "",
-                "matchCount": 147,
+                "matchCount": 148,
                 "matchedIn": "name",
                 "tags": [
                     "Backend",
@@ -1337,6 +1437,8 @@ From the fixture installation
                         "title": "TcaSchemaCapability::RestrictionWebMount",
                         "name": "Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount",
                         "removal": "16.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -1355,6 +1457,8 @@ From the fixture installation
                         "title": "StringUtility::multibyteStringPad() method",
                         "name": "Deprecation-110202-StringUtilityMultibyteStringPad",
                         "removal": "16.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -1373,6 +1477,8 @@ From the fixture installation
                         "title": "DataHandler->setCorrelationId()",
                         "name": "Deprecation-110285-DataHandlerSetCorrelationId",
                         "removal": "16.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -1391,6 +1497,8 @@ From the fixture installation
                         "title": "AbstractXmlSitemapDataProvider",
                         "name": "Deprecation-110334-AbstractXmlSitemapDataProvider",
                         "removal": "16.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -1409,6 +1517,8 @@ From the fixture installation
                         "title": "LazyLoadingProxy and LazyObjectStorage",
                         "name": "Deprecation-110347-LazyLoadingProxyAndLazyObjectStorage",
                         "removal": "16.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -1427,6 +1537,8 @@ From the fixture installation
                         "title": "CommandRegistry->getSchedulableCommands()",
                         "name": "Deprecation-110477-CommandRegistryGetSchedulableCommands",
                         "removal": "16.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "CLI",
@@ -1446,6 +1558,8 @@ From the fixture installation
                         "title": "ResourceStorage->getStorageRecord()",
                         "name": "Deprecation-110762-ResourceStorageGetStorageRecord",
                         "removal": "",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "FAL",
@@ -1465,6 +1579,8 @@ From the fixture installation
                         "title": "PathUtility basename(), dirname(), pathinfo()",
                         "name": "Deprecation-110966-PathUtilityBasenameDirnameAndPathinfo",
                         "removal": "16.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -1483,6 +1599,8 @@ From the fixture installation
                         "title": "BackendUtility::getModuleData()",
                         "name": "Deprecation-111116-BackendUtilityGetModuleData",
                         "removal": "",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "Backend",
@@ -1502,6 +1620,8 @@ From the fixture installation
                         "title": "Module access gates",
                         "name": "Deprecation-111236-ModuleAccessGates",
                         "removal": "16.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "Backend",
@@ -1521,6 +1641,8 @@ From the fixture installation
                         "title": "DataHandler->clear_cacheCmd()",
                         "name": "Deprecation-111298-DataHandlerClearCacheCmd",
                         "removal": "",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -1539,6 +1661,8 @@ From the fixture installation
                         "title": "LanguageAspect::OVERLAYS_ON",
                         "name": "Deprecation-111326-LanguageAspectOverlaysOn",
                         "removal": "16.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -1557,6 +1681,8 @@ From the fixture installation
                         "title": "Deprecate hooks for page permissions",
                         "name": "Deprecation-111328-PagePermissionHooks",
                         "removal": "",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "Backend",
@@ -1571,11 +1697,34 @@ From the fixture installation
                     },
                     {
                         "type": "Deprecation",
+                        "version": "15.0",
+                        "issue": "111786",
+                        "title": "BackendUtility::BEgetRootLine() and getRecordPath()",
+                        "name": "Deprecation-111786-BackendUtilityBEgetRootLineAndGetRecordPath",
+                        "removal": "",
+                        "description": "",
+                        "impact": "",
+                        "migration": "",
+                        "tags": [
+                            "Backend",
+                            "PHP-API",
+                            "FullyScanned",
+                            "ext:backend"
+                        ],
+                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111786-BackendUtilityBEgetRootLineAndGetRecordPath.html",
+                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/15.0/Deprecation-111786-BackendUtilityBEgetRootLineAndGetRecordPath.html",
+                        "publishedIn": "manual",
+                        "touches": []
+                    },
+                    {
+                        "type": "Deprecation",
                         "version": "14.3",
                         "issue": "107931",
                         "title": "Lowlevel DatabaseIntegrityCheck class",
                         "name": "Deprecation-107931-LowlevelDatabaseIntegrityCheck",
                         "removal": "15.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -1594,6 +1743,8 @@ From the fixture installation
                         "title": "BackendUtility item list label methods",
                         "name": "Deprecation-109519-BackendUtilityItemListLabelMethods",
                         "removal": "15.0",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -1612,6 +1763,8 @@ From the fixture installation
                         "title": "GeneralUtility::isOnCurrentHost() without PSR-7 request",
                         "name": "Deprecation-109523-GeneralUtilityIsOnCurrentHostWithoutRequest",
                         "removal": "",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -1630,6 +1783,8 @@ From the fixture installation
                         "title": "GeneralUtility::sanitizeLocalUrl() needs PSR-7 request",
                         "name": "Deprecation-109544-GeneralUtilitySanitizeLocalUrlWithoutRequest",
                         "removal": "",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -1648,6 +1803,8 @@ From the fixture installation
                         "title": "GeneralUtility::locationHeaderUrl() without PSR-7 request",
                         "name": "Deprecation-109548-GeneralUtilityLocationHeaderUrlWithoutRequest",
                         "removal": "",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -1666,6 +1823,8 @@ From the fixture installation
                         "title": "GeneralUtility::getIndpEnv()",
                         "name": "Deprecation-109551-GeneralUtilityGetIndpEnv",
                         "removal": "",
+                        "description": "",
+                        "impact": "",
                         "migration": "",
                         "tags": [
                             "PHP-API",
@@ -1674,24 +1833,6 @@ From the fixture installation
                         ],
                         "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109551-GeneralUtilityGetIndpEnv.html",
                         "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.3/Deprecation-109551-GeneralUtilityGetIndpEnv.html",
-                        "publishedIn": "manual",
-                        "touches": []
-                    },
-                    {
-                        "type": "Deprecation",
-                        "version": "14.2",
-                        "issue": "108568",
-                        "title": "BackendUserAuthentication::recordEditAccessInternals() and $errorMsg",
-                        "name": "Deprecation-108568-BackendUserAuthenticationRecordEditAccessInternals",
-                        "removal": "",
-                        "migration": "",
-                        "tags": [
-                            "PHP-API",
-                            "FullyScanned",
-                            "ext:core"
-                        ],
-                        "file": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108568-BackendUserAuthenticationRecordEditAccessInternals.html",
-                        "url": "https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/14.2/Deprecation-108568-BackendUserAuthenticationRecordEditAccessInternals.html",
                         "publishedIn": "manual",
                         "touches": []
                     }
@@ -1720,7 +1861,7 @@ From the fixture installation
                 ],
                 "removalRule": "A deprecated API keeps working until the next major release. An entry that states a removal version overrides that, and some state one more than a major away. An empty removal is what the entry states, not a promise that no removal is planned.",
                 "owed": [
-                    "Read the file for the description and the migration, or ask again with the name of one entry as the query, such as \"Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount\". That reaches the one entry and returns its migration section whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you."
+                    "Read the file for the description and the migration, or ask again with the name of one entry as the query, such as \"Deprecation-110086-TcaSchemaCapabilityRestrictionWebMount\". That reaches the one entry and returns its description, impact and migration whole. A Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner matcher behind it, so the Install Tool can find the call sites for you."
                 ]
             }
 
@@ -1747,6 +1888,7 @@ From the 14.3 core checkout
             No changelog entry in this installation contains all of "quantumflux".
             A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with targetVersion; whether a core patch of your own needs an entry is typo3_rule_lookup with documentId "core/contribution/changelog".
             15.0, 14.3, 14.3.x, 14.2, 14.1, 14.0, 13.4, 13.4.x, 13.3, 13.2, 13.1, 13.0, 12.4, 12.4.x, 12.3, 12.2, 12.1, 12.0 are read from docs.typo3.org — what it renders today, after every merge, which for a major that is not released yet is still being written. This installation ships 14.3, 14.3.x, 14.2, 14.1, 14.0, 13.4, 13.4.x, 13.3 and older.
+            docs.typo3.org is read for TYPO3 12 and later. A term a major before 12 changed has no entry in this answer. The directory typo3/sysext/core/Documentation/Changelog/ of a core checkout keeps the older majors.
 
     .. tab:: Data
 
@@ -1841,7 +1983,8 @@ From the 14.3 core checkout
                     }
                 ],
                 "owed": [
-                    "A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with targetVersion; whether a core patch of your own needs an entry is typo3_rule_lookup with documentId \"core/contribution/changelog\"."
+                    "A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with targetVersion; whether a core patch of your own needs an entry is typo3_rule_lookup with documentId \"core/contribution/changelog\".",
+                    "docs.typo3.org is read for TYPO3 12 and later. A term a major before 12 changed has no entry in this answer. The directory typo3/sysext/core/Documentation/Changelog/ of a core checkout keeps the older majors."
                 ]
             }
 
@@ -1857,6 +2000,7 @@ From the fixture installation
             No changelog entry in this installation contains all of "quantumflux".
             A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with targetVersion; whether a core patch of your own needs an entry is typo3_rule_lookup with documentId "core/contribution/changelog".
             15.0, 14.3, 14.3.x, 14.2, 14.1, 14.0, 13.4, 13.4.x, 13.3, 13.2, 13.1, 13.0, 12.4, 12.4.x, 12.3, 12.2, 12.1, 12.0 are read from docs.typo3.org — what it renders today, after every merge, which for a major that is not released yet is still being written. This installation ships 14.3 and older.
+            docs.typo3.org is read for TYPO3 12 and later. A term a major before 12 changed has no entry in this answer. The directory typo3/sysext/core/Documentation/Changelog/ of a core checkout keeps the older majors.
 
     .. tab:: Data
 
@@ -1898,6 +2042,7 @@ From the fixture installation
                     }
                 ],
                 "owed": [
-                    "A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with targetVersion; whether a core patch of your own needs an entry is typo3_rule_lookup with documentId \"core/contribution/changelog\"."
+                    "A changelog records change events, so a miss can mean the question belongs to another corpus. Whether a mechanism nobody changed is still true is typo3_documentation_lookup with targetVersion; whether a core patch of your own needs an entry is typo3_rule_lookup with documentId \"core/contribution/changelog\".",
+                    "docs.typo3.org is read for TYPO3 12 and later. A term a major before 12 changed has no entry in this answer. The directory typo3/sysext/core/Documentation/Changelog/ of a core checkout keeps the older majors."
                 ]
             }

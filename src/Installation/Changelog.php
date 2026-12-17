@@ -120,11 +120,11 @@ final class Changelog
     }
 
     /**
-     * The title, the index tags and the stated removal a matched entry has,
-     * read from the file.
+     * The title, the index tags, the stated removal and the three sections a
+     * matched entry has, read from the file.
      *
      * @param array{file: string, version: string, type: string} $entry
-     * @return array{title: string, tags: array<int, string>, removal: string, migration: string}
+     * @return array{title: string, tags: array<int, string>, removal: string, description: string, impact: string, migration: string}
      */
     public static function read(array $entry): array
     {
@@ -132,14 +132,14 @@ final class Changelog
     }
 
     /**
-     * The same three fields out of an entry's RST, whatever delivered it.
+     * The same fields out of an entry's RST, whatever delivered it.
      *
      * The host publishes the source of every entry byte for byte under
      * `_sources`. So what the manual answers with is the file this parses on
      * disk, and there is one parser rather than two, `D-ANS-067`.
      *
      * @param array{version: string, type: string} $entry
-     * @return array{title: string, tags: array<int, string>, removal: string, migration: string}
+     * @return array{title: string, tags: array<int, string>, removal: string, description: string, impact: string, migration: string}
      */
     public static function parse(string $contents, array $entry): array
     {
@@ -162,6 +162,8 @@ final class Changelog
             'title' => $title,
             'tags' => $tags,
             'removal' => self::removal($contents, $entry),
+            'description' => self::section($contents, 'Description'),
+            'impact' => self::section($contents, 'Impact'),
             'migration' => self::section($contents, 'Migration'),
         ];
     }

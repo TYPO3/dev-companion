@@ -85,6 +85,29 @@ final class ChangelogLookupTest extends TestCase
         self::assertNotSame('', $again->data['entries'][0]['migration']);
     }
 
+    /**
+     * A migration says "the alternatives outlined above", and above is the
+     * description. So one entry comes with its description and its impact
+     * as well — `D-ANS-209`.
+     */
+    #[Decision('D-ANS-209')]
+    #[Test]
+    public function oneEntryHasItsDescriptionAndImpact(): void
+    {
+        Instance::discoverFrom($this->installationWithAMigrationSection());
+
+        $one = Registry::call('typo3_changelog_lookup', ['query' => 'makeLinkButton']);
+        self::assertStringContainsString('family is deprecated', $one->data['entries'][0]['description']);
+        self::assertSame('Calling one raises a deprecation.', $one->data['entries'][0]['impact']);
+        self::assertStringContainsString("Description\n", $one->text);
+        self::assertStringContainsString("Impact\n", $one->text);
+        self::assertSame(['Backend', 'PHP-API', 'ext:backend'], $one->data['entries'][0]['tags']);
+
+        $sweep = Registry::call('typo3_changelog_lookup', ['type' => 'deprecation']);
+        self::assertSame([], array_values(array_filter(array_column($sweep->data['entries'], 'description'))));
+        self::assertSame([], array_values(array_filter(array_column($sweep->data['entries'], 'impact'))));
+    }
+
     #[Decision('D-ANS-042')]
     #[Test]
     public function aRemovedMethodReachesTheEntriesNamingItInTheirBody(): void

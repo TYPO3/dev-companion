@@ -155,7 +155,7 @@ final class CoreChangelog
     }
 
     /**
-     * The stated removal and the migration of one entry, out of the Markdown
+     * The stated removal and the three sections of one entry, out of the Markdown
      * docs.typo3.org renders, or null where it did not answer.
      *
      * The page is the body, rendered: every include resolved and every role a
@@ -164,7 +164,7 @@ final class CoreChangelog
      * is what remains offline.
      *
      * @param array{version: string, key: string, type: string} $entry
-     * @return array{removal: string, migration: string}|null
+     * @return array{removal: string, description: string, impact: string, migration: string}|null
      */
     public function rendered(array $entry): ?array
     {
@@ -175,6 +175,8 @@ final class CoreChangelog
 
         return $body === null ? null : [
             'removal' => Changelog::removal($body, $entry),
+            'description' => self::section($body, 'Description'),
+            'impact' => self::section($body, 'Impact'),
             'migration' => self::section($body, 'Migration'),
         ];
     }

@@ -98,16 +98,18 @@ final class ChangelogLookup extends ReadOnlyTool
                 'title' => Schema::string(),
                 'removal' => Schema::string('The version a Deprecation states the deprecated thing stops to work in, which is what an upgrade decides on. Empty on the other three types, and on a deprecation whose entry states none. That is most of a major and does not mean "no removal planned"; removalRule answers it there.'),
                 'name' => Schema::string('The name of the entry\'s page, which as the query reaches this entry alone. An issue number can reach several, a Breaking and the Feature beside it.'),
+                'description' => Schema::string('What changed, as the entry\'s own Description section states it: the names it removes or deprecates. Returned where the call reached one entry, like migration, and empty otherwise.'),
+                'impact' => Schema::string('What the change does to code that still uses the old way, as the entry\'s own Impact section states it. Returned where the call reached one entry, like migration, and empty otherwise.'),
                 'migration' => Schema::string('What to write instead, as the entry\'s own Migration section states it, code blocks included. Returned where the call reached one entry: by its name, or by any query that matched one. A sweep of seventy-five is a list of titles and not seventy-five migrations. Empty on every entry of a longer answer, and on an entry whose file states no migration.'),
                 'tags' => Schema::listOf(Schema::string(), 'Index tags. FullyScanned or PartiallyScanned means the extension scanner has a matcher for it.'),
-                'file' => Schema::string('Where to read the description and the migration: an EXT: reference where the installation ships the entry, and the docs.typo3.org URL where it does not.'),
+                'file' => Schema::string('Where to read the entry whole: an EXT: reference where the installation ships the entry, and the docs.typo3.org URL where it does not.'),
                 'url' => Schema::string('The entry as docs.typo3.org renders it, on every entry.'),
                 'publishedIn' => Schema::string('Which side the entry came from. "manual" is docs.typo3.org, which renders the changelog after every merge and is the ordinary source. "installation" is the core package on disk, read where docs.typo3.org did not answer or does not list the version. An entry for a major without a release yet moves either way.'),
                 'touches' => Schema::listOf(Schema::object([
                     'class' => Schema::string('The class as the code spells it, without its namespace.'),
                     'files' => Schema::listOf(Schema::string(), 'The files that import it or write it fully qualified, in the form the call gave the path.'),
                 ], ['class', 'files']), 'The classes of the code at paths this entry names. Empty where the call gave no paths, and on an entry that names no class.'),
-            ], ['type', 'version', 'issue', 'title', 'name', 'removal', 'migration', 'tags', 'file', 'url', 'publishedIn'])),
+            ], ['type', 'version', 'issue', 'title', 'name', 'removal', 'description', 'impact', 'migration', 'tags', 'file', 'url', 'publishedIn'])),
             'filesRead' => Schema::integer('The PHP files read at paths. Returned where the call gave paths, so 0 says that nothing was compared with the code.'),
             'termCounts' => Schema::termCounts('What each word of the query reaches on its own, inside the version and the type the call named. A word at 0 is the one that emptied the answer: a misspelt word, or nothing here contains its name. Returned on a miss that named words. These are counts and not a query; termSubsets is what you ask outright.'),
             'termCountsWithoutTheNarrowing' => Schema::termCounts('The same words counted over the whole changelog rather than inside the version and the type. Returned only where a word reaches there and nothing inside the narrowed set. Then the filter emptied this answer rather than the words: ask again without it.'),
@@ -363,9 +365,8 @@ final class ChangelogLookup extends ReadOnlyTool
             ?: strcmp($a['key'], $b['key']));
 
         $shown = array_slice($matching, 0, $limit);
-        // The migration is the part a session went to the file for, and it
-        // comes over where the answer is about one entry. On a sweep it is the
-        // volume the titles exist to keep down, `D-ANS-139`.
+        // The sections are what a session went to the file for, and they come
+        // over where the answer is about one entry — `D-ANS-139`, `D-ANS-209`.
         $whole = count($shown) === 1;
         $entries = array_map(static function (array $entry) use ($manual, $whole): array {
             $read = self::body($entry, $manual);
@@ -377,6 +378,8 @@ final class ChangelogLookup extends ReadOnlyTool
                 'title' => $read['title'] === '' ? $entry['source'] : $read['title'],
                 'name' => $entry['key'],
                 'removal' => $read['removal'],
+                'description' => $whole ? $read['description'] : '',
+                'impact' => $whole ? $read['impact'] : '',
                 'migration' => $whole ? $read['migration'] : '',
                 'tags' => $read['tags'],
                 'file' => $entry['publishedIn'] === 'manual'
@@ -611,20 +614,22 @@ final class ChangelogLookup extends ReadOnlyTool
                 $lines[] = '  names ' . $touched['class'] . ': ' . implode(', ', array_slice($touched['files'], 0, 3))
                     . ($more > 0 ? sprintf(' and %d more', $more) : '');
             }
-            if ($entry['migration'] !== '') {
-                $lines[] = '';
-                $lines[] = 'Migration';
-                $lines[] = $entry['migration'];
+            foreach (['Description' => $entry['description'], 'Impact' => $entry['impact'], 'Migration' => $entry['migration']] as $heading => $section) {
+                if ($section !== '') {
+                    $lines[] = '';
+                    $lines[] = $heading;
+                    $lines[] = $section;
+                }
             }
         }
         $lines[] = '';
         $lines[] = $due[] = count($entries) === 1
-            ? 'The migration above is the entry\'s own section. Read the file for the rest of the description. A '
+            ? 'The description, the impact and the migration above are the entry\'s own sections. A '
                 . 'Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner '
                 . 'matcher behind it, so the Install Tool can find the call sites for you.'
             : sprintf(
                 'Read the file for the description and the migration, or ask again with the name of one entry as '
-                . 'the query, such as "%s". That reaches the one entry and returns its migration section whole. A '
+                . 'the query, such as "%s". That reaches the one entry and returns its description, impact and migration whole. A '
                 . 'Deprecation or Breaking entry tagged FullyScanned or PartiallyScanned has an extension scanner '
                 . 'matcher behind it, so the Install Tool can find the call sites for you.',
                 $entries[0]['name'],
@@ -841,7 +846,8 @@ final class ChangelogLookup extends ReadOnlyTool
     }
 
     /**
-     * The title, the tags, the stated removal and the migration of one entry.
+     * The title, the tags, the stated removal and the three sections of one
+     * entry.
      *
      * The title and the tags come from the side that listed the entry. The
      * body comes from the page docs.typo3.org rendered, whichever side listed
@@ -849,7 +855,7 @@ final class ChangelogLookup extends ReadOnlyTool
      * result. Offline, the RST on disk is what there is — `D-ANS-165`.
      *
      * @param array<string, mixed> $entry
-     * @return array{title: string, tags: array<int, string>, removal: string, migration: string}
+     * @return array{title: string, tags: array<int, string>, removal: string, description: string, impact: string, migration: string}
      */
     private static function body(array $entry, CoreChangelog $manual): array
     {
@@ -859,7 +865,7 @@ final class ChangelogLookup extends ReadOnlyTool
 
         if ($entry['publishedIn'] === 'manual') {
             /** @var array{stated: string, tags: list<string>} $entry */
-            return ['title' => $entry['stated'], 'tags' => $entry['tags']] + ($rendered ?? ['removal' => '', 'migration' => '']);
+            return ['title' => $entry['stated'], 'tags' => $entry['tags']] + ($rendered ?? ['removal' => '', 'description' => '', 'impact' => '', 'migration' => '']);
         }
 
         $read = Changelog::read(['file' => (string) $entry['file'], 'version' => $version, 'type' => $type]);

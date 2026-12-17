@@ -5,6 +5,7 @@ date: 2026-08-27
 status: open
 coveredBy:
   - CitedCodeTest
+  - ForgeTest::aRowNamesItsCodeBareWhereNoInstallationIsRead
   - ForgeTest::aRowSaysWhereTheCodeItsReportNamesIsInTheInstalledPackages
   - ForgeTest::anIssueIsReadForTheCodeItsCommentsNameAsWell
 ---
@@ -180,3 +181,12 @@ the checkout.
   read found once before the field existed.
 - A session reads the field and goes to the checkout for the same candidates
   anyway. That would say what decides a candidate is not where its symbols are.
+
+## Since then
+
+- 2026-12-17: a backlog from a server without an installation ended every cited
+  name with "no installed package declares it". The header already said that
+  every name was unplaced, and the suffix read as "removed". Where the server
+  finds no installation, a name now stands bare. Cloud feedback 2 reported it.
+  Names from before the namespaces still come back as no cite at all, which
+  `T-261217-0f73` takes on.

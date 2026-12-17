@@ -402,13 +402,13 @@ final class ForgeLookup extends ReadOnlyTool
      *
      * @param list<array<string, mixed>> $cites
      */
-    private static function citedLine(array $cites): string
+    public static function citedLine(array $cites): string
     {
         $shown = array_slice($cites, 0, self::CITED_PER_ROW);
 
         return 'Cites: ' . implode(' · ', [
             ...array_map(
-                static fn(array $entry): string => self::citedName($entry) . ' — ' . self::stands($entry),
+                static fn(array $entry): string => implode(' — ', array_filter([self::citedName($entry), self::stands($entry)])),
                 $shown,
             ),
             ...(count($cites) > count($shown) ? [sprintf('and %d more in the data', count($cites) - count($shown))] : []),
@@ -439,6 +439,9 @@ final class ForgeLookup extends ReadOnlyTool
     /**
      * What one cited name's state says, in the words a triage decides on.
      *
+     * Empty for an unplaced name where no installation was found. The header
+     * says that once for every name, and a suffix on each reads as "removed".
+     *
      * @param array<string, mixed> $entry
      */
     private static function stands(array $entry): string
@@ -447,7 +450,7 @@ final class ForgeLookup extends ReadOnlyTool
 
         return match (true) {
             $entry['state'] === CitedCode::SHIPPED => 'shipped by ' . $extensions,
-            $entry['state'] === CitedCode::UNPLACED => 'no installed package declares it',
+            $entry['state'] === CitedCode::UNPLACED => Instance::isAvailable() ? 'no installed package declares it' : '',
             $entry['in'] !== [] => $extensions . ' ships the class and not the method',
             default => 'no installed package ships it',
         };

@@ -2309,6 +2309,22 @@ final class ForgeTest extends TestCase
         self::assertSame('typo3/sysext/core/Classes/Utility/GeneralUtility.php', $cites[0]['in'][0]['path']);
     }
 
+    /**
+     * Without an installation every name is unplaced, and the answer's header
+     * says so once. A suffix on each name repeats it and reads as "removed".
+     */
+    #[Decision('D-ANS-122')]
+    #[Test]
+    public function aRowNamesItsCodeBareWhereNoInstallationIsRead(): void
+    {
+        $unplaced = ['name' => 'TYPO3\CMS\Core\Utility\GeneralUtility', 'method' => 'makeInstance', 'state' => 'unplaced', 'in' => []];
+
+        self::assertSame('Cites: TYPO3\CMS\Core\Utility\GeneralUtility::makeInstance', ForgeLookup::citedLine([$unplaced]));
+
+        Instance::discoverFrom($this->coreCheckoutShipping());
+        self::assertStringEndsWith(' — no installed package declares it', ForgeLookup::citedLine([$unplaced]));
+    }
+
     /** A core checkout whose core package ships one of the two classes above. */
     private function coreCheckoutShipping(): string
     {

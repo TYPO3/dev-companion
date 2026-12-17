@@ -8,6 +8,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-KNW-198`][D-KNW-198] — The file answer says where the core sanitizes an SVG · 2026-12-17
 - [`D-KNW-199`][D-KNW-199] — A hint says the deprecation log is off by default · 2026-12-17
 - [`D-KNW-200`][D-KNW-200] — The core reads a set's constants file and keeps an undeclared setting · 2026-12-17
+- [`D-KNW-201`][D-KNW-201] — A hint names a static select value as editor input · 2026-12-17
 - [`D-KNW-192`][D-KNW-192] — A protected member of an ordinary core class needs no changelog entry · 2026-12-15
 - [`D-KNW-194`][D-KNW-194] — A service class keeps no state between calls · 2026-12-15
 - [`D-KNW-195`][D-KNW-195] — An interface in the core declares no constructor · 2026-12-15
@@ -198,6 +199,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-KNW-198]: knw-198-the-file-answer-says-where-the-core-sanitizes-an-svg.md
 [D-KNW-199]: knw-199-a-hint-says-the-deprecation-log-is-off-by-default.md
 [D-KNW-200]: knw-200-the-core-reads-a-sets-constants-file-and-keeps-an-undeclared-setting.md
+[D-KNW-201]: knw-201-a-hint-names-a-static-select-value-as-editor-input.md
 [D-KNW-192]: knw-192-a-protected-member-of-an-ordinary-core-class-needs-no-changelog-entry.md
 [D-KNW-194]: knw-194-a-service-class-keeps-no-state-between-calls.md
 [D-KNW-195]: knw-195-an-interface-in-the-core-declares-no-constructor.md

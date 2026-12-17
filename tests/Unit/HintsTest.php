@@ -3257,6 +3257,18 @@ final class HintsTest extends TestCase
         self::assertStringContainsString('the service returns it', $written);
     }
 
+    #[Decision('D-KNW-201')]
+    #[Test]
+    public function aHintNamesAStaticSelectValueAsEditorInput(): void
+    {
+        $task = 'does DataHandler validate a static select value against its items';
+        self::assertSame('security-sinks', Hints::find([], $task, 6)['matchedHints'][0]['id']);
+
+        $written = json_encode(Hints::byId('security-sinks'), JSON_THROW_ON_ERROR);
+        self::assertStringContainsString('compares it with no item of the TCA', $written);
+        self::assertStringContainsString('authMode is the only check', $written);
+    }
+
     #[Decision('D-KNW-200')]
     #[Test]
     public function theCoreReadsASetsConstantsFileAndKeepsAnUndeclaredSetting(): void

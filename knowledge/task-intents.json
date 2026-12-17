@@ -740,6 +740,15 @@
           "extension-asset-build",
           "extension-repository-dependencies"
         ]
+      },
+      {
+        "surface": "Deployment and automation",
+        "hints": [
+          "project-build-and-scripts",
+          "installation-upgrade",
+          "environment-variables",
+          "reverse-proxy"
+        ]
       }
     ]
   },

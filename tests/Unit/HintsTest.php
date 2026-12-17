@@ -3271,6 +3271,20 @@ final class HintsTest extends TestCase
         ];
     }
 
+    #[Decision('D-KNW-204')]
+    #[Test]
+    public function aProjectAuditReadsTheDeploymentAndTheProxy(): void
+    {
+        $audit = array_values(array_filter(TaskIntents::load(), static fn(array $intent): bool => $intent['id'] === 'audit'))[0];
+        $deployment = array_values(array_filter($audit['surfaces'], static fn(array $surface): bool => $surface['surface'] === 'Deployment and automation'));
+        self::assertNotSame([], $deployment, 'the audit has no surface for the deployment');
+        self::assertContains('reverse-proxy', $deployment[0]['hints']);
+
+        $task = 'reverseProxyHeaderMultiValue first behind a cdn that appends X-Forwarded-For';
+        self::assertSame('reverse-proxy', Hints::find([], $task, 6)['matchedHints'][0]['id']);
+        self::assertStringContainsString('first returns an address the client chose', implode("\n", array_column(Hints::byId('reverse-proxy')['hints'], 'text')));
+    }
+
     #[Decision('D-KNW-203')]
     #[Test]
     public function anExistingFixerRuleSetThatPassesStays(): void

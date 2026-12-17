@@ -525,6 +525,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-KNW-201`][D-KNW-201] — A hint names a static select value as editor input · 2026-12-17
 - [`D-KNW-202`][D-KNW-202] — security-sinks names the sinks three audits missed · 2026-12-17
 - [`D-KNW-203`][D-KNW-203] — An existing fixer rule set that passes stays · 2026-12-17
+- [`D-KNW-204`][D-KNW-204] — A project audit reads the deployment and the proxy · 2026-12-17
 - [`D-KNW-192`][D-KNW-192] — A protected member of an ordinary core class needs no changelog entry · 2026-12-15
 - [`D-KNW-194`][D-KNW-194] — A service class keeps no state between calls · 2026-12-15
 - [`D-KNW-195`][D-KNW-195] — An interface in the core declares no constructor · 2026-12-15
@@ -718,6 +719,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-KNW-201]: knowledge/knw-201-a-hint-names-a-static-select-value-as-editor-input.md
 [D-KNW-202]: knowledge/knw-202-security-sinks-names-the-sinks-three-audits-missed.md
 [D-KNW-203]: knowledge/knw-203-an-existing-fixer-rule-set-that-passes-stays.md
+[D-KNW-204]: knowledge/knw-204-a-project-audit-reads-the-deployment-and-the-proxy.md
 [D-KNW-192]: knowledge/knw-192-a-protected-member-of-an-ordinary-core-class-needs-no-changelog-entry.md
 [D-KNW-194]: knowledge/knw-194-a-service-class-keeps-no-state-between-calls.md
 [D-KNW-195]: knowledge/knw-195-an-interface-in-the-core-declares-no-constructor.md

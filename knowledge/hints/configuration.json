@@ -222,5 +222,31 @@
       },
       "Those modules declare access systemMaintainer and sudo mode. In the Development context every administrator passes. In another context a non-empty SYS/systemMaintainers admits the users it lists and nobody else, so an administrator outside the list sees none of the modules. typo3 setup adds the administrator it creates to that list."
     ]
+  },
+  {
+    "id": "reverse-proxy",
+    "title": "Which Client Address TYPO3 Reads Behind a Proxy",
+    "domains": [
+      "php"
+    ],
+    "scope": "project",
+    "appliesTo": [
+      "reverseProxyIP",
+      "reverseProxyHeaderMultiValue",
+      "reverse proxy",
+      "X-Forwarded-For",
+      "X-Forwarded-Host",
+      "behind a proxy",
+      "behind a cdn",
+      "load balancer",
+      "client ip",
+      "REMOTE_ADDR",
+      "NormalizedParams"
+    ],
+    "hints": [
+      "TYPO3 reads the forwarded headers only for a request whose REMOTE_ADDR matches SYS/reverseProxyIP. NormalizedParams then takes the client address from X-Forwarded-For and the host from X-Forwarded-Host. Without such a match, REMOTE_ADDR and HTTP_HOST stay as the server received them.",
+      "SYS/reverseProxyHeaderMultiValue decides which entry of a header with several entries counts. first takes the leftmost one, last the rightmost one. none, the default, ignores both headers, so a proxy in reverseProxyIP with none set still leaves the proxy's own address as the client.",
+      "A proxy or CDN that appends to X-Forwarded-For keeps what the client sent at the left. Behind it, first returns an address the client chose, and an IP lock, a rate limit or a log then records that value. last returns the address the nearest proxy saw. Where more than one proxy appends, list every one of them in reverseProxyIP and read which entry the outermost trusted one wrote."
+    ]
   }
 ]

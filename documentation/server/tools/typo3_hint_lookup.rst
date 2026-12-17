@@ -354,6 +354,7 @@ Called with:
             - breaking-without-a-moved-member — Whether a Change Is Breaking When No Member Moved (PHP)
             - page-cache-flushing — Which Caches a Change Invalidates, and What Clears the Rest (Fluid)
             - persistence-query-class — Which Class Contains a Database Query (PHP)
+            - reverse-proxy — Which Client Address TYPO3 Reads Behind a Proxy (PHP)
             - extension-test-extensions — Which Extensions a Functional Test Loads (PHP)
             - backport-syntax-floor — Which PHP a Backported Patch Has to Parse Under (PHP)
             - php-versions — Which PHP a TYPO3 Version Requires and Is Tested On (PHP)
@@ -1070,6 +1071,11 @@ Called with:
                     {
                         "id": "persistence-query-class",
                         "title": "Which Class Contains a Database Query",
+                        "category": "PHP"
+                    },
+                    {
+                        "id": "reverse-proxy",
+                        "title": "Which Client Address TYPO3 Reads Behind a Proxy",
                         "category": "PHP"
                     },
                     {
@@ -1830,6 +1836,7 @@ Called with:
             - breaking-without-a-moved-member — Whether a Change Is Breaking When No Member Moved (PHP)
             - page-cache-flushing — Which Caches a Change Invalidates, and What Clears the Rest (Fluid)
             - persistence-query-class — Which Class Contains a Database Query (PHP)
+            - reverse-proxy — Which Client Address TYPO3 Reads Behind a Proxy (PHP)
             - extension-test-extensions — Which Extensions a Functional Test Loads (PHP)
             - backport-syntax-floor — Which PHP a Backported Patch Has to Parse Under (PHP)
             - php-versions — Which PHP a TYPO3 Version Requires and Is Tested On (PHP)
@@ -2438,6 +2445,11 @@ Called with:
                     {
                         "id": "persistence-query-class",
                         "title": "Which Class Contains a Database Query",
+                        "category": "PHP"
+                    },
+                    {
+                        "id": "reverse-proxy",
+                        "title": "Which Client Address TYPO3 Reads Behind a Proxy",
                         "category": "PHP"
                     },
                     {

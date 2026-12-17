@@ -33,6 +33,14 @@ of an optional subsystem is not a defect.
   finding that proposes the raise. Only a bound the package declares speaks
   against the raise. The finding then names the newest release that bound
   allows.
+- Deployment and automation: the CI workflows, the container build, its
+  entrypoint, the proxy settings and the settings history. Read them as one path
+  from a commit to the site. Three examples of a finding:
+  - a workflow that commits a lock file;
+  - an entrypoint that runs `upgrade:run` without a database dump;
+  - a secret that an old commit still contains.
+
+  This surface is for a project. An extension marks it not applicable.
 
 ## The check layer
 

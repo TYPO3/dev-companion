@@ -463,6 +463,7 @@ final class Forger implements IssueProvider, ChangeProvider
             'releases' => $whole && is_array($item['releases'] ?? null) ? array_values(array_filter($item['releases'], is_string(...))) : null,
             'messages' => null,
             'botMessageCount' => null,
+            'noticeMessageCount' => null,
             'ci' => null,
             'conflicts' => null,
             'cherryPickOf' => $picked > 0 ? ['change' => $picked, 'patchSet' => 0, 'url' => Gerrit::url($picked, $project)] : null,

@@ -568,6 +568,11 @@ final class Gerrit implements ChangeProvider
             // reports that answers zero here is a Gerrit that no longer tags
             // its service users. It is not a change no bot has been near.
             $answer['changes'][$index]['botMessageCount'] = count($found['messages']) - count($written);
+            $said = array_values(array_filter(
+                $written,
+                static fn(array $message): bool => preg_match(self::BARE_UPLOAD, $message['message']) !== 1,
+            ));
+            $answer['changes'][$index]['noticeMessageCount'] = count($written) - count($said);
             $named = [];
             foreach ($written as $message) {
                 $named = [...$named, ...self::numbersNamed($message['message'])];
@@ -577,7 +582,7 @@ final class Gerrit implements ChangeProvider
             // a caller's context, and the fact above is the one thing that
             // moved out of it.
             $answer['changes'][$index]['messages'] = match ($messages) {
-                'people' => $written,
+                'people' => $said,
                 'all' => $found['messages'],
                 default => null,
             };
@@ -1225,6 +1230,14 @@ final class Gerrit implements ChangeProvider
     private const MESSAGES = '&o=MESSAGES';
 
     /**
+     * An upload message that says nothing but the upload, `D-ANS-206`.
+     *
+     * 18 of 204 messages on change 97304 on 2026-12-17. An upload that dropped
+     * a vote has an "Outdated Votes" block below this line, and stays.
+     */
+    private const BARE_UPLOAD = '/^Uploaded patch set \d+(: (Patch Set \d+ was rebased|Commit message was updated))?\.$/';
+
+    /**
      * The sentence Gerrit opens its conflict report with.
      *
      * The report matches on this rather than on the "Cherry Picked from branch
@@ -1432,6 +1445,7 @@ final class Gerrit implements ChangeProvider
             'messages' => is_array($entry['messages'] ?? null) ? self::messages($entry['messages']) : null,
             // Counted by `change()`, before the filter it is the measure of.
             'botMessageCount' => null,
+            'noticeMessageCount' => null,
             // Filled by `change()` where Verified rejects the patch set.
             'ci' => null,
             // `change()` fills it out of that log, which is the only place

@@ -118,7 +118,7 @@ final class GerritLookup extends ReadOnlyTool
                     'type' => 'string',
                     'enum' => ['none', 'people', 'all'],
                     'default' => 'none',
-                    'description' => 'The review log of a change: every message its patch sets and its reviewers left. Ask for it to find out why a vote is gone. Gerrit writes "Outdated Votes: * Code-Review+1 (copy condition: ...)" into the message of the upload that dropped it. The labels afterwards look like a change nobody has voted on. "none" leaves it out and is the default, since it is 57.9 KB against 14.3 KB on a change with 21 patch sets. "people" drops what a service user wrote — 20 of 46 messages on that change, every one a CI pipeline report. "all" keeps them. The answer says how many it dropped, and whether the current patch set contains git conflict markers, whichever you ask for. Narrows change and commit; every other way in ignores it.',
+                    'description' => 'The review log of a change: every message its patch sets and its reviewers left. Ask for it to find out why a vote is gone. Gerrit writes "Outdated Votes: * Code-Review+1 (copy condition: ...)" into the message of the upload that dropped it. The labels afterwards look like a change nobody has voted on. "none" leaves it out and is the default, since it is 57.9 KB against 14.3 KB on a change with 21 patch sets. "people" drops what a service user wrote — 20 of 46 messages on that change, every one a CI pipeline report — and an upload notice that says nothing else. "all" keeps them. The answer says how many it dropped, and whether the current patch set contains git conflict markers, whichever you ask for. Narrows change and commit; every other way in ignores it.',
                 ],
                 'backlog' => [
                     'type' => 'string',
@@ -429,6 +429,12 @@ final class GerritLookup extends ReadOnlyTool
                         'bot' => ['type' => 'boolean', 'description' => 'Whether a service user wrote it, read off the account rather than off its name. On the core project that is the CI with a pipeline report.'],
                         'message' => Schema::string('The message as it stands. The message of a patch set upload names the votes it dropped and the copy condition that dropped them, and nothing else writes that down.'),
                     ], ['author', 'on', 'patchSet', 'bot', 'message']),
+                ]),
+                'noticeMessageCount' => Schema::nullable([
+                    'type' => 'integer',
+                    'description' => 'How many messages of people say nothing but an upload: "Uploaded patch set 5.", '
+                        . 'rebased or with a new commit message, and no vote dropped. "people" drops them. Null where '
+                        . 'the call did not read the log.',
                 ]),
                 'botMessageCount' => Schema::nullable([
                     'type' => 'integer',
@@ -1943,12 +1949,18 @@ final class GerritLookup extends ReadOnlyTool
             return [];
         }
 
-        $lines = ['', sprintf(
-            '### Review log (%d messages, %d %s)',
-            count($entry['messages']),
-            (int) ($entry['botMessageCount'] ?? 0),
-            $messages === 'people' ? 'more a service user wrote left out' : 'of them a service user\'s',
-        )];
+        $lines = ['', $messages === 'people'
+            ? sprintf(
+                '### Review log (%d messages; left out: %d a service user wrote, %d bare upload notices)',
+                count($entry['messages']),
+                (int) ($entry['botMessageCount'] ?? 0),
+                (int) ($entry['noticeMessageCount'] ?? 0),
+            )
+            : sprintf(
+                '### Review log (%d messages, %d of them a service user\'s)',
+                count($entry['messages']),
+                (int) ($entry['botMessageCount'] ?? 0),
+            )];
         foreach ($entry['messages'] as $message) {
             $lines[] = '';
             $lines[] = sprintf('- %s · %s · patch set %d', $message['on'], $message['author'], $message['patchSet']);

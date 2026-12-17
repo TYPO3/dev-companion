@@ -111,9 +111,10 @@ Takes
     # change nobody has voted on. "none" leaves it out and is the default, since it
     # is 57.9 KB against 14.3 KB on a change with 21 patch sets. "people" drops what
     # a service user wrote — 20 of 46 messages on that change, every one a CI
-    # pipeline report. "all" keeps them. The answer says how many it dropped, and
-    # whether the current patch set contains git conflict markers, whichever you ask
-    # for. Narrows change and commit; every other way in ignores it.
+    # pipeline report — and an upload notice that says nothing else. "all" keeps
+    # them. The answer says how many it dropped, and whether the current patch set
+    # contains git conflict markers, whichever you ask for. Narrows change and
+    # commit; every other way in ignores it.
     messages: string  # optional
     # One of: oldest, stale. Enumerate the open changes of the TYPO3 core instead of
     # a read of one or a match of words. "oldest" orders them by push date, "stale"
@@ -672,6 +673,10 @@ Answers with
             # votes it dropped and the copy condition that dropped them, and nothing
             # else writes that down.
             message: string
+        # How many messages of people say nothing but an upload: "Uploaded patch set
+        # 5.", rebased or with a new commit message, and no vote dropped. "people"
+        # drops them. Null where the call did not read the log.
+        noticeMessageCount: integer or null  # optional
         # How many of the log a service user wrote, which messages: "people" is what
         # drops. Answered whichever value messages has. A log full of pipeline
         # reports that answers zero here means Gerrit no longer tags its service

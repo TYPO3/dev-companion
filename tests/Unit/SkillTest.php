@@ -272,6 +272,20 @@ final class SkillTest extends TestCase
         'typo3-extension-patch-review',
     ];
 
+    #[Decision('D-SKL-132')]
+    #[Test]
+    public function aSecurityFindingGoesToTheSecurityTeamAndALoginBoundsItsSeverity(): void
+    {
+        $root = Paths::root() . '/skills/typo3-extension-health/';
+        $report = self::flat((string) file_get_contents($root . 'references/report.md'));
+        $checklist = self::flat((string) file_get_contents($root . 'references/checklist.md'));
+
+        self::assertStringContainsString('Report it to the TYPO3 Security Team at security@typo3.org', $report);
+        self::assertStringContainsString('Tell nobody else before that, the extension author included', $report);
+        self::assertStringContainsString('A path behind a backend login is Critical or High only where it reaches one of these', $checklist);
+        self::assertStringContainsString('A path that needs admin or system maintainer rights is Low', $checklist);
+    }
+
     #[Decision('D-SKL-131')]
     #[Test]
     public function aFocusedAuditNamesTheRowsAndChecksItNeeds(): void

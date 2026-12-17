@@ -27,10 +27,11 @@ with the same line of another audit. The form has these rules:
   `typo3_task_guide`, and a rule you read in the code names its `{path}:{line}`.
   An id the brief or the skill names without its text is no source yet. Fetch it
   with `typo3_hint_lookup` or `typo3_rule_lookup` and cite that call.
-- Where no call returned a rule, write `- **Rule:** none returned — {what the
-  finding rests on}`. That can be what you read in the code or a practice
-  outside TYPO3. Never cite a call that did not state the rule. A citation that
-  looks sourced and is not misleads the reader who checks it.
+- Where no call returned a rule, write
+  `- **Rule:** none returned — {what the finding rests on}`. That can be what
+  you read in the code or a practice outside TYPO3. Never cite a call that did
+  not state the rule. A citation that looks sourced and is not misleads the
+  reader who checks it.
 - **Description** says in plain words what the package does and what the
   findings mean. It has at most three sentences. Its `Example:` line shows one
   concrete case of what the most severe finding does. Its `Impact:` line says
@@ -39,13 +40,22 @@ with the same line of another audit. The form has these rules:
   several files numbers its own lines, and those are no file's lines.
 - A step under **Manual test** is one numbered line in three parts. They are
   what to do, what to watch for and what the step confirms. An em dash separates
-  them. Every finding has a step. A finding nobody can see in a running installation takes the read or the
-  command that shows it.
+  them. Every finding has a step. A finding nobody can see in a running
+  installation takes the read or the command that shows it.
 
 The answer opens with the fence, and nothing follows **Not reached** inside it.
 After the fence stands at most what happens next. These are the finding numbers
 in the order to work them, and the skill that takes each. A summary before the
 fence or a recap after it repeats the report in a shape of its own.
+
+A security finding with a proof in published code changes where the report goes.
+Published code is the core or an extension other installations install. Report
+it to the TYPO3 Security Team at security@typo3.org. Tell nobody else before
+that, the extension author included. The team accepts a proof on a running
+default installation and no finding from code analysis alone. So say after the
+fence that the finding goes to the team. Keep its details out of any public
+issue, ticket or chat. A gap in the project's own unpublished code stays with
+the project.
 
 The skeleton is the same in the three review skills. The fields of the head, the
 severity headings and one field of a finding are this skill's own.

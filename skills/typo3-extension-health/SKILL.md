@@ -220,6 +220,9 @@ the sentence about which checks ran and that nothing changed. It belongs under
 **Verification**. This rule is for the final answer. The surface list of step 3
 is an interim message before you read.
 
+**A security finding with a proof in published code goes to the TYPO3 Security
+Team, not into the copy.** The report reference says how.
+
 **A document the caller asks for is this report, in this order and with every
 part above.** A summary in another shape drops the ranks, the paths, the dropped
 candidates and the coverage. A reader checks an audit by those.

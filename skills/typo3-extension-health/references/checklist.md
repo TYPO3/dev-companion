@@ -98,6 +98,18 @@ that limit and read the checkout. Do not treat the miss as an absence.
 Severity follows the demonstrated consequence, not the number of files involved.
 State the missing evidence instead of an inflated severity.
 
+A security finding names the role its path needs. A path behind a backend login
+is Critical or High only where it reaches one of these:
+
+- privilege escalation to admin or system maintainer;
+- code execution;
+- SQL injection;
+- an authentication bypass.
+
+Any other backend-only path is Medium at most, such as cross-site scripting by
+an editor. A path that needs admin or system maintainer rights is Low. The TYPO3
+Security Team draws its scope for extensions at the same line.
+
 ## Finding gate
 
 A finding needs a concrete location, observed evidence, and the applicable rule

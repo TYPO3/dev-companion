@@ -483,8 +483,9 @@ final class GerritLookup extends ReadOnlyTool
                 'type' => 'string',
                 'description' => 'Why an empty answer does not mean an absence, or null where it does. This '
                     . 'server reads the review server without credentials. So a change that is private or work in '
-                    . 'progress is invisible to it and looks exactly like one nobody pushed. Null means empty '
-                    . 'really does mean nothing matched.',
+                    . 'progress is invisible to it and looks exactly like one nobody pushed. On a backlog filtered by '
+                    . 'a person, it says whether each name reaches an account. Null means empty really does mean '
+                    . 'nothing matched.',
             ]),
         ], ['status', 'source', 'query', 'changes', 'backlog', 'releaseLines', 'readAt', 'unavailable', 'indistinguishable']);
     }
@@ -712,6 +713,39 @@ final class GerritLookup extends ReadOnlyTool
     }
 
     /**
+     * What an empty backlog means for the people it was filtered by, where the
+     * review server's account search settles it — `D-ANS-205`.
+     *
+     * Null where no person was passed or the search did not answer. Then the
+     * caveat of `indistinguishable()` stands.
+     *
+     * @param array<string> $names
+     */
+    public static function placedNames(array $names, Gerrit $gerrit): ?string
+    {
+        if ($names === []) {
+            return null;
+        }
+        $unknown = [];
+        foreach (array_unique($names) as $name) {
+            $count = $gerrit->accounts($name);
+            if ($count === null) {
+                return null;
+            }
+            if ($count === 0) {
+                $unknown[] = '"' . $name . '"';
+            }
+        }
+
+        return $unknown !== []
+            ? 'No account on ' . Gerrit::HOST . ' matches ' . implode(' or ', $unknown) . ', so this backlog is'
+                . ' empty because the name reaches nobody. Check the spelling against a change of theirs.'
+            : 'Every name passed matches an account on ' . Gerrit::HOST . ', so nothing open of theirs matches'
+                . ' this filter. This server reads anonymously, so a private or work-in-progress change of theirs'
+                . ' is not in the answer either way.';
+    }
+
+    /**
      * The workflow a patch set in front of a caller is in, and the order it
      * takes, where there is one.
      *
@@ -869,6 +903,10 @@ final class GerritLookup extends ReadOnlyTool
             ? self::reviewPostedOnIssue($issue)
             : null;
         $indistinguishable = self::indistinguishable($answer['status'], $direction, $review);
+        if ($direction === 'backlog' && $answer['status'] === 'empty') {
+            $indistinguishable = self::placedNames(array_filter([$owner, $reviewedBy, $involving]), new Gerrit())
+                ?? $indistinguishable;
+        }
         $releaseLines = self::releaseLines();
         // Whether the caller named one change, which is what asked for the
         // review, the chain, the issues and the trailer. A commit names one as

@@ -742,7 +742,8 @@ Answers with
     # Why an empty answer does not mean an absence, or null where it does. This
     # server reads the review server without credentials. So a change that is
     # private or work in progress is invisible to it and looks exactly like one
-    # nobody pushed. Null means empty really does mean nothing matched.
+    # nobody pushed. On a backlog filtered by a person, it says whether each name
+    # reaches an account. Null means empty really does mean nothing matched.
     indistinguishable: string or null
     # What the caller has to do with this answer that no field states beside the
     # value it is about: the next call, a command to run first, a boundary on what

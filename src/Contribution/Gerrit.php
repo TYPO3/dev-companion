@@ -353,6 +353,25 @@ final class Gerrit implements ChangeProvider
         return implode(' ', $terms);
     }
 
+    /**
+     * How many accounts a name reaches on the review server, at most two.
+     *
+     * A person filter that reaches nobody answers like a person with nothing
+     * open. The account search tells the two apart, and it answers an anonymous
+     * reader: on 2026-12-17 a full name reached one account and an invented one
+     * reached `[]` — `D-ANS-205`.
+     *
+     * @return int|null null where the review server did not answer
+     */
+    public function accounts(string $name): ?int
+    {
+        $url = self::HOST . '/accounts/?' . http_build_query(['q' => self::quoted($name), 'n' => '2']);
+        $this->read($url);
+        $decoded = Fetch::decode($this->fetch->get($url, ['Accept: application/json']));
+
+        return is_array($decoded) ? count($decoded) : null;
+    }
+
     /** One value Gerrit's query parser reads as a value and not as syntax. */
     private static function quoted(string $value): string
     {

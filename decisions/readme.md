@@ -121,6 +121,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 ### answers
 
 - [`D-ANS-204`][D-ANS-204] — A refused job list keeps the pipeline and says what to read · 2026-12-17
+- [`D-ANS-205`][D-ANS-205] — An empty backlog says whether the person filter reaches an account · 2026-12-17
 - [`D-ANS-203`][D-ANS-203] — The developer decides a fix for an older release line · 2026-12-15
 - [`D-ANS-201`][D-ANS-201] — A change says whether it is current and a merged link what it landed as · 2026-12-11
 - [`D-ANS-202`][D-ANS-202] — An open link names the commit of its current patch set · 2026-12-11
@@ -316,6 +317,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-ANS-003`][D-ANS-003] — Retrieval stays lexical and runtime inspection stays narrow · 2026-07-30
 
 [D-ANS-204]: answers/ans-204-a-refused-job-list-keeps-the-pipeline-and-says-what-to-read.md
+[D-ANS-205]: answers/ans-205-an-empty-backlog-says-whether-the-person-filter-reaches-an-account.md
 [D-ANS-203]: answers/ans-203-the-developer-decides-a-fix-for-an-older-release-line.md
 [D-ANS-201]: answers/ans-201-a-change-says-whether-it-is-current-and-a-merged-link-what-it-landed-as.md
 [D-ANS-202]: answers/ans-202-an-open-link-names-the-commit-of-its-current-patch-set.md

@@ -1226,6 +1226,29 @@ final class GerritTest extends TestCase
     }
 
     /**
+     * An empty backlog filtered by a person says whether the name reaches an
+     * account. The review server answers an unknown name with no change and no
+     * error, so only the account search tells a typo from an empty backlog.
+     */
+    #[Decision('D-ANS-205')]
+    #[Test]
+    public function anEmptyBacklogSaysWhetherTheNameReachesAnAccount(): void
+    {
+        $asked = [];
+        $gerrit = new Gerrit(static function (string $url) use (&$asked): string {
+            $asked[] = urldecode($url);
+
+            return str_contains(urldecode($url), 'Somebody Known') ? ")]}'\n" . '[{"_account_id":41728}]' : ")]}'\n[]";
+        });
+
+        self::assertStringStartsWith('Every name passed matches an account', (string) GerritLookup::placedNames(['Somebody Known'], $gerrit));
+        self::assertStringStartsWith('No account on', (string) GerritLookup::placedNames(['Nobody Known'], $gerrit));
+        self::assertStringContainsString('q="Somebody Known"', $asked[0]);
+        self::assertNull(GerritLookup::placedNames([], $gerrit));
+        self::assertNull(GerritLookup::placedNames(['Somebody'], new Gerrit(static fn(): ?string => null)), 'a search that did not answer');
+    }
+
+    /**
      * A GitLab that refuses the job list leaves the pipeline it already gave,
      * and says what to read instead. A `ci` of null read as a Verified-1 with
      * no failure behind it.

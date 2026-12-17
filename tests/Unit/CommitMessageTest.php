@@ -395,6 +395,32 @@ final class CommitMessageTest extends TestCase
         self::assertContains('body-missing', array_column($checked['checks'], 'code'));
     }
 
+    /**
+     * A body over two sentences gets the same warning in both workflows. A
+     * command block and "e.g." count as no sentence.
+     */
+    #[Decision('D-GUI-029')]
+    #[Test]
+    #[DataProvider('workflows')]
+    public function aBodyOfMoreThanTwoSentencesIsToldToShrink(string $workflow): void
+    {
+        $long = CommitMessage::create([
+            'keyword' => 'TASK',
+            'summary' => 'Do a thing',
+            'body' => 'The first point. The second point. The third point.',
+            'workflow' => $workflow,
+        ]);
+        $short = CommitMessage::create([
+            'keyword' => 'TASK',
+            'summary' => 'Do a thing',
+            'body' => "The decision, e.g. this one. What the diff does not show.\n\n    ./run.sh. --one. --two.",
+            'workflow' => $workflow,
+        ]);
+
+        self::assertContains('body-too-long', array_column($long['checks'], 'code'));
+        self::assertNotContains('body-too-long', array_column($short['checks'], 'code'));
+    }
+
     /** @return array<string, array{string}> */
     public static function workflows(): array
     {

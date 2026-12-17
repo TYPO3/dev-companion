@@ -4,6 +4,7 @@ title: A commit body is the decision in one or two sentences
 date: 2026-10-15
 status: open
 coveredBy:
+  - CommitMessageTest::aBodyOfMoreThanTwoSentencesIsToldToShrink
   - CommitMessageTest::aMessageWithoutABodyIsToldToAddOne
 ---
 
@@ -49,3 +50,10 @@ decision that put it there.
 - The warning fires on core commits that merge without a body and nobody missed
   one. Then the body is the core's choice to leave out, and the check is true
   for `workflow="project"` alone.
+
+## Since then
+
+- 2026-12-17: a core session passed a body of seven sentences, and no check
+  named the length. The guide now warns on a body of more than two sentences,
+  in both workflows. It counts prose only, so a command block and "e.g." add no
+  sentence. Cloud feedback 218 reported it.

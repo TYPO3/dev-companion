@@ -684,6 +684,19 @@ final class CommitMessage
             ];
         }
 
+        $sentences = self::proseSentences($body);
+        if ($sentences > 2) {
+            $checks[] = [
+                'level' => 'warning',
+                'code' => 'body-too-long',
+                'message' => sprintf(
+                    'The body has %d sentences. Keep one or two: the decision behind the change, and what matters '
+                        . 'that the diff does not show. Leave out what the diff shows.',
+                    $sentences,
+                ),
+            ];
+        }
+
         // What a reviewer takes out by hand. Measured over the 3396 commits on
         // main since 2025-01-01: twelve bodies name a count of what the change
         // touched, `D-KNW-155`. Core only, which is where the measurement ran.
@@ -884,6 +897,31 @@ final class CommitMessage
     private static function normalizeSummary(string $summary): string
     {
         return preg_replace('/\s+/', ' ', trim($summary)) ?? trim($summary);
+    }
+
+    /**
+     * How many sentences the prose of a body has, `D-GUI-029`.
+     *
+     * A fenced or an indented block is a command or an output, and a list item
+     * is a note, so neither counts. "e.g." and "i.e." end no sentence.
+     */
+    private static function proseSentences(string $body): int
+    {
+        $prose = [];
+        $inFence = false;
+        foreach (preg_split('/\R/', $body) ?: [] as $line) {
+            if (str_starts_with(ltrim($line), '```')) {
+                $inFence = !$inFence;
+                continue;
+            }
+            if ($inFence || preg_match('/^(\s|[-*+]\s|\d+[.)]\s)/', $line) === 1) {
+                continue;
+            }
+            $prose[] = $line;
+        }
+        $text = str_ireplace(['e.g.', 'i.e.'], '', implode(' ', $prose));
+
+        return preg_match_all('/[.!?](?=\s|$)/', $text) ?: 0;
     }
 
     /**

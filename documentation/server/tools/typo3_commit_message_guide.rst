@@ -83,9 +83,9 @@ Takes
     # The commit body, one or two sentences: the decision behind the change, and
     # what matters that the diff does not show. Leave out what the diff shows, such
     # as a class that now sits on an element. A message without a body gets a check
-    # that says so. The draft wraps it at 72 characters, at 71 for workflow="core".
-    # Indent a block to keep the line breaks you wrote, and keep those lines under
-    # the width yourself.
+    # that says so, and so does a body of more than two sentences. The draft wraps
+    # it at 72 characters, at 71 for workflow="core". Indent a block to keep the
+    # line breaks you wrote, and keep those lines under the width yourself.
     body: string  # optional
     # Whether this is a breaking change that requires [!!!]. Left out, the checks
     # say the classification is an assumption: it is a property of the diff, which

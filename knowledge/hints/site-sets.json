@@ -41,6 +41,10 @@
         "since": 13
       },
       {
+        "text": "A set's constants.typoscript is read too. SysTemplateTreeBuilder loads constants.typoscript and setup.typoscript from every set the site depends on, in dependency order. The site settings follow as constants after every set, so a setting with the same dotted key wins over a constant the set's file declares.",
+        "since": 13
+      },
+      {
         "text": "A route-enhancers.yaml beside them is read as well, and what it declares is merged into the routing of every site that depends on the set.",
         "since": 14
       },
@@ -96,7 +100,10 @@
       "{settings.",
       "config/sites/",
       "label of a setting",
-      "settings.description"
+      "settings.description",
+      "undeclared setting",
+      "undefined setting",
+      "setting without a definition"
     ],
     "hints": [
       {
@@ -105,6 +112,10 @@
       },
       {
         "text": "A settings value is addressed by its dotted path, and both spellings of it resolve: the set's own settings.yaml writes a nested tree, and the site's config.yaml or a test fixture may hand the same thing over as flat dotted keys — 'my_ext.products.requestPage' => 4 — because SiteSettings flattens a tree into those keys itself and reads either. So the nested form in the set is a convention rather than a requirement.",
+        "since": 13
+      },
+      {
+        "text": "A key in settings.yaml that no settings.definitions.yaml declares stays. SiteSettingsProvider flattens it to a dotted key and checks no type, so it reaches the site settings and the TypoScript constants as written. A declared key whose value fails its type is left out, and the value of an earlier set or the default applies.",
         "since": 13
       },
       {

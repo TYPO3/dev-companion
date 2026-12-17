@@ -3257,6 +3257,17 @@ final class HintsTest extends TestCase
         self::assertStringContainsString('the service returns it', $written);
     }
 
+    #[Decision('D-KNW-200')]
+    #[Test]
+    public function theCoreReadsASetsConstantsFileAndKeepsAnUndeclaredSetting(): void
+    {
+        self::assertSame('site-sets', Hints::find([], 'is constants.typoscript in a site set read', 6)['matchedHints'][0]['id']);
+        self::assertSame('site-set-settings', Hints::find([], 'undeclared setting in a site set settings.yaml', 6)['matchedHints'][0]['id']);
+
+        self::assertStringContainsString("A set's constants.typoscript is read too", json_encode(Hints::byId('site-sets'), JSON_THROW_ON_ERROR));
+        self::assertStringContainsString('no settings.definitions.yaml declares stays', json_encode(Hints::byId('site-set-settings'), JSON_THROW_ON_ERROR));
+    }
+
     #[Decision('D-KNW-199')]
     #[Test]
     public function aHintSaysTheDeprecationLogIsOffByDefault(): void

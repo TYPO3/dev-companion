@@ -195,6 +195,9 @@ two audits compare section by section.
   right. A surface the checkout ships nothing for is not applicable, and it
   needs no lookup. The file listing that shows it is enough.
 
+- In a focused review, the focus row covers the code you read for the focus. A
+  TCA file or a template that you read for security belongs to the security row
+  and its lookup. Its own surface stays **not requested**.
 - Unassessed and not requested both mean that you established nothing there, and
   they are not the same thing. Unassessed is a gap of this review. Not requested
   is what the request left out. Say which of the two per entry, and let neither
@@ -214,7 +217,8 @@ asks for one, at a path outside the checkout under assessment.
 
 **The answer opens with that fence.** Write no sentence before it. That includes
 the sentence about which checks ran and that nothing changed. It belongs under
-**Verification**.
+**Verification**. This rule is for the final answer. The surface list of step 3
+is an interim message before you read.
 
 **A document the caller asks for is this report, in this order and with every
 part above.** A summary in another shape drops the ranks, the paths, the dropped
@@ -230,10 +234,13 @@ it", "put that right", "do the first three". It arrives after the report.
 breaking", "why is that one high" and "are you sure" ask for evidence, not for a
 change. Where a sentence could be either, ask which the user meant.
 
-A review that changes nothing still runs the checks. The commands
-`typo3_project_describe` marks as checks leave the code as it was. So an audit
-told not to change files runs them. It reports what they printed under
-**Verification**.
+A review that changes nothing still runs the checks `typo3_project_describe`
+marks. Some of them write a cache file into the checkout. So read `git status`
+after them, and report what they printed and wrote under **Verification**.
+
+A focused review runs the checks that concern a surface it reads. It lists every
+other check under **Not run**, with the reason that it concerns no surface in
+scope.
 
 ## After the report
 

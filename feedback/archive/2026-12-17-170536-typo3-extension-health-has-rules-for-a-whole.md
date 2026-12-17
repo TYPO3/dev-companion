@@ -1,7 +1,8 @@
 ---
 date: 2026-12-17T17:05:36+00:00
 category: idea
-status: open
+status: closed
+closed: 2026-12-17
 source: dev-companion-cloud#67
 model: claude-fable-5-2
 tool: typo3-extension-health, typo3_skill_lookup

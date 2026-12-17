@@ -272,6 +272,17 @@ final class SkillTest extends TestCase
         'typo3-extension-patch-review',
     ];
 
+    #[Decision('D-SKL-131')]
+    #[Test]
+    public function aFocusedAuditNamesTheRowsAndChecksItNeeds(): void
+    {
+        $skill = self::flat((string) file_get_contents(Paths::root() . '/skills/typo3-extension-health/SKILL.md'));
+
+        self::assertStringContainsString('This rule is for the final answer. The surface list of step 3 is an interim message before you read', $skill);
+        self::assertStringContainsString('belongs to the security row and its lookup. Its own surface stays **not requested**', $skill);
+        self::assertStringContainsString('A focused review runs the checks that concern a surface it reads', $skill);
+    }
+
     #[Decision('D-SKL-130')]
     #[Test]
     public function aReviewOnlyAuditReadsNoWorkHalf(): void
@@ -5154,7 +5165,7 @@ final class SkillTest extends TestCase
             $skill,
         );
         self::assertStringContainsString(
-            'marks as checks leave the code as it was. So an audit told not to change files runs them',
+            'Some of them write a cache file into the checkout. So read `git status` after them',
             self::flat($skill),
         );
     }

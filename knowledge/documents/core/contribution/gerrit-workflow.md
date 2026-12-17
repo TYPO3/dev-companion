@@ -1,6 +1,6 @@
 ---
 description: >-
-  How a core patch reaches review: the one-time git setup, how you fetch a patch set into the checkout, apply one to current code, push, amend a patch set, answer a review comment, open one on somebody else's change, and backport.
+  How a core patch reaches review: the one-time git setup, how you fetch a patch set into the checkout, apply one to current code, push, amend a patch set, amend a link of a relation chain, answer a review comment, open one on somebody else's change, and backport.
 whenToUse: >-
   When a change is ready to leave the checkout, when you have to read or try out a patch under review locally, when you have to change a patch already under review — your own or another author's — or when you have to answer a reviewer's comment and keep its thread open or resolve it.
 hints: []
@@ -103,8 +103,7 @@ and returned nothing at all over the GitHub one. On 2026-12-17 the same ref
 resolved over HTTPS without an account.
 
 Do not fetch from `remote.origin.pushurl`. It can be an SSH URL that needs an
-account, or a placeholder such as `no-push://disabled` that refuses every
-fetch.
+account, or a placeholder such as `no-push://disabled` that refuses every fetch.
 
 A fetched patch set is somebody else's commit and is on no branch. When you
 detach onto `FETCH_HEAD`, the checkout shows that. It also keeps the commit of
@@ -168,9 +167,9 @@ has the two forms that do not. The author decides which of the three forms a
 change uses.
 
 `origin` in the command is a remote whose push URL reaches the review server.
-"Where This Checkout Pushes" says whether one does. Where no
-remote reaches it, ask the user which remote to use. The SSH URL needs their
-account, so do not invent one.
+"Where This Checkout Pushes" says whether one does. Where no remote reaches it,
+ask the user which remote to use. The SSH URL needs their account, so do not
+invent one.
 
 ## Push a Private or Work in Progress Change
 
@@ -266,6 +265,62 @@ git push origin HEAD:refs/for/main
   so an amend is safe.
 - Before you amend, fetch the current patch set when it is not already the local
   commit. The fetch section says which ref that is and where you fetch it from.
+
+## A Change Inside a Relation Chain
+
+A relation chain is a stack of changes. The commit of each change is the parent
+of the next one. `typo3_gerrit_lookup` lists the links of a chain and the
+current patch set of each.
+
+Start from the current patch set of the top link. A local stack can still
+contain an older patch set with the same `Change-Id`. Fetch the top link and
+compare the two:
+
+```bash
+git range-diff origin/main..<local top> origin/main..FETCH_HEAD
+```
+
+To amend a lower link, commit the fix on top and fold it into that link:
+
+```bash
+git commit --fixup=<lower commit>
+GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash origin/main
+```
+
+Where the fix needs the lower link checked out, amend it there. Then put the
+upper links back on it:
+
+```bash
+git rebase --onto <amended commit> <old lower commit> <top branch>
+```
+
+- Resolve each conflict the amend causes in an upper link. Each link must still
+  apply on the link below it.
+- Run the tests at each link that changed, not only at the top. Gerrit can merge
+  a lower link alone.
+- Check that each link still has its own `Change-Id`:
+  `git log --format='%h %s %(trailers:key=Change-Id,valueonly)' origin/main..HEAD`.
+- Push the top link once. Gerrit makes a new patch set for each link whose
+  commit changed. A link whose commit did not change gets none.
+
+A push of the lower link alone leaves the upper changes on its old patch set.
+Gerrit then shows that parent as not current, and each upper change needs a
+rebase.
+
+To bring one link of a local stack onto current `origin/main`, work in a
+worktree on that link:
+
+```bash
+git worktree add ../change-<number> <commit of the link>
+cd ../change-<number>
+git rebase origin/main
+git range-diff <old base>..<commit of the link> origin/main..HEAD
+```
+
+`git range-diff` shows what the rebase changed in the patch. After the push, the
+links above it sit on its old patch set. Tell the user that they need a rebase.
+A backport of the same link starts from this worktree. "Release Branches and
+Backports" says how.
 
 ## Answer a Review Comment
 

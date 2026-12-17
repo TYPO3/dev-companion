@@ -455,6 +455,10 @@ A patch that came back is the same change, not a new one. Fetch the patch set
 that exists and amend it. Keep the `Change-Id` that links it to its review. The
 Gerrit workflow page says how to do each of these.
 
+**Where the change has links above or below it, read "A Change Inside a
+Relation Chain" first.** That section of the Gerrit workflow page says how to
+amend a lower link and push the chain.
+
 **Bring the commit message up to date with every amend.** Read it against the
 whole new diff, and correct what is no longer true. Then pass it to
 `typo3_commit_message_guide` with `workflow="core"`, before the push.

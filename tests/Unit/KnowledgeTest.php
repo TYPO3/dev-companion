@@ -6,6 +6,7 @@ namespace TYPO3\DevCompanion\Tests\Unit;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Finder\Finder;
 use TYPO3\DevCompanion\Knowledge\Coverage;
@@ -1068,6 +1069,20 @@ final class KnowledgeTest extends TestCase
      * measured the two fetches, and `feedback/2026-08-13-214838` is the session
      * that would have run the failing one and read it as an absent change.
      */
+    #[Decision('D-SKL-128')]
+    #[TestWith(['amend the bottom change of a relation chain'])]
+    #[TestWith(['make one change current inside a local stack of changes'])]
+    #[Test]
+    public function aChangeInsideAChainHasASectionOfItsOwn(string $task): void
+    {
+        $section = Documents::search($task)[0];
+
+        self::assertSame('A Change Inside a Relation Chain', $section['heading']);
+        self::assertStringContainsString('git rebase --onto', $section['body']);
+        self::assertStringContainsString('git range-diff', $section['body']);
+        self::assertStringContainsString('Push the top link once', $section['body']);
+    }
+
     #[Decision('D-SKL-021')]
     #[Test]
     public function theFetchDirectionNamesTheRemoteTheChangeRefIsOn(): void

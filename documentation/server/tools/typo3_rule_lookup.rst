@@ -413,7 +413,7 @@ Called with:
             - The Changelog Entry a Core Patch Needs: Which Change Needs a Changelog File, Where a Changelog File Goes, What a Changelog File Is Called, What a Changelog File Contains, What Checks a Changelog File, Reading Changelog Entries Instead of Writing One
             - TYPO3 Core Commit Message Rules: Who Reads It, Keep It Current, Which Keyword a Change Has, Summary Line, Work in Progress, Body, The Longest Line The Hook Accepts, Relationships, Release Targets, The Trailers A Core Commit Has, What The Commit Hook Writes, Breaking Changes, Changed Signatures, Service Constructors, Protected Members, Deprecations, The Changelog Entry a Message Announces
             - The Build Output the Core Commits: Where the Committed Build Output Comes From, Reading a Minified Diff Without a Build, Rebuilding It Where Nothing of Yours Is at Risk, Output No Source Produces Any More, Rebuilding Every Commit of a Chain, A Backport That Conflicts in a Generated File, The Same Module Built on Two Branches
-            - TYPO3 Gerrit Workflow: One-Time Setup, Where This Checkout Pushes, Fetch a Change Into This Checkout, Apply a Change to Current Code, Push a Patch for Review, Push a Private or Work in Progress Change, Pushing From a Git Worktree, Update an Existing Patch, Answer a Review Comment, Open a Patch Set on Somebody Else's Change, The Forge Issue a Change Hangs Off, Release Branches and Backports, A Backport Conflict in a Test File
+            - TYPO3 Gerrit Workflow: One-Time Setup, Where This Checkout Pushes, Fetch a Change Into This Checkout, Apply a Change to Current Code, Push a Patch for Review, Push a Private or Work in Progress Change, Pushing From a Git Worktree, Update an Existing Patch, A Change Inside a Relation Chain, Answer a Review Comment, Open a Patch Set on Somebody Else's Change, The Forge Issue a Change Hangs Off, Release Branches and Backports, A Backport Conflict in a Test File
             - Rebasing a Stale Patch: 1. What Main Landed on These Paths, 2. Whether a Fix Survived the Rewrite, 3. Removed Members That Still Have Callers, 4. The Suites That Cover What It Rewrote, The Committed JavaScript
             - Filing a TYPO3 Core Bug Report: Whether Somebody Has Already Reported It, What a Report Contains, The Area, The Target Version, The Markup, What the Description Says
             - TYPO3 Core Contribution Rules: Whether to Make the Patch, Contribution Flow, Code Style, Testing, Documentation, Review Readiness
@@ -603,6 +603,7 @@ Called with:
                             "Push a Private or Work in Progress Change",
                             "Pushing From a Git Worktree",
                             "Update an Existing Patch",
+                            "A Change Inside a Relation Chain",
                             "Answer a Review Comment",
                             "Open a Patch Set on Somebody Else's Change",
                             "The Forge Issue a Change Hangs Off",

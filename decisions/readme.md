@@ -1096,6 +1096,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 
 ### task-skills
 
+- [`D-SKL-128`][D-SKL-128] — A change inside a chain has a section of its own · 2026-12-17
 - [`D-SKL-125`][D-SKL-125] — A core patch names its gain before its code · 2026-12-16
 - [`D-SKL-126`][D-SKL-126] — The effect of a core change decides its keyword · 2026-12-16
 - [`D-SKL-127`][D-SKL-127] — A technical cause is not a judgement · 2026-12-16
@@ -1214,6 +1215,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-SKL-004`][D-SKL-004] — A question no lookup settles is read from the installed source · 2026-08-02
 - [`D-SKL-001`][D-SKL-001] — The order a task starts in is one file · 2026-08-01
 
+[D-SKL-128]: task-skills/skl-128-a-change-inside-a-chain-has-a-section-of-its-own.md
 [D-SKL-125]: task-skills/skl-125-a-core-patch-names-its-gain-before-its-code.md
 [D-SKL-126]: task-skills/skl-126-the-effect-of-a-core-change-decides-its-keyword.md
 [D-SKL-127]: task-skills/skl-127-a-technical-cause-is-not-a-judgement.md

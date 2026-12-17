@@ -12,3 +12,4 @@ vendor/
 /.worktrees
 /.session-command
 /.site
+/.build

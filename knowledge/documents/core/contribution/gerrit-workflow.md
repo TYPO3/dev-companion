@@ -95,10 +95,16 @@ its review history and not a commit anybody builds on.
 **The ref is on Gerrit and not on GitHub.** A core clone fetches from the mirror
 and pushes to the review server. So `git fetch origin refs/changes/…` reports
 that the ref does not exist, in a checkout whose push would reach it. That is
-the same asymmetry as above, from the read side. Fetch from
-`remote.origin.pushurl`, or from a remote of its own that points at the review
-server. Measured on 2026-08-05: `refs/changes/02/95102/2` resolved over the
-Gerrit URL and returned nothing at all over the GitHub one.
+the same asymmetry as above, from the read side. Fetch from the review server
+over HTTPS: `https://review.typo3.org/Packages/TYPO3.CMS`. A fetch there needs
+no account, and `typo3_gerrit_lookup` answers the URL as `fetch.remote`.
+Measured on 2026-08-05: `refs/changes/02/95102/2` resolved over the Gerrit URL
+and returned nothing at all over the GitHub one. On 2026-12-17 the same ref
+resolved over HTTPS without an account.
+
+Do not fetch from `remote.origin.pushurl`. It can be an SSH URL that needs an
+account, or a placeholder such as `no-push://disabled` that refuses every
+fetch.
 
 A fetched patch set is somebody else's commit and is on no branch. When you
 detach onto `FETCH_HEAD`, the checkout shows that. It also keeps the commit of
@@ -160,6 +166,11 @@ to the branch. A plain push like this one publishes the change to everyone who
 can read the project. It puts the change in front of reviewers. The next section
 has the two forms that do not. The author decides which of the three forms a
 change uses.
+
+`origin` in the command is a remote whose push URL reaches the review server.
+"Where This Checkout Pushes" says whether one does. Where no
+remote reaches it, ask the user which remote to use. The SSH URL needs their
+account, so do not invent one.
 
 ## Push a Private or Work in Progress Change
 

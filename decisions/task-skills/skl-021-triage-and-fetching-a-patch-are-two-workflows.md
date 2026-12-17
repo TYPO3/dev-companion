@@ -4,6 +4,7 @@ title: 'Triage and fetching a patch are two workflows'
 date: 2026-08-05
 status: open
 coveredBy:
+  - KnowledgeTest::theFetchDirectionNamesTheRemoteTheChangeRefIsOn
   - SkillTest::everySkillRoutesThroughTheOwnersOfItsOwnFactsInOrder
   - SkillTest::everySkillSaysWhatItCovers
   - SkillTest::judgmentHeavySkillsKeepTheirChecklistBesideThem
@@ -92,3 +93,13 @@ resolves past them, which is how a session produces a patch nobody wrote.
   report loads the patch skill.
 - Nobody uses either as a workflow of its own, and sessions reach both only from
   the patch skill. That would say they were two sections and not two skills.
+
+## Since then
+
+- 2026-12-17: the fetch section said to fetch from `remote.origin.pushurl`. A
+  session met a clone whose push URL was `no-push://disabled`, so that fetch
+  failed —
+  `feedback/2026-12-17-165536-the-gerrit-page-says-to-fetch-from-remote`. The
+  section now names the review server's HTTPS URL, which `git ls-remote`
+  resolved without an account on that day. The push section says to ask the
+  user where no remote reaches the review server.

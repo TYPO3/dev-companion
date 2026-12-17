@@ -1068,6 +1068,7 @@ final class KnowledgeTest extends TestCase
      * measured the two fetches, and `feedback/2026-08-13-214838` is the session
      * that would have run the failing one and read it as an absent change.
      */
+    #[Decision('D-SKL-021')]
     #[Test]
     public function theFetchDirectionNamesTheRemoteTheChangeRefIsOn(): void
     {
@@ -1078,7 +1079,8 @@ final class KnowledgeTest extends TestCase
 
         self::assertStringContainsString('refs/changes/', $fetch);
         self::assertStringContainsString('not on GitHub', $fetch, 'nothing says which remote has the ref');
-        self::assertStringContainsString('remote.origin.pushurl', $fetch, 'nothing says what to fetch from instead');
+        self::assertStringContainsString('https://review.typo3.org/Packages/TYPO3.CMS', $fetch, 'nothing says what to fetch from instead');
+        self::assertStringContainsString('no-push://disabled', $fetch, 'nothing says why the push URL is no fetch source');
         // The date is the half `feedback/2026-08-24-183447` names as what made
         // it trust the page over its own habit with no test of the claim. A
         // rule it could have been wrong about, with the day somebody was not.

@@ -13,12 +13,17 @@ Two words have a fixed meaning here:
 In short:
 
 1. Check that the server answers.
-2. Make steps 1 and 3 of the order in every task. Make the other calls where the
-   task needs them, in sequence.
-3. Write down what they established.
-4. Then read the checkout.
-5. Before the first edit, name the files you will create, change or delete.
-6. In the report, say where each finding comes from and which steps you skipped.
+2. Make steps 1 and 3 of the order in every task: the project description and
+   the task guide. Make the other calls where the task needs them, in sequence.
+3. Where the package declares majors, run the deprecation sweep for each of
+   them.
+4. Write down what the calls established.
+5. Then read the checkout.
+6. Before the first edit, name the files you will create, change or delete.
+7. Before the first test, check or commit, call the task guide again with the
+   paths.
+8. Before a commit, call the commit message guide.
+9. In the report, say where each finding comes from and which steps you skipped.
 
 ## Nothing starts until the server answers
 

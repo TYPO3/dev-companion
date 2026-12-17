@@ -72,6 +72,7 @@ final class SkillLookup extends ReadOnlyTool
     {
         return Schema::object([
             'first' => Schema::string('What to read before body where this server reads no project: what replaces the calls a step names and this server does not offer. Empty where it offers them.'),
+            'order' => Schema::string('The short order of every task from references/base.md, the calls due after the first edit among them. With SKILL.md, empty otherwise.'),
             'id' => Schema::nullableString('The skill the answer is for. Null where the call named none, or one this server does not publish.'),
             'file' => Schema::nullableString('The file in body, as the skill names it: SKILL.md or a reference. Null where the answer is the list.'),
             'body' => Schema::string('The file, whole. Empty where the answer is the list.'),
@@ -81,7 +82,7 @@ final class SkillLookup extends ReadOnlyTool
                 'id' => Schema::string(),
                 'summary' => Schema::string('The work the skill is for, in its own words.'),
             ], ['id', 'summary']), 'Every skill this server publishes, where the call named none or missed.'),
-        ], ['first', 'id', 'file', 'body', 'base', 'references', 'skills']);
+        ], ['first', 'order', 'id', 'file', 'body', 'base', 'references', 'skills']);
     }
 
     public static function answer(array $args): ToolResult
@@ -103,6 +104,7 @@ final class SkillLookup extends ReadOnlyTool
 
             return ToolResult::create(implode("\n", $lines), [
                 'first' => '',
+                'order' => '',
                 'id' => null,
                 'file' => null,
                 'body' => '',
@@ -117,6 +119,7 @@ final class SkillLookup extends ReadOnlyTool
         if ($reference !== '' && $reference !== Skills::BASE && !in_array($reference, $references, true)) {
             return ToolResult::create(sprintf('%s names no file %s.', $id, $reference), [
                 'first' => '',
+                'order' => '',
                 'id' => $id,
                 'file' => null,
                 'body' => '',
@@ -131,12 +134,15 @@ final class SkillLookup extends ReadOnlyTool
             ? Coverage::inPlaceOfAbsentTools(Skills::reference($id, Skills::BASE))
             : '';
         $first = $reference === '' && !ExcludedTools::offers(ProjectDescribe::name()) ? self::WITHOUT_A_PROJECT : '';
+        $order = $reference === '' ? Skills::order() : '';
 
         return ToolResult::create(
             ($first === '' ? '' : $first . "\n\n---\n\n")
+                . ($order === '' ? '' : $order . "\n\n---\n\n")
                 . $body . ($base === '' ? '' : "\n\n---\n\n" . Skills::BASE . "\n\n" . $base),
             [
                 'first' => $first,
+                'order' => $order,
                 'id' => $id,
                 'file' => $reference === '' ? 'SKILL.md' : $reference,
                 'body' => $body,

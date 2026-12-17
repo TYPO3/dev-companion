@@ -100,6 +100,15 @@ final class TaskGuide extends ReadOnlyTool
         . 'it again by path adds nothing; a subject it contains under another path or id is still a call away.';
 
     /**
+     * What a brief without paths says in place of the three sentences above
+     * (`D-SKL-141`).
+     */
+    public const HINTS_WITHOUT_PATHS = 'The hints below are typo3_hint_lookup\'s, quoted whole and matched for the '
+        . 'task text alone, because this call named no paths. A finding that cites one of these rules is citing that '
+        . 'lookup rather than this guide. The call with the paths before the first test, check or commit adds the '
+        . 'hints that match the files themselves.';
+
+    /**
      * Which hints the brief left, said before the brief rather than inside it
      * (`R-GUI-012`, `D-ANS-146`).
      *
@@ -938,11 +947,13 @@ final class TaskGuide extends ReadOnlyTool
             // Which of the two follows is what the brief did, not a standing
             // disclaimer. A caller told there is more when there is not spends
             // the call the pointer promised on nothing.
-            $hintsOwed = self::HINTS_SOURCE . ' ' . ($omitted !== []
+            $hintsOwed = $paths === [] ? self::HINTS_WITHOUT_PATHS : self::HINTS_SOURCE . ' ' . ($omitted !== []
                 ? sprintf(self::HINTS_TRUNCATED, self::HINTS_PER_GROUP)
                 : self::HINTS_COMPLETE);
-            $lines[] = self::HINTS_SOURCE;
-            $lines[] = $omitted !== [] ? sprintf(self::HINTS_TRUNCATED, self::HINTS_PER_GROUP) : self::HINTS_COMPLETE;
+            $lines[] = $paths === [] ? self::HINTS_WITHOUT_PATHS : self::HINTS_SOURCE;
+            if ($paths !== []) {
+                $lines[] = $omitted !== [] ? sprintf(self::HINTS_TRUNCATED, self::HINTS_PER_GROUP) : self::HINTS_COMPLETE;
+            }
             $lines[] = '';
             // One block per group, and the heading only where there is more
             // than one. The caller named two repositories, and which half of

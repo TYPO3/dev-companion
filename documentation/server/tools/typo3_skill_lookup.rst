@@ -49,6 +49,9 @@ Answers with
     # What to read before body where this server reads no project: what replaces the
     # calls a step names and this server does not offer. Empty where it offers them.
     first: string
+    # The short order of every task from references/base.md, the calls due after the
+    # first edit among them. With SKILL.md, empty otherwise.
+    order: string
     # The skill the answer is for. Null where the call named none, or one this
     # server does not publish.
     id: string or null
@@ -122,6 +125,7 @@ Called with:
 
             {
                 "first": "",
+                "order": "",
                 "id": null,
                 "file": null,
                 "body": "",
@@ -234,6 +238,7 @@ Called with:
 
             {
                 "first": "",
+                "order": "",
                 "id": null,
                 "file": null,
                 "body": "",

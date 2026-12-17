@@ -5965,4 +5965,30 @@ final class SkillTest extends TestCase
             self::flat((string) file_get_contents(Paths::root() . '/skills/base.md')),
         );
     }
+
+    /**
+     * A skill answer opens on the short order, and a brief without paths says
+     * what the call with paths adds (`feedback/2026-12-17-170536`).
+     */
+    #[Test]
+    #[Decision('D-SKL-141')]
+    public function aSkillAnswerOpensOnTheCallsDueAfterTheFirstEdit(): void
+    {
+        $answer = Registry::call('typo3_skill_lookup', ['id' => 'typo3-extension-testing']);
+        $order = $answer->data['order'];
+        self::assertIsString($order);
+        foreach (['deprecation sweep', 'call the task guide again with the paths', 'commit message guide', 'which steps you skipped'] as $step) {
+            self::assertStringContainsString($step, self::flat($order), 'the short order lost: ' . $step);
+        }
+        $text = $answer->text;
+        $first = strpos($text, $order);
+        self::assertIsInt($first, 'the text does not print the short order');
+        self::assertLessThan(strpos($text, '## '), $first, 'the short order follows the skill body');
+
+        $brief = Registry::call('typo3_task_guide', ['task' => 'Add a functional test for the data handler']);
+        self::assertSame([], $brief->data['paths']);
+        self::assertNotSame([], $brief->data['hints'], 'the task this is measured on matches no hint');
+        self::assertSame(TaskGuide::HINTS_WITHOUT_PATHS, $brief->data['hintsOwed']);
+        self::assertStringNotContainsString(TaskGuide::HINTS_COMPLETE, $brief->text);
+    }
 }

@@ -117,14 +117,26 @@ final class Skills
     public static function served(string $id): string
     {
         $body = Coverage::inPlaceOfAbsentTools(self::read($id));
-        if (ExcludedTools::offers(ProjectDescribe::name())) {
-            return $body;
-        }
         $end = preg_match('/\A---\n.*?\n---\n/s', $body, $matter) === 1 ? strlen($matter[0]) : 0;
+        $first = ExcludedTools::offers(ProjectDescribe::name()) ? '' : SkillLookup::WITHOUT_A_PROJECT . "\n\n";
 
         // Plain text: Claude Code escapes `>` as it does `<`, so a quote
         // arrived as `&gt;` (`D-DIS-042`).
-        return substr($body, 0, $end) . "\n" . SkillLookup::WITHOUT_A_PROJECT . "\n" . substr($body, $end);
+        return substr($body, 0, $end) . "\n" . $first . self::order() . "\n" . substr($body, $end);
+    }
+
+    /**
+     * The short order at the head of `base.md`, which every skill answer puts
+     * in front of its body. The steps due after the first edit were lost at
+     * the end of a long answer — `D-SKL-141`.
+     */
+    public static function order(): string
+    {
+        $base = (string) file_get_contents(Paths::root() . '/skills/base.md');
+
+        return preg_match('/^In short:\n\n((?:\d+\. .*\n(?: {3}.*\n)*)+)/m', $base, $list) === 1
+            ? Coverage::inPlaceOfAbsentTools("The order of every task, in short. references/base.md says each step.\n\n" . rtrim($list[1]))
+            : '';
     }
 
     /** One reference as this server serves it, each left-out tool marked. */

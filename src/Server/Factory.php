@@ -242,7 +242,7 @@ final class Factory
                 annotations: new Annotations(priority: Skills::isCoreOnly($skill['id'])
                     ? self::CORE_ONLY_PRIORITY
                     : self::TRANSFERABLE_PRIORITY),
-                size: (int) filesize($skill['path']),
+                size: strlen(Skills::served($skill['id'])),
             );
         }
 

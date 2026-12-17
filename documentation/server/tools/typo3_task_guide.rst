@@ -1071,8 +1071,7 @@ Called with:
             - any/writing/the-prose-a-patch-carries (any) — The Prose a Patch Contains. Before you write the comments and docblocks of a patch somebody else reviews, and again before you submit the patch. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.
 
             Hints:
-            The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide.
-            These are everything typo3_hint_lookup matches for these paths, so calling it again by path adds nothing; a subject it contains under another path or id is still a call away.
+            The hints below are typo3_hint_lookup's, quoted whole and matched for the task text alone, because this call named no paths. A finding that cites one of these rules is citing that lookup rather than this guide. The call with the paths before the first test, check or commit adds the hints that match the files themselves.
 
             ### PHP
 
@@ -1314,7 +1313,7 @@ Called with:
                         ]
                     }
                 ],
-                "hintsOwed": "The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide. These are everything typo3_hint_lookup matches for these paths, so calling it again by path adds nothing; a subject it contains under another path or id is still a call away.",
+                "hintsOwed": "The hints below are typo3_hint_lookup's, quoted whole and matched for the task text alone, because this call named no paths. A finding that cites one of these rules is citing that lookup rather than this guide. The call with the paths before the first test, check or commit adds the hints that match the files themselves.",
                 "omittedHints": [],
                 "omittedHintsOwed": "",
                 "rules": [],

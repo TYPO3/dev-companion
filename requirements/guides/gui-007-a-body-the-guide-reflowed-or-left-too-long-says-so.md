@@ -5,6 +5,7 @@ status: tested
 dependsOn: [D-GUI-003]
 testedBy:
   - CommitMessageGuideTest::aCheckedMessageStillSaysWhatTheWrappingJoined
+  - CommitMessageTest::aBodyAlreadyWrappedAtTheWidthReportsNoReflow
   - CommitMessageTest::aBodyTheWrappingLeftAloneReportsNoReflow
   - CommitMessageTest::aLineOverTheWidthIsAnErrorForTheCoreAndAWarningOutsideIt
   - CommitMessageTest::aRunOfLinesTheWrappingJoinedIsNamed

@@ -962,14 +962,17 @@ final class CommitMessage
             return;
         }
 
-        if (count($paragraph) > 1) {
+        $wrapped = self::wrapParagraph(implode(' ', array_column($paragraph, 'text')), '', '', $width);
+        // A paragraph the wrap put back line for line was joined in name only,
+        // and a report of it sends the caller to diff the draft for nothing.
+        if (count($paragraph) > 1 && $wrapped !== implode("\n", array_column($paragraph, 'text'))) {
             $joined[] = [
                 'first' => $paragraph[0]['number'],
                 'last' => $paragraph[array_key_last($paragraph)]['number'],
             ];
         }
 
-        $output[] = self::wrapParagraph(implode(' ', array_column($paragraph, 'text')), '', '', $width);
+        $output[] = $wrapped;
         $paragraph = [];
     }
 

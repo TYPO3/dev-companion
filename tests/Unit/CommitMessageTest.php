@@ -124,6 +124,29 @@ final class CommitMessageTest extends TestCase
     }
 
     /**
+     * A body already wrapped the way the draft wraps it comes back line for
+     * line, and nothing says it was joined.
+     */
+    #[Requirement('R-GUI-007')]
+    #[Test]
+    public function aBodyAlreadyWrappedAtTheWidthReportsNoReflow(): void
+    {
+        $body = "Keep the editor instance alive when the element moves in the DOM, so\n"
+            . 'the content survives a drag in the page module.';
+        $result = CommitMessage::create([
+            'keyword' => 'BUGFIX',
+            'summary' => 'Keep the editor alive across moves',
+            'issue' => '1',
+            'releases' => ['main'],
+            'body' => $body,
+            'workflow' => CommitMessage::WORKFLOW_CORE,
+        ]);
+
+        self::assertNotContains('body-lines-reflowed', array_column($result['checks'], 'code'));
+        self::assertStringContainsString($body, $result['message']);
+    }
+
+    /**
      * Each block is its own run, so the caller reads which lines went where
      * rather than one report over the whole body.
      */

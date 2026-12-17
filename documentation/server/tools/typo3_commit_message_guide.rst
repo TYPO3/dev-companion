@@ -15,7 +15,7 @@ assemble one from parts (keyword plus summary) or pass a message you have to
 check and correct it. The returned draft is ready to commit. Its body wraps at
 72 characters, and at 71 for workflow="core". That is one under the hook,
 because the core's own AGENTS.md says no line may reach 72. The checks name
-every run of lines the wrap joined and every line it could not bring under the
+every run of lines the wrap changed and every line it could not bring under the
 width. Defaults to a repository of your own. There the subject and body
 conventions apply, and nothing demands a Forge issue, a Releases: trailer or a
 changelog. The draft still writes the issues you pass as Resolves: and Related:

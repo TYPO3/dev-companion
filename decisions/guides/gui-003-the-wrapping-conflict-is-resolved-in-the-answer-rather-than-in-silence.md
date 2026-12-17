@@ -93,3 +93,8 @@ over a command block and over a sentence broken at column 40. Measured against
 the hook again on 2026-08-26 from the other side: it accepts 72 characters and
 refuses 73, so the threshold is the hook's own. What the visit found instead is
 that the answer never says so, which is `D-GUI-020`.
+
+2026-12-17: a core body already wrapped at 71 characters came back unchanged,
+and the checks still said the wrap joined its lines. A session diffed the draft
+to find that nothing moved. A run counts as joined now only where the wrap
+changed its line breaks. Cloud feedback 162, 201 and 218 reported it.

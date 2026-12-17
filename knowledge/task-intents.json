@@ -867,11 +867,16 @@
       "content to ship",
       "content ships with",
       "starter content",
-      "import the page tree"
+      "import the page tree",
+      "ship the pages",
+      "ship content",
+      "import on installation",
+      "imported on installation",
+      "Initialisation",
+      "data.xml"
     ],
     "matchWeak": [
-      "export the content",
-      "data.xml"
+      "export the content"
     ],
     "condition": "only if the content of a site is to travel inside a package rather than to be produced in the installation it is edited in",
     "rulesQuery": "",

@@ -8944,6 +8944,22 @@ final class HintsTest extends TestCase
         self::assertSame([], TaskIntents::rules(TaskIntents::confirmed($intents)));
     }
 
+    /**
+     * A task that ships a site's pages names its content, and "content
+     * elements" matched the content-element intent alone — `D-GUI-050`.
+     */
+    #[Decision('D-GUI-050')]
+    #[TestWith(['ship the pages, content and images inside the site package'])]
+    #[TestWith(['Ship the pages and content elements so they are imported on installation'])]
+    #[TestWith(['Put the content elements into Initialisation/data.xml of the site package'])]
+    #[Test]
+    public function aTaskThatShipsTheContentBriefsTheDistributionSkillFirst(string $task): void
+    {
+        $guide = Registry::call('typo3_task_guide', ['task' => $task, 'changeType' => 'feature']);
+
+        self::assertSame('typo3-distribution-content', $guide->data['skills'][0]);
+    }
+
     #[Test]
     public function anXlfSignalMatchesTheLabelIntentOutright(): void
     {

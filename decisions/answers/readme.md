@@ -12,6 +12,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-209`][D-ANS-209] — One changelog entry comes with its description and impact · 2026-12-17
 - [`D-ANS-210`][D-ANS-210] — A report with pre-namespace names says why it cites nothing · 2026-12-17
 - [`D-ANS-211`][D-ANS-211] — The documentation answer names each query without a result · 2026-12-17
+- [`D-ANS-212`][D-ANS-212] — An issue draft asks for the issues worded like its report · 2026-12-17
 - [`D-ANS-203`][D-ANS-203] — The developer decides a fix for an older release line · 2026-12-15
 - [`D-ANS-201`][D-ANS-201] — A change says whether it is current and a merged link what it landed as · 2026-12-11
 - [`D-ANS-202`][D-ANS-202] — An open link names the commit of its current patch set · 2026-12-11
@@ -214,6 +215,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-ANS-209]: ans-209-one-changelog-entry-comes-with-its-description-and-impact.md
 [D-ANS-210]: ans-210-a-report-with-pre-namespace-names-says-why-it-cites-nothing.md
 [D-ANS-211]: ans-211-the-documentation-answer-names-each-query-without-a-result.md
+[D-ANS-212]: ans-212-an-issue-draft-asks-for-the-issues-worded-like-its-report.md
 [D-ANS-203]: ans-203-the-developer-decides-a-fix-for-an-older-release-line.md
 [D-ANS-201]: ans-201-a-change-says-whether-it-is-current-and-a-merged-link-what-it-landed-as.md
 [D-ANS-202]: ans-202-an-open-link-names-the-commit-of-its-current-patch-set.md

@@ -193,8 +193,13 @@ final class IssueReport
                 . 'tracker accepts, so the link fills every other field. Paste the description below into the form.');
         }
 
-        $query = trim((string) ($args['searchFor'] ?? '')) ?: $subject;
-        $search = (new IssueTracker())->search($query, 10);
+        // Without words of the caller's own, the draft asks for the issues
+        // worded like the report. Its subject alone finds any word — `D-ANS-212`.
+        $searchFor = trim((string) ($args['searchFor'] ?? ''));
+        $query = $searchFor !== '' ? $searchFor : $subject;
+        $search = $searchFor !== ''
+            ? (new IssueTracker())->search($searchFor, 10)
+            : (new IssueTracker())->similar($subject, $description, 10);
         $duplicates = [];
         foreach ($search['results'] as $hit) {
             $duplicates[] = [
@@ -206,13 +211,13 @@ final class IssueReport
             ];
         }
         $checks[] = match ($search['status']) {
-            'answered' => self::check('warning', 'possible-duplicates', sprintf(
+            'answered' => self::check('warning', 'possible-duplicates', $searchFor !== '' ? sprintf(
                 '%d issues match "%s". Read them before you file this one.',
                 $search['total'],
                 $query,
-            )),
+            ) : 'These issues are worded most like the subject and the description. Read them before you file this one.'),
             'empty' => self::check('info', 'no-match', sprintf(
-                'No issue contains every word of "%s". A wording reaches only the issues worded that way. '
+                'The tracker found no issue for "%s". A wording reaches only the issues worded that way. '
                     . 'typo3_forge_lookup with backlog="newest" and createdSince from the day the defect could '
                     . 'first be seen settles a negative.',
                 $query,

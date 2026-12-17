@@ -74,6 +74,14 @@ interface IssueProvider
      */
     public function search(string $words, int $limit): array;
 
+    /**
+     * The issues of any status worded most like a new report, for its
+     * duplicate search — `D-ANS-212`.
+     *
+     * @return Page
+     */
+    public function similar(string $subject, string $text, int $limit): array;
+
     /** How many issues one word matches on its own, and null where the host did not answer. */
     public function matchCount(string $word): ?int;
 

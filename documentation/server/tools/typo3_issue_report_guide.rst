@@ -17,10 +17,11 @@ for a Bug, the intention for every other tracker. It never proposes a solution,
 so leave out the cause, the fix, the implementation and any diff. The checks
 name those, what the tracker would render wrong, and a Bug without its steps or
 its TYPO3 Version. They also name a category or target version the project does
-not have. The same call searches the tracker for issues that match searchFor,
-the subject by default, and lists them as possible duplicates. Every draft has
-the tag dev-companion. typo3_forge_lookup reads issues that already exist, and
-settles a negative this search leaves open. Answers from: knowledge, network.
+not have. The same call lists possible duplicates: the issues worded most like
+the subject and the description, or the issues that match searchFor. Every draft
+has the tag dev-companion. typo3_forge_lookup reads issues that already exist,
+and settles a negative this search leaves open. Answers from: knowledge,
+network.
 
 .. facts::
 
@@ -77,9 +78,9 @@ Takes
     tags: [string]  # optional
     # The issue this one is a part of.
     parentIssue: integer  # optional
-    # Two or three words of the symptom for the duplicate search. Every word has to
-    # be in the same issue, so a whole subject rarely matches. Defaults to the
-    # subject.
+    # Two or three words of the symptom, for a duplicate search by words. Without
+    # it, the call lists the issues worded most like the subject and the
+    # description.
     searchFor: string  # optional
     # Accepted so that one targetVersion can go on every call, as the instructions
     # say. This tool answers the same for every TYPO3 version.
@@ -112,7 +113,8 @@ Answers with
     # link then fills every other field, and the description is pasted by hand.
     descriptionInLink: boolean
     duplicateSearch:
-      # The words the search took.
+      # searchFor where the call gave it, and the subject where the search compared
+      # the whole report.
       query: string
       # One of: answered, empty, unavailable.
       status: string

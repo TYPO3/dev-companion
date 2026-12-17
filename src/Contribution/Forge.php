@@ -233,6 +233,12 @@ final class Forge implements IssueProvider
      * `issues=1` is what keeps wiki pages, forum posts and changesets out of an
      * answer whose entries are issue numbers.
      */
+    /** The tracker needs every word in one issue, so a whole report finds nothing and the subject is the query. */
+    public function similar(string $subject, string $text, int $limit): array
+    {
+        return $this->search($subject, $limit);
+    }
+
     public function search(string $words, int $limit): array
     {
         $url = self::HOST . '/search.json?q=' . rawurlencode($words)

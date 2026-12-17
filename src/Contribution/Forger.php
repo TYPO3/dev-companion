@@ -44,6 +44,9 @@ final class Forger implements IssueProvider, ChangeProvider
     /** The most hits a search answers with, the tracker's own. */
     private const HITS = 25;
 
+    /** The most characters of a report a similarity search sends. */
+    private const SIMILAR = 2000;
+
     /**
      * The review states Forger names, in the review server's own words, which
      * is what every answer here speaks.
@@ -172,6 +175,16 @@ final class Forger implements IssueProvider, ChangeProvider
             'scanned' => count($rows),
             'cause' => null,
         ];
+    }
+
+    /**
+     * Forger searches a text of more than eight words by similarity, as its
+     * duplicates endpoint does. The description is cut so the URL stays inside
+     * what a server accepts.
+     */
+    public function similar(string $subject, string $text, int $limit): array
+    {
+        return $this->search(mb_substr(trim($subject . "\n\n" . $text), 0, self::SIMILAR), $limit);
     }
 
     public function matchCount(string $word): ?int

@@ -37,7 +37,7 @@ final class IssueReportGuide extends ReadOnlyTool
 
     public static function description(): string
     {
-        return 'Draft a new issue for the TYPO3 Core project on forge.typo3.org, for a bug or a task found on the way. Core only. The answer is the draft, the checks, and a link that opens the tracker\'s new-issue form with every field filled in. The fields are tracker, subject, description, TYPO3 Version, PHP Version, category, priority, target version, complexity, Is Regression, tags and parent task. Submitting stays yours: the form needs an account, and this tool files nothing. Pass the description as Textile, or as its parts: problem and stepsToReproduce. An issue says why something has to change, never how: the problem and its steps for a Bug, the intention for every other tracker. It never proposes a solution, so leave out the cause, the fix, the implementation and any diff. The checks name those, what the tracker would render wrong, and a Bug without its steps or its TYPO3 Version. They also name a category or target version the project does not have. The same call searches the tracker for issues that match searchFor, the subject by default, and lists them as possible duplicates. Every draft has the tag dev-companion. typo3_forge_lookup reads issues that already exist, and settles a negative this search leaves open.';
+        return 'Draft a new issue for the TYPO3 Core project on forge.typo3.org, for a bug or a task found on the way. Core only. The answer is the draft, the checks, and a link that opens the tracker\'s new-issue form with every field filled in. The fields are tracker, subject, description, TYPO3 Version, PHP Version, category, priority, target version, complexity, Is Regression, tags and parent task. Submitting stays yours: the form needs an account, and this tool files nothing. Pass the description as Textile, or as its parts: problem and stepsToReproduce. An issue says why something has to change, never how: the problem and its steps for a Bug, the intention for every other tracker. It never proposes a solution, so leave out the cause, the fix, the implementation and any diff. The checks name those, what the tracker would render wrong, and a Bug without its steps or its TYPO3 Version. They also name a category or target version the project does not have. The same call lists possible duplicates: the issues worded most like the subject and the description, or the issues that match searchFor. Every draft has the tag dev-companion. typo3_forge_lookup reads issues that already exist, and settles a negative this search leaves open.';
     }
 
     public static function inputSchema(): array
@@ -57,7 +57,7 @@ final class IssueReportGuide extends ReadOnlyTool
             'complexity' => ['type' => 'string', 'enum' => IssueReport::COMPLEXITIES, 'description' => 'A guess at the fix. Optional.'],
             'tags' => ['type' => 'array', 'items' => ['type' => 'string'], 'default' => [], 'description' => 'Free tags. The draft adds dev-companion to every report.'],
             'parentIssue' => ['type' => 'integer', 'minimum' => 1, 'description' => 'The issue this one is a part of.'],
-            'searchFor' => ['type' => 'string', 'description' => 'Two or three words of the symptom for the duplicate search. Every word has to be in the same issue, so a whole subject rarely matches. Defaults to the subject.'],
+            'searchFor' => ['type' => 'string', 'description' => 'Two or three words of the symptom, for a duplicate search by words. Without it, the call lists the issues worded most like the subject and the description.'],
         ];
 
         return [
@@ -84,7 +84,7 @@ final class IssueReportGuide extends ReadOnlyTool
             'url' => Schema::string('The tracker\'s new-issue form with these fields filled in. An anonymous reader passes the login first, and the form arrives filled after it.'),
             'descriptionInLink' => ['type' => 'boolean', 'description' => 'False where the description is too long for a link the tracker accepts. The link then fills every other field, and the description is pasted by hand.'],
             'duplicateSearch' => Schema::object([
-                'query' => Schema::string('The words the search took.'),
+                'query' => Schema::string('searchFor where the call gave it, and the subject where the search compared the whole report.'),
                 'status' => ['type' => 'string', 'enum' => ['answered', 'empty', 'unavailable']],
                 'total' => Schema::integer('How many issues matched, which may be more than the list contains.'),
             ], ['query', 'status', 'total']),

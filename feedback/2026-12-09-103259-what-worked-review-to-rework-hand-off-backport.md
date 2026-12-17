@@ -11,13 +11,12 @@ directory: /home/benji/projects/typo3-cms
 
 ## Observation
 
-Task: review Gerrit 98395, rework it, file the issue, push the chain. Two weak
-spots remain open. typo3_issue_report_guide listed ten "possible duplicates"
-that matched no symptom words. The 14.3 merge-tree check did not say that the
-rename detection of a deleted test file caused the conflict.
+Task: review Gerrit 98395, rework it, file the issue, push the chain. One weak
+spot remains open. The 14.3 merge-tree check did not say that the rename
+detection of a deleted test file caused the conflict.
 
 (Trimmed on 2026-12-09. The strengths went to D-SKL-072, D-ANS-097 and
-D-SKL-100.)
+D-SKL-100. Trimmed on 2026-12-17: the duplicate search went to D-ANS-212.)
 
 ## Query
 
@@ -25,4 +24,4 @@ Session task: "review Gerrit 98395 thoroughly, finish it, fix all findings, crea
 
 ## Suggestion
 
-In the duplicate search, rank by the symptom words and drop hits that match none of them. In the gerrit-workflow merge-tree advice, mention that a deleted file can show as renamed and then conflict on the release branch.
+In the gerrit-workflow merge-tree advice, mention that a deleted file can show as renamed and then conflict on the release branch.

@@ -10,6 +10,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use TYPO3\DevCompanion\Contribution\Forge;
+use TYPO3\DevCompanion\Contribution\Forger;
 use TYPO3\DevCompanion\Contribution\IssueTracker;
 use TYPO3\DevCompanion\Http\Cache;
 use TYPO3\DevCompanion\Tests\Support\Decision;
@@ -36,6 +37,7 @@ final class IssueReportTest extends TestCase
         Cache::clear();
         IssueTracker::useProviders(null);
         Forge::useReader(null);
+        Forger::useReader(null);
     }
 
     #[Test]
@@ -241,6 +243,38 @@ final class IssueReportTest extends TestCase
         self::assertStringNotContainsString('description', urldecode($draft['url']));
         self::assertStringContainsString('subject', urldecode($draft['url']));
         self::assertContains('description-not-in-link', array_column($draft['checks'], 'code'));
+    }
+
+    /**
+     * The subject alone found any of its words, and a session got ten hits
+     * that shared no symptom. Forger compares a whole report instead —
+     * `D-ANS-212`.
+     */
+    #[Decision('D-ANS-212')]
+    #[Test]
+    public function theDuplicateSearchComparesTheWholeReport(): void
+    {
+        IssueTracker::useProviders([Forger::class]);
+        $asked = [];
+        Forger::useReader(static function (string $url) use (&$asked): string {
+            parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
+            $asked[] = is_string($query['q'] ?? null) ? $query['q'] : '';
+
+            return (string) json_encode(['total' => 1, 'items' => [['id' => 105403, 'subject' => 'Styleguide hashes passwords slowly']]]);
+        });
+        $report = [
+            'subject' => 'Styleguide generator hashes every demo password again',
+            'problem' => 'styleguide:generate -c tca takes 13 seconds.',
+        ];
+
+        $draft = Registry::call('typo3_issue_report_guide', $report)->data;
+        self::assertStringStartsWith($report['subject'] . "\n\n", $asked[0]);
+        self::assertStringContainsString($report['problem'], $asked[0]);
+        self::assertSame([105403], array_column($draft['possibleDuplicates'], 'issue'));
+        self::assertSame($report['subject'], $draft['duplicateSearch']['query']);
+
+        Registry::call('typo3_issue_report_guide', $report + ['searchFor' => 'styleguide password']);
+        self::assertSame('styleguide password', $asked[1]);
     }
 
     /** The tracker as it answers these reads, in the shapes measured on 2026-10-05. */

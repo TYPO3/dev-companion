@@ -171,10 +171,33 @@ final class IssueTracker
     public function search(string $query, int $limit = 15): array
     {
         $words = trim($query);
+
+        return $this->found($words, static fn(IssueProvider $provider): array => $provider->search($words, $limit));
+    }
+
+    /**
+     * The issues worded most like a new report, in the shape `search()`
+     * answers in — `D-ANS-212`.
+     *
+     * @return array{status: 'answered'|'empty'|'unavailable', url: string, query: string, total: int, terms: list<array{term: string, matchCount: int}>, results: list<array<string, mixed>>, cause: ?string}
+     */
+    public function similar(string $subject, string $text, int $limit = 15): array
+    {
+        return $this->found(trim($subject), static fn(IssueProvider $provider): array => $provider->similar($subject, $text, $limit));
+    }
+
+    /**
+     * The page of the first provider that answers.
+     *
+     * @param \Closure(IssueProvider): Page $read
+     * @return array{status: 'answered'|'empty'|'unavailable', url: string, query: string, total: int, terms: list<array{term: string, matchCount: int}>, results: list<array<string, mixed>>, cause: ?string}
+     */
+    private function found(string $words, \Closure $read): array
+    {
         $page = null;
         $answered = null;
         foreach ($this->order as $provider) {
-            $page = $this->ask($provider, static fn(): array => $provider->search($words, $limit));
+            $page = $this->ask($provider, static fn(): array => $read($provider));
             if ($page['status'] !== 'unavailable') {
                 $answered = $provider;
                 break;

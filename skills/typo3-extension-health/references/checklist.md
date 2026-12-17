@@ -32,7 +32,15 @@ of an optional subsystem is not a defect.
   release current on the day rather than against the file. A pin behind it is a
   finding that proposes the raise. Only a bound the package declares speaks
   against the raise. The finding then names the newest release that bound
-  allows.
+  allows. Each kind of pin has its own source for the current release:
+  - a TYPO3 extension: `typo3_ter_lookup` with `extension` set to its key;
+  - a Composer package: `composer outdated --direct`;
+  - an npm package: `npm outdated`;
+  - Node, an action or a container image: the registry or the repository that
+    publishes it.
+
+  Where no call answers, mark the pin unassessed and say that it needs network
+  access.
 - Deployment and automation: the CI workflows, the container build, its
   entrypoint, the proxy settings and the settings history. Read them as one path
   from a commit to the site. Three examples of a finding:

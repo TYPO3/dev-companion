@@ -272,6 +272,22 @@ final class SkillTest extends TestCase
         'typo3-extension-patch-review',
     ];
 
+    /**
+     * The Pinned versions surface asked for the current release and named no
+     * call that knows one. A session never tried `typo3_ter_lookup` for a
+     * third-party extension — `D-SKL-137`.
+     */
+    #[Decision('D-SKL-137')]
+    #[Test]
+    public function thePinnedVersionsSurfaceNamesASourceForEachKindOfPin(): void
+    {
+        $checklist = self::flat((string) file_get_contents(Paths::root() . '/skills/typo3-extension-health/references/checklist.md'));
+
+        self::assertStringContainsString('`typo3_ter_lookup` with `extension` set to its key', $checklist);
+        self::assertStringContainsString('`composer outdated --direct`', $checklist);
+        self::assertStringContainsString('mark the pin unassessed and say that it needs network access.', $checklist);
+    }
+
     #[Decision('D-SKL-136')]
     #[Test]
     public function aModuleFindsTheSourceOfItsDataFirst(): void

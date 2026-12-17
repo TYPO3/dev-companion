@@ -324,6 +324,32 @@ final class Versions
         return $floor;
     }
 
+    /**
+     * What a caller hears where the target lies outside `versions.json`.
+     * Every statement is checked on the covered lines only, `D-ANS-208`.
+     */
+    public static function outsideCoverage(?int $target): ?string
+    {
+        if ($target === null) {
+            return null;
+        }
+        $covered = self::covered();
+        $oldest = $covered[0]['major'];
+        $newest = $covered[count($covered) - 1]['major'];
+        if ($target >= $oldest && $target <= $newest) {
+            return null;
+        }
+
+        return sprintf(
+            'TYPO3 %d is outside the majors this server covers, %d to %d. A statement it marks as true on every '
+            . 'version is true on those, and may not be on %d. Check each one against the installation.',
+            $target,
+            $oldest,
+            $newest,
+            $target,
+        );
+    }
+
     /** The major in a version string, or null when there is none to read. */
     public static function major(?string $version): ?int
     {

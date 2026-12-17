@@ -500,6 +500,12 @@ final class ChangelogLookup extends ReadOnlyTool
                 $lines[] = end($due);
             }
             $lines[] = self::covers($versions, $ahead, $listings);
+            // A term an uncovered major changed has no entry here, and the
+            // miss read as "never changed" to sessions on 10.4, `D-ANS-208`.
+            if ($terms !== []) {
+                $due[] = self::olderMajors();
+                $lines[] = end($due);
+            }
 
             // What the miss worked out is a field as well as a line. A session
             // read `matchCount: 0` and the five fields beside it. It reported
@@ -738,6 +744,18 @@ final class ChangelogLookup extends ReadOnlyTool
 
         /** @var array{file: string} $entry */
         return array_values(array_unique(array_map('strtolower', Changelog::identifiers($entry))));
+    }
+
+    private static function olderMajors(): string
+    {
+        $oldest = Versions::covered()[0]['major'];
+
+        return sprintf(
+            'docs.typo3.org is read for TYPO3 %d and later. A term a major before %d changed has no entry in this '
+            . 'answer. The directory typo3/sysext/core/Documentation/Changelog/ of a core checkout keeps the older majors.',
+            $oldest,
+            $oldest,
+        );
     }
 
     /**

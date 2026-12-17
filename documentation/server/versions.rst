@@ -15,6 +15,11 @@ The covered lines are the LTS line of each major and ``main``. A minor release
 before an LTS is outside them. So a bound at a major is exact for every covered
 line.
 
+A caller can still name a major outside the covered ones. Every answer for such
+a target then opens with a notice in ``owed``. It says that a statement true on
+every version is true on the covered ones, and may not be on the target
+(``D-ANS-208``).
+
 .. diagram::
     :zoomable:
     :caption: Bind only what changed; keep the surrounding knowledge shared.

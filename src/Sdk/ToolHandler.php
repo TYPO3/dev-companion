@@ -8,6 +8,7 @@ use Mcp\Schema\Content\TextContent;
 use Mcp\Schema\Result\CallToolResult;
 use Mcp\Server\ClientGateway;
 use Mcp\Server\Handler\ToolHandlerInterface;
+use TYPO3\DevCompanion\Knowledge\Versions;
 use TYPO3\DevCompanion\Server\CodeAge;
 use TYPO3\DevCompanion\Server\PhpExtensions;
 use TYPO3\DevCompanion\Server\Upstream;
@@ -58,9 +59,11 @@ final class ToolHandler implements ToolHandlerInterface
 
         // In front of the answer, because what follows may be the old one and
         // a tool the answer names may be missing, `D-DIS-030`, `D-DIS-031`.
+        $stated = $arguments['targetVersion'] ?? $arguments['version'] ?? null;
         $result = $result->withNotices(array_values(array_filter([
             CodeAge::isStale() ? CodeAge::NOTICE : '',
             Upstream::notice(),
+            Versions::outsideCoverage(Versions::target(is_scalar($stated) ? (string) $stated : null)) ?? '',
         ])));
 
         return new CallToolResult([new TextContent($result->text)], structuredContent: $result->data);

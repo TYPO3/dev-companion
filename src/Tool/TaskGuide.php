@@ -1001,7 +1001,7 @@ final class TaskGuide extends ReadOnlyTool
         // as the ones an intent names. Leaving them out dropped the functional
         // suite from a FormEngine brief while the FormEngine hint that names it
         // was right there in the same answer.
-        $checks = self::mergedChecks($confirmed, $domains, $target);
+        $checks = self::mergedChecks($confirmed, $domains, $target, $paths !== []);
         $conditionalChecks = self::conditionalChecks($conditional, $checks, $target);
 
         // Every check this server knows is a runTests.sh invocation against a
@@ -1428,7 +1428,7 @@ final class TaskGuide extends ReadOnlyTool
      * @param array<int, string> $domains
      * @return array<int, string>
      */
-    private static function mergedChecks(array $intents, array $domains, ?int $target): array
+    private static function mergedChecks(array $intents, array $domains, ?int $target, bool $placed): array
     {
         $checks = [];
         foreach (TestSuiteHints::baseFor($domains, $target) as $command) {
@@ -1436,7 +1436,13 @@ final class TaskGuide extends ReadOnlyTool
         }
         foreach ($intents as $intent) {
             foreach ($intent['checks'] as $check) {
-                $checks[(string) $check] = true;
+                // A check of the whole change for another domain than the
+                // paths placed reads none of it, like cgl on TypeScript
+                // (`D-GUI-053`).
+                $of = TestSuiteHints::domainsOf((string) $check, $target);
+                if (!$placed || !$intent['checksReadTheChange'] || $of === [] || array_intersect($of, $domains) !== []) {
+                    $checks[(string) $check] = true;
+                }
             }
         }
 

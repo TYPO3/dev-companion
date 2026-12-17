@@ -41,7 +41,7 @@ final class TaskIntents
     ];
 
     /**
-     * @return array<int, array{id: string, title: string, skill: string, skillCore: string, guide: string, guideCore: string, owes: array<int, string>, changesNothing: bool, scope: ?Scope, match: array<int, string>, matchWeak: array<int, string>, paths: array<int, string>, condition: string, rulesQuery: string, checklist: array<int, string>, checks: array<int, string>, tools: array<int, string>, surfaces: array<int, array{surface: string, hints: array<int, string>}>}>
+     * @return array<int, array{id: string, title: string, skill: string, skillCore: string, guide: string, guideCore: string, owes: array<int, string>, changesNothing: bool, checksReadTheChange: bool, scope: ?Scope, match: array<int, string>, matchWeak: array<int, string>, paths: array<int, string>, condition: string, rulesQuery: string, checklist: array<int, string>, checks: array<int, string>, tools: array<int, string>, surfaces: array<int, array{surface: string, hints: array<int, string>}>}>
      */
     public static function load(): array
     {
@@ -77,6 +77,9 @@ final class TaskIntents
             // to decide which intents may route in a brief that changes
             // nothing.
             'changesNothing' => (bool) ($entry['changesNothing'] ?? false),
+            // Whether the checks read the whole change rather than the files
+            // this intent writes. Patch submission is one (`D-GUI-053`).
+            'checksReadTheChange' => (bool) ($entry['checksReadTheChange'] ?? false),
             // Whether the intent is the core's own contribution process rather
             // than a kind of work. Patch submission is one. Outside the core
             // there is no Gerrit to submit to, so the intent is not a weaker

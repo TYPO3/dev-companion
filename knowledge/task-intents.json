@@ -493,6 +493,7 @@
   {
     "id": "submission",
     "title": "Patch submission",
+    "checksReadTheChange": true,
     "scope": "core",
     "condition": "if the patch goes to the TYPO3 core itself",
     "match": [

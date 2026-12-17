@@ -10119,4 +10119,28 @@ final class HintsTest extends TestCase
         self::assertStringContainsString('**Choose the account name, and do not copy `admin`.**', $skill);
         self::assertStringContainsString('`id=installation-setup`', $skill);
     }
+
+    /**
+     * The submission intent names cgl, and cgl reads PHP alone
+     * (`dev-companion-cloud#253`).
+     */
+    #[Test]
+    #[Decision('D-GUI-053')]
+    #[TestWith(['Build/Sources/TypeScript/rte-ckeditor', false], 'a TypeScript path')]
+    #[TestWith(['typo3/sysext/rte_ckeditor/Classes/Form/Element/RichTextElement.php', true], 'a PHP path')]
+    public function aCheckOfAnIntentRunsWhereItsSuiteReadsTheDomainOfThePaths(string $path, bool $cgl): void
+    {
+        $brief = Registry::call('typo3_task_guide', [
+            'task' => 'Fix the toolbar of the rich text editor, write the changelog entry and push the patch set to gerrit',
+            'changeType' => 'bugfix',
+            'repository' => 'core',
+            'targetVersion' => '15.0',
+            'paths' => [$path],
+        ]);
+
+        self::assertSame(['php'], TestSuiteHints::domainsOf('CI=true ./Build/Scripts/runTests.sh -s cgl -n', 15));
+        self::assertSame($cgl, in_array('CI=true ./Build/Scripts/runTests.sh -s cgl -n', $brief->data['checks'], true));
+        // The changelog intent checks the file it writes, which no path names yet.
+        self::assertContains('CI=true ./Build/Scripts/runTests.sh -s checkRst', $brief->data['checks']);
+    }
 }

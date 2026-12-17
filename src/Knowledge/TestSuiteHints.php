@@ -134,6 +134,25 @@ final class TestSuiteHints
     }
 
     /**
+     * The domains of the suite a check runs, empty where no suite declares any.
+     *
+     * @return array<int, string>
+     */
+    public static function domainsOf(string $check, ?int $target): array
+    {
+        if (preg_match('/\s-s\s+([A-Za-z0-9_-]+)/', $check, $matches) !== 1) {
+            return [];
+        }
+        foreach (self::load($target) as $suite) {
+            if ($suite['suite'] === $matches[1]) {
+                return $suite['domains'];
+            }
+        }
+
+        return [];
+    }
+
+    /**
      * The suites any change in one of these domains runs, whatever the task
      * says about itself.
      *

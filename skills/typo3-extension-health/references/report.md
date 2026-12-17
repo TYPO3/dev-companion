@@ -63,13 +63,13 @@ severity headings and one field of a finding are this skill's own.
 ```markdown
 # Audit: {package name}
 
-| Field    | Value                                                        |
-|----------|--------------------------------------------------------------|
-| Checkout | `standalone`, `inside an installation` or `the installation` |
-| Commit   | {hash of the checkout you read}                              |
-| Ran on   | {the installation's TYPO3 version}, or `no installation`     |
-| Request  | {the surfaces the request named}, or `all`                   |
-| Verdict  | {the highest heading below with a finding}, or `Clean`       |
+| Field    | Value                                                               |
+|----------|---------------------------------------------------------------------|
+| Checkout | `standalone`, `inside an installation` or `the installation`        |
+| Commit   | {hash of the checkout you read}                                     |
+| Ran on   | {TYPO3 version}, `{TYPO3 version}, not booted` or `no installation` |
+| Request  | {the surfaces the request named}, or `all`                          |
+| Verdict  | {the highest heading below with a finding}, or `Clean`              |
 
 | Package         | Key                                      | Kind                                    | TYPO3                                       | PHP                                       |
 |-----------------|------------------------------------------|-----------------------------------------|---------------------------------------------|-------------------------------------------|
@@ -150,6 +150,18 @@ three cases, so read the `composer.json` at that root:
   sits in a directory below it, such as `packages/{key}`.
 - `the installation`: the package under audit is that project, and its **Kind**
   is `project`.
+
+**Ran on** says which core the audit read and whether it answered at runtime:
+
+- `{TYPO3 version}`: an installation booted and answered the lookups.
+- `{TYPO3 version}, not booted`: the checkout has a core, for example below
+  `.build/vendor`. You read its files or ran tests on it, and no installation
+  booted.
+- `no installation`: the checkout has no core.
+
+**Owner** names the skill that covers the change. A fix in the package's own PHP
+or JavaScript that no skill covers takes `unassigned`. That includes most
+security fixes.
 
 Number the findings across the severity headings, so `3` names one finding in
 the whole report. A finding the checklist's finding gate leaves unverified

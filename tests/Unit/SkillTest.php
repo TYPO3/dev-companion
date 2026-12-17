@@ -272,6 +272,16 @@ final class SkillTest extends TestCase
         'typo3-extension-patch-review',
     ];
 
+    #[Decision('D-SKL-133')]
+    #[Test]
+    public function anAuditOnACoreThatDidNotBootSaysSo(): void
+    {
+        $report = self::flat((string) file_get_contents(Paths::root() . '/skills/typo3-extension-health/references/report.md'));
+
+        self::assertStringContainsString('{TYPO3 version}, `{TYPO3 version}, not booted` or `no installation`', $report);
+        self::assertStringContainsString('A fix in the package\'s own PHP or JavaScript that no skill covers takes `unassigned`', $report);
+    }
+
     #[Decision('D-SKL-132')]
     #[Test]
     public function aSecurityFindingGoesToTheSecurityTeamAndALoginBoundsItsSeverity(): void

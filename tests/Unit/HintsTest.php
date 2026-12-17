@@ -3257,6 +3257,18 @@ final class HintsTest extends TestCase
         self::assertStringContainsString('the service returns it', $written);
     }
 
+    #[Decision('D-KNW-198')]
+    #[Test]
+    public function theFileAnswerSaysWhereTheCoreSanitizesAnSvg(): void
+    {
+        $matched = array_column(Hints::find([], 'sanitize an uploaded svg file', 6)['matchedHints'], 'id');
+        self::assertContains('fal-writing', $matched);
+
+        $written = json_encode(Hints::byId('fal-writing'), JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
+        self::assertStringContainsString('BeforeFileAddedEvent, BeforeFileReplacedEvent and AfterFileContentsSetEvent', $written);
+        self::assertStringContainsString('SvgSanitizer::sanitizeContent()', $written);
+    }
+
     #[Decision('D-KNW-197')]
     #[Test]
     public function aNewRequiredParameterGoesBeforeTheOptionalOnes(): void

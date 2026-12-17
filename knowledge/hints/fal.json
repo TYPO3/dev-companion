@@ -82,7 +82,12 @@
       "file upload",
       "upload a file",
       "write a file",
-      "attach a file to a record"
+      "attach a file to a record",
+      "svg",
+      "inline svg",
+      "SvgSanitizer",
+      "sanitizeContent",
+      "svg upload"
     ],
     "hints": [
       "A file enters a storage through the folder it lands in: $folder->addFile($localFilePath) takes a file that is already on disk and removes the original, $folder->addUploadedFile() takes a PSR-7 UploadedFileInterface, and createFile() plus setFileContents() writes one from a string. ResourceStorage has the same operations with the target folder as an argument.",
@@ -95,6 +100,7 @@
         "text": "It is the Enumeration class TYPO3\\CMS\\Core\\Resource\\DuplicationBehavior, whose values are read as constants.",
         "until": 12
       },
+      "The core sanitizes an SVG file only on its way in. SvgEventListener runs SvgSanitizer on BeforeFileAddedEvent, BeforeFileReplacedEvent and AfterFileContentsSetEvent, and SvgHookHandler runs it on the moveUploadedFile hook of GeneralUtility::upload_copy_move() and upload_to_tempfile(). A file that reached the storage another way stays as it is: a copy into the folder on disk, or an import from before the sanitizer. Code that prints SVG content into markup calls SvgSanitizer::sanitizeContent() on it first. A regex that strips <script> leaves event attributes and links in place.",
       "Attaching a file to a record is a second step and a different one: the relation is a sys_file_reference row, written through DataHandler like any other relation — see datahandler-relations. A file in a storage that no reference points at is indexed and unused."
     ]
   },

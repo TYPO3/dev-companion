@@ -146,6 +146,20 @@ final class CitedCode
     }
 
     /**
+     * The class and file names from before the core had namespaces, such as
+     * `tslib_fe` and `class.t3lib_div.php`. No installed package ships them,
+     * so they place nothing — `D-ANS-210`.
+     *
+     * @return list<string>
+     */
+    public static function preNamespace(string ...$texts): array
+    {
+        preg_match_all('~\b(?:class\.)?(?:ux_)?(?:tslib|t3lib)_[A-Za-z0-9_]*[A-Za-z0-9](?:\.php)?~', implode("\n", $texts), $names);
+
+        return array_values(array_unique($names[0]));
+    }
+
+    /**
      * The names the text contains, strongest handle first and each of them once.
      *
      * `cue` is whether the text itself says the name is code. A namespace, a

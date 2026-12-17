@@ -124,6 +124,25 @@ final class CitedCodeTest extends TestCase
         );
     }
 
+    /**
+     * Issue 15984 names `class.tslib_*.php` files and `tslib_fe` methods, and
+     * its cites came back empty with no reason — `D-ANS-210`.
+     */
+    #[Decision('D-ANS-210')]
+    #[Test]
+    public function aPreNamespaceNameIsListedApart(): void
+    {
+        Instance::discoverFrom(null);
+        $text = 'In class.tslib_content.php the method tslib_fe->sendCacheHeaders() and t3lib_div::_GP() break.'
+            . ' The ux_tslib_fe XCLASS does too. tslib_fe again.';
+
+        self::assertSame(
+            ['class.tslib_content.php', 'tslib_fe', 't3lib_div', 'ux_tslib_fe'],
+            CitedCode::preNamespace('Cache headers', $text),
+        );
+        self::assertSame([], CitedCode::preNamespace('The TypoScript setting config.no_cache is ignored.'));
+    }
+
     #[Test]
     public function aReportNamingNoCodeCitesNothing(): void
     {

@@ -273,6 +273,8 @@ final class ForgeLookup extends ReadOnlyTool
                     ), 'Every change on review.typo3.org the tool knows this issue to have, joined from two sources. One is the handles the description and the journal name, lifted out of the prose. The other is the changes whose commit message names the issue number, asked of the review server. Neither half contains the other, so an empty list means neither source has one. A change the prose named has the patch set and the date of that prose, while the state beside it is the review server\'s. What a reviewer objected to is the argument on the change, which is a typo3_gerrit_lookup call. An ABANDONED is grounds to read that argument rather than to pass the issue over.'),
                     'attachments' => Schema::listOf(self::attachment(), 'The files on the issue. On a report about a render these are usually screenshots and regularly where the evidence is. A comment made of !image.jpg! references reads as empty otherwise. Empty where the issue has none.'),
                     'cites' => self::cites('Read from the subject, the description and every comment, which is where a reproduction regularly names the class the description never did.'),
+                    'preNamespaceNames' => Schema::listOf(Schema::string(), 'The class and file names the subject, the description and the comments write from before the core had namespaces, such as tslib_fe or class.t3lib_div.php. cites places none of them. Empty where the texts write none.'),
+                    'preNamespaceNamesOwed' => Schema::string('What the caller does with preNamespaceNames, stated beside them: search for the names that outlive them. Empty where preNamespaceNames is.'),
                     'noteCount' => Schema::integer('How many comments the issue has in total.'),
                     'botNoteCount' => Schema::integer('How many of those a review bot wrote, which notes: "people" is what drops. Answered whichever value notes has. A journal full of patch-set pings that answers zero here means the list of bot names has gone stale, not that nobody pushed a patch.'),
                     'notes' => Schema::listOf(Schema::object([
@@ -281,7 +283,7 @@ final class ForgeLookup extends ReadOnlyTool
                         'note' => Schema::string(),
                     ], ['author', 'on', 'note']), 'The most recent comments, oldest first. A closure, a reassignment and a "we will not do this" are here rather than in the description.'),
                 ],
-                'required' => ['id', 'subject', 'status', 'tracker', 'priority', 'assignedTo', 'targetVersion', 'typo3Version', 'phpVersion', 'createdOn', 'updatedOn', 'url', 'description', 'relations', 'mentioned', 'attachments', 'reviews', 'cites', 'noteCount', 'botNoteCount', 'notes'],
+                'required' => ['id', 'subject', 'status', 'tracker', 'priority', 'assignedTo', 'targetVersion', 'typo3Version', 'phpVersion', 'createdOn', 'updatedOn', 'url', 'description', 'relations', 'mentioned', 'attachments', 'reviews', 'cites', 'preNamespaceNames', 'preNamespaceNamesOwed', 'noteCount', 'botNoteCount', 'notes'],
             ]),
             'results' => Schema::listOf(Schema::object([
                 'issue' => Schema::integer('The issue number, which is what this tool reads whole.'),
@@ -617,6 +619,11 @@ final class ForgeLookup extends ReadOnlyTool
         $lines[] = '## Reported';
         $lines[] = $found['description'];
         array_push($lines, ...self::citedSection($found['cites'], $data['placedAgainst']));
+        if ($found['preNamespaceNames'] !== []) {
+            $lines[] = '';
+            $lines[] = 'Pre-namespace names: ' . implode(', ', $found['preNamespaceNames']);
+            $lines[] = $found['preNamespaceNamesOwed'];
+        }
         if ($found['reviews'] !== []) {
             $lines[] = '';
             $lines[] = sprintf('## Changes on review.typo3.org (%d)', count($found['reviews']));

@@ -126,6 +126,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-ANS-207`][D-ANS-207] — A tag sweep is told to ask for each shipped file by name · 2026-12-17
 - [`D-ANS-208`][D-ANS-208] — An answer for an uncovered major says so · 2026-12-17
 - [`D-ANS-209`][D-ANS-209] — One changelog entry comes with its description and impact · 2026-12-17
+- [`D-ANS-210`][D-ANS-210] — A report with pre-namespace names says why it cites nothing · 2026-12-17
 - [`D-ANS-203`][D-ANS-203] — The developer decides a fix for an older release line · 2026-12-15
 - [`D-ANS-201`][D-ANS-201] — A change says whether it is current and a merged link what it landed as · 2026-12-11
 - [`D-ANS-202`][D-ANS-202] — An open link names the commit of its current patch set · 2026-12-11
@@ -326,6 +327,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-ANS-207]: answers/ans-207-a-tag-sweep-is-told-to-ask-for-each-shipped-file-by-name.md
 [D-ANS-208]: answers/ans-208-an-answer-for-an-uncovered-major-says-so.md
 [D-ANS-209]: answers/ans-209-one-changelog-entry-comes-with-its-description-and-impact.md
+[D-ANS-210]: answers/ans-210-a-report-with-pre-namespace-names-says-why-it-cites-nothing.md
 [D-ANS-203]: answers/ans-203-the-developer-decides-a-fix-for-an-older-release-line.md
 [D-ANS-201]: answers/ans-201-a-change-says-whether-it-is-current-and-a-merged-link-what-it-landed-as.md
 [D-ANS-202]: answers/ans-202-an-open-link-names-the-commit-of-its-current-patch-set.md

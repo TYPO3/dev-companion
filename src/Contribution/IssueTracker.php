@@ -48,6 +48,11 @@ final class IssueTracker
      */
     private const NOTES = 15;
 
+    /** What a caller does where a report names code by its pre-namespace names — `D-ANS-210`. */
+    public const PRE_NAMESPACE = 'These names are from before the core had namespaces, so no installed package ships them and'
+        . ' cites places none of them. Search the checkout for the configuration option or the TypoScript property'
+        . ' the report names instead, because those names outlive the class names.';
+
     /**
      * The most words a miss probes one at a time, and beyond it no probe at
      * all. A query longer than this is one whose answer is to pass fewer words,
@@ -720,6 +725,7 @@ final class IssueTracker
             ['author' => $row['reportedBy'], 'on' => $row['createdOn'], 'note' => $description],
             ...$notes,
         ];
+        $preNamespace = CitedCode::preNamespace($row['subject'], $description, ...array_column($notes, 'note'));
 
         return [
             'id' => $row['issue'],
@@ -746,6 +752,8 @@ final class IssueTracker
             // What a report names its code in is as often the comment that
             // reproduced it as the description, `D-ANS-122`.
             'cites' => CitedCode::in($row['subject'], $description, ...array_column($notes, 'note')),
+            'preNamespaceNames' => $preNamespace,
+            'preNamespaceNamesOwed' => $preNamespace === [] ? '' : self::PRE_NAMESPACE,
             'noteCount' => count($notes),
             'botNoteCount' => count($notes) - count($written),
             'notes' => array_slice($shown, -self::NOTES),

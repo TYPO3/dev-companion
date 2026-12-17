@@ -458,6 +458,14 @@ Answers with
               # Where the file sits, from the installation root, so you open it
               # without a search.
               path: string
+      # The class and file names the subject, the description and the comments write
+      # from before the core had namespaces, such as tslib_fe or
+      # class.t3lib_div.php. cites places none of them. Empty where the texts write
+      # none.
+      preNamespaceNames: [string]
+      # What the caller does with preNamespaceNames, stated beside them: search for
+      # the names that outlive them. Empty where preNamespaceNames is.
+      preNamespaceNamesOwed: string
       # How many comments the issue has in total.
       noteCount: integer
       # How many of those a review bot wrote, which notes: "people" is what drops.
@@ -642,7 +650,7 @@ Answers with
 Answered
 --------
 
-Recorded on 2026-12-05 by ``bin/cli tools:record``. Answered against
+Recorded on 2026-12-17 by ``bin/cli tools:record``. Answered against
 core-checkout, TYPO3 14.3.11-dev, the 14.3 core checkout below .checkouts/. Its
 console is out of reach: <installation> has no TYPO3 console — none of
 bin/typo3, vendor/bin/typo3 exists. Its dependencies are not installed —
@@ -671,50 +679,50 @@ Called with:
             A full-text match over subject, description and comments, on any of the words with their stems, ranked by Forger's relevance. Another wording finds another set, so this is which issues mention it rather than which one it duplicates. Read one whole by passing its number as issue.
             Where those words are a person's name, this is the issues that mention them and not the issues that are theirs: pass the name as reportedBy or assignedTo with backlog for that, which is a different set and regularly two orders of magnitude larger.
 
-            ## #107184 Soft Reference Parser handle links of type external wrong
-            Bug · Resolved · filed by Daniel Siepmann · filed 2025-07-31 · last touched 2026-12-05 · https://forge.typo3.org/issues/107184
+            ## #111887 Compressed SVG files (svgz) are emptied when added from a local path
+            Bug · Under Review · filed by Elias Häußler · filed 2026-12-17 · last touched 2026-12-17 · https://forge.typo3.org/issues/111887
 
-            ## #111730 Provide soft references as value objects
-            Feature · Under Review · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111730
+            ## #111885 Sanitize SVG files based on the target file name when adding or replacing files
+            Bug · Under Review · File Abstraction Layer (FAL) · filed by Elias Häußler · filed 2026-12-17 · last touched 2026-12-17 · https://forge.typo3.org/issues/111885
 
-            ## #111744 Speed up accessibility module scans
-            Task · Under Review · filed by Wouter Wolters · assigned to Wouter Wolters · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111744
+            ## #111777 RedisSessionBackend: garbage collection loads all sessions into memory, sessions are stored without TTL
+            Bug · Under Review · Authentication · filed by rene elsaesser · filed 2026-12-10 · last touched 2026-12-17 · https://forge.typo3.org/issues/111777
 
-            ## #111742 Introduce a spam protection provider API
-            Feature · Under Review · Form Framework · filed by Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111742
+            ## #109752 "Error undefined" while editing a content element with insufficient permissions
+            Bug · Resolved · Backend User Interface · filed by Nikita Hovratov · filed 2026-05-04 · last touched 2026-12-17 · https://forge.typo3.org/issues/109752
 
-            ## #111743 Raise phpunit/phpunit to ^13.5.1
-            Task · Under Review · filed by Wouter Wolters · assigned to Wouter Wolters · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111743
+            ## #106507 invalidateAllSessionsByUserId method in SessionManager runs out of memory when fe_sessions table has 300k+ entries
+            Bug · Under Review · filed by B Novak · filed 2025-04-03 · last touched 2026-12-17 · https://forge.typo3.org/issues/106507
 
-            ## #111599 Compare enums against enum members in TypeScript
-            Task · Under Review · Backend JavaScript · filed by Benjamin Kott · filed 2026-11-25 · last touched 2026-12-05 · https://forge.typo3.org/issues/111599
+            ## #111097 Sudo mode after user switch does not work, supposedly wrongly checks against password of impersonated user instead of original admin user
+            Bug · Resolved · Authentication · filed by S P · filed 2026-10-16 · last touched 2026-12-17 · https://forge.typo3.org/issues/111097
 
-            ## #111741 Clean up stored form submissions and their uploaded files
-            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111741
+            ## #110209 Remove Site setting typo3Language
+            Task · New · Site Handling, Site Sets & Routing · filed by Ayke Halder · filed 2026-07-16 · last touched 2026-12-17 · https://forge.typo3.org/issues/110209
 
-            ## #111735 Backend module "Form submissions"
-            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111735
+            ## #103948 Route with multiple / at the beginning is allowed and leads to duplicate content
+            Bug · Closed · Site Handling, Site Sets & Routing · filed by Georg Ringer · filed 2024-05-29 · last touched 2026-12-17 · https://forge.typo3.org/issues/103948
 
-            ## #111734 Add StoreSubmission finisher
-            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111734
+            ## #99700 Language menu: Fetch all translations with a single query
+            Task · Closed · Performance · filed by Christoph Lehmann · assigned to Christoph Lehmann · filed 2023-01-24 · last touched 2026-12-17 · https://forge.typo3.org/issues/99700
 
-            ## #111733 Store form submissions and list them in the backend
-            Epic · New · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111733
+            ## #111893 Group redirect service requests by fixture
+            Task · Under Review · filed by Wouter Wolters · assigned to Wouter Wolters · filed 2026-12-17 · last touched 2026-12-17 · https://forge.typo3.org/issues/111893
 
-            ## #111740 Token IDs of the URL soft reference parser do not depend on the record
-            Bug · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111740
+            ## #111895 Functional test QrCodeControllerTest asserts exact PNG byte size
+            Bug · Resolved · filed by Georg Ringer · assigned to Georg Ringer · filed 2026-12-17 · last touched 2026-12-17 · https://forge.typo3.org/issues/111895
 
-            ## #111739 Deprecate the array representation of soft reference parser results
-            Task · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111739
+            ## #63815 Reduce communication between server and client
+            Story · Closed · Frontend · filed by Alexander Opitz · filed 2014-12-12 · last touched 2026-12-17 · https://forge.typo3.org/issues/63815
 
-            ## #111738 Replace soft reference tokens with SoftReference objects in impexp and lowlevel
-            Task · New · Import/Export (T3D) · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111738
+            ## #103818 Streamline `PageContentErrorHandler`
+            Task · Rejected · Site Handling, Site Sets & Routing · filed by Stefan Bürk · assigned to Stefan Bürk · filed 2024-05-11 · last touched 2026-12-17 · https://forge.typo3.org/issues/103818
 
-            ## #111737 Pass soft references as objects to link types of linkvalidator
-            Feature · New · Linkvalidator · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111737
+            ## #110654 Site Identifier with dots produces invalid cache identifier
+            Bug · Resolved · filed by Christian Weilguny · filed 2026-09-08 · last touched 2026-12-17 · https://forge.typo3.org/issues/110654
 
-            ## #111736 Provide soft references as objects in AppendLinkHandlerElementsEvent
-            Feature · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111736
+            ## #108739 Using "filter" in TCA type "group" is not applied in element browser using columnOverrides
+            Bug · Resolved · FormEngine aka TCEforms · filed by Chris Müller · filed 2026-01-23 · last touched 2026-12-17 · https://forge.typo3.org/issues/108739
 
     .. tab:: Data
 
@@ -726,7 +734,7 @@ Called with:
                 "url": "https://forger.typo3.com/api/v1/issues?q=&status=all&limit=15",
                 "query": "",
                 "placedAgainst": "",
-                "total": 61402,
+                "total": 61540,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [],
@@ -736,16 +744,196 @@ Called with:
                 "issue": null,
                 "results": [
                     {
-                        "issue": 107184,
-                        "subject": "Soft Reference Parser handle links of type external wrong",
+                        "issue": 111887,
+                        "subject": "Compressed SVG files (svgz) are emptied when added from a local path",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "Elias Häußler",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-17T11:31:14Z",
+                        "updatedOn": "2026-12-17T21:09:53Z",
+                        "url": "https://forge.typo3.org/issues/111887",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111885,
+                        "subject": "Sanitize SVG files based on the target file name when adding or replacing files",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "File Abstraction Layer (FAL)",
+                        "reportedBy": "Elias Häußler",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-17T10:53:09Z",
+                        "updatedOn": "2026-12-17T21:09:53Z",
+                        "url": "https://forge.typo3.org/issues/111885",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111777,
+                        "subject": "RedisSessionBackend: garbage collection loads all sessions into memory, sessions are stored without TTL",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "Authentication",
+                        "reportedBy": "rene elsaesser",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-10T09:29:25Z",
+                        "updatedOn": "2026-12-17T20:54:54Z",
+                        "url": "https://forge.typo3.org/issues/111777",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 109752,
+                        "subject": "\"Error undefined\" while editing a content element with insufficient permissions",
+                        "tracker": "Bug",
+                        "status": "Resolved",
+                        "category": "Backend User Interface",
+                        "reportedBy": "Nikita Hovratov",
+                        "assignedTo": "",
+                        "createdOn": "2026-05-04T09:27:00Z",
+                        "updatedOn": "2026-12-17T20:45:09Z",
+                        "url": "https://forge.typo3.org/issues/109752",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 106507,
+                        "subject": "invalidateAllSessionsByUserId method in SessionManager runs out of memory when fe_sessions table has 300k+ entries",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "B Novak",
+                        "assignedTo": "",
+                        "createdOn": "2025-04-03T14:04:43Z",
+                        "updatedOn": "2026-12-17T20:35:56Z",
+                        "url": "https://forge.typo3.org/issues/106507",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111097,
+                        "subject": "Sudo mode after user switch does not work, supposedly wrongly checks against password of impersonated user instead of original admin user",
+                        "tracker": "Bug",
+                        "status": "Resolved",
+                        "category": "Authentication",
+                        "reportedBy": "S P",
+                        "assignedTo": "",
+                        "createdOn": "2026-10-16T07:35:11Z",
+                        "updatedOn": "2026-12-17T20:30:10Z",
+                        "url": "https://forge.typo3.org/issues/111097",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 110209,
+                        "subject": "Remove Site setting typo3Language",
+                        "tracker": "Task",
+                        "status": "New",
+                        "category": "Site Handling, Site Sets & Routing",
+                        "reportedBy": "Ayke Halder",
+                        "assignedTo": "",
+                        "createdOn": "2026-07-16T12:51:08Z",
+                        "updatedOn": "2026-12-17T20:30:04Z",
+                        "url": "https://forge.typo3.org/issues/110209",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 103948,
+                        "subject": "Route with multiple / at the beginning is allowed and leads to duplicate content",
+                        "tracker": "Bug",
+                        "status": "Closed",
+                        "category": "Site Handling, Site Sets & Routing",
+                        "reportedBy": "Georg Ringer",
+                        "assignedTo": "",
+                        "createdOn": "2024-05-29T06:25:35Z",
+                        "updatedOn": "2026-12-17T20:27:53Z",
+                        "url": "https://forge.typo3.org/issues/103948",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 99700,
+                        "subject": "Language menu: Fetch all translations with a single query",
+                        "tracker": "Task",
+                        "status": "Closed",
+                        "category": "Performance",
+                        "reportedBy": "Christoph Lehmann",
+                        "assignedTo": "Christoph Lehmann",
+                        "createdOn": "2023-01-24T13:19:34Z",
+                        "updatedOn": "2026-12-17T20:26:31Z",
+                        "url": "https://forge.typo3.org/issues/99700",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111893,
+                        "subject": "Group redirect service requests by fixture",
+                        "tracker": "Task",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "Wouter Wolters",
+                        "assignedTo": "Wouter Wolters",
+                        "createdOn": "2026-12-17T16:40:39Z",
+                        "updatedOn": "2026-12-17T20:22:28Z",
+                        "url": "https://forge.typo3.org/issues/111893",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111895,
+                        "subject": "Functional test QrCodeControllerTest asserts exact PNG byte size",
                         "tracker": "Bug",
                         "status": "Resolved",
                         "category": "",
-                        "reportedBy": "Daniel Siepmann",
-                        "assignedTo": "",
-                        "createdOn": "2025-07-31T08:57:05Z",
-                        "updatedOn": "2026-12-05T20:00:13Z",
-                        "url": "https://forge.typo3.org/issues/107184",
+                        "reportedBy": "Georg Ringer",
+                        "assignedTo": "Georg Ringer",
+                        "createdOn": "2026-12-17T19:57:24Z",
+                        "updatedOn": "2026-12-17T20:15:10Z",
+                        "url": "https://forge.typo3.org/issues/111895",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -754,16 +942,16 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 111730,
-                        "subject": "Provide soft references as value objects",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "DataHandler aka TCEmain",
-                        "reportedBy": "Benni Mack",
+                        "issue": 63815,
+                        "subject": "Reduce communication between server and client",
+                        "tracker": "Story",
+                        "status": "Closed",
+                        "category": "Frontend",
+                        "reportedBy": "Alexander Opitz",
                         "assignedTo": "",
-                        "createdOn": "2026-12-05T10:20:14Z",
-                        "updatedOn": "2026-12-05T19:50:09Z",
-                        "url": "https://forge.typo3.org/issues/111730",
+                        "createdOn": "2014-12-12T15:35:27Z",
+                        "updatedOn": "2026-12-17T19:46:45Z",
+                        "url": "https://forge.typo3.org/issues/63815",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -772,16 +960,16 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 111744,
-                        "subject": "Speed up accessibility module scans",
+                        "issue": 103818,
+                        "subject": "Streamline `PageContentErrorHandler`",
                         "tracker": "Task",
-                        "status": "Under Review",
-                        "category": "",
-                        "reportedBy": "Wouter Wolters",
-                        "assignedTo": "Wouter Wolters",
-                        "createdOn": "2026-12-05T18:55:35Z",
-                        "updatedOn": "2026-12-05T18:56:03Z",
-                        "url": "https://forge.typo3.org/issues/111744",
+                        "status": "Rejected",
+                        "category": "Site Handling, Site Sets & Routing",
+                        "reportedBy": "Stefan Bürk",
+                        "assignedTo": "Stefan Bürk",
+                        "createdOn": "2024-05-11T17:24:19Z",
+                        "updatedOn": "2026-12-17T19:45:36Z",
+                        "url": "https://forge.typo3.org/issues/103818",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -790,142 +978,16 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 111742,
-                        "subject": "Introduce a spam protection provider API",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "",
-                        "createdOn": "2026-12-05T15:53:23Z",
-                        "updatedOn": "2026-12-05T16:37:45Z",
-                        "url": "https://forge.typo3.org/issues/111742",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111743,
-                        "subject": "Raise phpunit/phpunit to ^13.5.1",
-                        "tracker": "Task",
-                        "status": "Under Review",
-                        "category": "",
-                        "reportedBy": "Wouter Wolters",
-                        "assignedTo": "Wouter Wolters",
-                        "createdOn": "2026-12-05T16:31:43Z",
-                        "updatedOn": "2026-12-05T16:37:34Z",
-                        "url": "https://forge.typo3.org/issues/111743",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111599,
-                        "subject": "Compare enums against enum members in TypeScript",
-                        "tracker": "Task",
-                        "status": "Under Review",
-                        "category": "Backend JavaScript",
-                        "reportedBy": "Benjamin Kott",
-                        "assignedTo": "",
-                        "createdOn": "2026-11-25T14:26:28Z",
-                        "updatedOn": "2026-12-05T15:52:37Z",
-                        "url": "https://forge.typo3.org/issues/111599",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111741,
-                        "subject": "Clean up stored form submissions and their uploaded files",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T14:45:40Z",
-                        "updatedOn": "2026-12-05T15:06:02Z",
-                        "url": "https://forge.typo3.org/issues/111741",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111735,
-                        "subject": "Backend module \"Form submissions\"",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T12:42:05Z",
-                        "updatedOn": "2026-12-05T15:06:01Z",
-                        "url": "https://forge.typo3.org/issues/111735",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111734,
-                        "subject": "Add StoreSubmission finisher",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T12:32:13Z",
-                        "updatedOn": "2026-12-05T15:06:01Z",
-                        "url": "https://forge.typo3.org/issues/111734",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111733,
-                        "subject": "Store form submissions and list them in the backend",
-                        "tracker": "Epic",
-                        "status": "New",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T12:23:53Z",
-                        "updatedOn": "2026-12-05T14:45:41Z",
-                        "url": "https://forge.typo3.org/issues/111733",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111740,
-                        "subject": "Token IDs of the URL soft reference parser do not depend on the record",
+                        "issue": 110654,
+                        "subject": "Site Identifier with dots produces invalid cache identifier",
                         "tracker": "Bug",
-                        "status": "New",
-                        "category": "DataHandler aka TCEmain",
-                        "reportedBy": "Benni Mack",
+                        "status": "Resolved",
+                        "category": "",
+                        "reportedBy": "Christian Weilguny",
                         "assignedTo": "",
-                        "createdOn": "2026-12-05T12:53:08Z",
-                        "updatedOn": "2026-12-05T12:53:08Z",
-                        "url": "https://forge.typo3.org/issues/111740",
+                        "createdOn": "2026-09-08T12:23:38Z",
+                        "updatedOn": "2026-12-17T19:45:10Z",
+                        "url": "https://forge.typo3.org/issues/110654",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -934,70 +996,16 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 111739,
-                        "subject": "Deprecate the array representation of soft reference parser results",
-                        "tracker": "Task",
-                        "status": "New",
-                        "category": "DataHandler aka TCEmain",
-                        "reportedBy": "Benni Mack",
+                        "issue": 108739,
+                        "subject": "Using \"filter\" in TCA type \"group\" is not applied in element browser using columnOverrides",
+                        "tracker": "Bug",
+                        "status": "Resolved",
+                        "category": "FormEngine aka TCEforms",
+                        "reportedBy": "Chris Müller",
                         "assignedTo": "",
-                        "createdOn": "2026-12-05T12:53:07Z",
-                        "updatedOn": "2026-12-05T12:53:07Z",
-                        "url": "https://forge.typo3.org/issues/111739",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111738,
-                        "subject": "Replace soft reference tokens with SoftReference objects in impexp and lowlevel",
-                        "tracker": "Task",
-                        "status": "New",
-                        "category": "Import/Export (T3D)",
-                        "reportedBy": "Benni Mack",
-                        "assignedTo": "",
-                        "createdOn": "2026-12-05T12:53:07Z",
-                        "updatedOn": "2026-12-05T12:53:07Z",
-                        "url": "https://forge.typo3.org/issues/111738",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111737,
-                        "subject": "Pass soft references as objects to link types of linkvalidator",
-                        "tracker": "Feature",
-                        "status": "New",
-                        "category": "Linkvalidator",
-                        "reportedBy": "Benni Mack",
-                        "assignedTo": "",
-                        "createdOn": "2026-12-05T12:52:24Z",
-                        "updatedOn": "2026-12-05T12:52:24Z",
-                        "url": "https://forge.typo3.org/issues/111737",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111736,
-                        "subject": "Provide soft references as objects in AppendLinkHandlerElementsEvent",
-                        "tracker": "Feature",
-                        "status": "New",
-                        "category": "DataHandler aka TCEmain",
-                        "reportedBy": "Benni Mack",
-                        "assignedTo": "",
-                        "createdOn": "2026-12-05T12:52:21Z",
-                        "updatedOn": "2026-12-05T12:52:21Z",
-                        "url": "https://forge.typo3.org/issues/111736",
+                        "createdOn": "2026-01-23T08:17:25Z",
+                        "updatedOn": "2026-12-17T19:30:12Z",
+                        "url": "https://forge.typo3.org/issues/108739",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -1006,7 +1014,7 @@ Called with:
                         "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-12-05T20:26:36Z",
+                "readAt": "2026-12-17T21:28:05Z",
                 "unavailable": null,
                 "owed": [
                     "Read one whole by passing its number as issue.",
@@ -1035,50 +1043,50 @@ Called with:
             A full-text match over subject, description and comments, on any of the words with their stems, ranked by Forger's relevance. Another wording finds another set, so this is which issues mention it rather than which one it duplicates. Read one whole by passing its number as issue.
             Where those words are a person's name, this is the issues that mention them and not the issues that are theirs: pass the name as reportedBy or assignedTo with backlog for that, which is a different set and regularly two orders of magnitude larger.
 
-            ## #107184 Soft Reference Parser handle links of type external wrong
-            Bug · Resolved · filed by Daniel Siepmann · filed 2025-07-31 · last touched 2026-12-05 · https://forge.typo3.org/issues/107184
+            ## #111887 Compressed SVG files (svgz) are emptied when added from a local path
+            Bug · Under Review · filed by Elias Häußler · filed 2026-12-17 · last touched 2026-12-17 · https://forge.typo3.org/issues/111887
 
-            ## #111730 Provide soft references as value objects
-            Feature · Under Review · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111730
+            ## #111885 Sanitize SVG files based on the target file name when adding or replacing files
+            Bug · Under Review · File Abstraction Layer (FAL) · filed by Elias Häußler · filed 2026-12-17 · last touched 2026-12-17 · https://forge.typo3.org/issues/111885
 
-            ## #111744 Speed up accessibility module scans
-            Task · Under Review · filed by Wouter Wolters · assigned to Wouter Wolters · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111744
+            ## #111777 RedisSessionBackend: garbage collection loads all sessions into memory, sessions are stored without TTL
+            Bug · Under Review · Authentication · filed by rene elsaesser · filed 2026-12-10 · last touched 2026-12-17 · https://forge.typo3.org/issues/111777
 
-            ## #111742 Introduce a spam protection provider API
-            Feature · Under Review · Form Framework · filed by Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111742
+            ## #109752 "Error undefined" while editing a content element with insufficient permissions
+            Bug · Resolved · Backend User Interface · filed by Nikita Hovratov · filed 2026-05-04 · last touched 2026-12-17 · https://forge.typo3.org/issues/109752
 
-            ## #111743 Raise phpunit/phpunit to ^13.5.1
-            Task · Under Review · filed by Wouter Wolters · assigned to Wouter Wolters · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111743
+            ## #106507 invalidateAllSessionsByUserId method in SessionManager runs out of memory when fe_sessions table has 300k+ entries
+            Bug · Under Review · filed by B Novak · filed 2025-04-03 · last touched 2026-12-17 · https://forge.typo3.org/issues/106507
 
-            ## #111599 Compare enums against enum members in TypeScript
-            Task · Under Review · Backend JavaScript · filed by Benjamin Kott · filed 2026-11-25 · last touched 2026-12-05 · https://forge.typo3.org/issues/111599
+            ## #111097 Sudo mode after user switch does not work, supposedly wrongly checks against password of impersonated user instead of original admin user
+            Bug · Resolved · Authentication · filed by S P · filed 2026-10-16 · last touched 2026-12-17 · https://forge.typo3.org/issues/111097
 
-            ## #111741 Clean up stored form submissions and their uploaded files
-            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111741
+            ## #110209 Remove Site setting typo3Language
+            Task · New · Site Handling, Site Sets & Routing · filed by Ayke Halder · filed 2026-07-16 · last touched 2026-12-17 · https://forge.typo3.org/issues/110209
 
-            ## #111735 Backend module "Form submissions"
-            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111735
+            ## #103948 Route with multiple / at the beginning is allowed and leads to duplicate content
+            Bug · Closed · Site Handling, Site Sets & Routing · filed by Georg Ringer · filed 2024-05-29 · last touched 2026-12-17 · https://forge.typo3.org/issues/103948
 
-            ## #111734 Add StoreSubmission finisher
-            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111734
+            ## #99700 Language menu: Fetch all translations with a single query
+            Task · Closed · Performance · filed by Christoph Lehmann · assigned to Christoph Lehmann · filed 2023-01-24 · last touched 2026-12-17 · https://forge.typo3.org/issues/99700
 
-            ## #111733 Store form submissions and list them in the backend
-            Epic · New · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111733
+            ## #111893 Group redirect service requests by fixture
+            Task · Under Review · filed by Wouter Wolters · assigned to Wouter Wolters · filed 2026-12-17 · last touched 2026-12-17 · https://forge.typo3.org/issues/111893
 
-            ## #111740 Token IDs of the URL soft reference parser do not depend on the record
-            Bug · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111740
+            ## #111895 Functional test QrCodeControllerTest asserts exact PNG byte size
+            Bug · Resolved · filed by Georg Ringer · assigned to Georg Ringer · filed 2026-12-17 · last touched 2026-12-17 · https://forge.typo3.org/issues/111895
 
-            ## #111739 Deprecate the array representation of soft reference parser results
-            Task · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111739
+            ## #63815 Reduce communication between server and client
+            Story · Closed · Frontend · filed by Alexander Opitz · filed 2014-12-12 · last touched 2026-12-17 · https://forge.typo3.org/issues/63815
 
-            ## #111738 Replace soft reference tokens with SoftReference objects in impexp and lowlevel
-            Task · New · Import/Export (T3D) · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111738
+            ## #103818 Streamline `PageContentErrorHandler`
+            Task · Rejected · Site Handling, Site Sets & Routing · filed by Stefan Bürk · assigned to Stefan Bürk · filed 2024-05-11 · last touched 2026-12-17 · https://forge.typo3.org/issues/103818
 
-            ## #111737 Pass soft references as objects to link types of linkvalidator
-            Feature · New · Linkvalidator · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111737
+            ## #110654 Site Identifier with dots produces invalid cache identifier
+            Bug · Resolved · filed by Christian Weilguny · filed 2026-09-08 · last touched 2026-12-17 · https://forge.typo3.org/issues/110654
 
-            ## #111736 Provide soft references as objects in AppendLinkHandlerElementsEvent
-            Feature · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111736
+            ## #108739 Using "filter" in TCA type "group" is not applied in element browser using columnOverrides
+            Bug · Resolved · FormEngine aka TCEforms · filed by Chris Müller · filed 2026-01-23 · last touched 2026-12-17 · https://forge.typo3.org/issues/108739
 
     .. tab:: Data
 
@@ -1090,7 +1098,7 @@ Called with:
                 "url": "https://forger.typo3.com/api/v1/issues?q=&status=all&limit=15",
                 "query": "",
                 "placedAgainst": "",
-                "total": 61402,
+                "total": 61540,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [],
@@ -1100,16 +1108,196 @@ Called with:
                 "issue": null,
                 "results": [
                     {
-                        "issue": 107184,
-                        "subject": "Soft Reference Parser handle links of type external wrong",
+                        "issue": 111887,
+                        "subject": "Compressed SVG files (svgz) are emptied when added from a local path",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "Elias Häußler",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-17T11:31:14Z",
+                        "updatedOn": "2026-12-17T21:09:53Z",
+                        "url": "https://forge.typo3.org/issues/111887",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111885,
+                        "subject": "Sanitize SVG files based on the target file name when adding or replacing files",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "File Abstraction Layer (FAL)",
+                        "reportedBy": "Elias Häußler",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-17T10:53:09Z",
+                        "updatedOn": "2026-12-17T21:09:53Z",
+                        "url": "https://forge.typo3.org/issues/111885",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111777,
+                        "subject": "RedisSessionBackend: garbage collection loads all sessions into memory, sessions are stored without TTL",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "Authentication",
+                        "reportedBy": "rene elsaesser",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-10T09:29:25Z",
+                        "updatedOn": "2026-12-17T20:54:54Z",
+                        "url": "https://forge.typo3.org/issues/111777",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 109752,
+                        "subject": "\"Error undefined\" while editing a content element with insufficient permissions",
+                        "tracker": "Bug",
+                        "status": "Resolved",
+                        "category": "Backend User Interface",
+                        "reportedBy": "Nikita Hovratov",
+                        "assignedTo": "",
+                        "createdOn": "2026-05-04T09:27:00Z",
+                        "updatedOn": "2026-12-17T20:45:09Z",
+                        "url": "https://forge.typo3.org/issues/109752",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 106507,
+                        "subject": "invalidateAllSessionsByUserId method in SessionManager runs out of memory when fe_sessions table has 300k+ entries",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "B Novak",
+                        "assignedTo": "",
+                        "createdOn": "2025-04-03T14:04:43Z",
+                        "updatedOn": "2026-12-17T20:35:56Z",
+                        "url": "https://forge.typo3.org/issues/106507",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111097,
+                        "subject": "Sudo mode after user switch does not work, supposedly wrongly checks against password of impersonated user instead of original admin user",
+                        "tracker": "Bug",
+                        "status": "Resolved",
+                        "category": "Authentication",
+                        "reportedBy": "S P",
+                        "assignedTo": "",
+                        "createdOn": "2026-10-16T07:35:11Z",
+                        "updatedOn": "2026-12-17T20:30:10Z",
+                        "url": "https://forge.typo3.org/issues/111097",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 110209,
+                        "subject": "Remove Site setting typo3Language",
+                        "tracker": "Task",
+                        "status": "New",
+                        "category": "Site Handling, Site Sets & Routing",
+                        "reportedBy": "Ayke Halder",
+                        "assignedTo": "",
+                        "createdOn": "2026-07-16T12:51:08Z",
+                        "updatedOn": "2026-12-17T20:30:04Z",
+                        "url": "https://forge.typo3.org/issues/110209",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 103948,
+                        "subject": "Route with multiple / at the beginning is allowed and leads to duplicate content",
+                        "tracker": "Bug",
+                        "status": "Closed",
+                        "category": "Site Handling, Site Sets & Routing",
+                        "reportedBy": "Georg Ringer",
+                        "assignedTo": "",
+                        "createdOn": "2024-05-29T06:25:35Z",
+                        "updatedOn": "2026-12-17T20:27:53Z",
+                        "url": "https://forge.typo3.org/issues/103948",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 99700,
+                        "subject": "Language menu: Fetch all translations with a single query",
+                        "tracker": "Task",
+                        "status": "Closed",
+                        "category": "Performance",
+                        "reportedBy": "Christoph Lehmann",
+                        "assignedTo": "Christoph Lehmann",
+                        "createdOn": "2023-01-24T13:19:34Z",
+                        "updatedOn": "2026-12-17T20:26:31Z",
+                        "url": "https://forge.typo3.org/issues/99700",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111893,
+                        "subject": "Group redirect service requests by fixture",
+                        "tracker": "Task",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "Wouter Wolters",
+                        "assignedTo": "Wouter Wolters",
+                        "createdOn": "2026-12-17T16:40:39Z",
+                        "updatedOn": "2026-12-17T20:22:28Z",
+                        "url": "https://forge.typo3.org/issues/111893",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111895,
+                        "subject": "Functional test QrCodeControllerTest asserts exact PNG byte size",
                         "tracker": "Bug",
                         "status": "Resolved",
                         "category": "",
-                        "reportedBy": "Daniel Siepmann",
-                        "assignedTo": "",
-                        "createdOn": "2025-07-31T08:57:05Z",
-                        "updatedOn": "2026-12-05T20:00:13Z",
-                        "url": "https://forge.typo3.org/issues/107184",
+                        "reportedBy": "Georg Ringer",
+                        "assignedTo": "Georg Ringer",
+                        "createdOn": "2026-12-17T19:57:24Z",
+                        "updatedOn": "2026-12-17T20:15:10Z",
+                        "url": "https://forge.typo3.org/issues/111895",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -1118,16 +1306,16 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 111730,
-                        "subject": "Provide soft references as value objects",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "DataHandler aka TCEmain",
-                        "reportedBy": "Benni Mack",
+                        "issue": 63815,
+                        "subject": "Reduce communication between server and client",
+                        "tracker": "Story",
+                        "status": "Closed",
+                        "category": "Frontend",
+                        "reportedBy": "Alexander Opitz",
                         "assignedTo": "",
-                        "createdOn": "2026-12-05T10:20:14Z",
-                        "updatedOn": "2026-12-05T19:50:09Z",
-                        "url": "https://forge.typo3.org/issues/111730",
+                        "createdOn": "2014-12-12T15:35:27Z",
+                        "updatedOn": "2026-12-17T19:46:45Z",
+                        "url": "https://forge.typo3.org/issues/63815",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -1136,16 +1324,16 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 111744,
-                        "subject": "Speed up accessibility module scans",
+                        "issue": 103818,
+                        "subject": "Streamline `PageContentErrorHandler`",
                         "tracker": "Task",
-                        "status": "Under Review",
-                        "category": "",
-                        "reportedBy": "Wouter Wolters",
-                        "assignedTo": "Wouter Wolters",
-                        "createdOn": "2026-12-05T18:55:35Z",
-                        "updatedOn": "2026-12-05T18:56:03Z",
-                        "url": "https://forge.typo3.org/issues/111744",
+                        "status": "Rejected",
+                        "category": "Site Handling, Site Sets & Routing",
+                        "reportedBy": "Stefan Bürk",
+                        "assignedTo": "Stefan Bürk",
+                        "createdOn": "2024-05-11T17:24:19Z",
+                        "updatedOn": "2026-12-17T19:45:36Z",
+                        "url": "https://forge.typo3.org/issues/103818",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -1154,142 +1342,16 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 111742,
-                        "subject": "Introduce a spam protection provider API",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "",
-                        "createdOn": "2026-12-05T15:53:23Z",
-                        "updatedOn": "2026-12-05T16:37:45Z",
-                        "url": "https://forge.typo3.org/issues/111742",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111743,
-                        "subject": "Raise phpunit/phpunit to ^13.5.1",
-                        "tracker": "Task",
-                        "status": "Under Review",
-                        "category": "",
-                        "reportedBy": "Wouter Wolters",
-                        "assignedTo": "Wouter Wolters",
-                        "createdOn": "2026-12-05T16:31:43Z",
-                        "updatedOn": "2026-12-05T16:37:34Z",
-                        "url": "https://forge.typo3.org/issues/111743",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111599,
-                        "subject": "Compare enums against enum members in TypeScript",
-                        "tracker": "Task",
-                        "status": "Under Review",
-                        "category": "Backend JavaScript",
-                        "reportedBy": "Benjamin Kott",
-                        "assignedTo": "",
-                        "createdOn": "2026-11-25T14:26:28Z",
-                        "updatedOn": "2026-12-05T15:52:37Z",
-                        "url": "https://forge.typo3.org/issues/111599",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111741,
-                        "subject": "Clean up stored form submissions and their uploaded files",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T14:45:40Z",
-                        "updatedOn": "2026-12-05T15:06:02Z",
-                        "url": "https://forge.typo3.org/issues/111741",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111735,
-                        "subject": "Backend module \"Form submissions\"",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T12:42:05Z",
-                        "updatedOn": "2026-12-05T15:06:01Z",
-                        "url": "https://forge.typo3.org/issues/111735",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111734,
-                        "subject": "Add StoreSubmission finisher",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T12:32:13Z",
-                        "updatedOn": "2026-12-05T15:06:01Z",
-                        "url": "https://forge.typo3.org/issues/111734",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111733,
-                        "subject": "Store form submissions and list them in the backend",
-                        "tracker": "Epic",
-                        "status": "New",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T12:23:53Z",
-                        "updatedOn": "2026-12-05T14:45:41Z",
-                        "url": "https://forge.typo3.org/issues/111733",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111740,
-                        "subject": "Token IDs of the URL soft reference parser do not depend on the record",
+                        "issue": 110654,
+                        "subject": "Site Identifier with dots produces invalid cache identifier",
                         "tracker": "Bug",
-                        "status": "New",
-                        "category": "DataHandler aka TCEmain",
-                        "reportedBy": "Benni Mack",
+                        "status": "Resolved",
+                        "category": "",
+                        "reportedBy": "Christian Weilguny",
                         "assignedTo": "",
-                        "createdOn": "2026-12-05T12:53:08Z",
-                        "updatedOn": "2026-12-05T12:53:08Z",
-                        "url": "https://forge.typo3.org/issues/111740",
+                        "createdOn": "2026-09-08T12:23:38Z",
+                        "updatedOn": "2026-12-17T19:45:10Z",
+                        "url": "https://forge.typo3.org/issues/110654",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -1298,70 +1360,16 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 111739,
-                        "subject": "Deprecate the array representation of soft reference parser results",
-                        "tracker": "Task",
-                        "status": "New",
-                        "category": "DataHandler aka TCEmain",
-                        "reportedBy": "Benni Mack",
+                        "issue": 108739,
+                        "subject": "Using \"filter\" in TCA type \"group\" is not applied in element browser using columnOverrides",
+                        "tracker": "Bug",
+                        "status": "Resolved",
+                        "category": "FormEngine aka TCEforms",
+                        "reportedBy": "Chris Müller",
                         "assignedTo": "",
-                        "createdOn": "2026-12-05T12:53:07Z",
-                        "updatedOn": "2026-12-05T12:53:07Z",
-                        "url": "https://forge.typo3.org/issues/111739",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111738,
-                        "subject": "Replace soft reference tokens with SoftReference objects in impexp and lowlevel",
-                        "tracker": "Task",
-                        "status": "New",
-                        "category": "Import/Export (T3D)",
-                        "reportedBy": "Benni Mack",
-                        "assignedTo": "",
-                        "createdOn": "2026-12-05T12:53:07Z",
-                        "updatedOn": "2026-12-05T12:53:07Z",
-                        "url": "https://forge.typo3.org/issues/111738",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111737,
-                        "subject": "Pass soft references as objects to link types of linkvalidator",
-                        "tracker": "Feature",
-                        "status": "New",
-                        "category": "Linkvalidator",
-                        "reportedBy": "Benni Mack",
-                        "assignedTo": "",
-                        "createdOn": "2026-12-05T12:52:24Z",
-                        "updatedOn": "2026-12-05T12:52:24Z",
-                        "url": "https://forge.typo3.org/issues/111737",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111736,
-                        "subject": "Provide soft references as objects in AppendLinkHandlerElementsEvent",
-                        "tracker": "Feature",
-                        "status": "New",
-                        "category": "DataHandler aka TCEmain",
-                        "reportedBy": "Benni Mack",
-                        "assignedTo": "",
-                        "createdOn": "2026-12-05T12:52:21Z",
-                        "updatedOn": "2026-12-05T12:52:21Z",
-                        "url": "https://forge.typo3.org/issues/111736",
+                        "createdOn": "2026-01-23T08:17:25Z",
+                        "updatedOn": "2026-12-17T19:30:12Z",
+                        "url": "https://forge.typo3.org/issues/108739",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -1370,7 +1378,7 @@ Called with:
                         "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-12-05T20:26:36Z",
+                "readAt": "2026-12-17T21:28:05Z",
                 "unavailable": null,
                 "owed": [
                     "Read one whole by passing its number as issue.",
@@ -1400,50 +1408,50 @@ Called with:
             A full-text match over subject, description and comments, on any of the words with their stems, ranked by Forger's relevance. Another wording finds another set, so this is which issues mention it rather than which one it duplicates. Read one whole by passing its number as issue.
             Where those words are a person's name, this is the issues that mention them and not the issues that are theirs: pass the name as reportedBy or assignedTo with backlog for that, which is a different set and regularly two orders of magnitude larger.
 
-            ## #107184 Soft Reference Parser handle links of type external wrong
-            Bug · Resolved · filed by Daniel Siepmann · filed 2025-07-31 · last touched 2026-12-05 · https://forge.typo3.org/issues/107184
+            ## #111887 Compressed SVG files (svgz) are emptied when added from a local path
+            Bug · Under Review · filed by Elias Häußler · filed 2026-12-17 · last touched 2026-12-17 · https://forge.typo3.org/issues/111887
 
-            ## #111730 Provide soft references as value objects
-            Feature · Under Review · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111730
+            ## #111885 Sanitize SVG files based on the target file name when adding or replacing files
+            Bug · Under Review · File Abstraction Layer (FAL) · filed by Elias Häußler · filed 2026-12-17 · last touched 2026-12-17 · https://forge.typo3.org/issues/111885
 
-            ## #111744 Speed up accessibility module scans
-            Task · Under Review · filed by Wouter Wolters · assigned to Wouter Wolters · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111744
+            ## #111777 RedisSessionBackend: garbage collection loads all sessions into memory, sessions are stored without TTL
+            Bug · Under Review · Authentication · filed by rene elsaesser · filed 2026-12-10 · last touched 2026-12-17 · https://forge.typo3.org/issues/111777
 
-            ## #111742 Introduce a spam protection provider API
-            Feature · Under Review · Form Framework · filed by Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111742
+            ## #109752 "Error undefined" while editing a content element with insufficient permissions
+            Bug · Resolved · Backend User Interface · filed by Nikita Hovratov · filed 2026-05-04 · last touched 2026-12-17 · https://forge.typo3.org/issues/109752
 
-            ## #111743 Raise phpunit/phpunit to ^13.5.1
-            Task · Under Review · filed by Wouter Wolters · assigned to Wouter Wolters · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111743
+            ## #106507 invalidateAllSessionsByUserId method in SessionManager runs out of memory when fe_sessions table has 300k+ entries
+            Bug · Under Review · filed by B Novak · filed 2025-04-03 · last touched 2026-12-17 · https://forge.typo3.org/issues/106507
 
-            ## #111599 Compare enums against enum members in TypeScript
-            Task · Under Review · Backend JavaScript · filed by Benjamin Kott · filed 2026-11-25 · last touched 2026-12-05 · https://forge.typo3.org/issues/111599
+            ## #111097 Sudo mode after user switch does not work, supposedly wrongly checks against password of impersonated user instead of original admin user
+            Bug · Resolved · Authentication · filed by S P · filed 2026-10-16 · last touched 2026-12-17 · https://forge.typo3.org/issues/111097
 
-            ## #111741 Clean up stored form submissions and their uploaded files
-            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111741
+            ## #110209 Remove Site setting typo3Language
+            Task · New · Site Handling, Site Sets & Routing · filed by Ayke Halder · filed 2026-07-16 · last touched 2026-12-17 · https://forge.typo3.org/issues/110209
 
-            ## #111735 Backend module "Form submissions"
-            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111735
+            ## #103948 Route with multiple / at the beginning is allowed and leads to duplicate content
+            Bug · Closed · Site Handling, Site Sets & Routing · filed by Georg Ringer · filed 2024-05-29 · last touched 2026-12-17 · https://forge.typo3.org/issues/103948
 
-            ## #111734 Add StoreSubmission finisher
-            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111734
+            ## #99700 Language menu: Fetch all translations with a single query
+            Task · Closed · Performance · filed by Christoph Lehmann · assigned to Christoph Lehmann · filed 2023-01-24 · last touched 2026-12-17 · https://forge.typo3.org/issues/99700
 
-            ## #111733 Store form submissions and list them in the backend
-            Epic · New · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111733
+            ## #111893 Group redirect service requests by fixture
+            Task · Under Review · filed by Wouter Wolters · assigned to Wouter Wolters · filed 2026-12-17 · last touched 2026-12-17 · https://forge.typo3.org/issues/111893
 
-            ## #111740 Token IDs of the URL soft reference parser do not depend on the record
-            Bug · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111740
+            ## #111895 Functional test QrCodeControllerTest asserts exact PNG byte size
+            Bug · Resolved · filed by Georg Ringer · assigned to Georg Ringer · filed 2026-12-17 · last touched 2026-12-17 · https://forge.typo3.org/issues/111895
 
-            ## #111739 Deprecate the array representation of soft reference parser results
-            Task · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111739
+            ## #63815 Reduce communication between server and client
+            Story · Closed · Frontend · filed by Alexander Opitz · filed 2014-12-12 · last touched 2026-12-17 · https://forge.typo3.org/issues/63815
 
-            ## #111738 Replace soft reference tokens with SoftReference objects in impexp and lowlevel
-            Task · New · Import/Export (T3D) · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111738
+            ## #103818 Streamline `PageContentErrorHandler`
+            Task · Rejected · Site Handling, Site Sets & Routing · filed by Stefan Bürk · assigned to Stefan Bürk · filed 2024-05-11 · last touched 2026-12-17 · https://forge.typo3.org/issues/103818
 
-            ## #111737 Pass soft references as objects to link types of linkvalidator
-            Feature · New · Linkvalidator · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111737
+            ## #110654 Site Identifier with dots produces invalid cache identifier
+            Bug · Resolved · filed by Christian Weilguny · filed 2026-09-08 · last touched 2026-12-17 · https://forge.typo3.org/issues/110654
 
-            ## #111736 Provide soft references as objects in AppendLinkHandlerElementsEvent
-            Feature · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111736
+            ## #108739 Using "filter" in TCA type "group" is not applied in element browser using columnOverrides
+            Bug · Resolved · FormEngine aka TCEforms · filed by Chris Müller · filed 2026-01-23 · last touched 2026-12-17 · https://forge.typo3.org/issues/108739
 
     .. tab:: Data
 
@@ -1455,7 +1463,7 @@ Called with:
                 "url": "https://forger.typo3.com/api/v1/issues?q=&status=all&limit=15",
                 "query": "",
                 "placedAgainst": "",
-                "total": 61402,
+                "total": 61540,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [],
@@ -1465,16 +1473,196 @@ Called with:
                 "issue": null,
                 "results": [
                     {
-                        "issue": 107184,
-                        "subject": "Soft Reference Parser handle links of type external wrong",
+                        "issue": 111887,
+                        "subject": "Compressed SVG files (svgz) are emptied when added from a local path",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "Elias Häußler",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-17T11:31:14Z",
+                        "updatedOn": "2026-12-17T21:09:53Z",
+                        "url": "https://forge.typo3.org/issues/111887",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111885,
+                        "subject": "Sanitize SVG files based on the target file name when adding or replacing files",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "File Abstraction Layer (FAL)",
+                        "reportedBy": "Elias Häußler",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-17T10:53:09Z",
+                        "updatedOn": "2026-12-17T21:09:53Z",
+                        "url": "https://forge.typo3.org/issues/111885",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111777,
+                        "subject": "RedisSessionBackend: garbage collection loads all sessions into memory, sessions are stored without TTL",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "Authentication",
+                        "reportedBy": "rene elsaesser",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-10T09:29:25Z",
+                        "updatedOn": "2026-12-17T20:54:54Z",
+                        "url": "https://forge.typo3.org/issues/111777",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 109752,
+                        "subject": "\"Error undefined\" while editing a content element with insufficient permissions",
+                        "tracker": "Bug",
+                        "status": "Resolved",
+                        "category": "Backend User Interface",
+                        "reportedBy": "Nikita Hovratov",
+                        "assignedTo": "",
+                        "createdOn": "2026-05-04T09:27:00Z",
+                        "updatedOn": "2026-12-17T20:45:09Z",
+                        "url": "https://forge.typo3.org/issues/109752",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 106507,
+                        "subject": "invalidateAllSessionsByUserId method in SessionManager runs out of memory when fe_sessions table has 300k+ entries",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "B Novak",
+                        "assignedTo": "",
+                        "createdOn": "2025-04-03T14:04:43Z",
+                        "updatedOn": "2026-12-17T20:35:56Z",
+                        "url": "https://forge.typo3.org/issues/106507",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111097,
+                        "subject": "Sudo mode after user switch does not work, supposedly wrongly checks against password of impersonated user instead of original admin user",
+                        "tracker": "Bug",
+                        "status": "Resolved",
+                        "category": "Authentication",
+                        "reportedBy": "S P",
+                        "assignedTo": "",
+                        "createdOn": "2026-10-16T07:35:11Z",
+                        "updatedOn": "2026-12-17T20:30:10Z",
+                        "url": "https://forge.typo3.org/issues/111097",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 110209,
+                        "subject": "Remove Site setting typo3Language",
+                        "tracker": "Task",
+                        "status": "New",
+                        "category": "Site Handling, Site Sets & Routing",
+                        "reportedBy": "Ayke Halder",
+                        "assignedTo": "",
+                        "createdOn": "2026-07-16T12:51:08Z",
+                        "updatedOn": "2026-12-17T20:30:04Z",
+                        "url": "https://forge.typo3.org/issues/110209",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 103948,
+                        "subject": "Route with multiple / at the beginning is allowed and leads to duplicate content",
+                        "tracker": "Bug",
+                        "status": "Closed",
+                        "category": "Site Handling, Site Sets & Routing",
+                        "reportedBy": "Georg Ringer",
+                        "assignedTo": "",
+                        "createdOn": "2024-05-29T06:25:35Z",
+                        "updatedOn": "2026-12-17T20:27:53Z",
+                        "url": "https://forge.typo3.org/issues/103948",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 99700,
+                        "subject": "Language menu: Fetch all translations with a single query",
+                        "tracker": "Task",
+                        "status": "Closed",
+                        "category": "Performance",
+                        "reportedBy": "Christoph Lehmann",
+                        "assignedTo": "Christoph Lehmann",
+                        "createdOn": "2023-01-24T13:19:34Z",
+                        "updatedOn": "2026-12-17T20:26:31Z",
+                        "url": "https://forge.typo3.org/issues/99700",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111893,
+                        "subject": "Group redirect service requests by fixture",
+                        "tracker": "Task",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "Wouter Wolters",
+                        "assignedTo": "Wouter Wolters",
+                        "createdOn": "2026-12-17T16:40:39Z",
+                        "updatedOn": "2026-12-17T20:22:28Z",
+                        "url": "https://forge.typo3.org/issues/111893",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111895,
+                        "subject": "Functional test QrCodeControllerTest asserts exact PNG byte size",
                         "tracker": "Bug",
                         "status": "Resolved",
                         "category": "",
-                        "reportedBy": "Daniel Siepmann",
-                        "assignedTo": "",
-                        "createdOn": "2025-07-31T08:57:05Z",
-                        "updatedOn": "2026-12-05T20:00:13Z",
-                        "url": "https://forge.typo3.org/issues/107184",
+                        "reportedBy": "Georg Ringer",
+                        "assignedTo": "Georg Ringer",
+                        "createdOn": "2026-12-17T19:57:24Z",
+                        "updatedOn": "2026-12-17T20:15:10Z",
+                        "url": "https://forge.typo3.org/issues/111895",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -1483,16 +1671,16 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 111730,
-                        "subject": "Provide soft references as value objects",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "DataHandler aka TCEmain",
-                        "reportedBy": "Benni Mack",
+                        "issue": 63815,
+                        "subject": "Reduce communication between server and client",
+                        "tracker": "Story",
+                        "status": "Closed",
+                        "category": "Frontend",
+                        "reportedBy": "Alexander Opitz",
                         "assignedTo": "",
-                        "createdOn": "2026-12-05T10:20:14Z",
-                        "updatedOn": "2026-12-05T19:50:09Z",
-                        "url": "https://forge.typo3.org/issues/111730",
+                        "createdOn": "2014-12-12T15:35:27Z",
+                        "updatedOn": "2026-12-17T19:46:45Z",
+                        "url": "https://forge.typo3.org/issues/63815",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -1501,16 +1689,16 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 111744,
-                        "subject": "Speed up accessibility module scans",
+                        "issue": 103818,
+                        "subject": "Streamline `PageContentErrorHandler`",
                         "tracker": "Task",
-                        "status": "Under Review",
-                        "category": "",
-                        "reportedBy": "Wouter Wolters",
-                        "assignedTo": "Wouter Wolters",
-                        "createdOn": "2026-12-05T18:55:35Z",
-                        "updatedOn": "2026-12-05T18:56:03Z",
-                        "url": "https://forge.typo3.org/issues/111744",
+                        "status": "Rejected",
+                        "category": "Site Handling, Site Sets & Routing",
+                        "reportedBy": "Stefan Bürk",
+                        "assignedTo": "Stefan Bürk",
+                        "createdOn": "2024-05-11T17:24:19Z",
+                        "updatedOn": "2026-12-17T19:45:36Z",
+                        "url": "https://forge.typo3.org/issues/103818",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -1519,142 +1707,16 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 111742,
-                        "subject": "Introduce a spam protection provider API",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "",
-                        "createdOn": "2026-12-05T15:53:23Z",
-                        "updatedOn": "2026-12-05T16:37:45Z",
-                        "url": "https://forge.typo3.org/issues/111742",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111743,
-                        "subject": "Raise phpunit/phpunit to ^13.5.1",
-                        "tracker": "Task",
-                        "status": "Under Review",
-                        "category": "",
-                        "reportedBy": "Wouter Wolters",
-                        "assignedTo": "Wouter Wolters",
-                        "createdOn": "2026-12-05T16:31:43Z",
-                        "updatedOn": "2026-12-05T16:37:34Z",
-                        "url": "https://forge.typo3.org/issues/111743",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111599,
-                        "subject": "Compare enums against enum members in TypeScript",
-                        "tracker": "Task",
-                        "status": "Under Review",
-                        "category": "Backend JavaScript",
-                        "reportedBy": "Benjamin Kott",
-                        "assignedTo": "",
-                        "createdOn": "2026-11-25T14:26:28Z",
-                        "updatedOn": "2026-12-05T15:52:37Z",
-                        "url": "https://forge.typo3.org/issues/111599",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111741,
-                        "subject": "Clean up stored form submissions and their uploaded files",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T14:45:40Z",
-                        "updatedOn": "2026-12-05T15:06:02Z",
-                        "url": "https://forge.typo3.org/issues/111741",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111735,
-                        "subject": "Backend module \"Form submissions\"",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T12:42:05Z",
-                        "updatedOn": "2026-12-05T15:06:01Z",
-                        "url": "https://forge.typo3.org/issues/111735",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111734,
-                        "subject": "Add StoreSubmission finisher",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T12:32:13Z",
-                        "updatedOn": "2026-12-05T15:06:01Z",
-                        "url": "https://forge.typo3.org/issues/111734",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111733,
-                        "subject": "Store form submissions and list them in the backend",
-                        "tracker": "Epic",
-                        "status": "New",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T12:23:53Z",
-                        "updatedOn": "2026-12-05T14:45:41Z",
-                        "url": "https://forge.typo3.org/issues/111733",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111740,
-                        "subject": "Token IDs of the URL soft reference parser do not depend on the record",
+                        "issue": 110654,
+                        "subject": "Site Identifier with dots produces invalid cache identifier",
                         "tracker": "Bug",
-                        "status": "New",
-                        "category": "DataHandler aka TCEmain",
-                        "reportedBy": "Benni Mack",
+                        "status": "Resolved",
+                        "category": "",
+                        "reportedBy": "Christian Weilguny",
                         "assignedTo": "",
-                        "createdOn": "2026-12-05T12:53:08Z",
-                        "updatedOn": "2026-12-05T12:53:08Z",
-                        "url": "https://forge.typo3.org/issues/111740",
+                        "createdOn": "2026-09-08T12:23:38Z",
+                        "updatedOn": "2026-12-17T19:45:10Z",
+                        "url": "https://forge.typo3.org/issues/110654",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -1663,70 +1725,16 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 111739,
-                        "subject": "Deprecate the array representation of soft reference parser results",
-                        "tracker": "Task",
-                        "status": "New",
-                        "category": "DataHandler aka TCEmain",
-                        "reportedBy": "Benni Mack",
+                        "issue": 108739,
+                        "subject": "Using \"filter\" in TCA type \"group\" is not applied in element browser using columnOverrides",
+                        "tracker": "Bug",
+                        "status": "Resolved",
+                        "category": "FormEngine aka TCEforms",
+                        "reportedBy": "Chris Müller",
                         "assignedTo": "",
-                        "createdOn": "2026-12-05T12:53:07Z",
-                        "updatedOn": "2026-12-05T12:53:07Z",
-                        "url": "https://forge.typo3.org/issues/111739",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111738,
-                        "subject": "Replace soft reference tokens with SoftReference objects in impexp and lowlevel",
-                        "tracker": "Task",
-                        "status": "New",
-                        "category": "Import/Export (T3D)",
-                        "reportedBy": "Benni Mack",
-                        "assignedTo": "",
-                        "createdOn": "2026-12-05T12:53:07Z",
-                        "updatedOn": "2026-12-05T12:53:07Z",
-                        "url": "https://forge.typo3.org/issues/111738",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111737,
-                        "subject": "Pass soft references as objects to link types of linkvalidator",
-                        "tracker": "Feature",
-                        "status": "New",
-                        "category": "Linkvalidator",
-                        "reportedBy": "Benni Mack",
-                        "assignedTo": "",
-                        "createdOn": "2026-12-05T12:52:24Z",
-                        "updatedOn": "2026-12-05T12:52:24Z",
-                        "url": "https://forge.typo3.org/issues/111737",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111736,
-                        "subject": "Provide soft references as objects in AppendLinkHandlerElementsEvent",
-                        "tracker": "Feature",
-                        "status": "New",
-                        "category": "DataHandler aka TCEmain",
-                        "reportedBy": "Benni Mack",
-                        "assignedTo": "",
-                        "createdOn": "2026-12-05T12:52:21Z",
-                        "updatedOn": "2026-12-05T12:52:21Z",
-                        "url": "https://forge.typo3.org/issues/111736",
+                        "createdOn": "2026-01-23T08:17:25Z",
+                        "updatedOn": "2026-12-17T19:30:12Z",
+                        "url": "https://forge.typo3.org/issues/108739",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -1735,7 +1743,7 @@ Called with:
                         "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-12-05T20:26:36Z",
+                "readAt": "2026-12-17T21:28:05Z",
                 "unavailable": null,
                 "owed": [
                     "Read one whole by passing its number as issue.",
@@ -1764,50 +1772,50 @@ Called with:
             A full-text match over subject, description and comments, on any of the words with their stems, ranked by Forger's relevance. Another wording finds another set, so this is which issues mention it rather than which one it duplicates. Read one whole by passing its number as issue.
             Where those words are a person's name, this is the issues that mention them and not the issues that are theirs: pass the name as reportedBy or assignedTo with backlog for that, which is a different set and regularly two orders of magnitude larger.
 
-            ## #107184 Soft Reference Parser handle links of type external wrong
-            Bug · Resolved · filed by Daniel Siepmann · filed 2025-07-31 · last touched 2026-12-05 · https://forge.typo3.org/issues/107184
+            ## #111887 Compressed SVG files (svgz) are emptied when added from a local path
+            Bug · Under Review · filed by Elias Häußler · filed 2026-12-17 · last touched 2026-12-17 · https://forge.typo3.org/issues/111887
 
-            ## #111730 Provide soft references as value objects
-            Feature · Under Review · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111730
+            ## #111885 Sanitize SVG files based on the target file name when adding or replacing files
+            Bug · Under Review · File Abstraction Layer (FAL) · filed by Elias Häußler · filed 2026-12-17 · last touched 2026-12-17 · https://forge.typo3.org/issues/111885
 
-            ## #111744 Speed up accessibility module scans
-            Task · Under Review · filed by Wouter Wolters · assigned to Wouter Wolters · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111744
+            ## #111777 RedisSessionBackend: garbage collection loads all sessions into memory, sessions are stored without TTL
+            Bug · Under Review · Authentication · filed by rene elsaesser · filed 2026-12-10 · last touched 2026-12-17 · https://forge.typo3.org/issues/111777
 
-            ## #111742 Introduce a spam protection provider API
-            Feature · Under Review · Form Framework · filed by Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111742
+            ## #109752 "Error undefined" while editing a content element with insufficient permissions
+            Bug · Resolved · Backend User Interface · filed by Nikita Hovratov · filed 2026-05-04 · last touched 2026-12-17 · https://forge.typo3.org/issues/109752
 
-            ## #111743 Raise phpunit/phpunit to ^13.5.1
-            Task · Under Review · filed by Wouter Wolters · assigned to Wouter Wolters · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111743
+            ## #106507 invalidateAllSessionsByUserId method in SessionManager runs out of memory when fe_sessions table has 300k+ entries
+            Bug · Under Review · filed by B Novak · filed 2025-04-03 · last touched 2026-12-17 · https://forge.typo3.org/issues/106507
 
-            ## #111599 Compare enums against enum members in TypeScript
-            Task · Under Review · Backend JavaScript · filed by Benjamin Kott · filed 2026-11-25 · last touched 2026-12-05 · https://forge.typo3.org/issues/111599
+            ## #111097 Sudo mode after user switch does not work, supposedly wrongly checks against password of impersonated user instead of original admin user
+            Bug · Resolved · Authentication · filed by S P · filed 2026-10-16 · last touched 2026-12-17 · https://forge.typo3.org/issues/111097
 
-            ## #111741 Clean up stored form submissions and their uploaded files
-            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111741
+            ## #110209 Remove Site setting typo3Language
+            Task · New · Site Handling, Site Sets & Routing · filed by Ayke Halder · filed 2026-07-16 · last touched 2026-12-17 · https://forge.typo3.org/issues/110209
 
-            ## #111735 Backend module "Form submissions"
-            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111735
+            ## #103948 Route with multiple / at the beginning is allowed and leads to duplicate content
+            Bug · Closed · Site Handling, Site Sets & Routing · filed by Georg Ringer · filed 2024-05-29 · last touched 2026-12-17 · https://forge.typo3.org/issues/103948
 
-            ## #111734 Add StoreSubmission finisher
-            Feature · Under Review · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111734
+            ## #99700 Language menu: Fetch all translations with a single query
+            Task · Closed · Performance · filed by Christoph Lehmann · assigned to Christoph Lehmann · filed 2023-01-24 · last touched 2026-12-17 · https://forge.typo3.org/issues/99700
 
-            ## #111733 Store form submissions and list them in the backend
-            Epic · New · Form Framework · filed by Josua Vogel · assigned to Josua Vogel · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111733
+            ## #111893 Group redirect service requests by fixture
+            Task · Under Review · filed by Wouter Wolters · assigned to Wouter Wolters · filed 2026-12-17 · last touched 2026-12-17 · https://forge.typo3.org/issues/111893
 
-            ## #111740 Token IDs of the URL soft reference parser do not depend on the record
-            Bug · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111740
+            ## #111895 Functional test QrCodeControllerTest asserts exact PNG byte size
+            Bug · Resolved · filed by Georg Ringer · assigned to Georg Ringer · filed 2026-12-17 · last touched 2026-12-17 · https://forge.typo3.org/issues/111895
 
-            ## #111739 Deprecate the array representation of soft reference parser results
-            Task · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111739
+            ## #63815 Reduce communication between server and client
+            Story · Closed · Frontend · filed by Alexander Opitz · filed 2014-12-12 · last touched 2026-12-17 · https://forge.typo3.org/issues/63815
 
-            ## #111738 Replace soft reference tokens with SoftReference objects in impexp and lowlevel
-            Task · New · Import/Export (T3D) · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111738
+            ## #103818 Streamline `PageContentErrorHandler`
+            Task · Rejected · Site Handling, Site Sets & Routing · filed by Stefan Bürk · assigned to Stefan Bürk · filed 2024-05-11 · last touched 2026-12-17 · https://forge.typo3.org/issues/103818
 
-            ## #111737 Pass soft references as objects to link types of linkvalidator
-            Feature · New · Linkvalidator · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111737
+            ## #110654 Site Identifier with dots produces invalid cache identifier
+            Bug · Resolved · filed by Christian Weilguny · filed 2026-09-08 · last touched 2026-12-17 · https://forge.typo3.org/issues/110654
 
-            ## #111736 Provide soft references as objects in AppendLinkHandlerElementsEvent
-            Feature · New · DataHandler aka TCEmain · filed by Benni Mack · filed 2026-12-05 · last touched 2026-12-05 · https://forge.typo3.org/issues/111736
+            ## #108739 Using "filter" in TCA type "group" is not applied in element browser using columnOverrides
+            Bug · Resolved · FormEngine aka TCEforms · filed by Chris Müller · filed 2026-01-23 · last touched 2026-12-17 · https://forge.typo3.org/issues/108739
 
     .. tab:: Data
 
@@ -1819,7 +1827,7 @@ Called with:
                 "url": "https://forger.typo3.com/api/v1/issues?q=&status=all&limit=15",
                 "query": "",
                 "placedAgainst": "",
-                "total": 61402,
+                "total": 61540,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [],
@@ -1829,16 +1837,196 @@ Called with:
                 "issue": null,
                 "results": [
                     {
-                        "issue": 107184,
-                        "subject": "Soft Reference Parser handle links of type external wrong",
+                        "issue": 111887,
+                        "subject": "Compressed SVG files (svgz) are emptied when added from a local path",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "Elias Häußler",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-17T11:31:14Z",
+                        "updatedOn": "2026-12-17T21:09:53Z",
+                        "url": "https://forge.typo3.org/issues/111887",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111885,
+                        "subject": "Sanitize SVG files based on the target file name when adding or replacing files",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "File Abstraction Layer (FAL)",
+                        "reportedBy": "Elias Häußler",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-17T10:53:09Z",
+                        "updatedOn": "2026-12-17T21:09:53Z",
+                        "url": "https://forge.typo3.org/issues/111885",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111777,
+                        "subject": "RedisSessionBackend: garbage collection loads all sessions into memory, sessions are stored without TTL",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "Authentication",
+                        "reportedBy": "rene elsaesser",
+                        "assignedTo": "",
+                        "createdOn": "2026-12-10T09:29:25Z",
+                        "updatedOn": "2026-12-17T20:54:54Z",
+                        "url": "https://forge.typo3.org/issues/111777",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 109752,
+                        "subject": "\"Error undefined\" while editing a content element with insufficient permissions",
+                        "tracker": "Bug",
+                        "status": "Resolved",
+                        "category": "Backend User Interface",
+                        "reportedBy": "Nikita Hovratov",
+                        "assignedTo": "",
+                        "createdOn": "2026-05-04T09:27:00Z",
+                        "updatedOn": "2026-12-17T20:45:09Z",
+                        "url": "https://forge.typo3.org/issues/109752",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 106507,
+                        "subject": "invalidateAllSessionsByUserId method in SessionManager runs out of memory when fe_sessions table has 300k+ entries",
+                        "tracker": "Bug",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "B Novak",
+                        "assignedTo": "",
+                        "createdOn": "2025-04-03T14:04:43Z",
+                        "updatedOn": "2026-12-17T20:35:56Z",
+                        "url": "https://forge.typo3.org/issues/106507",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111097,
+                        "subject": "Sudo mode after user switch does not work, supposedly wrongly checks against password of impersonated user instead of original admin user",
+                        "tracker": "Bug",
+                        "status": "Resolved",
+                        "category": "Authentication",
+                        "reportedBy": "S P",
+                        "assignedTo": "",
+                        "createdOn": "2026-10-16T07:35:11Z",
+                        "updatedOn": "2026-12-17T20:30:10Z",
+                        "url": "https://forge.typo3.org/issues/111097",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 110209,
+                        "subject": "Remove Site setting typo3Language",
+                        "tracker": "Task",
+                        "status": "New",
+                        "category": "Site Handling, Site Sets & Routing",
+                        "reportedBy": "Ayke Halder",
+                        "assignedTo": "",
+                        "createdOn": "2026-07-16T12:51:08Z",
+                        "updatedOn": "2026-12-17T20:30:04Z",
+                        "url": "https://forge.typo3.org/issues/110209",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 103948,
+                        "subject": "Route with multiple / at the beginning is allowed and leads to duplicate content",
+                        "tracker": "Bug",
+                        "status": "Closed",
+                        "category": "Site Handling, Site Sets & Routing",
+                        "reportedBy": "Georg Ringer",
+                        "assignedTo": "",
+                        "createdOn": "2024-05-29T06:25:35Z",
+                        "updatedOn": "2026-12-17T20:27:53Z",
+                        "url": "https://forge.typo3.org/issues/103948",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 99700,
+                        "subject": "Language menu: Fetch all translations with a single query",
+                        "tracker": "Task",
+                        "status": "Closed",
+                        "category": "Performance",
+                        "reportedBy": "Christoph Lehmann",
+                        "assignedTo": "Christoph Lehmann",
+                        "createdOn": "2023-01-24T13:19:34Z",
+                        "updatedOn": "2026-12-17T20:26:31Z",
+                        "url": "https://forge.typo3.org/issues/99700",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111893,
+                        "subject": "Group redirect service requests by fixture",
+                        "tracker": "Task",
+                        "status": "Under Review",
+                        "category": "",
+                        "reportedBy": "Wouter Wolters",
+                        "assignedTo": "Wouter Wolters",
+                        "createdOn": "2026-12-17T16:40:39Z",
+                        "updatedOn": "2026-12-17T20:22:28Z",
+                        "url": "https://forge.typo3.org/issues/111893",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 111895,
+                        "subject": "Functional test QrCodeControllerTest asserts exact PNG byte size",
                         "tracker": "Bug",
                         "status": "Resolved",
                         "category": "",
-                        "reportedBy": "Daniel Siepmann",
-                        "assignedTo": "",
-                        "createdOn": "2025-07-31T08:57:05Z",
-                        "updatedOn": "2026-12-05T20:00:13Z",
-                        "url": "https://forge.typo3.org/issues/107184",
+                        "reportedBy": "Georg Ringer",
+                        "assignedTo": "Georg Ringer",
+                        "createdOn": "2026-12-17T19:57:24Z",
+                        "updatedOn": "2026-12-17T20:15:10Z",
+                        "url": "https://forge.typo3.org/issues/111895",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -1847,16 +2035,16 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 111730,
-                        "subject": "Provide soft references as value objects",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "DataHandler aka TCEmain",
-                        "reportedBy": "Benni Mack",
+                        "issue": 63815,
+                        "subject": "Reduce communication between server and client",
+                        "tracker": "Story",
+                        "status": "Closed",
+                        "category": "Frontend",
+                        "reportedBy": "Alexander Opitz",
                         "assignedTo": "",
-                        "createdOn": "2026-12-05T10:20:14Z",
-                        "updatedOn": "2026-12-05T19:50:09Z",
-                        "url": "https://forge.typo3.org/issues/111730",
+                        "createdOn": "2014-12-12T15:35:27Z",
+                        "updatedOn": "2026-12-17T19:46:45Z",
+                        "url": "https://forge.typo3.org/issues/63815",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -1865,16 +2053,16 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 111744,
-                        "subject": "Speed up accessibility module scans",
+                        "issue": 103818,
+                        "subject": "Streamline `PageContentErrorHandler`",
                         "tracker": "Task",
-                        "status": "Under Review",
-                        "category": "",
-                        "reportedBy": "Wouter Wolters",
-                        "assignedTo": "Wouter Wolters",
-                        "createdOn": "2026-12-05T18:55:35Z",
-                        "updatedOn": "2026-12-05T18:56:03Z",
-                        "url": "https://forge.typo3.org/issues/111744",
+                        "status": "Rejected",
+                        "category": "Site Handling, Site Sets & Routing",
+                        "reportedBy": "Stefan Bürk",
+                        "assignedTo": "Stefan Bürk",
+                        "createdOn": "2024-05-11T17:24:19Z",
+                        "updatedOn": "2026-12-17T19:45:36Z",
+                        "url": "https://forge.typo3.org/issues/103818",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -1883,142 +2071,16 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 111742,
-                        "subject": "Introduce a spam protection provider API",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "",
-                        "createdOn": "2026-12-05T15:53:23Z",
-                        "updatedOn": "2026-12-05T16:37:45Z",
-                        "url": "https://forge.typo3.org/issues/111742",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111743,
-                        "subject": "Raise phpunit/phpunit to ^13.5.1",
-                        "tracker": "Task",
-                        "status": "Under Review",
-                        "category": "",
-                        "reportedBy": "Wouter Wolters",
-                        "assignedTo": "Wouter Wolters",
-                        "createdOn": "2026-12-05T16:31:43Z",
-                        "updatedOn": "2026-12-05T16:37:34Z",
-                        "url": "https://forge.typo3.org/issues/111743",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111599,
-                        "subject": "Compare enums against enum members in TypeScript",
-                        "tracker": "Task",
-                        "status": "Under Review",
-                        "category": "Backend JavaScript",
-                        "reportedBy": "Benjamin Kott",
-                        "assignedTo": "",
-                        "createdOn": "2026-11-25T14:26:28Z",
-                        "updatedOn": "2026-12-05T15:52:37Z",
-                        "url": "https://forge.typo3.org/issues/111599",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111741,
-                        "subject": "Clean up stored form submissions and their uploaded files",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T14:45:40Z",
-                        "updatedOn": "2026-12-05T15:06:02Z",
-                        "url": "https://forge.typo3.org/issues/111741",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111735,
-                        "subject": "Backend module \"Form submissions\"",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T12:42:05Z",
-                        "updatedOn": "2026-12-05T15:06:01Z",
-                        "url": "https://forge.typo3.org/issues/111735",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111734,
-                        "subject": "Add StoreSubmission finisher",
-                        "tracker": "Feature",
-                        "status": "Under Review",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T12:32:13Z",
-                        "updatedOn": "2026-12-05T15:06:01Z",
-                        "url": "https://forge.typo3.org/issues/111734",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111733,
-                        "subject": "Store form submissions and list them in the backend",
-                        "tracker": "Epic",
-                        "status": "New",
-                        "category": "Form Framework",
-                        "reportedBy": "Josua Vogel",
-                        "assignedTo": "Josua Vogel",
-                        "createdOn": "2026-12-05T12:23:53Z",
-                        "updatedOn": "2026-12-05T14:45:41Z",
-                        "url": "https://forge.typo3.org/issues/111733",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111740,
-                        "subject": "Token IDs of the URL soft reference parser do not depend on the record",
+                        "issue": 110654,
+                        "subject": "Site Identifier with dots produces invalid cache identifier",
                         "tracker": "Bug",
-                        "status": "New",
-                        "category": "DataHandler aka TCEmain",
-                        "reportedBy": "Benni Mack",
+                        "status": "Resolved",
+                        "category": "",
+                        "reportedBy": "Christian Weilguny",
                         "assignedTo": "",
-                        "createdOn": "2026-12-05T12:53:08Z",
-                        "updatedOn": "2026-12-05T12:53:08Z",
-                        "url": "https://forge.typo3.org/issues/111740",
+                        "createdOn": "2026-09-08T12:23:38Z",
+                        "updatedOn": "2026-12-17T19:45:10Z",
+                        "url": "https://forge.typo3.org/issues/110654",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -2027,70 +2089,16 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 111739,
-                        "subject": "Deprecate the array representation of soft reference parser results",
-                        "tracker": "Task",
-                        "status": "New",
-                        "category": "DataHandler aka TCEmain",
-                        "reportedBy": "Benni Mack",
+                        "issue": 108739,
+                        "subject": "Using \"filter\" in TCA type \"group\" is not applied in element browser using columnOverrides",
+                        "tracker": "Bug",
+                        "status": "Resolved",
+                        "category": "FormEngine aka TCEforms",
+                        "reportedBy": "Chris Müller",
                         "assignedTo": "",
-                        "createdOn": "2026-12-05T12:53:07Z",
-                        "updatedOn": "2026-12-05T12:53:07Z",
-                        "url": "https://forge.typo3.org/issues/111739",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111738,
-                        "subject": "Replace soft reference tokens with SoftReference objects in impexp and lowlevel",
-                        "tracker": "Task",
-                        "status": "New",
-                        "category": "Import/Export (T3D)",
-                        "reportedBy": "Benni Mack",
-                        "assignedTo": "",
-                        "createdOn": "2026-12-05T12:53:07Z",
-                        "updatedOn": "2026-12-05T12:53:07Z",
-                        "url": "https://forge.typo3.org/issues/111738",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111737,
-                        "subject": "Pass soft references as objects to link types of linkvalidator",
-                        "tracker": "Feature",
-                        "status": "New",
-                        "category": "Linkvalidator",
-                        "reportedBy": "Benni Mack",
-                        "assignedTo": "",
-                        "createdOn": "2026-12-05T12:52:24Z",
-                        "updatedOn": "2026-12-05T12:52:24Z",
-                        "url": "https://forge.typo3.org/issues/111737",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 111736,
-                        "subject": "Provide soft references as objects in AppendLinkHandlerElementsEvent",
-                        "tracker": "Feature",
-                        "status": "New",
-                        "category": "DataHandler aka TCEmain",
-                        "reportedBy": "Benni Mack",
-                        "assignedTo": "",
-                        "createdOn": "2026-12-05T12:52:21Z",
-                        "updatedOn": "2026-12-05T12:52:21Z",
-                        "url": "https://forge.typo3.org/issues/111736",
+                        "createdOn": "2026-01-23T08:17:25Z",
+                        "updatedOn": "2026-12-17T19:30:12Z",
+                        "url": "https://forge.typo3.org/issues/108739",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -2099,7 +2107,7 @@ Called with:
                         "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-12-05T20:26:36Z",
+                "readAt": "2026-12-17T21:28:05Z",
                 "unavailable": null,
                 "owed": [
                     "Read one whole by passing its number as issue.",
@@ -2148,7 +2156,7 @@ Called with:
                 "url": "https://forger.typo3.com/api/v1/issues?q=cache+busting&status=all&limit=3",
                 "query": "cache busting",
                 "placedAgainst": "",
-                "total": 3295,
+                "total": 3308,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [],
@@ -2212,7 +2220,7 @@ Called with:
                         "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-12-05T20:26:36Z",
+                "readAt": "2026-12-17T21:28:05Z",
                 "unavailable": null,
                 "owed": [
                     "Read one whole by passing its number as issue.",
@@ -2274,7 +2282,7 @@ Called with:
                 "wordsScan": null,
                 "issue": null,
                 "results": [],
-                "readAt": "2026-12-05T20:26:36Z",
+                "readAt": "2026-12-17T21:28:05Z",
                 "unavailable": null,
                 "owed": [
                     "What no wording of the report reaches is enumerated instead: backlog \"newest\" with createdSince from the day the defect could first have been reported, and limit 50. Add category in your own words — \"import export\", \"rte\" — only where the area is certain: thousands of the open bugs have no Category at all, and an area filter reaches none of them.",
@@ -2340,11 +2348,11 @@ Called with:
             ## #86714 Upgrade Wizard in Install Tool shows HTML tag <warning>
             Bug · Closed · Install Tool · filed by Peter Kraume · filed 2018-10-22 · last touched 2024-07-09 · https://forge.typo3.org/issues/86714
 
-            ## #80142 EXT:form - Using layout-/partial-/templateRootPaths hard to understand
-            Task · Closed · Form Framework · filed by Josef Glatz · filed 2017-03-05 · last touched 2017-10-17 · https://forge.typo3.org/issues/80142
-
             ## #105984 Inconsistent backend preview renderer behavior
             Bug · Rejected · Backend API · filed by Rudolf Rohaczek · filed 2025-01-23 · last touched 2025-03-24 · https://forge.typo3.org/issues/105984
+
+            ## #80142 EXT:form - Using layout-/partial-/templateRootPaths hard to understand
+            Task · Closed · Form Framework · filed by Josef Glatz · filed 2017-03-05 · last touched 2017-10-17 · https://forge.typo3.org/issues/80142
 
             ## #62184 Exception using GIFBUILDER in css_styled_content texpic renderer
             Bug · Closed · Content Rendering · filed by René Pflamm · assigned to Xavier Perseguers · filed 2014-10-13 · last touched 2017-10-23 · https://forge.typo3.org/issues/62184
@@ -2359,7 +2367,7 @@ Called with:
                 "url": "https://forger.typo3.com/api/v1/issues?q=file+renderer+RendererRegistry+FileRendererInterface&status=all&limit=15",
                 "query": "file renderer RendererRegistry FileRendererInterface",
                 "placedAgainst": "",
-                "total": 13835,
+                "total": 13885,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [],
@@ -2585,24 +2593,6 @@ Called with:
                         "reviewAbandoned": false
                     },
                     {
-                        "issue": 80142,
-                        "subject": "EXT:form - Using layout-/partial-/templateRootPaths hard to understand",
-                        "tracker": "Task",
-                        "status": "Closed",
-                        "category": "Form Framework",
-                        "reportedBy": "Josef Glatz",
-                        "assignedTo": "",
-                        "createdOn": "2017-03-05T00:06:19Z",
-                        "updatedOn": "2017-10-17T23:30:32Z",
-                        "url": "https://forge.typo3.org/issues/80142",
-                        "relations": [],
-                        "attachments": [],
-                        "reviews": [],
-                        "cites": [],
-                        "lastNoteOn": "",
-                        "reviewAbandoned": false
-                    },
-                    {
                         "issue": 105984,
                         "subject": "Inconsistent backend preview renderer behavior",
                         "tracker": "Bug",
@@ -2613,6 +2603,24 @@ Called with:
                         "createdOn": "2025-01-23T14:49:59Z",
                         "updatedOn": "2025-03-24T20:18:27Z",
                         "url": "https://forge.typo3.org/issues/105984",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "",
+                        "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 80142,
+                        "subject": "EXT:form - Using layout-/partial-/templateRootPaths hard to understand",
+                        "tracker": "Task",
+                        "status": "Closed",
+                        "category": "Form Framework",
+                        "reportedBy": "Josef Glatz",
+                        "assignedTo": "",
+                        "createdOn": "2017-03-05T00:06:19Z",
+                        "updatedOn": "2017-10-17T23:30:32Z",
+                        "url": "https://forge.typo3.org/issues/80142",
                         "relations": [],
                         "attachments": [],
                         "reviews": [],
@@ -2639,7 +2647,7 @@ Called with:
                         "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-12-05T20:26:36Z",
+                "readAt": "2026-12-17T21:28:05Z",
                 "unavailable": null,
                 "owed": [
                     "Read one whole by passing its number as issue.",
@@ -2665,7 +2673,7 @@ Called with:
 
         .. code-block:: text
 
-            TYPO3 issue tracker: 3 of 1458 open issues of the TYPO3 Core project, oldest filed first
+            TYPO3 issue tracker: 3 of 1293 open issues of the TYPO3 Core project, oldest filed first
             This is a page and not the set. offset=3 reads the next page. words narrows it to a topic, and a narrower filter — an earlier date, one tracker — to a part of it. breakdown answers how the whole of it is distributed.
             Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.
             A row shows what the page came back with: the issues it is filed against, the files hanging off it, and the changes on review.typo3.org whose commit message names it, each with the state it is in. That state is where a change is and not a verdict on the issue: an ABANDONED one is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect. A row with no such line is one nothing there names — or one the review server did not answer for, which this list does not separate.
@@ -2691,9 +2699,9 @@ Called with:
             Relation: relates #78825 — Bug · Closed · Wrong pid determination when opening a nested access restriced page · https://forge.typo3.org/issues/78825
             Relation: precedes #32756 — Bug · Closed · Massive Memory Leak in 4.5.8+ / 4.6 · https://forge.typo3.org/issues/32756
             Files (1): 3129.diff
+            Review: change 1186 · MERGED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/1186/
             Review: change 2544 · ABANDONED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/2544/
             Review: change 2545 · MERGED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/2545/
-            Review: change 1186 · MERGED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/1186/
 
             ## What a page of the backlog opens
             `typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Pass the page on rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:
@@ -2715,7 +2723,7 @@ Called with:
                 "url": "https://forger.typo3.com/api/v1/issues?status=open&sort=oldest",
                 "query": "",
                 "placedAgainst": "14.3.11-dev",
-                "total": 1458,
+                "total": 1293,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [],
@@ -2872,6 +2880,11 @@ Called with:
                         ],
                         "reviews": [
                             {
+                                "change": 1186,
+                                "status": "MERGED",
+                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/1186/"
+                            },
+                            {
                                 "change": 2544,
                                 "status": "ABANDONED",
                                 "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/2544/"
@@ -2880,11 +2893,6 @@ Called with:
                                 "change": 2545,
                                 "status": "MERGED",
                                 "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/2545/"
-                            },
-                            {
-                                "change": 1186,
-                                "status": "MERGED",
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/1186/"
                             }
                         ],
                         "cites": [],
@@ -2892,7 +2900,7 @@ Called with:
                         "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-12-05T20:26:36Z",
+                "readAt": "2026-12-17T21:28:05Z",
                 "unavailable": null,
                 "owed": [
                     "Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.",
@@ -2921,7 +2929,7 @@ Called with:
 
         .. code-block:: text
 
-            TYPO3 issue tracker: 3 of 11 open issues of the TYPO3 Core project, tracker Bug, in RTE (rtehtmlarea + ckeditor), longest untouched first
+            TYPO3 issue tracker: 3 of 8 open issues of the TYPO3 Core project, tracker Bug, in RTE (rtehtmlarea + ckeditor), longest untouched first
             This is a page and not the set. offset=3 reads the next page. words narrows it to a topic, and a narrower filter — an earlier date, one tracker — to a part of it. breakdown answers how the whole of it is distributed.
             Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.
             A row shows what the page came back with: the issues it is filed against, the files hanging off it, and the changes on review.typo3.org whose commit message names it, each with the state it is in. That state is where a change is and not a verdict on the issue: an ABANDONED one is grounds to read the argument on it with typo3_gerrit_lookup, where the objection was written down and is regularly to the approach rather than to the defect. A row with no such line is one nothing there names — or one the review server did not answer for, which this list does not separate.
@@ -2938,13 +2946,6 @@ Called with:
             Relation: relates #88382 — Bug · Closed · Link wizard lists all content elements of a page regardless of source language · https://forge.typo3.org/issues/88382
             Relation: relates #92809 — Bug · Accepted · Anchor Links in Link Wizard not translated correctly · https://forge.typo3.org/issues/92809
 
-            ## #102595 Not possible to override richtextConfiguration via TSconfig if in a flexform
-            Bug · Accepted · RTE (rtehtmlarea + ckeditor) · filed by Sybille Peters · unassigned · filed 2023-12-04 · last touched 2024-06-26 · last comment 2024-06-25 · https://forge.typo3.org/issues/102595
-            Relation: relates #103532 — Bug · Under Review · Using TSconfig TCEFORM to change existing flexform field configuration does not work · https://forge.typo3.org/issues/103532
-            Cites: PageTsconfig — shipped by backend and core
-            Review: change 83728 · NEW · https://review.typo3.org/c/Packages/TYPO3.CMS/+/83728/
-            Review: change 83646 · ABANDONED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/83646/
-
             ## #104520 RteHtmlParser does not allow custom attribute configuration for <span> tags as children of a <p> tag
             Bug · New · RTE (rtehtmlarea + ckeditor) · filed by Bastian Stargazer · unassigned · filed 2024-08-01 · last touched 2024-08-15 · last comment 2024-08-15 · https://forge.typo3.org/issues/104520
             Relation: relates #66401 — Bug · Closed · span.allowedAttribs not taken into account · https://forge.typo3.org/issues/66401
@@ -2953,6 +2954,9 @@ Called with:
             Review: change 85640 · ABANDONED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/85640/
             Review: change 85462 · MERGED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/85462/
             Review: change 85498 · MERGED · https://review.typo3.org/c/Packages/TYPO3.CMS/+/85498/
+
+            ## #105749 Unable to use "&"/ampersand character within URL parameters of "rte_ckeditor" link wizard/popup
+            Bug · New · RTE (rtehtmlarea + ckeditor) · filed by Stefan Wagler · unassigned · filed 2024-12-03 · last touched 2025-08-20 · last comment 2025-08-20 · https://forge.typo3.org/issues/105749
 
             ## What a page of the backlog opens
             `typo3-core-issue-triage` is the workflow a caller with this page is in, and opening it comes before deciding anything about a row. Pass the page on rather than choosing from it: triaging a backlog and triaging one issue are two jobs, and the second takes a number. Where the choice is yours, read these in order and stop at the first that decides:
@@ -2974,7 +2978,7 @@ Called with:
                 "url": "https://forger.typo3.com/api/v1/issues?status=open&sort=least-updated&tracker=Bug&category=RTE+%28rtehtmlarea+%2B+ckeditor%29",
                 "query": "",
                 "placedAgainst": "14.3.11-dev",
-                "total": 11,
+                "total": 8,
                 "terms": [],
                 "categories": [],
                 "categoriesUsed": [
@@ -3042,61 +3046,6 @@ Called with:
                         "reviews": [],
                         "cites": [],
                         "lastNoteOn": "2023-03-05T17:47:02Z",
-                        "reviewAbandoned": false
-                    },
-                    {
-                        "issue": 102595,
-                        "subject": "Not possible to override richtextConfiguration via TSconfig if in a flexform",
-                        "tracker": "Bug",
-                        "status": "Accepted",
-                        "category": "RTE (rtehtmlarea + ckeditor)",
-                        "reportedBy": "Sybille Peters",
-                        "assignedTo": "",
-                        "createdOn": "2023-12-04T05:11:41Z",
-                        "updatedOn": "2024-06-26T03:47:55Z",
-                        "url": "https://forge.typo3.org/issues/102595",
-                        "relations": [
-                            {
-                                "issue": 103532,
-                                "relation": "relates",
-                                "url": "https://forge.typo3.org/issues/103532",
-                                "subject": "Using TSconfig TCEFORM to change existing flexform field configuration does not work",
-                                "tracker": "Bug",
-                                "status": "Under Review"
-                            }
-                        ],
-                        "attachments": [],
-                        "reviews": [
-                            {
-                                "change": 83728,
-                                "status": "NEW",
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/83728/"
-                            },
-                            {
-                                "change": 83646,
-                                "status": "ABANDONED",
-                                "url": "https://review.typo3.org/c/Packages/TYPO3.CMS/+/83646/"
-                            }
-                        ],
-                        "cites": [
-                            {
-                                "name": "PageTsconfig",
-                                "kind": "unqualified",
-                                "method": "",
-                                "state": "shipped",
-                                "in": [
-                                    {
-                                        "extension": "backend",
-                                        "path": "typo3/sysext/backend/Classes/Form/FormDataProvider/PageTsConfig.php"
-                                    },
-                                    {
-                                        "extension": "core",
-                                        "path": "typo3/sysext/core/Classes/TypoScript/PageTsConfig.php"
-                                    }
-                                ]
-                            }
-                        ],
-                        "lastNoteOn": "2024-06-25T20:24:05Z",
                         "reviewAbandoned": false
                     },
                     {
@@ -3174,9 +3123,27 @@ Called with:
                         ],
                         "lastNoteOn": "2024-08-15T08:26:59Z",
                         "reviewAbandoned": false
+                    },
+                    {
+                        "issue": 105749,
+                        "subject": "Unable to use \"&\"/ampersand character within URL parameters of \"rte_ckeditor\" link wizard/popup",
+                        "tracker": "Bug",
+                        "status": "New",
+                        "category": "RTE (rtehtmlarea + ckeditor)",
+                        "reportedBy": "Stefan Wagler",
+                        "assignedTo": "",
+                        "createdOn": "2024-12-03T12:38:38Z",
+                        "updatedOn": "2025-08-20T09:20:58Z",
+                        "url": "https://forge.typo3.org/issues/105749",
+                        "relations": [],
+                        "attachments": [],
+                        "reviews": [],
+                        "cites": [],
+                        "lastNoteOn": "2025-08-20T09:20:58Z",
+                        "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-12-05T20:26:37Z",
+                "readAt": "2026-12-17T21:28:06Z",
                 "unavailable": null,
                 "owed": [
                     "Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.",
@@ -3283,7 +3250,7 @@ Called with:
                 "wordsScan": null,
                 "issue": null,
                 "results": [],
-                "readAt": "2026-12-05T20:26:38Z",
+                "readAt": "2026-12-17T21:28:07Z",
                 "unavailable": null,
                 "owed": []
             }
@@ -3459,7 +3426,7 @@ Called with:
                         "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-12-05T20:26:38Z",
+                "readAt": "2026-12-17T21:28:07Z",
                 "unavailable": null,
                 "owed": [
                     "Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.",
@@ -3487,7 +3454,7 @@ Called with:
         .. code-block:: text
 
             TYPO3 issue tracker: "daniel" as assignedTo names more than one person, so nothing was read. That is about the name and not about the backlog.
-            Ask again with one of: Daniel Siepmann, Daniel Forsch, Rémy DANIEL, Daniel Dorndorf, Daniel Kary, Daniel Windloff, Daniel Goerz, Daniel Hoffmann, Daniel Schultheis, Daniel Diesenreither, Daniel Haupt, Daniel Kleiner, Daniel Hettler, Daniel Elskamp, Daniel Kruse, Daniel Janek, Daniel Ostmann, Daniel Ablass
+            Ask again with one of: Daniel Goerz, Daniel Windloff, Daniel Siepmann, Rémy DANIEL, Daniel Schultheis, Daniel Forsch, Daniel Dorndorf, Daniel Kary, Daniel Hoffmann, Daniel Diesenreither, Daniel Haupt, Daniel Kleiner, Daniel Hettler, Daniel Elskamp, Daniel Kruse, Daniel Janek, Daniel Ostmann, Daniel Ablass
 
     .. tab:: Data
 
@@ -3510,15 +3477,15 @@ Called with:
                         "name": "",
                         "id": 0,
                         "candidates": [
+                            "Daniel Goerz",
+                            "Daniel Windloff",
                             "Daniel Siepmann",
-                            "Daniel Forsch",
                             "Rémy DANIEL",
+                            "Daniel Schultheis",
+                            "Daniel Forsch",
                             "Daniel Dorndorf",
                             "Daniel Kary",
-                            "Daniel Windloff",
-                            "Daniel Goerz",
                             "Daniel Hoffmann",
-                            "Daniel Schultheis",
                             "Daniel Diesenreither",
                             "Daniel Haupt",
                             "Daniel Kleiner",
@@ -3535,7 +3502,7 @@ Called with:
                 "wordsScan": null,
                 "issue": null,
                 "results": [],
-                "readAt": "2026-12-05T20:26:38Z",
+                "readAt": "2026-12-17T21:28:07Z",
                 "unavailable": null,
                 "owed": []
             }
@@ -3665,7 +3632,7 @@ Called with:
                         "reviewAbandoned": false
                     }
                 ],
-                "readAt": "2026-12-05T20:26:38Z",
+                "readAt": "2026-12-17T21:28:07Z",
                 "unavailable": null,
                 "owed": [
                     "Age is a candidate and never a finding: read one whole by passing its number as issue, and what it still claims is established in the checkout rather than off this list.",
@@ -3950,7 +3917,7 @@ Called with:
                 "wordsScan": null,
                 "issue": null,
                 "results": [],
-                "readAt": "2026-12-05T20:26:39Z",
+                "readAt": "2026-12-17T21:28:07Z",
                 "unavailable": null,
                 "owed": []
             }

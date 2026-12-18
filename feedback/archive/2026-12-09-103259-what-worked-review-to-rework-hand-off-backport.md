@@ -1,7 +1,8 @@
 ---
 date: 2026-12-09T10:32:59+00:00
 category: idea
-status: open
+status: closed
+closed: 2026-12-18
 model: claude-opus-5-5
 tool: typo3-core-patch-review, typo3-core-patch-development, typo3_hint_lookup, typo3_test_run_guide
 directory: /home/benji/projects/typo3-cms

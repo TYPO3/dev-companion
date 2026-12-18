@@ -495,9 +495,17 @@ git merge-tree --write-tree --name-only --merge-base FETCH_HEAD~1 origin/<branch
 
 It exits with 1 where anything conflicts, and it names each such path.
 `CONFLICT (modify/delete)` is a file the branch does not have.
-`CONFLICT (content)` is a hunk the branch changed differently. The review server
-answers mergeability for the target branch alone. Its `mergeable_into` stays
-empty for every other branch, because this project names no branch order.
+`CONFLICT (content)` is a hunk the branch changed differently.
+
+A `CONFLICT (content)` in a file the patch adds can come from a file the patch
+deletes. Git pairs the deleted file with a similar new file as a rename. The
+branch's change to the deleted file then conflicts in the new file. Run the
+command again with `-X no-renames`. It names the deleted file as
+`CONFLICT (modify/delete)`.
+
+The review server answers mergeability for the target branch alone. Its
+`mergeable_into` stays empty for every other branch, because this project names
+no branch order.
 
 A backport is a cherry-pick of the merged commit onto the release branch. It
 usually starts from Gerrit's "Cherry pick" action. The `Change-Id` of the

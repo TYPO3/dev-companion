@@ -131,7 +131,7 @@ final class StdioServerTest extends TestCase
 
         $completion = $this->session([$this->request(2, 'completion/complete', [
             'ref' => ['type' => 'ref/prompt', 'name' => 'commit_message'],
-            'argument' => ['name' => 'keyword', 'value' => 'T'],
+            'argument' => ['name' => 'keyword', 'value' => 't'],
         ])])[2]['result']['completion'];
 
         self::assertSame(['TASK'], $completion['values']);

@@ -16,6 +16,7 @@ final class LegacyNames
     private const NAMES = [
         'Mcp\Schema\Exception\InvalidArgumentException' => 'Mcp\Exception\InvalidArgumentException',
         'Mcp\Server\Capability\Attribute\CompletionProvider' => 'Mcp\Capability\Attribute\CompletionProvider',
+        'Mcp\Server\Capability\Completion\ProviderInterface' => 'Mcp\Capability\Completion\ProviderInterface',
         'Mcp\Server\Capability\Discovery\SchemaValidator' => 'Mcp\Capability\Discovery\SchemaValidator',
         'Mcp\Server\Capability\Registry\ResourceTemplateReference' => 'Mcp\Capability\Registry\ResourceTemplateReference',
         'Mcp\Server\Exception\RegistryException' => 'Mcp\Exception\RegistryException',

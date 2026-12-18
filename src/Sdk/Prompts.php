@@ -31,9 +31,9 @@ final class Prompts
      */
     public static function commitMessage(
         string $summary,
-        #[CompletionProvider(values: CommitMessage::PROJECT_KEYWORDS)]
+        #[CompletionProvider(provider: new ClosedSetProvider(CommitMessage::PROJECT_KEYWORDS))]
         string $keyword = 'TASK',
-        #[CompletionProvider(values: CommitMessage::WORKFLOWS)]
+        #[CompletionProvider(provider: new ClosedSetProvider(CommitMessage::WORKFLOWS))]
         string $workflow = 'core',
         string $issue = '',
     ): array {

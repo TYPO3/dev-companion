@@ -160,7 +160,7 @@ final class ToolProxy
 
     /**
      * `typo3_task_guide` with the first statements of each hint, as a review
-     * brief has them, for the measure of `D-ANS-087`. It cuts the data half
+     * brief has them, for the measure of `D-ANS-214`. It cuts the data half
      * alone, the one Claude Code gives the model (`D-EVI-011`).
      */
     private static function withoutStatements(\stdClass $result): void

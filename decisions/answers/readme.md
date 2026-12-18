@@ -5,6 +5,7 @@ What a lookup retrieves, what it withholds, and what a caller may read into a re
 See [the decisions readme](../readme.md) for how a session writes an entry and when it adds one.
 
 - [`D-ANS-213`][D-ANS-213] — An official specification's recommendation is followed · 2026-12-18
+- [`D-ANS-214`][D-ANS-214] — A brief keeps its hints whole for a task that writes · 2026-12-18
 - [`D-ANS-204`][D-ANS-204] — A refused job list keeps the pipeline and says what to read · 2026-12-17
 - [`D-ANS-205`][D-ANS-205] — An empty backlog says whether the person filter reaches an account · 2026-12-17
 - [`D-ANS-206`][D-ANS-206] — The people's log leaves out a bare upload notice · 2026-12-17
@@ -209,6 +210,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-003`][D-ANS-003] — Retrieval stays lexical and runtime inspection stays narrow · 2026-07-30
 
 [D-ANS-213]: ans-213-an-official-specifications-recommendation-is-followed.md
+[D-ANS-214]: ans-214-a-brief-keeps-its-hints-whole-for-a-task-that-writes.md
 [D-ANS-204]: ans-204-a-refused-job-list-keeps-the-pipeline-and-says-what-to-read.md
 [D-ANS-205]: ans-205-an-empty-backlog-says-whether-the-person-filter-reaches-an-account.md
 [D-ANS-206]: ans-206-the-peoples-log-leaves-out-a-bare-upload-notice.md

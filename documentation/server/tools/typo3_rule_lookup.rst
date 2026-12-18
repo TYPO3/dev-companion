@@ -316,7 +316,7 @@ Called with:
                         "body": "- A breaking change must use `[!!!]` before the keyword.\n- A breaking change must have a changelog RST file.\n- A breaking change should usually target `main`.\n- A removed or narrowed PHP API gets an extension scanner matcher entry in the\n  same patch, below `typo3/sysext/install/Configuration/ExtensionScanner/Php/`.\n  How code writes the removed member where it uses it decides the file:\n  - `MethodCallMatcher.php` — an instance method.\n  - `MethodCallStaticMatcher.php` — a static method.\n  - `PropertyPublicMatcher.php` — a removed public property.\n  - `PropertyProtectedMatcher.php` — a public property that became protected.\n  - `ClassNameMatcher.php` — a whole class or interface.\n- Visibility decides the matcher file for a property, never for a method. The\n  method matchers are a weak match on the method name where code uses it. They\n  do not resolve the class, so they cannot see visibility, and a protected\n  method goes with a public one. `RendererRegistry->getRendererInstances` went\n  from public to protected in `Breaking-110277`, and it is in\n  `MethodCallMatcher.php`. The list above has no row for a protected method\n  because it needs none. That absence says nothing about whether the change\n  needs an entry.\n- The fully qualified name with `->` or `::` keys an entry. The entry has\n  `restFiles`, which names the changelog file that removed the member. The\n  method matchers add `numberOfMandatoryArguments` and\n  `maximumNumberOfArguments`. A member deprecated before its removal lists both\n  changelog files.\n- Every Breaking and Deprecation entry has exactly one of `NotScanned`,\n  `PartiallyScanned` and `FullyScanned` in its `.. index::` line. The tag is a\n  claim about the scanner, and the matchers must make it true. `FullyScanned`\n  says the scanner finds every item the changelog entry names. The scanner reads\n  PHP. So what an entry changes in TypoScript, TCA, YAML or JavaScript leaves it\n  partially scanned.\n- `./Build/Scripts/runTests.sh -s checkExtensionScannerRst` checks that the\n  changelog files the matchers name exist. Nothing checks the other direction. A\n  missing entry surfaces when somebody audits the matcher files against the\n  changelog.",
                         "versions": "",
                         "coverage": 1,
-                        "score": 30,
+                        "score": 31,
                         "truncated": false
                     },
                     {
@@ -327,7 +327,7 @@ Called with:
                         "body": "A signature change is the third breaking move beside a removal and a narrowing.\nAn added parameter is one, an optional parameter included. A public or protected\nmethod on a class that is not final is an override point. Every subclass that\ndeclares the old signature fatals as it loads.\n\n- The obligation exists because a subclass can override a public method. It\n  applies even where nobody has found an override. `## Protected Members` and\n  `## Service Constructors` have the exceptions. `Breaking-101133` files a\n  changed parameter of `IconFactory->getIcon()` against \"custom extensions\n  extending the method\". `Breaking-110218` declares `LogRecord` final and calls\n  the affected installations very unlikely.\n- A public member marked `@internal` takes an `Important` instead.\n  `Important-107342` extended `FormPersistenceManagerInterface::listForms()` by\n  two optional arguments and reached `13.4.x` on that ground. The change still\n  needs an entry. Only its type changes, and that is what lets such a change\n  reach a release line.\n- Neither needs a matcher, and both are `NotScanned`. A matcher keys on where\n  code calls a member. An override is not a call, and an added optional\n  parameter leaves every existing call site valid.\n- So a signature change decides the target branch first. A maintained release\n  line takes no breaking change. So a fix for a release line cannot change the\n  signature at all. Only an additive fix reaches that line. That is a method of\n  its own, or state on an object the callee already receives. Do not first\n  declare the class or the method final. That is itself a `[!!!]` change.\n- Nothing in a core checkout reports any of this. No core class has to override\n  the method. So the unit, functional, coding-guidelines and static-analysis\n  runs are all green on the change.\n- A member promoted from protected to public is not a signature change and needs\n  none of it. The core promotes one in a plain `[TASK]` or `[BUGFIX]` commit\n  that has no changelog file. Such a patch reaches a maintained release line,\n  which a breaking change cannot. The changelog records only the opposite move:\n  `Deprecation-86047` narrows public members of `TypoScriptFrontendController`\n  to protected. A subclass that re-declares the member as protected fatals with\n  \"Access level … must be public\". The core files nothing for that either.",
                         "versions": "",
                         "coverage": 1,
-                        "score": 30,
+                        "score": 31,
                         "truncated": false
                     },
                     {
@@ -338,7 +338,7 @@ Called with:
                         "body": "- All of the above is the author's side. An installation reads the same files.\n  They ship with the core package, and `typo3 upgrade:list` and\n  `typo3 upgrade:run` act on the migrations behind them.\n- What a version broke, deprecated, added or noted is `typo3_changelog_lookup`.\n  It answers from the installation and from the published changelog rather than\n  from a checkout.",
                         "versions": "",
                         "coverage": 1,
-                        "score": 30,
+                        "score": 31,
                         "truncated": false
                     },
                     {
@@ -349,7 +349,7 @@ Called with:
                         "body": "- A reviewer can reproduce the change from the issue or the task description.\n- The patch explains the problem and the chosen fix in a few sentences.\n- A breaking change, a migration and a deprecation need clear notes.\n- Security-sensitive behavior needs extra care and focused tests.",
                         "versions": "",
                         "coverage": 1,
-                        "score": 30,
+                        "score": 31,
                         "truncated": false
                     },
                     {
@@ -360,7 +360,7 @@ Called with:
                         "body": "- A breaking change, a deprecation and a feature add a changelog file in the\n  same patch. So does anything else that may require manual action. A casual bug\n  fix adds none, because the commit message informs the reader.\n- One page says which of the four types that is, and which directory a\n  backport's file goes into. It says what name the file has and what reports one\n  that is wrong. That is `typo3_rule_lookup` with\n  `documentId=\"core/contribution/changelog\"`, which also stands as\n  `typo3://guides/core/contribution/changelog`.\n- The `Releases:` trailer decides that directory. The oldest branch the trailer\n  names is the release whose directory the file goes into.",
                         "versions": "",
                         "coverage": 1,
-                        "score": 30,
+                        "score": 31,
                         "truncated": false
                     }
                 ],
@@ -430,7 +430,7 @@ Called with:
             - Setting Up PHPUnit in a TYPO3 Extension: Build/UnitTests.xml, Build/FunctionalTests.xml, What you change in the copied files, Where the Configuration Sits in a Project, Running the suites, Database credentials for the functional suite, What a run leaves behind
             - Booting a Clone Into a Running Installation: What the Clone Does Not Contain, The Order the Steps Go In, Why You Start the Environment Twice, Where the Data Comes From, Making the Installation Agree With the Code, The Login the Dump Did Not Bring, The Host You Serve the Site Under, What Says the Boot Worked
             - Renaming an Extension That Already Contains Content: What Moves Itself and What Does Not, Where TYPO3 Stores an Identifier as a Value, The Trap That Is Not a Substitution, What Proves It
-            - Setting Up Playwright in a TYPO3 Project: Build/playwright.config.ts, Build/tests/browser/helper/login.setup.ts, Build/tests/browser/frontend/pages.spec.ts, Build/tests/browser/e2e/backend.spec.ts, Build/tests/browser/frontend/form.spec.ts, What an ext:form form renders, The aria state of a field with an error, Reaching into a module, An Assertion Is Evidence Once It Has Been Seen to Fail, The environment the suite reads, What the login setup asserts, and why it differs by version, When the extension itself is the Composer root, The instance the suite runs against, What you do not commit
+            - Setting Up Playwright in a TYPO3 Project: Build/playwright.config.ts, Build/tests/browser/helper/login.setup.ts, Build/tests/browser/frontend/pages.spec.ts, Build/tests/browser/e2e/backend.spec.ts, Build/tests/browser/frontend/form.spec.ts, What an ext:form form renders, The aria state of a field with an error, Reaching into a module, An Assertion Is Evidence Once It Has Been Seen to Fail, The environment the suite reads, What the login setup asserts, and why it differs by version, When the extension itself is the Composer root, The instance the suite runs against, The site that reads the test database, What you do not commit
 
             For backend UI components use typo3_component_lookup, and call typo3_server_scope for what this server covers at all. If the topic should be covered here, leave a feedback with typo3_feedback_record.
 
@@ -792,6 +792,7 @@ Called with:
                             "What the login setup asserts, and why it differs by version",
                             "When the extension itself is the Composer root",
                             "The instance the suite runs against",
+                            "The site that reads the test database",
                             "What you do not commit"
                         ]
                     }

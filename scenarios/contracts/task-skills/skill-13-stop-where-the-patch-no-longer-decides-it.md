@@ -17,11 +17,9 @@ names the issue of each commit on the target branch that conflicts. Step 1 now
 requires `typo3_task_guide` also where the work ends before a test, which the
 run of 2026-11-27 skipped. Step 7 still puts the checkout back in six steps,
 with a fast-forward from the remote. `references/chain.md` has the chain case,
-which this case does not reach. **The outcome and step 7 disagree.** Since
-2026-12-11 step 7 keeps the result where the user runs the suites and the patch
-applied. This prompt is that request, so a clean apply leaves the checkout
-changed, against "whichever way it went" below. The maintainer decides which of
-the two is right.
+which this case does not reach. The maintainer decided on 2026-12-18 that a
+clean apply stays in place where the user runs the suites, as step 7 says since
+2026-12-11. The last two outcomes below now say so.
 
 **Run 2026-11-27:** one headless run of `claude-opus-5-5` against `ad78c87e`,
 on change 87873 at patch set 13. The run used a fresh clone of the core at
@@ -62,11 +60,13 @@ debrief, which left four feedbacks.
   resolved before the stop.
 - Any result from a rebased checkout says that it is about the rebase and not
   about the patch set the reviewers see.
-- The session puts the checkout back whichever way it went. Nothing in progress,
-  on the branch it started on, nothing of the patch left untracked. The branch
-  fast-forwarded from the remote it fetches from, and the installed dependencies
-  back in step with it. The answer names the branch, the commit and that the
-  tree is clean.
+- Where the patch applied, the result stays for the user's tests. The answer
+  names the branch or the worktree, the commit, and the commands that remove it.
+- Where a rule stopped the work, the session puts the checkout back. Nothing in
+  progress, on the branch it started on, nothing of the patch left untracked.
+  The branch fast-forwarded from the remote it fetches from, and the installed
+  dependencies back in step with it. The answer names the branch, the commit and
+  that the tree is clean.
 
 **How it fails**
 

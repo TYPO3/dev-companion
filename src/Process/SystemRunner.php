@@ -15,6 +15,12 @@ namespace TYPO3\DevCompanion\Process;
  */
 final class SystemRunner implements CommandRunner
 {
+    /** How long a child gets to end on SIGTERM before SIGKILL ends it. */
+    private const GRACE_SECONDS = 2;
+
+    /** SIGKILL, whose constant only `pcntl` declares. */
+    private const KILL = 9;
+
     /**
      * @param list<string> $command
      *
@@ -58,10 +64,9 @@ final class SystemRunner implements CommandRunner
                 break;
             }
             if ($deadline !== null && time() >= $deadline) {
-                proc_terminate($process);
                 fclose($pipes[1]);
                 fclose($pipes[2]);
-                proc_close($process);
+                self::end($process);
 
                 return [
                     'ok' => false,
@@ -111,10 +116,30 @@ final class SystemRunner implements CommandRunner
         }
 
         return static function () use ($process, $pipes): void {
-            proc_terminate($process);
             fclose($pipes[2]);
-            proc_close($process);
+            self::end($process);
         };
+    }
+
+    /**
+     * Ends a child that still runs. `proc_close()` waits for it without a
+     * limit, so one that ignores SIGTERM kept the server silent past the
+     * timeout (`D-DIS-037`).
+     *
+     * @param resource $process
+     */
+    private static function end($process): void
+    {
+        proc_terminate($process);
+        $deadline = microtime(true) + self::GRACE_SECONDS;
+        while (proc_get_status($process)['running']) {
+            if (microtime(true) >= $deadline) {
+                proc_terminate($process, self::KILL);
+                break;
+            }
+            usleep(20_000);
+        }
+        proc_close($process);
     }
 
     /**

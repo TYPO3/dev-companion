@@ -46,3 +46,14 @@ JSON-RPC error that names `ddev start`, and it starts nothing.**
 ## Wrong if
 
 - A client treats that error as a dead server and offers the person no message.
+
+## Since then
+
+A possible cause of the silence turned up on 2026-12-18. At its timeout
+`SystemRunner` sent SIGTERM and then waited without a limit. A child that
+ignores the signal kept a call with a limit of one second open for eight. The
+server answers one request at a time, so the next call waits too. Such a child
+now gets SIGKILL after two seconds.
+
+Nobody proved that this was the cause of the report of 2026-10-31. The
+maintainer closed its card on 2026-12-18. A second report brings a new one.

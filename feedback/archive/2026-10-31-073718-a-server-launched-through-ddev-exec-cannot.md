@@ -1,7 +1,8 @@
 ---
 date: 2026-10-31T07:37:18+00:00
 category: bug
-status: open
+status: closed
+closed: 2026-12-18
 model: claude-opus-5
 directory: /home/lina/projects/typo3/tools/dev-companion
 ---

@@ -26,10 +26,17 @@ Picked, not called
 the middle of a task.** The protocol makes that distinction, and it decides
 everything else about this surface.
 
-A tool explains itself in the answer it returns. A resource has only its list
-entry. So ``description``, ``annotations.priority`` and ``size`` are what the
-choice depends on, not decoration —
-`R-ANS-022 <../../../requirements/answers/ans-022-a-resource-is-picked-out-of-a-list.md>`_.
+.. split::
+    :align: center
+
+    A tool explains itself in the answer it returns. A resource has only its
+    list entry. So ``description``, ``annotations.priority`` and ``size`` are
+    what the choice depends on, not decoration — `R-ANS-022
+    <../../../requirements/answers/ans-022-a-resource-is-picked-out-of-a-list.md>`_.
+
+    .. figure:: ../../images/robot-brings-a-package.webp
+        :alt: The robot has a package in both hands
+        :plain:
 
 While the model works, it reaches the same prose through a tool:
 

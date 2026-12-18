@@ -3,8 +3,16 @@
 Which versions an answer applies to
 ==================================
 
-This page covers how a statement in the knowledge base says which TYPO3 versions it applies to. It gives the form of that data and the rules that follow from it,
-for hints and for the catalogs.
+.. split::
+    :align: center
+
+    This page covers how a statement in the knowledge base says which TYPO3
+    versions it applies to. It gives the form of that data and the rules that
+    follow from it, for hints and for the catalogs.
+
+    .. figure:: ../images/robot-checks-four-version-cards.webp
+        :alt: Cards for 12, 13, 14 and main over the robot, three with a tick
+        :plain:
 
 The rule is in `AGENTS.md <../../AGENTS.md>`_: a statement that is not true on every covered TYPO3 says so as data.
 

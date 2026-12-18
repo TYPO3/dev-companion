@@ -3,9 +3,16 @@
 The records, and where they live
 ================================
 
-This page covers the four kinds of record this repository keeps: feedback,
-requirements, decisions and todos. It says what each one is for and how the work
-moves between them. `AGENTS.md <../../AGENTS.md>`_ has the rules.
+.. split::
+    :align: center
+
+    This page covers the four kinds of record this repository keeps: feedback,
+    requirements, decisions and todos. It says what each one is for and how the
+    work moves between them. `AGENTS.md <../../AGENTS.md>`_ has the rules.
+
+    .. figure:: ../images/robot-writes-on-a-clipboard.webp
+        :alt: The robot writes on a clipboard
+        :plain:
 
 Each kind lives in files of its own. That separation keeps every one of them
 readable.

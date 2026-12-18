@@ -14,6 +14,10 @@ That is most of what accumulates here: entries that each name a decision and
 touch different parts of the checkout. It is not worth it for two todos about
 one file, and it is not worth it for one todo.
 
+.. figure:: ../images/three-robots-work-side-by-side.webp
+    :alt: Three robots side by side: one types, one reads, one has a parcel
+    :plain:
+
 The steps at a glance:
 
 1. Run ``bin/cli todo:claim <n>``.

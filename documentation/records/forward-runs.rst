@@ -6,6 +6,10 @@ the run teaches. It also covers a run that hangs.
 `scenarios/forward/readme.md <../../scenarios/forward/readme.md>`_ says what a
 forward review is, and lists the three of them.
 
+.. figure:: ../images/robot-scans-parcels-on-a-belt.webp
+    :alt: The robot scans the parcels that pass on a conveyor belt
+    :plain:
+
 Running one
 -----------
 
@@ -173,9 +177,16 @@ it.
 A run that hangs
 ----------------
 
-Treat a run that hangs as a defect in this server until you prove another cause.
-A client that waits on a tool call that never returns looks exactly like a
-client that thinks hard. Neither side reports anything.
+.. split::
+    :align: center
+
+    Treat a run that hangs as a defect in this server until you prove another
+    cause. A client that waits on a tool call that never returns looks exactly
+    like a client that thinks hard. Neither side reports anything.
+
+    .. figure:: ../images/robot-naps.webp
+        :alt: The robot naps with its head down
+        :plain:
 
 Measure before you form a theory:
 

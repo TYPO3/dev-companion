@@ -89,8 +89,15 @@ and nobody reopens a decision until it fails. In all four, an established answer
 and a remembered one look the same: same sentence, same confidence. The
 remembered one is wrong from the day the thing it describes moved.
 
-So research a gap that opens during a todo, and do not fill it from memory. The
-source depends on what the answer is about:
+.. split::
+    :align: center
+
+    So research a gap that opens during a todo, and do not fill it from memory.
+    The source depends on what the answer is about:
+
+    .. figure:: ../images/robot-finds-it-in-a-book.webp
+        :alt: The robot has a book in its hand, and a light bulb shines over its head
+        :plain:
 
 * **TYPO3 itself.** Read the core checkouts below ``.checkouts/`` first. They
   are the code the statement is about, and a session can read both sides of a

@@ -3,8 +3,15 @@
 Using the server
 ================
 
-This page covers the four steps from nothing to the first answered question.
-Each step is short here and names the page with the detail.
+.. split::
+    :align: center
+
+    This page covers the four steps from nothing to the first answered question.
+    Each step is short here and names the page with the detail.
+
+    .. figure:: ../images/robot-waves.webp
+        :alt: The robot waves hello
+        :plain:
 
 .. steps::
 

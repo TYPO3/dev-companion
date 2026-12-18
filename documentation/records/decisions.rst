@@ -7,9 +7,16 @@ This page covers what an entry in ``decisions/`` is, what checks it, and what
 its state means. :doc:`writing-a-decision` says where an entry goes and how to
 write it.
 
-A commit message says what changed and why. It cannot record the part that may
-not survive. That part is the assumption the change depends on, the evidence at
-hand at the time, and what would show the decision wrong.
+.. split::
+    :align: center
+
+    A commit message says what changed and why. It cannot record the part that
+    may not survive. That part is the assumption the change depends on, the
+    evidence at hand at the time, and what would show the decision wrong.
+
+    .. figure:: ../images/robot-with-a-crown-and-a-sceptre.webp
+        :alt: The robot with a crown, a cape and a sceptre
+        :plain:
 
 One entry is one decision worth a second look. A change nobody would need to
 reconsider gets no entry. The commit that implements an entry writes it. Nothing

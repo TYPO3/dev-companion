@@ -5,11 +5,18 @@ This page contains the prompt that gets a feedback out of a session this
 repository cannot read. It says when to ask, how to send the prompt, and why the
 prompt asks what it asks.
 
-A session in a client this repository can read leaves a transcript. Which skills
-activated and which tools the session called are evidence in it. A session in
-somebody else's agent leaves nothing here. Only the session itself can report
-such a run, and it does not do so unprompted. An agent that finished its task
-considers itself done.
+.. split::
+    :align: center
+
+    A session in a client this repository can read leaves a transcript. Which
+    skills activated and which tools the session called are evidence in it. A
+    session in somebody else's agent leaves nothing here. Only the session
+    itself can report such a run, and it does not do so unprompted. An agent
+    that finished its task considers itself done.
+
+    .. figure:: ../images/two-robots-talk-and-listen.webp
+        :alt: One robot talks, and a second robot listens with its antenna on
+        :plain:
 
 When to ask
 -----------

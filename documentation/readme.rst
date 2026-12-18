@@ -54,34 +54,49 @@ in:
 :ref:`The client table <installing-clients>` gives the value for every other
 client.
 
-Then restart the client, and approve the server when the client asks. Ask one
-question that a client cannot answer from memory: *Which icon identifier is the
-right one for a delete button in the TYPO3 backend?* A call to
-``typo3_icon_lookup`` behind the answer shows that the server runs. Where no
-call is behind it, :doc:`the four steps <usage/index>` say what to do.
+.. split::
+    :align: center
 
-.. grid:: flush
+    Then restart the client, and approve the server when the client asks. Ask
+    one question that a client cannot answer from memory: *Which icon identifier
+    is the right one for a delete button in the TYPO3 backend?* A call to
+    ``typo3_icon_lookup`` behind the answer shows that the server runs. Where no
+    call is behind it, :doc:`the four steps <usage/index>` say what to do.
+
+    .. figure:: images/robot-waits-at-a-gate-with-a-guest.webp
+        :alt: A guest waits at a closed gate, and the robot asks about it
+        :plain:
+
+.. grid:: wide
 
     .. card:: :doc:`Usage <usage/index>`
         :icon: actions-rocket
+        :src: images/robot-types-on-a-laptop.webp
+        :alt: The robot types a command on a laptop
 
         How this server comes to answer in your own project: the four steps,
         every client the install supports, and the task workflows it publishes.
 
     .. card:: :doc:`Server <server/index>`
         :icon: actions-book
+        :src: images/robot-reads-the-rack-with-a-laptop.webp
+        :alt: The robot reads a server rack through a laptop on a cable
 
         What you can ask it and where each answer comes from: one page for each
         tool, the resources beside the tools, and the version binding.
 
     .. card:: :doc:`Contributing <contributing/index>`
         :icon: actions-code-merge
+        :src: images/robot-tinkers-at-a-bench.webp
+        :alt: The robot works on a board at a workbench
 
         How to work on the server itself: the commands that keep this
         repository in order, and the rules for a task skill.
 
     .. card:: :doc:`Records <records/index>`
         :icon: actions-list
+        :src: images/robot-writes-on-a-clipboard.webp
+        :alt: The robot writes on a clipboard
 
         How feedback from a real session becomes an improvement, and what a
         requirement and a decision each contain.

@@ -7,9 +7,17 @@ This page covers how you find out whether the server answers in your session,
 and what to do where it does not. It also covers an installation that is down,
 skills that do not activate, and a test without a client.
 
-An entry on disk registers nothing. The client must read it, and in most clients
-somebody must approve it. So an install usually ends with a configuration that
-is entirely correct, and a session with no ``typo3_`` tool in it.
+.. split::
+    :align: center
+
+    An entry on disk registers nothing. The client must read it, and in most
+    clients somebody must approve it. So an install usually ends with a
+    configuration that is entirely correct, and a session with no ``typo3_``
+    tool in it.
+
+    .. figure:: ../images/robot-waits-at-a-gate-with-a-guest.webp
+        :alt: A guest waits at a closed gate, and the robot asks about it
+        :plain:
 
 Nothing tells you. An agent without the server answers from the checkout and
 from what it already knows, with the same tone, speed and confidence. The wrong
@@ -27,9 +35,16 @@ command. Ask it in the client you actually work in:
     Which icon identifier is the right one for a delete button in the TYPO3
     backend?
 
-Then look at what the agent did, not at what it said. A client that shows tool
-calls shows one named ``typo3_icon_lookup``. Where your client does not show
-them, ask the agent afterwards which tools it used.
+.. split::
+    :align: center
+
+    Then look at what the agent did, not at what it said. A client that shows
+    tool calls shows one named ``typo3_icon_lookup``. Where your client does not
+    show them, ask the agent afterwards which tools it used.
+
+    .. figure:: ../images/robot-cheers.webp
+        :alt: The robot cheers with both arms up
+        :plain:
 
 Without a TYPO3 installation, the call still happens, and its answer says that
 the question is not answerable here. That answer proves that the server works.
@@ -100,12 +115,19 @@ variables the block can set.
 When the site is down
 ---------------------
 
-Only the installation can answer some questions. Examples are which icons it
-registers, which labels exist, and the value a ``TYPO3_CONF_VARS`` setting has
-once every extension has changed it. For those, the server asks the installation
-itself. Where it cannot, the icon and label lookups read the files the packages
-ship instead. The answer then says so, as ``answeredBy: packages``. The
-configuration lookup answers that it cannot read the value.
+.. split::
+    :align: center
+
+    Only the installation can answer some questions. Examples are which icons it
+    registers, which labels exist, and the value a ``TYPO3_CONF_VARS`` setting
+    has once every extension has changed it. For those, the server asks the
+    installation itself. Where it cannot, the icon and label lookups read the
+    files the packages ship instead. The answer then says so, as ``answeredBy:
+    packages``. The configuration lookup answers that it cannot read the value.
+
+    .. figure:: ../images/robot-points-at-a-sleeping-rack.webp
+        :alt: The robot points at a server rack that is switched off
+        :plain:
 
 **That word changes what the answer proves.** With the installation reachable, a
 lookup that finds no icon shows that the identifier is not registered. With the

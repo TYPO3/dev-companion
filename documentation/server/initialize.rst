@@ -6,11 +6,19 @@ What a client gets at initialize
 This page covers the answer this server sends to ``initialize``, as the server
 sends it. It also covers the three lists a client fetches right after it.
 
-A client starts this server as a subprocess and sends ``initialize`` before
-anything else. The answer is the first text the model reads from this server.
-For most sessions it is also the only text that arrives without a call. A client
-that defers its tools sends the model only their names —
-`D-AUD-003 <../../decisions/audience/aud-003-the-instructions-state-the-entry-point-because-the-tool-descriptions-never-arrive.md>`_.
+.. split::
+    :align: center
+
+    A client starts this server as a subprocess and sends ``initialize`` before
+    anything else. The answer is the first text the model reads from this
+    server. For most sessions it is also the only text that arrives without a
+    call. A client that defers its tools sends the model only their names —
+    `D-AUD-003
+    <../../decisions/audience/aud-003-the-instructions-state-the-entry-point-because-the-tool-descriptions-never-arrive.md>`_.
+
+    .. figure:: ../images/robot-takes-a-bow.webp
+        :alt: The robot takes a bow
+        :plain:
 
 The four members
 ----------------

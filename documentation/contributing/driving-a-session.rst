@@ -12,8 +12,15 @@ session:
 * **A todo in a worktree.** Several sessions work one todo each, each in its own
   worktree.
 
-The launch must get the same things right in both, so this page states them once
-rather than on either page.
+.. split::
+    :align: center
+
+    The launch must get the same things right in both, so this page states them
+    once rather than on either page.
+
+    .. figure:: ../images/robot-does-a-wheelie.webp
+        :alt: The robot does a wheelie on its two tracks with its arms up
+        :plain:
 
 What the launch needs
 ---------------------

@@ -18,11 +18,19 @@ The steps at a glance:
 5. Commit it, which publishes it. Then run the installer where a run measures
    the skill.
 
-The rules are narrow for one reason: a skill is a copy in somebody else's
-project, not a document this repository keeps. The installer writes it there.
-Nothing there reports that it has fallen behind the server it came from, and no
-release of this server corrects it. It states everything permanently, in a
-context that costs the reader per token, about an installation it cannot see.
+.. split::
+    :align: center
+
+    The rules are narrow for one reason: a skill is a copy in somebody else's
+    project, not a document this repository keeps. The installer writes it
+    there. Nothing there reports that it has fallen behind the server it came
+    from, and no release of this server corrects it. It states everything
+    permanently, in a context that costs the reader per token, about an
+    installation it cannot see.
+
+    .. figure:: ../images/robot-counts-on-its-fingers.webp
+        :alt: The robot counts on its fingers
+        :plain:
 
 What justifies a skill
 ----------------------

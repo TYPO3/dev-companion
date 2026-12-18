@@ -67,10 +67,17 @@ core patches as one. The same person is often two of those in one checkout.
 A miss is an answer
 -------------------
 
-Where nothing matches, the server says so. It gives no answer that only reads
-like knowledge. The whole server depends on that behaviour, so read a miss as
-information. The subject is outside what the server covers. Your agent now works
-from its own knowledge and from the checkout.
+.. split::
+    :align: center
+
+    Where nothing matches, the server says so. It gives no answer that only
+    reads like knowledge. The whole server depends on that behaviour, so read a
+    miss as information. The subject is outside what the server covers. Your
+    agent now works from its own knowledge and from the checkout.
+
+    .. figure:: ../images/robot-shrugs.webp
+        :alt: The robot shrugs
+        :plain:
 
 ``typo3_server_scope`` states the boundary in full: what the server covers, and
 what it declines to answer on purpose.

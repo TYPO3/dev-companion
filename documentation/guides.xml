@@ -67,7 +67,7 @@
             the front page. The finish step makes its path absolute with the
             address the workflow hands it.
         -->
-        <image href="images/dev-companion-robot-server-hero.webp" alt="A robot hands a memory module to an open server rack"/>
+        <image href="images/dev-companion-robot-server-hero.webp" alt="A robot puts a memory module into a server it pulled out of a rack"/>
         <brand>TYPO3</brand>
         <product>Dev Companion</product>
         <cdn>jsdelivr</cdn>

@@ -3,10 +3,18 @@
 Working on the server itself
 ============================
 
-This page covers the commands for a person who changes this repository rather
-than uses it. It covers the upkeep CLI, the core checkouts, the scenario
-environments, the published documentation and the tests. The conventions are in
-`AGENTS.md <../../AGENTS.md>`_, and this page gives the commands they rely on.
+.. split::
+    :align: center
+
+    This page covers the commands for a person who changes this repository
+    rather than uses it. It covers the upkeep CLI, the core checkouts, the
+    scenario environments, the published documentation and the tests. The
+    conventions are in `AGENTS.md <../../AGENTS.md>`_, and this page gives the
+    commands they rely on.
+
+    .. figure:: ../images/robot-with-a-gripper-and-a-laser.webp
+        :alt: The robot has a gripper and a laser in place of its hands
+        :plain:
 
 .. diagram::
     :zoomable:

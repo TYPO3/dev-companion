@@ -3,7 +3,16 @@
 The tool surface
 ================
 
-Every tool this server offers, one page each. A page says the tool's name, what it takes, the fields it answers with and what a call to it comes back with. This is the list of them.
+.. split::
+    :align: center
+
+    Every tool this server offers, one page each. A page says the tool's name,
+    what it takes, the fields it answers with and what a call to it comes back
+    with. This is the list of them.
+
+    .. figure:: ../../images/robot-picks-the-screwdriver.webp
+        :alt: The robot at a workbench holds up a screwdriver
+        :plain:
 
 Every tool answers twice: the readable text, and the same answer as ``structuredContent`` that matches the ``outputSchema`` the tool declares. Matches come with their source, coverage and score, checks as command strings, components, icons and labels as typed records, commit diagnostics as ``level``/``code``/``message``. So
 composing several tools does not mean parsing headings and code fences back out

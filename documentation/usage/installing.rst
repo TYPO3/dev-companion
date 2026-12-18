@@ -3,10 +3,17 @@
 Installing the server
 =====================
 
-This page covers how the server gets into a project and into your agent's
-client. It also covers how you keep it current and how you remove it. The
-`readme <../../readme.md>`_ has the short version; this page has the cases it
-leaves out.
+.. split::
+    :align: center
+
+    This page covers how the server gets into a project and into your agent's
+    client. It also covers how you keep it current and how you remove it. The
+    `readme <../../readme.md>`_ has the short version; this page has the cases
+    it leaves out.
+
+    .. figure:: ../images/robot-types-on-a-laptop.webp
+        :alt: The robot types a command on a laptop
+        :plain:
 
 The steps at a glance:
 

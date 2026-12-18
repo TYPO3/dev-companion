@@ -5,9 +5,17 @@ This page covers how a session judges one feedback. It says what the session
 asks, in which order and on what evidence. It also says which answers the
 session may give without a question first.
 
-A feedback is a session's report about this server, left by an agent that worked
-somewhere else. It is not a work item. It names what went wrong from where that
-session stood. What to do about it is a judgement that nobody has made yet.
+.. split::
+    :align: center
+
+    A feedback is a session's report about this server, left by an agent that
+    worked somewhere else. It is not a work item. It names what went wrong from
+    where that session stood. What to do about it is a judgement that nobody has
+    made yet.
+
+    .. figure:: ../images/robot-with-a-magnifier.webp
+        :alt: The robot with a detective's hat leans forward and looks through a magnifier
+        :plain:
 
 The steps at a glance:
 

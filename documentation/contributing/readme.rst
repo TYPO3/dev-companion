@@ -3,9 +3,16 @@
 Contributing
 ============
 
-This section covers work on the server itself. It names the commands that keep
-this repository in order. It also says what must be true of the session that
-does the work.
+.. split::
+    :align: center
+
+    This section covers work on the server itself. It names the commands that
+    keep this repository in order. It also says what must be true of the session
+    that does the work.
+
+    .. figure:: ../images/robot-tinkers-at-a-bench.webp
+        :alt: The robot works on a board at a workbench
+        :plain:
 
 .. grid::
 

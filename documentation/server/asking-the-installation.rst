@@ -3,10 +3,17 @@
 Asking the installation
 =======================
 
-This page covers the answers the server reads from the installation the caller
-works in. It gives the order in which the server asks for them, and what each
-step can see and what it cannot see. It also says what an answer must state when
-the files answered where the installation should have.
+.. split::
+    :align: center
+
+    This page covers the answers the server reads from the installation the
+    caller works in. It gives the order in which the server asks for them, and
+    what each step can see and what it cannot see. It also says what an answer
+    must state when the files answered where the installation should have.
+
+    .. figure:: ../images/robot-reads-the-rack-with-a-laptop.webp
+        :alt: The robot reads a server rack through a laptop on a cable
+        :plain:
 
 Some of the answers of this server come from outside it. The installation the
 caller works in decides them, and no bundled snapshot can be right about them.

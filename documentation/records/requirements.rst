@@ -11,9 +11,16 @@ A requirement is one thing that must be true of this server. It says where the
 demand came from and which test checks it. Where there is no test, it says
 ``untested``.
 
-A requirement has to stay true while everything around it changes. That makes it
-worth a file of its own, rather than a sentence in the change that established
-it. The change ends, and the demand does not.
+.. split::
+    :align: center
+
+    A requirement has to stay true while everything around it changes. That
+    makes it worth a file of its own, rather than a sentence in the change that
+    established it. The change ends, and the demand does not.
+
+    .. figure:: ../images/robot-with-a-scanner-and-two-ticks.webp
+        :alt: The robot has a scanner in its hand and a tick for each eye
+        :plain:
 
 Requirements are the base. What a change assumed and what would show it wrong is
 a decision. A requirement names the decisions it depends on in its own

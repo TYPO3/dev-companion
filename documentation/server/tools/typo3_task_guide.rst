@@ -189,12 +189,14 @@ Answers with
     # What typo3_hint_lookup answers for these paths, quoted whole here, except in a
     # review, a triage or a diagnosis, which quotes the first statements and counts
     # the rest in statementsLeft — the strongest few per group of paths, not
-    # everything it is true on them. The hint a recognized kind of work names first
-    # opens the list, fetched by id where the paths do not reach it. A hint that
-    # declares a different kind of repository from the paths given ranks below the
-    # ones that bind them. A rule taken from one of these belongs to that lookup. So
-    # a report that cites it names typo3_hint_lookup, and a caller who needs more of
-    # the subject calls it directly. omittedHints names what the brief left out.
+    # everything it is true on them. A brief that writes and got paths quotes a hint
+    # that a path, an intent or most words of the task reached, and names the others
+    # in omittedHints. The hint a recognized kind of work names first opens the
+    # list, fetched by id where the paths do not reach it. A hint that declares a
+    # different kind of repository from the paths given ranks below the ones that
+    # bind them. A rule taken from one of these belongs to that lookup. So a report
+    # that cites it names typo3_hint_lookup, and a caller who needs more of the
+    # subject calls it directly. omittedHints names what the brief left out.
     hints:
       - id: string
         title: string
@@ -253,9 +255,10 @@ Answers with
         category: string
         # The call this hint still needs, one per id.
         lookup: string
-        # Whether the call is due. False in a review, a triage or a diagnosis for a
-        # hint only words of the task reached, neither a path nor a confirmed
-        # intent. Call such a hint only where the checkout has its subject.
+        # Whether the call is due. False for a hint only words of the task reached,
+        # neither a path nor a confirmed intent. A brief that writes and got no
+        # paths marks every hint true. Call a false one only where the task or the
+        # checkout has its subject.
         owed: boolean
     # What the caller does with omittedHints, stated beside them: the lookup of each
     # entry. Empty where omittedHints is.
@@ -389,7 +392,7 @@ Called with:
 
         .. code-block:: text
 
-            Still due after this brief, and not quoted below: persistence-query-class. Each is the one typo3_hint_lookup call by id its entry names as lookup, and an id left out of a batch is still due. A subject named here and not below is one this brief did not reach.
+            Matched on words of the task alone, and not quoted below: persistence-query-class. Call one only where the task or the checkout has its subject. One you pass over needs no line in a report.
             - typo3_hint_lookup with id "persistence-query-class" — Which Class Contains a Database Query
 
             Task: Deprecate a public method
@@ -908,10 +911,10 @@ Called with:
                         "title": "Which Class Contains a Database Query",
                         "category": "PHP",
                         "lookup": "typo3_hint_lookup with id \"persistence-query-class\"",
-                        "owed": true
+                        "owed": false
                     }
                 ],
-                "omittedHintsOwed": "Still due after this brief, and not quoted below: persistence-query-class. Each is the one typo3_hint_lookup call by id its entry names as lookup, and an id left out of a batch is still due. A subject named here and not below is one this brief did not reach.",
+                "omittedHintsOwed": "Matched on words of the task alone, and not quoted below: persistence-query-class. Call one only where the task or the checkout has its subject. One you pass over needs no line in a report.",
                 "rules": [
                     {
                         "documentId": "core/contribution/commit-messages",

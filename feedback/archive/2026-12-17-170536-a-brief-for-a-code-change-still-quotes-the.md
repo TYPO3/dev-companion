@@ -1,7 +1,8 @@
 ---
 date: 2026-12-17T17:05:36+00:00
 category: idea
-status: open
+status: closed
+closed: 2026-12-18
 source: dev-companion-cloud#13
 source: dev-companion-cloud#65
 source: dev-companion-cloud#75

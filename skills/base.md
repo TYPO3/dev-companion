@@ -110,8 +110,9 @@ report.
    - **Empty:** the brief already has every hint this lookup returns for those
      paths. Its text then says "these are everything typo3_hint_lookup matches
      for these paths". The same query returns the same hints, so do not send it.
-   - **Not empty:** it lists the ids the brief left out. Fetch those by id
-     rather than repeat the query.
+   - **Not empty:** it lists the ids the brief left out. Fetch those with `owed`
+     true by id rather than repeat the query. Leave one with `owed` false out,
+     unless the task has its subject.
 
    The `hints` field is present in both cases and does not tell them apart.
 

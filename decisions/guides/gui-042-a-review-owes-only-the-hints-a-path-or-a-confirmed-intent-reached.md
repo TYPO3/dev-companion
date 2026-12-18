@@ -30,7 +30,8 @@ named on a line of its own, and nothing is owed for it.**
 
 - The maintainer asked for it on 2026-12-10.
 - `omittedHints` keeps every entry, and `owed` says which are due.
-- A brief that writes something keeps every omitted hint as due.
+- A brief that writes something keeps every omitted hint as due. `D-GUI-061`
+  limits that to a call without paths.
 
 ## Wrong if
 

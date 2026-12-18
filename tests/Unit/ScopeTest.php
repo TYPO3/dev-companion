@@ -165,9 +165,47 @@ final class ScopeTest extends TestCase
         // A brief that writes leaves the weak intent's items out too, and the
         // hints they name with them (`D-GUI-054`).
         self::assertNotContains('form-mail-layout', array_column($change->data['omittedHints'], 'id'));
-        foreach ($change->data['omittedHints'] as $hint) {
-            self::assertTrue($hint['owed'], $hint['id'] . ' is owed in a brief that writes something');
-        }
+    }
+
+    /**
+     * A feature for a backend module got the whole `browser-tests` hint,
+     * because that hint has "backend module" in its own `appliesTo`
+     * (`dev-companion-cloud#65`).
+     */
+    #[Decision('D-GUI-061')]
+    #[Test]
+    public function aBriefThatWritesNamesAHintAFewWordsReached(): void
+    {
+        $args = [
+            'task' => 'Add a backend module that lists the newsletter subscribers',
+            'changeType' => 'feature',
+            'repository' => 'extension',
+            'targetVersion' => '14.3',
+        ];
+        $brief = Registry::call('typo3_task_guide', [...$args, 'paths' => [
+            'packages/news/Classes/Controller/SubscriberController.php',
+            'packages/news/Configuration/Backend/Modules.php',
+        ]]);
+
+        self::assertContains('backend-modules', array_column($brief->data['hints'], 'id'));
+        $omitted = array_column($brief->data['omittedHints'], 'owed', 'id');
+        self::assertFalse($omitted['browser-tests'], 'named, and not due');
+        self::assertTrue($omitted['backend-client-server-boundary'], 'a path reached it');
+        self::assertStringContainsString('Matched on words of the task alone, and not quoted below: browser-tests', $brief->text);
+
+        // Most words of the task are enough without a path.
+        $title = Registry::call('typo3_task_guide', [
+            'task' => 'Fix the page title of the news detail view',
+            'changeType' => 'bugfix',
+            'repository' => 'extension',
+            'targetVersion' => '14.3',
+            'paths' => ['packages/news/Classes/Controller/NewsController.php'],
+        ]);
+        self::assertContains('record-page-title', array_column($title->data['hints'], 'id'));
+
+        // Without paths the words are all there is.
+        $words = Registry::call('typo3_task_guide', $args);
+        self::assertContains('browser-tests', array_column($words->data['hints'], 'id'));
     }
 
     /**

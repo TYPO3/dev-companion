@@ -51,3 +51,11 @@ tool, and nothing said so until this entry.
 - A recorded client validates a text block against the output schema. Then the
   SHOULD is a MUST for that client, and the handler adds the JSON block after
   the prose.
+
+## Since then
+
+`D-ANS-213` made a SHOULD the preferred form on 2026-12-18. The maintainer kept
+this departure on the same day, with that rule in view. The SHOULD stands there
+"for backwards compatibility", and the prose already gives a client that reads
+the text alone the whole answer. The JSON beside it would send each answer
+twice.

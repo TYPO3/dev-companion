@@ -290,6 +290,13 @@ final class TaskGuide extends ReadOnlyTool
     private const DIAGNOSIS = 'diagnosis';
 
     /**
+     * A question about TYPO3 that changes nothing, such as an overview of the
+     * breaking changes of a major. It got the patch workflow and five checks
+     * (`D-GUI-057`).
+     */
+    private const QUESTION = 'question';
+
+    /**
      * The intent that recognizes the caller's own act, the change they write,
      * and the one that ends every shape above where a brief contains it.
      *
@@ -481,7 +488,7 @@ final class TaskGuide extends ReadOnlyTool
                 'paths' => ['type' => 'array', 'items' => ['type' => 'string'], 'default' => [], 'description' => 'The files the task is about, as they are in the repository they belong to. Pass them where the work touches more than one place. The answer places each on its own, so a core path and an extension path in one call get two verdicts. An extension key counts as a path. A subsystem with no path to name belongs in task, because the answer reads every entry here as a file.'],
                 'repository' => ['type' => 'string', 'enum' => ['core', 'project', 'extension'], 'description' => 'The kind of repository the work is in: the TYPO3 core, the site repository around an installation, or a package. Pass it where the call names no path yet. A path and the repository this server started in decide before it. Without any of the three, the answer is the one for the core.'],
                 'targetVersion' => ['type' => 'string', 'description' => 'The TYPO3 version this task is for, for example "13.4" or "14". The answer leaves out conventions that are not true there, those the repository needs for another major it declares included. Defaults to every major this repository declares typo3/cms-core for, or to the installation this server started in where there is no declaration. Or pass the typo3/cms-core constraint of the package\'s composer.json as written, for example "^13.4 || ^14.3", to be answered for every major it admits.'],
-                'changeType' => ['type' => 'string', 'enum' => ['bugfix', 'feature', 'cleanup', 'test', 'documentation', 'deprecation', self::AUDIT, self::TRIAGE, self::OPERATIONS, self::DIAGNOSIS, 'unknown'], 'default' => 'unknown', 'description' => 'What kind of change the task is. Four of them write no file and get a brief of their own instead of the steps a patch needs. audit asks for what a review of a body of code needs. triage asks for what a decision on an open bug report needs. That is whether it still happens, what a previous attempt cost, and what a maintainer needs before it can move. operations asks for what a run of an installation needs. That is the boot of the environment a repository declares, the import of its data and the build of its assets. diagnosis asks for what the search for the cause of a reported defect needs, before anybody has agreed what to change. A review of a report against code, a review of a diff and the reason something is broken are three briefs and not one. A task that describes any of the four gets that shape without the type stated.'],
+                'changeType' => ['type' => 'string', 'enum' => ['bugfix', 'feature', 'cleanup', 'test', 'documentation', 'deprecation', self::AUDIT, self::TRIAGE, self::OPERATIONS, self::DIAGNOSIS, 'unknown'], 'default' => 'unknown', 'description' => 'What kind of change the task is. Four of them write no file and get a brief of their own instead of the steps a patch needs. audit asks for what a review of a body of code needs. triage asks for what a decision on an open bug report needs. That is whether it still happens, what a previous attempt cost, and what a maintainer needs before it can move. operations asks for what a run of an installation needs. That is the boot of the environment a repository declares, the import of its data and the build of its assets. diagnosis asks for what the search for the cause of a reported defect needs, before anybody has agreed what to change. A review of a report against code, a review of a diff and the reason something is broken are three briefs and not one. A task that describes any of the four gets that shape without the type stated. A question that changes nothing, such as a summary of what a version changed, gets a brief of its own from its words: no skill, no check, and the lookups that answer it.'],
             ],
             'required' => ['task'],
         ];
@@ -626,7 +633,11 @@ final class TaskGuide extends ReadOnlyTool
         // is a boot. The boot is what makes the cause readable, and the
         // diagnosis intent's own items arrive in that brief anyway.
         $diagnoses = $reading && !$operates && in_array(self::DIAGNOSIS, $confirmedIds, true);
-        $changesNothing = $reviews || $triages || $operates || $diagnoses;
+        // After the four, because each of them is work on a checkout and a
+        // question is not.
+        $questions = $reading && !$triages && !$reviews && !$operates && !$diagnoses
+            && in_array(self::QUESTION, $confirmedIds, true);
+        $changesNothing = $reviews || $triages || $operates || $diagnoses || $questions;
         // The three that judge code rather than boot it. Their hints are a map
         // of what to look at, not rules a change has to meet (`D-GUI-041`).
         $judges = $reviews || $triages || $diagnoses;
@@ -1024,8 +1035,9 @@ final class TaskGuide extends ReadOnlyTool
         // Every check this server knows is a runTests.sh invocation against a
         // script in the core repository. A scope outside the core and then a
         // list of four of them was the whole complaint. The flag said the
-        // answer knew, and the payload said it had not acted on it.
-        if ($outsideCore) {
+        // answer knew, and the payload said it had not acted on it. A question
+        // changes nothing to check (`D-GUI-057`).
+        if ($outsideCore || $questions) {
             $checks = [];
             $conditionalChecks = [];
             $testHints = [];
@@ -1036,8 +1048,8 @@ final class TaskGuide extends ReadOnlyTool
             ? 'None of the core\'s own apply here, so none is listed. Verify with what this repository provides — the '
                 . 'scripts in its composer.json, its package.json, and its CI configuration are where its own suites '
                 . 'are declared.'
-            : '';
-        if ($outsideCore) {
+            : ($questions ? 'A question changes nothing, so no check is due.' : '');
+        if ($outsideCore || $questions) {
             $lines[] = 'Checks: ' . $checksOwed;
         } else {
             $lines[] = 'Relevant TYPO3 core checks — the list to run, whatever this task turns out to be:';
@@ -1085,10 +1097,10 @@ final class TaskGuide extends ReadOnlyTool
         // checklist. The arms before it are each other's counterparts. A review
         // reports the gaps it left, a boot reports what it produced, a diagnosis
         // reports the read each half of its answer came from. None reports the
-        // others', which is why the shapes that write no file are four arms
+        // others', which is why the shapes that write no file are five arms
         // rather than one (D-GUI-008, D-SKL-065). Each arm states only what its
         // intent does not. This is the skeleton the intent's own items follow, and a
-        // match on that intent chooses the arm. The premise opens all three.
+        // match on that intent chooses the arm. The premise opens every arm.
         // R-GUI-008 is about every brief, and the review is the case behind it.
         // A session that never asks what the change does to the editor and the
         // visitor reads a report as an API question. It answers the wrong one.
@@ -1137,6 +1149,14 @@ final class TaskGuide extends ReadOnlyTool
                 'Report what the diagnosis did not reach: a reading that was not available, a half the evidence '
                     . 'does not settle. Silence there reads as the cause being established.',
             ];
+        } elseif ($questions) {
+            $checklist = [
+                self::PRODUCT_PREMISE,
+                'Answer from the lookups rather than from memory. A list of changes comes from typo3_changelog_lookup, '
+                    . 'and how a subsystem works comes from typo3_documentation_lookup.',
+                'Name the TYPO3 version each statement is true for, and the changelog entry or the page it comes from.',
+                'Change nothing and run no check. The answer is the text, and a step of a patch is not part of it.',
+            ];
         } else {
             $checklist = [
                 self::PRODUCT_PREMISE,
@@ -1168,8 +1188,9 @@ final class TaskGuide extends ReadOnlyTool
                 : $entry;
         }
         // An intent may have an item a change type has too, and the brief
-        // says it once (`D-KNW-185`).
-        foreach ($confirmed as $intent) {
+        // says it once (`D-KNW-185`). A question takes no item of an intent
+        // that writes (`D-GUI-057`).
+        foreach ($questions ? array_filter($confirmed, static fn(array $intent): bool => $intent['changesNothing']) : $confirmed as $intent) {
             foreach ($intent['checklist'] as $entry) {
                 if (!in_array($entry, $checklist, true)) {
                     $checklist[] = (string) $entry;
@@ -1239,7 +1260,7 @@ final class TaskGuide extends ReadOnlyTool
         }
 
         $nextTools = self::nextTools(
-            $intents,
+            $questions ? array_values(array_filter($intents, static fn(array $intent): bool => $intent['changesNothing'])) : $intents,
             $domains,
             array_column($hints['matchedHints'], 'id'),
             $target,
@@ -1248,6 +1269,13 @@ final class TaskGuide extends ReadOnlyTool
             $skills,
             $targets,
         );
+        // A question runs no suite (`D-GUI-057`).
+        if ($questions) {
+            $nextTools = array_values(array_filter(
+                $nextTools,
+                static fn(array $next): bool => $next['tool'] !== 'typo3_test_run_guide',
+            ));
+        }
         $lines[] = '';
         $lines[] = 'Next lookups for this task:';
         foreach ($nextTools as $suggestion) {

@@ -10190,4 +10190,36 @@ final class HintsTest extends TestCase
         self::assertSame('typo3-core-patch-checkout', $brief->data['skills'][0] ?? null);
         self::assertNotContains('patch-checkout', array_column(TaskIntents::detect('Fetch changes from the API and store them'), 'id'));
     }
+
+    /**
+     * An overview of a major's breaking changes got the patch skill and five
+     * checks (`dev-companion-cloud#255`).
+     */
+    #[Test]
+    #[Decision('D-GUI-057')]
+    public function aQuestionThatChangesNothingGetsTheLookupsThatAnswerIt(): void
+    {
+        $brief = Registry::call('typo3_task_guide', [
+            'task' => 'Summarize breaking changes introduced in TYPO3 v12 for upgrade from v11, informational only',
+            'repository' => 'core',
+            'targetVersion' => '12',
+        ]);
+
+        self::assertSame([], $brief->data['skills']);
+        self::assertSame([], $brief->data['checks']);
+        self::assertSame('typo3_changelog_lookup', $brief->data['nextTools'][0]['tool'] ?? null);
+        self::assertNotContains('typo3_commit_message_guide', array_column($brief->data['nextTools'], 'tool'));
+        self::assertSame(TaskGuide::PRODUCT_PREMISE, $brief->data['checklist'][0]);
+        foreach ($brief->data['checklist'] as $entry) {
+            self::assertStringNotContainsString('changelog file', $entry, 'a question got an item of a patch');
+        }
+
+        // A task that writes keeps its workflow, whatever it summarizes.
+        $patch = Registry::call('typo3_task_guide', [
+            'task' => 'Fix the summary of the breaking changes in the upgrade wizard, informational texts included',
+            'repository' => 'core',
+            'targetVersion' => '14',
+        ]);
+        self::assertNotSame([], $patch->data['skills']);
+    }
 }

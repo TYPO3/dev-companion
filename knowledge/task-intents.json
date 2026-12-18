@@ -791,6 +791,26 @@
     ]
   },
   {
+    "id": "question",
+    "title": "Answering a question about TYPO3",
+    "changesNothing": true,
+    "match": [
+      "informational",
+      "for information only",
+      "summarize",
+      "summarise",
+      "give an overview",
+      "give me an overview"
+    ],
+    "rulesQuery": "",
+    "checklist": [],
+    "checks": [],
+    "tools": [
+      "typo3_changelog_lookup with version and type (\"breaking\", \"deprecation\", \"feature\" or \"important\"), once per major the question names, for what a version changed",
+      "typo3_documentation_lookup, for how a subsystem works rather than what changed in it"
+    ]
+  },
+  {
     "id": "diagnosis",
     "title": "Finding the cause of a defect",
     "changesNothing": true,

@@ -946,6 +946,7 @@ final class KnowledgeTest extends TestCase
             'triage' => 'Triage an old open core bug report and say whether it still happens',
             'patch' => 'Write the patch this task needs',
             'audit' => 'Review this extension for TYPO3 conformance',
+            'question' => 'Give me an overview of what the last two majors brought, for information only',
             'diagnosis' => 'Find out what is causing the error one page answers with, and change nothing',
             'cleanup' => 'Clean up the repository and work off the findings',
             'patch-review' => 'Say what stops this pull request being merged',

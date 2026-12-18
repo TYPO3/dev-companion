@@ -73,7 +73,9 @@ Takes
     # reported defect needs, before anybody has agreed what to change. A review of a
     # report against code, a review of a diff and the reason something is broken are
     # three briefs and not one. A task that describes any of the four gets that
-    # shape without the type stated.
+    # shape without the type stated. A question that changes nothing, such as a
+    # summary of what a version changed, gets a brief of its own from its words: no
+    # skill, no check, and the lookups that answer it.
     changeType: string  # optional
 
 Answers with

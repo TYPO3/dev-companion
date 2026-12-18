@@ -81,6 +81,8 @@ Directly for an `LLL:` reference, and through a search for the file whose path
 derives it for a translation domain. The answer is the trans-unit the module
 title comes from, which is `mlang_tabs_tab` behind the one form and `title`
 behind the other. A domain below the version that resolves them names no file at
-all, and the check says so rather than searches. Nothing of the resolution half
-got built, so both **Wrong if** stand unread. What would settle the first is a
-session that reports a placement mistake the hints did not prevent.
+all, and the check says so rather than searches.
+
+The maintainer decided on 2026-12-18 not to build the resolution half for now.
+No session reported a placement mistake since the hints. A session that reports
+one opens the question again.

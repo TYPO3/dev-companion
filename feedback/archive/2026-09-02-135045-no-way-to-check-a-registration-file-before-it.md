@@ -1,7 +1,8 @@
 ---
 date: 2026-09-02T13:50:45+00:00
 category: tool-gap
-status: open
+status: closed
+closed: 2026-12-18
 model: claude-opus-5[1m]
 directory: /home/benji/projects/site-tierheim
 ---

@@ -6,17 +6,24 @@ The tool surface
 .. split::
     :align: center
 
-    Every tool this server offers, one page each. A page says the tool's name,
-    what it takes, the fields it answers with and what a call to it comes back
-    with. This is the list of them.
+    .. half::
+
+        Every tool this server offers, one page each. A page says the tool's
+        name, what it takes, the fields it answers with and what a call to it
+        comes back with. This is the list of them.
+
+        Every tool answers twice: the readable text, and the same answer as
+        ``structuredContent`` that matches the ``outputSchema`` the tool
+        declares. Matches come with their source, coverage and score, checks as
+        command strings, components, icons and labels as typed records, commit
+        diagnostics as ``level``/``code``/``message``. So composing several
+        tools does not mean parsing headings and code fences back out of prose.
+        All tools have the ``readOnlyHint`` annotation. Only
+        ``typo3_feedback_record`` writes anything, and then only a new file.
 
     .. figure:: ../../images/robot-picks-the-screwdriver.webp
         :alt: The robot at a workbench holds up a screwdriver
         :plain:
-
-Every tool answers twice: the readable text, and the same answer as ``structuredContent`` that matches the ``outputSchema`` the tool declares. Matches come with their source, coverage and score, checks as command strings, components, icons and labels as typed records, commit diagnostics as ``level``/``code``/``message``. So
-composing several tools does not mean parsing headings and code fences back out
-of prose. All tools have the ``readOnlyHint`` annotation. Only ``typo3_feedback_record`` writes anything, and then only a new file.
 
 Names are ``typo3_<subject>_<verb>``, with the verb from a fixed set. ``lookup`` finds and may find nothing, ``guide`` composes an answer for a task, ``list`` enumerates. ``scope`` states what a source covers, ``describe`` states what one thing you name is, ``record`` writes. So the name already says what shape the
 answer has.

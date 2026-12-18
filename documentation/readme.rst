@@ -50,18 +50,20 @@ in:
     cd /path/to/your/project
     /absolute/path/to/typo3-dev-companion/bin/typo3-dev-companion install --agent=claude
 
-``--agent=claude`` is for Claude Code.
-:ref:`The client table <installing-clients>` gives the value for every other
-client.
-
 .. split::
     :align: center
 
-    Then restart the client, and approve the server when the client asks. Ask
-    one question that a client cannot answer from memory: *Which icon identifier
-    is the right one for a delete button in the TYPO3 backend?* A call to
-    ``typo3_icon_lookup`` behind the answer shows that the server runs. Where no
-    call is behind it, :doc:`the four steps <usage/index>` say what to do.
+    .. half::
+
+        ``--agent=claude`` is for Claude Code. :ref:`The client table
+        <installing-clients>` gives the value for every other client.
+
+        Then restart the client, and approve the server when the client asks.
+        Ask one question that a client cannot answer from memory: *Which icon
+        identifier is the right one for a delete button in the TYPO3 backend?* A
+        call to ``typo3_icon_lookup`` behind the answer shows that the server
+        runs. Where no call is behind it, :doc:`the four steps <usage/index>`
+        say what to do.
 
     .. figure:: images/robot-waits-at-a-gate-with-a-guest.webp
         :alt: A guest waits at a closed gate, and the robot asks about it

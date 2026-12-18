@@ -7,24 +7,26 @@ This page covers what an entry in ``requirements/`` is, where its demand comes
 from, and what its three states mean. :doc:`writing-a-requirement` says where an
 entry goes and how to write it.
 
-A requirement is one thing that must be true of this server. It says where the
-demand came from and which test checks it. Where there is no test, it says
-``untested``.
-
 .. split::
     :align: center
 
-    A requirement has to stay true while everything around it changes. That
-    makes it worth a file of its own, rather than a sentence in the change that
-    established it. The change ends, and the demand does not.
+    .. half::
+
+        A requirement is one thing that must be true of this server. It says
+        where the demand came from and which test checks it. Where there is no
+        test, it says ``untested``.
+
+        A requirement has to stay true while everything around it changes. That
+        makes it worth a file of its own, rather than a sentence in the change
+        that established it. The change ends, and the demand does not.
+
+        Requirements are the base. What a change assumed and what would show it
+        wrong is a decision. A requirement names the decisions it depends on in
+        its own ``dependsOn:``, see :doc:`what a decision is <decisions>`.
 
     .. figure:: ../images/robot-with-a-scanner-and-two-ticks.webp
         :alt: The robot has a scanner in its hand and a tick for each eye
         :plain:
-
-Requirements are the base. What a change assumed and what would show it wrong is
-a decision. A requirement names the decisions it depends on in its own
-``dependsOn:``, see :doc:`what a decision is <decisions>`.
 
 A feedback is one route a demand arrives by, and the most common one. It is not
 the purpose of this directory. A reader reads an entry long after the question

@@ -22,18 +22,21 @@ ways:
 In every other project, the entry names the absolute path of this server, on the
 machine where ``install`` ran.
 
-The absolute path is right on one machine only. It is in a file that the client
-documents as shared and committed. ``install`` says so at the terminal. The rest
-of this section says why nothing better exists.
-
 .. split::
     :align: center
 
-    A relative path resolves against the working directory the client starts the
-    process in. The MCP specification does not define that directory. The stdio
-    transport says only "the client launches the MCP server as a subprocess". So
-    each client decides. A session read the table below on 2026-08-09, from the
-    same pages as :ref:`installing-finishing-in-the-client`.
+    .. half::
+
+        The absolute path is right on one machine only. It is in a file that the
+        client documents as shared and committed. ``install`` says so at the
+        terminal. The rest of this section says why nothing better exists.
+
+        A relative path resolves against the working directory the client starts
+        the process in. The MCP specification does not define that directory.
+        The stdio transport says only "the client launches the MCP server as a
+        subprocess". So each client decides. A session read the table below on
+        2026-08-09, from the same pages as
+        :ref:`installing-finishing-in-the-client`.
 
     .. figure:: ../images/robot-thinks-with-a-finger-at-its-head.webp
         :alt: The robot thinks, with a finger at its head

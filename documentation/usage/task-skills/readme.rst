@@ -3,24 +3,26 @@
 The installed task skills
 =========================
 
-This page covers the task skills that the install publishes beside the server
-configuration. It lists every published workflow, and each name opens the
-complete workflow.
-
 .. split::
     :align: center
 
-    A client chooses a skill by its description, loads it for the task, and
-    follows the order of steps it defines. The MCP tools supply the facts about
-    the project and TYPO3 that this order needs.
+    .. half::
+
+        This page covers the task skills that the install publishes beside the
+        server configuration. It lists every published workflow, and each name
+        opens the complete workflow.
+
+        A client chooses a skill by its description, loads it for the task, and
+        follows the order of steps it defines. The MCP tools supply the facts
+        about the project and TYPO3 that this order needs.
+
+        ``install`` writes this set, and ``update`` refreshes it. The path
+        depends on the client, and :doc:`../installing` lists it. The generic
+        install writes the set below ``.agents/skills``.
 
     .. figure:: ../../images/robot-brings-a-wrench-and-a-hammer.webp
         :alt: The robot wears a cap and has a wrench and a hammer in its hands
         :plain:
-
-``install`` writes this set, and ``update`` refreshes it. The path depends on
-the client, and :doc:`../installing` lists it. The generic install writes the
-set below ``.agents/skills``.
 
 Each installed directory also gets ``references/base.md``, the shared start of
 every workflow. So a copy of the source directory by hand does not give the same

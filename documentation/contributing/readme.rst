@@ -6,9 +6,21 @@ Contributing
 .. split::
     :align: center
 
-    This section covers work on the server itself. It names the commands that
-    keep this repository in order. It also says what must be true of the session
-    that does the work.
+    .. half::
+
+        This section covers work on the server itself. It names the commands
+        that keep this repository in order. It also says what must be true of
+        the session that does the work.
+
+        A skill follows rules of its own, and each rule names the test that
+        checks it. A skill is the one text from here that leaves the repository
+        and stays. It goes as a copy into somebody's project, and the next
+        release of this server does not correct it there.
+
+        :doc:`The records <../records/index>` say where the work comes from and
+        what stays for the next session. `AGENTS.md <../../AGENTS.md>`_ contains
+        the conventions every session works under, because a session reads it
+        before anything else.
 
     .. figure:: ../images/robot-tinkers-at-a-bench.webp
         :alt: The robot works on a board at a workbench
@@ -35,15 +47,6 @@ Contributing
     .. card:: :doc:`glossary`
 
         The name of everything here, one line each.
-
-
-A skill follows rules of its own, and each rule names the test that checks it. A
-skill is the one text from here that leaves the repository and stays. It goes as
-a copy into somebody's project, and the next release of this server does not
-correct it there.
-
-:doc:`The records <../records/index>` say where the work comes from and what
-stays for the next session. `AGENTS.md <../../AGENTS.md>`_ contains the conventions every session works under, because a session reads it before anything else.
 
 .. toctree::
     :hidden:

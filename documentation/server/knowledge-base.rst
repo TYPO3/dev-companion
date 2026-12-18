@@ -3,17 +3,20 @@
 The bundled knowledge
 =====================
 
-This page covers the knowledge the package ships in
-`knowledge/ <../../knowledge/>`_. It says what is there, how the server reads
-it, and how a writer words a statement in it.
-
 .. split::
     :align: center
 
-    The tools of the ``knowledge`` source and the resources answer from files in
-    the package. They need nothing else: no installation, no network, no
-    database. :doc:`asking the installation <asking-the-installation>` says what
-    the server reads from an installation instead, and why.
+    .. half::
+
+        This page covers the knowledge the package ships in `knowledge/
+        <../../knowledge/>`_. It says what is there, how the server reads it,
+        and how a writer words a statement in it.
+
+        The tools of the ``knowledge`` source and the resources answer from
+        files in the package. They need nothing else: no installation, no
+        network, no database. :doc:`asking the installation
+        <asking-the-installation>` says what the server reads from an
+        installation instead, and why.
 
     .. figure:: ../images/robot-sorts-books-into-a-shelf.webp
         :alt: The robot sorts books into a shelf

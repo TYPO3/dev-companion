@@ -316,6 +316,10 @@ Answers with
             # The path the rename or the copy took this file from, null on every
             # other action.
             movedFrom: string or null
+        # Where the call read the paths, the typo3_task_guide call with them, for a
+        # session that asked for its brief before it knew them. Empty where files
+        # and fileStat are null.
+        filesOwed: string  # optional
         # How many paths the current patch set touches and where they sit, whether
         # or not files lists them. It answers which system extensions a patch
         # touches without the list. Pass files="full" for the paths. Null where the

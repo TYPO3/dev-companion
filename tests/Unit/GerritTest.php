@@ -3446,4 +3446,28 @@ final class GerritTest extends TestCase
         self::assertSame([], GerritLookup::namedInMessages(['namedInMessages' => []]));
         self::assertSame([], GerritLookup::namedInMessages(['namedInMessages' => null]));
     }
+
+    /**
+     * A brief asked for before the paths were known had no hints, and the
+     * session never asked again once this answer named them
+     * (`dev-companion-cloud#242`).
+     */
+    #[Decision('D-GUI-059')]
+    #[Test]
+    public function aChangeReadByNameNamesTheTaskGuideCallWithItsPaths(): void
+    {
+        $few = GerritLookup::cutFiles(['files' => [['path' => 'typo3/sysext/core/Classes/A.php']]], 'none');
+        self::assertSame('', $few['filesOwed']);
+
+        $one = GerritLookup::cutFiles(['files' => [['path' => 'typo3/sysext/core/Classes/A.php']]], 'auto');
+        self::assertSame(sprintf(GerritLookup::FILES_OWED, '["typo3/sysext/core/Classes/A.php"]'), $one['filesOwed']);
+
+        // Where the list is cut, the areas stand in for the paths.
+        $files = [];
+        for ($at = 0; $at < 41; $at++) {
+            $files[] = ['path' => 'typo3/sysext/backend/Classes/P' . $at . '.php'];
+        }
+        $many = GerritLookup::cutFiles(['files' => $files], 'auto');
+        self::assertSame(sprintf(GerritLookup::FILES_OWED, '["typo3/sysext/backend"]'), $many['filesOwed']);
+    }
 }

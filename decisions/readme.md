@@ -1028,6 +1028,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-GUI-056`][D-GUI-056] — A fetch of a Gerrit change routes to the checkout skill · 2026-12-18
 - [`D-GUI-057`][D-GUI-057] — A question that changes nothing gets a brief of its own · 2026-12-18
 - [`D-GUI-058`][D-GUI-058] — A diagnosis says why no skill is responsible for it · 2026-12-18
+- [`D-GUI-059`][D-GUI-059] — A change read by name names the task guide call with its paths · 2026-12-18
 - [`D-GUI-050`][D-GUI-050] — A task that ships the content names the distribution skill · 2026-12-17
 - [`D-GUI-051`][D-GUI-051] — A brief for several declared majors names the rule for the one not installed · 2026-12-17
 - [`D-GUI-052`][D-GUI-052] — A brief says to check that the subject of the request exists · 2026-12-17
@@ -1086,6 +1087,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-GUI-056]: guides/gui-056-a-fetch-of-a-gerrit-change-routes-to-the-checkout-skill.md
 [D-GUI-057]: guides/gui-057-a-question-that-changes-nothing-gets-a-brief-of-its-own.md
 [D-GUI-058]: guides/gui-058-a-diagnosis-says-why-no-skill-is-responsible-for-it.md
+[D-GUI-059]: guides/gui-059-a-change-read-by-name-names-the-task-guide-call-with-its-paths.md
 [D-GUI-050]: guides/gui-050-a-task-that-ships-the-content-names-the-distribution-skill.md
 [D-GUI-051]: guides/gui-051-a-brief-for-several-declared-majors-names-the-rule-for-the-one-not-installed.md
 [D-GUI-052]: guides/gui-052-a-brief-says-to-check-that-the-subject-of-the-request-exists.md

@@ -255,6 +255,8 @@ final class GerritLookup extends ReadOnlyTool
                         'movedFrom' => Schema::nullable(['type' => 'string', 'description' => 'The path the rename or the copy took this file from, null on every other action.']),
                     ], ['path', 'action', 'insertions', 'deletions', 'binary', 'movedFrom']),
                 ]),
+                'filesOwed' => Schema::string('Where the call read the paths, the typo3_task_guide call with them, for a '
+                    . 'session that asked for its brief before it knew them. Empty where files and fileStat are null.'),
                 'fileStat' => Schema::nullable([
                     'type' => 'object',
                     'description' => 'How many paths the current patch set touches and where they sit, whether or '
@@ -1610,6 +1612,10 @@ final class GerritLookup extends ReadOnlyTool
      */
     private const FILES_LISTED_AT_MOST = 40;
 
+    /** The call a brief without paths sends a session back to (`D-GUI-059`). */
+    public const FILES_OWED = 'Where this change is your task, call typo3_task_guide again with paths %s before '
+        . 'the first edit: a brief without paths has no hints for them.';
+
     /**
      * The file list as far as the caller asked for it, and the stat beside it.
      *
@@ -1620,13 +1626,14 @@ final class GerritLookup extends ReadOnlyTool
      * @param array<string, mixed> $entry
      * @return array{
      *     files: list<array<string, mixed>>|null,
-     *     fileStat: array{count: int, areas: list<array{area: string, files: int}>}|null
+     *     fileStat: array{count: int, areas: list<array{area: string, files: int}>}|null,
+     *     filesOwed: string
      * }
      */
     public static function cutFiles(array $entry, string $want): array
     {
         if (!is_array($entry['files'] ?? null) || $want === 'none') {
-            return ['files' => null, 'fileStat' => null];
+            return ['files' => null, 'fileStat' => null, 'filesOwed' => ''];
         }
 
         $files = array_values($entry['files']);
@@ -1642,10 +1649,21 @@ final class GerritLookup extends ReadOnlyTool
             $areas[] = ['area' => (string) $area, 'files' => $count];
         }
         $listed = $want === 'full' || ($want !== 'stat' && count($files) <= self::FILES_LISTED_AT_MOST);
+        // A session asked for its brief before it knew the paths, and never
+        // asked again once this answer named them (`D-GUI-059`).
+        $paths = $files === [] ? [] : array_slice(
+            $listed ? array_column($files, 'path') : array_column($areas, 'area'),
+            0,
+            self::FILES_LISTED_AT_MOST,
+        );
 
         return [
             'files' => $listed ? $files : null,
             'fileStat' => ['count' => count($files), 'areas' => $areas],
+            'filesOwed' => $paths === [] ? '' : sprintf(
+                self::FILES_OWED,
+                json_encode($paths, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR),
+            ),
         ];
     }
 
@@ -1706,7 +1724,7 @@ final class GerritLookup extends ReadOnlyTool
         }
         $cut = self::cutFiles($entry, $want);
         if ($cut['files'] === null) {
-            return self::fileStat($cut['fileStat']);
+            return [...self::fileStat($cut['fileStat']), $cut['filesOwed']];
         }
 
         $lines = ['', sprintf('### Files (%d)', count($cut['files']))];
@@ -1722,6 +1740,7 @@ final class GerritLookup extends ReadOnlyTool
                 : sprintf('+%d -%d', $file['insertions'], $file['deletions']);
             $lines[] = '- ' . implode(' · ', $said);
         }
+        $lines[] = $cut['filesOwed'];
 
         return $lines;
     }

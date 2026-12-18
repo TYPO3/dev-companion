@@ -13,7 +13,7 @@ use TYPO3\DevCompanion\Server\ExcludedTools;
 /**
  * The task skills, for a session whose project has none installed.
  *
- * The typo3://skill resources serve the same files. Eighteen recorded sessions
+ * The skill:// resources serve the same files. Eighteen recorded sessions
  * read none of them, also where a brief named the URI, and all of them called
  * tools. So the same bytes come from a tool.
  */

@@ -2,7 +2,10 @@
 date: 2026-12-17T17:05:36+00:00
 category: idea
 status: open
+source: dev-companion-cloud#13
 source: dev-companion-cloud#65
+source: dev-companion-cloud#75
+source: dev-companion-cloud#82
 model: claude-fable-5-2
 tool: typo3_task_guide
 ---

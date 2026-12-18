@@ -8,6 +8,7 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Output\OutputInterface;
 use TYPO3\DevCompanion\Paths;
+use TYPO3\DevCompanion\Tool\TaskGuide;
 
 /**
  * The server with one half of what it says taken away, for a client to start
@@ -28,14 +29,14 @@ use TYPO3\DevCompanion\Paths;
 final class ToolProxy
 {
     /** What `--without` takes. Anything else is a typo the caller hears about. */
-    public const HALVES = ['structuredContent', 'outputSchema', 'guides'];
+    public const HALVES = ['structuredContent', 'outputSchema', 'guides', 'statements'];
 
     /**
      * @param list<string> $without
      */
     public function __invoke(
         OutputInterface $output,
-        #[Option('what to strip on the way back: structuredContent, outputSchema or guides')]
+        #[Option('what to strip on the way back: structuredContent, outputSchema, guides or statements')]
         array $without = [],
     ): int {
         $unknown = array_diff($without, self::HALVES);
@@ -143,6 +144,9 @@ final class ToolProxy
         if (in_array('guides', $without, true)) {
             self::withoutGuides($result);
         }
+        if (in_array('statements', $without, true)) {
+            self::withoutStatements($result);
+        }
         if (in_array('outputSchema', $without, true) && is_array($result->tools ?? null)) {
             foreach ($result->tools as $tool) {
                 if ($tool instanceof \stdClass) {
@@ -152,6 +156,28 @@ final class ToolProxy
         }
 
         return $message;
+    }
+
+    /**
+     * `typo3_task_guide` with the first statements of each hint, as a review
+     * brief has them, for the measure of `D-ANS-087`. It cuts the data half
+     * alone, the one Claude Code gives the model (`D-EVI-011`).
+     */
+    private static function withoutStatements(\stdClass $result): void
+    {
+        $answer = $result->structuredContent ?? null;
+        // `typo3_hint_lookup` returns the rest, so its answer stays whole.
+        if (!$answer instanceof \stdClass || !isset($answer->checklist) || !is_array($answer->hints ?? null)) {
+            return;
+        }
+        $kept = TaskGuide::STATEMENTS_PER_HINT_IN_A_REVIEW;
+        foreach ($answer->hints as $hint) {
+            $count = count($hint->hints);
+            if ($count > $kept + 1) {
+                $hint->hints = array_slice($hint->hints, 0, $kept);
+                $hint->statementsLeft = $count - $kept;
+            }
+        }
     }
 
     /**

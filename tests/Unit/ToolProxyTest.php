@@ -44,6 +44,24 @@ final class ToolProxyTest extends TestCase
     }
 
     /**
+     * A brief keeps the first statements of a hint and counts the rest. The
+     * lookup that returns the rest stays whole.
+     */
+    #[Test]
+    public function theLaterStatementsGoFromABriefAlone(): void
+    {
+        $hints = '"hints":[{"id":"long","hints":[1,2,3,4,5]},{"id":"short","hints":[1,2,3,4]}]';
+        $brief = '{"jsonrpc":"2.0","id":3,"result":{"structuredContent":{"checklist":[],' . $hints . '}}}';
+        $lookup = '{"jsonrpc":"2.0","id":4,"result":{"structuredContent":{' . $hints . '}}}';
+
+        $cut = json_decode(ToolProxy::rewritten($brief, ['statements']))->result->structuredContent->hints;
+        self::assertSame([1, 2, 3], $cut[0]->hints);
+        self::assertSame(2, $cut[0]->statementsLeft);
+        self::assertSame([1, 2, 3, 4], $cut[1]->hints);
+        self::assertSame(json_encode(json_decode($lookup)), trim(ToolProxy::rewritten($lookup, ['statements'])));
+    }
+
+    /**
      * The one half named goes and the other stays, whichever is named. A
      * measurement that took both when asked for one would read the same
      * answer under two labels.

@@ -1,7 +1,8 @@
 ---
 date: 2026-12-17T16:55:36+00:00
 category: idea
-status: open
+status: closed
+closed: 2026-12-18
 source: dev-companion-cloud#256
 source: dev-companion-cloud#257
 model: gpt-6.3-astra

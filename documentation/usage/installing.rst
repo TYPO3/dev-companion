@@ -138,7 +138,29 @@ Three points follow from the rules of the client:
 
 * **Codex needs the skill files.** In runs on 2026-10-27, a Codex session
   without them called no tool of this server at all. So for Codex, use
-  ``install``.
+  ``install``. :ref:`installing-codex-hosted` covers a server that does not run
+  on your machine.
+
+.. _installing-codex-hosted:
+
+Codex with a hosted server
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A hosted server offers its workflows as ``skill://`` resources and through
+``typo3_skill_lookup``. The skill selector of Codex lists skill files only. So
+the selector shows no workflow of a hosted server.
+
+* **To use a workflow without files,** name it in your request. For example:
+  "Load typo3-extension-testing with typo3_skill_lookup and follow it."
+
+* **To get the workflows into the selector,** run ``install --agent=codex`` in
+  the project. It writes the skills into ``.agents/skills``. It also writes an
+  entry for a local server into ``.codex/config.toml``. Keep only one of the two
+  entries, or Codex has every tool twice.
+
+* **To send the debrief,** paste its text. Codex does not offer the prompts of a
+  server. :doc:`../records/asking-for-a-debrief` has the text and says when to
+  send it.
 
 As a dependency
 ---------------

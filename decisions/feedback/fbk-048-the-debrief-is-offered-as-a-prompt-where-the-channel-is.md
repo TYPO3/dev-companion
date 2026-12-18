@@ -88,3 +88,11 @@ cannot tell that session from one that had nothing to report.
   version behind what the server offers.
 - The prompt ships and the corpus still arrives in the same hand-pasted batches,
   which would mean the surface was never the obstacle.
+
+## Since then
+
+`dev-companion-cloud#256` reports the second **Assumed** as false for Codex,
+which offers no prompt of a server. The feedback asks for the text as a resource
+or a lookup. The maintainer chose on 2026-12-18 to keep this decision, so the
+paste stays the way there. The install page now says so for Codex. It also says
+how the workflows of a hosted server reach the skill selector.

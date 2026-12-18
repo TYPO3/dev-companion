@@ -168,11 +168,7 @@ final class StdioServerTest extends TestCase
     #[Test]
     public function aClientOpeningWithServerDiscoverIsServedTheModernRevision(): void
     {
-        $meta = ['_meta' => [
-            'io.modelcontextprotocol/clientCapabilities' => new \stdClass(),
-            'io.modelcontextprotocol/clientInfo' => ['name' => 'phpunit', 'version' => '1'],
-            'io.modelcontextprotocol/protocolVersion' => self::MODERN_VERSION,
-        ]];
+        $meta = self::modernMeta();
         $responses = $this->call([
             (string) json_encode(['jsonrpc' => '2.0', 'method' => 'notifications/cancelled', 'params' => ['requestId' => 9]]),
             $this->request(1, 'server/discover', $meta),
@@ -211,11 +207,7 @@ final class StdioServerTest extends TestCase
     #[Test]
     public function aModernRequestAfterTheHandshakeIsRefused(): void
     {
-        $response = $this->session([$this->request(2, 'server/discover', ['_meta' => [
-            'io.modelcontextprotocol/clientCapabilities' => new \stdClass(),
-            'io.modelcontextprotocol/clientInfo' => ['name' => 'phpunit', 'version' => '1'],
-            'io.modelcontextprotocol/protocolVersion' => self::MODERN_VERSION,
-        ]])])[2];
+        $response = $this->session([$this->request(2, 'server/discover', self::modernMeta())])[2];
 
         self::assertSame(-32600, $response['error']['code']);
     }
@@ -915,12 +907,28 @@ final class StdioServerTest extends TestCase
         self::assertArrayHasKey('error', $response);
     }
 
+    /** The 2026-07-28 revision requires the code, and the caller needs the URI it asked for. */
     #[Test]
-    public function anUnknownResourceIsAnError(): void
+    public function anUnknownResourceIsAnsweredAsInvalidParamsWithItsUri(): void
     {
-        $response = $this->session([$this->request(2, 'resources/read', ['uri' => 'typo3://guides/nope'])])[2];
+        $uris = [
+            1 => 'typo3://guides/nope',
+            2 => 'skill://nope/SKILL.md',
+            3 => 'skill://nope/references/base.md',
+            4 => 'skill://typo3-extension-testing/references/nope.md',
+        ];
+        $requests = [];
+        foreach ($uris as $id => $uri) {
+            $requests[] = $this->request($id, 'resources/read', self::modernMeta() + ['uri' => $uri]);
+        }
+        $responses = $this->call($requests);
 
-        self::assertArrayHasKey('error', $response);
+        foreach ($uris as $id => $uri) {
+            $error = $responses[$id]['error'];
+            self::assertSame(Error::INVALID_PARAMS, $error['code'], $uri);
+            self::assertSame(['uri' => $uri], $error['data']);
+            self::assertStringContainsString($uri, $error['message']);
+        }
     }
 
     /**
@@ -1156,5 +1164,19 @@ final class StdioServerTest extends TestCase
         }
 
         return (string) json_encode($request);
+    }
+
+    /**
+     * What every request of the modern revision says about its client.
+     *
+     * @return array{_meta: array<string, mixed>}
+     */
+    private static function modernMeta(): array
+    {
+        return ['_meta' => [
+            'io.modelcontextprotocol/clientCapabilities' => new \stdClass(),
+            'io.modelcontextprotocol/clientInfo' => ['name' => 'phpunit', 'version' => '1'],
+            'io.modelcontextprotocol/protocolVersion' => self::MODERN_VERSION,
+        ]];
     }
 }

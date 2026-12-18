@@ -172,7 +172,7 @@ final class Skills
     /** One reference of a skill, named the way its body links to it. */
     public static function reference(string $id, string $reference): string
     {
-        if (!in_array($reference, self::references($id), true)) {
+        if (!in_array($id, Installer::skills(), true) || !in_array($reference, self::references($id), true)) {
             throw new ResourceNotFoundException(ResourceHandler::skillReferenceUri($id, $reference));
         }
 

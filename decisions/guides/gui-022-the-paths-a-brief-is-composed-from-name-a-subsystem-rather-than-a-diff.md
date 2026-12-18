@@ -112,6 +112,7 @@ Build/git-hooks/commit-msg and
 typo3/sysext/backend/Resources/Private/tsref.xml." The promise is
 [`R-ANS-036`](../../requirements/answers/ans-036-a-suite-list-names-the-paths-no-suite-covers.md).
 
-The second half stays open. On 2026-08-27 `bin/cli feedback:list` listed no
-second report of it. The `SITE-11` pairs of November say nothing about a
-mechanical sweep either, so `T-260825-d38d` keeps the change type.
+The maintainer declined the second half on 2026-12-18. `cleanup` already asks
+for a mechanical change, and the session behind the report reviewed a patch. So
+it chose `audit`, and a new type would not have reached it. A second report
+opens the question again, as **Wrong if** says.

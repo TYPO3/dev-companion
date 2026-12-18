@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace TYPO3\DevCompanion\Sdk;
 
 use Mcp\Server\Capability\Attribute\CompletionProvider;
+use Mcp\Server\Exception\RegistryException;
 use TYPO3\DevCompanion\Knowledge\CommitMessage;
 use TYPO3\DevCompanion\Paths;
 use TYPO3\DevCompanion\Tool\Registry;
@@ -36,6 +37,14 @@ final class Prompts
         string $workflow = 'core',
         string $issue = '',
     ): array {
+        // `Registry::call()` runs no schema, and the SDK checks one for a tool
+        // and none for a prompt. v0.9 answers this exception with -32603.
+        if (trim($summary) === '') {
+            throw RegistryException::invalidParams('Argument `summary` is empty. Say what the commit did.');
+        }
+        self::oneOf('keyword', $keyword, CommitMessage::PROJECT_KEYWORDS);
+        self::oneOf('workflow', $workflow, CommitMessage::WORKFLOWS);
+
         $arguments = [
             'summary' => $summary,
             'keyword' => $keyword,
@@ -46,6 +55,16 @@ final class Prompts
         }
 
         return ['user' => Registry::call('typo3_commit_message_guide', $arguments)->text];
+    }
+
+    /** @param array<int, string> $allowed */
+    private static function oneOf(string $argument, string $value, array $allowed): void
+    {
+        if (!in_array($value, $allowed, true)) {
+            throw RegistryException::invalidParams(
+                'Argument `' . $argument . '` takes one of: ' . implode(', ', $allowed) . '.',
+            );
+        }
     }
 
     /** @return array{user: string} */

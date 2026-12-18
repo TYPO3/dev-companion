@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace TYPO3\DevCompanion\Tests\Smoke;
 
+use Composer\InstalledVersions;
 use Mcp\Schema\JsonRpc\Error;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -452,6 +453,22 @@ final class StdioServerTest extends TestCase
             '[TASK] Explain the prompt primitive',
             $result['messages'][0]['content']['text']
         );
+    }
+
+    /** v0.9 of the SDK answers every failure of a prompt with -32603. */
+    #[Requirement('R-GUI-005')]
+    #[Test]
+    public function anInvalidPromptArgumentIsAnsweredAsInvalidParams(): void
+    {
+        $error = $this->session([$this->request(2, 'prompts/get', [
+            'name' => 'commit_message',
+            'arguments' => ['summary' => 'Explain the prompt primitive', 'workflow' => 'nope'],
+        ])])[2]['error'];
+
+        $expected = version_compare((string) InstalledVersions::getVersion('mcp/sdk'), '0.10', '<')
+            ? [Error::INTERNAL_ERROR, 'Error while handling prompt']
+            : [Error::INVALID_PARAMS, 'Argument `workflow` takes one of: core, project.'];
+        self::assertSame($expected, [$error['code'], $error['message']]);
     }
 
     /**

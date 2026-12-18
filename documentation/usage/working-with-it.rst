@@ -113,10 +113,11 @@ word, and Claude Code drops a surplus word. This command::
     /mcp__typo3-dev-companion__commit_message Rename the scope enum
 
 gives ``Rename`` as the summary, ``the`` as the keyword, ``scope`` as the
-workflow and ``enum`` as the issue. A summary with a space in it does not fit
-through that command. Ask your agent for the draft instead. Every task skill
-sends that request to ``typo3_commit_message_guide``, which takes the summary as
-one string.
+workflow and ``enum`` as the issue. The server refuses that call, because
+``the`` is no keyword. A summary with a space in it does not fit through that
+command. Ask your agent for the draft instead. Every task skill sends that
+request to ``typo3_commit_message_guide``, which takes the summary as one
+string.
 
 Some clients ask for each argument in a field of its own, Claude Desktop and the
 MCP Inspector among them. Those clients take the summary as it is.

@@ -18,6 +18,7 @@ final class LegacyNames
         'Mcp\Server\Capability\Attribute\CompletionProvider' => 'Mcp\Capability\Attribute\CompletionProvider',
         'Mcp\Server\Capability\Discovery\SchemaValidator' => 'Mcp\Capability\Discovery\SchemaValidator',
         'Mcp\Server\Capability\Registry\ResourceTemplateReference' => 'Mcp\Capability\Registry\ResourceTemplateReference',
+        'Mcp\Server\Exception\RegistryException' => 'Mcp\Exception\RegistryException',
         'Mcp\Server\Exception\ResourceNotFoundException' => 'Mcp\Exception\ResourceNotFoundException',
         'Mcp\Server\Extension\ServerExtensionInterface' => 'Mcp\Schema\Extension\ExtensionInterface',
         'Mcp\Server\Server' => 'Mcp\Server',

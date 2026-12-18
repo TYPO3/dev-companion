@@ -10170,4 +10170,24 @@ final class HintsTest extends TestCase
             $brief->text,
         );
     }
+
+    /**
+     * A fetch of a change to run its tests got the patch workflow alone
+     * (`dev-companion-cloud#220`).
+     */
+    #[Test]
+    #[Decision('D-GUI-056')]
+    public function aTaskThatFetchesAGerritChangeLoadsTheCheckoutSkillFirst(): void
+    {
+        $brief = Registry::call('typo3_task_guide', [
+            'task' => 'Fetch Gerrit change 97304 and put it on current main to run tests',
+            'repository' => 'core',
+            'changeType' => 'test',
+            'targetVersion' => '15.0',
+            'paths' => ['typo3/sysext/backend', 'typo3/sysext/core'],
+        ]);
+
+        self::assertSame('typo3-core-patch-checkout', $brief->data['skills'][0] ?? null);
+        self::assertNotContains('patch-checkout', array_column(TaskIntents::detect('Fetch changes from the API and store them'), 'id'));
+    }
 }

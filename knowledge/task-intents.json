@@ -549,7 +549,9 @@
       "pick up the change",
       "pick up the patch",
       "continue the change",
-      "continue the patch"
+      "continue the patch",
+      "fetch gerrit change",
+      "fetch the gerrit change"
     ],
     "matchWeak": [
       "review.typo3.org",

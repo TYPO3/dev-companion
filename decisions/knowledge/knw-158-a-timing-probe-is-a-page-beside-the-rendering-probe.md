@@ -22,7 +22,7 @@ rest.
 ## Evidence
 
 - **The report.**
-  [`feedback/2026-09-15-073817`](../../feedback/2026-09-15-073817-a-comparison-of-alternative-changes-and-a.md),
+  [`feedback/2026-09-15-073817`](../../feedback/archive/2026-09-15-073817-a-comparison-of-alternative-changes-and-a.md),
   `/home/benji/projects/typo3-cms`, `claude-opus-5`. It names the page it
   wanted, the warm-up, the per-call division and the three caveats.
 - **Searched on 2026-09-15.** `typo3_rule_lookup` with "we also have to address

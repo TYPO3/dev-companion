@@ -19,7 +19,7 @@ them was a number in free text.
 ## Evidence
 
 - **The report.**
-  [`feedback/2026-09-15-073817`](../../feedback/2026-09-15-073817-a-comparison-of-alternative-changes-and-a.md),
+  [`feedback/2026-09-15-073817`](../../feedback/archive/2026-09-15-073817-a-comparison-of-alternative-changes-and-a.md),
   `/home/benji/projects/typo3-cms`, `claude-opus-5`. Three lookups, one per
   change, and a fetch of two refs for the diff.
 - **Read on `review.typo3.org` on 2026-09-15.** Changes 95814, 95817 and 95818
@@ -71,3 +71,8 @@ Built the same day, in the session that judged it. The read of the review log
 found the two alternatives by one URL with a patch set after it and by bare
 digits. The resolve query left the Forge issue and the build number out.
 `namedInMessages` is the field, and the text half prints it under the chain.
+
+The maintainer declined `against` on 2026-12-18. No feedback asked for the
+comparison again in three months, and the one session that did called its fetch
+the right cost. A review needs the checkout anyway. A second report of the same
+comparison opens the question again, as **Wrong if** says.

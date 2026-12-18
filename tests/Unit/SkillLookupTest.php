@@ -142,6 +142,28 @@ final class SkillLookupTest extends TestCase
     }
 
     /**
+     * An audit read the skill, its checklist and its report skeleton in
+     * three calls (`dev-companion-cloud#98`).
+     */
+    #[Decision('D-SKL-142')]
+    #[Test]
+    public function anAuditReadsBothReferencesInOneCall(): void
+    {
+        $files = ['references/checklist.md', 'references/report.md'];
+        $both = Registry::call('typo3_skill_lookup', ['id' => 'typo3-extension-health', 'files' => $files])->data;
+
+        self::assertSame(implode(', ', $files), $both['file']);
+        foreach ($files as $file) {
+            self::assertStringContainsString('# ' . $file . "\n\n" . Skills::reference('typo3-extension-health', $file), $both['body']);
+        }
+        self::assertSame('', $both['base']);
+
+        $missed = Registry::call('typo3_skill_lookup', ['id' => 'typo3-extension-health', 'files' => ['references/none.md']]);
+        self::assertSame('', $missed->data['body']);
+        self::assertStringContainsString('names no file references/none.md', $missed->text);
+    }
+
+    /**
      * A console command stands beside the file, guarded by whether the console
      * lists it rather than by a version (`dev-companion-cloud#81`).
      */

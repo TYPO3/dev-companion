@@ -8,6 +8,7 @@ See [the decisions readme](../readme.md) for how an entry is written and when
 one is added.
 
 - [`D-SKL-141`][D-SKL-141] — A skill answer opens on the calls due after the first edit · 2026-12-18
+- [`D-SKL-142`][D-SKL-142] — An audit reads both references in one call · 2026-12-18
 - [`D-SKL-128`][D-SKL-128] — A change inside a chain has a section of its own · 2026-12-17
 - [`D-SKL-129`][D-SKL-129] — The sweep reaches a deprecation from the major before · 2026-12-17
 - [`D-SKL-130`][D-SKL-130] — A review-only audit reads no work half · 2026-12-17
@@ -142,6 +143,7 @@ one is added.
 - [`D-SKL-001`][D-SKL-001] — The order a task starts in is one file · 2026-08-01
 
 [D-SKL-141]: skl-141-a-skill-answer-opens-on-the-calls-due-after-the-first-edit.md
+[D-SKL-142]: skl-142-an-audit-reads-both-references-in-one-call.md
 [D-SKL-128]: skl-128-a-change-inside-a-chain-has-a-section-of-its-own.md
 [D-SKL-129]: skl-129-the-sweep-reaches-a-deprecation-from-the-major-before.md
 [D-SKL-130]: skl-130-a-review-only-audit-reads-no-work-half.md

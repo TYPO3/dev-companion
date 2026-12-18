@@ -53,7 +53,7 @@ final class SkillLookup extends ReadOnlyTool
 
     public static function description(): string
     {
-        return 'Return a task skill: the workflow an agent follows for one kind of TYPO3 work, with the order of the steps and the call that answers each fact. Call it with the id typo3_task_guide names in skills, before you read the checkout further, where your project has no copy of that skill installed. The answer has the skill and the order every task starts in, so one call is the whole workflow. Call it with no id for the list of skills and what each is for. Pass reference for one of the files a skill names. typo3_task_guide is the call that decides which skill a task belongs to, and it gives the checks and hints of that one task.';
+        return 'Return a task skill: the workflow an agent follows for one kind of TYPO3 work, with the order of the steps and the call that answers each fact. Call it with the id typo3_task_guide names in skills, before you read the checkout further, where your project has no copy of that skill installed. The answer has the skill and the order every task starts in, so one call is the whole workflow. Call it with no id for the list of skills and what each is for. Pass reference for one of the files a skill names, or files for several in one answer. typo3_task_guide is the call that decides which skill a task belongs to, and it gives the checks and hints of that one task.';
     }
 
     public static function inputSchema(): array
@@ -64,6 +64,7 @@ final class SkillLookup extends ReadOnlyTool
                 'id' => ['type' => 'string', 'description' => 'The id of one skill, for example typo3-extension-testing. The typo3- prefix is optional. Leave it out for the list of every skill.'],
                 'base' => ['type' => 'boolean', 'default' => true, 'description' => 'false leaves references/base.md out. It is the same file in every skill, so pass false for every skill after the first in a session.'],
                 'reference' => ['type' => 'string', 'description' => 'One file the skill names, for example references/audit-contract.md, in place of the skill itself. The answer for a skill lists the ones it has.'],
+                'files' => ['type' => 'array', 'items' => ['type' => 'string', 'minLength' => 1], 'minItems' => 1, 'description' => 'Several files the skill names, in place of the skill itself, in one answer and in this order. An audit reads references/checklist.md and references/report.md of typo3-extension-health this way. Not with reference.'],
             ],
         ];
     }
@@ -74,8 +75,8 @@ final class SkillLookup extends ReadOnlyTool
             'first' => Schema::string('What to read before body where this server reads no project: what replaces the calls a step names and this server does not offer. Empty where it offers them.'),
             'order' => Schema::string('The short order of every task from references/base.md, the calls due after the first edit among them. With SKILL.md, empty otherwise.'),
             'id' => Schema::nullableString('The skill the answer is for. Null where the call named none, or one this server does not publish.'),
-            'file' => Schema::nullableString('The file in body, as the skill names it: SKILL.md or a reference. Null where the answer is the list.'),
-            'body' => Schema::string('The file, whole. Empty where the answer is the list.'),
+            'file' => Schema::nullableString('The file in body, as the skill names it: SKILL.md or a reference. Where files named several, they in their order, separated by commas. Null where the answer is the list.'),
+            'body' => Schema::string('The file, whole. Where files named several, each whole under a heading with its path. Empty where the answer is the list.'),
             'base' => Schema::string('references/base.md, the order every task starts in, which every skill sends its reader to first. Here with SKILL.md, empty otherwise and where base was false.'),
             'references' => Schema::listOf(Schema::string(), 'The other files this skill names, each one a value for reference.'),
             'skills' => Schema::listOf(Schema::object([
@@ -115,9 +116,18 @@ final class SkillLookup extends ReadOnlyTool
         }
 
         $references = array_values(array_diff(Skills::references($id), [Skills::BASE]));
-        $reference = trim((string) ($args['reference'] ?? ''));
-        if ($reference !== '' && $reference !== Skills::BASE && !in_array($reference, $references, true)) {
-            return ToolResult::create(sprintf('%s names no file %s.', $id, $reference), [
+        // Several references in one call: an audit read the skill, its
+        // checklist and its report skeleton in three (`D-SKL-142`).
+        $wanted = is_array($args['files'] ?? null)
+            ? array_values(array_filter(array_map(static fn(mixed $file): string => trim(is_string($file) ? $file : ''), $args['files'])))
+            : [];
+        $reference = $wanted === [] ? trim((string) ($args['reference'] ?? '')) : implode(', ', $wanted);
+        $unknown = array_values(array_filter(
+            $wanted === [] ? array_filter([$reference]) : $wanted,
+            static fn(string $file): bool => $file !== Skills::BASE && !in_array($file, $references, true),
+        ));
+        if ($unknown !== []) {
+            return ToolResult::create(sprintf('%s names no file %s.', $id, implode(', ', $unknown)), [
                 'first' => '',
                 'order' => '',
                 'id' => $id,
@@ -129,7 +139,14 @@ final class SkillLookup extends ReadOnlyTool
             ], ['Pass one of references, or leave reference out for the skill itself.']);
         }
 
-        $body = Coverage::inPlaceOfAbsentTools($reference === '' ? Skills::read($id) : Skills::reference($id, $reference));
+        $body = Coverage::inPlaceOfAbsentTools(match (true) {
+            $reference === '' => Skills::read($id),
+            count($wanted) > 1 => implode("\n\n---\n\n", array_map(
+                static fn(string $file): string => '# ' . $file . "\n\n" . Skills::reference($id, $file),
+                $wanted,
+            )),
+            default => Skills::reference($id, $wanted[0] ?? $reference),
+        });
         $base = $reference === '' && ($args['base'] ?? true) !== false
             ? Coverage::inPlaceOfAbsentTools(Skills::reference($id, Skills::BASE))
             : '';

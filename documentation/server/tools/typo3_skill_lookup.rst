@@ -11,9 +11,9 @@ the id typo3_task_guide names in skills, before you read the checkout further,
 where your project has no copy of that skill installed. The answer has the skill
 and the order every task starts in, so one call is the whole workflow. Call it
 with no id for the list of skills and what each is for. Pass reference for one
-of the files a skill names. typo3_task_guide is the call that decides which
-skill a task belongs to, and it gives the checks and hints of that one task.
-Answers from: knowledge.
+of the files a skill names, or files for several in one answer. typo3_task_guide
+is the call that decides which skill a task belongs to, and it gives the checks
+and hints of that one task. Answers from: knowledge.
 
 .. facts::
 
@@ -37,6 +37,10 @@ Takes
     # One file the skill names, for example references/audit-contract.md, in place
     # of the skill itself. The answer for a skill lists the ones it has.
     reference: string  # optional
+    # Several files the skill names, in place of the skill itself, in one answer and
+    # in this order. An audit reads references/checklist.md and references/report.md
+    # of typo3-extension-health this way. Not with reference.
+    files: [string]  # optional
     # Accepted so that one targetVersion can go on every call, as the instructions
     # say. This tool answers the same for every TYPO3 version.
     targetVersion: string  # optional
@@ -55,10 +59,12 @@ Answers with
     # The skill the answer is for. Null where the call named none, or one this
     # server does not publish.
     id: string or null
-    # The file in body, as the skill names it: SKILL.md or a reference. Null where
-    # the answer is the list.
+    # The file in body, as the skill names it: SKILL.md or a reference. Where files
+    # named several, they in their order, separated by commas. Null where the answer
+    # is the list.
     file: string or null
-    # The file, whole. Empty where the answer is the list.
+    # The file, whole. Where files named several, each whole under a heading with
+    # its path. Empty where the answer is the list.
     body: string
     # references/base.md, the order every task starts in, which every skill sends
     # its reader to first. Here with SKILL.md, empty otherwise and where base was

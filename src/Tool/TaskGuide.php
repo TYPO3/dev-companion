@@ -142,6 +142,18 @@ final class TaskGuide extends ReadOnlyTool
      * no resource (`D-DIS-034`). What the skill is worth is the order it
      * gives, and a brief is one call inside that order.
      */
+    /**
+     * Why a diagnosis names no skill, said where the skill would stand. A
+     * session read an empty list as "no workflow applies" while its own
+     * installation was stopped (`D-GUI-058`).
+     */
+    public const SKILLS_NONE_FOR_A_DIAGNOSIS = 'No skill is responsible for a diagnosis: the fix is the next task, and the brief for '
+        . 'it names one.';
+
+    /** The second half of the sentence above, outside the core. */
+    public const SKILLS_INSTALLATION_FOR_A_DIAGNOSIS = 'Where no running installation shows the symptom, '
+        . 'typo3-development-installation brings one up first.';
+
     public const SKILLS_OWNING = 'Owned by: %s. Load it now, before the next step: from your skill list, where '
         . 'its name may carry the server name as a prefix, or else call typo3_skill_lookup with that id, or read '
         . '%s. The skill gives the working order for this kind of work, and this brief is one call inside it.';
@@ -513,7 +525,7 @@ final class TaskGuide extends ReadOnlyTool
             ], ['id', 'title', 'confidence', 'condition']), 'The kinds of core work recognized in the task text.'),
             'staleSkills' => Schema::listOf(Schema::string(), 'Which of the skills above this project contains an older copy of, read from what stands published there against what this server writes now. Empty where every named copy is current, where this server never installed into this project, and where skills names none. So it is a subset of skills and never a statement that one is missing. What to do about it is one command, typo3-dev-companion update, and what it costs is a change to the caller\'s own checkout.'),
             'skills' => Schema::listOf(Schema::string(), 'The task skills that cover the recognized work, named so that a caller who reached this server without one can load it. This server cannot see whether your project contains a copy, so skillsOwed names the skill:// resource it serves each one at as well. A review, a triage, a boot and a diagnosis name only the workflows that change nothing either. intents still recognizes the kind of change under review, and the workflow that writes one is not the one you are in. Empty means no published skill covers what the brief recognized, which is not a statement that the work has no workflow.'),
-            'skillsOwed' => Schema::string('What the caller does with skills, stated beside them: load them, and in which order. Empty where skills is.'),
+            'skillsOwed' => Schema::string('What the caller does with skills, stated beside them: load them, and in which order. Empty where skills is, except in a diagnosis, where it says why no skill is responsible for the work.'),
             'staleSkillsOwed' => Schema::string('What the caller does with staleSkills, stated beside them: the command that updates them, or which copy a report names. Empty where staleSkills is.'),
             'guides' => Schema::listOf(Schema::guideReference(), 'The whole procedures that write this work up or that it needs. They are the corpus typo3_project_describe lists at orientation and this server serves as typo3://guides resources. Needs is the second half and the one a task text never asks for. A change that ends in a backend UI needs the browser check whether or not it says so. Named rather than quoted: a brief is one call inside a procedure, and the page is one typo3_rule_lookup call by documentId. Empty means no page here writes up what the brief recognized. It does not say that none of them is worth a read; the whole list is in that orientation call.'),
             'surfaces' => Schema::listOf(Schema::object([
@@ -935,7 +947,12 @@ final class TaskGuide extends ReadOnlyTool
             implode(', ', $stale),
             count($stale) === 1 ? 'it' : 'them',
         );
-        if ($skills !== []) {
+        if ($skills === [] && $diagnoses) {
+            $skillsOwed = self::SKILLS_NONE_FOR_A_DIAGNOSIS . ($coreWork && !$outsideCore
+                ? ''
+                : ' ' . self::SKILLS_INSTALLATION_FOR_A_DIAGNOSIS);
+        }
+        if ($skillsOwed !== '') {
             $lines[] = $skillsOwed;
         }
         if ($stale !== []) {
@@ -1138,6 +1155,11 @@ final class TaskGuide extends ReadOnlyTool
         } elseif ($diagnoses) {
             $checklist = [
                 self::PRODUCT_PREMISE,
+                // A session searched a log for a request nobody had named
+                // (`D-GUI-058`).
+                'Establish which request fails before anything else: the URL, whether the visitor or the editor was '
+                    . 'logged in, and what the response showed. Where the failing installation is not one you can '
+                    . 'read, ask its owner for those three and for the log entry of that moment.',
                 'Establish what this installation is before opening a file: the TYPO3 and PHP it runs, which '
                     . 'extensions are active in it, and which of them are this project\'s own. Whether a cause '
                     . 'is even reachable is a property of those three.',

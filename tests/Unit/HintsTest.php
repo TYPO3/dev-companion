@@ -10222,4 +10222,25 @@ final class HintsTest extends TestCase
         ]);
         self::assertNotSame([], $patch->data['skills']);
     }
+
+    /**
+     * A diagnosis read an empty skill list as "no workflow applies" and
+     * searched a log for a request nobody had named (`dev-companion-cloud#76`).
+     */
+    #[Test]
+    #[Decision('D-GUI-058')]
+    public function aDiagnosisSaysWhyNoSkillIsResponsibleAndStartsAtTheFailingRequest(): void
+    {
+        $args = ['task' => 'One page answers with an error, find the cause, change nothing', 'changeType' => 'diagnosis'];
+        $project = Registry::call('typo3_task_guide', [...$args, 'repository' => 'project', 'targetVersion' => '14.3'])->data;
+        $core = Registry::call('typo3_task_guide', [...$args, 'repository' => 'core', 'targetVersion' => '15.0'])->data;
+
+        self::assertSame([], $project['skills']);
+        self::assertSame(
+            TaskGuide::SKILLS_NONE_FOR_A_DIAGNOSIS . ' ' . TaskGuide::SKILLS_INSTALLATION_FOR_A_DIAGNOSIS,
+            $project['skillsOwed'],
+        );
+        self::assertSame(TaskGuide::SKILLS_NONE_FOR_A_DIAGNOSIS, $core['skillsOwed']);
+        self::assertStringStartsWith('Establish which request fails before anything else', $project['checklist'][1]);
+    }
 }

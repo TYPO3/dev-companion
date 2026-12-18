@@ -143,7 +143,8 @@ Answers with
     # which is not a statement that the work has no workflow.
     skills: [string]
     # What the caller does with skills, stated beside them: load them, and in which
-    # order. Empty where skills is.
+    # order. Empty where skills is, except in a diagnosis, where it says why no
+    # skill is responsible for the work.
     skillsOwed: string
     # What the caller does with staleSkills, stated beside them: the command that
     # updates them, or which copy a report names. Empty where staleSkills is.

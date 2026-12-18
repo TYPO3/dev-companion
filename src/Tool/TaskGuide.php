@@ -155,8 +155,7 @@ final class TaskGuide extends ReadOnlyTool
         . 'typo3-development-installation brings one up first.';
 
     public const SKILLS_OWNING = 'Owned by: %s. Load it now, before the next step: from your skill list, where '
-        . 'its name may carry the server name as a prefix, or else call typo3_skill_lookup with that id, or read '
-        . '%s. The skill gives the working order for this kind of work, and this brief is one call inside it.';
+        . 'its name may carry the server name as a prefix, %sor read %s. The skill gives the working order for this kind of work, and this brief is one call inside it.';
 
     /**
      * The same line where the task reads something and then changes it
@@ -168,7 +167,7 @@ final class TaskGuide extends ReadOnlyTool
      */
     public const SKILLS_IN_ORDER = 'Owned by: %s — in that order, because this task establishes what is there '
         . 'before it changes it. Load each now, before the next step: from your skill list, where its name may '
-        . 'carry the server name as a prefix, or else call typo3_skill_lookup with each id, or read %s. '
+        . 'carry the server name as a prefix, %sor read %s. '
         . 'Each gives the working order for its part, and this brief is one call inside the first.';
 
     /**
@@ -328,8 +327,8 @@ final class TaskGuide extends ReadOnlyTool
     ];
 
     /** The first next call where the brief names a skill (`D-GUI-044`). */
-    private const SKILL_FIRST = 'typo3_skill_lookup with id "%s", before anything else below, unless this project '
-        . 'has the skill installed — it gives the working order for this task, and this brief is one call inside it';
+    private const SKILL_FIRST = 'typo3_skill_lookup with id "%s", before anything else below, unless your skill list '
+        . 'has it — it gives the working order for this task, and this brief is one call inside it';
 
     /** The condition of a build intent a review demoted. */
     private const BUILD_IN_A_REVIEW = 'Only where the review turns into building this. Here the word names a '
@@ -930,16 +929,21 @@ final class TaskGuide extends ReadOnlyTool
         // workflow is in it for the whole answer, and the line is worth nothing
         // once the read has started.
         $stale = Installer::behind(Instance::startedFrom() ?? '', $skills);
+        $inOrder = $spansBoth && count($skills) > 1;
+        $lookup = self::skillsInstalled() ? '' : ($inOrder
+            ? 'or else call typo3_skill_lookup with each id, '
+            : 'or else call typo3_skill_lookup with that id, ');
         $skillsOwed = $skills === [] ? '' : sprintf(
-            $spansBoth && count($skills) > 1 ? self::SKILLS_IN_ORDER : self::SKILLS_OWNING,
+            $inOrder ? self::SKILLS_IN_ORDER : self::SKILLS_OWNING,
             implode(', ', $skills),
+            $lookup,
             implode(' and ', array_map(
                 static fn(string $skill): string => ResourceHandler::SKILL_PREFIX . $skill . '/SKILL.md',
                 $skills,
             )),
         );
         // Each answer has base.md whole, and it is longer than most skills.
-        if (count($skills) > 1 && ExcludedTools::offers(SkillLookup::name())) {
+        if ($lookup !== '' && count($skills) > 1 && ExcludedTools::offers(SkillLookup::name())) {
             $skillsOwed .= ' Pass base=false to typo3_skill_lookup for each skill after the first: the first answer has base.md.';
         }
         $staleSkillsOwed = $stale === [] ? '' : sprintf(
@@ -1577,6 +1581,14 @@ final class TaskGuide extends ReadOnlyTool
         return $entries;
     }
 
+    /** Whether `install` put the task skills into the project the server started in. */
+    private static function skillsInstalled(): bool
+    {
+        $project = Instance::startedFrom();
+
+        return $project !== null && !Installer::absent($project);
+    }
+
     /**
      * Routes to the specialised tools, so an agent that starts here learns that
      * they exist instead of writes markup or label keys from memory.
@@ -1601,7 +1613,9 @@ final class TaskGuide extends ReadOnlyTool
         // The skill first, where the brief names one. A session on a core
         // patch read a brief that named typo3-core-patch-development, followed
         // this list from its top, and never loaded the skill (`D-GUI-044`).
-        $candidates = $skills === [] ? [] : [sprintf(
+        // Where the project has the skills installed, the skill list has them
+        // and the tool is a call too many (`D-GUI-060`).
+        $candidates = $skills === [] || self::skillsInstalled() ? [] : [sprintf(
             self::SKILL_FIRST,
             implode('", then "', $skills),
         )];

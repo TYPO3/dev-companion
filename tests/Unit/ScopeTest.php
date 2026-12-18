@@ -77,6 +77,37 @@ final class ScopeTest extends TestCase
         self::assertStringContainsString('"typo3-core-patch-development", then "typo3-core-patch-review"', $brief['nextTools'][0]['when']);
     }
 
+    #[Decision('D-GUI-060')]
+    #[Test]
+    public function aProjectWithTheSkillsInstalledIsNotSentToTheSkillTool(): void
+    {
+        $project = sys_get_temp_dir() . '/typo3-dev-companion-installed-' . bin2hex(random_bytes(4));
+        mkdir($project . '/.typo3-dev-companion', 0777, true);
+        file_put_contents($project . '/.typo3-dev-companion/state.json', (string) json_encode([
+            'skills' => ['typo3-extension-testing'],
+            'agents' => ['claude'],
+        ]));
+        $args = ['task' => 'Add functional tests for the importer', 'changeType' => 'test', 'repository' => 'extension'];
+
+        try {
+            Instance::discoverFrom($project);
+            $installed = Registry::call('typo3_task_guide', $args)->data;
+        } finally {
+            Instance::discoverFrom(null);
+            unlink($project . '/.typo3-dev-companion/state.json');
+            rmdir($project . '/.typo3-dev-companion');
+            rmdir($project);
+        }
+        $absent = Registry::call('typo3_task_guide', $args)->data;
+
+        self::assertSame(['typo3-extension-testing'], $installed['skills']);
+        self::assertStringContainsString('from your skill list', $installed['skillsOwed']);
+        self::assertStringNotContainsString('typo3_skill_lookup', $installed['skillsOwed']);
+        self::assertNotContains('typo3_skill_lookup', array_column($installed['nextTools'], 'tool'));
+        self::assertStringContainsString('typo3_skill_lookup', $absent['skillsOwed']);
+        self::assertSame('typo3_skill_lookup', $absent['nextTools'][0]['tool']);
+    }
+
     #[Decision('D-GUI-043')]
     #[Test]
     public function aReviewThatNamesNoChangeReadsABuildWordAsASubject(): void

@@ -48,8 +48,7 @@ draft leaves unnamed is the one that collides.
 Where it collides
 -----------------
 
-This server serves four shapes under ``typo3://``. The first two are older than
-the draft:
+This server serves two shapes under ``typo3://``. Both are older than the draft:
 
 * ``typo3://guides`` — the index: what the server covers, how it routes a
   question, and a list of the documents below it.
@@ -57,10 +56,13 @@ the draft:
 * ``typo3://guides/{id}`` — one markdown document per entry in the knowledge
   base.
 
-* ``typo3://skill/{id}/SKILL.md`` — the body of each published task skill.
+The task skills are under ``skill://``, the scheme the Skills extension of MCP
+recommends, so they meet no draft for ``typo3://``:
 
-* ``typo3://skill/{id}/references/{file}`` — a resource template for the files
-  the body of a skill links to.
+* ``skill://{id}/SKILL.md`` — the body of each published task skill.
+
+* ``skill://{id}/references/{file}`` — a resource template for the files the
+  body of a skill links to.
 
 This server cannot change the scheme quietly, because callers depend on it:
 
@@ -102,18 +104,13 @@ already has the name, not to a request for it.
 What adoption would cost
 ------------------------
 
-* ``typo3://`` **reserved as a whole.** Both trees move to a scheme of this
-  server's own. That is a rename in ``ResourceHandler`` and ``Documents``, which
-  contain the two prefixes. It is also a rename in every sentence that names the
-  URI, in ``Factory``, ``Installer``, ``Result\Schema`` and several tool
-  schemas.
-
-  It is also a rename in every published skill body, because its relative links
-  resolve against the URI the body sits at.
+* ``typo3://`` **reserved as a whole.** The guides move to a scheme of this
+  server's own. That is a rename in ``Documents``, which contains the prefix. It
+  is also a rename in every sentence that names the URI, in ``Result\Schema``
+  and several tool schemas.
 
 * **A fixed authority segment inside it**, such as ``typo3://tca/…``. Then
-  ``typo3://guides`` and ``typo3://skill/`` stay as they are, and the cost is
-  nothing.
+  ``typo3://guides`` stays as it is, and the cost is nothing.
 
 * **A reservation that catches** ``typo3_``, a rule about the string ``typo3``
   under any separator. Or a conformance suite that rejects a non-contract tool

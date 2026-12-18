@@ -11,7 +11,7 @@ use Mcp\Server\Extension\ServerExtensionInterface;
  * The Skills extension, `io.modelcontextprotocol/skills`, over the resources
  * this server already serves.
  *
- * The declaration is what makes `typo3://skill/{id}/SKILL.md` a skill to a
+ * The declaration is what makes `skill://{id}/SKILL.md` a skill to a
  * host, which may not read that off the URI. The reads stay `resources/read`;
  * the manifest a host verifies them against is what the extension adds.
  * `D-ANS-163` covers the scheme and the index beside it.

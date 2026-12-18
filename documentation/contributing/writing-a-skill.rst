@@ -460,7 +460,7 @@ That commit turns on three things:
 
 * ``bin/typo3-dev-companion install`` copies the skill into the skills directory
   of every client.
-* The server serves it as a ``typo3://skill`` resource.
+* The server serves it as a ``skill://`` resource.
 * ``knowledge/task-intents.json`` may name it.
 
 Nothing this server answers with may name a skill before that. A route into a

@@ -98,3 +98,6 @@ a markdown resource to every host, whatever its shape.
 
 `D-ANS-175` serves `2026-07-28` over stdio. The declaration now also goes out in
 the answer to `server/discover`, where the specification puts it.
+
+`D-ANS-213` moves the skills to `skill://`, the scheme the specification
+recommends. The bullet "The scheme stays `typo3://`" is no longer true.

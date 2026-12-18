@@ -140,3 +140,8 @@ the draft ever became a contract.
   the Association asks for the name back. Then `composer.json` has a name this
   package may not use, and the rename costs little only for as long as nothing
   has installed it.
+
+## Since then
+
+`D-ANS-213` moves the skill tree to `skill://`, the scheme the Skills extension
+of MCP recommends. `typo3://guides` keeps the scheme this entry decided on.

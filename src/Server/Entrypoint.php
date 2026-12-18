@@ -158,7 +158,7 @@ final class Entrypoint
         $project = getcwd() ?: '';
         if (Installer::absent($project)) {
             fwrite(STDERR, 'typo3-dev-companion: no task skills are installed in ' . $project
-                . ', so the instructions send a session to the typo3://skill resources. '
+                . ', so the instructions send a session to the skill:// resources. '
                 . 'Run typo3-dev-companion install there to put them in a client\'s listing.' . "\n");
 
             return Installer::ABSENT;

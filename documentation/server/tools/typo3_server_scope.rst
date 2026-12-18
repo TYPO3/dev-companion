@@ -183,7 +183,7 @@ Answers with
 Answered
 --------
 
-Recorded on 2026-12-05 by ``bin/cli tools:record``. Answered against
+Recorded on 2026-12-18 by ``bin/cli tools:record``. Answered against
 core-checkout, TYPO3 14.3.11-dev, the 14.3 core checkout below .checkouts/. Its
 console is out of reach: <installation> has no TYPO3 console — none of
 bin/typo3, vendor/bin/typo3 exists. Its dependencies are not installed —
@@ -246,7 +246,7 @@ Called with:
             Tools: typo3_rule_lookup, typo3_hint_lookup
             Source: typo3://guides/core/contribution/changelog (core)
             ## What a new core issue contains: the fields of a Bug, where the area comes from, who sets the target version, and the markup the description renders as
-            Curated prose for writing a report: the trackers, the fields of a Bug, the order a report is written in, and the Textile markup the description renders as. typo3_issue_report_guide drafts and checks the issue and opens the filled-in form. Filing it needs an account and stays the caller's.
+            Curated prose for writing a report: the trackers, the fields of a Bug, why a description states the problem or the intention and never the solution, and the Textile markup it renders as. typo3_issue_report_guide drafts and checks the issue and opens the filled-in form. Filing it needs an account and stays the caller's.
             Tools: typo3_issue_report_guide, typo3_rule_lookup, typo3_forge_lookup
             Source: typo3://guides/core/contribution/reporting-an-issue (core)
             ## Core testing suites: runTests.sh options and targeted invocation
@@ -332,11 +332,11 @@ Called with:
             ## Task workflows for extension, sitepackage and project work: backend modules, content elements, package health, change review, distribution content, asset builds, sitepackages, documentation, tests, the development installation, and upgrades
             The skills this server publishes, one resource per workflow: the order of the steps, with the lookup that answers each fact. bin/typo3-dev-companion install writes the same files into the client's own skills directory.
             Tools: typo3_task_guide
-            Source: typo3://skill/typo3-backend-module-development/SKILL.md, typo3://skill/typo3-content-element-development/SKILL.md, typo3://skill/typo3-development-installation/SKILL.md, typo3://skill/typo3-distribution-content/SKILL.md, typo3://skill/typo3-extension-documentation/SKILL.md, typo3://skill/typo3-extension-health/SKILL.md, typo3://skill/typo3-extension-patch-review/SKILL.md, typo3://skill/typo3-extension-asset-build/SKILL.md, typo3://skill/typo3-extension-testing/SKILL.md, typo3://skill/typo3-extension-upgrade/SKILL.md, typo3://skill/typo3-sitepackage-development/SKILL.md (any)
+            Source: skill://typo3-backend-module-development/SKILL.md, skill://typo3-content-element-development/SKILL.md, skill://typo3-development-installation/SKILL.md, skill://typo3-distribution-content/SKILL.md, skill://typo3-extension-documentation/SKILL.md, skill://typo3-extension-health/SKILL.md, skill://typo3-extension-patch-review/SKILL.md, skill://typo3-extension-asset-build/SKILL.md, skill://typo3-extension-testing/SKILL.md, skill://typo3-extension-upgrade/SKILL.md, skill://typo3-sitepackage-development/SKILL.md (any)
             ## The core's own task workflows: saying what an open issue still claims, getting a patch under review into a checkout, writing a patch and taking it to review, and reviewing somebody else's patch set
             The same shape, with steps that stop at the core repository: the Forge issue, the patch set ref, runTests.sh, the changelog entry and the Gerrit push. A triage writes a verdict only, and a checkout stops at conflicts the patch does not decide.
             Tools: typo3_task_guide
-            Source: typo3://skill/typo3-core-issue-triage/SKILL.md, typo3://skill/typo3-core-patch-checkout/SKILL.md, typo3://skill/typo3-core-patch-development/SKILL.md, typo3://skill/typo3-core-patch-review/SKILL.md (core)
+            Source: skill://typo3-core-issue-triage/SKILL.md, skill://typo3-core-patch-checkout/SKILL.md, skill://typo3-core-patch-development/SKILL.md, skill://typo3-core-patch-review/SKILL.md (core)
             ## Official TYPO3 API, reference and tutorial documentation
             Live search in the tables of contents of TYPO3 Explained, TypoScript Explained, the TCA Reference and the ViewHelper Reference, for one covered release. Pass a result URL back to read the page as text. An unreachable service is not an empty search.
             Tools: typo3_documentation_lookup
@@ -601,7 +601,7 @@ Called with:
                     },
                     {
                         "topic": "What a new core issue contains: the fields of a Bug, where the area comes from, who sets the target version, and the markup the description renders as",
-                        "depth": "Curated prose for writing a report: the trackers, the fields of a Bug, the order a report is written in, and the Textile markup the description renders as. typo3_issue_report_guide drafts and checks the issue and opens the filled-in form. Filing it needs an account and stays the caller's.",
+                        "depth": "Curated prose for writing a report: the trackers, the fields of a Bug, why a description states the problem or the intention and never the solution, and the Textile markup it renders as. typo3_issue_report_guide drafts and checks the issue and opens the filled-in form. Filing it needs an account and stays the caller's.",
                         "tools": [
                             "typo3_issue_report_guide",
                             "typo3_rule_lookup",
@@ -814,7 +814,7 @@ Called with:
                         "tools": [
                             "typo3_task_guide"
                         ],
-                        "source": "typo3://skill/typo3-backend-module-development/SKILL.md, typo3://skill/typo3-content-element-development/SKILL.md, typo3://skill/typo3-development-installation/SKILL.md, typo3://skill/typo3-distribution-content/SKILL.md, typo3://skill/typo3-extension-documentation/SKILL.md, typo3://skill/typo3-extension-health/SKILL.md, typo3://skill/typo3-extension-patch-review/SKILL.md, typo3://skill/typo3-extension-asset-build/SKILL.md, typo3://skill/typo3-extension-testing/SKILL.md, typo3://skill/typo3-extension-upgrade/SKILL.md, typo3://skill/typo3-sitepackage-development/SKILL.md",
+                        "source": "skill://typo3-backend-module-development/SKILL.md, skill://typo3-content-element-development/SKILL.md, skill://typo3-development-installation/SKILL.md, skill://typo3-distribution-content/SKILL.md, skill://typo3-extension-documentation/SKILL.md, skill://typo3-extension-health/SKILL.md, skill://typo3-extension-patch-review/SKILL.md, skill://typo3-extension-asset-build/SKILL.md, skill://typo3-extension-testing/SKILL.md, skill://typo3-extension-upgrade/SKILL.md, skill://typo3-sitepackage-development/SKILL.md",
                         "scope": "any"
                     },
                     {
@@ -823,7 +823,7 @@ Called with:
                         "tools": [
                             "typo3_task_guide"
                         ],
-                        "source": "typo3://skill/typo3-core-issue-triage/SKILL.md, typo3://skill/typo3-core-patch-checkout/SKILL.md, typo3://skill/typo3-core-patch-development/SKILL.md, typo3://skill/typo3-core-patch-review/SKILL.md",
+                        "source": "skill://typo3-core-issue-triage/SKILL.md, skill://typo3-core-patch-checkout/SKILL.md, skill://typo3-core-patch-development/SKILL.md, skill://typo3-core-patch-review/SKILL.md",
                         "scope": "core"
                     },
                     {

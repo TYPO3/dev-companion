@@ -15,21 +15,21 @@ use TYPO3\DevCompanion\Knowledge\Documents;
  *
  * One instance backs every registered resource. The typo3://guides index (what
  * this server covers, plus a JSON listing of what it serves), each
- * typo3://guides/{id} knowledge document, and each typo3://skill/{id} task
+ * typo3://guides/{id} knowledge document, and each skill://{id} task
  * workflow. The SDK wraps the returned string with the mime type declared on
  * the matching resource definition.
  */
 final class ResourceHandler implements ResourceHandlerInterface
 {
     public const INDEX_URI = 'typo3://guides';
-    public const SKILL_PREFIX = 'typo3://skill/';
+    public const SKILL_PREFIX = 'skill://';
 
     /**
      * The file a skill's own body is, kept in its URI.
      *
      * A skill is a directory and its body links to the files beside it by
      * relative path, `references/base.md` in every one of them. Resolved
-     * against `typo3://skill/{id}/SKILL.md` those links land on the reference
+     * against `skill://{id}/SKILL.md` those links land on the reference
      * URIs this server serves, which is the whole reason the file name is in
      * there. The published prose goes over the wire as it stands, and nothing
      * has to change for it to point somewhere.
@@ -38,7 +38,7 @@ final class ResourceHandler implements ResourceHandlerInterface
 
     /** The reference URIs of a skill, which SKILL_REFERENCE_TEMPLATE answers. */
     public const SKILL_REFERENCES = 'references/';
-    public const SKILL_REFERENCE_TEMPLATE = 'typo3://skill/{skill}/references/{reference}';
+    public const SKILL_REFERENCE_TEMPLATE = 'skill://{skill}/references/{reference}';
 
     /** Where a skill's body is on offer. */
     public static function skillUri(string $id): string

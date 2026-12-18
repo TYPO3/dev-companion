@@ -65,7 +65,7 @@ Four things change the text from one start to the next:
   `D-DIS-021 <../../decisions/discovery/dis-021-a-stale-publication-is-put-back-where-the-server-starts.md>`_.
 
   Where ``install`` never ran in the project, the sentence says that no task
-  skills are installed. It names the ``typo3://skill`` resource that serves each
+  skills are installed. It names the ``skill://`` resource that serves each
   one —
   `D-DIS-034 <../../decisions/discovery/dis-034-a-project-without-skills-is-sent-to-the-skill-resources.md>`_.
 
@@ -211,8 +211,7 @@ all of them weigh together.
 The resource template
 ---------------------
 
-- ``typo3://skill/{skill}/references/{reference}`` — What a TYPO3 task workflow
-  passes on at a step. What a skill under typo3://skill/ links to: the order
-  every task starts in, its checklist, and the implementation guide for the
-  layer it settled on. Read the one its body sends you to, at the step that
-  sends you.
+- ``skill://{skill}/references/{reference}`` — What a TYPO3 task workflow passes
+  on at a step. What a skill under skill:// links to: the order every task
+  starts in, its checklist, and the implementation guide for the layer it
+  settled on. Read the one its body sends you to, at the step that sends you.

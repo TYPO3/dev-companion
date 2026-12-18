@@ -35,7 +35,7 @@
       "calls": {
         "the whole procedure, not one fact out of it": "typo3_rule_lookup by topic, then by the documentId a match names"
       },
-      "note": "The typo3://skill resources are the task workflows; read the one that covers the task: it makes these calls."
+      "note": "The skill:// resources are the task workflows; read the one that covers the task: it makes these calls."
     }
   },
   "covers": [
@@ -340,7 +340,7 @@
       "tools": [
         "typo3_task_guide"
       ],
-      "source": "typo3://skill/typo3-backend-module-development/SKILL.md, typo3://skill/typo3-content-element-development/SKILL.md, typo3://skill/typo3-development-installation/SKILL.md, typo3://skill/typo3-distribution-content/SKILL.md, typo3://skill/typo3-extension-documentation/SKILL.md, typo3://skill/typo3-extension-health/SKILL.md, typo3://skill/typo3-extension-patch-review/SKILL.md, typo3://skill/typo3-extension-asset-build/SKILL.md, typo3://skill/typo3-extension-testing/SKILL.md, typo3://skill/typo3-extension-upgrade/SKILL.md, typo3://skill/typo3-sitepackage-development/SKILL.md",
+      "source": "skill://typo3-backend-module-development/SKILL.md, skill://typo3-content-element-development/SKILL.md, skill://typo3-development-installation/SKILL.md, skill://typo3-distribution-content/SKILL.md, skill://typo3-extension-documentation/SKILL.md, skill://typo3-extension-health/SKILL.md, skill://typo3-extension-patch-review/SKILL.md, skill://typo3-extension-asset-build/SKILL.md, skill://typo3-extension-testing/SKILL.md, skill://typo3-extension-upgrade/SKILL.md, skill://typo3-sitepackage-development/SKILL.md",
       "scope": "any"
     },
     {
@@ -349,7 +349,7 @@
       "tools": [
         "typo3_task_guide"
       ],
-      "source": "typo3://skill/typo3-core-issue-triage/SKILL.md, typo3://skill/typo3-core-patch-checkout/SKILL.md, typo3://skill/typo3-core-patch-development/SKILL.md, typo3://skill/typo3-core-patch-review/SKILL.md",
+      "source": "skill://typo3-core-issue-triage/SKILL.md, skill://typo3-core-patch-checkout/SKILL.md, skill://typo3-core-patch-development/SKILL.md, skill://typo3-core-patch-review/SKILL.md",
       "scope": "core"
     },
     {

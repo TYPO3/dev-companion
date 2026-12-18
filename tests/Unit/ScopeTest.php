@@ -443,7 +443,7 @@ final class ScopeTest extends TestCase
         // longest the sentence `D-DIS-035` adds can get.
         $everyDirectory = 'Task skills are installed in .agents/skills, .junie/skills, .cursor/skills, .claude/skills, '
             . '.github/skills, .factory/skills, .kiro/skills, .pi/skills, .grok/skills here. A client that reads '
-            . 'another directory reads the one typo3_task_guide names at typo3://skill/<name>/SKILL.md. ';
+            . 'another directory reads the one typo3_task_guide names at skill://<name>/SKILL.md. ';
         self::assertLessThanOrEqual(
             Coverage::INSTRUCTIONS_BUDGET,
             mb_strlen(Coverage::instructions($everyDirectory)),
@@ -2083,7 +2083,7 @@ final class ScopeTest extends TestCase
     {
         $named = [];
         foreach (Coverage::read()['covers'] as $entry) {
-            if (preg_match_all('#typo3://skill/([a-z0-9-]+)/SKILL\.md#', $entry['source'], $matches) === 0) {
+            if (preg_match_all('#skill://([a-z0-9-]+)/SKILL\.md#', $entry['source'], $matches) === 0) {
                 continue;
             }
             foreach ($matches[1] as $id) {

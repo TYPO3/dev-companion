@@ -67,7 +67,7 @@ src/Process/       # the one way this server leaves its own process: CommandRunn
 src/Search/        # the lexical matching every prose and label lookup goes through
 src/Feedback/      # the feedback channel; a development tool, offered from a standalone checkout alone
 src/Feedback/Card.php  # the todo a feedback arrives with
-src/Sdk/           # the adapters onto mcp/sdk: tool dispatch, the typo3:// resources, and the Skills extension over the skill ones
+src/Sdk/           # the adapters onto mcp/sdk: tool dispatch, the typo3:// and skill:// resources, and the Skills extension over the skill ones
 src/Sdk/LegacyNames.php  # the class names of mcp/sdk v0.10 on an installation that takes v0.9
 src/Paths.php      # where this checkout keeps things; the one class both halves share
 src/bootstrap.php  # locates the Composer autoloader
@@ -88,7 +88,7 @@ scenarios/         # user prompts and what has to come out of them, one case per
 scenarios/forward/ # open forward reviews: the only kind that is run and recorded
 scenarios/contracts/ # targeted cases per audience, task skill and situation: one named task shape each
 scenarios/runs/    # one recorded forward run per review, with the judgment per criterion
-skills/            # canonical task skills installed into agent clients, and served as typo3://skill resources
+skills/            # canonical task skills installed into agent clients, and served as skill:// resources
 skills/base.md     # the order every task starts in, copied into each published skill as references/base.md
 requirements/      # what must be true, and the tests that check it: one per file; open ones are not built yet
 decisions/         # what a change assumed, and what would show it to be wrong: one per file
@@ -330,6 +330,10 @@ above the heading it names. A path that leaves the tree is an embedded link
   which `bin/cli hints:coverage` counts"), or say "and many more". A number
   belongs where somebody measured it. A decision records what a sweep found on
   its date, and a report prints what is true when it runs.
+
+**An official specification of a protocol this server speaks is the exception:
+where it recommends a form, the server takes it** — `D-ANS-213`. A deviation
+under a MAY needs a reason the specification does not already answer.
 
 A session weighs a standard from outside one rule at a time against this corpus
 and does not adopt it whole. `D-DOC-069` reads the patch page's six rules that

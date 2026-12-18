@@ -31,7 +31,7 @@ final class Installer
      * session has no typo3-* skill in its listing there, so the sentence sends
      * it to the resource that serves the same file, `D-DIS-034`.
      */
-    public const ABSENT = 'No task skills are installed here; read the one typo3_task_guide names at typo3://skill/<name>/SKILL.md. ';
+    public const ABSENT = 'No task skills are installed here; read the one typo3_task_guide names at skill://<name>/SKILL.md. ';
     /**
      * The same fact once the server has acted on it, in the same budget.
      *
@@ -319,7 +319,7 @@ final class Installer
      */
     public static function installedNotice(array $directories, int $room): string
     {
-        $rest = ' Another client reads typo3://skill/<name>/SKILL.md. ';
+        $rest = ' Another client reads skill://<name>/SKILL.md. ';
         $named = 'Task skills are installed in ' . implode(', ', $directories) . ' here.' . $rest;
 
         return mb_strlen($named) <= $room ? $named : 'Task skills are installed here.' . $rest;

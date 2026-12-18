@@ -7369,7 +7369,7 @@ final class HintsTest extends TestCase
         // The way in for a project without a copy, said where the name stands
         // (`D-DIS-034`).
         self::assertStringContainsString(
-            'typo3://skill/typo3-content-element-development/SKILL.md',
+            'skill://typo3-content-element-development/SKILL.md',
             $element->data['skillsOwed'],
         );
         self::assertStringNotContainsString('typo3-extension-testing', $element->text);

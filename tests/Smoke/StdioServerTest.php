@@ -317,7 +317,7 @@ final class StdioServerTest extends TestCase
         $stderr = null;
         $absent = $this->call($initialize, $this->temporaryRoot, $stderr)[1];
         self::assertStringStartsWith(Installer::ABSENT, $absent['result']['instructions']);
-        self::assertStringContainsString('typo3://skill/', Installer::ABSENT);
+        self::assertStringContainsString('skill://', Installer::ABSENT);
         self::assertStringContainsString('no task skills are installed in ' . $this->temporaryRoot, (string) $stderr);
 
         self::assertSame(0, $this->install($this->temporaryRoot));
@@ -327,7 +327,7 @@ final class StdioServerTest extends TestCase
         // side of the connection can tell which client this is. So the
         // instructions name where the skills are and where the rest goes.
         self::assertStringStartsWith('Task skills are installed in .agents/skills here.', $installed['result']['instructions']);
-        self::assertStringContainsString('typo3://skill/', $installed['result']['instructions']);
+        self::assertStringContainsString('skill://', $installed['result']['instructions']);
     }
 
     /**
@@ -352,7 +352,7 @@ final class StdioServerTest extends TestCase
         self::assertStringStartsWith('This server started outside any repository', $instructions);
         self::assertStringContainsString('targetVersion', $instructions);
         self::assertStringContainsString('TYPO3_DEV_COMPANION_ROOT', $instructions);
-        self::assertStringContainsString('typo3://skill', $instructions);
+        self::assertStringContainsString('skill://', $instructions);
         self::assertStringNotContainsString(Installer::ABSENT, $instructions);
         self::assertStringNotContainsString('typo3_project_describe', $instructions);
         self::assertStringContainsString('started in ' . $this->temporaryRoot . ', which lies in no repository', (string) $stderr);
@@ -610,7 +610,7 @@ final class StdioServerTest extends TestCase
     #[Test]
     public function aTaskWorkflowIsServedWithWhatItSendsItsReaderTo(): void
     {
-        $body = 'typo3://skill/typo3-extension-testing/SKILL.md';
+        $body = 'skill://typo3-extension-testing/SKILL.md';
         $responses = $this->session([
             $this->request(2, 'resources/list'),
             $this->request(3, 'resources/read', ['uri' => $body]),
@@ -622,7 +622,7 @@ final class StdioServerTest extends TestCase
         self::assertGreaterThan(0, $offered[$body]['size']);
         self::assertLessThan(
             $offered[$body]['annotations']['priority'],
-            $offered['typo3://skill/typo3-core-patch-review/SKILL.md']['annotations']['priority'],
+            $offered['skill://typo3-core-patch-review/SKILL.md']['annotations']['priority'],
         );
 
         self::assertStringContainsString(
@@ -643,15 +643,16 @@ final class StdioServerTest extends TestCase
      * the digest against the read, and the error code the spec fixes.
      */
     #[Decision('D-ANS-163')]
+    #[Decision('D-ANS-213')]
     #[Test]
     public function theSkillsExtensionListsEachWorkflowWithTheManifestAHostVerifiesAReadBy(): void
     {
-        $body = 'typo3://skill/typo3-extension-testing/SKILL.md';
+        $body = 'skill://typo3-extension-testing/SKILL.md';
         $responses = $this->session([
             $this->request(2, 'skills/list', []),
             $this->request(3, 'skills/get', ['uri' => $body]),
             $this->request(4, 'resources/read', ['uri' => $body]),
-            $this->request(5, 'skills/get', ['uri' => 'typo3://skill/nobody-published-this/SKILL.md']),
+            $this->request(5, 'skills/get', ['uri' => 'skill://nobody-published-this/SKILL.md']),
         ]);
 
         self::assertSame(['io.modelcontextprotocol/skills' => []], $responses[1]['result']['capabilities']['extensions']);
@@ -664,6 +665,11 @@ final class StdioServerTest extends TestCase
             static fn(array $skill): string => $skill['frontmatter']['name'],
             $list['skills'],
         ));
+        // The scheme the specification recommends, with the name as the last
+        // segment of the skill path.
+        foreach ($list['skills'] as $skill) {
+            self::assertSame('skill://' . $skill['frontmatter']['name'] . '/SKILL.md', $skill['uri']);
+        }
 
         $entry = $responses[3]['result']['skill'];
         self::assertContains($entry, $list['skills'], 'skills/get answers with another entry than the list');

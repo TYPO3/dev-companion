@@ -256,7 +256,7 @@ final class Factory
      * A skill is a directory. Its body is short routing and the file it hands
      * over at a step is beside it. `references/base.md` above all, which is in
      * every one of them and a file in none of them until publication. Served
-     * under `typo3://skill/{id}/SKILL.md`, those links resolve to exactly the
+     * under `skill://{id}/SKILL.md`, those links resolve to exactly the
      * URIs this template answers. So a client that never ran the install can
      * follow the workflow it picked instead of an instruction that points at
      * nothing.
@@ -267,7 +267,7 @@ final class Factory
             uriTemplate: ResourceHandler::SKILL_REFERENCE_TEMPLATE,
             name: 'typo3-skill-reference',
             title: 'What a TYPO3 task workflow passes on at a step',
-            description: 'What a skill under typo3://skill/ links to: the order every task starts in, its '
+            description: 'What a skill under skill:// links to: the order every task starts in, its '
                 . 'checklist, and the implementation guide for the layer it settled on. Read the one its body '
                 . 'sends you to, at the step that sends you.',
             mimeType: 'text/markdown',

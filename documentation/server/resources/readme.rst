@@ -51,7 +51,7 @@ The four shapes
   That directory is also the corpus ``typo3_rule_lookup`` searches. The largest
   group of documents is about the process of the core.
 
-* ``typo3://skill/{skillId}/SKILL.md`` — one published task workflow from
+* ``skill://{skillId}/SKILL.md`` — one published task workflow from
   ``skills/``. Most workflows are about extension, sitepackage and project work.
 
   ``bin/typo3-dev-companion install`` writes the same file into the skills
@@ -61,7 +61,7 @@ The four shapes
   The server publishes every directory in ``skills/`` that has a ``SKILL.md``.
   There is no draft status (``D-SKL-087``).
 
-* ``typo3://skill/{skillId}/references/{file}`` — what a workflow gives the
+* ``skill://{skillId}/references/{file}`` — what a workflow gives the
   reader at a step. This is a resource template, not one list entry per file. A
   reader follows these files from the body that names them. A checklist listed
   beside its own workflow is an entry nobody can choose between.
@@ -92,7 +92,7 @@ The skill URI
 chose.** The body is short routing. Every body first sends the reader to
 ``references/base.md``.
 
-The server serves the body at ``typo3://skill/{id}/SKILL.md``. So the relative
+The server serves the body at ``skill://{id}/SKILL.md``. So the relative
 links in that prose resolve by ordinary URI rules onto the URIs the template
 answers. Nothing gets a rewrite, and nothing gets assembled. The published bytes
 go over the wire as they are.

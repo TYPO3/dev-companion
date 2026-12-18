@@ -125,7 +125,7 @@ Three points follow from the rules of the client:
   publishes them into each project. A client lists the skills when the session
   starts, also where it connects this server later.
 
-  A project without the skills gets instructions that name the ``typo3://skill``
+  A project without the skills gets instructions that name the ``skill://``
   resources instead. A session reads them only after the server is connected —
   `D-DIS-034 <../../decisions/discovery/dis-034-a-project-without-skills-is-sent-to-the-skill-resources.md>`_.
 
@@ -571,7 +571,7 @@ A skill that the client loaded at the start of the session stays the old copy.
 
 A project without a record stays as it is. Its instructions open with one
 sentence: no task skills are installed there. That sentence names the
-``typo3://skill`` resource that serves each one —
+``skill://`` resource that serves each one —
 `D-DIS-034 <../../decisions/discovery/dis-034-a-project-without-skills-is-sent-to-the-skill-resources.md>`_.
 
 Where the refresh fails, the notice stays, and the server starts anyway.

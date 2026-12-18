@@ -38,7 +38,7 @@ of prose somebody writes and maintains either way.
 What the caller picks has to be the whole of what it picked. A skill is a
 directory. Its body is short routing, and every one of them opens with a route
 to `references/base.md`. That is a file in no skill here; `Installer` writes it
-at publication. So the server serves the body at `typo3://skill/{id}/SKILL.md`.
+at publication. So the server serves the body at `skill://{id}/SKILL.md`.
 There the relative links it already contains resolve to the reference URIs this
 server answers, and nothing needs a rewrite to point somewhere. The references
 are a resource template rather than list entries. A reader follows them from the

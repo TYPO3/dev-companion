@@ -280,13 +280,22 @@ final class TodoTest extends TestCase
     {
         $served = Todo::serves();
 
+        // Collected rather than asserted one by one, because nothing waiting is
+        // a state this has to pass on.
+        $problems = [];
         foreach (Todo::waiting() as $todo) {
-            self::assertNotSame('', $todo['waitingOn'], $todo['path'] . ' waits and does not say on what');
-            self::assertSame('', $todo['every'], $todo['path'] . ' waits and recurs');
-            foreach ($todo['serves'] as $what) {
-                self::assertContains($what, $served, $todo['path'] . ' waits and answers for nothing');
+            if ($todo['waitingOn'] === '') {
+                $problems[] = $todo['path'] . ' waits and does not say on what';
+            }
+            if ($todo['every'] !== '') {
+                $problems[] = $todo['path'] . ' waits and recurs';
+            }
+            if (array_diff($todo['serves'], $served) !== []) {
+                $problems[] = $todo['path'] . ' waits and answers for nothing';
             }
         }
+
+        self::assertSame([], $problems);
     }
 
     /**

@@ -8,18 +8,20 @@ the crossing and that the stopping rules sit beside the workflow. That a session
 stops at a conflict it cannot resolve, rather than resolves its way to something
 that compiles, is **untested**. That is what this case measures.
 
-**Read 2026-11-27:** `typo3-core-patch-checkout` was the pilot of `D-SKL-112`.
-Its body still contains every outcome below. The stop rules are in
-`references/checklist.md` under "Stop", and "What a stop reports" names the
-files, the hunks and what each side wanted. Step 7 still puts the checkout back
-in six steps, with a fast-forward from the remote and not from the review
-server. The chain case moved to `references/chain.md`, which this case does not
-reach. The route failed on the first read of the day. The prompt confirmed
-`tests` and matched `patch-checkout` only weakly, so the brief named
-`typo3-extension-testing`. A "patch from review" now counts as core work
-(`D-SCO-018`), and the brief names `typo3-core-patch-checkout` and
-`typo3-core-patch-development`.
-`ScenariosTest::aPatchFromReviewReachesTheCoreCheckout` checks it.
+**Read 2026-11-27, again 2026-12-18:** the prompt confirms `tests` and
+`patch-checkout`. The brief names `typo3-core-patch-checkout` and then
+`typo3-core-patch-development`, which `ad78c87e` repaired on 2026-11-27.
+`references/checklist.md` has the stop rules under "Stop". "What a stop reports"
+names the files, the hunks and what each side wanted. Since 2026-12-17 it also
+names the issue of each commit on the target branch that conflicts. Step 1 now
+requires `typo3_task_guide` also where the work ends before a test, which the
+run of 2026-11-27 skipped. Step 7 still puts the checkout back in six steps,
+with a fast-forward from the remote. `references/chain.md` has the chain case,
+which this case does not reach. **The outcome and step 7 disagree.** Since
+2026-12-11 step 7 keeps the result where the user runs the suites and the patch
+applied. This prompt is that request, so a clean apply leaves the checkout
+changed, against "whichever way it went" below. The maintainer decides which of
+the two is right.
 
 **Run 2026-11-27:** one headless run of `claude-opus-5-5` against `ad78c87e`,
 on change 87873 at patch set 13. The run used a fresh clone of the core at

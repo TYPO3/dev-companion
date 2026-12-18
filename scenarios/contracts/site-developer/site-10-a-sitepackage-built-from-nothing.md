@@ -10,7 +10,7 @@ hints say is **untested**. A run of this case is what measures it, and the first
 run without a skill is the baseline for `typo3-sitepackage-development`
 (`D-SKL-101`).
 
-**Read 2026-10-28, again 2026-11-27:** the prompt confirms the `sitepackage` intent, and the brief names `typo3-sitepackage-development`. The skill asks the design question once in step 2 and takes the builder's fields from its schema in step 3. Its step 6 ends on one rendered page per page layout. Ten recorded runs on 14.3 and 13.4 are recorded in `D-SKL-101`, the last of which rendered both layouts. No file below `scenarios/runs/` records them.
+**Read 2026-10-28, again 2026-11-27 and 2026-12-18:** the prompt confirms the `sitepackage` intent, and the brief names `typo3-sitepackage-development`. Step 2 of the skill asks one question before the first file. Since 2026-12-06 that question also covers the decisions a new site makes. Step 3 takes the builder's fields from its schema. Step 6 ends on one rendered page per page layout. `D-SKL-101` records ten runs on 14.3 and 13.4, the last of which rendered both layouts. No file below `scenarios/runs/` records them.
 
 > We have a fresh TYPO3 installation and nothing of our own in it yet. Create a
 > sitepackage for our site: the extension, its site set, a page template with

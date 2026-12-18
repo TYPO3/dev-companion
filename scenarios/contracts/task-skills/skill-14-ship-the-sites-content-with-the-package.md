@@ -15,15 +15,14 @@ went out on 2026-08-19. The draft declaration is gone, `distribution-content` in
 `knowledge/task-intents.json` routes to it, and
 `SkillTest::everyPublishedSkillIsNamedByAnIntent` checks that route.
 
-**Read 2026-11-27:** `typo3-distribution-content` still contains every outcome
-below, now as seven steps. The script seeds and the session reads it back in
-step 2. Step 3 judges the export on the file, and step 5 copies the whole
-directory of the site configuration. Step 6 proves the package on an
-installation that never had it, with the three checks. The route failed on the
-first read of the day. The prompt below confirmed no intent, because it says
-"ship with the package" and the needle was "ship the content". The needles
-"content to ship" and "content ships with" repaired it the same day, and the
-test row above checks it.
+**Read 2026-11-27, again 2026-12-18:** `typo3-distribution-content` still
+contains every outcome below, in seven steps. The script seeds and the session
+reads it back in step 2. Step 3 judges the export on the file, and step 5 copies
+the whole directory of the site configuration. Step 6 proves the package on an
+installation that never had it, with the three checks. The prompt confirms
+`distribution-content`, and the brief names `typo3-distribution-content`. The
+needles "content to ship" and "content ships with" repaired the route on
+2026-11-27 (`T-261127-26df`).
 
 > The pages and the content on them are built in my development installation,
 > and the site package sits in the repository beside it. I want that content to

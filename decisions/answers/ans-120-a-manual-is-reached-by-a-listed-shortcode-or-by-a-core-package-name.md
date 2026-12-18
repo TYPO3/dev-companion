@@ -2,11 +2,9 @@
 id: D-ANS-120
 title: A manual is reached by a listed shortcode or by a core package name
 date: 2026-08-27
-status: open
-coveredBy:
-  - PermalinkTest::aManualThatRenamedItsShortcodeIsReported
-  - PermalinkTest::aShortcodeReachesTheManualItNames
-  - PermalinkTest::anUnknownShortcodeSaysWhichOnesAreKnown
+status: revoked
+revokedBy: D-ANS-216
+coveredBy: []
 ---
 
 # D-ANS-120 — A manual is reached by a listed shortcode or by a core package name
@@ -102,3 +100,13 @@ needs no list at all.
 - The permalink route no longer accepts the dashed spelling of a package name.
   Then the answer reports half the identifiers the core itself writes as
   resolved, and they answer 404.
+
+## Revoked on 2026-12-18
+
+The list went. The evidence read `/permalink/<shortcode>` without a name, which
+is a 404, and did not read `/permalink/<shortcode>:start`. That URL answers with
+the manual for every shortcode the list had. The list also lacked four manuals
+by then.
+
+`D-ANS-216` asks the host and keeps the two limits this entry set. A package name
+needs no entry, and an extension outside the core gets no answer.

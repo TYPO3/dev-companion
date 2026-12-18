@@ -135,6 +135,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-ANS-213`][D-ANS-213] — An official specification's recommendation is followed · 2026-12-18
 - [`D-ANS-214`][D-ANS-214] — A brief keeps its hints whole for a task that writes · 2026-12-18
 - [`D-ANS-215`][D-ANS-215] — The process that serves many callers limits their calls · 2026-12-18
+- [`D-ANS-216`][D-ANS-216] — A manual is placed by the host that publishes it · 2026-12-18
 - [`D-ANS-204`][D-ANS-204] — A refused job list keeps the pipeline and says what to read · 2026-12-17
 - [`D-ANS-205`][D-ANS-205] — An empty backlog says whether the person filter reaches an account · 2026-12-17
 - [`D-ANS-206`][D-ANS-206] — The people's log leaves out a bare upload notice · 2026-12-17
@@ -224,7 +225,6 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-ANS-117`][D-ANS-117] — The commit draft names the workflow that covers the commit · 2026-08-27
 - [`D-ANS-118`][D-ANS-118] — A permalink identifier is resolved from the inventories the manual lookup already reads · 2026-08-27
 - [`D-ANS-119`][D-ANS-119] — A permalink identifier is every inventory name that is not a page · 2026-08-27
-- [`D-ANS-120`][D-ANS-120] — A manual is reached by a listed shortcode or by a core package name · 2026-08-27
 - [`D-ANS-121`][D-ANS-121] — A change answer says whether its patch set has conflict markers · 2026-08-27
 - [`D-ANS-122`][D-ANS-122] — A backlog row says whether the code its report cites is still there · 2026-08-27
 - [`D-ANS-123`][D-ANS-123] — An issue answer has the issues its prose cites · 2026-08-27
@@ -341,6 +341,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-ANS-213]: answers/ans-213-an-official-specifications-recommendation-is-followed.md
 [D-ANS-214]: answers/ans-214-a-brief-keeps-its-hints-whole-for-a-task-that-writes.md
 [D-ANS-215]: answers/ans-215-the-process-that-serves-many-callers-limits-their-calls.md
+[D-ANS-216]: answers/ans-216-a-manual-is-placed-by-the-host-that-publishes-it.md
 [D-ANS-204]: answers/ans-204-a-refused-job-list-keeps-the-pipeline-and-says-what-to-read.md
 [D-ANS-205]: answers/ans-205-an-empty-backlog-says-whether-the-person-filter-reaches-an-account.md
 [D-ANS-206]: answers/ans-206-the-peoples-log-leaves-out-a-bare-upload-notice.md
@@ -430,7 +431,6 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-ANS-117]: answers/ans-117-the-commit-draft-names-the-workflow-that-covers-the-commit.md
 [D-ANS-118]: answers/ans-118-a-permalink-identifier-is-resolved-from-the-inventories-the-manual-lookup-already-reads.md
 [D-ANS-119]: answers/ans-119-a-permalink-identifier-is-every-inventory-name-that-is-not-a-page.md
-[D-ANS-120]: answers/ans-120-a-manual-is-reached-by-a-listed-shortcode-or-by-a-core-package-name.md
 [D-ANS-121]: answers/ans-121-a-change-answer-says-whether-its-patch-set-has-conflict-markers.md
 [D-ANS-122]: answers/ans-122-a-backlog-row-says-whether-the-code-its-report-cites-is-still-there.md
 [D-ANS-123]: answers/ans-123-an-issue-answer-has-the-issues-its-prose-cites.md
@@ -1718,6 +1718,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 - [`D-ANS-155`][D-ANS-155] — A read on a PHP without curl names the extension · 2026-09-15 → D-ANS-176
 - [`D-AUD-016`][D-AUD-016] — A count is answered and the row behind it stays with the installation · 2026-09-01 → D-AUD-017
 - [`D-AUD-017`][D-AUD-017] — Records are read and the boundary is the table they are in · 2026-09-01 → D-AUD-018
+- [`D-ANS-120`][D-ANS-120] — A manual is reached by a listed shortcode or by a core package name · 2026-08-27 → D-ANS-216
 - [`D-AUD-013`][D-AUD-013] — A competing route is corrected where it is written · 2026-08-25 → D-AUD-014
 - [`D-KNW-125`][D-KNW-125] — A core commit message has four trailers and the hook's Change-Id · 2026-08-25 → D-KNW-167
 - [`D-KNW-109`][D-KNW-109] — Whether a core commit needs a sign-off is a subject this server covers · 2026-08-24 → D-KNW-110
@@ -1775,6 +1776,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 [D-ANS-155]: answers/ans-155-a-read-on-a-php-without-curl-names-the-extension.md
 [D-AUD-016]: audience/aud-016-a-count-is-answered-and-the-row-behind-it-stays-with-the-installation.md
 [D-AUD-017]: audience/aud-017-records-are-read-and-the-boundary-is-the-table-they-are-in.md
+[D-ANS-120]: answers/ans-120-a-manual-is-reached-by-a-listed-shortcode-or-by-a-core-package-name.md
 [D-AUD-013]: audience/aud-013-a-competing-route-is-corrected-where-it-is-written.md
 [D-KNW-125]: knowledge/knw-125-a-core-commit-message-has-four-trailers-and-the-hooks-change-id.md
 [D-KNW-109]: knowledge/knw-109-whether-a-core-commit-needs-a-sign-off-is-a-subject-this-server-covers.md

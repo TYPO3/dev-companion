@@ -7,6 +7,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-213`][D-ANS-213] — An official specification's recommendation is followed · 2026-12-18
 - [`D-ANS-214`][D-ANS-214] — A brief keeps its hints whole for a task that writes · 2026-12-18
 - [`D-ANS-215`][D-ANS-215] — The process that serves many callers limits their calls · 2026-12-18
+- [`D-ANS-216`][D-ANS-216] — A manual is placed by the host that publishes it · 2026-12-18
 - [`D-ANS-204`][D-ANS-204] — A refused job list keeps the pipeline and says what to read · 2026-12-17
 - [`D-ANS-205`][D-ANS-205] — An empty backlog says whether the person filter reaches an account · 2026-12-17
 - [`D-ANS-206`][D-ANS-206] — The people's log leaves out a bare upload notice · 2026-12-17
@@ -96,7 +97,6 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-117`][D-ANS-117] — The commit draft names the workflow that covers the commit · 2026-08-27
 - [`D-ANS-118`][D-ANS-118] — A permalink identifier is resolved from the inventories the manual lookup already reads · 2026-08-27
 - [`D-ANS-119`][D-ANS-119] — A permalink identifier is every inventory name that is not a page · 2026-08-27
-- [`D-ANS-120`][D-ANS-120] — A manual is reached by a listed shortcode or by a core package name · 2026-08-27
 - [`D-ANS-121`][D-ANS-121] — A change answer says whether its patch set has conflict markers · 2026-08-27
 - [`D-ANS-122`][D-ANS-122] — A backlog row says whether the code its report cites is still there · 2026-08-27
 - [`D-ANS-123`][D-ANS-123] — An issue answer has the issues its prose cites · 2026-08-27
@@ -213,6 +213,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-ANS-213]: ans-213-an-official-specifications-recommendation-is-followed.md
 [D-ANS-214]: ans-214-a-brief-keeps-its-hints-whole-for-a-task-that-writes.md
 [D-ANS-215]: ans-215-the-process-that-serves-many-callers-limits-their-calls.md
+[D-ANS-216]: ans-216-a-manual-is-placed-by-the-host-that-publishes-it.md
 [D-ANS-204]: ans-204-a-refused-job-list-keeps-the-pipeline-and-says-what-to-read.md
 [D-ANS-205]: ans-205-an-empty-backlog-says-whether-the-person-filter-reaches-an-account.md
 [D-ANS-206]: ans-206-the-peoples-log-leaves-out-a-bare-upload-notice.md
@@ -302,7 +303,6 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-ANS-117]: ans-117-the-commit-draft-names-the-workflow-that-covers-the-commit.md
 [D-ANS-118]: ans-118-a-permalink-identifier-is-resolved-from-the-inventories-the-manual-lookup-already-reads.md
 [D-ANS-119]: ans-119-a-permalink-identifier-is-every-inventory-name-that-is-not-a-page.md
-[D-ANS-120]: ans-120-a-manual-is-reached-by-a-listed-shortcode-or-by-a-core-package-name.md
 [D-ANS-121]: ans-121-a-change-answer-says-whether-its-patch-set-has-conflict-markers.md
 [D-ANS-122]: ans-122-a-backlog-row-says-whether-the-code-its-report-cites-is-still-there.md
 [D-ANS-123]: ans-123-an-issue-answer-has-the-issues-its-prose-cites.md
@@ -421,6 +421,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-ANS-172`][D-ANS-172] — A modern request over stdio gets the handshake revisions under its id · 2026-10-06 → D-ANS-175
 - [`D-ANS-168`][D-ANS-168] — A PHP identifier reaches a manual changelog entry through the class index · 2026-09-23 → D-ANS-190
 - [`D-ANS-155`][D-ANS-155] — A read on a PHP without curl names the extension · 2026-09-15 → D-ANS-176
+- [`D-ANS-120`][D-ANS-120] — A manual is reached by a listed shortcode or by a core package name · 2026-08-27 → D-ANS-216
 - [`D-ANS-081`][D-ANS-081] — A symptom is answered across the domain it was observed in · 2026-08-18 → D-ANS-084
 - [`D-ANS-067`][D-ANS-067] — The changelog above the installed major comes from the manual · 2026-08-08 → D-ANS-165
 - [`D-ANS-034`][D-ANS-034] — A source outside this package answers JSON, or it did not answer · 2026-08-03 → D-ANS-096
@@ -431,6 +432,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 [D-ANS-172]: ans-172-a-modern-request-over-stdio-gets-the-handshake-revisions-under-its-id.md
 [D-ANS-168]: ans-168-a-php-identifier-reaches-a-manual-changelog-entry-through-the-class-index.md
 [D-ANS-155]: ans-155-a-read-on-a-php-without-curl-names-the-extension.md
+[D-ANS-120]: ans-120-a-manual-is-reached-by-a-listed-shortcode-or-by-a-core-package-name.md
 [D-ANS-081]: ans-081-a-symptom-is-answered-across-the-domain-it-was-observed-in.md
 [D-ANS-067]: ans-067-the-changelog-above-the-installed-major-comes-from-the-manual.md
 [D-ANS-034]: ans-034-a-source-outside-this-package-answers-json-or-it-did-not-answer.md

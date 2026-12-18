@@ -50,7 +50,7 @@ The bundled knowledge
      * ``server-scope.json`` what the server covers, and its instructions
      * ``versions.json`` the TYPO3 lines the knowledge covers
      * ``release-lines.json`` which core branches take a patch today
-     * ``manuals.json`` the manuals docs.typo3.org publishes
+     * ``manuals.json`` the manuals the documentation search reads
 
 Each hint names its technical domains, such as ``php`` or ``fluid``, in its own
 ``domains`` field. The server detects the domains of a query from its paths and

@@ -58,3 +58,9 @@ handful of pages.
   the anchor and the key differ.
 - A session reports a property answer that leaves out what the page said and the
   file did not. That happens often enough that the page read was worth its cost.
+
+## Since then
+
+`T-260926-aefe` waits no longer. `D-ANS-216` reads a shortcode from the host, so
+the two gaps in the host's `manuals.json` block nothing. `knowledge/manuals.json`
+keeps the four manuals the documentation search reads.

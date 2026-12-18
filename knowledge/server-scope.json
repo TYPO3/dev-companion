@@ -415,7 +415,7 @@
       "tools": [
         "typo3_permalink_lookup"
       ],
-      "source": "https://docs.typo3.org (network), knowledge/manuals.json",
+      "source": "https://docs.typo3.org",
       "scope": "any"
     },
     {

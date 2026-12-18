@@ -6,6 +6,7 @@ testedBy:
   - DocumentationTest
   - PermalinkTest
   - PermalinkTest::aManualServedFromAnotherBranchSaysWhichOneAnswered
+  - PermalinkTest::aManualWithoutTheBranchIsReadAtMain
   - ScopeTest::everyToolIsReachableThroughTheScope
   - ScopeTest::everyToolNamedInTheScopeExists
   - ToolContractTest::aToolCallAnswersWithTextAndMatchingData

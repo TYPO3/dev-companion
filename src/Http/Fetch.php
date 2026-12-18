@@ -157,14 +157,10 @@ final class Fetch
             return ['status' => $body === null ? 0 : 200, 'body' => $body, 'etag' => null];
         }
 
-        if ($this->handle === null) {
-            $handle = curl_init();
-            if ($handle === false) {
-                return ['status' => 0, 'body' => null, 'etag' => null];
-            }
-            $this->handle = $handle;
+        $handle = $this->handle();
+        if ($handle === null) {
+            return ['status' => 0, 'body' => null, 'etag' => null];
         }
-        $handle = $this->handle;
 
         $etag = null;
         // Every option a read varies stands fresh on every read, so nothing a
@@ -172,6 +168,56 @@ final class Fetch
         // one that would be silent about it. Left behind, it turns the next
         // read of the same URL into a 304 with no body.
         curl_setopt_array($handle, [
+            CURLOPT_HEADERFUNCTION => static function ($handle, string $line) use (&$etag): int {
+                if (stripos($line, 'etag:') === 0) {
+                    $etag = trim(substr($line, strlen('etag:')));
+                }
+
+                return strlen($line);
+            },
+        ] + $this->options($url, $headers, $agent));
+        $body = curl_exec($handle);
+        $status = (int) curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
+
+        return [
+            'status' => $status,
+            'body' => is_string($body) && $status >= 200 && $status < 300 ? $body : null,
+            'etag' => $etag,
+        ];
+    }
+
+    /**
+     * Where a URL redirects to, or null where it does not.
+     *
+     * The target is the answer, so nothing reads it. A transport returns the
+     * target as its body, which is all a test has to state.
+     */
+    public function location(string $url): ?string
+    {
+        if ($this->transport !== null) {
+            return ($this->transport)($url);
+        }
+
+        $handle = $this->handle();
+        if ($handle === null) {
+            return null;
+        }
+        // The same options a read states, so neither leaves anything behind for
+        // the other.
+        curl_setopt_array($handle, [CURLOPT_FOLLOWLOCATION => false] + $this->options($url));
+        curl_exec($handle);
+        $target = curl_getinfo($handle, CURLINFO_REDIRECT_URL);
+
+        return is_string($target) && $target !== '' ? $target : null;
+    }
+
+    /**
+     * @param array<int, string> $headers
+     * @return array<int, mixed>
+     */
+    private function options(string $url, array $headers = [], ?string $agent = null): array
+    {
+        return [
             CURLOPT_URL => $url,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_FOLLOWLOCATION => true,
@@ -183,21 +229,12 @@ final class Fetch
             // The empty string is every encoding this build of curl can undo,
             // and curl undoes it before the body comes back.
             CURLOPT_ENCODING => '',
-            CURLOPT_HEADERFUNCTION => static function ($handle, string $line) use (&$etag): int {
-                if (stripos($line, 'etag:') === 0) {
-                    $etag = trim(substr($line, strlen('etag:')));
-                }
-
-                return strlen($line);
-            },
-        ]);
-        $body = curl_exec($handle);
-        $status = (int) curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
-
-        return [
-            'status' => $status,
-            'body' => is_string($body) && $status >= 200 && $status < 300 ? $body : null,
-            'etag' => $etag,
+            CURLOPT_HEADERFUNCTION => static fn($handle, string $line): int => strlen($line),
         ];
+    }
+
+    private function handle(): ?\CurlHandle
+    {
+        return $this->handle ??= curl_init() ?: null;
     }
 }

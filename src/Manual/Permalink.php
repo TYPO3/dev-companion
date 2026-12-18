@@ -52,12 +52,15 @@ final class Permalink
     /** What a page path contributes nothing as: the extension, and the name every chapter index has. */
     private const NOT_A_WORD = ['index', 'html'];
 
+    private readonly Fetch $reader;
+
     private readonly Inventory $inventory;
 
     /** @param (\Closure(string): ?string)|null $fetch */
     public function __construct(?\Closure $fetch = null)
     {
-        $this->inventory = new Inventory(new Fetch($fetch ?? Manuals::reader()));
+        $this->reader = new Fetch($fetch ?? Manuals::reader());
+        $this->inventory = new Inventory($this->reader);
     }
 
     /**
@@ -155,30 +158,24 @@ final class Permalink
             return $miss;
         }
 
-        $manual = Manuals::byShortcode($shortcode);
+        $manual = Manuals::byShortcode($shortcode, $this->reader);
         if ($manual === null) {
-            $miss['reason'] = sprintf(
-                'No manual is known for the shortcode "%s". The named ones are %s, and a system extension is '
-                . 'addressed by its Composer package name, for example typo3/cms-felogin or typo3-cms-felogin.',
-                $shortcode,
-                Manuals::shortcodes(),
-            );
+            $miss['reason'] = $this->unplaced($shortcode);
 
             return $miss;
         }
 
         $base = Manuals::base($manual['collection'], $manual['document'], $branch);
-        $inventory = $this->inventory->of($base);
+        $inventory = $this->inventoryOf($manual['collection'], $manual['document'], $branch);
         if ($inventory === null) {
             $miss['manual'] = $manual['document'];
-            $miss['manualTitle'] = $manual['title'];
             $miss['reason'] = sprintf('%s publishes no manual at %s that could be read.', Manuals::HOST, $base);
 
             return $miss;
         }
 
         $miss['manual'] = $manual['document'];
-        $miss['manualTitle'] = $inventory['title'] !== '' ? $inventory['title'] : $manual['title'];
+        $miss['manualTitle'] = $inventory['title'] !== '' ? $inventory['title'] : $manual['document'];
         $miss['answeredBranch'] = $inventory['branch'];
         $base = Manuals::base($manual['collection'], $manual['document'], $inventory['branch']);
 
@@ -279,10 +276,10 @@ final class Permalink
         $miss['page'] = $page;
         $miss['anchor'] = $anchor;
 
-        $shortcode = self::shortcodeOf($parts['collection'], $parts['document']);
+        $shortcode = Manuals::shortcodeOf($parts['collection'], $parts['document'], $this->reader);
         if ($shortcode === null) {
             $miss['reason'] = sprintf(
-                'No shortcode is known for the manual %s/%s, so no permalink can be written for it.',
+                'docs.typo3.org gave no shortcode this server answers for at %s/%s, so no permalink can be written for it.',
                 $parts['collection'],
                 $parts['document'],
             );
@@ -292,7 +289,7 @@ final class Permalink
         $miss['shortcode'] = $shortcode;
 
         $base = Manuals::base($parts['collection'], $parts['document'], $branch);
-        $inventory = $this->inventory->of($base);
+        $inventory = $this->inventoryOf($parts['collection'], $parts['document'], $branch);
         if ($inventory === null) {
             $miss['reason'] = sprintf('%s publishes no manual at %s that could be read.', Manuals::HOST, $base);
 
@@ -327,18 +324,42 @@ final class Permalink
     }
 
     /**
-     * The manual's own shortcode where the list names it, and the package name
-     * where the collection says the manual is a package's own.
+     * The inventory of one manual at a branch, and at `main` where the host has
+     * no such branch.
+     *
+     * The host redirects some manuals to `main` and answers 404 for others,
+     * while the permalink route lands on `main` for both. The inventory states
+     * its branch, so the answer says which one it read.
+     *
+     * @return array{title: string, branch: string, objects: list<array{name: string, role: string, uri: string, display: string}>}|null
      */
-    private static function shortcodeOf(string $collection, string $document): ?string
+    private function inventoryOf(string $collection, string $document, string $branch): ?array
     {
-        foreach (Manuals::all() as $manual) {
-            if ($manual['collection'] === $collection && $manual['document'] === $document) {
-                return $manual['shortcode'];
-            }
+        return $this->inventory->of(Manuals::base($collection, $document, $branch))
+            ?? ($branch === 'main' ? null : $this->inventory->of(Manuals::base($collection, $document, 'main')));
+    }
+
+    /**
+     * Why a shortcode reached no manual. The host that did not answer and the
+     * shortcode the host does not know ask for opposite reactions.
+     */
+    private function unplaced(string $shortcode): string
+    {
+        $listed = array_filter(
+            array_keys(Manuals::index($this->reader)),
+            static fn(string $named): bool => !str_contains($named, '/'),
+        );
+        if ($listed === []) {
+            return sprintf('docs.typo3.org did not answer which manual the shortcode "%s" names.', $shortcode);
         }
 
-        return Manuals::byShortcode($document) === null ? null : $document;
+        return sprintf(
+            'This server answers for no manual with the shortcode "%s". docs.typo3.org lists %s, and a system '
+            . 'extension is addressed by its Composer package name, for example typo3/cms-felogin or '
+            . 'typo3-cms-felogin. The manual of an extension outside the core is not answered.',
+            $shortcode,
+            implode(', ', $listed),
+        );
     }
 
     /**

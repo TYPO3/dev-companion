@@ -7,14 +7,12 @@ namespace TYPO3\DevCompanion\Tests\Unit;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\Console\Input\StringInput;
-use Symfony\Component\Console\Output\BufferedOutput;
+use TYPO3\DevCompanion\Http\Fetch;
 use TYPO3\DevCompanion\Manual\Manuals;
 use TYPO3\DevCompanion\Manual\Permalink;
 use TYPO3\DevCompanion\Tests\Support\Decision;
 use TYPO3\DevCompanion\Tests\Support\Requirement;
 use TYPO3\DevCompanion\Tool\Registry;
-use TYPO3\DevCompanion\Upkeep\Cli;
 
 #[Requirement('R-DOC-001')]
 final class PermalinkTest extends TestCase
@@ -102,34 +100,46 @@ final class PermalinkTest extends TestCase
     /**
      * The shortcodes that reach a manual and the ones that reach none.
      *
-     * A system extension goes by its Composer package in either form and needs
-     * no entry in the list. The host publishes the manual of a package under
-     * that package's own name. An extension outside the core gets no answer at
-     * all. Its manual has versions per its own releases, so a TYPO3 version
-     * would select the wrong branch of it — `D-ANS-120`.
+     * The host places every one but the packages, whose name is the place. An
+     * extension outside the core gets no answer. Its manual has versions per
+     * its own releases, so a TYPO3 version would select the wrong branch of it
+     * — `D-ANS-216`.
      *
      * @return iterable<string, array{0: string, 1: ?string}>
      */
     public static function everyShapeOfShortcode(): iterable
     {
-        yield 'a named manual' => ['t3tca', 'typo3/reference-tca'];
-        yield 'a named manual in another collection' => ['t3viewhelper', 'typo3/view-helper-reference'];
-        yield 'the changelog, which no package name reaches' => ['changelog', 'typo3/cms-core'];
-        yield 'a system extension as its package' => ['typo3/cms-felogin', 'typo3/cms-felogin'];
-        yield 'a system extension in the dashed spelling' => ['typo3-cms-felogin', 'typo3/cms-felogin'];
-        yield 'one whose key has dashes of its own' => ['typo3-cms-fluid-styled-content', 'typo3/cms-fluid-styled-content'];
-        yield 'the theme the core ships' => ['typo3-theme-camino', 'typo3/theme-camino'];
-        yield 'the same manual as the route reads it' => ['T3TCA', 'typo3/reference-tca'];
+        yield 'a manual the host redirects to' => ['t3tca', 'm:typo3/reference-tca'];
+        yield 'the same manual as the route reads it' => ['T3TCA', 'm:typo3/reference-tca'];
+        yield 'the changelog, which the index lists under another name' => ['changelog', 'c:typo3/cms-core'];
+        yield 'a manual without a start label, which the index places' => ['t3exceptions', 'm:typo3/reference-exceptions'];
+        yield 'a system extension as its package' => ['typo3/cms-felogin', 'c:typo3/cms-felogin'];
+        yield 'a system extension in the dashed spelling' => ['typo3-cms-felogin', 'c:typo3/cms-felogin'];
+        yield 'one whose key has dashes of its own' => ['typo3-cms-fluid-styled-content', 'c:typo3/cms-fluid-styled-content'];
+        yield 'the theme the core ships' => ['typo3-theme-camino', 'c:typo3/theme-camino'];
         yield 'somebody else\'s extension' => ['georgringer-news', null];
         yield 'a word that names no manual' => ['quantumflux', null];
     }
 
-    #[Decision('D-ANS-120')]
+    #[Decision('D-ANS-216')]
     #[Test]
     #[DataProvider('everyShapeOfShortcode')]
-    public function aShortcodeReachesTheManualItNames(string $shortcode, ?string $document): void
+    public function aShortcodeReachesTheManualItNames(string $shortcode, ?string $place): void
     {
-        self::assertSame($document, Manuals::byShortcode($shortcode)['document'] ?? null);
+        $manual = Manuals::byShortcode($shortcode, new Fetch(self::host()));
+
+        self::assertSame($place, $manual === null ? null : $manual['collection'] . ':' . $manual['document']);
+    }
+
+    /** One request answers a shortcode, however many identifiers name it. */
+    #[Decision('D-ANS-216')]
+    #[Test]
+    public function aShortcodeIsAskedOfTheHostOnce(): void
+    {
+        $asked = [];
+        (new Permalink($this->manual($asked)))->lookup(['t3tca:columns-onchange', 't3tca:columns-properties'], [], '14.3');
+
+        self::assertCount(1, array_filter($asked, static fn(string $url): bool => str_contains($url, '/permalink/')));
     }
 
     /**
@@ -137,7 +147,7 @@ final class PermalinkTest extends TestCase
      * nothing here places, and the two ask for opposite reactions. The first is
      * a wrong link and the second is a manual this server does not answer for.
      */
-    #[Decision('D-ANS-120')]
+    #[Decision('D-ANS-216')]
     #[Test]
     public function anUnknownShortcodeSaysWhichOnesAreKnown(): void
     {
@@ -149,6 +159,16 @@ final class PermalinkTest extends TestCase
         self::assertNull($miss['manual']);
         self::assertStringContainsString('t3tca', (string) $miss['reason']);
         self::assertStringContainsString('typo3/cms-felogin', (string) $miss['reason']);
+    }
+
+    /** The other miss: a host that is down says nothing about the shortcode. */
+    #[Decision('D-ANS-216')]
+    #[Test]
+    public function aHostThatDidNotPlaceAShortcodeIsNotAShortcodeNobodyKnows(): void
+    {
+        $answer = (new Permalink(static fn(string $url): ?string => null))->lookup(['t3tca:start'], [], '14.3');
+
+        self::assertStringContainsString('did not answer which manual', (string) $answer['identifiers'][0]['reason']);
     }
 
     /**
@@ -181,6 +201,25 @@ final class PermalinkTest extends TestCase
         );
     }
 
+    /**
+     * The host answers 404 for a branch some manuals lack, and the permalink
+     * route lands on `main` all the same.
+     */
+    #[Requirement('R-DOC-001')]
+    #[Decision('D-ANS-216')]
+    #[Test]
+    public function aManualWithoutTheBranchIsReadAtMain(): void
+    {
+        $asked = [];
+        $host = $this->manual($asked, 'main');
+        $answer = (new Permalink(static fn(string $url): ?string => str_contains($url, '/14.3/') ? null : $host($url)))
+            ->lookup(['t3tca:columns-onchange'], [], '14.3');
+
+        self::assertTrue($answer['identifiers'][0]['resolved']);
+        self::assertSame('main', $answer['identifiers'][0]['answeredBranch']);
+        self::assertStringContainsString('/reference-tca/main/en-us/', (string) $answer['identifiers'][0]['url']);
+    }
+
     /** An identifier may pin a branch of its own, which is the form the permalink route publishes. */
     #[Test]
     public function anIdentifierPinsItsOwnBranch(): void
@@ -189,7 +228,8 @@ final class PermalinkTest extends TestCase
         $answer = (new Permalink($this->manual($asked)))->lookup(['t3tca:columns-onchange@13.4'], [], '14.3');
 
         self::assertSame('13.4', $answer['identifiers'][0]['branch']);
-        self::assertSame([], array_filter($asked, static fn(string $url): bool => !str_contains($url, '/13.4/')));
+        $inventories = array_filter($asked, static fn(string $url): bool => str_ends_with($url, 'objects.inv'));
+        self::assertSame(['https://docs.typo3.org/m/typo3/reference-tca/13.4/en-us/objects.inv'], array_values($inventories));
     }
 
     /**
@@ -273,38 +313,37 @@ final class PermalinkTest extends TestCase
     }
 
     /**
-     * The list lives here and nothing on the host publishes the set, so what
-     * keeps it true is each manual's own claim. The theme writes the
-     * `interlink-shortcode` of the manual's `guides.xml` into every page it
-     * renders — `D-ANS-120`.
+     * The start page of a manual declares its shortcode, so a URL of a manual
+     * the host's index keys another way still answers with the right one.
      */
-    #[Decision('D-ANS-120')]
+    #[Decision('D-ANS-216')]
     #[Test]
-    public function aManualThatRenamedItsShortcodeIsReported(): void
+    public function aUrlIsNamedByTheShortcodeItsManualDeclares(): void
     {
-        $renamed = 'https://docs.typo3.org/m/typo3/reference-tca/main/en-us/Index.html';
-        Manuals::useReader(static fn(string $url): string => sprintf(
-            '<html data-interlink-shortcode="%s"></html>',
-            $url === $renamed ? 't3tcareference' : self::shortcodeOf($url),
-        ));
+        $reader = new Fetch(self::host());
 
-        $buffer = new BufferedOutput();
-        $exit = Cli::application()->doRun(new StringInput('manuals:check'), $buffer);
-
-        self::assertSame(1, $exit);
-        self::assertStringContainsString('addressed as t3tca here and declares t3tcareference', $buffer->fetch());
+        self::assertSame('changelog', Manuals::shortcodeOf('c', 'typo3/cms-core', $reader));
+        self::assertNull(Manuals::shortcodeOf('p', 'georgringer/news', $reader));
     }
 
-    /** What the manual at one URL declares, which is what this list says it does. */
-    private static function shortcodeOf(string $url): string
+    /** What docs.typo3.org answers about its manuals, without any inventory. */
+    private static function host(): \Closure
     {
-        foreach (Manuals::all() as $manual) {
-            if (str_contains($url, '/' . $manual['document'] . '/')) {
-                return $manual['shortcode'];
-            }
-        }
+        $answers = [
+            'permalink/t3tca:start' => 'https://docs.typo3.org/m/typo3/reference-tca/main/en-us/Index.html#start',
+            'permalink/changelog:start' => 'https://docs.typo3.org/c/typo3/cms-core/main/en-us/Index.html#start',
+            'permalink/georgringer-news:start' => 'https://docs.typo3.org/p/georgringer/news/main/en-us/Index.html#start',
+            'm/typo3/reference-tca/main/en-us/Index.html' => '<html data-interlink-shortcode="t3tca">',
+            'c/typo3/cms-core/main/en-us/Index.html' => '<html data-interlink-shortcode="changelog">',
+            'p/georgringer/news/main/en-us/Index.html' => '<html data-interlink-shortcode="georgringer/news">',
+            'h/typo3/docs-homepage/main/en-us/manuals.json' => (string) json_encode(['manuals' => [
+                'typo3/cms-core' => ['versions' => [['base' => 'https://docs.typo3.org/c/typo3/cms-core/main/en-us/']]],
+                't3tca' => ['versions' => [['base' => 'https://docs.typo3.org/m/typo3/reference-tca/14.3/en-us/']]],
+                't3exceptions' => ['versions' => [['base' => 'https://docs.typo3.org/m/typo3/reference-exceptions/main/en-us/']]],
+            ]]),
+        ];
 
-        return '';
+        return static fn(string $url): ?string => $answers[substr($url, strlen('https://docs.typo3.org/'))] ?? null;
     }
 
     /**
@@ -338,10 +377,12 @@ final class PermalinkTest extends TestCase
             . "# The remainder of this file is compressed using zlib.\n"
             . (string) zlib_encode($objects, ZLIB_ENCODING_DEFLATE);
 
-        return static function (string $url) use (&$asked, $inventory): ?string {
+        $host = self::host();
+
+        return static function (string $url) use (&$asked, $inventory, $host): ?string {
             $asked[] = $url;
 
-            return str_contains($url, '/reference-tca/') ? $inventory : null;
+            return str_contains($url, '/reference-tca/') && str_ends_with($url, 'objects.inv') ? $inventory : $host($url);
         };
     }
 }

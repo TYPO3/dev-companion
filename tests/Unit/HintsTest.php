@@ -7258,6 +7258,25 @@ final class HintsTest extends TestCase
         self::assertStringContainsString('type "deprecation" and the query omitted, at TYPO3 v14', $checklist);
         self::assertStringContainsString('One call per tag', $checklist);
         self::assertStringContainsString('Sweep the deprecations before writing', $patch->text);
+        // A path of the blog package names no system extension, so no tag.
+        self::assertStringNotContainsString('Tags the paths name', $checklist);
+
+        // A path below typo3/sysext/ names its tag, once per extension. A
+        // session wrote an ext:form fixture without that sweep (`D-GUI-013`).
+        $fixture = Registry::call('typo3_task_guide', [
+            'task' => 'add a fixture for the form framework test',
+            'paths' => [
+                'typo3/sysext/form/Tests/Functional/Fixtures/contact.form.yaml',
+                'typo3/sysext/form/Tests/Functional/RenderTest.php',
+                'typo3/sysext/backend/Classes/Controller/EditDocumentController.php',
+            ],
+            'changeType' => 'test',
+            'targetVersion' => '14',
+        ]);
+        self::assertStringContainsString(
+            'Tags the paths name: ext:form, ext:backend.',
+            implode("\n", $fixture->data['checklist']),
+        );
 
         // Every path in the report was an extension's, and the sweep addresses
         // the package rather than the core repository. So it survives the

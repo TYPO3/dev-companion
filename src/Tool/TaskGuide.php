@@ -199,6 +199,26 @@ final class TaskGuide extends ReadOnlyTool
         . 'onwards is read off the first.';
 
     /**
+     * The ext: tags the paths name, said beside the sweep (`D-GUI-013`).
+     *
+     * A session wrote a fixture below typo3/sysext/form/ and learned from an
+     * error log what the sweep with ext:form would have said.
+     *
+     * @param list<string> $paths
+     */
+    private static function sweepTagsOf(array $paths): string
+    {
+        $tags = [];
+        foreach ($paths as $path) {
+            if (preg_match('#(?:^|/)typo3/sysext/([a-z0-9_]+)/#', $path, $match) === 1) {
+                $tags['ext:' . $match[1]] = true;
+            }
+        }
+
+        return $tags === [] ? '' : ' Tags the paths name: ' . implode(', ', array_keys($tags)) . '.';
+    }
+
+    /**
      * The page that writes this kind of work up, said in the same place
      * (`D-GUI-012`).
      *
@@ -1195,7 +1215,7 @@ final class TaskGuide extends ReadOnlyTool
                     $targets === []
                         ? 'at each TYPO3 major this repository declares'
                         : 'at TYPO3 ' . VersionScope::majorList($targets),
-                ),
+                ) . self::sweepTagsOf($paths),
                 'Keep the patch focused on the stated task.',
                 // Outside the core a project may declare no test at all, and two
                 // runs read these as due anyway (`D-GUI-034`).

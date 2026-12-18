@@ -533,7 +533,7 @@ Called with:
             - A change is judged by what the editor and the visitor get once it is in place — that is what they must get. Where that outcome is wrong, the outcome is the defect, and the error it throws is the symptom.
             - Confirm the target TYPO3 core branch and issue context.
             - Inspect nearby code, tests, and established subsystem conventions.
-            - Sweep the deprecations before writing: typo3_changelog_lookup with type "deprecation" and the query omitted, at TYPO3 v14. Only a change touching no TYPO3 API skips it, a CI file being the shape of one, and how small the diff is decides nothing. One call per tag: the ext: tag of each system extension this package calls into, and TCA, Fluid, Backend or Frontend for the kinds of file it ships. Every call also returns the tags that major has, so the second onwards is read off the first.
+            - Sweep the deprecations before writing: typo3_changelog_lookup with type "deprecation" and the query omitted, at TYPO3 v14. Only a change touching no TYPO3 API skips it, a CI file being the shape of one, and how small the diff is decides nothing. One call per tag: the ext: tag of each system extension this package calls into, and TCA, Fluid, Backend or Frontend for the kinds of file it ships. Every call also returns the tags that major has, so the second onwards is read off the first. Tags the paths name: ext:core.
             - Keep the patch focused on the stated task.
             - Add or update the narrowest useful test coverage.
             - Run targeted tests first; broaden to CGL, functional, or npm checks when relevant.
@@ -966,7 +966,7 @@ Called with:
                     "A change is judged by what the editor and the visitor get once it is in place — that is what they must get. Where that outcome is wrong, the outcome is the defect, and the error it throws is the symptom.",
                     "Confirm the target TYPO3 core branch and issue context.",
                     "Inspect nearby code, tests, and established subsystem conventions.",
-                    "Sweep the deprecations before writing: typo3_changelog_lookup with type \"deprecation\" and the query omitted, at TYPO3 v14. Only a change touching no TYPO3 API skips it, a CI file being the shape of one, and how small the diff is decides nothing. One call per tag: the ext: tag of each system extension this package calls into, and TCA, Fluid, Backend or Frontend for the kinds of file it ships. Every call also returns the tags that major has, so the second onwards is read off the first.",
+                    "Sweep the deprecations before writing: typo3_changelog_lookup with type \"deprecation\" and the query omitted, at TYPO3 v14. Only a change touching no TYPO3 API skips it, a CI file being the shape of one, and how small the diff is decides nothing. One call per tag: the ext: tag of each system extension this package calls into, and TCA, Fluid, Backend or Frontend for the kinds of file it ships. Every call also returns the tags that major has, so the second onwards is read off the first. Tags the paths name: ext:core.",
                     "Keep the patch focused on the stated task.",
                     "Add or update the narrowest useful test coverage.",
                     "Run targeted tests first; broaden to CGL, functional, or npm checks when relevant.",
@@ -1553,7 +1553,7 @@ Called with:
             - A change is judged by what the editor and the visitor get once it is in place — that is what they must get. Where that outcome is wrong, the outcome is the defect, and the error it throws is the symptom.
             - Confirm the target TYPO3 core branch and issue context.
             - Inspect nearby code, tests, and established subsystem conventions.
-            - Sweep the deprecations before writing: typo3_changelog_lookup with type "deprecation" and the query omitted, at TYPO3 v14. Only a change touching no TYPO3 API skips it, a CI file being the shape of one, and how small the diff is decides nothing. One call per tag: the ext: tag of each system extension this package calls into, and TCA, Fluid, Backend or Frontend for the kinds of file it ships. Every call also returns the tags that major has, so the second onwards is read off the first.
+            - Sweep the deprecations before writing: typo3_changelog_lookup with type "deprecation" and the query omitted, at TYPO3 v14. Only a change touching no TYPO3 API skips it, a CI file being the shape of one, and how small the diff is decides nothing. One call per tag: the ext: tag of each system extension this package calls into, and TCA, Fluid, Backend or Frontend for the kinds of file it ships. Every call also returns the tags that major has, so the second onwards is read off the first. Tags the paths name: ext:core.
             - Keep the patch focused on the stated task.
             - Add or update the narrowest useful test coverage.
             - Run targeted tests first; broaden to CGL, functional, or npm checks when relevant.
@@ -1879,7 +1879,7 @@ Called with:
                     "A change is judged by what the editor and the visitor get once it is in place — that is what they must get. Where that outcome is wrong, the outcome is the defect, and the error it throws is the symptom.",
                     "Confirm the target TYPO3 core branch and issue context.",
                     "Inspect nearby code, tests, and established subsystem conventions.",
-                    "Sweep the deprecations before writing: typo3_changelog_lookup with type \"deprecation\" and the query omitted, at TYPO3 v14. Only a change touching no TYPO3 API skips it, a CI file being the shape of one, and how small the diff is decides nothing. One call per tag: the ext: tag of each system extension this package calls into, and TCA, Fluid, Backend or Frontend for the kinds of file it ships. Every call also returns the tags that major has, so the second onwards is read off the first.",
+                    "Sweep the deprecations before writing: typo3_changelog_lookup with type \"deprecation\" and the query omitted, at TYPO3 v14. Only a change touching no TYPO3 API skips it, a CI file being the shape of one, and how small the diff is decides nothing. One call per tag: the ext: tag of each system extension this package calls into, and TCA, Fluid, Backend or Frontend for the kinds of file it ships. Every call also returns the tags that major has, so the second onwards is read off the first. Tags the paths name: ext:core.",
                     "Keep the patch focused on the stated task.",
                     "Add or update the narrowest useful test coverage.",
                     "Run targeted tests first; broaden to CGL, functional, or npm checks when relevant.",

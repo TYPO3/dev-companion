@@ -106,4 +106,5 @@ change, so the placement was never in a brief it had. That tests the call rather
 than the line, and `D-SKL-072` is where it went.
 
 On 2026-12-18 a brief for a fixture below `typo3/sysext/form/` named the sweep
-and not `ext:form`, which the path names. `T-261217-13ee` repairs that.
+and not `ext:form`, which the path names. The sweep line now names the ext: tag
+of each system extension a path is in.

@@ -1,7 +1,7 @@
 ---
 serves: [requirements/]
 every: 7 days
-checked: 2026-12-05
+checked: 2026-12-18
 run: [composer outdated mcp/sdk]
 ---
 

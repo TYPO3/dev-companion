@@ -32,7 +32,11 @@ work. Its checklist starts at the request that fails.**
 - The second item asks for the URL, the login state and what the response
   showed. It says what to ask the owner of a remote installation for.
 - The feedback also asked for a hint that a brief refers to as a field with its
-  trigger, such as a "Reason:" line. That part stays open in the feedback.
+  trigger, such as a "Reason:" line. No field: the brief already names a lookup
+  with the words of the symptom, twice. With the 403 line "ID was not an
+  accessible page", that lookup reaches `page-not-found-within-a-site`, which
+  explains the line. The line is now a trigger of that hint, verified on all
+  four checkouts.
 
 ## Wrong if
 

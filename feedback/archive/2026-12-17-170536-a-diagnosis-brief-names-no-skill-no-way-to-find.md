@@ -1,7 +1,8 @@
 ---
 date: 2026-12-17T17:05:36+00:00
 category: tool-gap
-status: open
+status: closed
+closed: 2026-12-18
 source: dev-companion-cloud#76
 model: claude-fable-5-2
 tool: typo3_task_guide, typo3_hint_lookup

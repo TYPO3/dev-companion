@@ -189,6 +189,7 @@
     "appliesTo": [
       "the requested page does not exist!",
       "reason: the requested page",
+      "id was not an accessible page",
       "hidden page",
       "page is hidden",
       "hidden root page",

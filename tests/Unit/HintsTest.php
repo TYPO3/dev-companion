@@ -684,6 +684,7 @@ final class HintsTest extends TestCase
             'the seeded page tree answers 404 on every page',
             'the site root is 404 and its root page is deleted',
             'why does a hidden page answer 404 in the frontend',
+            'one page answers 403 with Reason: ID was not an accessible page',
         ] as $task) {
             $ids = array_column(Hints::find([], $task, 6)['matchedHints'], 'id');
             self::assertSame('page-not-found-within-a-site', $ids[0] ?? null, $task);

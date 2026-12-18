@@ -1024,6 +1024,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 
 - [`D-GUI-053`][D-GUI-053] — An intent check runs where its suite reads the paths · 2026-12-18
 - [`D-GUI-054`][D-GUI-054] — A brief that writes names a weak intent in one line · 2026-12-18
+- [`D-GUI-055`][D-GUI-055] — A security review quotes the hints of its surface whole · 2026-12-18
 - [`D-GUI-050`][D-GUI-050] — A task that ships the content names the distribution skill · 2026-12-17
 - [`D-GUI-051`][D-GUI-051] — A brief for several declared majors names the rule for the one not installed · 2026-12-17
 - [`D-GUI-052`][D-GUI-052] — A brief says to check that the subject of the request exists · 2026-12-17
@@ -1078,6 +1079,7 @@ and not a defect. What was decided lately is `bin/cli decisions:list`.
 
 [D-GUI-053]: guides/gui-053-an-intent-check-runs-where-its-suite-reads-the-paths.md
 [D-GUI-054]: guides/gui-054-a-brief-that-writes-names-a-weak-intent-in-one-line.md
+[D-GUI-055]: guides/gui-055-a-security-review-quotes-the-hints-of-its-surface-whole.md
 [D-GUI-050]: guides/gui-050-a-task-that-ships-the-content-names-the-distribution-skill.md
 [D-GUI-051]: guides/gui-051-a-brief-for-several-declared-majors-names-the-rule-for-the-one-not-installed.md
 [D-GUI-052]: guides/gui-052-a-brief-says-to-check-that-the-subject-of-the-request-exists.md

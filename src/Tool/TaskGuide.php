@@ -713,6 +713,11 @@ final class TaskGuide extends ReadOnlyTool
         $found = [];
         $listed = [];
         $leads = self::leadHintIds($confirmed);
+        // A review the task focuses on security reads the hints of that
+        // surface whole and first. They are the rules each finding is checked
+        // against, not a map of where to look (`D-GUI-055`).
+        $focus = $reviews && preg_match('/\bsecurity\b/i', $task) === 1 ? self::surfaceHints($confirmed, 'Security') : [];
+        $leads = array_values(array_unique([...$focus, ...$leads]));
         $quoted = [];
         // The listed hints a path or a confirmed intent reached. In a brief
         // that judges code, the rest matched words of the task alone.
@@ -758,7 +763,10 @@ final class TaskGuide extends ReadOnlyTool
                 $quotable,
                 static fn(array $hint): bool => !in_array((string) $hint['id'], $quoted, true),
             ));
-            $matched['matchedHints'] = array_slice($quotable, 0, self::HINTS_PER_GROUP);
+            $matched['matchedHints'] = array_map(
+                static fn(array $hint): array => in_array($hint['id'], $focus, true) ? [...$hint, 'whole' => true] : $hint,
+                array_slice($quotable, 0, self::HINTS_PER_GROUP),
+            );
             $quoted = [...$quoted, ...array_column($matched['matchedHints'], 'id')];
             $found[] = ['scope' => $group['scope'], 'paths' => $group['paths'], 'result' => $matched];
         }
@@ -1329,6 +1337,25 @@ final class TaskGuide extends ReadOnlyTool
         preg_match_all('/\bid=["\']?([a-z0-9-]+)/', $text, $matches);
 
         return array_values(array_unique($matches[1]));
+    }
+
+    /**
+     * The hint ids one review surface of the confirmed intents names.
+     *
+     * @param array<int, array<string, mixed>> $intents
+     * @return array<int, string>
+     */
+    private static function surfaceHints(array $intents, string $surface): array
+    {
+        foreach ($intents as $intent) {
+            foreach ($intent['surfaces'] ?? [] as $entry) {
+                if ($entry['surface'] === $surface) {
+                    return $entry['hints'];
+                }
+            }
+        }
+
+        return [];
     }
 
     /**

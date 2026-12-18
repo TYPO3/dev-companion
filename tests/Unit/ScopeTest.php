@@ -139,6 +139,37 @@ final class ScopeTest extends TestCase
         }
     }
 
+    /**
+     * A security-only review fetched `security-sinks` again, cut to three of
+     * its statements (`dev-companion-cloud#126`).
+     */
+    #[Decision('D-GUI-055')]
+    #[Test]
+    public function aSecurityReviewQuotesTheHintsOfItsSurfaceWhole(): void
+    {
+        $args = [
+            'changeType' => 'audit',
+            'repository' => 'extension',
+            'targetVersion' => '14.3',
+        ];
+        $security = Registry::call('typo3_task_guide', [
+            ...$args,
+            'task' => 'Security-only review of a theme extension, report only: XSS, file access, data processors',
+        ])->data['hints'];
+        $plain = Registry::call('typo3_task_guide', [
+            ...$args,
+            'task' => 'Review of a theme extension, report only: file access, data processors',
+        ])->data['hints'];
+
+        self::assertSame(['security-sinks', 'authentication-permissions'], array_slice(array_column($security, 'id'), 0, 2));
+        foreach (array_slice($security, 0, 2) as $hint) {
+            self::assertArrayNotHasKey('statementsLeft', $hint, $hint['id'] . ' is cut in a security review');
+        }
+        foreach ($plain as $hint) {
+            self::assertLessThanOrEqual(TaskGuide::STATEMENTS_PER_HINT_IN_A_REVIEW + 1, count($hint['hints']));
+        }
+    }
+
     #[Decision('D-GUI-041')]
     #[Test]
     public function aReviewBriefQuotesTheFirstStatementsOfAHint(): void

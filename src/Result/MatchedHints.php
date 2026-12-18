@@ -30,7 +30,7 @@ final class MatchedHints
     public static function records(array $hints, ?int $statements = null): array
     {
         return array_map(static function (array $hint) use ($statements): array {
-            $entries = array_slice($hint['hints'], 0, self::quoting(count($hint['hints']), $statements));
+            $entries = array_slice($hint['hints'], 0, self::quoting(count($hint['hints']), ($hint['whole'] ?? false) ? null : $statements));
             $record = [
                 'id' => (string) $hint['id'],
                 'title' => (string) $hint['title'],
@@ -177,7 +177,8 @@ final class MatchedHints
      * `$of` is the scope of the paths this block matched for. So a statement
      * that declares whose it is can get a label where the answer is for
      * somebody else. `$statements` quotes that many of each hint and names the
-     * rest by the call that returns them.
+     * rest by the call that returns them. A hint marked `whole` is quoted whole
+     * (`D-GUI-055`).
      *
      * @param array<int, array<string, mixed>> $hints
      */
@@ -194,7 +195,7 @@ final class MatchedHints
                     $block[] = $notice;
                 }
                 $block[] = 'Hints:';
-                $entries = array_slice($hint['hints'], 0, self::quoting(count($hint['hints']), $statements));
+                $entries = array_slice($hint['hints'], 0, self::quoting(count($hint['hints']), ($hint['whole'] ?? false) ? null : $statements));
                 foreach ($entries as $entry) {
                     $block[] = '- ' . self::statement($entry, $of);
                 }

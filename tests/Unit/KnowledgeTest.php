@@ -1097,6 +1097,10 @@ final class KnowledgeTest extends TestCase
         self::assertSame('The instance the suite runs against', $section['heading']);
         self::assertStringContainsString('In the development checkout, do not run `typo3 setup`.', $section['body']);
         self::assertStringContainsString('`ddev import-db --database=test --file=<dump>`', $section['body']);
+        self::assertStringContainsString('Do not build an empty database with `typo3 extension:setup`.', $section['body']);
+
+        $served = Documents::search('playwright ddev site reads the test database host name')[0];
+        self::assertSame('The site that reads the test database', $served['heading']);
     }
 
     /**

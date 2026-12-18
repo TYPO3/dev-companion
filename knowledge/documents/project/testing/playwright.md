@@ -366,8 +366,8 @@ path appears in a Playwright file.
 ## The instance the suite runs against
 
 A suite needs an instance whose content it knows. CI has no production database.
-The development database contains content nobody may overwrite. So the suite runs
-against a database of its own, filled from a dump the repository commits.
+The development database contains content nobody may overwrite. So the suite
+runs against a database of its own, filled from a dump the repository commits.
 
 - **In CI, `typo3 setup` builds the instance.** A CI checkout has no
   `settings.php` to lose. `typo3 setup --no-interaction` reads the connection
@@ -382,6 +382,36 @@ against a database of its own, filled from a dump the repository commits.
   `ddev import-db --database=test --file=<dump>` creates it and gives the `db`
   user access. `ddev export-db --database=test --file=<dump>` writes it back
   after a change to the seed.
+- **Do not build an empty database with `typo3 extension:setup`.** It reads
+  `be_users` before it creates a table, so it stops and creates none. Use
+  `typo3 setup` in CI, and import the dump under DDEV.
+
+## The site that reads the test database
+
+The site DDEV serves reads the development database. Give the suite a second
+host name, and choose the database by that name. The development site stays
+usable while the suite runs.
+
+1. Run `ddev config --additional-hostnames=test.example`, then `ddev restart`.
+2. Add the block below to the end of `config/system/additional.php`. Take the
+   `#ddev-generated` marker out of the file, or DDEV overwrites it.
+3. Make the site answer on the second host. A `base` of `/` does. An absolute
+   `base` matches its own host alone.
+4. Set `TYPO3_BASE_URL` to `https://test.example.ddev.site`.
+
+```php
+if (getenv('IS_DDEV_PROJECT') === 'true'
+    && (str_starts_with($_SERVER['HTTP_HOST'] ?? '', 'test.') || getenv('TYPO3_TEST_DATABASE') === '1')
+) {
+    $GLOBALS['TYPO3_CONF_VARS']['DB']['Connections']['Default']['dbname'] = 'test';
+}
+```
+
+A console call has no host name, so it needs the variable:
+`ddev exec TYPO3_TEST_DATABASE=1 vendor/bin/typo3 cache:flush`.
+
+Both hosts share `fileadmin/`. A spec that uploads or deletes a file changes the
+development files too.
 
 ## What you do not commit
 

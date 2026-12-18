@@ -46,3 +46,13 @@ the `db` user access.
 - A run shows that `extension:setup` creates no table in an empty database.
 - A session that follows the page still overwrites its development
   configuration.
+
+## Since then
+
+The first **Wrong if** fired on 2026-12-18. `extension:setup` on an empty SQLite
+database stopped at the missing table `be_users` on 12.4, 13.4, 14.3 and main.
+`SetupExtensionsCommand` starts the backend user before it sets up a package. No
+run covered MariaDB, where the same code runs first.
+
+The same day one installation served two SQLite databases by host name on all
+four, with a `base` of `/`. The page gives that switch with `dbname`.

@@ -59,7 +59,7 @@ final class HintProbe
             $words = TermSearch::words($query);
             Voice::heading($output, 'Terms');
             foreach ($weights as $term => $weight) {
-                Voice::row($output, sprintf('%s %.2f  %s', Voice::key($term, 12), $weight, $words[$term] ?? $term));
+                Voice::row($output, sprintf('%s %.2f  %s', Voice::key((string) $term, 12), $weight, $words[$term] ?? $term));
             }
         }
         Voice::heading($output, 'Hits');

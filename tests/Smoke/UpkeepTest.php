@@ -55,6 +55,7 @@ final class UpkeepTest extends TestCase
             'versions:check' => [['versions:check']],
             'hints:coverage' => [['hints:coverage']],
             'hints:probe, which takes the query to read the corpus back through' => [['hints:probe', 'extbase controller']],
+            'hints:probe, with a number among the words of the query' => [['hints:probe', '403 Reason: ID was not an accessible page']],
             'unresolved:list' => [['unresolved:list']],
             'todo:list' => [['todo:list']],
             'todo:waiting' => [['todo:waiting']],

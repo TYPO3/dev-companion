@@ -15,6 +15,7 @@ use TYPO3\DevCompanion\Knowledge\Coverage;
 use TYPO3\DevCompanion\Knowledge\Documents;
 use TYPO3\DevCompanion\Knowledge\Hints;
 use TYPO3\DevCompanion\Knowledge\Scope;
+use TYPO3\DevCompanion\Knowledge\TaskIntents;
 use TYPO3\DevCompanion\Paths;
 use TYPO3\DevCompanion\Result\ToolResult;
 use TYPO3\DevCompanion\Server\ExcludedTools;
@@ -100,6 +101,7 @@ final class ScopeTest extends TestCase
     }
 
     #[Decision('D-GUI-042')]
+    #[Decision('D-GUI-054')]
     #[Test]
     public function aReviewOwesOnlyTheHintsAPathOrAConfirmedIntentReached(): void
     {
@@ -124,7 +126,14 @@ final class ScopeTest extends TestCase
         self::assertNotContains('site-search', $owed);
         self::assertStringNotContainsString('form-mail-layout', $review->data['omittedHintsOwed']);
 
-        self::assertContains('form-mail-layout', array_column($change->data['omittedHints'], 'id'), 'the case this guards');
+        $sitepackage = array_values(array_filter(
+            TaskIntents::load(),
+            static fn(array $intent): bool => $intent['id'] === 'sitepackage',
+        ))[0];
+        self::assertStringContainsString('form-mail-layout', implode("\n", $sitepackage['checklist']), 'the case this guards');
+        // A brief that writes leaves the weak intent's items out too, and the
+        // hints they name with them (`D-GUI-054`).
+        self::assertNotContains('form-mail-layout', array_column($change->data['omittedHints'], 'id'));
         foreach ($change->data['omittedHints'] as $hint) {
             self::assertTrue($hint['owed'], $hint['id'] . ' is owed in a brief that writes something');
         }

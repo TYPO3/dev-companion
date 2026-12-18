@@ -1472,9 +1472,6 @@ Called with:
 
             Of the paths given, packages/acme_events/Classes/Domain/Repository/EventRepository.php is outside the TYPO3 core — a project or third-party extension. What follows is split accordingly: what only the core repository has is left out of the half that is about it. The checks below, the changelog and the submission route belong to the core repository, so they are steps for the paths that are in it and for none of the others.
 
-            Still due after this brief, and not quoted below: events-extension-points. Each is the one typo3_hint_lookup call by id its entry names as lookup, and an id left out of a batch is still due. A subject named here and not below is one this brief did not reach.
-            - typo3_hint_lookup with id "events-extension-points" — Events and Extension Points
-
             Task: Fix the query that reads the events
             Change type: bugfix
             Domains: php
@@ -1482,14 +1479,14 @@ Called with:
             - packages/acme_events/Classes/Domain/Repository/EventRepository.php (extension)
             - typo3/sysext/core/Classes/Database/Query/QueryBuilder.php
             Recognized as: Writing the change
-            Possibly also: Registering an event listener, only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this. Its checklist items are marked as conditional below and its checks are listed separately.
+            Possibly also: Registering an event listener, only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this. Its checklist is left out, because the task names it only weakly. Call typo3_task_guide again if the work turns into it.
             Owned by: typo3-core-patch-development. Load it now, before the next step: from your skill list, where its name may carry the server name as a prefix, or else call typo3_skill_lookup with that id, or read typo3://skill/typo3-core-patch-development/SKILL.md. The skill gives the working order for this kind of work, and this brief is one call inside it.
             Written up in the pages below, each one typo3_rule_lookup call with that documentId, no resource list needed — the procedure for this kind of work, which this brief does not repeat. Read the one whose sentence names the work you are about to do:
             - any/writing/the-prose-a-patch-carries (any) — The Prose a Patch Contains. Before you write the comments and docblocks of a patch somebody else reviews, and again before you submit the patch. Also when you review the prose of somebody else's patch: its comments, its docblocks and its commit message. It is about the wording rather than about whether the comment is necessary at all, which is the codebase's own rule.
 
             Hints:
             The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide.
-            A brief names the 4 strongest per group of paths, which is not everything the lookup returns for them — call it for the rest, by path, with a larger limit, or by id.
+            These are everything typo3_hint_lookup matches for these paths, so calling it again by path adds nothing; a subject it contains under another path or id is still a call away.
 
             # For typo3/sysext/core/Classes/Database/Query/QueryBuilder.php
 
@@ -1560,10 +1557,6 @@ Called with:
             - Reproduce the bug first, ideally with a failing test that the fix turns green.
             - Settle which release branches the fix goes to with typo3_commit_message_guide, which names the lines a change of this type takes and says when the developer decides about an older one. Whether the defect is on them is your reading, and a checkout containing one branch cannot make it.
             - A bugfix needs a changelog entry only where it changes what an installation renders, is configured by, or has documented, and then it is an Important below typo3/sysext/core/Documentation/Changelog/. Write it into the <lts>.x directory of the oldest branch the Releases: trailer names, and into both .x directories where two maintained lines take the change. The whole rule is one typo3_rule_lookup call with documentId "core/contribution/changelog".
-            - Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: find the event that is really dispatched before writing a listener for it. An event class that reads plausibly and is dispatched nowhere is a listener that never runs and throws nothing, which is the failure this task shape has instead of an error.
-            - Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: how a listener is registered is bound to the TYPO3 line and is not stated here: typo3_hint_lookup with id=events-extension-points gives both mechanisms with the versions each applies to, and a package serving two majors gets both from it.
-            - Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: say what happens when another listener has already run. Ordering is declared or it is not there, and a listener that quietly assumes it goes first is correct until somebody installs a second extension.
-            - Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: a hook is not the fallback. Where a subsystem still has hook-based extension points that is a fact about that subsystem — ask its own hint with the intent, and take the narrower event where there is one.
             - Write the commit message with typo3_commit_message_guide and workflow="core": summarize the changed behavior, the affected area and the commands you ran, and it returns a draft that has the keyword, the trailers and the wrapping.
 
             Establish in your checkout — this server cannot see it:
@@ -1805,17 +1798,9 @@ Called with:
                         ]
                     }
                 ],
-                "hintsOwed": "The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide. A brief names the 4 strongest per group of paths, which is not everything the lookup returns for them — call it for the rest, by path, with a larger limit, or by id.",
-                "omittedHints": [
-                    {
-                        "id": "events-extension-points",
-                        "title": "Events and Extension Points",
-                        "category": "PHP",
-                        "lookup": "typo3_hint_lookup with id \"events-extension-points\"",
-                        "owed": true
-                    }
-                ],
-                "omittedHintsOwed": "Still due after this brief, and not quoted below: events-extension-points. Each is the one typo3_hint_lookup call by id its entry names as lookup, and an id left out of a batch is still due. A subject named here and not below is one this brief did not reach.",
+                "hintsOwed": "The hints below are typo3_hint_lookup's, matched for these paths and quoted whole. A finding that cites one of these rules is citing that lookup rather than this guide. These are everything typo3_hint_lookup matches for these paths, so calling it again by path adds nothing; a subject it contains under another path or id is still a call away.",
+                "omittedHints": [],
+                "omittedHintsOwed": "",
                 "rules": [],
                 "checks": [
                     "CI=true ./Build/Scripts/runTests.sh -s unit",
@@ -1898,10 +1883,6 @@ Called with:
                     "Reproduce the bug first, ideally with a failing test that the fix turns green.",
                     "Settle which release branches the fix goes to with typo3_commit_message_guide, which names the lines a change of this type takes and says when the developer decides about an older one. Whether the defect is on them is your reading, and a checkout containing one branch cannot make it.",
                     "A bugfix needs a changelog entry only where it changes what an installation renders, is configured by, or has documented, and then it is an Important below typo3/sysext/core/Documentation/Changelog/. Write it into the <lts>.x directory of the oldest branch the Releases: trailer names, and into both .x directories where two maintained lines take the change. The whole rule is one typo3_rule_lookup call with documentId \"core/contribution/changelog\".",
-                    "Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: find the event that is really dispatched before writing a listener for it. An event class that reads plausibly and is dispatched nowhere is a listener that never runs and throws nothing, which is the failure this task shape has instead of an error.",
-                    "Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: how a listener is registered is bound to the TYPO3 line and is not stated here: typo3_hint_lookup with id=events-extension-points gives both mechanisms with the versions each applies to, and a package serving two majors gets both from it.",
-                    "Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: say what happens when another listener has already run. Ordering is declared or it is not there, and a listener that quietly assumes it goes first is correct until somebody installs a second extension.",
-                    "Only if the task listens to an event something else dispatches; dispatching a new event from your own code is the other half of the subject and is not this: a hook is not the fallback. Where a subsystem still has hook-based extension points that is a fact about that subsystem — ask its own hint with the intent, and take the narrower event where there is one.",
                     "Write the commit message with typo3_commit_message_guide and workflow=\"core\": summarize the changed behavior, the affected area and the commands you ran, and it returns a draft that has the keyword, the trailers and the wrapping."
                 ],
                 "checkoutDiscovery": [

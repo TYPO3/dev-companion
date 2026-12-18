@@ -5,6 +5,7 @@ A caller acts on a draft, so what it leaves out has to be visible in it. These a
 See [the decisions readme](../readme.md) for how a session writes an entry and when it adds one.
 
 - [`D-GUI-053`][D-GUI-053] — An intent check runs where its suite reads the paths · 2026-12-18
+- [`D-GUI-054`][D-GUI-054] — A brief that writes names a weak intent in one line · 2026-12-18
 - [`D-GUI-050`][D-GUI-050] — A task that ships the content names the distribution skill · 2026-12-17
 - [`D-GUI-051`][D-GUI-051] — A brief for several declared majors names the rule for the one not installed · 2026-12-17
 - [`D-GUI-052`][D-GUI-052] — A brief says to check that the subject of the request exists · 2026-12-17
@@ -58,6 +59,7 @@ See [the decisions readme](../readme.md) for how a session writes an entry and w
 - [`D-GUI-001`][D-GUI-001] — A missing release target becomes a placeholder, not `main` · 2026-07-29
 
 [D-GUI-053]: gui-053-an-intent-check-runs-where-its-suite-reads-the-paths.md
+[D-GUI-054]: gui-054-a-brief-that-writes-names-a-weak-intent-in-one-line.md
 [D-GUI-050]: gui-050-a-task-that-ships-the-content-names-the-distribution-skill.md
 [D-GUI-051]: gui-051-a-brief-for-several-declared-majors-names-the-rule-for-the-one-not-installed.md
 [D-GUI-052]: gui-052-a-brief-says-to-check-that-the-subject-of-the-request-exists.md

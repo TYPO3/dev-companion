@@ -658,6 +658,14 @@ final class TaskGuide extends ReadOnlyTool
             $intents,
             static fn(array $intent): bool => !in_array($intent, $confirmed, true)
         ));
+        // The weak intents whose items stay, under their guard. A boot can
+        // include the setup steps (`D-GUI-040`), and a core-only intent asks
+        // for evidence rather than silence (`D-SCO-002`). Every other brief
+        // names a weak intent in one line (`D-GUI-054`).
+        $guarded = $judges ? [] : array_values(array_filter(
+            $conditional,
+            static fn(array $intent): bool => $operates || $intent['scope'] !== null,
+        ));
         // The core's own skills own the work only where nothing in the call is
         // outside it. A path in an extension settles the side, and the word
         // "core" in a task text about a sitepackage does not. A brief that
@@ -761,11 +769,11 @@ final class TaskGuide extends ReadOnlyTool
         // not reach at all. The list is the one base.md says the caller still
         // has to call, so a hint named and in neither list is one nobody asks for
         // (`D-GUI-033`).
-        // A brief that judges code leaves the checklist of a weak intent out
-        // (`D-GUI-040`), so the hints that checklist names are not owed either.
+        // A brief leaves the checklist of a weak intent out (`D-GUI-040`,
+        // `D-GUI-054`), so the hints that checklist names are not owed either.
         // An audit of a sitepackage was told twenty ids were still due, forms
         // and site search among them, from a weak sitepackage match.
-        foreach (self::namedHintIds($judges ? TaskIntents::confirmed($intents) : $intents) as $id) {
+        foreach (self::namedHintIds([...$confirmed, ...$guarded]) as $id) {
             $hint = Hints::byId($id, $targets);
             if ($hint !== null) {
                 $listed[$id] ??= ['id' => $id, 'title' => (string) $hint['title'], 'category' => (string) $hint['category']];
@@ -877,14 +885,15 @@ final class TaskGuide extends ReadOnlyTool
                 $confirmed
             ));
         }
-        // A review, a triage and a diagnosis read and write nothing. The items
-        // of a weak match are steps to build something, and three sessions
-        // read eighteen of them in one audit brief (`D-GUI-040`).
-        $weakItemsLeftOut = $reviews || $triages || $diagnoses;
+        // Three sessions read eighteen items of a weak match in one audit
+        // brief (`D-GUI-040`), and three more read seven in a test brief
+        // (`D-GUI-054`).
         foreach ($conditional as $intent) {
-            $lines[] = 'Possibly also: ' . $intent['title'] . ', ' . $intent['condition'] . '. ' . ($weakItemsLeftOut
-                ? 'Its checklist is left out, because this work changes nothing. Call typo3_task_guide again if the work turns into it.'
-                : 'Its checklist items are marked as conditional below and its checks are listed separately.');
+            $lines[] = 'Possibly also: ' . $intent['title'] . ', ' . $intent['condition'] . '. ' . match (true) {
+                in_array($intent, $guarded, true) => 'Its checklist items are marked as conditional below and its checks are listed separately.',
+                $judges => 'Its checklist is left out, because this work changes nothing. Call typo3_task_guide again if the work turns into it.',
+                default => 'Its checklist is left out, because the task names it only weakly. Call typo3_task_guide again if the work turns into it.',
+            };
         }
         // Above the payload rather than under it. A caller in the wrong
         // workflow is in it for the whole answer, and the line is worth nothing
@@ -1159,10 +1168,22 @@ final class TaskGuide extends ReadOnlyTool
                 }
             }
         }
-        foreach ($weakItemsLeftOut ? [] : $conditional as $intent) {
+        foreach ($guarded as $intent) {
             foreach ($intent['checklist'] as $entry) {
                 if (!in_array($entry, $checklist, true)) {
                     $checklist[] = ucfirst((string) $intent['condition']) . ': ' . lcfirst((string) $entry);
+                }
+            }
+        }
+        // Without a change type, the reuse item of a feature came only from a
+        // weak build intent, and that intent now leaves its items out
+        // (`D-KNW-185`, `D-GUI-054`).
+        $reuse = self::CHANGE_TYPE_CHECKLIST['feature'][0];
+        if ($changeType === 'unknown' && !$changesNothing && !in_array($reuse, $checklist, true)) {
+            foreach ($conditional as $intent) {
+                if (in_array($reuse, $intent['checklist'], true)) {
+                    $checklist[] = 'Where the task adds a feature: ' . lcfirst($reuse);
+                    break;
                 }
             }
         }

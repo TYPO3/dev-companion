@@ -10143,4 +10143,31 @@ final class HintsTest extends TestCase
         // The changelog intent checks the file it writes, which no path names yet.
         self::assertContains('CI=true ./Build/Scripts/runTests.sh -s checkRst', $brief->data['checks']);
     }
+
+    /**
+     * A test brief named seven setup items under a guard nobody met
+     * (`dev-companion-cloud#65`).
+     */
+    #[Test]
+    #[Decision('D-GUI-054')]
+    public function aBriefThatWritesNamesAWeakIntentInOneLine(): void
+    {
+        $brief = Registry::call('typo3_task_guide', [
+            'task' => 'Add functional tests for the repository class and make whatever test setup that requires work locally and in CI',
+            'changeType' => 'test',
+            'repository' => 'extension',
+            'targetVersion' => '14.3',
+        ]);
+
+        $confidences = array_column($brief->data['intents'], 'confidence', 'id');
+        self::assertSame('weak', $confidences['installation-setup'] ?? null, 'the case this guards');
+        self::assertSame([], array_filter(
+            $brief->data['checklist'],
+            static fn(string $entry): bool => str_starts_with($entry, 'Only if the task is setting an installation up'),
+        ));
+        self::assertStringContainsString(
+            'Its checklist is left out, because the task names it only weakly. Call typo3_task_guide again',
+            $brief->text,
+        );
+    }
 }
